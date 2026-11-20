@@ -16,6 +16,12 @@
 		overflow-x: hidden;
 		overflow-y: auto;
 		list-style-type: none;
+
+		:dir(rtl) &,
+		[dir='rtl'] & {
+			right: 0;
+			left: auto;
+		}
 	}
 
 	.kol-input-container:has(.kol-custom-suggestions-options-group--open) {
