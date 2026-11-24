@@ -30,7 +30,7 @@ src/
 │   └── <component>/                   # Web component folder — one folder per component
 │       ├── component.tsx              # Orchestrator: props, watchers, lifecycle, render
 │       ├── snapshot.spec.tsx          # Snapshot test (Jest) — co-located
-│       └── <component>.e2e.ts         # Interaction test (Playwright)
+│       └── <component>.e2e.ts         # Interaction test (Playwright); further files <component>.<topic>.e2e.ts
 └── internal/                          # Shared internals
     ├── functional-components/
     │   ├── <component>/               # Component-specific logic
@@ -56,6 +56,8 @@ src/
 ```
 
 This modular layout is the backbone for the architectural patterns described in the following chapters.
+
+The dependencies point inwards: `src/components/` imports from `src/internal/`, never the other way round. A helper that more than one component uses (e.g. `internal/functional-components/form/controller.ts`, `internal/functional-components/link/aria-current-service.ts`) lives under `src/internal/`, next to the functional component of the component it belongs to. The `boundaries/dependencies` rule in `eslint.config.mjs` enforces this direction.
 
 ## 2. Architecture Constraints
 
@@ -111,11 +113,11 @@ Responsibilities of the WC:
 - Owns the Stencil-specific decorators (`@Prop`, `@Event`, `@Watch`, `@State`, `@Listen`). Watchers normalize incoming values via schema helpers and store them with `setRenderProp`.
 - Manages derived/UI state on `@State` fields, updated through `setState`/`getState` for reactivity.
 - Composes optional Behaviors (e.g. `private readonly tooltipBehavior = new TooltipBehavior(this.stateAccess)`).
-- Renders the FC inside a bare `<Host>` (shadow DOM). No `<Host class="kol-…">` — the tag name plus Shadow DOM are sufficient.
+- Renders the FC inside a bare `<Host>` (shadow DOM). No `<Host class="kol-…">` — the tag name plus Shadow DOM are sufficient. `render()` returns `<Host>` with exactly one child: the FC or a call of an own render helper that returns it (`{this.renderButtonFC()}`). Documented exceptions set one attribute on the host: `class` on `kol-select` and `kol-table-stateful`, which consumers select, and `tabindex` on `kol-tree`, whose host is the tab stop that hands the focus on to the active item. `render-host.spec.ts` pins this contract.
 
 A WC has **exactly one orchestrator (itself)** plus zero or more Behaviors. A WC may compose Behaviors, never other WCs.
 
-When several custom elements are tag variants of **one** FC (`kol-button`, `kol-button-link` and `kol-split-button` all render `ButtonFC`; `kol-link` and `kol-link-button` all render `LinkFC`), the orchestrator implementation is shared through an abstract base class next to the element (`components/button/base.tsx` → `BaseButtonWebComponent`, `components/link/base.tsx` → `BaseLinkWebComponent`). The base extends `BaseWebComponent<Api>`, carries no Stencil decorator and holds the composed Behaviors, the event handlers, one `apply<Prop>()` method per prop and the FC render call. The concrete element keeps everything Stencil has to see in the component class: `@Component`, `@Element`, `@State`, `@Method`, every `@Prop` with a one-line `@Watch` that calls the matching `apply<Prop>()`, and the lifecycle methods, which delegate to the base (see design decision 16).
+When several custom elements are tag variants of **one** FC (`kol-button`, `kol-button-link` and `kol-split-button` all render `ButtonFC`; `kol-link` and `kol-link-button` all render `LinkFC`), the orchestrator implementation is shared through an abstract base class next to the element (`components/button/base.tsx` → `BaseButtonWebComponent`, `components/link/base.tsx` → `BaseLinkWebComponent`). The base extends `BaseWebComponent<Api>`, carries no Stencil decorator and holds the composed Behaviors, the event handlers, one `apply<Prop>()` method per prop and the FC render call. The concrete element keeps everything Stencil has to see in the component class: `@Component`, `@Element`, `@State`, `@Method`, every `@Prop` with a one-line `@Watch` that calls the matching `apply<Prop>()`, and the lifecycle methods, which delegate to the base (see design decision 16). A base exists only for at least two elements; a single element keeps its orchestrator in `component.tsx` (`component-structure.spec.ts` checks this).
 
 ```tsx
 // WC — the orchestrator (KolLink, reference implementation)
@@ -124,7 +126,8 @@ export class KolLink extends BaseWebComponent<LinkApi> implements WebComponentIn
 
 	protected readonly propsConfig: PropsConfigShape = linkPropsConfig;
 
-	@Prop() public _href!: string;
+	@Prop()
+	public _href!: string;
 
 	@Watch('_href')
 	public watchHref(value?: string): void {
@@ -132,8 +135,8 @@ export class KolLink extends BaseWebComponent<LinkApi> implements WebComponentIn
 	}
 
 	public componentWillLoad(): void {
-		hrefProp.apply(this._href, (v) => this.setRenderProp('href', v));
-		labelWithExpertSlotProp.apply(this._label, (v) => this.setRenderProp('label', v));
+		this.watchHref(this._href);
+		this.watchLabel(this._label);
 		// …all other props…
 		this.tooltipBehavior.componentWillLoad({ label: this.getTooltipLabel(), align: this.getRenderProp('tooltipAlign') });
 	}
@@ -170,7 +173,11 @@ Every Stencil component class lists its members in the same order:
 11. helpers and handlers: the other methods, accessors and arrow-function fields, whatever their visibility
 12. `render`
 
-Property initializers run in declaration order. A property whose value another initializer reads therefore stays before that property, even when its group comes later (e.g. `translateFilenameText` before the `@State` `filename` of `kol-input-file`). `component-structure.spec.ts` pins the member order of all components. For every class under `src` it also checks that no initializer reads an own property declared after it, directly (`this.x`), through own getters it reads (`this.derived`) or through own methods and arrow-function properties it calls (`this.compute()`), also nested through the called bodies. Every other path is not traced, e.g. a callee that receives `this` (`new Behavior(this)`), a synchronously run callback (an IIFE, `[1].map(() => this.later)`), `call`/`apply`/`bind` and element access (`this['x']`); keep such reads behind the property they read.
+The props stand in alphabetical order of their name: the `@Prop` members of the class (each with its watcher) and the watcher calls in `componentWillLoad`. Where calls in `componentWillLoad` depend on each other, a comment or a blank line separates them, and each run between such separators is sorted on its own. The `required` and `optional` lists of a props config are sorted by the identifier of the prop definition. `component-structure.spec.ts` checks all three.
+
+Every decorator stands on a line of its own, above the class or member it decorates. The ESLint rule `kolibri/decorator-on-own-line` enforces this, and `eslint --fix` applies it.
+
+Property initializers run in declaration order. A property whose value another initializer reads therefore stays before that property, even when its group comes later (e.g. `translateFilenameText` before the `@State` `filename` of `kol-input-file`). `component-structure.spec.ts` pins the member order of all components and of the classes that implement them without being one: `BaseWebComponent` and every class without `@Component` that extends it (the bases of design decision 16, the form field bases, the page size select item). For every class under `src` it also checks that no initializer reads an own property declared after it, directly (`this.x`), through own getters it reads (`this.derived`) or through own methods and arrow-function properties it calls (`this.compute()`), also nested through the called bodies. Every other path is not traced, e.g. a callee that receives `this` (`new Behavior(this)`), a synchronously run callback (an IIFE, `[1].map(() => this.later)`), `call`/`apply`/`bind` and element access (`this['x']`); keep such reads behind the property they read.
 
 ### Public API Contract (Migration Parity)
 
@@ -362,8 +369,9 @@ When a component renders another component inside its own shadow DOM — the clo
 | `createLinkItem` (`link/item.ts`)                    | `LinkFC`                         |
 | `createPopoverButtonItem` (`popover-button/item.ts`) | `PopoverButtonFC`                |
 | `createDialogItem` (`dialog/item.tsx`)               | `DialogFC` with a card           |
-| `PageSizeSelect` (`pagination/page-size-select.tsx`) | the select field of `kol-select` |
+| `PageSizeSelect` (`pagination/select-item.tsx`)      | the select field of `kol-select` |
 
+- An item that several components share lives as `item.ts(x)` in the folder of the FC it renders (`create<FC>Item`, the table above). An item that only one embedding component needs lives in that component's folder as `<what it renders>-item.ts(x)` (`create<Component><What>Item`: `breadcrumb/link-item.ts`, `tabs/button-item.ts`, `toolbar/entry-item.ts`, `pagination/select-item.tsx`). `component-structure.spec.ts` checks the file names.
 - `getFcProps(…)` returns the fully resolved FC props; call it once per render.
 - `syncListeners()` runs from `componentDidRender`, `destroy()` from `disconnectedCallback`.
 - A variable number of embedded instances (one action button per table row) goes through `createItemPool` (`item-pool.ts`): each render pass takes its items by key, and `endRender()` syncs them and destroys the ones the pass no longer used.
@@ -418,7 +426,8 @@ export type DisabledProp = SimpleProp<'disabled', DisabledPropType>;
 export const disabledProp = createPropDefinition<DisabledProp>('disabled', false, normalizeBoolean);
 
 // components/button/component.tsx — @Prop, watcher and apply carry the schema type
-@Prop() public _disabled?: DisabledPropType = false;
+@Prop()
+public _disabled?: DisabledPropType = false;
 
 @Watch('_disabled')
 public watchDisabled(value?: DisabledPropType): void {
@@ -639,7 +648,7 @@ Because callbacks are already arrow properties, both render patterns are valid:
 
 #### ⚠️ Never use `.bind(this)` with `addEventListener`/`removeEventListener`
 
-Arrow function properties automatically bind `this` at definition time. **Never** create new bound instances with `.bind(this)` in DOM event registration, as this causes listener accumulation and memory leaks — `addEventListener` and `removeEventListener` must receive the **exact same function reference** to match. Use an arrow property, or a ref callback that removes the old listener before adding the new one (see `src/components/popover-button/base.tsx`, `handleToggle` + `componentDidRender`/`disconnectedCallback`).
+Arrow function properties automatically bind `this` at definition time. **Never** create new bound instances with `.bind(this)` in DOM event registration, as this causes listener accumulation and memory leaks — `addEventListener` and `removeEventListener` must receive the **exact same function reference** to match. Use an arrow property, or a ref callback that removes the old listener before adding the new one (see `src/components/popover-button/component.tsx`, `handleToggle` + `componentDidRender`/`disconnectedCallback`).
 
 ### Implementation Flow
 
@@ -669,7 +678,8 @@ const nameProp = createPropDefinition<NameProp>('name', '', normalizeString);
 
 ```tsx
 // Web Component (src/components/<component>/component.tsx)
-@Prop() public _name!: NamePropType;
+@Prop()
+public _name!: NamePropType;
 
 @Watch('_name')
 public watchName(value?: NamePropType): void {
@@ -711,14 +721,14 @@ public watchName(value?: string): void {
 
 ### WC Initialization
 
-The WC declares its props config as the `propsConfig` field; the base seeds the render-prop store from it on the first access. `componentWillLoad` applies the current prop values and initializes composed Behaviors:
+The WC declares its props config as the `propsConfig` field; the base seeds the render-prop store from it on the first access. `componentWillLoad` applies the current prop values through their watchers, so the first value and every later change run the same code, and initializes composed Behaviors. It never applies a prop definition itself; where a watcher reacts to a change beyond applying the value, `componentWillLoad` calls the `apply…` method the watcher delegates to. `component-structure.spec.ts` pins this:
 
 ```tsx
 // Web Component
 protected readonly propsConfig: PropsConfigShape = skeletonPropsConfig;
 
 public componentWillLoad(): void {
-	nameProp.apply(this._name, (v) => this.setRenderProp('name', v));
+	this.watchName(this._name);
 	this.tooltipBehavior.componentWillLoad({ label: this.getTooltipLabel(), align: this.getRenderProp('tooltipAlign') });
 }
 ```
@@ -856,7 +866,7 @@ The skeleton ships as part of the `@public-ui/components` package. During build 
     - _Alternative_: add `data-testid` and use `getByTestId()`.
     - _Reason_: BEM class names are already present, stable, and semantically tied to the component. Using them keeps production markup clean of test-only concerns.
 14. **Test co-location — all tests live next to the component**
-    - _Pattern_: all test files sit directly alongside `component.tsx` — snapshot tests (`snapshot.spec.tsx`, Jest) and interaction tests (`interaction.e2e.ts`, Playwright). File names are uniform across components.
+    - _Pattern_: all test files sit directly alongside `component.tsx` — snapshot tests (`snapshot.spec.tsx`, Jest) and interaction tests (`<component>.e2e.ts`, further files `<component>.<topic>.e2e.ts`, Playwright). File names are uniform across components; `component-structure.spec.ts` pins the names of the interaction tests.
     - _Alternative_: group tests into a dedicated `test/` subdirectory.
     - _Reason_: co-located tests are easier to discover and keep related files visible side-by-side.
 15. **Public API parity during migration — the FC face is not the public face**
