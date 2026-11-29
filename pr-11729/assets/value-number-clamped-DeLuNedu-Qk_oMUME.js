@@ -1,0 +1,1 @@
+import{O as e,T as t,c as n,s as r}from"./props-from-config-BxRomDjv-CXvYLBTS.js";var i=n(`max`,100,t,e=>e>0),a=n(`unit`,`%`,e,e=>e.length>0);function o(e,t){return e<t.min?t.min:e>t.max?t.max:e}var s=r(`value`,0,(e,n)=>o(t(e),n),e=>typeof e==`number`&&!isNaN(e)),c={...s,apply(e,t,n){s.apply(e,e=>t(o(e,n)),n)}};export{i as n,a as r,c as t};

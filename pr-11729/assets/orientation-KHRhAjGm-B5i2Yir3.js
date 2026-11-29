@@ -1,0 +1,1 @@
+import{O as e,c as t}from"./props-from-config-BxRomDjv-CXvYLBTS.js";var n=[`horizontal`,`vertical`];function r(t){let r=e(t);if(n.includes(r))return r;throw Error(`Invalid orientation: ${r}`)}var i=t(`orientation`,`horizontal`,r);export{i as n,r as t};

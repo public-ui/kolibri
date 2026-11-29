@@ -1,0 +1,1 @@
+import{O as e,c as t}from"./props-from-config-BxRomDjv-CXvYLBTS.js";var n=t(`href`,``,e,e=>typeof e==`string`);export{n as t};

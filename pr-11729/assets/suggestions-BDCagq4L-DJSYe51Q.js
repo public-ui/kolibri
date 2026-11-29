@@ -1,0 +1,1 @@
+import{O as e,c as t}from"./props-from-config-BxRomDjv-CXvYLBTS.js";import{s as n}from"./index-BVU8_GDu-fcvX51rc.js";import{t as r}from"./dev.utils-YA6Nh8wd-C4lmcq8P.js";var i=t(`autoComplete`,`off`,e,e=>e.length>0),a=({id:e,suggestions:t,...i})=>t?n(`datalist`,{id:r(e,`list`),...i},t.map(e=>n(`option`,{value:e}))):null;export{i as n,a as t};
