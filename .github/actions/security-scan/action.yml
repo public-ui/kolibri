@@ -23,6 +23,7 @@ runs:
     - name: Install dependencies
       if: ${{ inputs.install-deps == 'true' }}
       shell: bash
+      # Shared by branches that pin pnpm 10 and pnpm 12; `pnpm ci` exists from pnpm 12 on.
       run: pnpm install --frozen-lockfile
 
     - name: Run pnpm audit
