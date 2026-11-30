@@ -1,0 +1,1 @@
+import{i as e,v as t}from"./variant-quote-DmzRsnzD-DQVqb-63.js";var n=e(`src`,``,t);export{n as t};
