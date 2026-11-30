@@ -38,6 +38,9 @@ const createHeaders = (sort: Sort): KoliBriTableHeaders => ({
 	],
 });
 
+/** Delay of the loading indicator in ms, so a screen reader receives the sort change apart from the loading alert. */
+const LOADING_INDICATOR_DELAY = 100;
+
 /** Simulates a backend that sorts and pages the data. */
 const fetchData = (sort: Sort): Promise<ComplexData[]> =>
 	new Promise((resolve) =>
@@ -60,10 +63,12 @@ export const TableStatelessAsync: FC = () => {
 
 	const loadData = (nextSort: Sort) => {
 		if (sortImmediately) {
-			// The sort state changes in its own render, before the loading state changes.
+			// The sort state changes in a render of its own; the loading indicator follows after LOADING_INDICATOR_DELAY.
 			setSort(nextSort);
+			setTimeout(() => setLoading(true), LOADING_INDICATOR_DELAY);
+		} else {
+			setLoading(true);
 		}
-		setLoading(true);
 		void fetchData(nextSort).then((data) => {
 			setComplexData(data);
 			if (!sortImmediately) {
