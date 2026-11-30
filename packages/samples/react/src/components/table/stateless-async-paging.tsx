@@ -74,7 +74,12 @@ export const TableStatelessAsync: FC = () => {
 		});
 	};
 
-	useEffect(() => loadData(sort), []);
+	useEffect(() => {
+		void fetchData(null).then((data) => {
+			setComplexData(data);
+			setLoading(false);
+		});
+	}, []);
 
 	return (
 		<>
