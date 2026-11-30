@@ -1,78 +1,125 @@
-import type { KoliBriTableHeaders } from '@public-ui/components';
-import { KolPagination, KolTableStateless } from '@public-ui/react-v19';
+import type { KoliBriTableHeaderCell, KoliBriTableHeaders } from '@public-ui/components';
+import { KolInputCheckbox, KolPagination, KolTableStateless } from '@public-ui/react-v19';
 import type { FC } from 'react';
 import React, { useEffect, useState } from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
-import type { KoliBriSortDirection, SortEventPayload } from '../../../../../components/dist/types/schema';
 import type { ComplexData } from './test-complex-data';
 import { COMPLEX_DATA } from './test-complex-data';
 
-export const TableStatelessAsync: FC = () => {
-	const [sortID, setSortID] = useState<KoliBriSortDirection>('NOS');
-	const [sortName, setSortName] = useState<KoliBriSortDirection>('NOS');
+type SortDirection = NonNullable<KoliBriTableHeaderCell['sortDirection']>;
+type SortKey = 'common_name' | 'id' | 'scientific_name';
+type Sort = { direction: SortDirection; key: SortKey } | null;
 
-	const HEADERS_HORIZONTAL: KoliBriTableHeaders = {
-		horizontal: [
-			[
-				{ label: 'ID', key: 'id', textAlign: 'right', width: 160, sortDirection: sortID },
-				{ label: 'Common name', key: 'common_name', textAlign: 'left', width: 160, sortDirection: sortName },
-			],
-		],
-	};
+const COLUMNS: { key: SortKey; label: string; textAlign: 'left' | 'right' }[] = [
+	{ key: 'id', label: 'ID', textAlign: 'right' },
+	{ key: 'common_name', label: 'Common name', textAlign: 'left' },
+	{ key: 'scientific_name', label: 'Scientific name', textAlign: 'left' },
+];
 
-	const getAsyncData = () => new Promise<{ COMPLEX_DATA: ComplexData[] }>((resolve) => setTimeout(() => resolve({ COMPLEX_DATA }), 500));
-	const loadData = (event?: MouseEvent, sortEvent?: SortEventPayload) => {
-		setLoading(true);
-		getAsyncData().then((result: Awaited<ReturnType<typeof getAsyncData>>) => {
-			setComplexData(result.COMPLEX_DATA.slice(0, 15));
+const NEXT_DIRECTION: Record<SortDirection, SortDirection> = { ASC: 'DESC', DESC: 'NOS', NOS: 'ASC' };
 
-			if (sortEvent?.key === 'id') {
-				if (sortID === 'NOS') {
-					setSortID('ASC');
-					//ID sortiert Name nicht mit (multisort) -> NVDA liest jede sortierung vor
-					//setSortName('NOS');
-				} else {
-					setSortID('NOS');
-				}
-			} else if (sortEvent?.key === 'common_name') {
-				if (sortName === 'NOS') {
-					//Name sortiert ID mit (single sort) -> NVDA liest nicht vor
-					setSortID('NOS');
-					setSortName('ASC');
-				} else {
-					//Name sortiert ID nicht mit -> NVDA liest  vor
-					setSortName('NOS');
-				}
+/** Single sort: the clicked column cycles NOS → ASC → DESC → NOS, every other column is reset to NOS. */
+const getNextSort = (sort: Sort, key: SortKey): Sort => {
+	const direction = NEXT_DIRECTION[sort?.key === key ? sort.direction : 'NOS'];
+	return direction === 'NOS' ? null : { direction, key };
+};
+
+const createHeaders = (sort: Sort): KoliBriTableHeaders => ({
+	horizontal: [
+		COLUMNS.map(({ key, label, textAlign }) => ({
+			key,
+			label,
+			sortDirection: sort?.key === key ? sort.direction : 'NOS',
+			textAlign,
+			width: 160,
+		})),
+	],
+});
+
+/** Simulates a backend that sorts and pages the data. */
+const fetchData = (sort: Sort): Promise<ComplexData[]> =>
+	new Promise((resolve) =>
+		setTimeout(() => {
+			const data = [...COMPLEX_DATA];
+			if (sort) {
+				const factor = sort.direction === 'DESC' ? -1 : 1;
+				data.sort((a, b) => factor * String(a[sort.key]).localeCompare(String(b[sort.key]), undefined, { numeric: true }));
 			}
+			resolve(data.slice(0, 15));
+		}, 500),
+	);
 
+export const TableStatelessAsync: FC = () => {
+	const [complexData, setComplexData] = useState<ComplexData[]>([]);
+	const [loading, setLoading] = useState<boolean>(true);
+	const [showLoading, setShowLoading] = useState<boolean>(true);
+	const [sort, setSort] = useState<Sort>(null);
+	const [sortImmediately, setSortImmediately] = useState<boolean>(true);
+
+	const loadData = (nextSort: Sort) => {
+		if (sortImmediately) {
+			// The sort state changes in its own render, before the loading state changes.
+			setSort(nextSort);
+		}
+		setLoading(true);
+		void fetchData(nextSort).then((data) => {
+			setComplexData(data);
+			if (!sortImmediately) {
+				// The sort state changes in the same render as the data and the loading state.
+				setSort(nextSort);
+			}
 			setLoading(false);
 		});
 	};
 
-	const [complexData, setComplexData] = useState<ComplexData[]>([]);
-	const [loading, setLoading] = useState<boolean>(true);
-
-	useEffect(() => loadData(), []);
+	useEffect(() => loadData(sort), []);
 
 	return (
 		<>
 			<SampleDescription>
 				<p>
-					This sample shows how KolTableStateless can be used async and with KolPagination. Paging and sorting are not functional here, because a backend would
-					offer this in real life.
+					This sample shows how KolTableStateless can be used async and with KolPagination. Sorting is done by a simulated backend, paging is not functional
+					here.
+				</p>
+				<p>
+					The table does not manage a sort state: the application sets the <code>sortDirection</code> of the header cells. Setting it immediately on{' '}
+					<code>onSort</code>, before the data is loaded, lets screen readers announce the new sort state of the focused column header.
 				</p>
 			</SampleDescription>
+
+			<div className="flex flex-col gap-2">
+				<KolInputCheckbox
+					_checked={sortImmediately}
+					_label="Set sort direction immediately (before loading)"
+					_variant="switch"
+					_on={{
+						onChange: (_event, value) => {
+							setSortImmediately(Boolean(value));
+						},
+					}}
+				/>
+				<KolInputCheckbox
+					_checked={showLoading}
+					_label="Show loading indicator"
+					_variant="switch"
+					_on={{
+						onChange: (_event, value) => {
+							setShowLoading(Boolean(value));
+						},
+					}}
+				/>
+			</div>
 
 			<SampleBlock id="async" className="w-full relative">
 				<KolTableStateless
 					_label="Table for demonstration purposes"
-					_loading={loading}
-					_headers={HEADERS_HORIZONTAL}
+					_loading={showLoading && loading}
+					_headers={createHeaders(sort)}
 					_data={complexData}
 					_on={{
-						onSort: (event: MouseEvent, sortEvent: SortEventPayload) => loadData(event, sortEvent),
+						onSort: (_event, payload) => loadData(getNextSort(sort, payload.key as SortKey)),
 					}}
 				/>
 				<KolPagination
@@ -82,7 +129,7 @@ export const TableStatelessAsync: FC = () => {
 					_boundaryCount={2}
 					_pageSize={15}
 					_on={{
-						onChangePage: () => loadData(),
+						onChangePage: () => loadData(sort),
 					}}
 				/>
 			</SampleBlock>
