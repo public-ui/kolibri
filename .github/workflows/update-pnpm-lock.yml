@@ -66,10 +66,15 @@ jobs:
           ref: ${{ needs.validate-branch.outputs.target_branch }}
           persist-credentials: false
 
+      # The target branch may derive from a release branch that pins another pnpm major.
+      - name: Read pnpm major version from engines
+        id: pnpm-version
+        run: echo "major=$(node -p "require('./package.json').engines.pnpm.match(/\\d+/)[0]")" >> "$GITHUB_OUTPUT"
+
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: ${{ steps.pnpm-version.outputs.major }}
           run_install: false
 
       - name: Use Node.js
