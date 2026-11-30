@@ -16,7 +16,7 @@
 		"stylelint-scss": "7.2.0"
 	},
 	"engines": {
-		"pnpm": "^10"
+		"pnpm": "^12"
 	},
 	"private": true,
 	"scripts": {

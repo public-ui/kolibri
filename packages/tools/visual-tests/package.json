@@ -16,7 +16,7 @@
 		"email": "kolibri@itzbund.de"
 	},
 	"engines": {
-		"pnpm": "^10"
+		"pnpm": "^12"
 	},
 	"type": "module",
 	"sideEffects": false,
