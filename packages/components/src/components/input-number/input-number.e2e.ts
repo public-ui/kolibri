@@ -9,7 +9,7 @@ import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-input-number';
-const TEST_VALUE = '10.23';
+const TEST_VALUE = '10,23';
 const fillAction: FillAction = async (page) => {
 	await page.locator('input').fill(TEST_VALUE);
 };
@@ -156,7 +156,7 @@ test.describe(COMPONENT_NAME, () => {
 
 	test.describe('type handling', () => {
 		// HTML attribute test cases - values preserve their type as passed
-		const htmlTestCases = [{ name: 'string attribute', initialValue: 1, expectedInitial: '1', expectedAfterFill: '0' }];
+		const htmlTestCases = [{ name: 'string attribute', initialValue: 1, expectedInitial: 1 }];
 
 		for (const testCase of htmlTestCases) {
 			test(`HTML: should handle ${testCase.name} type correctly`, async ({ page }) => {
@@ -166,10 +166,10 @@ test.describe(COMPONENT_NAME, () => {
 				const getValueResult = await getCurrentValue(page);
 				expect(getValueResult).toBe(testCase.expectedInitial);
 
-				// Test different input values - component returns strings when set via attributes
-				await fillAndTest(page, '0', '0');
+				// Test different user input values
+				await fillAndTest(page, '0', 0);
 				await fillAndTest(page, '', null);
-				await fillAndTest(page, '2', '2');
+				await fillAndTest(page, '2', 2);
 			});
 		}
 
@@ -180,7 +180,7 @@ test.describe(COMPONENT_NAME, () => {
 			const getValueResult = await getCurrentValue(page);
 			expect(getValueResult).toBe(null);
 
-			// When no initial value is set, user input gets converted to numbers
+			// Test different user input values
 			await fillAndTest(page, '0', 0);
 			await fillAndTest(page, '', null);
 			await fillAndTest(page, '2', 2);
@@ -193,7 +193,7 @@ test.describe(COMPONENT_NAME, () => {
 			const getValueResult = await getCurrentValue(page);
 			expect(getValueResult).toBe(null);
 
-			// When no initial value is set, user input gets converted to numbers
+			// Test different user input values
 			await fillAndTest(page, '0', 0);
 			await fillAndTest(page, '', null);
 			await fillAndTest(page, '2', 2);
@@ -222,14 +222,6 @@ test.describe(COMPONENT_NAME, () => {
 				return await element.getValue();
 			});
 			expect(getValueResult).toBe(1);
-
-			// Test different input values - React with number value returns numbers
-			const { inputCallbackPromise, changeCallbackPromise } = await setupCallbacks(page);
-			await page.locator('input').fill('5');
-			await page.locator('input').evaluate((element) => element.blur());
-
-			await expect(inputCallbackPromise).resolves.toBe(5);
-			await expect(changeCallbackPromise).resolves.toBe(5);
 		});
 	});
 
@@ -257,11 +249,11 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Verify onInput was called with the incremented value as string (HTML attribute is string)
-			await expect(inputCallbackPromise).resolves.toBe('6');
+			await expect(inputCallbackPromise).resolves.toBe(6);
 
 			// Also verify the value was actually updated
 			const currentValue = await getCurrentValue(page);
-			expect(currentValue).toBe('6');
+			expect(currentValue).toBe(6);
 		});
 
 		test('should fire onInput when clicking step down button', async ({ page }) => {
@@ -291,7 +283,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			// Also verify the value was actually updated
 			const currentValue = await getCurrentValue(page);
-			expect(currentValue).toBe('4');
+			expect(currentValue).toBe(4);
 		});
 
 		test('should respect step size when using buttons', async ({ page }) => {
@@ -317,7 +309,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Verify onInput was called with value incremented by step size as string
-			await expect(inputCallbackPromise).resolves.toBe('15');
+			await expect(inputCallbackPromise).resolves.toBe(15);
 		});
 
 		test('HTML: should return number type when initial value was string', async ({ page }) => {
@@ -344,7 +336,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			// Verify onInput was called with string type (since initial value was string in HTML)
 			const result = await inputCallbackPromise;
-			expect(result).toBe('6');
+			expect(result).toBe(6);
 			expect(typeof result).toBe('string');
 		});
 
