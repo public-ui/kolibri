@@ -8,7 +8,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  visual-tests-snapshots:
+  # The base and the head branch can pin different toolchains (pnpm, Node.js). Each half runs in a
+  # job of its own, so the post steps of one setup never look for the files of the other.
+  base-snapshots:
     strategy:
       matrix:
         package: ['test-tag-name-transformer', 'theme-default', 'theme-bwst']
@@ -32,9 +34,7 @@ jobs:
             THEME_DIR="${PACKAGE#theme-}"
             PACKAGE_DIR="packages/themes/${THEME_DIR}"
           fi
-          SNAPSHOT_DIR="${PACKAGE_DIR}/snapshots"
-          echo "package_dir=${PACKAGE_DIR}" >> "$GITHUB_OUTPUT"
-          echo "snapshot_dir=${SNAPSHOT_DIR}" >> "$GITHUB_OUTPUT"
+          echo "snapshot_dir=${PACKAGE_DIR}/snapshots" >> "$GITHUB_OUTPUT"
           if [ -d "${PACKAGE_DIR}" ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
@@ -55,22 +55,34 @@ jobs:
         if: steps.package-paths.outputs.exists == 'true'
         run: pnpm --filter=@public-ui/${{ matrix.package }} test-update
 
+      # The artifact always carries `exists`, so the head job can tell a missing package from a
+      # package without snapshots.
       - name: Store base snapshots
-        if: steps.package-paths.outputs.exists == 'true'
+        env:
+          EXISTS: ${{ steps.package-paths.outputs.exists }}
+          SNAPSHOT_DIR: ${{ steps.package-paths.outputs.snapshot_dir }}
         run: |
           set -eo pipefail
-          PACKAGE="${{ matrix.package }}"
-          mkdir -p "/tmp/snapshots/${PACKAGE}"
-          if [[ "${PACKAGE}" == 'test-tag-name-transformer' ]]; then
-            SNAPSHOT_DIR="packages/test-tag-name-transformer/snapshots"
-          else
-            THEME_DIR="${PACKAGE#theme-}"
-            SNAPSHOT_DIR="packages/themes/${THEME_DIR}/snapshots"
-          fi
-          if [ -d "$SNAPSHOT_DIR" ]; then
-            rsync -a "$SNAPSHOT_DIR/" "/tmp/snapshots/${PACKAGE}/"
+          mkdir -p /tmp/base-snapshots/snapshots
+          echo "${EXISTS}" > /tmp/base-snapshots/exists
+          if [ "${EXISTS}" == 'true' ] && [ -d "${SNAPSHOT_DIR}" ]; then
+            rsync -a "${SNAPSHOT_DIR}/" /tmp/base-snapshots/snapshots/
           fi
 
+      - name: Upload base snapshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: base-snapshots-${{ matrix.package }}
+          path: /tmp/base-snapshots
+          if-no-files-found: error
+
+  visual-tests-snapshots:
+    needs: base-snapshots
+    strategy:
+      matrix:
+        package: ['test-tag-name-transformer', 'theme-default', 'theme-bwst']
+    runs-on: ubuntu-24.04
+    steps:
       - name: Checkout head branch
         uses: actions/checkout@v7
         with:
@@ -79,10 +91,22 @@ jobs:
 
       - uses: ./.github/actions/pnpm-setup
 
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps firefox
+
+      - name: Download base snapshots
+        uses: actions/download-artifact@v8
+        with:
+          name: base-snapshots-${{ matrix.package }}
+          path: /tmp/base-snapshots
+
       - name: Restore base snapshots
-        if: steps.package-paths.outputs.exists == 'true'
         run: |
           set -eo pipefail
+          if [ "$(cat /tmp/base-snapshots/exists)" != 'true' ]; then
+            echo "The package does not exist on the base branch; the head snapshots stay in place."
+            exit 0
+          fi
           PACKAGE="${{ matrix.package }}"
           if [[ "${PACKAGE}" == 'test-tag-name-transformer' ]]; then
             SNAPSHOT_DIR="packages/test-tag-name-transformer/snapshots"
@@ -92,9 +116,7 @@ jobs:
           fi
           rm -rf "$SNAPSHOT_DIR"
           mkdir -p "$SNAPSHOT_DIR"
-          if [ -d "/tmp/snapshots/${PACKAGE}" ]; then
-            rsync -a "/tmp/snapshots/${PACKAGE}/" "$SNAPSHOT_DIR/"
-          fi
+          rsync -a /tmp/base-snapshots/snapshots/ "$SNAPSHOT_DIR/"
 
       - name: Build head branch
         run: pnpm --filter @public-ui/sample-react^... build
@@ -106,11 +128,3 @@ jobs:
         if: failure()
         with:
           name: report-base-snapshots-${{ matrix.package }}
-
-      - name: Upload base snapshots
-        if: failure() && steps.package-paths.outputs.exists == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: base-snapshots-${{ matrix.package }}
-          path: /tmp/snapshots/${{ matrix.package }}
-          if-no-files-found: ignore

@@ -45,7 +45,7 @@ jobs:
         uses: pnpm/action-setup@v6
         id: pnpm-install
         with:
-          version: 10
+          version: 12
           run_install: false
 
       - name: Get pnpm store directory
@@ -62,7 +62,7 @@ jobs:
             ${{ runner.os }}-pnpm-store
 
       - name: Install
-        run: pnpm i --no-frozen-lockfile
+        run: pnpm ci
 
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps
