@@ -1,53 +1,58 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "7 changed – 3 of 7 approved, review pending",
-	"computedAt": "2026-11-27T13:04:50.625Z",
+	"state": "success",
+	"description": "7 visual changes approved by BF150, laske185",
+	"computedAt": "2026-11-30T13:04:09.624Z",
 	"pr": 11667,
 	"head": "466931e361fc13e1edd5ab87312878c571c483b8",
 	"digest": "sha256:f2996e16c71561d06cfed4de1dce2fe66d97c0172faede6daf356ecf936b9e9d",
 	"counts": {
 		"changes": 7,
-		"open": 4,
-		"approved": 3,
+		"open": 0,
+		"approved": 7,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
 	"reviewers": [
-		"BF150"
+		"BF150",
+		"laske185"
 	],
 	"items": {
 		"test-tag-name-transformer/table-sticky-cols--sticky-cols": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "laske185"
 		},
 		"theme-bwst/table-sticky-cols--sticky-cols": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "laske185"
 		},
 		"theme-default/table-sticky-cols--sticky-cols": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "laske185"
 		},
 		"theme-desy/table-sticky-cols--sticky-cols": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-ecl/table-sticky-cols--sticky-cols": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/table-sticky-cols--sticky-cols": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-sticky-cols--sticky-cols": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		}
 	}
 }
