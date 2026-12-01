@@ -80,7 +80,7 @@ Hintergrund: `packages/components/docs/ARC42-SKELETON.md#schema-helper-layer`.
 6. **CSS/SCSS** — `packages/components/src/components/<komponente>/style.scss`
    Bestehende Basis-Styles behalten, Selektoren an die neue BEM-Struktur anpassen. `style.scss` bleibt Basis-Styling: nur Layout und Struktur, keine Farben (außer dem Schwarz-/Weiß-Kontrast-Fallback), **kein Dark-/Light-Color-Scheme** (`prefers-color-scheme`, `color-scheme`, `light-dark()`). Farben und Color Schemes gehören in die Theme-Pakete (siehe `docs/BASE_STYLING_VS_THEMING_CONCEPT.md`).
 7. **Tests** — ko-lokalisiert neben `component.tsx`
-   `snapshot.spec.tsx` über `executeSnapshotTests`; `interaction.e2e.ts` nur, wenn Interaktionsverhalten es rechtfertigt.
+   `snapshot.spec.tsx` über `executeSnapshotTests`; `<component>.e2e.ts` nur, wenn Interaktionsverhalten es rechtfertigt.
 
 ## 6. Phase 4 — Legacy-Rückbau
 
@@ -191,7 +191,7 @@ pnpm --filter @public-ui/components build
 - [ ] API nutzt `PropsConfigShape` + `ApiFromConfig`, nur benötigte Abschnitte deklariert
 - [ ] WC ist Orchestrator: erbt `BaseWebComponent<Api>`, keine Controller-/Aspect-Klasse, deklariert `propsConfig` als Feld — die Basis säht die Render-Props daraus beim ersten Zugriff
 - [ ] Prop-Triangle für **jeden** `@Prop()` vollständig (Deklaration, `@Watch`, Anwendung beim Laden)
-- [ ] Watcher wenden die Prop-Factory inline an: `xxxProp.apply(value, (v) => this.setRenderProp('xxx', v))`
+- [ ] Watcher wenden die Prop-Factory über die Basis an: `this.applyProp(xxxProp, value)`
 - [ ] Behavior (falls vorhanden) erbt `BaseBehavior<Api>`, implementiert `BehaviorInterface<Api>`, wird über `this.stateAccess` oder begründet über `BaseWebComponent.stateLess` komponiert — inkl. `componentDidRender`-Sync und `disconnectedCallback`-Teardown
 - [ ] FC ist zustandslos und kapselt seinen Wurzelknoten in `BemRootNodeFC`
 - [ ] Die Render-Funktion nutzt durchgängig die Render-FunctionalComponents (`ButtonFC`, `LinkFC`, …) über Items (Fallstrick 8)

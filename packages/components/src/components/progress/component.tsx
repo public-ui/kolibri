@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { ProgressApi } from '../../internal/functional-components/progress/api';
@@ -37,7 +38,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_label')
 	public watchLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
@@ -48,7 +49,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_max')
 	public watchMax(value?: MaxPropType): void {
-		maxProp.apply(value, (v) => {
+		this.applyProp(maxProp, value, (v) => {
 			this.setRenderProp('max', v);
 			this.watchValue(this.getRawProp('value'));
 		});
@@ -62,7 +63,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_unit')
 	public watchUnit(value?: UnitPropType): void {
-		unitProp.apply(value, (v) => this.setRenderProp('unit', v));
+		this.applyProp(unitProp, value);
 	}
 
 	/**
@@ -91,7 +92,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_variant')
 	public watchVariant(value?: ProgressVariantType): void {
-		variantProgressProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProgressProp, value);
 	}
 
 	/** Runs on every (re)insertion into the DOM, so a moved element keeps announcing its value. */
@@ -100,15 +101,11 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 	}
 
 	public componentWillLoad(): void {
-		labelLangSegmentsProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		maxProp.apply(this._max, (v) => {
-			this.setRenderProp('max', v);
-			this.watchValue(this.getRawProp('value'));
-		});
-		unitProp.apply(this._unit, (v) => this.setRenderProp('unit', v));
+		this.watchLabel(this._label);
+		this.watchMax(this._max);
+		this.watchUnit(this._unit);
 		this.watchValue(this._value);
-		variantProgressProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
-
+		this.watchVariant(this._variant);
 		this.setState('liveValue', this.getRenderProp('value'));
 	}
 
