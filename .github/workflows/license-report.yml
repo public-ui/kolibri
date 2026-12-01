@@ -26,7 +26,7 @@ jobs:
       - uses: pnpm/action-setup@v6
         id: pnpm-install
         with:
-          version: 10
+          version: 12
           run_install: false
       - name: Get pnpm store directory
         id: pnpm-cache
@@ -39,7 +39,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store
       - name: Install
-        run: pnpm i --frozen-lockfile
+        run: pnpm ci
       - name: Generate license report
         run: pnpm license:report
       - name: Format generated markdown

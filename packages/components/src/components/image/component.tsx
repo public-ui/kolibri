@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { ImageApi } from '../../internal/functional-components/image/api';
@@ -21,7 +22,8 @@ import { dispatchDomEvent, KolEvent } from '../../utils/events';
 	shadow: true,
 })
 export class KolImage extends BaseWebComponent<ImageApi> implements WebComponentInterface<ImageApi> {
-	@Element() private readonly host?: HTMLKolImageElement;
+	@Element()
+	private readonly host?: HTMLKolImageElement;
 
 	protected readonly propsConfig: PropsConfigShape = imagePropsConfig;
 
@@ -33,7 +35,7 @@ export class KolImage extends BaseWebComponent<ImageApi> implements WebComponent
 
 	@Watch('_alt')
 	public watchAlt(value?: AltPropType): void {
-		altProp.apply(value, (v) => this.setRenderProp('alt', v));
+		this.applyProp(altProp, value);
 	}
 
 	/**
@@ -44,40 +46,7 @@ export class KolImage extends BaseWebComponent<ImageApi> implements WebComponent
 
 	@Watch('_loading')
 	public watchLoading(value?: LoadingType): void {
-		loadingProp.apply(value, (v) => this.setRenderProp('loading', v));
-	}
-
-	/**
-	 * Defines the image sizes for different screen resolutions, supporting _srcset.
-	 */
-	@Prop()
-	public _sizes?: SizesPropType = undefined;
-
-	@Watch('_sizes')
-	public watchSizes(value?: SizesPropType): void {
-		sizesProp.apply(value, (v) => this.setRenderProp('sizes', v));
-	}
-
-	/**
-	 * Sets the image `src` attribute to the given string.
-	 */
-	@Prop()
-	public _src!: SrcPropType;
-
-	@Watch('_src')
-	public watchSrc(value?: SrcPropType): void {
-		srcProp.apply(value, (v) => this.setRenderProp('src', v));
-	}
-
-	/**
-	 * Sets a list of source URLs with widths of the images.
-	 */
-	@Prop()
-	public _srcset?: SrcsetPropType = undefined;
-
-	@Watch('_srcset')
-	public watchSrcset(value?: SrcsetPropType): void {
-		srcsetProp.apply(value, (v) => this.setRenderProp('srcset', v));
+		this.applyProp(loadingProp, value);
 	}
 
 	/**
@@ -88,16 +57,49 @@ export class KolImage extends BaseWebComponent<ImageApi> implements WebComponent
 
 	@Watch('_on')
 	public watchOn(value?: KoliBriImageEventCallbacks): void {
-		imageCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(imageCallbacksProp, value);
+	}
+
+	/**
+	 * Defines the image sizes for different screen resolutions, supporting _srcset.
+	 */
+	@Prop()
+	public _sizes?: SizesPropType = undefined;
+
+	@Watch('_sizes')
+	public watchSizes(value?: SizesPropType): void {
+		this.applyProp(sizesProp, value);
+	}
+
+	/**
+	 * Sets the image `src` attribute to the given string.
+	 */
+	@Prop()
+	public _src!: SrcPropType;
+
+	@Watch('_src')
+	public watchSrc(value?: SrcPropType): void {
+		this.applyProp(srcProp, value);
+	}
+
+	/**
+	 * Sets a list of source URLs with widths of the images.
+	 */
+	@Prop()
+	public _srcset?: SrcsetPropType = undefined;
+
+	@Watch('_srcset')
+	public watchSrcset(value?: SrcsetPropType): void {
+		this.applyProp(srcsetProp, value);
 	}
 
 	public componentWillLoad(): void {
-		altProp.apply(this._alt, (v) => this.setRenderProp('alt', v));
-		loadingProp.apply(this._loading, (v) => this.setRenderProp('loading', v));
-		imageCallbacksProp.apply(this._on, (v) => this.setRenderProp('on', v));
-		sizesProp.apply(this._sizes, (v) => this.setRenderProp('sizes', v));
-		srcProp.apply(this._src, (v) => this.setRenderProp('src', v));
-		srcsetProp.apply(this._srcset, (v) => this.setRenderProp('srcset', v));
+		this.watchAlt(this._alt);
+		this.watchLoading(this._loading);
+		this.watchOn(this._on);
+		this.watchSizes(this._sizes);
+		this.watchSrc(this._src);
+		this.watchSrcset(this._srcset);
 	}
 
 	private readonly handleError = (event: Event): void => {

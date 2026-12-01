@@ -42,11 +42,14 @@ import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 	shadow: true,
 })
 export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInterface<NavApi> {
-	@Element() protected readonly host?: HTMLKolNavElement;
+	@Element()
+	protected readonly host?: HTMLKolNavElement;
 
-	@State() public compact: boolean = false;
+	@State()
+	public compact: boolean = false;
 
-	@State() public expandedChildren: NavChildren[] = [];
+	@State()
+	public expandedChildren: NavChildren[] = [];
 
 	private readonly navId = createUniqueId('kol-nav');
 
@@ -71,42 +74,46 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 	/**
 	 * Defines if navigation nodes can be collapsed or not. Enabled by default.
 	 */
-	@Prop() public _collapsible?: CollapsiblePropType = true;
+	@Prop()
+	public _collapsible?: CollapsiblePropType = true;
 
 	@Watch('_collapsible')
 	public watchCollapsible(value?: CollapsiblePropType): void {
-		collapsibleProp.apply(value, (v) => this.setRenderProp('collapsible', v));
+		this.applyProp(collapsibleProp, value);
 	}
 
 	/**
 	 * Creates a button below the navigation, that toggles _collapsible.
 	 */
-	@Prop() public _hasCompactButton?: HasCompactButtonPropType = false;
+	@Prop()
+	public _hasCompactButton?: HasCompactButtonPropType = false;
 
 	@Watch('_hasCompactButton')
 	public watchHasCompactButton(value?: HasCompactButtonPropType): void {
-		hasCompactButtonProp.apply(value, (v) => this.setRenderProp('hasCompactButton', v));
+		this.applyProp(hasCompactButtonProp, value);
 	}
 
 	/**
 	 * Shows icons next to the navigation item labels, even when the navigation is not collapsed.
 	 */
-	@Prop() public _hasIconsWhenExpanded?: HasIconsWhenExpandedPropType = false;
+	@Prop()
+	public _hasIconsWhenExpanded?: HasIconsWhenExpandedPropType = false;
 
 	@Watch('_hasIconsWhenExpanded')
 	public watchHasIconsWhenExpanded(value?: HasIconsWhenExpandedPropType): void {
-		hasIconsWhenExpandedProp.apply(value, (v) => this.setRenderProp('hasIconsWhenExpanded', v));
+		this.applyProp(hasIconsWhenExpandedProp, value);
 	}
 
 	/**
 	 * Hides the caption by default and displays the caption text with a tooltip when the
 	 * interactive element is focused or the mouse is over it.
 	 */
-	@Prop() public _hideLabel?: HideLabelPropType = false;
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
 
 	@Watch('_hideLabel')
 	public watchHideLabel(value?: HideLabelPropType): void {
-		hideLabelProp.apply(value, (v) => {
+		this.applyProp(hideLabelProp, value, (v) => {
 			this.compact = v;
 		});
 	}
@@ -114,7 +121,8 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
@@ -124,21 +132,22 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 	/**
 	 * Defines the list of links, buttons or texts to render.
 	 */
-	@Prop() public _links!: Stringified<ButtonOrLinkOrTextWithChildrenProps[]>;
+	@Prop()
+	public _links!: Stringified<ButtonOrLinkOrTextWithChildrenProps[]>;
 
 	/** Every `_links` value resets the expansion to the active entries, also when the value is rejected. */
 	@Watch('_links')
 	public watchLinks(value?: Stringified<ButtonOrLinkOrTextWithChildrenProps[]>): void {
-		navLinksProp.apply(value, (v) => this.setRenderProp('links', v));
+		this.applyProp(navLinksProp, value);
 		devHint(`[KolNav] The navigation structure is not yet validated recursively.`);
 		this.expandedChildren = getInitiallyExpanded(this.getRenderProp('links'));
 	}
 
 	public componentWillLoad(): void {
 		this.watchCollapsible(this._collapsible);
-		this.watchHideLabel(this._hideLabel);
 		this.watchHasCompactButton(this._hasCompactButton);
 		this.watchHasIconsWhenExpanded(this._hasIconsWhenExpanded);
+		this.watchHideLabel(this._hideLabel);
 		this.applyLabel(this._label, true);
 		this.watchLinks(this._links);
 	}
@@ -166,7 +175,7 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 		if (!initial) {
 			removeNavLabel(this.getRenderProp('label'));
 		}
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 		a11yHintLabelingLandmarks(value);
 		addNavLabel(this.getRenderProp('label'));
 	}
