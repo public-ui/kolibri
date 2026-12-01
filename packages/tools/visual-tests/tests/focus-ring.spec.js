@@ -2,10 +2,11 @@ import { expect, test } from '@playwright/test';
 import process from 'process';
 
 /**
- * With the Firefox setting "Override the colors specified by the page: Always" the browser replaces the
- * author outline of a focused native button by its own pale ring. An author outline on a plain element
- * survives and is repainted in the user's foreground color. Each place below draws its focus ring with
- * that in mind and has to keep a ring Firefox paints in the user's foreground color.
+ * The Firefox setting "Override the colors specified by the page: Always" activates forced colors mode.
+ * There the color of an author outline is replaced by a browser-chosen one, while the focus ring of the
+ * forced-colors layer names the system color `CanvasText` and therefore paints in the user's foreground
+ * color. Each place below has to keep such a ring, so that the keyboard focus stays visible with
+ * overridden page colors.
  */
 const PAGE_COLOR_OVERRIDE = {
 	'browser.display.background_color': '#ffffff',
@@ -45,8 +46,8 @@ test.use({
 
 /**
  * Reads the focus rings of a component: the outline of every element in its shadow DOM, the pseudo
- * elements included, that is painted at all. The colors are the computed ones, so an outline Firefox
- * replaced shows the color of its own ring.
+ * elements included, that is painted at all. The colors are the computed ones, so an outline whose
+ * color forced colors replaced shows as the forced color.
  */
 async function readState(page, tag, focus) {
 	return page.evaluate(
