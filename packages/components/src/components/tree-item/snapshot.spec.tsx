@@ -1,4 +1,4 @@
-import { KolTreeItemTag } from '../../core/component-names';
+import { KolTreeItemTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolTreeItem } from './component';
 

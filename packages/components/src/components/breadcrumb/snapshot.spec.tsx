@@ -1,4 +1,4 @@
-import { KolBreadcrumbTag } from '../../core/component-names';
+import { KolBreadcrumbTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolBreadcrumb } from './component';
 

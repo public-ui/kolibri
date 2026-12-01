@@ -1,10 +1,10 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { SelectApi } from '../../internal/functional-components/select/api';
-import { selectPropsConfig } from '../../internal/functional-components/select/api';
-import { BaseSelectWebComponent } from '../../internal/functional-components/select/base-web-component';
+import { BaseSelectWebComponent } from '../../../fc/src/select/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import type { SelectApi } from '../../../internals/src/controller/select/api';
+import { selectPropsConfig } from '../../../internals/src/controller/select/api';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -32,9 +32,9 @@ import type {
 	TooltipAlignPropType,
 	TouchedPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
+} from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { createCtaRef, delegateFocus } from '../../../internals/src/utils/element-interaction';
 
 /**
  * @slot expert - Custom label content, e.g. for rich text or icons. https://public-ui.github.io/docs/concepts/expert-slot

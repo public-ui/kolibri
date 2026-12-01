@@ -23,10 +23,10 @@ import type {
 	ShortKeyPropType,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
-import { createUniqueId } from '../../utils/dev.utils';
-import { delegateClick, delegateFocus } from '../../utils/element-interaction';
+} from '../../../internals/src/schema';
+import { validateAccessAndShortKey } from '../../../internals/src/schema/validators/access-and-short-key';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 import { BaseLinkWebComponent } from '../link/base';
 
 /**

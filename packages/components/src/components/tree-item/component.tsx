@@ -1,20 +1,20 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, transformTag, Watch } from '@stencil/core';
 
-import { KolTreeTag } from '../../core/component-names';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import type { TreeItemApi } from '../../internal/functional-components/tree-item/api';
-import { treeItemPropsConfig } from '../../internal/functional-components/tree-item/api';
-import { TreeItemFC } from '../../internal/functional-components/tree-item/component';
-import { invalidateOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
-import { activeProp, ariaCurrentValueProp, hrefProp, labelLangSegmentsProp, openProp } from '../../internal/props';
-import type { HrefPropType, KolFocusOptions, LabelLangSegmentsPropType, OpenPropType } from '../../schema';
-import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, directFocus } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { TreeItemFC } from '../../../fc/src/tree-item/component';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
+import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import type { TreeItemApi } from '../../../internals/src/controller/tree-item/api';
+import { treeItemPropsConfig } from '../../../internals/src/controller/tree-item/api';
+import { KolTreeTag } from '../../../internals/src/core/component-names';
+import { activeProp, ariaCurrentValueProp, hrefProp, labelLangSegmentsProp, openProp } from '../../../internals/src/props/index';
+import type { HrefPropType, KolFocusOptions, LabelLangSegmentsPropType, OpenPropType } from '../../../internals/src/schema/index';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { createCtaRef, directFocus } from '../../../internals/src/utils/element-interaction';
+import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
+import { invalidateOpenItemsCache } from '../tree/open-items-cache';
 
 /**
  * @slot - Further Children as TreeItem Components

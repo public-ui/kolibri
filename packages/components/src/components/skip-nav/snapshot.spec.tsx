@@ -1,4 +1,4 @@
-import { KolSkipNavTag } from '../../core/component-names';
+import { KolSkipNavTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolSkipNav } from './component';
 

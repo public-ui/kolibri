@@ -21,6 +21,7 @@ const EXCLUDED = ['toaster/shadow.tsx', 'tooltip/component.tsx'];
 
 const COMPONENTS = path.join(__dirname);
 const SRC = path.join(COMPONENTS, '..');
+const SCAN_ROOTS = [SRC, path.join(SRC, '../fc/src'), path.join(SRC, '../internals/src')];
 
 const sourceFiles = (dir: string): string[] =>
 	fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -30,14 +31,18 @@ const sourceFiles = (dir: string): string[] =>
 	});
 
 /** Every class declaration under `src` by name, to resolve the base classes of a component. */
-const CLASSES = new Map<string, ts.ClassDeclaration>(
-	sourceFiles(SRC).flatMap((file) => {
-		const text = fs.readFileSync(file, 'utf8');
-		if (!/\bclass\b/.test(text)) return [];
-		const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-		return source.statements.filter(ts.isClassDeclaration).flatMap((cls) => (cls.name ? [[cls.name.text, cls] as const] : []));
-	}),
-);
+const CLASSES = new Map<string, ts.ClassDeclaration[]>();
+for (const entry of SCAN_ROOTS.flatMap((root) => sourceFiles(root))) {
+	const text = fs.readFileSync(entry, 'utf8');
+	if (!/\bclass\b/.test(text)) continue;
+	const source = ts.createSourceFile(entry, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+	for (const cls of source.statements.filter(ts.isClassDeclaration)) {
+		if (!cls.name) continue;
+		const list = CLASSES.get(cls.name.text) ?? [];
+		list.push(cls);
+		CLASSES.set(cls.name.text, list);
+	}
+}
 
 const componentFiles = (): string[] =>
 	fs
@@ -64,12 +69,16 @@ const isFcElement = (node: ts.Node | undefined): boolean =>
 	node !== undefined && (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) && tagName(node).endsWith('FC');
 
 /** The method `name` of the class or, if it does not declare it, of the nearest base class that does. */
-const findMethod = (cls: ts.ClassDeclaration | undefined, name: string): ts.MethodDeclaration | undefined => {
-	if (!cls) return undefined;
-	const own = cls.members.find((member): member is ts.MethodDeclaration => ts.isMethodDeclaration(member) && member.name.getText() === name);
+const findMethod = (classes: ts.ClassDeclaration[] | undefined, name: string): ts.MethodDeclaration | undefined => {
+	const own = (classes ?? [])
+		.map((cls) => cls.members.find((member): member is ts.MethodDeclaration => ts.isMethodDeclaration(member) && member.name.getText() === name))
+		.find(Boolean);
 	if (own) return own;
-	const base = cls.heritageClauses?.find((clause) => clause.token === ts.SyntaxKind.ExtendsKeyword)?.types[0]?.expression.getText();
-	return base ? findMethod(CLASSES.get(base), name) : undefined;
+	const bases = (classes ?? [])
+		.map((cls) => cls.heritageClauses?.find((clause) => clause.token === ts.SyntaxKind.ExtendsKeyword)?.types[0]?.expression.getText())
+		.filter((base): base is string => base !== undefined);
+	const declarations = [...new Set(bases)].map((base) => CLASSES.get(base)).find((declarations) => declarations !== undefined);
+	return declarations ? findMethod(declarations, name) : undefined;
 };
 
 const isFcChild = (cls: ts.ClassDeclaration, child: ts.JsxChild): boolean => {
@@ -77,7 +86,7 @@ const isFcChild = (cls: ts.ClassDeclaration, child: ts.JsxChild): boolean => {
 	if (ts.isJsxExpression(child) && child.expression && ts.isCallExpression(child.expression)) {
 		const callee = child.expression.expression;
 		if (ts.isPropertyAccessExpression(callee) && callee.expression.kind === ts.SyntaxKind.ThisKeyword) {
-			const helper = findMethod(cls, callee.name.text);
+			const helper = findMethod([cls], callee.name.text);
 			return helper !== undefined && isFcElement(lastReturn(helper));
 		}
 	}

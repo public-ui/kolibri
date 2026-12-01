@@ -1,4 +1,4 @@
-import { KolComboboxTag } from '../../core/component-names';
+import { KolComboboxTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests } from '../../utils/testing';
 import { KolCombobox } from './component';
 

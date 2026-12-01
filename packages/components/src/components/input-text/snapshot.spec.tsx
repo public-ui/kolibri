@@ -1,4 +1,4 @@
-import { KolInputTextTag } from '../../core/component-names';
+import { KolInputTextTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputText } from './component';
 

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
+import { validateAriaLabelledby } from '../../../internals/src/schema/props/aria-labelledby';
+import { Log } from '../../../internals/src/schema/utils/dev.utils';
 import { getLoggedMessages } from '../../utils/testing/logged-messages';
-import { Log } from '../utils/dev.utils';
-import { validateAriaLabelledby } from './aria-labelledby';
 
 let hostCount = 0;
 

@@ -1,11 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Method, State } from '@stencil/core';
 
-import { KolToastItemFc } from '../../functional-components';
-import { translate } from '../../i18n';
-import type { Toast, ToasterAPI, ToasterStates, ToastRenderFunction, ToastState } from '../../schema';
-import { Log } from '../../schema';
-import { createUniqueId } from '../../utils/dev.utils';
+import { KolToastItemFc } from '../../../fc/src/app';
+import { translate } from '../../../internals/src/i18n';
+import type { Toast, ToasterAPI, ToasterStates, ToastRenderFunction, ToastState } from '../../../internals/src/schema';
+import { Log } from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 
 const TRANSITION_TIMEOUT = 300;
 

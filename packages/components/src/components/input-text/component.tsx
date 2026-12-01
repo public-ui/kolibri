@@ -1,17 +1,17 @@
 import type { JSX, VNode } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { translate } from '../../i18n';
-import { ButtonFC } from '../../internal/functional-components/button/component';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { InputFC } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputTextApi } from '../../internal/functional-components/input-text/api';
-import { inputTextPropsConfig } from '../../internal/functional-components/input-text/api';
-import { BaseTextInputWebComponent } from '../../internal/functional-components/text-input/base-web-component';
-import { inputTextTypeProp, spellCheckProp, suggestionsProp } from '../../internal/props';
+import { ButtonFC } from '../../../fc/src/button/component';
+import { FormFieldFC } from '../../../fc/src/form-field/component';
+import { InputFC } from '../../../fc/src/form-field/input';
+import { InputContainerFC } from '../../../fc/src/form-field/input-container';
+import { BaseTextInputWebComponent } from '../../../fc/src/text-input/base-web-component';
+import { createButtonItem } from '../../../internals/src/controller/button/item';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import type { InputTextApi } from '../../../internals/src/controller/input-text/api';
+import { inputTextPropsConfig } from '../../../internals/src/controller/input-text/api';
+import { translate } from '../../../internals/src/i18n';
+import { inputTextTypeProp, spellCheckProp, suggestionsProp } from '../../../internals/src/props';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -47,12 +47,12 @@ import type {
 	TooltipAlignPropType,
 	TouchedPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { bem } from '../../schema/bem-registry';
-import clsx from '../../utils/clsx';
-import { createUniqueId } from '../../utils/dev.utils';
-import { delegateClick, delegateFocus } from '../../utils/element-interaction';
-import { createEventWithTarget, KolEvent } from '../../utils/events';
+} from '../../../internals/src/schema';
+import { bem } from '../../../internals/src/schema/bem-registry';
+import clsx from '../../../internals/src/utils/clsx';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
+import { createEventWithTarget, KolEvent } from '../../../internals/src/utils/events';
 
 const textBem = bem.forBlock('kol-input-text');
 

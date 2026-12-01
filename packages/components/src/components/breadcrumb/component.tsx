@@ -2,19 +2,19 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { BreadcrumbApi } from '../../internal/functional-components/breadcrumb/api';
-import { breadcrumbPropsConfig } from '../../internal/functional-components/breadcrumb/api';
-import { BreadcrumbFC } from '../../internal/functional-components/breadcrumb/component';
-import type { BreadcrumbLinkItem } from '../../internal/functional-components/breadcrumb/link-item';
-import { createBreadcrumbLinkItem } from '../../internal/functional-components/breadcrumb/link-item';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import { breadcrumbLinksProp, labelProp } from '../../internal/props';
-import type { BreadcrumbLinkProps, LabelPropType, Stringified } from '../../schema';
-import { a11yHintLabelingLandmarks } from '../../schema';
-import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
+import { BreadcrumbFC } from '../../../fc/src/breadcrumb/component';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
+import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
+import type { BreadcrumbApi } from '../../../internals/src/controller/breadcrumb/api';
+import { breadcrumbPropsConfig } from '../../../internals/src/controller/breadcrumb/api';
+import type { BreadcrumbLinkItem } from '../../../internals/src/controller/breadcrumb/link-item';
+import { createBreadcrumbLinkItem } from '../../../internals/src/controller/breadcrumb/link-item';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import { breadcrumbLinksProp, labelProp } from '../../../internals/src/props';
+import type { BreadcrumbLinkProps, LabelPropType, Stringified } from '../../../internals/src/schema';
+import { a11yHintLabelingLandmarks } from '../../../internals/src/schema';
+import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique-nav-labels';
 
 /**
  * The **Breadcrumb** component can be used to display the path to the current position of a web page within a hierarchical structure.

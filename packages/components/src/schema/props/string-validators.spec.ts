@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { containsOnlyNumbers, hasEnoughReadableChars } from './label';
+import { containsOnlyNumbers, hasEnoughReadableChars } from '../../../internals/src/schema/props/label';
 
 describe('string prop helpers', () => {
 	describe('hasEnoughReadableChars', () => {

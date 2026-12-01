@@ -1,4 +1,4 @@
-import { KolVersionTag } from '../../core/component-names';
+import { KolVersionTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolVersion } from './component';
 

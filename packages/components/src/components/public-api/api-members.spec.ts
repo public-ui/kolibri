@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { extractApiTypeMembers } from './contract';
 
-const functionalComponentsDir = path.join(__dirname, '..', '..', 'internal', 'functional-components');
+const functionalComponentsDir = path.join(__dirname, '..', '..', '..', 'internals', 'src', 'controller');
 
 /**
  * Pins the members of every `*Api` type (the `ApiFromConfig` extras: callbacks, methods, refs,

@@ -1,4 +1,4 @@
-import { KolInputCheckboxTag } from '../../core/component-names';
+import { KolInputCheckboxTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputCheckbox } from './component';
 

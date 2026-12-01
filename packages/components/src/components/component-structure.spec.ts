@@ -31,6 +31,7 @@ const GROUPS = ['static', 'element', 'state', 'field', 'constructor', 'prop', 'e
 type Group = (typeof GROUPS)[number] | 'watch';
 
 const SRC = path.join(__dirname, '..');
+const SCAN_ROOTS = [SRC, path.join(SRC, '../fc/src'), path.join(SRC, '../internals/src')];
 
 const findSourceFiles = (dir: string): string[] =>
 	fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -234,7 +235,7 @@ const checkClass = (cls: ts.ClassDeclaration): string[] => {
 type SourceInfo = { file: string; text: string; source: ts.SourceFile };
 
 /** Every source file under `src` that declares a class, read and parsed once. */
-const SOURCES: SourceInfo[] = findSourceFiles(SRC).flatMap((file) => {
+const SOURCES: SourceInfo[] = SCAN_ROOTS.flatMap((root) => findSourceFiles(root)).flatMap((file) => {
 	const text = fs.readFileSync(file, 'utf8');
 	return /\bclass\b/.test(text) ? [{ file, text, source: ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) }] : [];
 });
@@ -432,9 +433,9 @@ describe('Prop order along the chain', () => {
 
 	it('lists the prop definitions of every props config in alphabetical order', () => {
 		const problems = fs
-			.readdirSync(path.join(SRC, 'internal', 'functional-components'), { withFileTypes: true })
+			.readdirSync(path.join(SRC, '..', 'internals', 'src', 'controller'), { withFileTypes: true })
 			.filter((entry) => entry.isDirectory())
-			.map((entry) => path.join(SRC, 'internal', 'functional-components', entry.name, 'api.tsx'))
+			.map((entry) => path.join(SRC, '..', 'internals', 'src', 'controller', entry.name, 'api.tsx'))
 			.filter((file) => fs.existsSync(file))
 			.flatMap((file) => {
 				const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -503,24 +504,29 @@ describe('Item files', () => {
 	 * and imported from outside its own component; an item that only one embedding component needs is
 	 * `<component>/<what it renders>-item.ts(x)` with the factory `create<Component><What>Item`.
 	 */
-	const FC_DIR = path.join(SRC, 'internal', 'functional-components');
+	const ITEM_DIRS = [path.join(SRC, '..', 'fc', 'src'), path.join(SRC, '..', 'internals', 'src', 'controller')];
 	const sourceFiles = (dir: string): string[] =>
 		fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 			const full = path.join(dir, entry.name);
 			if (entry.isDirectory()) return sourceFiles(full);
 			return /\.tsx?$/.test(entry.name) && !/\.(spec|e2e)\.tsx?$/.test(entry.name) && !entry.name.endsWith('.d.ts') ? [full] : [];
 		});
-	const allFiles = sourceFiles(SRC).map((file) => ({ file, text: fs.readFileSync(file, 'utf8') }));
+	const allFiles = ITEM_DIRS.flatMap((dir) => sourceFiles(dir)).map((file) => ({ file, text: fs.readFileSync(file, 'utf8') }));
+	const allSrcFiles = sourceFiles(path.join(SRC, 'components')).map((file) => ({ file, text: fs.readFileSync(file, 'utf8') }));
 	const pascal = (kebab: string): string => kebab.replace(/(^|-)([a-z0-9])/g, (_match, _dash: string, char: string) => char.toUpperCase());
 	const problems = allFiles
-		.filter(({ file, text }) => file.startsWith(FC_DIR) && /export (const|function) create\w+Item\b/.test(text))
+		.filter(({ file, text }) => ITEM_DIRS.some((dir) => file.startsWith(dir + path.sep)) && /export (const|function) create\w+Item\b/.test(text))
 		.flatMap(({ file, text }) => {
 			const folder = path.basename(path.dirname(file));
 			const name = path.basename(file).replace(/\.tsx?$/, '');
 			const relative = path.relative(SRC, file);
 			if (name === 'item') {
-				const ownDirs = [path.join(SRC, 'components', folder), path.join(FC_DIR, folder)];
-				const importer = allFiles.find(
+				const ownDirs = [
+					path.join(SRC, 'components', folder),
+					path.join(SRC, '..', 'fc', 'src', folder),
+					path.join(SRC, '..', 'internals', 'src', 'controller', folder),
+				];
+				const importer = [...allFiles, ...allSrcFiles].find(
 					({ file: other, text: otherText }) =>
 						!ownDirs.some((dir) => other.startsWith(dir + path.sep)) && new RegExp(`['"][^'"]*/${folder}/item['"]`).test(otherText),
 				);

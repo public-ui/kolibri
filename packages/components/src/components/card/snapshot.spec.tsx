@@ -1,4 +1,4 @@
-import { KolCardTag } from '../../core/component-names';
+import { KolCardTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolCard } from './component';
 

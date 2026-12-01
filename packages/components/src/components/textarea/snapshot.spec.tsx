@@ -1,4 +1,4 @@
-import { KolTextareaTag } from '../../core/component-names';
+import { KolTextareaTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolTextarea } from './component';
 

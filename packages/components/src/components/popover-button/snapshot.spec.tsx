@@ -1,4 +1,4 @@
-import { KolPopoverButtonTag } from '../../core/component-names';
+import { KolPopoverButtonTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolPopoverButton } from './component';
 

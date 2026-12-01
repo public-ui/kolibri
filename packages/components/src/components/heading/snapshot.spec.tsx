@@ -1,4 +1,4 @@
-import { KolHeadingTag } from '../../core/component-names';
+import { KolHeadingTag } from '../../../internals/src/core/component-names';
 import { type ElementProps, executeSnapshotTests } from '../../utils/testing';
 import { KolHeading } from './component';
 

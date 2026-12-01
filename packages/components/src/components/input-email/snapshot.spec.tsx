@@ -1,4 +1,4 @@
-import { KolInputEmailTag } from '../../core/component-names';
+import { KolInputEmailTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputEmail } from './component';
 

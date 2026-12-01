@@ -1,5 +1,4 @@
 import type { E2EPage } from '@stencil/playwright';
-
 const setContentWithRetry = async (page: Pick<E2EPage, 'setContent' | 'waitForTimeout'>, html: string) => {
 	try {
 		await page.setContent(html);

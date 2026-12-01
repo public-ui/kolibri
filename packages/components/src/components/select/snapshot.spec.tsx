@@ -1,4 +1,4 @@
-import { KolSelectTag } from '../../core/component-names';
+import { KolSelectTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests } from '../../utils/testing';
 import { KolSelect } from './component';
 

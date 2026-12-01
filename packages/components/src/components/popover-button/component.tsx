@@ -1,11 +1,12 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PopoverButtonWebComponentInterface } from '../../internal/functional-components/popover-button/api';
-import { PopoverButtonFC } from '../../internal/functional-components/popover-button/component';
-import { PopoverBehavior } from '../../internal/functional-components/popover/behavior';
-import { popoverAlignProp } from '../../internal/props';
+import { PopoverButtonFC } from '../../../fc/src/popover-button/component';
+import { BaseButtonWebComponent } from '../../../internals/src/components/button/base';
+import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
+import type { PopoverButtonWebComponentInterface } from '../../../internals/src/controller/popover-button/api';
+import { PopoverBehavior } from '../../../internals/src/controller/popover/behavior';
+import { popoverAlignProp } from '../../../internals/src/props';
 import type {
 	AccessKeyPropType,
 	AriaDescriptionPropType,
@@ -27,10 +28,9 @@ import type {
 	TabIndexPropType,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { createUniqueId } from '../../utils/dev.utils';
-import { delegateClick, delegateFocus } from '../../utils/element-interaction';
-import { BaseButtonWebComponent } from '../button/base';
+} from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 
 /**
  * A button that toggles the visibility of a popover overlay containing arbitrary content.

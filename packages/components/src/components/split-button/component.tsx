@@ -1,11 +1,12 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { translate } from '../../i18n';
-import type { SplitButtonWebComponentInterface } from '../../internal/functional-components/button/api';
-import type { PopoverButtonItem } from '../../internal/functional-components/popover-button/item';
-import { createPopoverButtonItem } from '../../internal/functional-components/popover-button/item';
-import { SplitButtonFC } from '../../internal/functional-components/split-button/component';
+import type { PopoverButtonItem } from '../../../fc/src/popover-button/item';
+import { createPopoverButtonItem } from '../../../fc/src/popover-button/item';
+import { SplitButtonFC } from '../../../fc/src/split-button/component';
+import { BaseButtonWebComponent } from '../../../internals/src/components/button/base';
+import type { SplitButtonWebComponentInterface } from '../../../internals/src/controller/button/api';
+import { translate } from '../../../internals/src/i18n';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -29,11 +30,10 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import clsx from '../../utils/clsx';
-import { createUniqueId } from '../../utils/dev.utils';
-import { delegateClick, delegateFocus } from '../../utils/element-interaction';
-import { BaseButtonWebComponent } from '../button/base';
+} from '../../../internals/src/schema';
+import clsx from '../../../internals/src/utils/clsx';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 
 /**
  * The **SplitButton** component can be used to display a two-part button. The primary button is typically used for

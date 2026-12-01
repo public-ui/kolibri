@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { getLoggedMessages } from '../../utils/testing/logged-messages';
-import { Log, setExperimentalMode } from './dev.utils';
+import { Log, setExperimentalMode } from '../../../internals/src/schema/utils/dev.utils';
 import {
 	KoliBriDevHelper,
 	koliBriQuerySelector,
@@ -12,7 +11,8 @@ import {
 	parseJson,
 	setEventTarget,
 	stringifyJson,
-} from './prop.validators';
+} from '../../../internals/src/schema/utils/prop.validators';
+import { getLoggedMessages } from '../../utils/testing/logged-messages';
 
 type DebugSpy = jest.SpiedFunction<typeof Log.debug>;
 

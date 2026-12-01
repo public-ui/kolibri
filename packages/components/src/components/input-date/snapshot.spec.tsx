@@ -1,4 +1,4 @@
-import { KolInputDateTag } from '../../core/component-names';
+import { KolInputDateTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputDate } from './component';
 

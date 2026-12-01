@@ -1,4 +1,4 @@
-import { KolBadgeTag } from '../../core/component-names';
+import { KolBadgeTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolBadge } from './component';
 

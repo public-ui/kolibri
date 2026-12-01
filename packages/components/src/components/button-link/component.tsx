@@ -1,7 +1,9 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import type { ButtonLinkWebComponentInterface } from '../../internal/functional-components/button/api';
+import type { ButtonLinkWebComponentInterface } from '../../../internals/src/controller/button/api';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -26,8 +28,6 @@ import type {
 	TooltipAlignPropType,
 	VariantClassNamePropType,
 } from '../../schema';
-import { createUniqueId } from '../../utils/dev.utils';
-import { delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { BaseButtonWebComponent } from '../button/base';
 
 /**

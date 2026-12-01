@@ -1,5 +1,5 @@
-import { KolDrawerTag } from '../../core/component-names';
-import type { AlignPropType } from '../../schema';
+import { KolDrawerTag } from '../../../internals/src/core/component-names';
+import type { AlignPropType } from '../../../internals/src/schema';
 import { type ElementProps, executeSnapshotTests } from '../../utils/testing';
 import { KolDrawer } from './component';
 

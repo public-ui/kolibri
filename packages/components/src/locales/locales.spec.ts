@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import locale_de from './de';
-import locale_en from './en';
+import locale_de from '../../internals/src/locales/de';
+import locale_en from '../../internals/src/locales/en';
 
 describe.each([
 	['de', locale_de],

@@ -1,4 +1,4 @@
-import { KolQuoteTag } from '../../core/component-names';
+import { KolQuoteTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolQuote } from './component';
 

@@ -8,6 +8,7 @@ import * as ts from 'typescript';
  * own. `prettier-plugin-organize-imports` sorts within a group and keeps the blank lines.
  */
 const SRC = __dirname;
+const SCAN_ROOTS = [SRC, path.join(SRC, '../fc/src'), path.join(SRC, '../internals/src')];
 
 const sourceFiles = (dir: string): string[] =>
 	fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -40,7 +41,7 @@ const importGroupProblems = (file: string): string[] => {
 };
 
 describe('Import groups', () => {
-	const files = sourceFiles(SRC);
+	const files = SCAN_ROOTS.flatMap((root) => sourceFiles(root));
 
 	it('finds the source files', () => {
 		expect(files.length).toBeGreaterThan(500);

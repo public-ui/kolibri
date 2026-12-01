@@ -1,17 +1,18 @@
 import type { JSX, VNode } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import type { DateValueType } from '../../internal/functional-components/form-field/date-value';
-import { getDateValueType, remapDateValue } from '../../internal/functional-components/form-field/date-value';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputDateApi } from '../../internal/functional-components/input-date/api';
-import { inputDatePropsConfig } from '../../internal/functional-components/input-date/api';
+import { getInputAdornments } from '../../../fc/src/form-field/adornments';
+import { BaseFormFieldWebComponent } from '../../../fc/src/form-field/base-web-component';
+import { FormFieldFC } from '../../../fc/src/form-field/component';
+import { InputFC, type InputFCProps } from '../../../fc/src/form-field/input';
+import { InputContainerFC } from '../../../fc/src/form-field/input-container';
+import { SuggestionsFC } from '../../../fc/src/form-field/suggestions';
+import { submitFormOnEnter } from '../../../internals/src/components/form/controller';
+import type { DateValueType } from '../../../internals/src/controller/form-field/date-value';
+import { getDateValueType, remapDateValue } from '../../../internals/src/controller/form-field/date-value';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import type { InputDateApi } from '../../../internals/src/controller/input-date/api';
+import { inputDatePropsConfig } from '../../../internals/src/controller/input-date/api';
 import {
 	accessKeyProp,
 	autoCompleteProp,
@@ -27,7 +28,7 @@ import {
 	stepProp,
 	suggestionsProp,
 	variantProp,
-} from '../../internal/props';
+} from '../../../internals/src/props';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -59,14 +60,13 @@ import type {
 	TooltipAlignPropType,
 	TouchedPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { deprecatedHint } from '../../schema';
-import { bem } from '../../schema/bem-registry';
-import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
-import clsx from '../../utils/clsx';
-import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
-import { submitFormOnEnter } from '../form/controller';
+} from '../../../internals/src/schema';
+import { deprecatedHint } from '../../../internals/src/schema';
+import { bem } from '../../../internals/src/schema/bem-registry';
+import { validateAccessAndShortKey } from '../../../internals/src/schema/validators/access-and-short-key';
+import clsx from '../../../internals/src/utils/clsx';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
+import { createCtaRef, delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 
 const dateBem = bem.forBlock('kol-input-date');
 

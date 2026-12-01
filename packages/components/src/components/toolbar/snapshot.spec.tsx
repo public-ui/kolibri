@@ -1,5 +1,5 @@
-import { KolToolbarTag } from '../../core/component-names';
-import type { ToolbarItemsPropType } from '../../schema';
+import { KolToolbarTag } from '../../../internals/src/core/component-names';
+import type { ToolbarItemsPropType } from '../../../internals/src/schema';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolToolbar } from './component';
 

@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
-
 const testInputCharacterLimit = (componentName: string) => {
 	test.describe('character limit', () => {
 		test.describe('With _has-counter', () => {

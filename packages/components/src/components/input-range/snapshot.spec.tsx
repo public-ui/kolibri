@@ -1,4 +1,4 @@
-import { KolInputRangeTag } from '../../core/component-names';
+import { KolInputRangeTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputRange } from './component';
 

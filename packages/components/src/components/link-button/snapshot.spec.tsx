@@ -1,4 +1,4 @@
-import { KolLinkButtonTag } from '../../core/component-names';
+import { KolLinkButtonTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolLinkButton } from './component';
 

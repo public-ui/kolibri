@@ -1,4 +1,4 @@
-import { KolInputPasswordTag } from '../../core/component-names';
+import { KolInputPasswordTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests, executeSnapshotTests } from '../../utils/testing';
 import { KolInputPassword } from './component';
 

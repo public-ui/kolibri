@@ -1,21 +1,21 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import type { ToolbarApi } from '../../internal/functional-components/toolbar/api';
-import { toolbarPropsConfig } from '../../internal/functional-components/toolbar/api';
-import { ToolbarFC } from '../../internal/functional-components/toolbar/component';
-import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../internal/functional-components/toolbar/entry-item';
-import { createToolbarEntryItem } from '../../internal/functional-components/toolbar/entry-item';
-import { labelProp, orientationProp, toolbarItemsProp } from '../../internal/props';
-import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, ToolbarItemsPropType } from '../../schema';
-import { KeyboardKey } from '../../schema/enums';
-import type { OrientationPropType } from '../../schema/props';
-import { delegateClick, setClick } from '../../utils/element-click';
-import { delegateFocus, setFocus } from '../../utils/element-focus';
+import { ToolbarFC } from '../../../fc/src/toolbar/component';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
+import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
+import type { ToolbarApi } from '../../../internals/src/controller/toolbar/api';
+import { toolbarPropsConfig } from '../../../internals/src/controller/toolbar/api';
+import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../../internals/src/controller/toolbar/entry-item';
+import { createToolbarEntryItem } from '../../../internals/src/controller/toolbar/entry-item';
+import { labelProp, orientationProp, toolbarItemsProp } from '../../../internals/src/props';
+import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, ToolbarItemsPropType } from '../../../internals/src/schema';
+import { KeyboardKey } from '../../../internals/src/schema/enums';
+import type { OrientationPropType } from '../../../internals/src/schema/props';
+import { delegateClick, setClick } from '../../../internals/src/utils/element-click';
+import { delegateFocus, setFocus } from '../../../internals/src/utils/element-focus';
 
 const ARROW_KEYS: KeyboardKey[] = [KeyboardKey.ArrowUp, KeyboardKey.ArrowDown, KeyboardKey.ArrowRight, KeyboardKey.ArrowLeft];
 

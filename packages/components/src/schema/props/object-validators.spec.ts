@@ -1,9 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { isIcon, mapIconProp2State } from './icons';
-import type { MsgPropType } from './msg';
-import { checkHasMsg, getMsgType, isMsgDefinedAndInputTouched, normalizeMsg } from './msg';
-import { classNameFromVariant } from './variant-class-name';
+import { isIcon, mapIconProp2State } from '../../../internals/src/schema/props/icons';
+import type { MsgPropType } from '../../../internals/src/schema/props/msg';
+import { checkHasMsg, getMsgType, isMsgDefinedAndInputTouched, normalizeMsg } from '../../../internals/src/schema/props/msg';
+import { classNameFromVariant } from '../../../internals/src/schema/props/variant-class-name';
 
 describe('object prop helpers', () => {
 	describe('isIcon', () => {

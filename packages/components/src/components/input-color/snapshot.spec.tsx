@@ -1,4 +1,4 @@
-import { KolInputColorTag } from '../../core/component-names';
+import { KolInputColorTag } from '../../../internals/src/core/component-names';
 import { executeInputSnapshotTests } from '../../utils/testing';
 import { KolInputColor } from './component';
 

@@ -1,4 +1,4 @@
-import { KolTabsTag } from '../../core/component-names';
+import { KolTabsTag } from '../../../internals/src/core/component-names';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolTabs } from './component';
 

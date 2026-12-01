@@ -1,23 +1,23 @@
 import type { JSX } from '@stencil/core';
 import { forceUpdate, h } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ButtonItem, ButtonItemFcProps, ButtonItemRootAttributes } from '../../internal/functional-components/button/item';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
-import { createItemPool } from '../../internal/functional-components/item-pool';
-import type { LinkFCProps } from '../../internal/functional-components/link/component';
-import type { LinkItem } from '../../internal/functional-components/link/item';
-import { createLinkItem } from '../../internal/functional-components/link/item';
-import type { EmbeddedLinkProps } from '../../internal/functional-components/link/resolve-props';
-import type { TableStatelessApi } from '../../internal/functional-components/table-stateless/api';
-import { tableStatelessPropsConfig } from '../../internal/functional-components/table-stateless/api';
-import { TABLE_CAPTION_ID, TableStatelessFC } from '../../internal/functional-components/table-stateless/component';
-import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
-import { createTableStatelessSelectionTooltipItem } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
-import { createTableSettings } from '../../internal/functional-components/table-stateless/settings';
-import { getNumberOfCols, getPrimaryHeaders } from '../../internal/functional-components/table-stateless/table-model';
-import type { TableHeaders } from '../../internal/props';
+import type { LinkFCProps } from '../../../fc/src/link/component';
+import type { LinkItem } from '../../../fc/src/link/item';
+import { createLinkItem } from '../../../fc/src/link/item';
+import { TABLE_CAPTION_ID, TableStatelessFC } from '../../../fc/src/table-stateless/component';
+import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../../fc/src/table-stateless/selection-tooltip-item';
+import { createTableStatelessSelectionTooltipItem } from '../../../fc/src/table-stateless/selection-tooltip-item';
+import { createTableSettings } from '../../../fc/src/table-stateless/settings';
+import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
+import type { ButtonItem, ButtonItemFcProps, ButtonItemRootAttributes } from '../../../internals/src/controller/button/item';
+import { createButtonItem } from '../../../internals/src/controller/button/item';
+import type { PropsConfigShape } from '../../../internals/src/controller/generic-types';
+import { createItemPool } from '../../../internals/src/controller/item-pool';
+import type { EmbeddedLinkProps } from '../../../internals/src/controller/link/resolve-props';
+import type { TableStatelessApi } from '../../../internals/src/controller/table-stateless/api';
+import { tableStatelessPropsConfig } from '../../../internals/src/controller/table-stateless/api';
+import { getNumberOfCols, getPrimaryHeaders } from '../../../internals/src/controller/table-stateless/table-model';
+import type { TableHeaders } from '../../../internals/src/props';
 import {
 	fixedColsProp,
 	hasSettingsMenuProp,
@@ -29,7 +29,7 @@ import {
 	tableLoadingProp,
 	tableSelectionProp,
 	variantProp,
-} from '../../internal/props';
+} from '../../../internals/src/props';
 import type {
 	FixedColsPropType,
 	HasSettingsMenuPropType,
@@ -47,11 +47,11 @@ import type {
 	TableLoadingPropType,
 	TableSelectionPropType,
 	VariantClassNamePropType,
-} from '../../schema';
-import { Log } from '../../schema';
-import { Callback } from '../../schema/enums';
-import { nonce } from '../../utils/dev.utils';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+} from '../../../internals/src/schema';
+import { Log } from '../../../internals/src/schema';
+import { Callback } from '../../../internals/src/schema/enums';
+import { nonce } from '../../../internals/src/utils/dev.utils';
+import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 
 const RESIZE_DEBOUNCE_DELAY = 150;
 

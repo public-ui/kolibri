@@ -1,8 +1,8 @@
 import { setMode } from '@stencil/core';
 import { getThemeDetails, setThemeStyle } from 'adopted-style-sheets';
 
+import { Log } from '../../internals/src/schema';
 import { shareThemeStore } from '../core/theme-store';
-import { Log } from '../schema';
 
 export default () => {
 	shareThemeStore();
