@@ -2,7 +2,6 @@ import type { MaxPropType } from '../schema/props/max';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumber } from './helpers/normalizers';
-
 /**
  * Max prop for upper boundary of progress and meter elements
  *

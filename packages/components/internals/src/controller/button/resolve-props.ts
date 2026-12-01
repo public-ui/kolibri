@@ -27,7 +27,6 @@ import type { ResolvedProps, StrictFields } from '../generic-types';
 import { buildDefaultPropsFromConfig } from '../props-from-config';
 import type { ButtonApi } from './api';
 import { buttonPropsConfig } from './api';
-
 /** The fully normalized render props `ButtonFC` expects. */
 export type ResolvedButtonProps = StrictFields<ResolvedProps<ButtonApi>>;
 

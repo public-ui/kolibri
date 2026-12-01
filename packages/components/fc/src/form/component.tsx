@@ -8,7 +8,6 @@ import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FormErrorListFCProps } from './error-list';
 import { FormErrorListFC } from './error-list';
-
 const formBem = bem.forBlock('kol-form');
 const BEM_CLASS_FORM__FORM = formBem('form');
 const BEM_CLASS_FORM__MANDATORY_FIELDS_HINT = formBem('mandatory-fields-hint');

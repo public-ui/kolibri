@@ -1,4 +1,5 @@
 import { autoUpdate } from '@floating-ui/dom';
+
 import { alignProp } from '../../props';
 import { alignFloatingElements } from '../../utils/align-floating-elements';
 import { BaseBehavior } from '../base-behavior';
@@ -30,7 +31,7 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 	}
 
 	public watchAlign(value?: string): void {
-		alignProp.apply(value, (v) => {
+		this.applyProp(alignProp, value, (v) => {
 			this.setRenderProp('align', v);
 		});
 	}

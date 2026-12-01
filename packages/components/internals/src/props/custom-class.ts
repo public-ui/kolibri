@@ -3,7 +3,6 @@ import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
 import { isSafeClassName } from './helpers/validators';
-
 export type CustomClassProp = SimpleProp<'customClass', CustomClassPropType>;
 
 /**

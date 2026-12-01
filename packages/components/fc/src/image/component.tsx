@@ -3,7 +3,6 @@ import { h } from '@stencil/core';
 
 import type { LoadingType } from '../../../internals/src/props/index';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 type ImageFCProps = {
 	alt: string;
 	loading?: LoadingType;

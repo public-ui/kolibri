@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+
 import { SkipNavFC } from '../../../fc/src/skip-nav/component';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
@@ -7,9 +8,9 @@ import type { SkipNavApi } from '../../../internals/src/controller/skip-nav/api'
 import { skipNavPropsConfig } from '../../../internals/src/controller/skip-nav/api';
 import type { SkipNavLinkItem } from '../../../internals/src/controller/skip-nav/link-item';
 import { createSkipNavLinkItem } from '../../../internals/src/controller/skip-nav/link-item';
-import { labelProp, skipNavLinksProp } from '../../../internals/src/props/index';
-import type { FocusableElement, KolFocusOptions, LabelPropType, LinkProps, SkipNavProps, Stringified } from '../../../internals/src/schema/index';
-import { a11yHintLabelingLandmarks } from '../../../internals/src/schema/index';
+import { labelProp, skipNavLinksProp } from '../../../internals/src/props';
+import type { FocusableElement, KolFocusOptions, LabelPropType, LinkProps, Stringified } from '../../../internals/src/schema';
+import { a11yHintLabelingLandmarks } from '../../../internals/src/schema';
 import { createCtaRef, delegateFocus } from '../../../internals/src/utils/element-interaction';
 import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique-nav-labels';
 
@@ -25,10 +26,12 @@ import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique
 	},
 	shadow: true,
 })
-export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements FocusableElement, SkipNavProps, WebComponentInterface<SkipNavApi> {
-	@Element() protected readonly host?: HTMLKolSkipNavElement;
+export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements FocusableElement, WebComponentInterface<SkipNavApi> {
+	@Element()
+	protected readonly host?: HTMLKolSkipNavElement;
 
-	@State() public linkItems: SkipNavLinkItem[] = [];
+	@State()
+	public linkItems: SkipNavLinkItem[] = [];
 
 	/** Anchor of the first skip link, used as the delegation target for `focus()`. */
 	protected readonly ctaRef = createCtaRef<HTMLAnchorElement>();
@@ -38,7 +41,8 @@ export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements Focusabl
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
@@ -48,7 +52,8 @@ export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements Focusabl
 	/**
 	 * Defines the list of links combined with their labels to render.
 	 */
-	@Prop() public _links!: Stringified<LinkProps[]>;
+	@Prop()
+	public _links!: Stringified<LinkProps[]>;
 
 	@Watch('_links')
 	public watchLinks(value?: Stringified<LinkProps[]>): void {
@@ -68,7 +73,7 @@ export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements Focusabl
 
 	public componentWillLoad(): void {
 		this.applyLabel(this._label, true);
-		this.applyLinks(this._links);
+		this.watchLinks(this._links);
 	}
 
 	public componentDidRender(): void {
@@ -91,13 +96,13 @@ export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements Focusabl
 		if (!initial) {
 			removeNavLabel(this.getRenderProp('label'));
 		}
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 		a11yHintLabelingLandmarks(value);
 		addNavLabel(this.getRenderProp('label'));
 	}
 
 	private applyLinks(value: Stringified<LinkProps[]> | undefined): void {
-		skipNavLinksProp.apply(value, (links) => {
+		this.applyProp(skipNavLinksProp, value, (links) => {
 			this.setRenderProp('links', links);
 			this.linkItems.forEach((item) => item.destroy());
 			this.linkItems = links.map((link) => createSkipNavLinkItem(link, () => this.host));

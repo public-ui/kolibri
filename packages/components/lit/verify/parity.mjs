@@ -88,7 +88,8 @@ await page.addInitScript(() => {
 			const attributes = {};
 			for (const attribute of node.attributes) {
 				// Nonce-based DOM ids differ per element instance; mask their values.
-				attributes[attribute.name] = /^[0-9a-f]{6,}$/.test(attribute.value) ? '<nonce>' : attribute.value;
+				attributes[attribute.name] =
+					/^[0-9a-f]{6,}$/.test(attribute.value) || /^aria-description-(nonce|[0-9a-f]+)$/.test(attribute.value) ? '<nonce>' : attribute.value;
 			}
 			const children = Array.from(node.childNodes).map(serializeNode).filter(Boolean);
 			return { tag, attributes, children };

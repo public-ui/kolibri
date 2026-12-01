@@ -1,5 +1,5 @@
-import type { SelectOptionsList } from '../../props/options-with-optgroup';
-import type { Option, StencilUnknown } from '../../schema/index';
+import type { SelectOptionsList } from '../../props';
+import type { Option, StencilUnknown } from '../../schema';
 
 /**
  * Throws when the shape of a `_value` does not match `_multiple`: a list in single mode, or a single

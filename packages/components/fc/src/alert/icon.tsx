@@ -4,7 +4,6 @@ import { translate } from '../../../internals/src/i18n';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import type { AlertType } from '../../../internals/src/schema/index';
 import { IconFC } from '../icon/component';
-
 const alertBem = bem.forBlock('kol-alert');
 const BEM_CLASS_ALERT__ICON = alertBem('icon');
 

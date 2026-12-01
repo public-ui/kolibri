@@ -2,7 +2,6 @@ import type { PatternPropType } from '../schema/props/pattern';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Pattern prop for text-based inputs
  *

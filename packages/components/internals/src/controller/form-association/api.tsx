@@ -1,6 +1,5 @@
 import { nameProp, syncValueBySelectorProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 export const formAssociationPropsConfig = {
 	optional: [nameProp, syncValueBySelectorProp],
 } as const satisfies PropsConfigShape;

@@ -2,7 +2,6 @@ import type { HasClearButtonPropType } from '../schema/props/has-clear-button';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Clear button prop of `kol-combobox` and `kol-single-select`
  *

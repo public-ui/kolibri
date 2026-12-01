@@ -1,7 +1,6 @@
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Variant prop for quotation display style
  *

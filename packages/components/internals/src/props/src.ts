@@ -2,7 +2,6 @@ import type { SrcPropType } from '../schema/props/src';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Src prop for embedded content (images, videos, iframes)
  *

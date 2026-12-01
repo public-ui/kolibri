@@ -27,7 +27,6 @@ import type { ResolvedProps, StrictFields } from '../generic-types';
 import { buildDefaultPropsFromConfig } from '../props-from-config';
 import type { LinkApi } from './api';
 import { linkPropsConfig } from './api';
-
 /** The fully normalized render props `LinkFC` expects. */
 export type ResolvedLinkProps = StrictFields<ResolvedProps<LinkApi>>;
 

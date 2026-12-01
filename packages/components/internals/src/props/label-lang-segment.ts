@@ -4,7 +4,6 @@ import { createPropDefinition } from './helpers/factory';
 import { normalizeLabelSegments } from './helpers/normalizers';
 import { isValidLabelSegments } from './helpers/validators';
 import { labelHints } from './hints/label-hints';
-
 /**
  * Label prop for accessible names of components that render their label and support language
  * segments: screen readers pronounce every segment in its own language (`lang`).

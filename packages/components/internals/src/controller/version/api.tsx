@@ -1,6 +1,5 @@
 import { labelProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the version component.
  *

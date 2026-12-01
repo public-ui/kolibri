@@ -1,7 +1,5 @@
 import { getKolibriVersion } from '../core/version';
-import { Log, getDocument, isTestMode, setColorContrastAnalysis, setExperimentalMode } from '../schema';
-
-import { getWindow } from '../schema';
+import { Log, getDocument, getWindow, isTestMode, setColorContrastAnalysis, setExperimentalMode } from '../schema';
 
 const initMeta = (): void => {
 	try {

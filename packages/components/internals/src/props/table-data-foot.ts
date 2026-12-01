@@ -2,7 +2,6 @@ import type { KoliBriTableDataType, Stringified } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isTableRows, normalizeTableRows } from './table-data';
-
 /**
  * Rows of the table footer. Same shape and normalization as the body rows (`tableDataProp`).
  */

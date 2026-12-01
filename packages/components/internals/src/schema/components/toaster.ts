@@ -1,7 +1,6 @@
 import type { Generic } from 'adopted-style-sheets';
 
 import type { AlertTypePropType, LabelPropType } from '../props';
-
 type ToastStatus = 'adding' | 'removing' | 'settled';
 
 /**

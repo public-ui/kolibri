@@ -2,7 +2,6 @@ import type { SyncValueBySelectorPropType } from '../schema/props/sync-value-by-
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Sync value by selector prop for form fields
  *

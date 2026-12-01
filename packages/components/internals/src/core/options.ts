@@ -1,5 +1,4 @@
 import { getSharedState } from './shared-state';
-
 /**
  * The register options handed to `bootstrap` by the runtime packages. The framework-free
  * internals read them through this registry instead of importing the runtime bootstrap.

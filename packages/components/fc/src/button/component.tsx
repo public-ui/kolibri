@@ -11,7 +11,6 @@ import { AriaDescriptionSpanFC } from '../aria-description-span/component';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { SpanFC } from '../span/component';
 import { TooltipFC } from '../tooltip/component';
-
 const buttonBem = bem.forBlock('kol-button');
 const BEM_CLASS_BUTTON__INTERACTIVE_ELEMENT = buttonBem('interactive-element');
 const BEM_CLASS_BUTTON__TEXT = buttonBem('text');

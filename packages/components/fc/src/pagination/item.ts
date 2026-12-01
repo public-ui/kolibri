@@ -34,7 +34,6 @@ import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique
 import type { PaginationFCProps } from './component';
 import type { PageSizeSelect } from './page-size-select';
 import { createPageSizeSelect } from './page-size-select';
-
 /** The render props of the pagination, as the item keeps them: config defaults applied. */
 export type PaginationRenderProps = ResolvedFunctionalComponentProps<PaginationApi>;
 

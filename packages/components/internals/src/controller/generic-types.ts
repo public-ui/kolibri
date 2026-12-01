@@ -249,11 +249,11 @@ type PromiseMethod<Methods> = {
  * The original casing is preserved: the documented camelCase name (e.g. `_secondaryHeadline`)
  * must stay type-safe, and keys differing only in case would collide under a Lowercase mapping.
  */
-type ComponentPropsRequired<Props> = {
+export type ComponentPropsRequired<Props> = {
 	[K in keyof Props as `_${string & K}`]: Props[K];
 };
 
-type ComponentPropsOptional<Props> = {
+export type ComponentPropsOptional<Props> = {
 	[K in keyof Props as `_${string & K}`]?: Props[K];
 };
 

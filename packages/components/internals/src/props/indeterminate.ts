@@ -2,7 +2,6 @@ import type { IndeterminatePropType } from '../schema/props/indeterminate';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Indeterminate prop of `kol-input-checkbox`
  *

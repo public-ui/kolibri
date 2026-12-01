@@ -2,7 +2,6 @@ import type { KoliBriTablePaginationProps, Stringified } from '../schema/index';
 import { parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * The pagination settings of `kol-table-stateful`. `true` and `''` switch the pagination on with its
  * defaults and are stored as an empty object; an object (or its JSON string) is stored as it is.

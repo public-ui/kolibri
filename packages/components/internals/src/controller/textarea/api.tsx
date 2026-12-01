@@ -15,7 +15,6 @@ import {
 import type { FormFieldBaseStates } from '../form-field/api';
 import { formFieldBasePropsConfig } from '../form-field/api';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props of `kol-textarea`. The counter props (`hasCounter`, `maxLength`, `maxLengthBehavior`) belong
  * to the `CounterBehavior` and are not part of this config.

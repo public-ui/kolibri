@@ -3,7 +3,6 @@ import { uiUxHintMillerscheZahl } from '../../schema/utils/a11y.tipps';
 import type { Prop, PropDefinition } from './factory';
 import { createPropDefinition } from './factory';
 import { normalizeArray } from './normalizers';
-
 /** An entry needs a string `_href` or a string `_label`. */
 type LinkEntry = { _href?: unknown; _label?: unknown };
 

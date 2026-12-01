@@ -2,7 +2,6 @@ import type { VisibilityTogglePropType } from '../schema/props/visibility-toggle
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Visibility toggle prop of the password input
  *

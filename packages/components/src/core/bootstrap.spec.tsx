@@ -1,5 +1,6 @@
 import { h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
+
 import { KolButtonTag } from '../../internals/src/core/component-names';
 import { KolButton } from '../components/button/component';
 import { bootstrap } from './bootstrap';

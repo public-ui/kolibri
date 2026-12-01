@@ -15,7 +15,6 @@ import {
 } from '../../props';
 import type { KoliBriTableDataType, KoliBriTableHeaderCell, SortChangeEventPayload } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration of `kol-table-stateful`. The element renders the stateless table itself; these
  * are its own props, from which it derives the render props of the stateless table (displayed rows,

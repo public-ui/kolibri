@@ -1,7 +1,6 @@
 import type { ColorPair } from '../schema/index';
 import { createContrastColorPair, parseJson } from '../schema/index';
 import { createPropDefinition, type Prop } from './helpers/factory';
-
 /**
  * Color prop for foreground/background color pairs
  *

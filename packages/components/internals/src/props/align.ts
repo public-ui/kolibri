@@ -1,7 +1,6 @@
 import type { AlignPropType } from '../schema/props/align-options';
 import { createAlignPropDefinition } from './helpers/align';
 import type { SimpleProp } from './helpers/factory';
-
 /**
  * Align prop for positioning floating elements
  *

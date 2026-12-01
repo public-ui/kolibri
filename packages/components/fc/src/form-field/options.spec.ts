@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
+
 import { fillKeyOptionMap, normalizeOptionValues } from '../../../internals/src/controller/form-field/options';
-import type { RadioOption, SelectOption } from '../../../internals/src/schema/index';
+import type { RadioOption, SelectOption } from '../../../internals/src/schema';
 
 describe('fillKeyOptionMap', () => {
 	const keysOf = (options: SelectOption<unknown>[]): Array<[string, unknown]> => {

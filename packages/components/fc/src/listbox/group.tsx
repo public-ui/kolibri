@@ -2,7 +2,6 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { bem } from '../../../internals/src/schema/bem-registry';
-
 const GROUP_CLASSES = {
 	'kol-combobox': bem.forBlock('kol-combobox')('group'),
 	'kol-single-select': bem.forBlock('kol-single-select')('group'),

@@ -1,7 +1,6 @@
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBooleanToken } from './helpers/normalizers';
-
 /**
  * The internal type uses the sentinel `''` for "not set" because the prop-definition factory
  * requires a non-undefined default value (same pattern as `linkRoleProp`). A plain link must

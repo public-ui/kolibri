@@ -6,7 +6,6 @@ import type { PopoverButtonApi } from '../../../internals/src/controller/popover
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import { PopoverFC } from '../popover/component';
-
 export type PopoverButtonFCProps = FunctionalComponentProps<PopoverButtonApi> & {
 	/** Ref of the `.kol-popover-button` root. */
 	ref?: (element?: HTMLElement) => void;

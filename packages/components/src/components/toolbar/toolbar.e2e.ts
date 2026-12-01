@@ -1,6 +1,7 @@
 import { expect, type Locator } from '@playwright/test';
 import { test } from '@stencil/playwright';
-import type { ToolbarItemsPropType } from '../../../internals/src/schema/index';
+
+import type { ToolbarItemsPropType } from '../../../internals/src/schema';
 
 const COMPONENT_NAME = 'kol-toolbar';
 

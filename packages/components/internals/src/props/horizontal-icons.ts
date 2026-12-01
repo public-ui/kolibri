@@ -2,7 +2,6 @@ import type { IconsHorizontalPropType, KoliBriIconsProp, KoliBriIconsState } fro
 import { isIcon, isString, mapIconProp2State, parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Horizontal icons prop for form fields
  *

@@ -2,7 +2,6 @@ import type { HasCloserPropType } from '../schema/props/has-closer';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Renders a close button that lets the user dismiss the component.
  *

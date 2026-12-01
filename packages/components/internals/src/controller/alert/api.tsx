@@ -1,6 +1,5 @@
 import { alertCallbacksProp, alertProp, alertTypeProp, alertVariantProp, hasCloserProp, labelLangSegmentsProp, levelProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the alert component.
  *

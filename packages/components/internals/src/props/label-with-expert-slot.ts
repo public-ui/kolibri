@@ -4,7 +4,6 @@ import { createPropDefinition } from './helpers/factory';
 import { normalizeLabelSegments } from './helpers/normalizers';
 import { isValidLabelWithExpertSlot } from './helpers/validators';
 import { labelHints } from './hints/label-hints';
-
 /**
  * Label prop for accessible names of components with an expert slot: the empty string enables the
  * expert slot, segments in different languages let screen readers pronounce every language run.

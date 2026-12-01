@@ -2,7 +2,6 @@ import type { PaginationPositionPropType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 const paginationPositionOptions: readonly PaginationPositionPropType[] = ['both', 'bottom', 'top'];
 
 /**

@@ -1,7 +1,7 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import { translate } from '../../../internals/src/i18n';
-import { bem } from '../../../internals/src/schema/bem-registry';
 import type {
 	LabelLangSegmentsPropType,
 	MaxLengthBehaviorPropType,
@@ -9,8 +9,9 @@ import type {
 	Stringified,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
-} from '../../../internals/src/schema/index';
-import { buildBadgeTextString, classNameFromVariant, getMsgType, isMsgDefinedAndInputTouched, showExpertSlot } from '../../../internals/src/schema/index';
+} from '../../../internals/src/schema';
+import { buildBadgeTextString, classNameFromVariant, getMsgType, isMsgDefinedAndInputTouched, showExpertSlot } from '../../../internals/src/schema';
+import { bem } from '../../../internals/src/schema/bem-registry';
 import clsx from '../../../internals/src/utils/clsx';
 import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 import { BemRootNodeFC } from '../bem-root-node/component';

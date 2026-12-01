@@ -1,7 +1,6 @@
 import type { LabelLangSegmentsPropType } from '../../schema/props/label';
 import { containsOnlyNumbers, hasEnoughReadableChars, trimLabel } from '../../schema/props/label';
 import { a11yHint, uiUxHint } from '../../schema/utils/a11y.tipps';
-
 /**
  * Hint callback for label properties to warn about accessibility and UX issues.
  *

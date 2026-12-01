@@ -1,7 +1,8 @@
 import { transformTag } from '@stencil/core';
+
 import { KolToastContainerTag } from '../../../internals/src/core/component-names';
-import type { Toast, ToasterOptions } from '../../../internals/src/schema/index';
-import { Log } from '../../../internals/src/schema/index';
+import type { Toast, ToasterOptions } from '../../../internals/src/schema';
+import { Log } from '../../../internals/src/schema';
 import { isInitialized } from '../../core/bootstrap';
 
 /**

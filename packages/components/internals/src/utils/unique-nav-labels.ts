@@ -1,6 +1,5 @@
 import type { LabelPropType } from '../schema';
 import { Log, trimLabel } from '../schema';
-
 /**
  * There can be several navigations on one page (e.g. main navigation, subnavigation, breadcrumbs, pagination).
  * The navigations must be clearly named for accessibility reasons. To ensure this, all Aria labels are

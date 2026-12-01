@@ -1,5 +1,4 @@
 import type { CollapsibleCallbacksPropType, PropCollapsibleCallbacks } from './collapsible-callbacks';
-
 /* types */
 
 /**

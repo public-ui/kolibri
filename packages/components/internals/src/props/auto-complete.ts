@@ -2,7 +2,6 @@ import type { AutoCompletePropType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Auto complete prop for form fields
  *

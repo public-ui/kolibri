@@ -11,7 +11,6 @@ import clsx from '../../../internals/src/utils/clsx';
 import { md } from '../../../internals/src/utils/markdown';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { IconFC } from '../icon/component';
-
 const spanBem = bem.forBlock('kol-span');
 
 type NormalizedIcon = KoliBriCustomIcon | null;

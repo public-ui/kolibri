@@ -1,7 +1,6 @@
 import type { MsgPropType, Stringified } from '../../schema/index';
 import { getMsgType } from '../../schema/index';
 import { createRelatedUniqueId } from '../../utils/dev.utils';
-
 type FormFieldAriaInput = {
 	id: string;
 	msg?: Stringified<MsgPropType>;

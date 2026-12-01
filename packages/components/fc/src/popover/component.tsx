@@ -1,10 +1,10 @@
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
-import { bem } from '../../../internals/src/schema/bem-registry';
-
 import type { JSXBase } from '@stencil/core/internal';
+
 import type { FunctionalComponentProps } from '../../../internals/src/controller/generic-types';
 import type { PopoverApi } from '../../../internals/src/controller/popover/api';
+import { bem } from '../../../internals/src/schema/bem-registry';
 import clsx from '../../../internals/src/utils/clsx';
 
 export type PopoverFCProps = FunctionalComponentProps<PopoverApi> &

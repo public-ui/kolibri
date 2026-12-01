@@ -51,9 +51,11 @@ jobs:
         packages/adapters/preact
         packages/adapters/hydrate
         packages/adapters/react-hook-form-adapter
+        packages/tools/eslint-config
         packages/tools/hydrate-server
         packages/tools/kolibri-cli
         packages/tools/mcp
+        packages/tools/stylelint-rules
         packages/themes/bwst
         packages/themes/default
         packages/themes/desy
@@ -93,7 +95,7 @@ jobs:
         uses: pnpm/action-setup@v6
         id: pnpm-install
         with:
-          version: 10
+          version: 12
 
       - name: Get pnpm store directory
         id: pnpm-cache
@@ -109,7 +111,7 @@ jobs:
             ${{ runner.os }}-pnpm-store
 
       - name: Install
-        run: pnpm i --frozen-lockfile
+        run: pnpm ci
 
       - name: Configure Git user
         run: |

@@ -2,7 +2,6 @@ import type { PagePropType } from '../schema/props/page';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumberType } from './helpers/normalizers';
-
 /**
  * Page prop of `kol-pagination`
  *

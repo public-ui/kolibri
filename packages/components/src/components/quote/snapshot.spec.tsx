@@ -1,16 +1,8 @@
 import { KolQuoteTag } from '../../../internals/src/core/component-names';
-import type { LabelLangSegmentsPropType } from '../../../internals/src/schema/index';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolQuote } from './component';
 
-type QuoteSnapshotProps = {
-	_href: string;
-	_label?: LabelLangSegmentsPropType;
-	_quote: string;
-	_variant?: string;
-};
-
-executeSnapshotTests<QuoteSnapshotProps>(
+executeSnapshotTests(
 	KolQuoteTag,
 	[KolQuote],
 	[

@@ -2,8 +2,8 @@ import type { JSX } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { LinkFC } from '../../../fc/src/link/component';
-import type { UnsubscribeFunction } from '../../../internals/src/components/link/ariaCurrentService';
-import { onLocationChange } from '../../../internals/src/components/link/ariaCurrentService';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape } from '../../../internals/src/controller/generic-types';
 import type { LinkApi } from '../../../internals/src/controller/link/api';
@@ -31,7 +31,7 @@ import {
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
-} from '../../../internals/src/props/index';
+} from '../../../internals/src/props';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -54,8 +54,8 @@ import type {
 	TabIndexPropType,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
-} from '../../../internals/src/schema/index';
-import { setEventTarget } from '../../../internals/src/schema/index';
+} from '../../../internals/src/schema';
+import { setEventTarget } from '../../../internals/src/schema';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 
@@ -94,8 +94,8 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	 * Marks `tabIndex` as unset. Call first in `componentWillLoad`, before the prop watchers run.
 	 */
 	protected unsetLinkTabIndex(): void {
-		// An unset tabindex must not render as `tabindex="0"` — links are natively tabbable and
-		// the attribute would trigger focus outlines that the predecessor did not draw. The first
+		// An unset tabindex must not render as `tabindex="0"`: links are natively tabbable and the
+		// attribute would trigger additional focus outlines. The first
 		// render-prop access seeds the store, so this unset runs against seeded defaults.
 		this.unsetRenderProp('tabIndex');
 	}
@@ -170,79 +170,75 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	// --- Prop application (one per prop; the concrete element's watchers delegate here) ---
 
 	protected applyAccessKey(value?: AccessKeyPropType): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
+		this.applyProp(accessKeyProp, value);
 	}
 
 	protected applyAriaControls(value?: AriaControlsPropType): void {
-		ariaControlsProp.apply(value, (v) => this.setRenderProp('ariaControls', v));
+		this.applyProp(ariaControlsProp, value);
 	}
 
 	protected applyAriaCurrentValue(value?: AriaCurrentValuePropType): void {
-		ariaCurrentValueProp.apply(value, (v) => this.setRenderProp('ariaCurrentValue', v));
+		this.applyProp(ariaCurrentValueProp, value);
 	}
 
 	protected applyAriaDescription(value?: AriaDescriptionPropType): void {
-		ariaDescriptionProp.apply(value, (v) => this.setRenderProp('ariaDescription', v));
+		this.applyProp(ariaDescriptionProp, value);
 	}
 
 	protected applyAriaExpanded(value?: boolean): void {
-		ariaExpandedProp.apply(value, (v) => this.setRenderProp('ariaExpanded', v));
+		this.applyProp(ariaExpandedProp, value);
 	}
 
 	protected applyAriaOwns(value?: AriaOwnsPropType): void {
-		ariaOwnsProp.apply(value, (v) => this.setRenderProp('ariaOwns', v));
+		this.applyProp(ariaOwnsProp, value);
 	}
 
 	protected applyCustomClass(value?: CustomClassPropType): void {
-		customClassProp.apply(value, (v) => this.setRenderProp('customClass', v));
+		this.applyProp(customClassProp, value);
 	}
 
 	protected applyDisabled(value?: DisabledPropType): void {
-		disabledProp.apply(value, (v) => this.setRenderProp('disabled', v));
+		this.applyProp(disabledProp, value);
 	}
 
 	protected applyDownload(value?: DownloadPropType): void {
-		downloadProp.apply(value, (v) => this.setRenderProp('download', v));
+		this.applyProp(downloadProp, value);
 	}
 
 	protected applyHideLabel(value?: HideLabelPropType): void {
-		hideLabelProp.apply(value, (v) => this.setRenderProp('hideLabel', v));
+		this.applyProp(hideLabelProp, value);
 	}
 
 	protected applyHref(value?: HrefPropType): void {
-		hrefProp.apply(value, (v) => this.setRenderProp('href', v), this.isRequired('href'));
+		this.applyProp(hrefProp, value);
 	}
 
 	protected applyIcons(value?: Stringified<KoliBriIconsProp>): void {
-		spanIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
+		this.applyProp(spanIconsProp, value);
 	}
 
 	protected applyInline(value?: InlinePropType): void {
-		inlineProp.apply(value, (v) => this.setRenderProp('inline', v));
+		this.applyProp(inlineProp, value);
 	}
 
 	protected applyLabel(value?: LabelWithExpertSlotPropType): void {
-		labelWithExpertSlotProp.apply(
-			value,
-			(v) => {
-				this.setRenderProp('label', v);
-				this.setState('expertSlot', value === '');
-				this.tooltipBehavior.watchLabel(this.getTooltipLabel());
-			},
-			this.isRequired('label'),
-		);
+		this.applyProp(labelWithExpertSlotProp, value, (v) => {
+			this.setRenderProp('label', v);
+			this.setState('expertSlot', value === '');
+			this.tooltipBehavior.watchLabel(this.getTooltipLabel());
+		});
 	}
 
 	protected applyOn(value?: LinkOnCallbacksPropType): void {
-		linkCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(linkCallbacksProp, value);
 	}
 
 	protected applyRole(value?: AlternativeButtonLinkRolePropType): void {
-		linkRoleProp.apply(value, (v) => this.setRenderProp('role', v));
+		this.applyProp(linkRoleProp, value);
 	}
 
 	protected applyShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
+		this.applyProp(shortKeyProp, value);
 	}
 
 	protected applyTabIndex(value?: TabIndexPropType): void {
@@ -250,25 +246,25 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 		// render as `tabindex="0"`. Unsetting the prop has to restore that state, so the else branch
 		// is not optional: without it a reset would keep the previous number.
 		if (typeof value === 'number') {
-			tabIndexProp.apply(value, (v) => this.setRenderProp('tabIndex', v));
+			this.applyProp(tabIndexProp, value);
 		} else {
 			this.unsetRenderProp('tabIndex');
 		}
 	}
 
 	protected applyTarget(value?: LinkTargetPropType): void {
-		linkTargetProp.apply(value, (v) => this.setRenderProp('target', v));
+		this.applyProp(linkTargetProp, value);
 	}
 
 	protected applyTooltipAlign(value?: TooltipAlignPropType): void {
-		tooltipAlignProp.apply(value, (v) => {
+		this.applyProp(tooltipAlignProp, value, (v) => {
 			this.setRenderProp('tooltipAlign', v);
 			this.tooltipBehavior.watchAlign(v);
 		});
 	}
 
 	protected applyVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	// --- Refs ---

@@ -2,7 +2,6 @@ import type { Optgroup, Option, OptionsWithOptgroupPropType, StencilUnknown } fr
 import { parseJson, validateInputSelectOptions } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 export type SelectOptionsList = (Option<StencilUnknown> | Optgroup<StencilUnknown>)[];
 
 /**

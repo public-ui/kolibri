@@ -1,6 +1,5 @@
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
-
 type AriaDescriptionSpanFCProps = {
 	/**
 	 * The (already trimmed) description text. Falsy renders nothing — the description is

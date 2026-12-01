@@ -1,7 +1,6 @@
 import type { RadioOption, RadioOptionsPropType, StencilUnknown } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createOptionsPropDefinition } from './helpers/options';
-
 /** An option of `kol-input-radio` may carry a `hint`. */
 export type RadioOptionsProp = Prop<'options', RadioOptionsPropType, RadioOption<StencilUnknown>[]>;
 

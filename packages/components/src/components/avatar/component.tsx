@@ -1,13 +1,14 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
+
 import { AvatarFC } from '../../../fc/src/avatar/component';
 import type { AvatarApi } from '../../../internals/src/controller/avatar/api';
 import { avatarPropsConfig } from '../../../internals/src/controller/avatar/api';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
-import { colorProp, labelProp, srcProp } from '../../../internals/src/props/index';
-import type { ColorPair, LabelPropType, SrcPropType } from '../../../internals/src/schema/index';
-import { trimLabel } from '../../../internals/src/schema/index';
+import { colorProp, labelProp, srcProp } from '../../../internals/src/props';
+import type { ColorPair, LabelPropType, SrcPropType } from '../../../internals/src/schema';
+import { trimLabel } from '../../../internals/src/schema';
 
 /**
  * Formats a single name as an initial by taking the first character and converting it to uppercase.
@@ -67,7 +68,7 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_color')
 	public watchColor(value?: string | ColorPair): void {
-		colorProp.apply(value, (v) => this.setRenderProp('color', v));
+		this.applyProp(colorProp, value);
 	}
 
 	/**
@@ -78,14 +79,10 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(
-			value,
-			(v) => {
-				this.setRenderProp('label', v);
-				this.setState('initials', normalizeInitials(v));
-			},
-			this.isRequired('label'),
-		);
+		this.applyProp(labelProp, value, (v) => {
+			this.setRenderProp('label', v);
+			this.setState('initials', normalizeInitials(v));
+		});
 	}
 
 	/**
@@ -96,20 +93,13 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_src')
 	public watchSrc(value?: SrcPropType): void {
-		srcProp.apply(value, (v) => this.setRenderProp('src', v));
+		this.applyProp(srcProp, value);
 	}
 
 	public componentWillLoad(): void {
-		colorProp.apply(this._color, (v) => this.setRenderProp('color', v));
-		labelProp.apply(
-			this._label,
-			(v) => {
-				this.setRenderProp('label', v);
-				this.setState('initials', normalizeInitials(v));
-			},
-			this.isRequired('label'),
-		);
-		srcProp.apply(this._src, (v) => this.setRenderProp('src', v));
+		this.watchColor(this._color);
+		this.watchLabel(this._label);
+		this.watchSrc(this._src);
 	}
 
 	public render(): JSX.Element {

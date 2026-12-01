@@ -8,7 +8,6 @@ import { translate } from '../../../internals/src/i18n';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { trimLabel } from '../../../internals/src/schema/index';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const avatarBem = bem.forBlock('kol-avatar');
 const BEM_CLASS_AVATAR__IMAGE = avatarBem('image');
 const BEM_CLASS_AVATAR__INITIALS = avatarBem('initials');

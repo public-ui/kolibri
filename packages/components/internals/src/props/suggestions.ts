@@ -2,7 +2,6 @@ import type { SuggestionsPropType, W3CInputValue } from '../schema/index';
 import { a11yHint, parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Suggestions prop for form fields
  *

@@ -6,7 +6,6 @@ import { resolveFcProps } from '../../../internals/src/controller/props-from-con
 import { quotePropsConfig, type QuoteApi } from '../../../internals/src/controller/quote/api';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const quoteBem = bem.forBlock('kol-quote');
 const BEM_CLASS_QUOTE__BLOCKQUOTE = quoteBem('blockquote');
 const BEM_CLASS_QUOTE__CITE = quoteBem('cite');

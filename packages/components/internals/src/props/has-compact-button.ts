@@ -2,7 +2,6 @@ import type { HasCompactButtonPropType } from '../schema/props/has-compact-butto
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Whether a navigation renders a button below it that toggles its compact view (kol-nav).
  */

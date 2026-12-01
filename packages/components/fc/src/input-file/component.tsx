@@ -2,7 +2,6 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { bem } from '../../../internals/src/schema/bem-registry';
-
 const inputContainerBem = bem.forBlock('kol-input-container');
 
 export const BEM_CLASS_INPUT_CONTAINER__BUTTON = inputContainerBem('button');

@@ -7,8 +7,8 @@ import type { PropsConfigShape, WebComponentInterface } from '../../../internals
 import type { KolibriApi } from '../../../internals/src/controller/kolibri/api';
 import { kolibriPropsConfig } from '../../../internals/src/controller/kolibri/api';
 import { translate } from '../../../internals/src/i18n';
-import { kolibriColorProp, labeledProp } from '../../../internals/src/props/index';
-import type { KolibriProps, LabeledPropType, PropColor, Stringified } from '../../../internals/src/schema/index';
+import { kolibriColorProp, labeledProp } from '../../../internals/src/props';
+import type { LabeledPropType, PropColor, Stringified } from '../../../internals/src/schema';
 
 @Component({
 	tag: 'kol-kolibri',
@@ -17,7 +17,7 @@ import type { KolibriProps, LabeledPropType, PropColor, Stringified } from '../.
 	},
 	shadow: true,
 })
-export class KolKolibri extends BaseWebComponent<KolibriApi> implements KolibriProps, WebComponentInterface<KolibriApi> {
+export class KolKolibri extends BaseWebComponent<KolibriApi> implements WebComponentInterface<KolibriApi> {
 	private readonly translateKolibriLogo = translate('kol-kolibri-logo');
 
 	protected readonly propsConfig: PropsConfigShape = kolibriPropsConfig;
@@ -25,21 +25,23 @@ export class KolKolibri extends BaseWebComponent<KolibriApi> implements KolibriP
 	/**
 	 * Defines the color of the logo and label.
 	 */
-	@Prop() public _color?: Stringified<PropColor> = '#003c78';
+	@Prop()
+	public _color?: Stringified<PropColor> = '#003c78';
 
 	@Watch('_color')
 	public watchColor(value?: Stringified<PropColor>): void {
-		kolibriColorProp.apply(value, (v) => this.setRenderProp('color', v));
+		this.applyProp(kolibriColorProp, value);
 	}
 
 	/**
 	 * Defines whether the component has a label.
 	 */
-	@Prop() public _labeled?: LabeledPropType = true;
+	@Prop()
+	public _labeled?: LabeledPropType = true;
 
 	@Watch('_labeled')
 	public watchLabeled(value?: LabeledPropType): void {
-		labeledProp.apply(value, (v) => this.setRenderProp('labeled', v));
+		this.applyProp(labeledProp, value);
 	}
 
 	public componentWillLoad(): void {

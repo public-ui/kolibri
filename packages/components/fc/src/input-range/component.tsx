@@ -2,7 +2,6 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { bem } from '../../../internals/src/schema/bem-registry';
-
 const inputRangeBem = bem.forBlock('kol-input-range');
 
 export const BEM_CLASS_INPUT_RANGE__INPUT_NUMBER = inputRangeBem('input', { number: true });

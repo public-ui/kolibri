@@ -1,6 +1,5 @@
 import type { PopoverButtonProps } from '../components';
 import type { IconsPropType } from './icons';
-
 /* types */
 /**
  * Props of the popover button that a form field renders next to its label.

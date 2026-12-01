@@ -1,6 +1,5 @@
 import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the dialog component.
  *

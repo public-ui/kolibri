@@ -1,7 +1,6 @@
 import { collapsibleCallbacksProp, disabledProp, labelLangSegmentsProp, levelProp, openProp } from '../../props';
 import type { IconsPropType, KolFocusOptions } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration shared by the collapsible components (`kol-accordion`, `kol-details`).
  *

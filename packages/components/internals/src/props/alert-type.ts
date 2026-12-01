@@ -2,7 +2,6 @@ import { alertTypeOptions, type AlertType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Type prop for alert semantics
  *

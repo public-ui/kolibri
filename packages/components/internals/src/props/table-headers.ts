@@ -2,7 +2,6 @@ import type { KoliBriTableHeaderCellWithLogic, KoliBriTableHeaders, TableHeaders
 import { parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Horizontal and vertical header cells of a table, normalized so that both directions are always
  * arrays — an omitted direction renders exactly like an empty one.

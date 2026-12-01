@@ -21,7 +21,6 @@ import {
 	variantProp,
 } from '../../props';
 import type { ApiFromConfig, PropsConfigShape, WebComponentInterface } from '../generic-types';
-
 /**
  * Props configuration for the popover button component.
  *

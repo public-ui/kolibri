@@ -2,7 +2,6 @@ import type { FormFieldBaseApi } from '../../../internals/src/controller/form-fi
 import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 import type { CtaRef } from '../../../internals/src/utils/element-interaction';
 import { BaseFormFieldWebComponent } from '../form-field/base-web-component';
-
 /**
  * Shared orchestrator implementation of the fields with a custom listbox, `kol-combobox` and
  * `kol-single-select`: the open state, the focused option, the keyboard navigation and the clear

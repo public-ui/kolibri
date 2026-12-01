@@ -24,7 +24,7 @@ import type {
 	TooltipAlignPropType,
 	VariantClassNamePropType,
 } from '@public-ui/internals/schema';
-import { nonce } from '@public-ui/internals/utils/dev.utils';
+import { createUniqueId } from '@public-ui/internals/utils/dev.utils';
 import { delegateClick, delegateFocus } from '@public-ui/internals/utils/element-interaction';
 import { LitElement, html, type PropertyValues } from 'lit';
 import { ButtonLitFC } from './fc/button';
@@ -228,7 +228,7 @@ class KolButtonLit extends LitElement implements ButtonWebComponentInterface {
 	public _variant?: VariantClassNamePropType = undefined;
 
 	/** DOM id of the visually-hidden span that carries the aria description. */
-	public ariaDescriptionId: string = nonce();
+	public ariaDescriptionId: string = createUniqueId('aria-description');
 
 	private readonly orchestrator: BaseButtonWebComponent = createButtonOrchestrator(this);
 

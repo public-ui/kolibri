@@ -2,7 +2,6 @@ import type { SpellCheckPropType } from '../schema/props/spell-check';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Spell check prop for text-based form fields
  *

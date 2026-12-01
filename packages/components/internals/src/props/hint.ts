@@ -2,7 +2,6 @@ import type { HintPropType } from '../schema/props/hint';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Hint prop for form fields
  *

@@ -2,7 +2,6 @@ import type { PageSizePropType } from '../schema/props/page-size';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumberType } from './helpers/normalizers';
-
 /**
  * Page size prop of `kol-pagination`
  *

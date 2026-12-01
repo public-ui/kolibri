@@ -2,7 +2,6 @@ import type { AriaDetailsPropType } from '../schema/props/aria-details';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Aria details prop for form fields
  *

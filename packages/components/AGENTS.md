@@ -17,7 +17,7 @@ Always run a build before linting so the generated component typings exist for t
   - `style.scss` – SCSS styles for the component.
   - `*.e2e.ts` – Playwright end-to-end tests.
   - `test/` – Jest snapshot tests.
-- `src/schema` – TypeScript schema describing the API of every component. For each component there is a file in `src/schema/components`. Shared enums, props and types are in the neighbouring folders.
+- `src/schema` – shared enums, prop types and value types. `src/schema/components` holds only the types of prop values (e.g. `ButtonProps`, `LinkProps`); the API of a component is its `*Api` type in `src/internal/functional-components/<name>/api.tsx`.
 - other folders like `src/assets`, `src/locales` and `src/utils` contain shared assets, translations and helpers.
 
 ## Coding Rules
@@ -83,7 +83,7 @@ All form field components expose `_ariaDetails?: string` (space-separated elemen
 
 **How it works:**
 
-- `BaseFormFieldWebComponent` (`fc/src/form-field/base-web-component.tsx`) owns the implementation. `applyAriaDetails(value)` stores the prop, and `syncAriaDetails()` resolves the IDs via `resolveTargets()` and assigns the result to `ariaDetailsElements` of the native control (`input`, `select` or `textarea`) in the shadow root.
+- `BaseFormFieldWebComponent` (`src/internal/functional-components/form-field/base-web-component.tsx`) owns the implementation. `applyAriaDetails(value)` stores the prop, and `syncAriaDetails()` resolves the IDs via `resolveTargets()` and assigns the result to `ariaDetailsElements` of the native control (`input`, `select` or `textarea`) in the shadow root.
 - Each field's `@Watch('_ariaDetails')` delegates to `applyAriaDetails(value)`; `componentWillLoad()` calls the watcher once to initialize.
 - Every render re-resolves the IDs, because the control and the referenced elements may enter the tree after the prop was set. Only changed references are written.
 

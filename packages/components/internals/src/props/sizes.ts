@@ -2,7 +2,6 @@ import type { SizesPropType } from '../schema/props/sizes';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Sizes prop for responsive image source selection
  *

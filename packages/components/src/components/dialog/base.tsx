@@ -11,10 +11,10 @@ import type { DialogApi } from '../../../internals/src/controller/dialog/api';
 import { dialogPropsConfig } from '../../../internals/src/controller/dialog/api';
 import type { PropsConfigShape } from '../../../internals/src/controller/generic-types';
 import { TooltipBehavior } from '../../../internals/src/controller/tooltip/behavior';
-import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../../internals/src/props/index';
-import type { HeadingLevel, KoliBriDialogEventCallbacks, LabelLangSegmentsPropType, WidthPropType } from '../../../internals/src/schema/index';
-import { trimLabel } from '../../../internals/src/schema/index';
-import type { ModalVariantPropType } from '../../../internals/src/schema/props/variant/modal';
+import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../../internals/src/props';
+import type { HeadingLevel, KoliBriDialogEventCallbacks, LabelLangSegmentsPropType, WidthPropType } from '../../../internals/src/schema';
+import { trimLabel } from '../../../internals/src/schema';
+import type { ModalVariantPropType } from '../../../internals/src/schema/props';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 import { lockScroll, unlockScroll } from '../../../internals/src/utils/scroll-lock';
@@ -68,23 +68,23 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 	// --- Prop application ---
 
 	protected applyLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	protected applyLevel(value?: HeadingLevel): void {
-		levelProp.apply(value, (v) => this.setRenderProp('level', v));
+		this.applyProp(levelProp, value);
 	}
 
 	protected applyOn(value?: KoliBriDialogEventCallbacks): void {
-		dialogCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(dialogCallbacksProp, value);
 	}
 
 	protected applyVariant(value?: ModalVariantPropType): void {
-		variantDialogProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantDialogProp, value);
 	}
 
 	protected applyWidth(value?: WidthPropType): void {
-		widthProp.apply(value, (v) => this.setRenderProp('width', v));
+		this.applyProp(widthProp, value);
 	}
 
 	// --- Dialog control ---

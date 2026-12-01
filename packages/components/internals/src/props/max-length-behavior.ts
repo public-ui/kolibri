@@ -2,7 +2,6 @@ import type { MaxLengthBehaviorPropType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isEnumOption, normalizeString } from './helpers/normalizers';
-
 const MAX_LENGTH_BEHAVIOR_OPTIONS: readonly MaxLengthBehaviorPropType[] = ['hard', 'soft'];
 
 /**

@@ -1,7 +1,6 @@
 import type { KoliBriModalEventCallbacks } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 export type DrawerCallbacksProp = SimpleProp<'on', KoliBriModalEventCallbacks>;
 
 /**

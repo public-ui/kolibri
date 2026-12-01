@@ -8,7 +8,6 @@ import type { HeadingLevel } from '../../../internals/src/props/index';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { renderLabelWithLang } from '../span/component';
-
 const headlineBem = bem.forBlock('kol-headline');
 
 type HeadlineTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'strong';

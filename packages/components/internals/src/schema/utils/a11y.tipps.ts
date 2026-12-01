@@ -1,5 +1,4 @@
 import { Log } from './dev.utils';
-
 type HintOptions = {
 	details?: unknown[];
 	force?: boolean;

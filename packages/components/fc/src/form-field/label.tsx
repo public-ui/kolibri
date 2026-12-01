@@ -1,8 +1,9 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import { translate } from '../../../internals/src/i18n';
-import type { LabelLangSegmentsPropType } from '../../../internals/src/schema/index';
-import { buildBadgeTextString } from '../../../internals/src/schema/index';
+import type { LabelLangSegmentsPropType } from '../../../internals/src/schema';
+import { buildBadgeTextString } from '../../../internals/src/schema';
 import clsx from '../../../internals/src/utils/clsx';
 import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 import type { PopoverButtonFCProps } from '../popover-button/component';

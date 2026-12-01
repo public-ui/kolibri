@@ -2,7 +2,6 @@ import type { OpenPropType } from '../schema/props/open';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Open prop for expandable/collapsible components
  *

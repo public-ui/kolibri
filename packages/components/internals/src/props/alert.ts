@@ -2,7 +2,6 @@ import type { AlertPropType } from '../schema/props/alert';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Alert prop for live announcements
  *

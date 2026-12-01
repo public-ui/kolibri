@@ -1,7 +1,6 @@
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isEnumOption } from './helpers/normalizers';
-
 /**
  * The allowed role values for a link/button that takes the place of an ARIA role.
  */

@@ -1,7 +1,6 @@
 import type { InternalButtonProps, Stringified } from '../schema/index';
 import { parseJson } from '../schema/index';
 import { createPropDefinition, type Prop } from './helpers/factory';
-
 /**
  * Smart Button prop for an embedded action button
  *

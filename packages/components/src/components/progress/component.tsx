@@ -1,19 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
+
 import { ProgressFC } from '../../../fc/src/progress/component';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
 import type { ProgressApi } from '../../../internals/src/controller/progress/api';
 import { progressPropsConfig } from '../../../internals/src/controller/progress/api';
-import {
-	clampedNumberValueProp,
-	labelLangSegmentsProp,
-	maxProp,
-	unitProp,
-	variantProgressProp,
-	type ProgressVariantType,
-} from '../../../internals/src/props/index';
-import type { ClampedNumberValuePropType, LabelLangSegmentsPropType, MaxPropType, UnitPropType } from '../../../internals/src/schema/index';
+import { clampedNumberValueProp, labelLangSegmentsProp, maxProp, unitProp, variantProgressProp, type ProgressVariantType } from '../../../internals/src/props';
+import type { ClampedNumberValuePropType, LabelLangSegmentsPropType, MaxPropType, UnitPropType } from '../../../internals/src/schema';
 
 /**
  * The **Progress** component visualizes the completion status of a task or process. It supports both determinate (percentage-based) and indeterminate variants.
@@ -44,7 +38,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_label')
 	public watchLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
@@ -55,7 +49,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_max')
 	public watchMax(value?: MaxPropType): void {
-		maxProp.apply(value, (v) => {
+		this.applyProp(maxProp, value, (v) => {
 			this.setRenderProp('max', v);
 			this.watchValue(this.getRawProp('value'));
 		});
@@ -69,7 +63,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_unit')
 	public watchUnit(value?: UnitPropType): void {
-		unitProp.apply(value, (v) => this.setRenderProp('unit', v));
+		this.applyProp(unitProp, value);
 	}
 
 	/**
@@ -98,7 +92,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_variant')
 	public watchVariant(value?: ProgressVariantType): void {
-		variantProgressProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProgressProp, value);
 	}
 
 	/** Runs on every (re)insertion into the DOM, so a moved element keeps announcing its value. */
@@ -107,15 +101,11 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 	}
 
 	public componentWillLoad(): void {
-		labelLangSegmentsProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		maxProp.apply(this._max, (v) => {
-			this.setRenderProp('max', v);
-			this.watchValue(this.getRawProp('value'));
-		});
-		unitProp.apply(this._unit, (v) => this.setRenderProp('unit', v));
+		this.watchLabel(this._label);
+		this.watchMax(this._max);
+		this.watchUnit(this._unit);
 		this.watchValue(this._value);
-		variantProgressProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
-
+		this.watchVariant(this._variant);
 		this.setState('liveValue', this.getRenderProp('value'));
 	}
 

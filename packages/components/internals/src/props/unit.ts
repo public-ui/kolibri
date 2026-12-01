@@ -2,7 +2,6 @@ import type { UnitPropType } from '../schema/props/unit';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Unit prop for value display formatting
  *

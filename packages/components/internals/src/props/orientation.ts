@@ -1,7 +1,6 @@
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 export const orientationOptions = ['horizontal', 'vertical'] as const;
 export type OrientationPropType = (typeof orientationOptions)[number];
 

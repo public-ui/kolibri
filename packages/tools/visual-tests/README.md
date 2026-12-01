@@ -17,16 +17,20 @@ It takes screenshots of every component defined in the [React Sample App](https:
 
 ## Installation
 
-It is recommended to configure NPM via `.npmrc`:
+It is recommended to configure npm via `.npmrc`:
 
 ```bash
-# - npm
 engine-strict=true
 save-exact=true
+```
 
-# - pnpm
-shamefully-hoist=true # this is required for the visual tests to work
-workspace-concurrency=1
+pnpm reads its settings from `pnpm-workspace.yaml`:
+
+```yaml
+engineStrict: true
+saveExact: true
+shamefullyHoist: true # this is required for the visual tests to work
+workspaceConcurrency: 1
 ```
 
 You can install the `KoliBri` Visual Tests with `npm`, `pnpm` or `yarn`:

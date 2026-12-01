@@ -2,7 +2,6 @@ import type { KoliBriTableDataType, Stringified } from '../schema/index';
 import { parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Rows of a table body or footer.
  *

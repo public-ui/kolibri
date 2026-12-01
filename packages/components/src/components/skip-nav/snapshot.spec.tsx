@@ -1,9 +1,8 @@
 import { KolSkipNavTag } from '../../../internals/src/core/component-names';
-import type { SkipNavProps } from '../../../internals/src/schema/index';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolSkipNav } from './component';
 
-executeSnapshotTests<SkipNavProps>(
+executeSnapshotTests(
 	KolSkipNavTag,
 	[KolSkipNav],
 	[

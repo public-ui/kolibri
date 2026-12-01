@@ -1,5 +1,4 @@
 import type { Optgroup, RadioOption, SelectOption } from '../../schema/index';
-
 /**
  * Fills the map with the options by their key `-<index>`; options in an optgroup get the key of the
  * group as prefix, e.g. `-1-0`. Only options with a non-empty string label get a key.

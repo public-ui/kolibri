@@ -1,5 +1,4 @@
-import { isNumberString } from '../../props/helpers/normalizers';
-import type { NumberString } from '../../schema/index';
+import { isNumberString, type NumberString } from '../../schema';
 
 /**
  * Type in which a number field received its value. The field returns its value in that type, e.g. a

@@ -15,7 +15,6 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { LinkFCProps } from '../link/component';
 import { LinkFC } from '../link/component';
-
 export type NavFCProps = Omit<FunctionalComponentProps<NavApi>, 'hideLabel'> & {
 	/** ID of the `nav` landmark; the compact button controls it. */
 	navId: string;

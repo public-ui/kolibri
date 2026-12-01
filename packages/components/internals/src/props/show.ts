@@ -2,7 +2,6 @@ import type { ShowPropType } from '../schema/props/show';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Show prop for toggling element visibility
  *

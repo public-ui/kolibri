@@ -1,5 +1,6 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import clsx from '../../../internals/src/utils/clsx';
 import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 

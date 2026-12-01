@@ -2,7 +2,6 @@ import type { AllowMarkdownPropType } from '../schema/props/allow-markdown';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Allow Markdown prop for rendering markdown content
  *

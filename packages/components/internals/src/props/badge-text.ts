@@ -2,7 +2,6 @@ import type { BadgeTextPropType } from '../schema/props/badge-text';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Badge Text prop for highlighting text in labels
  *

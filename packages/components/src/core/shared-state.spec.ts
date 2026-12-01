@@ -1,5 +1,6 @@
 import type * as AdoptedStyleSheetsModule from 'adopted-style-sheets';
-import type * as AriaCurrentServiceModule from '../../internals/src/components/link/ariaCurrentService';
+
+import type * as AriaCurrentServiceModule from '../../internals/src/components/link/aria-current-service';
 import type * as I18nModule from '../../internals/src/core/i18n';
 import type * as RegisterOptionsModule from '../../internals/src/core/options';
 import type * as TooltipTrackingModule from '../../internals/src/utils/tooltip-open-tracking';
@@ -25,8 +26,8 @@ const loadCopy = <T>(load: () => T): T => {
 
 describe('state shared across bundle copies', () => {
 	it('notifies the location subscribers of every copy', () => {
-		const rootEntry = loadCopy(() => jest.requireActual<AriaCurrentService>('../../internals/src/components/link/ariaCurrentService'));
-		const customElements = loadCopy(() => jest.requireActual<AriaCurrentService>('../../internals/src/components/link/ariaCurrentService'));
+		const rootEntry = loadCopy(() => jest.requireActual<AriaCurrentService>('../../internals/src/components/link/aria-current-service'));
+		const customElements = loadCopy(() => jest.requireActual<AriaCurrentService>('../../internals/src/components/link/aria-current-service'));
 		const subscriber = jest.fn();
 
 		const unsubscribe = customElements.onLocationChange(subscriber, false);

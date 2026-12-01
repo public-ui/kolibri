@@ -1,6 +1,5 @@
 import { translate } from '../../i18n';
 import type { MaxLengthBehaviorPropType } from '../../schema/index';
-
 export const getCounterVisualText = (maxLengthBehavior: MaxLengthBehaviorPropType, maxLength: number | undefined, currentLength: number): string => {
 	if (typeof maxLength !== 'number') {
 		return translate('kol-character-counter-current', { placeholders: { current: String(currentLength) } });

@@ -1,6 +1,5 @@
 import type { KolFocusOptions } from '../schema';
 import { waitForThemed } from './element-themed';
-
 const MAX_FOCUS_ATTEMPTS = 10;
 
 /**

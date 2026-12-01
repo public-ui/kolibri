@@ -1,13 +1,11 @@
-import type { KolibriHTMLAttributes } from '../generic-types';
-
 import { propagateResetEventToForm, propagateSubmitEventToForm } from '../../components/form/controller';
 import type { InternalButtonProps, StencilUnknown } from '../../schema/index';
 import { setEventTarget } from '../../schema/index';
-import { nonce } from '../../utils/dev.utils';
+import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
-import type { FunctionalComponentProps } from '../generic-types';
+import type { FunctionalComponentProps, KolibriHTMLAttributes } from '../generic-types';
 import { TooltipBehavior } from '../tooltip/behavior';
 import type { ButtonApi } from './api';
 import type { ResolvedButtonProps } from './resolve-props';
@@ -62,7 +60,7 @@ export type ButtonItem = {
 export const createButtonItem = (getFlagHost: () => HTMLElement | undefined): ButtonItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLButtonElement>();
-	const ariaDescriptionId = nonce();
+	const ariaDescriptionId = createUniqueId('aria-description');
 	let resolved: ResolvedButtonProps | undefined;
 	let value: StencilUnknown;
 	let rootElement: HTMLElement | undefined;

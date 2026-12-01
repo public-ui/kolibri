@@ -2,7 +2,6 @@ import type { MsgPropType, Stringified } from '../schema/index';
 import { isObject, isString, parseJson } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Message prop for form fields
  *

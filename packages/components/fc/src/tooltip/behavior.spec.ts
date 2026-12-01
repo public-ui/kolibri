@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import { TooltipBehavior } from '../../../internals/src/controller/tooltip/behavior';
-import { getDocument } from '../../../internals/src/schema/index';
+import { getDocument } from '../../../internals/src/schema';
 
 type TooltipFixture = {
 	behavior: TooltipBehavior;

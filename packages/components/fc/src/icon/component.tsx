@@ -6,7 +6,6 @@ import type { IconApi } from '../../../internals/src/controller/icon/api';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import clsx from '../../../internals/src/utils/clsx';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const iconBem = bem.forBlock('kol-icon');
 const BEM_CLASS_ICON__ICON = iconBem('icon');
 

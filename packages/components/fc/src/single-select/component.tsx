@@ -3,7 +3,6 @@ import { h } from '@stencil/core';
 
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { IconFC } from '../icon/component';
-
 const singleSelectBem = bem.forBlock('kol-single-select');
 const customSuggestionsToggleBem = bem.forBlock('kol-custom-suggestions-toggle');
 

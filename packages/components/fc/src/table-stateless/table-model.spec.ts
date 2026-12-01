@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+
 import {
 	createSelectionModel,
 	getFixedOffsets,
@@ -7,7 +8,7 @@ import {
 	getSelectAllSelection,
 	getTableMinWidth,
 } from '../../../internals/src/controller/table-stateless/table-model';
-import type { KoliBriTableHeaderCell } from '../../../internals/src/schema/index';
+import type { KoliBriTableHeaderCell } from '../../../internals/src/schema';
 
 const cell = (key: string, width?: number): KoliBriTableHeaderCell => ({ key, label: key.toUpperCase(), width });
 

@@ -12,7 +12,6 @@ import { trimLabel, type InternalButtonProps } from '../../../internals/src/sche
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { PageSizeSelectInput } from './page-size-select';
-
 const paginationBem = bem.forBlock('kol-pagination');
 
 const leftDoubleArrowIcon = { left: 'kolicon-chevron-double-left' };

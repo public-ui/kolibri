@@ -2,7 +2,6 @@ import type { ActivePropType } from '../schema/props/active';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Active prop for navigation entries
  *

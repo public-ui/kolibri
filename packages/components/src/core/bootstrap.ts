@@ -1,5 +1,6 @@
 import type { Generic, LoaderCallback, RegisterOptions } from 'adopted-style-sheets';
 import { register as coreRegister } from 'adopted-style-sheets';
+
 import { initializeI18n } from '../../internals/src/core/i18n';
 import { setRegisterOptions } from '../../internals/src/core/options';
 import type { Mode } from '../../internals/src/schema/index';

@@ -2,7 +2,6 @@ import type { RequiredPropType } from '../schema/props/required';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Required prop for form fields
  *

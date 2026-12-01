@@ -3,7 +3,6 @@ import { inputTextTypeOptions } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isEnumOption, normalizeString } from './helpers/normalizers';
-
 /**
  * Type prop of the text input
  *

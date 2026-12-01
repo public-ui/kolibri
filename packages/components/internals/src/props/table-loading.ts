@@ -2,7 +2,6 @@ import type { TableLoadingPropType } from '../schema/props/table-loading';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Whether a table shows its loading spinner.
  *

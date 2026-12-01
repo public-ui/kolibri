@@ -1,6 +1,5 @@
 import { alignProp, drawerCallbacksProp, hasCloserProp, labelLangSegmentsProp, levelProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the drawer component.
  *

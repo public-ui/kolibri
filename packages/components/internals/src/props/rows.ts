@@ -2,7 +2,6 @@ import type { RowsPropType } from '../schema/props/rows';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumber } from './helpers/normalizers';
-
 /**
  * Rows prop of the textarea
  *

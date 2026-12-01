@@ -5,9 +5,9 @@ import type { ButtonItem } from '../../../internals/src/controller/button/item';
 import { createButtonItem } from '../../../internals/src/controller/button/item';
 import { createItemPool } from '../../../internals/src/controller/item-pool';
 import { translate } from '../../../internals/src/i18n';
+import type { KoliBriTableHeaderCell } from '../../../internals/src/schema';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import type { KoliBriTableHeaderCell } from '../../../internals/src/schema/index';
-import { createUniqueId, nonce } from '../../../internals/src/utils/dev.utils';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 import { AlertFC } from '../alert/component';
 import { ButtonFC } from '../button/component';
@@ -77,7 +77,7 @@ export const createTableSettings = (getHost: () => HTMLElement | undefined, requ
 	);
 	const dialog = createDialogItem(getHost, requestRender, () => rootElement);
 	const alertHeadingId = createUniqueId('alert-heading');
-	const alertCloserAriaDescriptionId = nonce();
+	const alertCloserAriaDescriptionId = createUniqueId('closer-description');
 
 	let receivedHeaderCells: KoliBriTableHeaderCell[][] | undefined;
 	let headerCells: KoliBriTableHeaderCell[][] = [];

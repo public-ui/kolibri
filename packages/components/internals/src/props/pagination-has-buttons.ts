@@ -2,7 +2,6 @@ import type { PaginationHasButton, Stringified } from '../schema/index';
 import { parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Has buttons prop of `kol-pagination`
  *

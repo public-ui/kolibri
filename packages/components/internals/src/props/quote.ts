@@ -2,7 +2,6 @@ import type { QuotePropType } from '../schema/props/quote';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Quote prop for cited text content
  *

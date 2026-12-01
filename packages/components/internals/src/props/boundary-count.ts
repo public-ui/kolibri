@@ -1,7 +1,6 @@
 import type { BoundaryCountPropType } from '../schema/props/boundary-count';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Boundary count prop of `kol-pagination`
  *

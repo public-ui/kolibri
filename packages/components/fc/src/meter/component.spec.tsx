@@ -1,4 +1,5 @@
 import { h } from '@stencil/core';
+
 import { renderFunctionalComponentToSpecPage } from '../../../src/utils/testing';
 import { MeterFC } from './component';
 

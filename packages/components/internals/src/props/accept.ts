@@ -2,7 +2,6 @@ import type { AcceptPropType } from '../schema/props/accept';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Accept prop for file fields
  *

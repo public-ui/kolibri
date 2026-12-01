@@ -2,7 +2,6 @@ import type { MaxLengthPropType } from '../schema/props/max-length';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumber } from './helpers/normalizers';
-
 /**
  * Max length prop for text-based form fields
  *

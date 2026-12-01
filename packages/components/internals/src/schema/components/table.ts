@@ -16,7 +16,6 @@ import type { BadgeProps } from './badge';
 import type { InternalButtonProps } from './button';
 import type { LinkProps } from './link';
 import type { KoliBriPaginationProps } from './pagination';
-
 /**
  * Action column item type that can be either a button or a link.
  */

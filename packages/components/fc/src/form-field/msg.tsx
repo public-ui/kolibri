@@ -1,9 +1,10 @@
 import { type FunctionalComponent as FC, h } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
-import type { AlertPropType, IdPropType, MsgPropType, Stringified } from '../../../internals/src/schema/index';
-import { normalizeMsg } from '../../../internals/src/schema/index';
+
+import type { AlertPropType, IdPropType, MsgPropType, Stringified } from '../../../internals/src/schema';
+import { normalizeMsg } from '../../../internals/src/schema';
 import clsx from '../../../internals/src/utils/clsx';
-import { createRelatedUniqueId, createUniqueId, nonce } from '../../../internals/src/utils/dev.utils';
+import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 import { AlertFC } from '../alert/component';
 
 export type FormFieldMsgFCProps = JSXBase.HTMLAttributes<HTMLElement> & {
@@ -21,10 +22,10 @@ export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, msg, i
 		<AlertFC
 			alert={hideMsg ? false : (message?._alert ?? alert === true)}
 			class={clsx('kol-form-field__msg', hideMsg && 'visually-hidden', classNames)}
-			closerAriaDescriptionId={nonce()}
+			closerAriaDescriptionId={createRelatedUniqueId(id, 'msg-closer-description')}
 			handleCloserClick={() => undefined}
 			hasCloser={false}
-			headingId={createUniqueId('alert-heading')}
+			headingId={createRelatedUniqueId(id, 'msg-heading')}
 			id={createRelatedUniqueId(id, 'msg')}
 			label=""
 			level={0}

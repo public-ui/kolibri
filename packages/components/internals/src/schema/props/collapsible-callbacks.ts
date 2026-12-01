@@ -1,6 +1,5 @@
 import type { Callback } from '../enums';
 import type { EventValueOrEventCallback } from '../types/callbacks';
-
 /* types */
 
 /**

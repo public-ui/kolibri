@@ -3,7 +3,6 @@ import { textareaResizeOptions } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isEnumOption, normalizeString } from './helpers/normalizers';
-
 /**
  * Resize prop of the textarea
  *

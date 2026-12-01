@@ -2,7 +2,6 @@ import type { ClampedNumberValuePropType } from '../schema/props/value-number-cl
 import type { SimpleProp } from './helpers/factory';
 import { createDependentPropDefinition } from './helpers/factory';
 import { normalizeNumber } from './helpers/normalizers';
-
 /**
  * Clamped value prop for bounded numeric ranges
  *

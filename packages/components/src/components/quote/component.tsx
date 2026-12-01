@@ -1,12 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { QuoteFC } from '../../../fc/src/quote/component';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
 import type { QuoteApi } from '../../../internals/src/controller/quote/api';
 import { quotePropsConfig } from '../../../internals/src/controller/quote/api';
-import { hrefProp, labelLangSegmentsProp, quoteProp, variantQuoteProp, type QuoteVariantType } from '../../../internals/src/props/index';
-import type { HrefPropType, LabelLangSegmentsPropType, QuotePropType } from '../../../internals/src/schema/index';
+import { hrefProp, labelLangSegmentsProp, quoteProp, variantQuoteProp, type QuoteVariantType } from '../../../internals/src/props';
+import type { HrefPropType, LabelLangSegmentsPropType, QuotePropType } from '../../../internals/src/schema';
 
 /**
  * The **Quote** component has two variants: a short inline (`inline`) and an indented block (`block`) variant. Both variants include a link to the source of the quote.
@@ -29,7 +30,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_href')
 	public watchHref(value?: HrefPropType): void {
-		hrefProp.apply(value, (v) => this.setRenderProp('href', v), this.isRequired('href'));
+		this.applyProp(hrefProp, value);
 	}
 
 	/**
@@ -40,7 +41,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_label')
 	public watchLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
@@ -51,7 +52,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_quote')
 	public watchQuote(value?: QuotePropType): void {
-		quoteProp.apply(value, (v) => this.setRenderProp('quote', v));
+		this.applyProp(quoteProp, value);
 	}
 
 	/**
@@ -62,14 +63,14 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_variant')
 	public watchVariant(value?: QuoteVariantType): void {
-		variantQuoteProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantQuoteProp, value);
 	}
 
 	public componentWillLoad(): void {
-		hrefProp.apply(this._href, (v) => this.setRenderProp('href', v), this.isRequired('href'));
-		labelLangSegmentsProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		quoteProp.apply(this._quote, (v) => this.setRenderProp('quote', v));
-		variantQuoteProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
+		this.watchHref(this._href);
+		this.watchLabel(this._label);
+		this.watchQuote(this._quote);
+		this.watchVariant(this._variant);
 	}
 
 	public render(): JSX.Element {

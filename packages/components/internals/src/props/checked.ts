@@ -2,7 +2,6 @@ import type { CheckedPropType } from '../schema/props/checked';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Checked prop of `kol-input-checkbox`
  *

@@ -9,7 +9,6 @@ import { preventFocus } from '../../../internals/src/utils/element-interaction';
 import KolHeadingFc from '../app/Heading/Heading';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { SpanFC } from '../span/component';
-
 /**
  * Renders a collapsible — `kol-accordion` and `kol-details` — on the native `<details>`/`<summary>`
  * elements.

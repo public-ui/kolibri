@@ -2,7 +2,6 @@ import type { NumberString } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeInputNumber } from './helpers/normalizers';
-
 /**
  * Value prop for the number fields
  *

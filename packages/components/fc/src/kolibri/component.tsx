@@ -6,7 +6,6 @@ import { kolibriPropsConfig, type KolibriApi } from '../../../internals/src/cont
 import { resolveFcProps } from '../../../internals/src/controller/props-from-config';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const kolibriBem = bem.forBlock('kol-kolibri');
 
 export type KolibriFCProps = FunctionalComponentProps<KolibriApi> & {

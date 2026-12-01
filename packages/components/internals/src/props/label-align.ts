@@ -2,7 +2,6 @@ import type { LabelAlignPropType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 const labelAlignOptions: readonly LabelAlignPropType[] = ['left', 'right'];
 
 /**

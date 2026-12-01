@@ -6,7 +6,6 @@ import type { TooltipApi } from '../../../internals/src/controller/tooltip/api';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import type { TooltipAlignPropType } from '../../../internals/src/schema/index';
 import { SpanFC } from '../span/component';
-
 type TooltipFCProps = Pick<FunctionalComponentProps<TooltipApi>, 'label'> & {
 	badgeText?: string;
 	id?: string;

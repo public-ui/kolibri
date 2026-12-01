@@ -2,7 +2,6 @@ import type { HasCounterPropType } from '../schema/props/has-counter';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Has counter prop for text-based form fields
  *

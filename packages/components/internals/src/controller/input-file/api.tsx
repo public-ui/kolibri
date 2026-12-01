@@ -2,7 +2,6 @@ import { acceptProp, accessKeyProp, horizontalIconsProp, multipleProp, requiredP
 import type { FormFieldBaseStates } from '../form-field/api';
 import { formFieldBasePropsConfig } from '../form-field/api';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 export const inputFilePropsConfig = {
 	required: [...formFieldBasePropsConfig.required],
 	optional: [

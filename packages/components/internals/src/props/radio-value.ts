@@ -1,7 +1,6 @@
 import type { StencilUnknown } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Value prop of `kol-input-radio`
  *

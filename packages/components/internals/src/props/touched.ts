@@ -2,7 +2,6 @@ import type { TouchedPropType } from '../schema/props/touched';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Touched prop for form fields
  *

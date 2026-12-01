@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+
 import * as componentNames from '../../internals/src/core/component-names';
 
 const tagEntries = (): [string, string][] => Object.entries(componentNames).filter(([name]) => name.endsWith('Tag'));

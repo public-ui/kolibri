@@ -1,6 +1,5 @@
 import type { CollapsibleCallbacksPropType } from '../../schema/index';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
-
 /**
  * Delay between flipping `_open` and announcing the new state.
  *

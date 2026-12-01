@@ -1,6 +1,5 @@
 import type { KoliBriComponentsBemSchema } from '../../schema/bem-registry';
 import { bem } from '../../schema/bem-registry';
-
 type KeysOfSet<T> = T extends Set<infer U> ? U : never;
 
 /**

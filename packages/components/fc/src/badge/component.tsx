@@ -8,7 +8,6 @@ import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import { SpanFC } from '../span/component';
-
 const badgeBem = bem.forBlock('kol-badge');
 const BEM_CLASS_BADGE__LABEL = badgeBem('label');
 const BEM_CLASS_BADGE__SMART_BUTTON = badgeBem('smart-button');

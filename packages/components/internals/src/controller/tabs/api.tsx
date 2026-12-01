@@ -2,7 +2,6 @@ import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorPro
 import type { KolFocusOptions } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 import type { TabsButton } from './button-item';
-
 /**
  * Props configuration for the tabs component.
  *

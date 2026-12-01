@@ -1,14 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { VersionFC } from '../../../fc/src/version/component';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
 import type { VersionApi } from '../../../internals/src/controller/version/api';
 import { versionPropsConfig } from '../../../internals/src/controller/version/api';
 import { translate } from '../../../internals/src/i18n';
-import { labelProp } from '../../../internals/src/props/index';
-import type { ColorPair, KoliBriIconsProp, LabelPropType, VersionProps } from '../../../internals/src/schema/index';
-import { createContrastColorPair } from '../../../internals/src/schema/index';
+import { labelProp } from '../../../internals/src/props';
+import type { ColorPair, KoliBriIconsProp, LabelPropType } from '../../../internals/src/schema';
+import { createContrastColorPair } from '../../../internals/src/schema';
 
 /**
  * Fixed background color of the version badge, paired with the contrast-safe foreground the badge
@@ -35,21 +36,22 @@ const VERSION_ICON = { left: { icon: 'kolicon-version', label: translate('kol-ve
 	},
 	shadow: true,
 })
-export class KolVersion extends BaseWebComponent<VersionApi> implements VersionProps, WebComponentInterface<VersionApi> {
+export class KolVersion extends BaseWebComponent<VersionApi> implements WebComponentInterface<VersionApi> {
 	protected readonly propsConfig: PropsConfigShape = versionPropsConfig;
 
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 	}
 
 	public componentWillLoad(): void {
-		labelProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.watchLabel(this._label);
 	}
 
 	public render(): JSX.Element {

@@ -8,7 +8,6 @@ import { translate } from '../../../internals/src/i18n';
 import type { SpinVariantType } from '../../../internals/src/props/index';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const spinBem = bem.forBlock('kol-spin');
 const BEM_CLASS_SPIN__LOADER = spinBem('loader');
 const DOT_ELEMENTS = ['1', '2', '3', 'neutral'] as const;

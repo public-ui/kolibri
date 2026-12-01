@@ -1,7 +1,6 @@
 import type { SiblingCountPropType } from '../schema/props/sibling-count';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Sibling count prop of `kol-pagination`
  *

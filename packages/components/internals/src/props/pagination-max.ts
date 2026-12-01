@@ -2,7 +2,6 @@ import type { MaxPropType } from '../schema/props/max';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumberType } from './helpers/normalizers';
-
 /**
  * Max prop of `kol-pagination`
  *

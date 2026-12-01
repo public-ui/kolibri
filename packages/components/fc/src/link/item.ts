@@ -1,13 +1,13 @@
 import type { JSXBase } from '@stencil/core/internal';
 
-import { onLocationChange, type UnsubscribeFunction } from '../../../internals/src/components/link/ariaCurrentService';
+import { onLocationChange, type UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { EmbeddedLinkProps, ResolvedLinkProps } from '../../../internals/src/controller/link/resolve-props';
 import { resolveLinkProps } from '../../../internals/src/controller/link/resolve-props';
 import { TooltipBehavior } from '../../../internals/src/controller/tooltip/behavior';
-import type { AlignPropType } from '../../../internals/src/schema/index';
-import { setEventTarget } from '../../../internals/src/schema/index';
-import { nonce } from '../../../internals/src/utils/dev.utils';
+import type { AlignPropType } from '../../../internals/src/schema';
+import { setEventTarget } from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 import type { LinkFCProps } from './component';
@@ -43,7 +43,7 @@ export type LinkItem = {
 export const createLinkItem = (requestRender: () => void): LinkItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLAnchorElement>();
-	const ariaDescriptionId = nonce();
+	const ariaDescriptionId = createUniqueId('aria-description');
 	let resolved: ResolvedLinkProps | undefined;
 	let ariaCurrent = '';
 	let rootElement: HTMLElement | undefined;

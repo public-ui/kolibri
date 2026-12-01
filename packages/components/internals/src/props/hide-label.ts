@@ -2,7 +2,6 @@ import type { HideLabelPropType } from '../schema/props/hide-label';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Hide Label prop for controlling label visibility
  *

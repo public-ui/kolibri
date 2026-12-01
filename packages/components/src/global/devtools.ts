@@ -1,4 +1,5 @@
 import { Env } from '@stencil/core';
+
 import { setKolibriVersion } from '../../internals/src/core/version';
 import {
 	getColorContrastAnalysis,

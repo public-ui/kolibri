@@ -1,7 +1,6 @@
 import { activeProp, hrefProp, labelLangSegmentsProp } from '../../props';
 import type { KolFocusOptions } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the tree item component.
  *

@@ -2,7 +2,6 @@ import type { PlaceholderPropType } from '../schema/props/placeholder';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Placeholder prop for text-based form fields
  *

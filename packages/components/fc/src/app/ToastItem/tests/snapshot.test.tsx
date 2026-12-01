@@ -1,5 +1,6 @@
 import { h } from '@stencil/core';
-import type { Toast } from '../../../../../internals/src/schema/index';
+
+import type { Toast } from '../../../../../internals/src/schema';
 import { renderFunctionalComponentToSpecPage } from '../../../../../src/utils/testing';
 import ToastItemFc from '../ToastItem';
 

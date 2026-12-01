@@ -1,7 +1,6 @@
 import type { ComponentKeys, ResourcePrefix } from './core/i18n';
 import { getI18nInstance, initializeI18n } from './core/i18n';
 import { isTestMode } from './schema/index';
-
 type Options = {
 	count?: number;
 	placeholders?: { [K: string]: string };

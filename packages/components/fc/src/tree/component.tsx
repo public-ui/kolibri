@@ -5,7 +5,6 @@ import type { FunctionalComponentProps } from '../../../internals/src/controller
 import type { TreeApi } from '../../../internals/src/controller/tree/api';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 const treeBem = bem.forBlock('kol-tree');
 const BEM_CLASS_TREE__TREEVIEW_NAVIGATION = treeBem('treeview-navigation');
 

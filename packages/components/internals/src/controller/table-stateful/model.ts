@@ -9,7 +9,6 @@ import type {
 	KoliBriTableSelection,
 	KoliBriTableSelectionKeys,
 } from '../../schema/index';
-
 /** One sorted column; the order of the entries is the sort priority. */
 export type SortData = {
 	label: string;

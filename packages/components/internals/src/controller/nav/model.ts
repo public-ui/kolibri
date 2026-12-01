@@ -1,5 +1,4 @@
 import type { ButtonOrLinkOrTextWithChildrenProps, ButtonWithChildrenProps, LinkProps, LinkWithChildrenProps } from '../../schema/index';
-
 /** The children of an entry; an expanded entry is identified by the identity of its children array. */
 export type NavChildren = ButtonOrLinkOrTextWithChildrenProps[];
 

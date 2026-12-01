@@ -1,5 +1,4 @@
 import { getSharedState } from '../core/shared-state';
-
 const shared = getSharedState('tooltips', () => ({ open: 0 }));
 
 export const tooltipOpened = () => {

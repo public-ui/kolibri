@@ -2,7 +2,6 @@ import type { SelectedPropType } from '../schema/props/selected';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeNumber } from './helpers/normalizers';
-
 /**
  * Index of the selected entry of a list-like component (e.g. the active tab).
  *

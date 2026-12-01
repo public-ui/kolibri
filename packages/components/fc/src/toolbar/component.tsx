@@ -3,7 +3,7 @@ import { h } from '@stencil/core';
 
 import type { FunctionalComponentProps } from '../../../internals/src/controller/generic-types';
 import type { ToolbarApi } from '../../../internals/src/controller/toolbar/api';
-import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../../internals/src/controller/toolbar/item';
+import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../../internals/src/controller/toolbar/entry-item';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';

@@ -11,7 +11,6 @@ import KolHeadingFc from '../app/Heading/Heading';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import { renderLabelWithLang } from '../span/component';
-
 const cardBem = bem.forBlock('kol-card');
 const BEM_CLASS_CARD__CLOSE_BUTTON = cardBem('close-button');
 const BEM_CLASS_CARD__CONTENT = cardBem('content');

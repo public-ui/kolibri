@@ -1,4 +1,5 @@
 import { setTagTransformer } from '@stencil/core';
+
 import { guardTagNameTransformer, type TagNameTransformer } from '../../internals/src/core/tag-transformer';
 
 /*

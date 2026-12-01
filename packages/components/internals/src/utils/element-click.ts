@@ -1,5 +1,4 @@
 import { waitForThemed } from './element-themed';
-
 const MAX_CLICK_ATTEMPTS = 3;
 
 /**

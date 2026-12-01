@@ -2,7 +2,6 @@ import type { HideMsgPropType } from '../schema/props/hide-msg';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Hide message prop for form fields
  *

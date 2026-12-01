@@ -5,10 +5,10 @@ import { BaseWebComponent } from '../../../internals/src/controller/base-web-com
 import type { ResolvedButtonProps } from '../../../internals/src/controller/button/resolve-props';
 import { resolveCardCloseButtonProps } from '../../../internals/src/controller/card/close-button';
 import { TooltipBehavior } from '../../../internals/src/controller/tooltip/behavior';
-import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../../internals/src/props/index';
-import { trimLabel, type HeadingLevel, type KoliBriDialogEventCallbacks, type LabelLangSegmentsPropType } from '../../../internals/src/schema/index';
-import type { ModalVariantPropType } from '../../../internals/src/schema/props/variant/modal';
-import { createUniqueId, nonce } from '../../../internals/src/utils/dev.utils';
+import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../../internals/src/props';
+import { trimLabel, type HeadingLevel, type KoliBriDialogEventCallbacks, type LabelLangSegmentsPropType } from '../../../internals/src/schema';
+import type { ModalVariantPropType } from '../../../internals/src/schema/props';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 import { lockScroll, unlockScroll } from '../../../internals/src/utils/scroll-lock';
@@ -76,7 +76,7 @@ export const createDialogItem = (
 	const dialogRef = createCtaRef<HTMLDialogElement>();
 	const cardCloseButtonRef = createCtaRef<HTMLButtonElement>();
 	const cardCloseTooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
-	const ariaDescriptionId = nonce();
+	const ariaDescriptionId = createUniqueId('aria-description');
 	const headingId = createUniqueId('dialog-heading');
 	/* The scroll lock is counted per owner; the item is the owner of its dialog's lock. */
 	const scrollLockOwner = {};

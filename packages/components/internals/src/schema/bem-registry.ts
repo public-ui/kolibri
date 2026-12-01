@@ -1,5 +1,4 @@
 import { generateBemClassNames } from 'typed-bem';
-
 /**
  * Central BEM Schema Registry for all KoliBri Components
  *

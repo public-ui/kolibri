@@ -1,7 +1,8 @@
 import type { JSX } from '@stencil/core';
+
 import type { PropsConfigShape } from '../../../internals/src/controller/generic-types';
 import { selectPropsConfig } from '../../../internals/src/controller/select/api';
-import type { InputTypeOnDefault, Option, ShortKeyPropType, StencilUnknown, Stringified } from '../../../internals/src/schema/index';
+import type { InputTypeOnDefault, Option, ShortKeyPropType, StencilUnknown, Stringified } from '../../../internals/src/schema';
 import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { BaseSelectWebComponent } from '../select/base-web-component';
@@ -98,16 +99,6 @@ export class PageSizeSelect extends BaseSelectWebComponent {
 		return undefined;
 	}
 
-	/** Call once per render of the embedding element. */
-	public render(input: PageSizeSelectInput): JSX.Element {
-		if (this.loaded) {
-			this.update(input);
-		} else {
-			this.load(input);
-		}
-		return this.renderSelectField();
-	}
-
 	/** Call from `componentDidRender` of the embedding element. */
 	public sync(): void {
 		this.syncFormField();
@@ -172,6 +163,16 @@ export class PageSizeSelect extends BaseSelectWebComponent {
 			this.value = input.value;
 			this.applyValue(input.value);
 		}
+	}
+
+	/** Call once per render of the embedding element. */
+	public render(input: PageSizeSelectInput): JSX.Element {
+		if (this.loaded) {
+			this.update(input);
+		} else {
+			this.load(input);
+		}
+		return this.renderSelectField();
 	}
 }
 

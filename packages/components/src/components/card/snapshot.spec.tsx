@@ -1,9 +1,8 @@
 import { KolCardTag } from '../../../internals/src/core/component-names';
-import type { CardProps } from '../../../internals/src/schema/index';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolCard } from './component';
 
-executeSnapshotTests<CardProps>(
+executeSnapshotTests(
 	KolCardTag,
 	[KolCard],
 	[

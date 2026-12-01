@@ -2,7 +2,6 @@ import type { Option, StencilUnknown } from '../../schema/index';
 import { parseJson } from '../../schema/index';
 import type { ExtractPropKey, InternalPropValue, Prop, PropDefinition } from './factory';
 import { createPropDefinition } from './factory';
-
 const getLabel = (option: unknown): unknown => (typeof option === 'object' && option !== null ? (option as { label?: unknown }).label : undefined);
 
 const isValidOption = (option: unknown): boolean => {

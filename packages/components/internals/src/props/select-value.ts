@@ -1,7 +1,6 @@
 import type { StencilUnknown, Stringified } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Value prop of `kol-select`
  *

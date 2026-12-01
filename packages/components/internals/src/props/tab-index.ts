@@ -3,7 +3,6 @@ import { a11yHint } from '../schema/utils/a11y.tipps';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeInteger } from './helpers/normalizers';
-
 /**
  * TabIndex prop for controlling tab order
  *

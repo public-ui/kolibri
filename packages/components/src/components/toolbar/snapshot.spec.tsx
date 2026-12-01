@@ -1,7 +1,6 @@
 import { KolToolbarTag } from '../../../internals/src/core/component-names';
-import type { ToolbarItemsPropType, ToolbarProps } from '../../../internals/src/schema/index';
+import type { ToolbarItemsPropType } from '../../../internals/src/schema';
 import { executeSnapshotTests } from '../../utils/testing';
-
 import { KolToolbar } from './component';
 
 const ITEMS: ToolbarItemsPropType = [
@@ -16,7 +15,7 @@ const ITEMS: ToolbarItemsPropType = [
 	},
 ];
 
-executeSnapshotTests<ToolbarProps>(
+executeSnapshotTests(
 	KolToolbarTag,
 	[KolToolbar],
 	[

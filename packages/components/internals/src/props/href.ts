@@ -2,7 +2,6 @@ import type { HrefPropType } from '../schema/props/href';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Href prop for links and navigation
  *

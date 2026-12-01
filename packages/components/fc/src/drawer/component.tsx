@@ -9,7 +9,6 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import type { CardFCProps } from '../card/component';
 import { CardFC } from '../card/component';
 import { DialogFC } from '../dialog/component';
-
 const drawerBem = bem.forBlock('kol-drawer');
 const BEM_CLASS_DRAWER__CONTENT = drawerBem('content');
 const BEM_CLASS_DRAWER__DIALOG = drawerBem('dialog');

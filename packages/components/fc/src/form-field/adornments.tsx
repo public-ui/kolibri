@@ -1,7 +1,8 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core/internal';
+
 import type { ButtonItemFcProps } from '../../../internals/src/controller/button/item';
-import type { IconOrIconClass, KoliBriHorizontalIcons } from '../../../internals/src/schema/index';
+import type { IconOrIconClass, KoliBriHorizontalIcons } from '../../../internals/src/schema';
 import { ButtonFC } from '../button/component';
 import { IconFC } from '../icon/component';
 

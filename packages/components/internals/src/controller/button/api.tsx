@@ -23,7 +23,6 @@ import {
 } from '../../props';
 import type { KolFocusOptions } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape, WebComponentInterface } from '../generic-types';
-
 /**
  * Props configuration for the button component.
  *

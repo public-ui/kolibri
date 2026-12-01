@@ -12,7 +12,6 @@ import {
 	tooltipAlignProp,
 } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * `page` and `pageSize` hold the clamped page and the page size resolved against the options, not the
  * raw props. Without `_label` the pagination uses the translation `kol-pagination` as the label of

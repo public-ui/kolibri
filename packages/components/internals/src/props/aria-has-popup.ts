@@ -2,7 +2,6 @@ import type { AriaHasPopupPropType } from '../schema/props/aria-has-popup';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { isEnumOption } from './helpers/normalizers';
-
 const ARIA_HAS_POPUP_OPTIONS: readonly AriaHasPopupPropType[] = ['dialog', 'false', 'grid', 'listbox', 'menu', 'tree', 'true'];
 
 /**

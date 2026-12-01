@@ -2,7 +2,6 @@ import type { StringValuePropType } from '../schema/props/value-string';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Value prop for text-based form fields
  *

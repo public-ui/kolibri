@@ -6,7 +6,6 @@ import type { VersionApi } from '../../../internals/src/controller/version/api';
 import type { ColorPair, KoliBriIconsProp } from '../../../internals/src/schema/index';
 import { BadgeFC } from '../badge/component';
 import { BemRootNodeFC } from '../bem-root-node/component';
-
 type VersionFCProps = Pick<FunctionalComponentProps<VersionApi>, 'class' | 'label'> & {
 	/** Contrast-safe badge colour pair, fixed by the web component. */
 	color: ColorPair;

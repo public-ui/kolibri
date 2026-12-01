@@ -1,18 +1,19 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
+
 import { BreadcrumbFC } from '../../../fc/src/breadcrumb/component';
-import type { UnsubscribeFunction } from '../../../internals/src/components/link/ariaCurrentService';
-import { onLocationChange } from '../../../internals/src/components/link/ariaCurrentService';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { BreadcrumbApi } from '../../../internals/src/controller/breadcrumb/api';
 import { breadcrumbPropsConfig } from '../../../internals/src/controller/breadcrumb/api';
 import type { BreadcrumbLinkItem } from '../../../internals/src/controller/breadcrumb/link-item';
 import { createBreadcrumbLinkItem } from '../../../internals/src/controller/breadcrumb/link-item';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
-import { breadcrumbLinksProp, labelProp } from '../../../internals/src/props/index';
-import type { BreadcrumbLinkProps, BreadcrumbProps, LabelPropType, Stringified } from '../../../internals/src/schema/index';
-import { a11yHintLabelingLandmarks } from '../../../internals/src/schema/index';
+import { breadcrumbLinksProp, labelProp } from '../../../internals/src/props';
+import type { BreadcrumbLinkProps, LabelPropType, Stringified } from '../../../internals/src/schema';
+import { a11yHintLabelingLandmarks } from '../../../internals/src/schema';
 import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique-nav-labels';
 
 /**
@@ -25,10 +26,12 @@ import { addNavLabel, removeNavLabel } from '../../../internals/src/utils/unique
 	},
 	shadow: true,
 })
-export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements BreadcrumbProps, WebComponentInterface<BreadcrumbApi> {
-	@Element() protected readonly host?: HTMLKolBreadcrumbElement;
+export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements WebComponentInterface<BreadcrumbApi> {
+	@Element()
+	protected readonly host?: HTMLKolBreadcrumbElement;
 
-	@State() public linkItems: BreadcrumbLinkItem[] = [];
+	@State()
+	public linkItems: BreadcrumbLinkItem[] = [];
 
 	private unsubscribeOnLocationChange?: UnsubscribeFunction;
 
@@ -43,7 +46,8 @@ export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements Br
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
@@ -53,7 +57,8 @@ export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements Br
 	/**
 	 * Defines the list of links combined with their labels to render.
 	 */
-	@Prop() public _links!: Stringified<BreadcrumbLinkProps[]>;
+	@Prop()
+	public _links!: Stringified<BreadcrumbLinkProps[]>;
 
 	@Watch('_links')
 	public watchLinks(value?: Stringified<BreadcrumbLinkProps[]>): void {
@@ -62,7 +67,7 @@ export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements Br
 
 	public componentWillLoad(): void {
 		this.applyLabel(this._label, true);
-		this.applyLinks(this._links);
+		this.watchLinks(this._links);
 
 		this.unsubscribeOnLocationChange = onLocationChange((location) => {
 			this.linkItems = this.linkItems.map((item) => {
@@ -99,13 +104,13 @@ export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements Br
 		if (!initial) {
 			removeNavLabel(this.getRenderProp('label'));
 		}
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 		a11yHintLabelingLandmarks(value);
 		addNavLabel(this.getRenderProp('label'));
 	}
 
 	private applyLinks(value: Stringified<BreadcrumbLinkProps[]> | undefined): void {
-		breadcrumbLinksProp.apply(value, (links) => {
+		this.applyProp(breadcrumbLinksProp, value, (links) => {
 			this.setRenderProp('links', links);
 			this.linkItems.forEach((item) => item.destroy());
 			this.linkItems = links.map((link) => createBreadcrumbLinkItem(link, () => this.host));

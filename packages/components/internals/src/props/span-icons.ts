@@ -2,7 +2,6 @@ import type { KoliBriIconsProp } from '../schema/types/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeObject, normalizeString } from './helpers/normalizers';
-
 /**
  * Icons prop for multi-directional icon display
  *

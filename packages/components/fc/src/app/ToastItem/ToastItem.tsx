@@ -1,10 +1,10 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
-import { type Toast } from '../../../../internals/src/schema/index';
-import { AlertFC } from '../../alert/component';
 
+import { type Toast } from '../../../../internals/src/schema';
 import clsx from '../../../../internals/src/utils/clsx';
 import { createUniqueId, nonce } from '../../../../internals/src/utils/dev.utils';
+import { AlertFC } from '../../alert/component';
 
 type ToastItemProps = JSXBase.HTMLAttributes<HTMLDivElement> & {
 	status: 'adding' | 'settled' | 'removing';

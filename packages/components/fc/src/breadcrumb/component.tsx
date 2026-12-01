@@ -4,8 +4,8 @@ import { Fragment, h } from '@stencil/core';
 import type { BreadcrumbApi } from '../../../internals/src/controller/breadcrumb/api';
 import type { BreadcrumbLinkItem } from '../../../internals/src/controller/breadcrumb/link-item';
 import type { FunctionalComponentProps } from '../../../internals/src/controller/generic-types';
+import { trimLabel } from '../../../internals/src/schema';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import { trimLabel } from '../../../internals/src/schema/index';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { IconFC } from '../icon/component';
 import { LinkFC } from '../link/component';
@@ -20,8 +20,8 @@ const BEM_CLASS_BREADCRUMB__LIST_ELEMENT_SPAN = breadcrumbBem('list-element-span
 const BEM_CLASS_BREADCRUMB__SEPARATOR = breadcrumbBem('separator');
 
 /**
- * Historic literal from the predecessor's empty-state icon. Deliberately not a BEM element
- * class (single underscore) — kept byte-identical so descendant selectors keep matching.
+ * Class of the empty-state icon. Deliberately not a BEM element class (single underscore): the
+ * literal stays unchanged so existing descendant selectors keep matching.
  */
 const CLASS_BREADCRUMB_EMPTY_STATE_ICON = 'kol-breadcrumb_icon';
 

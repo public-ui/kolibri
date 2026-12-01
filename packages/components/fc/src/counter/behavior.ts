@@ -3,8 +3,8 @@ import type { CounterApi } from '../../../internals/src/controller/counter/api';
 import { counterPropsConfig } from '../../../internals/src/controller/counter/api';
 import { getCounterAriaText, getCounterMaxText, getCounterVisualText } from '../../../internals/src/controller/counter/texts';
 import type { BehaviorInterface, ResolvedInputProps, StateAccess } from '../../../internals/src/controller/generic-types';
-import { hasCounterProp, maxLengthBehaviorProp, maxLengthProp } from '../../../internals/src/props/index';
-import type { MaxLengthBehaviorPropType } from '../../../internals/src/schema/index';
+import { hasCounterProp, maxLengthBehaviorProp, maxLengthProp } from '../../../internals/src/props';
+import type { MaxLengthBehaviorPropType } from '../../../internals/src/schema';
 import { createRelatedUniqueId } from '../../../internals/src/utils/dev.utils';
 import type { FormFieldFCProps } from '../form-field/component';
 
@@ -45,15 +45,15 @@ export class CounterBehavior extends BaseBehavior<CounterApi> implements Behavio
 	}
 
 	public watchHasCounter(value?: boolean): void {
-		hasCounterProp.apply(value, (v) => this.setRenderProp('hasCounter', v));
+		this.applyProp(hasCounterProp, value);
 	}
 
 	public watchMaxLength(value?: number): void {
-		maxLengthProp.apply(value, (v) => this.setRenderProp('maxLength', v));
+		this.applyProp(maxLengthProp, value);
 	}
 
 	public watchMaxLengthBehavior(value?: MaxLengthBehaviorPropType): void {
-		maxLengthBehaviorProp.apply(value, (v) => this.setRenderProp('maxLengthBehavior', v));
+		this.applyProp(maxLengthBehaviorProp, value);
 	}
 
 	public readonly setVisualRef = (el?: HTMLSpanElement): void => {

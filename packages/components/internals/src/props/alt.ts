@@ -2,7 +2,6 @@ import type { AltPropType } from '../schema/props/alt';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Alt text prop for images
  *

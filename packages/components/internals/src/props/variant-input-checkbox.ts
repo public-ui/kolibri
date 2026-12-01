@@ -3,7 +3,6 @@ import { inputCheckboxVariantOptions } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Variant prop of `kol-input-checkbox`
  *

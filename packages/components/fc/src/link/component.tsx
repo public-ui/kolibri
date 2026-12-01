@@ -5,9 +5,9 @@ import type { FunctionalComponentProps } from '../../../internals/src/controller
 import { linkPropsConfig, type LinkApi } from '../../../internals/src/controller/link/api';
 import { resolveFcProps } from '../../../internals/src/controller/props-from-config';
 import { translate } from '../../../internals/src/i18n';
+import { devHint, trimLabel } from '../../../internals/src/schema';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import { devHint, trimLabel } from '../../../internals/src/schema/index';
-import { classNameFromVariant } from '../../../internals/src/schema/props/variant-class-name';
+import { classNameFromVariant } from '../../../internals/src/schema/props';
 import clsx from '../../../internals/src/utils/clsx';
 import { preventFocus } from '../../../internals/src/utils/element-interaction';
 import { AriaDescriptionSpanFC } from '../aria-description-span/component';

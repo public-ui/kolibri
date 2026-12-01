@@ -2,7 +2,6 @@ import type { AdjustHeightPropType } from '../schema/props/adjust-height';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Adjust height prop of the textarea
  *

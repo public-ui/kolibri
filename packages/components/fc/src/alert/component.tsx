@@ -12,7 +12,6 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import { renderLabelWithLang } from '../span/component';
 import { AlertIconFC } from './icon';
-
 const alertBem = bem.forBlock('kol-alert');
 const BEM_CLASS_ALERT__CLOSER = alertBem('closer');
 const BEM_CLASS_ALERT__CONTENT = alertBem('content');

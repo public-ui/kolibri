@@ -1,5 +1,4 @@
 import type { Locator } from '@playwright/test';
-
 /**
  * Reads the ARIA element references a form field pushed onto its native control via IDL
  * reflection (`ariaDetailsElements`) and maps them to the targets' `id`s — `null` for

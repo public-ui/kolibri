@@ -1,7 +1,6 @@
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Loading prop for lazy-loading behavior of embedded content
  *

@@ -3,7 +3,6 @@ import rgba from 'color-rgba';
 import type { ColorPair, PropColor, Stringified } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /** The color channels of the KoliBri logo. */
 export type KolibriColor = { red?: number; green?: number; blue?: number };
 

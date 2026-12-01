@@ -8,7 +8,8 @@ import type { TabsApi } from '../../../internals/src/controller/tabs/api';
 import { tabsPropsConfig } from '../../../internals/src/controller/tabs/api';
 import type { TabsButton, TabsButtonItem } from '../../../internals/src/controller/tabs/button-item';
 import { createTabsButtonItem } from '../../../internals/src/controller/tabs/button-item';
-import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../../internals/src/props/index';
+import { translate } from '../../../internals/src/i18n';
+import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../../internals/src/props';
 import type {
 	AlignPropType,
 	ButtonCallbacksPropType,
@@ -22,13 +23,10 @@ import type {
 	Stringified,
 	TabBehaviorPropType,
 	TabButtonProps,
-	TabsProps,
-} from '../../../internals/src/schema/index';
-import { devHint, koliBriQuerySelector } from '../../../internals/src/schema/index';
-
-import { translate } from '../../../internals/src/i18n';
-import { KeyboardKey } from '../../../internals/src/schema/enums/index';
-import type { HasCreateButtonPropType } from '../../../internals/src/schema/props/has-create-button';
+} from '../../../internals/src/schema';
+import { devHint, koliBriQuerySelector } from '../../../internals/src/schema';
+import { KeyboardKey } from '../../../internals/src/schema/enums';
+import type { HasCreateButtonPropType } from '../../../internals/src/schema/props';
 import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
@@ -44,8 +42,9 @@ import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events'
 	},
 	shadow: true,
 })
-export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableElement, FocusableElement, TabsProps, WebComponentInterface<TabsApi> {
-	@Element() protected readonly host?: HTMLKolTabsElement;
+export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableElement, FocusableElement, WebComponentInterface<TabsApi> {
+	@Element()
+	protected readonly host?: HTMLKolTabsElement;
 
 	private rootElement?: HTMLDivElement;
 
@@ -100,57 +99,63 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	/**
 	 * Defines the visual orientation of the component.
 	 */
-	@Prop() public _align?: AlignPropType = 'top';
+	@Prop()
+	public _align?: AlignPropType = 'top';
 
 	@Watch('_align')
 	public watchAlign(value?: AlignPropType): void {
-		alignProp.apply(value, (v) => this.setRenderProp('align', v));
+		this.applyProp(alignProp, value);
 	}
 
 	/**
 	 * Defines which behavior is active.
 	 */
-	@Prop() public _behavior?: TabBehaviorPropType = undefined;
+	@Prop()
+	public _behavior?: TabBehaviorPropType = undefined;
 
 	@Watch('_behavior')
 	public watchBehavior(value?: TabBehaviorPropType): void {
-		tabBehaviorProp.apply(value, (v) => this.setRenderProp('behavior', v));
+		this.applyProp(tabBehaviorProp, value);
 	}
 
 	/**
 	 * Defines whether the element has a create button.
 	 */
-	@Prop() public _hasCreateButton?: HasCreateButtonPropType = false;
+	@Prop()
+	public _hasCreateButton?: HasCreateButtonPropType = false;
 
 	@Watch('_hasCreateButton')
 	public watchHasCreateButton(value?: HasCreateButtonPropType): void {
-		hasCreateButtonProp.apply(value, (v) => this.setRenderProp('hasCreateButton', v));
+		this.applyProp(hasCreateButtonProp, value);
 	}
 
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 	}
 
 	/**
 	 * Defines the callback functions for tabs events.
 	 */
-	@Prop() public _on?: KoliBriTabsCallbacks = undefined;
+	@Prop()
+	public _on?: KoliBriTabsCallbacks = undefined;
 
 	@Watch('_on')
 	public watchOn(value?: KoliBriTabsCallbacks): void {
-		tabsCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(tabsCallbacksProp, value);
 	}
 
 	/**
 	 * Defines which tab is active.
 	 */
-	@Prop({ mutable: true, reflect: true }) public _selected?: SelectedPropType = 0;
+	@Prop({ mutable: true, reflect: true })
+	public _selected?: SelectedPropType = 0;
 
 	@Watch('_selected')
 	public watchSelected(value?: SelectedPropType): void {
@@ -160,7 +165,8 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	/**
 	 * Defines the tab captions.
 	 */
-	@Prop() public _tabs!: Stringified<TabButtonProps[]>;
+	@Prop()
+	public _tabs!: Stringified<TabButtonProps[]>;
 
 	@Watch('_tabs')
 	public watchTabs(value?: Stringified<TabButtonProps[]>): void {
@@ -188,13 +194,13 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	}
 
 	public componentWillLoad(): void {
-		alignProp.apply(this._align, (v) => this.setRenderProp('align', v));
-		tabBehaviorProp.apply(this._behavior, (v) => this.setRenderProp('behavior', v));
-		hasCreateButtonProp.apply(this._hasCreateButton, (v) => this.setRenderProp('hasCreateButton', v));
-		labelProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		tabsCallbacksProp.apply(this._on, (v) => this.setRenderProp('on', v));
-		this.applySelected(this._selected);
-		this.applyTabs(this._tabs);
+		this.watchAlign(this._align);
+		this.watchBehavior(this._behavior);
+		this.watchHasCreateButton(this._hasCreateButton);
+		this.watchLabel(this._label);
+		this.watchOn(this._on);
+		this.watchSelected(this._selected);
+		this.watchTabs(this._tabs);
 	}
 
 	public componentWillRender(): void {
@@ -440,14 +446,14 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	}
 
 	private applySelected(value?: SelectedPropType): void {
-		selectedProp.apply(value, (v) => {
+		this.applyProp(selectedProp, value, (v) => {
 			this.setRenderProp('selected', v);
 			this.syncSelected();
 		});
 	}
 
 	private applyTabs(value?: Stringified<TabButtonProps[]>): void {
-		tabsProp.apply(value, (tabs) => {
+		this.applyProp(tabsProp, value, (tabs) => {
 			this.setRenderProp('tabs', tabs);
 			this.tabButtonItems.forEach((item) => item.destroy());
 			this.tabButtonItems = tabs.map(() => createTabsButtonItem());

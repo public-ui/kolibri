@@ -11,7 +11,6 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import { IconFC } from '../icon/component';
 import { LinkFC } from '../link/component';
 import { renderLabelWithLang } from '../span/component';
-
 const treeItemBem = bem.forBlock('kol-tree-item');
 const BEM_CLASS_TREE_ITEM__CHILDREN = treeItemBem('children');
 const BEM_CLASS_TREE_ITEM__LINK_INNER = treeItemBem('link-inner');

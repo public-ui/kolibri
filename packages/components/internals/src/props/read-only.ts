@@ -2,7 +2,6 @@ import type { ReadOnlyPropType } from '../schema/props/read-only';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
-
 /**
  * Read-only prop for form fields
  *

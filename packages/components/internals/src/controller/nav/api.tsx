@@ -1,7 +1,6 @@
 import { collapsibleProp, hasCompactButtonProp, hasIconsWhenExpandedProp, hideLabelProp, labelProp, navLinksProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 import type { NavChildren } from './model';
-
 /**
  * Props configuration of `kol-nav`.
  */

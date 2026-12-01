@@ -8,7 +8,7 @@ import type { TreeApi } from '../../../internals/src/controller/tree/api';
 import { treePropsConfig } from '../../../internals/src/controller/tree/api';
 import { KolTreeItemTag, KolTreeTag } from '../../../internals/src/core/component-names';
 import { labelProp } from '../../../internals/src/props/index';
-import type { FocusableElement, KolFocusOptions, LabelPropType, TreeProps } from '../../../internals/src/schema/index';
+import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../../internals/src/schema/index';
 import { delegateFocus } from '../../../internals/src/utils/element-focus';
 import { registerOpenItemsCache, unregisterOpenItemsCache } from './open-items-cache';
 
@@ -25,8 +25,9 @@ const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemEle
 	},
 	shadow: true,
 })
-export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, TreeProps, WebComponentInterface<TreeApi> {
-	@Element() protected readonly host?: HTMLKolTreeElement;
+export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, WebComponentInterface<TreeApi> {
+	@Element()
+	protected readonly host?: HTMLKolTreeElement;
 
 	private observer?: MutationObserver;
 
@@ -43,11 +44,12 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 	}
 
 	/**
@@ -324,6 +326,8 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	public render(): JSX.Element {
 		return (
+			// The host is the tab stop of the tree and hands the focus on to the active item (`handleFocusIn`):
+			// documented exception to the bare `<Host>`.
 			<Host tabindex="0">
 				<TreeFC handleSlotchange={this.handleSlotchange} label={this.getRenderProp('label')} />
 			</Host>

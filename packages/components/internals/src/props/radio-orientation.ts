@@ -2,7 +2,6 @@ import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import type { OrientationPropType } from './orientation';
 import { normalizeOrientation } from './orientation';
-
 /**
  * Orientation prop for radio groups
  *

@@ -13,7 +13,6 @@ import {
 	touchedProp,
 } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props every form field has, with the same type and default. A field's own config spreads these
  * in; props only some fields have (e.g. `accessKey`, `required`) stay in the field's config, because

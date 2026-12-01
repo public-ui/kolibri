@@ -6,7 +6,6 @@ import { translate } from '../../../internals/src/i18n';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { AlertFC } from '../alert/component';
 import { LinkFC } from '../link/component';
-
 const formBem = bem.forBlock('kol-form');
 const BEM_CLASS_FORM__ALERT = formBem('alert');
 const BEM_CLASS_FORM__LINK = formBem('link');

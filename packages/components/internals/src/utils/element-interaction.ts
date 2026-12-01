@@ -1,7 +1,6 @@
 import type { KolFocusOptions } from '../schema';
 import { delegateClick as delegateClickImpl, setClick } from './element-click';
 import { delegateFocus as delegateFocusImpl, setFocus } from './element-focus';
-
 export type CtaRef<T extends HTMLElement = HTMLElement> = {
 	(ref?: T): void;
 	el?: T;

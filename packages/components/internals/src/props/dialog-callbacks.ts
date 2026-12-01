@@ -1,7 +1,6 @@
 import type { KoliBriDialogEventCallbacks } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 export type DialogCallbacksProp = SimpleProp<'on', KoliBriDialogEventCallbacks>;
 
 /**

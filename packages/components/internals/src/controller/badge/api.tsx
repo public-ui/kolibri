@@ -1,7 +1,6 @@
 import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../props';
 import type { KolFocusOptions } from '../../schema/index';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * Props configuration for the badge component.
  *

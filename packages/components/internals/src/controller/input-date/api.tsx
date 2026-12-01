@@ -17,7 +17,6 @@ import {
 import type { FormFieldBaseStates } from '../form-field/api';
 import { formFieldBasePropsConfig } from '../form-field/api';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 export const inputDatePropsConfig = {
 	required: [...formFieldBasePropsConfig.required],
 	optional: [

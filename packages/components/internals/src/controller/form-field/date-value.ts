@@ -1,5 +1,4 @@
 import type { Iso8601 } from '../../schema/index';
-
 /**
  * Type in which `kol-input-date` received its value. The field returns its value in that type:
  * a `Date` for a `Date`, otherwise the ISO 8601 string. `null` stands for a value that was not set.

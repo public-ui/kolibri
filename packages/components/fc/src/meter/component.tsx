@@ -1,11 +1,11 @@
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
-import { translate } from '../../../internals/src/i18n';
 
 import type { FunctionalComponentProps } from '../../../internals/src/controller/generic-types';
 import type { MeterApi } from '../../../internals/src/controller/meter/api';
+import { translate } from '../../../internals/src/i18n';
+import { trimLabel } from '../../../internals/src/schema';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import { trimLabel } from '../../../internals/src/schema/index';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { renderLabelWithLang } from '../span/component';
 

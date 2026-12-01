@@ -1,5 +1,4 @@
 import { trimLabel, type LabelLangSegmentsPropType } from '../../schema/index';
-
 /**
  * Attributes every native form control of a field gets: no title tooltip, no autocapitalization or
  * autocorrection, the `aria-describedby` references and, with a hidden label, the label as

@@ -1,5 +1,4 @@
 import type { Option } from '../../schema/index';
-
 /** Number of pages; without a page size each entry is one page. */
 export const getPageCount = (max: number, pageSize = 1): number => Math.ceil(max / pageSize);
 

@@ -1,7 +1,6 @@
 import { translate } from '../../i18n';
 import type { ResolvedButtonProps } from '../button/resolve-props';
 import { resolveButtonProps } from '../button/resolve-props';
-
 /**
  * Normalizes the card's close button into the render props `ButtonFC` expects.
  *

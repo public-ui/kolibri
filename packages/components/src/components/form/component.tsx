@@ -8,9 +8,9 @@ import { formPropsConfig } from '../../../internals/src/controller/form/api';
 import type { FormErrorLinkItem } from '../../../internals/src/controller/form/error-link-item';
 import { createFormErrorLinkItem } from '../../../internals/src/controller/form/error-link-item';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
-import { errorListProp, formCallbacksProp, requiredTextProp } from '../../../internals/src/props/index';
-import type { ErrorListPropType, FormProps, KolFocusOptions, KoliBriFormCallbacks, Stringified } from '../../../internals/src/schema/index';
-import { createUniqueId, nonce } from '../../../internals/src/utils/dev.utils';
+import { errorListProp, formCallbacksProp, requiredTextProp } from '../../../internals/src/props';
+import type { ErrorListPropType, KolFocusOptions, KoliBriFormCallbacks, Stringified } from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 
 /**
@@ -40,10 +40,12 @@ const FOCUS_ERROR_LIST_DELAY = 250;
 	},
 	shadow: true,
 })
-export class KolForm extends BaseWebComponent<FormApi> implements FormProps, WebComponentInterface<FormApi> {
-	@Element() private readonly host?: HTMLKolFormElement;
+export class KolForm extends BaseWebComponent<FormApi> implements WebComponentInterface<FormApi> {
+	@Element()
+	private readonly host?: HTMLKolFormElement;
 
-	@State() public errorLinkItems: FormErrorLinkItem[] = [];
+	@State()
+	public errorLinkItems: FormErrorLinkItem[] = [];
 
 	/**
 	 * Ids of the error-list alert. Plain fields rather than `@State()`: both are created once per
@@ -51,7 +53,7 @@ export class KolForm extends BaseWebComponent<FormApi> implements FormProps, Web
 	 */
 	private readonly alertHeadingId = createUniqueId('alert-heading');
 
-	private readonly closerAriaDescriptionId = nonce();
+	private readonly closerAriaDescriptionId = createUniqueId('closer-description');
 
 	protected readonly propsConfig: PropsConfigShape = formPropsConfig;
 
@@ -59,11 +61,12 @@ export class KolForm extends BaseWebComponent<FormApi> implements FormProps, Web
 	 * A list of error objects that each describe an issue encountered in the form.
 	 * Each error object contains a message and a selector for identifying the form element related to the error.
 	 */
-	@Prop() public _errorList?: ErrorListPropType[] = undefined;
+	@Prop()
+	public _errorList?: ErrorListPropType[] = undefined;
 
 	@Watch('_errorList')
 	public watchErrorList(value?: ErrorListPropType[]): void {
-		errorListProp.apply(value, (errorList) => {
+		this.applyProp(errorListProp, value, (errorList) => {
 			this.setRenderProp('errorList', errorList);
 			this.errorLinkItems = errorList.map((error) => createFormErrorLinkItem(error, this.focusErrorTarget));
 		});
@@ -72,21 +75,23 @@ export class KolForm extends BaseWebComponent<FormApi> implements FormProps, Web
 	/**
 	 * Defines the callback functions for form events.
 	 */
-	@Prop() public _on?: KoliBriFormCallbacks = undefined;
+	@Prop()
+	public _on?: KoliBriFormCallbacks = undefined;
 
 	@Watch('_on')
 	public watchOn(value?: KoliBriFormCallbacks): void {
-		formCallbacksProp.apply(value, (on) => this.setRenderProp('on', on));
+		this.applyProp(formCallbacksProp, value);
 	}
 
 	/**
 	 * Defines whether the mandatory-fields-hint should be shown. A string overrides the default text.
 	 */
-	@Prop() public _requiredText?: Stringified<boolean> = true;
+	@Prop()
+	public _requiredText?: Stringified<boolean> = true;
 
 	@Watch('_requiredText')
 	public watchRequiredText(value?: Stringified<boolean>): void {
-		requiredTextProp.apply(value, (requiredText) => this.setRenderProp('requiredText', requiredText));
+		this.applyProp(requiredTextProp, value);
 	}
 
 	/**

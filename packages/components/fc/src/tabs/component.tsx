@@ -6,7 +6,6 @@ import type { TabsApi } from '../../../internals/src/controller/tabs/api';
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
-
 const tabsBem = bem.forBlock('kol-tabs');
 const BEM_CLASS_TABS__BUTTON_CREATE = tabsBem('button-create');
 const BEM_CLASS_TABS__BUTTON_GROUP = tabsBem('button-group');

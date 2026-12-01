@@ -1,7 +1,8 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
+import { getMsgType, isMsgDefinedAndInputTouched } from '../../../internals/src/schema';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import { getMsgType, isMsgDefinedAndInputTouched } from '../../../internals/src/schema/index';
 import clsx from '../../../internals/src/utils/clsx';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { IconFC } from '../icon/component';

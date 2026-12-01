@@ -2,7 +2,6 @@ import type { NamePropType } from '../schema/props/name';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Name prop for form element identification
  *

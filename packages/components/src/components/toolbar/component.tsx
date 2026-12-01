@@ -2,25 +2,18 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
 import { ToolbarFC } from '../../../fc/src/toolbar/component';
-import type { UnsubscribeFunction } from '../../../internals/src/components/link/ariaCurrentService';
-import { onLocationChange } from '../../../internals/src/components/link/ariaCurrentService';
+import type { UnsubscribeFunction } from '../../../internals/src/components/link/aria-current-service';
+import { onLocationChange } from '../../../internals/src/components/link/aria-current-service';
 import { BaseWebComponent } from '../../../internals/src/controller/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../../internals/src/controller/generic-types';
 import type { ToolbarApi } from '../../../internals/src/controller/toolbar/api';
 import { toolbarPropsConfig } from '../../../internals/src/controller/toolbar/api';
-import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../../internals/src/controller/toolbar/item';
-import { createToolbarItem } from '../../../internals/src/controller/toolbar/item';
-import { labelProp, orientationProp, toolbarItemsProp } from '../../../internals/src/props/index';
-import { KeyboardKey } from '../../../internals/src/schema/enums/index';
-import type {
-	ClickableElement,
-	FocusableElement,
-	KolFocusOptions,
-	LabelPropType,
-	ToolbarItemsPropType,
-	ToolbarProps,
-} from '../../../internals/src/schema/index';
-import type { OrientationPropType } from '../../../internals/src/schema/props/orientation';
+import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../../internals/src/controller/toolbar/entry-item';
+import { createToolbarEntryItem } from '../../../internals/src/controller/toolbar/entry-item';
+import { labelProp, orientationProp, toolbarItemsProp } from '../../../internals/src/props';
+import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, ToolbarItemsPropType } from '../../../internals/src/schema';
+import { KeyboardKey } from '../../../internals/src/schema/enums';
+import type { OrientationPropType } from '../../../internals/src/schema/props';
 import { delegateClick, setClick } from '../../../internals/src/utils/element-click';
 import { delegateFocus, setFocus } from '../../../internals/src/utils/element-focus';
 
@@ -33,52 +26,59 @@ const ARROW_KEYS: KeyboardKey[] = [KeyboardKey.ArrowUp, KeyboardKey.ArrowDown, K
 	},
 	shadow: true,
 })
-export class KolToolbar extends BaseWebComponent<ToolbarApi> implements ClickableElement, FocusableElement, ToolbarProps, WebComponentInterface<ToolbarApi> {
-	@Element() protected readonly host?: HTMLKolToolbarElement;
+export class KolToolbar extends BaseWebComponent<ToolbarApi> implements ClickableElement, FocusableElement, WebComponentInterface<ToolbarApi> {
+	@Element()
+	protected readonly host?: HTMLKolToolbarElement;
 
-	@State() public currentIndex: number = 0;
+	@State()
+	public currentIndex: number = 0;
 
-	@State() public itemRecords: Array<ToolbarButtonItem | ToolbarLinkItem | ToolbarHRItem> = [];
+	@State()
+	public itemRecords: Array<ToolbarButtonItem | ToolbarLinkItem | ToolbarHRItem> = [];
 
-	@State() public location: string = '';
+	@State()
+	public location: string = '';
 
 	private unsubscribeOnLocationChange?: UnsubscribeFunction;
 
 	protected readonly propsConfig: PropsConfigShape = toolbarPropsConfig;
 
 	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
-	 */
-	@Prop() public _label!: LabelPropType;
-
-	@Watch('_label')
-	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-	}
-
-	/**
 	 * Defines the functional elements of toolbar to render (e.g. kol-link, kol-button).
 	 */
-	@Prop() public _items!: ToolbarItemsPropType;
+	@Prop()
+	public _items!: ToolbarItemsPropType;
 
 	@Watch('_items')
 	public watchItems(value?: ToolbarItemsPropType): void {
-		toolbarItemsProp.apply(value, (items) => {
+		this.applyProp(toolbarItemsProp, value, (items) => {
 			this.setRenderProp('items', items);
 			this.itemRecords.forEach((record) => record.destroy());
-			this.itemRecords = items.map((item) => createToolbarItem(item, () => this.host));
+			this.itemRecords = items.map((item) => createToolbarEntryItem(item, () => this.host));
 			this.setFirstEnabledItemIndex();
 		});
 	}
 
 	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
+	 */
+	@Prop()
+	public _label!: LabelPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelPropType): void {
+		this.applyProp(labelProp, value);
+	}
+
+	/**
 	 * Defines whether the orientation of the component is horizontal or vertical.
 	 */
-	@Prop() public _orientation?: OrientationPropType = undefined;
+	@Prop()
+	public _orientation?: OrientationPropType = undefined;
 
 	@Watch('_orientation')
 	public watchOrientation(value?: OrientationPropType): void {
-		orientationProp.apply(value, (v) => this.setRenderProp('orientation', v));
+		this.applyProp(orientationProp, value);
 	}
 
 	/**
@@ -108,8 +108,8 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 	}
 
 	public componentWillLoad(): void {
-		this.watchLabel(this._label);
 		this.watchItems(this._items);
+		this.watchLabel(this._label);
 		this.watchOrientation(this._orientation);
 
 		this.unsubscribeOnLocationChange = onLocationChange((location) => {

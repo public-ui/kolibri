@@ -3,7 +3,6 @@ import { h } from '@stencil/core';
 
 import { bem } from '../../../internals/src/schema/bem-registry';
 import { IconFC } from '../icon/component';
-
 const comboboxBem = bem.forBlock('kol-combobox');
 
 export const BEM_CLASS_COMBOBOX__DELETE = comboboxBem('delete');

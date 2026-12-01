@@ -2,7 +2,6 @@ import type { KoliBriTableSelection, Stringified } from '../schema/index';
 import { parseJson } from '../schema/index';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Row selection of a table.
  *

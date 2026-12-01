@@ -2,7 +2,6 @@ import type { SrcsetPropType } from '../schema/props/srcset';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
-
 /**
  * Srcset prop for responsive images
  *

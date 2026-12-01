@@ -4,7 +4,7 @@ import { h } from '@stencil/core';
 import type { DialogApi } from '../../../internals/src/controller/dialog/api';
 import type { FunctionalComponentProps } from '../../../internals/src/controller/generic-types';
 import { bem } from '../../../internals/src/schema/bem-registry';
-import type { ModalVariantPropType } from '../../../internals/src/schema/props/variant/modal';
+import type { ModalVariantPropType } from '../../../internals/src/schema/props';
 import clsx from '../../../internals/src/utils/clsx';
 import { BemRootNodeFC } from '../bem-root-node/component';
 

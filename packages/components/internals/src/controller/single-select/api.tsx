@@ -12,7 +12,6 @@ import {
 import type { FormFieldBaseStates } from '../form-field/api';
 import { formFieldBasePropsConfig } from '../form-field/api';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-
 /**
  * `_value` is no render prop: the field reads it as it is, any value (`undefined` too) is the
  * selection.

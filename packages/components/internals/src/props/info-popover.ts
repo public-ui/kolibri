@@ -1,7 +1,6 @@
 import type { FormFieldLabelInfoPopoverProps } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-
 /**
  * Info popover prop for form fields
  *

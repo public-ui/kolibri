@@ -8,7 +8,6 @@ import clsx from '../../../internals/src/utils/clsx';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import { PopoverButtonFC } from '../popover-button/component';
-
 const splitButtonBem = bem.forBlock('kol-split-button');
 const BEM_CLASS_SPLIT_BUTTON__BUTTON = splitButtonBem('button');
 const BEM_CLASS_SPLIT_BUTTON__HORIZONTAL_LINE = splitButtonBem('horizontal-line');

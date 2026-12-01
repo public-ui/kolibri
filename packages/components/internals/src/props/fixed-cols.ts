@@ -2,7 +2,6 @@ import type { FixedColsPropType } from '../schema/index';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeArray } from './helpers/normalizers';
-
 /**
  * Number of sticky columns at the start and at the end of a table.
  *

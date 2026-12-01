@@ -16,9 +16,9 @@ import {
 	spanIconsProp,
 	tooltipAlignProp,
 	variantProp,
-} from '../../../internals/src/props/index';
-import type { AlignPropType, IconsPropType, InternalButtonProps, LabelWithExpertSlotPropType, PopoverButtonProps } from '../../../internals/src/schema/index';
-import { createUniqueId, nonce } from '../../../internals/src/utils/dev.utils';
+} from '../../../internals/src/props';
+import type { AlignPropType, IconsPropType, InternalButtonProps, LabelWithExpertSlotPropType, PopoverButtonProps } from '../../../internals/src/schema';
+import { createUniqueId } from '../../../internals/src/utils/dev.utils';
 import { createCtaRef } from '../../../internals/src/utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../internals/src/utils/events';
 import type { PopoverButtonFCProps } from './component';
@@ -30,7 +30,7 @@ import type { PopoverButtonFCProps } from './component';
  *
  * It exists because `PopoverButtonFC` is stateless while the popover is not — the toggle
  * behavior, the open state, the tooltip behavior and three element refs have to live somewhere.
- * `BasePopoverButtonWebComponent` owns exactly that for the `kol-popover-button` elements, but a
+ * `KolPopoverButton` owns exactly that for its own button, but a
  * component that embeds the popover button *next to* its own button (`kol-split-button`) needs a
  * second, independent set of them and cannot inherit it. The item is a plain object with closures,
  * like `breadcrumb/link-item.ts`, so the embedding component composes it instead of inheriting it.
@@ -132,7 +132,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		props.variant = v;
 	});
 
-	props.ariaDescriptionId = nonce();
+	props.ariaDescriptionId = createUniqueId('aria-description');
 	props.popoverId = createUniqueId('popover');
 
 	const dispatch = (event: KolEvent): void => {

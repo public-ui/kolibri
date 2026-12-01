@@ -1,6 +1,7 @@
 import { type FunctionalComponent as FC, h } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
-import type { HeadingLevel } from '../../../../internals/src/schema/index';
+
+import type { HeadingLevel } from '../../../../internals/src/schema';
 import clsx from '../../../../internals/src/utils/clsx';
 
 type HGroupProps = JSXBase.HTMLAttributes<HTMLElement>;

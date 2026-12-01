@@ -1,5 +1,4 @@
 import type { ApiFromConfig, ComponentApi, PropsConfigShape, ResolvedFunctionalComponentProps, ResolvedProps } from './generic-types';
-
 /**
  * Builds a record of default property values from a props configuration.
  * Iterates over all required and optional property definitions and
