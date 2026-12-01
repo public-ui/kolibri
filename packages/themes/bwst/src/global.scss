@@ -1,3 +1,4 @@
+@use 'mixins/focus-outline' as *;
 @use 'mixins/icon' as *;
 @use 'mixins/to-rem' as *;
 
@@ -62,6 +63,14 @@
 		outline-style: solid;
 		outline-width: to-rem(3);
 		outline-offset: 0;
+	}
+
+	/*
+	 * The abbreviation with its tooltip is a plain tab stop: it draws the same ring as the
+	 * interactive elements of this theme.
+	 */
+	.kol-abbr[tabindex]:focus {
+		@include focus-outline;
 	}
 
 	.kol-headline {
