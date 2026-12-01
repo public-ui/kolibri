@@ -497,7 +497,7 @@ export class KolInputNumber
 		this.destroyFormField();
 	}
 
-	/** The value of the native input in the type in which `_value` was set. */
+	/** The value of the native input as a number */
 	private readInputValue(): number | null {
 		return parseFloat(this.ctaRef.el?.value ?? '');
 	}

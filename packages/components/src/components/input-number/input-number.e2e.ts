@@ -9,7 +9,7 @@ import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-input-number';
-const TEST_VALUE = '10,23';
+const TEST_VALUE = '10.23';
 const fillAction: FillAction = async (page) => {
 	await page.locator('input').fill(TEST_VALUE);
 };
