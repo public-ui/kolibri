@@ -1,0 +1,1 @@
+import"./index-DeuyQou8-BrsFgcLS.js";import{k as e,l as t}from"./props-from-config--ILF0Bqs-DNpmQWZ8.js";var n=t(`href`,``,e,e=>typeof e==`string`);export{n as t};
