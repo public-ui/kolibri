@@ -1,0 +1,1 @@
+import{b as e,l as t}from"./props-from-config-CWQRwa-o-DQZUSn0Q.js";var n=t(`multiple`,!1,e);export{n as t};

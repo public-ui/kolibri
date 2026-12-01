@@ -1,1 +1,0 @@
-import{k as e,l as t}from"./props-from-config-DCfZOwqn-D40J_Ws2.js";var n=t(`target`,``,e);export{n as t};
