@@ -1,16 +1,16 @@
 {
 	"schema": 1,
 	"state": "failure",
-	"description": "35 of 35 visual changes rejected",
-	"computedAt": "2026-12-01T13:20:19.809Z",
+	"description": "29 of 35 visual changes rejected",
+	"computedAt": "2026-12-01T14:26:56.507Z",
 	"pr": 11316,
-	"head": "2c91b8a6d9de576ffdc826e05fd05df2ba25062a",
-	"digest": "sha256:6b96947c4ef89e54b92a172565c8fbaa2308d603eb9d6427b9e9cbe3f8cf0664",
+	"head": "4114d5a2c25aacbfc98ca8f1df723e57c7ff6173",
+	"digest": "sha256:d22003b264f461a723e6ea035ae501babca91fe1044efd7e779df6d5a1efdd1c",
 	"counts": {
 		"changes": 35,
-		"open": 0,
+		"open": 6,
 		"approved": 0,
-		"rejected": 35,
+		"rejected": 29,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -59,39 +59,33 @@
 			"by": "laske185"
 		},
 		"theme-bwst/scenarios-focus-elements-component-tabs": {
-			"state": "rejected",
+			"state": "open",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Die Linien sind nicht mehr durchgezogen am Tabrand"
 				}
-			],
-			"by": "laske185"
+			]
 		},
 		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/tabs-basic--icons": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/tabs-basic--regular": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/tabs-create-button--create-button": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/tabs-icons-only--icons-only": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/scenarios-focus-elements-component-tabs": {
 			"state": "rejected",
