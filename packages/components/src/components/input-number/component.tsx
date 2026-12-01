@@ -430,7 +430,7 @@ export class KolInputNumber
 	 */
 	@Method()
 	public getValue(): Promise<number | null> {
-		return Promise.resolve(this.getRenderProp('value'));
+		return Promise.resolve(this.getRenderProp('value') ?? null);
 	}
 
 	/**
