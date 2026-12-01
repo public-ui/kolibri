@@ -1,7 +1,6 @@
 import type { FunctionalComponent as FC, JSX } from '@stencil/core';
 import { Fragment, h } from '@stencil/core';
 
-import { KolBadgeTag } from '../../../core/component-names';
 import { translate } from '../../../i18n';
 import type {
 	ActionColumnHeaderCell,
@@ -10,7 +9,6 @@ import type {
 	KoliBriTableCell,
 	KoliBriTableDataType,
 	KoliBriTableHeaderCell,
-	KoliBriTableHeaderCellWithLogic,
 	KoliBriTableRender,
 	StateColumnHeaderCell,
 	StateColumnPropType,
@@ -35,11 +33,11 @@ import type { FixedSide, PrimaryHeaders, SelectionModel, TableDataCell, TableDat
 import {
 	createDataField,
 	createSelectionModel,
-	getColumnHeaderForType,
 	getFixedOffsets,
 	getFixedSide,
 	getNumberOfCols,
 	getOffsetString,
+	getPrimaryHeaderCell,
 	getPrimaryHeaders,
 	getSelectableRows,
 	getSelectAllSelection,
@@ -394,7 +392,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
 		<div class={BEM_CLASS_TABLE__CELL_STATES}>
 			{states.map((state, stateIndex) => {
 				if (state.type === 'badge') {
-					return <KolBadgeTag key={`state-${key}-${stateIndex}`} {...state} />;
+					return <kol-badge key={`state-${key}-${stateIndex}`} {...state} />;
 				}
 				return null;
 			})}
@@ -408,7 +406,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
  * custom `render` function fills it after rendering.
  */
 const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: number, colIndex: number, isVertical: boolean): JSX.Element => {
-	if ((cell as KoliBriTableHeaderCell).visible === false) {
+	if (cell.visible === false) {
 		return '';
 	}
 
@@ -418,14 +416,15 @@ const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: 
 		key = dataKey ? `${dataKey}-${context.primaryHeaders.horizontal ? colIndex : rowIndex}` : key;
 	}
 
-	if ((cell as KoliBriTableHeaderCellWithLogic).headerCell) {
+	if (cell.headerCell) {
 		return renderHeadingCell(context, cell, rowIndex, colIndex, isVertical);
 	}
 
 	const isNoEntriesHintCell = typeof cell.render !== 'function' && cell.label === context.translateNoEntries;
-	const actionColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'action') as ActionColumnHeaderCell | undefined;
+	const columnHeader = getPrimaryHeaderCell(context.headers, context.primaryHeaders, colIndex);
+	const actionColumn = columnHeader?.type === 'action' ? columnHeader : undefined;
 	const isActionColumn = Boolean(actionColumn && cell.data);
-	const stateColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'state') as StateColumnHeaderCell | undefined;
+	const stateColumn = columnHeader?.type === 'state' ? columnHeader : undefined;
 	const isStateColumn = Boolean(stateColumn && cell.data);
 	const fixed = getFixedSideOf(context, colIndex);
 	const { left, right } = getOffsets(context, fixed, cell.colIndex);

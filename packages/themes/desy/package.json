@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/theme-desy",
-	"version": "4.7.0-rc.2",
+	"version": "5.0.0-beta.4",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -66,6 +66,7 @@
 		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-typescript": "12.3.0",
+		"@vscode/codicons": "0.0.46-24",
 		"autoprefixer": "10.6.1",
 		"cross-env": "10.1.0",
 		"eslint": "9.39.5",
@@ -74,7 +75,7 @@
 		"postcss": "8.5.31",
 		"prettier": "3.9.10",
 		"prettier-plugin-organize-imports": "4.3.0",
-		"rollup": "4.64.10",
+		"rollup": "4.64.12",
 		"rollup-plugin-postcss": "4.0.2",
 		"sass-embedded": "1.105.2",
 		"stylelint": "17.16.0",

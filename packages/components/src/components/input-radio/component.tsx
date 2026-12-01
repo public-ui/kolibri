@@ -8,7 +8,6 @@ import { FieldControlFC, isFieldControlLabelShownAsTooltip } from '../../interna
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
 import { fillKeyOptionMap, normalizeOptionValues } from '../../internal/functional-components/form-field/options';
 import { RadioFC } from '../../internal/functional-components/form-field/radio';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputRadioApi } from '../../internal/functional-components/input-radio/api';
 import { inputRadioPropsConfig } from '../../internal/functional-components/input-radio/api';
@@ -43,6 +42,7 @@ import type { OrientationPropType } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
+import { submitFormOnEnter } from '../form/controller';
 
 /**
  * The **InputRadio** input type consists of a collection of radio elements, providing a choice between different values. Only a single value can be selected at a time. Selected radio elements are typically represented by a filled, visually highlighted circle.
@@ -214,7 +214,7 @@ export class KolInputRadio
 	/** The option map keeps its entries while the list is empty. */
 	@Watch('_options')
 	public watchOptions(value?: RadioOptionsPropType): void {
-		radioOptionsProp.apply(value, (v) => {
+		this.applyProp(radioOptionsProp, value, (v) => {
 			this.setRenderProp('options', v);
 			if (v.length > 0) {
 				this.keyOptionMap.clear();
@@ -231,7 +231,7 @@ export class KolInputRadio
 
 	@Watch('_orientation')
 	public watchOrientation(value?: OrientationPropType): void {
-		radioOrientationProp.apply(value, (v) => this.setRenderProp('orientation', v));
+		this.applyProp(radioOrientationProp, value);
 	}
 
 	/**
@@ -242,7 +242,7 @@ export class KolInputRadio
 
 	@Watch('_required')
 	public watchRequired(value?: RequiredPropType): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
+		this.applyProp(requiredProp, value);
 	}
 
 	/**
@@ -292,7 +292,7 @@ export class KolInputRadio
 		if (value === null || value === undefined) {
 			this.setRenderProp('value', value as unknown as NonNullable<StencilUnknown>);
 		} else {
-			radioValueProp.apply(value, (v) => this.setRenderProp('value', v));
+			this.applyProp(radioValueProp, value);
 		}
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value'));
 	}
@@ -305,7 +305,7 @@ export class KolInputRadio
 
 	@Watch('_variant')
 	public watchVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	/**
@@ -321,8 +321,7 @@ export class KolInputRadio
 	 */
 	@Method()
 	public async focus(options?: KolFocusOptions) {
-		const input = this.getFocusableInput();
-		return delegateFocus(this.host!, () => setFocus(input, options));
+		return delegateFocus(this.host!, () => setFocus(this.getFocusableInput(), options));
 	}
 
 	/**

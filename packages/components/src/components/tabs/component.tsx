@@ -64,8 +64,10 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	 * `aria-labelledby`, `focusTabById` selector). Must not be derived from `_label`:
 	 * label characters (e.g. commas, which split CSS selector lists) would break the
 	 * `button#...` lookup, and identical labels on multiple `<kol-tabs>` would collide.
+	 * In the custom elements build the component is the host element, where a field named `id`
+	 * would write the host's `id` attribute.
 	 */
-	private readonly id = createUniqueId('tabs');
+	private readonly tabsId = createUniqueId('tabs');
 
 	/** One orchestrated button per tab, rebuilt whenever `_tabs` changes. */
 	private tabButtonItems: TabsButtonItem[] = [];
@@ -104,7 +106,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	@Watch('_align')
 	public watchAlign(value?: AlignPropType): void {
-		alignProp.apply(value, (v) => this.setRenderProp('align', v));
+		this.applyProp(alignProp, value);
 	}
 
 	/**
@@ -115,7 +117,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	@Watch('_behavior')
 	public watchBehavior(value?: TabBehaviorPropType): void {
-		tabBehaviorProp.apply(value, (v) => this.setRenderProp('behavior', v));
+		this.applyProp(tabBehaviorProp, value);
 	}
 
 	/**
@@ -126,7 +128,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	@Watch('_hasCreateButton')
 	public watchHasCreateButton(value?: HasCreateButtonPropType): void {
-		hasCreateButtonProp.apply(value, (v) => this.setRenderProp('hasCreateButton', v));
+		this.applyProp(hasCreateButtonProp, value);
 	}
 
 	/**
@@ -137,7 +139,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 	}
 
 	/**
@@ -148,7 +150,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	@Watch('_on')
 	public watchOn(value?: KoliBriTabsCallbacks): void {
-		tabsCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(tabsCallbacksProp, value);
 	}
 
 	/**
@@ -344,7 +346,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	private focusTabById(index: number): void {
 		if (this.rootElement /* SSR instanceof HTMLElement */) {
-			const button: HTMLElement | null = koliBriQuerySelector(`button#${this.id}-tab-${index}`, this.rootElement);
+			const button: HTMLElement | null = koliBriQuerySelector(`button#${this.tabsId}-tab-${index}`, this.rootElement);
 			button?.focus();
 		}
 	}
@@ -386,8 +388,8 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		const tabs = this.getRenderProp('tabs');
 		for (let i = 0; i < tabs.length; i++) {
 			const div = document.createElement('div');
-			div.setAttribute('aria-labelledby', `${this.id}-tab-${i}`);
-			div.setAttribute('id', `${this.id}-panel-${i}`);
+			div.setAttribute('aria-labelledby', `${this.tabsId}-tab-${i}`);
+			div.setAttribute('id', `${this.tabsId}-panel-${i}`);
 			div.setAttribute('role', 'tabpanel');
 			div.setAttribute('hidden', '');
 			// Panels are not tabbable, see https://github.com/public-ui/kolibri/issues/10082
@@ -428,13 +430,13 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 			const isSelected = selected === index;
 			return item.getButton(
 				{
-					_ariaControls: `${this.id}-panel-${index}`,
+					_ariaControls: `${this.tabsId}-panel-${index}`,
 					_ariaSelected: isSelected,
 					_customClass: isSelected ? 'selected' : '',
 					_disabled: tab._disabled,
 					_hideLabel: tab._hideLabel,
 					_icons: tab._icons,
-					_id: `${this.id}-tab-${index}`,
+					_id: `${this.tabsId}-tab-${index}`,
 					_label: tab._label, // TODO: ariaLabel-Konzept prüfen
 					_on: this.tabButtonCallbacks as ButtonCallbacksPropType<StencilUnknown>,
 					_role: 'tab',
@@ -458,14 +460,14 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	}
 
 	private applySelected(value?: SelectedPropType): void {
-		selectedProp.apply(value, (v) => {
+		this.applyProp(selectedProp, value, (v) => {
 			this.setRenderProp('selected', v);
 			this.syncSelected();
 		});
 	}
 
 	private applyTabs(value?: Stringified<TabButtonProps[]>): void {
-		tabsProp.apply(value, (tabs) => {
+		this.applyProp(tabsProp, value, (tabs) => {
 			this.setRenderProp('tabs', tabs);
 			this.tabButtonItems.forEach((item) => item.destroy());
 			this.tabButtonItems = tabs.map(() => createTabsButtonItem());

@@ -455,6 +455,12 @@ exports[`split-button pins the members of the *Api type (callbacks, methods, ref
 
 exports[`table-stateful pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {
+  "Callbacks": {
+    "sortChange": {
+      "doc": "A selection checkbox or radio changed; the payload is the complete new selection.",
+      "type": "(event: Event, payload: SortChangeEventPayload) => void",
+    },
+  },
   "Listeners": {
     "changeHeaderCells": {
       "doc": "The settings menu applied new horizontal header cells.",

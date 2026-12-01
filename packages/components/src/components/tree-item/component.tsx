@@ -1,5 +1,5 @@
 import type { JSX } from '@stencil/core';
-import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, h, Host, Method, Prop, State, transformTag, Watch } from '@stencil/core';
 
 import { KolTreeTag } from '../../core/component-names';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
@@ -59,7 +59,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 
 	@Watch('_active')
 	public watchActive(value?: OpenPropType): void {
-		activeProp.apply(value, (v) => this.setRenderProp('active', v));
+		this.applyProp(activeProp, value);
 	}
 
 	/**
@@ -70,7 +70,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 
 	@Watch('_href')
 	public watchHref(value?: HrefPropType): void {
-		hrefProp.apply(value, (v) => this.setRenderProp('href', v), this.isRequired('href'));
+		this.applyProp(hrefProp, value);
 	}
 
 	/**
@@ -81,7 +81,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 
 	@Watch('_label')
 	public watchLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
@@ -92,7 +92,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 
 	@Watch('_open')
 	public watchOpen(value?: OpenPropType): void {
-		openProp.apply(value, (v) => {
+		this.applyProp(openProp, value, (v) => {
 			this.open = v;
 			invalidateOpenItemsCache(this.getTree());
 		});
@@ -163,7 +163,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 	private determineTreeItemDepth(): void {
 		let level = 0;
 		let traverseItem: HTMLElement | null = this.host?.parentElement ?? null;
-		while (traverseItem !== null && traverseItem.tagName.toLowerCase() !== KolTreeTag && traverseItem !== document.body) {
+		while (traverseItem !== null && traverseItem.tagName.toLowerCase() !== transformTag(KolTreeTag) && traverseItem !== document.body) {
 			traverseItem = traverseItem.parentElement;
 			level += 1;
 		}
@@ -182,7 +182,7 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 	private getTree(): Element | undefined {
 		let element: Element | null | undefined = this.host;
 		while (element) {
-			const tree = element.closest(KolTreeTag);
+			const tree = element.closest(transformTag(KolTreeTag));
 			if (tree) {
 				return tree;
 			}

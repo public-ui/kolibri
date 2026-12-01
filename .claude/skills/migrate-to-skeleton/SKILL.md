@@ -1,6 +1,6 @@
 ---
 name: migrate-to-skeleton
-description: Migriert eine Legacy-KoliBri-Komponente auf die Skeleton-Blueprint-Architektur (WC-Orchestrator → optionale Behaviors + FC + Props-Pattern). Führt durch Gap-Analyse, Props-First, Layer-Refactor, Legacy-Rückbau und die Abnahme-Gates (Unit-Tests, öffentliche API-Parität, Pixel-Gate). Trigger: "Skeleton-Migration", "Komponente migrieren", "auf Skeleton umbauen", "migrate-to-skeleton", "BaseWebComponent", "Prop-Triangle", "propsConfig", "ApiFromConfig", "BemRootNodeFC", "Legacy-Komponente umbauen", "Controller auflösen", "Aspect-Klasse auflösen", "Dead-Schema-Abbau", "Skeleton-Blueprint", "migrate to skeleton".
+description: 'Migriert eine Legacy-KoliBri-Komponente auf die Skeleton-Blueprint-Architektur (WC-Orchestrator → optionale Behaviors + FC + Props-Pattern). Führt durch Gap-Analyse, Props-First, Layer-Refactor, Legacy-Rückbau und die Abnahme-Gates (Unit-Tests, öffentliche API-Parität, Pixel-Gate). Trigger: "Skeleton-Migration", "Komponente migrieren", "auf Skeleton umbauen", "migrate-to-skeleton", "BaseWebComponent", "Prop-Triangle", "propsConfig", "ApiFromConfig", "BemRootNodeFC", "Legacy-Komponente umbauen", "Controller auflösen", "Aspect-Klasse auflösen", "Dead-Schema-Abbau", "Skeleton-Blueprint", "migrate to skeleton".'
 ---
 
 # Migrate to Skeleton
@@ -91,7 +91,7 @@ Hintergrund: `packages/components/docs/ARC42-SKELETON.md#schema-helper-layer`.
 Komponente in ihrem Shadow DOM (z. B. einen Button), rendert sie deren FC direkt; die Orchestrierung
 je eingebetteter Instanz liegt in einem Item (`ARC42.md#embedded-components-items`:
 `createButtonItem`, `createLinkItem`, `createPopoverButtonItem`, `createDialogItem`, für eine
-variable Anzahl `createItemPool`). Ein `shadow: false`-Element als Zwischenschicht gibt es nicht mehr; einzige Ausnahme ist `kol-tooltip-wc`, das deprecated bleibt und ausdrücklich nur für DESYBRI erhalten wird.
+variable Anzahl `createItemPool`). Ein `shadow: false`-Element als Zwischenschicht gibt es nicht mehr.
 
 Vier Vorprüfungen:
 
@@ -191,7 +191,7 @@ pnpm --filter @public-ui/components build
 - [ ] API nutzt `PropsConfigShape` + `ApiFromConfig`, nur benötigte Abschnitte deklariert
 - [ ] WC ist Orchestrator: erbt `BaseWebComponent<Api>`, keine Controller-/Aspect-Klasse, deklariert `propsConfig` als Feld — die Basis säht die Render-Props daraus beim ersten Zugriff
 - [ ] Prop-Triangle für **jeden** `@Prop()` vollständig (Deklaration, `@Watch`, Anwendung beim Laden)
-- [ ] Watcher wenden die Prop-Factory inline an: `xxxProp.apply(value, (v) => this.setRenderProp('xxx', v))`
+- [ ] Watcher wenden die Prop-Factory über die Basis an: `this.applyProp(xxxProp, value)`
 - [ ] Behavior (falls vorhanden) erbt `BaseBehavior<Api>`, implementiert `BehaviorInterface<Api>`, wird über `this.stateAccess` oder begründet über `BaseWebComponent.stateLess` komponiert — inkl. `componentDidRender`-Sync und `disconnectedCallback`-Teardown
 - [ ] FC ist zustandslos und kapselt seinen Wurzelknoten in `BemRootNodeFC`
 - [ ] Die Render-Funktion nutzt durchgängig die Render-FunctionalComponents (`ButtonFC`, `LinkFC`, …) über Items (Fallstrick 8)
