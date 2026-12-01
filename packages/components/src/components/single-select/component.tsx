@@ -679,7 +679,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 		if (matchingOption) {
 			this.selectOption(matchingOption);
-		} else if (this._value !== null && this._value !== undefined) {
+		} else {
 			this.filteredOptions = [...(options ?? [])];
 		}
 	}
