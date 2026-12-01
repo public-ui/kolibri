@@ -1,160 +1,247 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "35 changed – 0 of 35 approved, review pending",
-	"computedAt": "2026-11-25T14:10:20.350Z",
+	"state": "failure",
+	"description": "35 of 35 visual changes rejected",
+	"computedAt": "2026-12-01T13:20:19.809Z",
 	"pr": 11316,
 	"head": "2c91b8a6d9de576ffdc826e05fd05df2ba25062a",
 	"digest": "sha256:6b96947c4ef89e54b92a172565c8fbaa2308d603eb9d6427b9e9cbe3f8cf0664",
 	"counts": {
 		"changes": 35,
-		"open": 35,
+		"open": 0,
 		"approved": 0,
-		"rejected": 0,
+		"rejected": 35,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"laske185"
+	],
 	"items": {
 		"test-tag-name-transformer/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Nicht mehr die komplette Breite."
+				}
+			],
+			"by": "laske185"
 		},
 		"test-tag-name-transformer/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Da ist jetzt mehr Freiraum."
+				}
+			],
+			"by": "laske185"
 		},
 		"test-tag-name-transformer/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"test-tag-name-transformer/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"test-tag-name-transformer/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"test-tag-name-transformer/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Die Linien sind nicht mehr durchgezogen am Tabrand"
+				}
+			],
+			"by": "laske185"
 		},
 		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/table-sticky-header--sticky-header": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Was ist hier los? Wie kann das geändert sein? Das ist doch neu?"
+				}
+			],
+			"by": "laske185"
 		},
 		"theme-ecl/table-sticky-header--sticky-header": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Oben wird einfach was abgeschnitten?"
+				}
+			],
+			"by": "laske185"
 		},
 		"theme-kern/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Unterstreichung fehlt."
+				}
+			],
+			"by": "laske185"
 		},
 		"theme-kern/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/table-sticky-header--sticky-header": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Nach unten gerutscht."
+				}
+			],
+			"by": "laske185"
 		},
 		"unstyled/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-sticky-header--sticky-header": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Oben was weg geschnitten. Ich verstehe den Snapshot nicht."
+				}
+			],
+			"by": "laske185"
 		},
 		"unstyled/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Schon im Base-Style verrschiebt es sich nach unten."
+				}
+			],
+			"by": "laske185"
 		},
 		"unstyled/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/toast-configurator": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Wieso ändert sich der Toast?"
+				}
+			],
+			"by": "laske185"
 		}
 	}
 }
