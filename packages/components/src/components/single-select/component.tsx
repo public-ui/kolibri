@@ -72,10 +72,11 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
  * The **SingleSelect** component creates a dropdown list from which exactly one predefined option can be selected.
  *
  * Like `kol-input-radio` and `kol-select`, the field holds a single choice. The clear button
- * empties the input text: the selection stays and all options show again. The typed text is only
- * a filter while the field holds the focus; on leave, the input shows the label of the selected
- * option again. The selection reports `input`; `change` follows when the focus leaves the field.
- * Without a value the field starts empty.
+ * empties the input text: the selection stays and all options show again. While the field holds
+ * the focus, the typed text filters the options, and a text naming an option by its exact label
+ * selects it right away; on leave the input shows the label of the selected option again. The
+ * selection reports `input`; `change` follows when the focus leaves the field, and a form `reset`
+ * restores the value the field carried when it loaded. Without a value the field starts empty.
  *
  * @slot - The label of the input field.
  */
@@ -119,6 +120,9 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 	/** Whether the value changed since the last `change`; the change is reported when the focus leaves the field. */
 	private pendingChange = false;
+
+	/** The value the field carried when it loaded; a form `reset` restores it. */
+	private initialValue: StencilUnknown = null;
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
@@ -286,11 +290,21 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	@Prop()
 	public _options!: OptionsPropType;
 
-	/** Shows all options again; an open listbox keeps the filter of the input, a closed one shows the label of the value. */
+	/**
+	 * Shows all options again; an open listbox keeps the filter of the input, a closed one shows the
+	 * label of the value. A value that is no longer among the options falls back to the first enabled
+	 * option, an empty value stays empty — the selection is always one of the current options.
+	 */
 	@Watch('_options')
 	public watchOptions(value?: OptionsPropType): void {
 		this.applyOptions(value);
 		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+		const options = this.getRenderProp('options') ?? [];
+		if (this._value !== null && this._value !== undefined && !options.some((option) => option.value === this._value)) {
+			const firstEnabledOption = options.find((option) => option.disabled !== true);
+			this._value = firstEnabledOption ? firstEnabledOption.value : null;
+			this.formAssociation.setFormAssociatedValue(this._value);
+		}
 		if (this.isOpen) {
 			this.setFilteredOptionsByQuery(this.inputValue);
 		} else {
@@ -446,6 +460,8 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 		this.filteredOptions = this.getRenderProp('options');
 		this.watchValue(this._value);
+		this.initialValue = this._value ?? null;
+		this.host?.closest('form')?.addEventListener('reset', this.handleFormReset);
 	}
 
 	public componentDidRender(): void {
@@ -454,6 +470,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	public disconnectedCallback(): void {
+		this.host?.closest('form')?.removeEventListener('reset', this.handleFormReset);
 		this.clearButton.destroy();
 		this.destroyFormField();
 	}
@@ -658,13 +675,21 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		}
 	}
 
-	/** Typing filters the options and opens the listbox; it sends no event and changes no value. */
+	/**
+	 * Typing filters the options and opens the listbox. A typed text that names an option by its
+	 * exact label selects that option right away — like the typeahead of a native select — and fires
+	 * its `input` event; the matching `change` follows when the focus leaves the field.
+	 */
 	private readonly handleSingleSelectInput = (event: Event): void => {
 		const value = (event.target as HTMLInputElement).value;
 		this.inputValue = value;
 		this.isOpen = true;
 		this.setFilteredOptionsByQuery(value);
 		this.focusedIndex = -1;
+		const typedOption = this.getRenderProp('options')?.find((option) => (option.label as string)?.toLowerCase() === value?.toLowerCase());
+		if (typedOption && typedOption.value !== this._value) {
+			this.selectOption(typedOption);
+		}
 	};
 
 	private readonly handleSingleSelectClick = (event: MouseEvent): void => {
@@ -684,6 +709,20 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			this.isOpen = true;
 			this.focusOptionStartingWith(event.key);
 		}
+	};
+
+	/**
+	 * A form `reset` restores the value the field carried when it loaded. Like a native control, it
+	 * does so silently: no `input`, no `change`, no pending change.
+	 */
+	private readonly handleFormReset = (): void => {
+		this.pendingChange = false;
+		this.focusedIndex = -1;
+		this.isOpen = false;
+		this._value = this.initialValue;
+		this.updateInputValue(this._value);
+		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+		this.formAssociation.setFormAssociatedValue(this._value);
 	};
 
 	private readonly handleClearButtonClick = (): void => {
