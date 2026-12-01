@@ -72,11 +72,12 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
  * The **SingleSelect** component creates a dropdown list from which exactly one predefined option can be selected.
  *
  * Like `kol-input-radio` and `kol-select`, the field holds a single choice. The clear button
- * empties the input text: the selection stays and all options show again. While the field holds
- * the focus, the typed text filters the options, and a text naming an option by its exact label
- * selects it right away; on leave the input shows the label of the selected option again. The
- * selection reports `input`; `change` follows when the focus leaves the field, and a form `reset`
- * restores the value the field carried when it loaded. Without a value the field starts empty.
+ * removes the selection and empties the input text: all options show again and the field can go
+ * back to empty at any time. While the field holds the focus, the typed text filters the options,
+ * and a text naming an option by its exact label selects it right away; on leave the input shows
+ * the label of the selected option again. The selection reports `input`; `change` follows when the
+ * focus leaves the field, and a form `reset` restores the value the field carried when it loaded.
+ * Without a value the field starts empty.
  *
  * @slot - The label of the input field.
  */
@@ -126,7 +127,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
-	private readonly translateClearFilter = translate('kol-clear-filter');
+	private readonly translateDeleteSelection = translate('kol-delete-selection');
 
 	private readonly translateNoResultsMessage = translate('kol-no-results-message');
 
@@ -535,7 +536,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	/** Enter, NumpadEnter and Space: clear the filter on the clear button, select the focused option, or open the listbox. */
 	protected handleConfirmKey(event: KeyboardEvent): void {
 		if (this.clearButtonFocused) {
-			this.clearFilter();
+			this.clearSelection();
 			event.preventDefault();
 		} else if (this.isOpen) {
 			if (this.selectFocusedOption()) {
@@ -640,14 +641,15 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	/**
-	 * Clears the text of the input, lists all options and opens the listbox. The value stays
-	 * untouched: a clear sends no event, even when the input showed the label of the selected option.
+	 * Removes the selection and clears the text of the input, lists all options and opens the
+	 * listbox. The removal reports `input` with `null` right away; the matching `change` follows
+	 * when the focus leaves the field.
 	 *
 	 * The focus moves to the input before the text is cleared: the clear button disappears with the
 	 * text, and a render that removes the focused button makes the browser blur it in the middle of
 	 * the patch, which leaves the listbox closed.
 	 */
-	private clearFilter(): void {
+	private clearSelection(): void {
 		if (this.getRenderProp('disabled') === true) {
 			return;
 		}
@@ -656,6 +658,13 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		this.focusedIndex = -1;
 		this.inputValue = '';
 		this.filteredOptions = [...this.getRenderProp('options')];
+		if (this._value !== null && this._value !== undefined) {
+			this._value = null;
+			this.formAssociation.setFormAssociatedValue(null);
+			const detail = { name: this.getRenderProp('name'), value: null };
+			this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), null);
+			this.pendingChange = true;
+		}
 		this.isOpen = true;
 	}
 
@@ -726,7 +735,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	};
 
 	private readonly handleClearButtonClick = (): void => {
-		this.clearFilter();
+		this.clearSelection();
 		this.ctaRef.el?.focus();
 		// Firefox sends no blur to the removed button.
 		this.clearButtonFocused = false;
@@ -856,7 +865,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 									{...this.clearButton.getFcProps(
 										{
 											_icons: 'kolicon-cross',
-											_label: this.translateClearFilter,
+											_label: this.translateDeleteSelection,
 											_hideLabel: true,
 											_variant: 'ghost',
 											_disabled: isDisabled,

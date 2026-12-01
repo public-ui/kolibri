@@ -121,7 +121,7 @@ test.describe(COMPONENT_NAME, () => {
 			expect(value).toBe('W');
 		});
 
-		test('keeps the selection and clears the input text when clear button is clicked', async ({ page }) => {
+		test('removes the selection and clears the input text when clear button is clicked', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Input" _options='${JSON.stringify(OPTIONS)}' ></kol-single-select>`);
 			const input = page.locator('input.kol-single-select__input');
 			const clearButton = page.locator('.kol-single-select__delete button');
@@ -138,7 +138,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			await expect(input).toHaveValue('');
 			const value = await page.locator('kol-single-select').evaluate((element) => (element as HTMLKolSingleSelectElement)._value);
-			expect(value).toBe(TEST_VALUE);
+			expect(value).toBeNull();
 		});
 
 		test('should not render clear button when _hasClearButton is false', async ({ page }) => {
@@ -511,7 +511,7 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await readEvents(page)).toEqual([]);
 		});
 
-		test('keeps the selection and clears the input text when the clear button is clicked', async ({ page }) => {
+		test('removes the selection and clears the input text when the clear button is clicked', async ({ page }) => {
 			const component = page.locator(COMPONENT_NAME);
 			const clearButton = page.locator('.kol-single-select__delete button');
 			await page.keyboard.press('ArrowDown');
@@ -524,11 +524,16 @@ test.describe(COMPONENT_NAME, () => {
 
 			await clearButton.click();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([]);
-			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('g');
+			expect(await readEvents(page)).toEqual([['input', null]]);
+			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
 			expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('');
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 			await expect(clearButton).toHaveCount(0);
+
+			// Der Abschluss des Vorgangs meldet das ausstehende change beim Verlassen
+			await page.locator('#after').focus();
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([['change', null]]);
 		});
 
 		test('clears the typed text without a selection when the clear button is clicked', async ({ page }) => {
@@ -546,7 +551,7 @@ test.describe(COMPONENT_NAME, () => {
 		});
 
 		for (const key of ['Enter', 'Space']) {
-			test(`clears the filter and opens the listbox with ${key} on the focused clear button`, async ({ page }) => {
+			test(`removes the selection and opens the listbox with ${key} on the focused clear button`, async ({ page }) => {
 				const component = page.locator(COMPONENT_NAME);
 				await page.keyboard.press('ArrowDown');
 				await page.keyboard.press('ArrowDown');
@@ -560,8 +565,8 @@ test.describe(COMPONENT_NAME, () => {
 
 				await page.keyboard.press(key);
 				await page.waitForChanges();
-				expect(await readEvents(page)).toEqual([]);
-				expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('g');
+				expect(await readEvents(page)).toEqual([['input', null]]);
+				expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
 				expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('');
 				expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 			});

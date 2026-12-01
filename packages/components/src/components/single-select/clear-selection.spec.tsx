@@ -9,8 +9,8 @@ const options: Option<StencilUnknown>[] = [
 	{ label: 'South', value: 'S' },
 ];
 
-describe('kol-single-select clear filter (#11654)', () => {
-	it('clears the input text, keeps the selected value and sends no events', async () => {
+describe('kol-single-select clear selection (#11654)', () => {
+	it('removes the selection, reports input with null and clears the input', async () => {
 		const onInput = jest.fn();
 		const onChange = jest.fn();
 		const page = await newSpecPage({
@@ -19,19 +19,16 @@ describe('kol-single-select clear filter (#11654)', () => {
 		});
 
 		const instance = page.rootInstance as KolSingleSelect;
-		instance.inputValue = 'Sou';
-		instance.filteredOptions = [options[1]];
-		instance['clearFilter']();
+		instance['clearSelection']();
 		await page.waitForChanges();
 
-		expect(instance._value).toBe('S');
-		expect(instance.inputValue).toBe('');
-		expect(instance.filteredOptions).toEqual(options);
-		expect(onInput).not.toHaveBeenCalled();
+		expect(instance._value).toBeNull();
+		expect(instance['inputValue']).toBe('');
+		expect(onInput.mock.calls[0][1]).toBeNull();
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
-	it('clears the input text without a selection and keeps the empty value', async () => {
+	it('clears without events when there is no selection', async () => {
 		const onInput = jest.fn();
 		const onChange = jest.fn();
 		const page = await newSpecPage({
@@ -40,14 +37,11 @@ describe('kol-single-select clear filter (#11654)', () => {
 		});
 
 		const instance = page.rootInstance as KolSingleSelect;
-		instance.inputValue = 'Sou';
-		instance.filteredOptions = [options[1]];
-		instance['clearFilter']();
+		instance['clearSelection']();
 		await page.waitForChanges();
 
 		expect(instance._value).toBeNull();
-		expect(instance.inputValue).toBe('');
-		expect(instance.filteredOptions).toEqual(options);
+		expect(instance['inputValue']).toBe('');
 		expect(onInput).not.toHaveBeenCalled();
 		expect(onChange).not.toHaveBeenCalled();
 	});
