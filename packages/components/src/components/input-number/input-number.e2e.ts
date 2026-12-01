@@ -58,13 +58,28 @@ const getCurrentValue = async (page: E2EPage) => {
 const fillAndTest = async (page: E2EPage, input: string, expectedValue: unknown) => {
 	const { inputCallbackPromise, changeCallbackPromise } = await setupCallbacks(page);
 
+	await page.locator('input').click();
 	await page.locator('input').fill(input);
-	await page.locator('input').evaluate((element) => element.blur());
+	await page.locator('input').press('Tab');
 	const getValueResult = await getCurrentValue(page);
 
 	expect(getValueResult).toBe(expectedValue);
 	await expect(inputCallbackPromise).resolves.toBe(expectedValue);
 	await expect(changeCallbackPromise).resolves.toBe(expectedValue);
+};
+
+/* Clear the input and test getValue and the payloads for onInput and onChange */
+const clearAndTest = async (page: E2EPage) => {
+	const { inputCallbackPromise, changeCallbackPromise } = await setupCallbacks(page);
+
+	await page.locator('input').click();
+	await page.locator('input').clear();
+	await page.locator('input').press('Tab');
+	const getValueResult = await getCurrentValue(page);
+
+	expect(getValueResult).toBe(null);
+	await expect(inputCallbackPromise).resolves.toBe(null);
+	await expect(changeCallbackPromise).resolves.toBe(null);
 };
 
 test.describe(COMPONENT_NAME, () => {
@@ -168,7 +183,7 @@ test.describe(COMPONENT_NAME, () => {
 
 				// Test different user input values
 				await fillAndTest(page, '0', 0);
-				await fillAndTest(page, '', null);
+				await clearAndTest(page);
 				await fillAndTest(page, '2', 2);
 			});
 		}
@@ -182,7 +197,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			// Test different user input values
 			await fillAndTest(page, '0', 0);
-			await fillAndTest(page, '', null);
+			await clearAndTest(page);
 			await fillAndTest(page, '2', 2);
 		});
 
@@ -195,7 +210,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			// Test different user input values
 			await fillAndTest(page, '0', 0);
-			await fillAndTest(page, '', null);
+			await clearAndTest(page);
 			await fillAndTest(page, '2', 2);
 		});
 

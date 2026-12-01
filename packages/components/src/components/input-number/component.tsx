@@ -430,7 +430,11 @@ export class KolInputNumber
 	 */
 	@Method()
 	public getValue(): Promise<number | null> {
-		return Promise.resolve(this.getRenderProp('value') ?? null);
+		const value = this.getRenderProp('value');
+		if (Number.isNaN(value) || value === null || value === undefined) {
+			return Promise.resolve(null);
+		}
+		return Promise.resolve(this.getRenderProp('value'));
 	}
 
 	/**
