@@ -1,0 +1,1 @@
+import"./index-DGw7N5m7-CQEGtdBi.js";import{k as e,l as t}from"./props-from-config-C5oSeEqc-xMV-XRiQ.js";var n=t(`placeholder`,void 0,e);export{n as t};

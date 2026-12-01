@@ -1,0 +1,1 @@
+import{x as e}from"./index-DGw7N5m7-CQEGtdBi.js";import{t}from"./component-COPCGlNK-16PhhR32.js";import{t as n}from"./base-BpZSJ-4a-BkhOIsg2.js";var r=class extends n{renderButtonFC(){return e(t,Object.assign({},this.getButtonFCProps()))}};export{r as t};
