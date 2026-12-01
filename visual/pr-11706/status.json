@@ -2,10 +2,10 @@
 	"schema": 1,
 	"state": "success",
 	"description": "7 visual changes approved by laske185",
-	"computedAt": "2026-11-30T10:01:52.084Z",
+	"computedAt": "2026-12-01T04:27:56.373Z",
 	"pr": 11706,
-	"head": "023622643c1dc36580be9b8cb5a94ebc12dab01e",
-	"digest": "sha256:9aeee6fc7119145980b1529bbe7574b22ea5551c4ee182e2e185b0db48e252dd",
+	"head": "cec1efadede7fa16d21fe261fafd4fcd3b753632",
+	"digest": "sha256:ce49b45665524218ad337c14cee69c24b5f4ca5c228ff12165220100bf37d38a",
 	"counts": {
 		"changes": 7,
 		"open": 0,
