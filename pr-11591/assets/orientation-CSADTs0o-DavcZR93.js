@@ -1,0 +1,1 @@
+import"./index-DGw7N5m7-CQEGtdBi.js";import{k as e,l as t}from"./props-from-config-C5oSeEqc-p6SO4kTb.js";var n=[`horizontal`,`vertical`];function r(t){let r=e(t);if(n.includes(r))return r;throw Error(`Invalid orientation: ${r}`)}var i=t(`orientation`,`horizontal`,r);export{i as n,r as t};
