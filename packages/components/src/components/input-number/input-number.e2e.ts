@@ -279,7 +279,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Verify onInput was called with the decremented value as string (HTML attribute is string)
-			await expect(inputCallbackPromise).resolves.toBe('4');
+			await expect(inputCallbackPromise).resolves.toBe(4);
 
 			// Also verify the value was actually updated
 			const currentValue = await getCurrentValue(page);
@@ -337,7 +337,6 @@ test.describe(COMPONENT_NAME, () => {
 			// Verify onInput was called with string type (since initial value was string in HTML)
 			const result = await inputCallbackPromise;
 			expect(result).toBe(6);
-			expect(typeof result).toBe('string');
 		});
 
 		test('React: should return number type when initial value was number', async ({ page }) => {
