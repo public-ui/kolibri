@@ -19,7 +19,8 @@ export abstract class BaseListboxWebComponent<Api extends FormFieldBaseApi> exte
 	/** Hides the mouse cursor and ignores hovering while the keyboard moves through the options; declared with `@State()`. */
 	public abstract blockSuggestionMouseOver: boolean;
 
-	protected abstract readonly ctaRef: CtaRef<HTMLInputElement>;
+	/** The trigger element; the single select renders a combobox div, the combobox an input. */
+	protected abstract readonly ctaRef: CtaRef<HTMLElement>;
 	/** Declared with `@State()` by the concrete class. */
 	public abstract id: string;
 

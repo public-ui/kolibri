@@ -7,7 +7,6 @@ import { createButtonItem } from '../../internal/functional-components/button/it
 import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { CustomSuggestionsOptionFC } from '../../internal/functional-components/form-field/custom-suggestions';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { BaseListboxWebComponent } from '../../internal/functional-components/listbox/base-web-component';
@@ -139,7 +138,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	/** The value the field carried when it loaded; a form `reset` restores it. */
 	private initialValue: StencilUnknown = null;
 
-	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
+	protected readonly ctaRef = createCtaRef<HTMLElement>();
 
 	private readonly translateDeleteSelection = translate('kol-delete-selection');
 
@@ -832,52 +831,52 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		this.clearSelection();
 	};
 
-	private getTriggerProps(): InputFCProps {
+	/**
+	 * The trigger is not an input: a readonly input would still show the text cursor. It carries the
+	 * combobox role with the picker relations, and the theme classes keep the input look.
+	 */
+	private getTriggerAttributes(): Record<string, unknown> {
 		const { ariaDescribedBy, hasError } = this.getAria();
 		const id = this.id;
 		const disabled = this.getRenderProp('disabled') === true;
 		const accessKey = this.getRenderProp('accessKey') || undefined;
-		const placeholder = this.getRenderProp('placeholder');
 		const shortKey = this.getRenderProp('shortKey') || undefined;
 		const hideLabel = this.getRenderProp('hideLabel');
 		const label = this.getRenderProp('label');
 
 		return {
 			id,
-			hideLabel,
-			label,
-			disabled,
-			name: this.getRenderProp('name') || undefined,
-			...(accessKey ? { accessKey } : {}),
-			value: this.inputValue,
-			required: this.getRenderProp('required'),
-			...(placeholder ? { placeholder } : {}),
-			touched: this.getRenderProp('touched'),
-			msg: this.getRenderProp('msg'),
-			...(shortKey ? { 'aria-keyshortcuts': shortKey } : {}),
+			class: 'kol-input kol-single-select__input',
+			role: 'combobox',
+			tabindex: disabled ? -1 : 0,
+			...(accessKey ? { 'aria-keyshortcuts': accessKey } : {}),
 			'aria-controls': createRelatedUniqueId(id, 'listbox'),
 			'aria-describedby': ariaDescribedBy.length > 0 ? ariaDescribedBy.join(' ') : undefined,
+			'aria-disabled': disabled ? 'true' : undefined,
 			'aria-expanded': this.isOpen ? 'true' : 'false',
 			'aria-haspopup': 'listbox',
+			'aria-invalid': hasError ? 'true' : undefined,
+			'aria-keyshortcuts': shortKey,
 			'aria-label': hideLabel && typeof label === 'string' ? label : undefined,
 			'aria-labelledby': createRelatedUniqueId(id, 'label'),
-			autocapitalize: 'off',
-			autocorrect: 'off',
-			autocomplete: 'off',
-			class: 'kol-single-select__input',
-			ref: this.ctaRef,
-			role: 'combobox',
-			type: 'text',
-			readonly: true,
-			'aria-invalid': hasError ? 'true' : undefined,
 			onBlur: this.handleInputBlur,
 			onClick: this.handleTriggerClick,
 			onFocus: this.handleFocus,
-			// The click focuses the search field of the opened picker; without this, the browser's click
-			// default would refocus the trigger after the picker already focused the search field.
 			onMouseDown: preventFocus,
-			ariaDescribedBy,
-		} as InputFCProps;
+		};
+	}
+
+	private renderTrigger(): JSX.Element {
+		const placeholder = this.getRenderProp('placeholder');
+		return (
+			<div {...this.getTriggerAttributes()} ref={this.ctaRef}>
+				{this.inputValue ? (
+					<span class="kol-single-select__value">{this.inputValue}</span>
+				) : placeholder ? (
+					<span class="kol-single-select__placeholder">{placeholder}</span>
+				) : null}
+			</div>
+		);
 	}
 
 	private hasNoResults(): boolean {
@@ -947,7 +946,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 						endAdornment={endAdornment}
 					>
 						<ListboxGroupFC block="kol-single-select">
-							<InputFC {...this.getTriggerProps()} />
+							{this.renderTrigger()}
 							{this.inputValue && this.getRenderProp('hasClearButton') && (
 								<ButtonFC
 									{...this.clearButton.getFcProps(

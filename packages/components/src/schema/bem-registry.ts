@@ -633,6 +633,24 @@ export type KoliBriComponentsBemSchema = {
 			'no-results-message': {
 				modifiers: null;
 			};
+			picker: {
+				modifiers: Set<'open'>;
+			};
+			placeholder: {
+				modifiers: null;
+			};
+			search: {
+				modifiers: null;
+			};
+			'search-clear': {
+				modifiers: null;
+			};
+			'search-input': {
+				modifiers: null;
+			};
+			value: {
+				modifiers: null;
+			};
 		};
 		modifiers: Set<'open'>;
 	};
@@ -1333,6 +1351,12 @@ const BEM: KoliBriComponentsBemSchema = {
 			delete: { modifiers: null },
 			group: { modifiers: null },
 			'no-results-message': { modifiers: null },
+			picker: { modifiers: new Set(['open']) },
+			placeholder: { modifiers: null },
+			search: { modifiers: null },
+			'search-clear': { modifiers: null },
+			'search-input': { modifiers: null },
+			value: { modifiers: null },
 		},
 		modifiers: new Set(['open']),
 	},

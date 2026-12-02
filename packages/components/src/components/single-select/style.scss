@@ -29,6 +29,15 @@
 			@include kol-button-styles('kol-button');
 		}
 
+		&__input {
+			display: flex;
+			min-width: var(--a11y-min-size);
+			// The trigger is a plain div, so its size does not come from an input element: the minimum
+			// interactive size keeps it visible and clickable even without a theme.
+			min-height: var(--a11y-min-size);
+			align-items: center;
+		}
+
 		&__no-results-message {
 			display: flex;
 			min-height: to-rem(50);

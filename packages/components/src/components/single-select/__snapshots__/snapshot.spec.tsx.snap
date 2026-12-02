@@ -23,7 +23,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input accesskey="V" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -77,7 +81,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -131,7 +139,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--disabled">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--readonly kol-single-select__input" disabled="" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-disabled="true" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="-1">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-custom-suggestions-toggle--disabled kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -185,7 +197,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-label="Label" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-label="Label" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -252,7 +268,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-describedby="single-select-hint-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-hint-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -312,7 +332,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           </div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -372,7 +396,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           </div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -428,7 +456,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__adornment kol-input-container__adornment--start"></div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -520,7 +552,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -574,7 +610,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--error">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--error kol-input--readonly kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -637,7 +677,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--error">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--error kol-input--readonly kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -700,7 +744,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -754,7 +802,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -811,7 +863,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-keyshortcuts="S" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-keyshortcuts="S" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -865,7 +921,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -919,7 +979,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -973,7 +1037,11 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
@@ -1032,7 +1100,11 @@ exports[`kol-single-select should render with _label=[{"text":"partly english","
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--readonly kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <div class="kol-single-select__picker" hidden="">
