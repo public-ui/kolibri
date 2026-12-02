@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11619,
-	"head": "b5c8ca2e7808146df3bba3e5b6a87974135f59f0",
+	"head": "d253e55d8ecc932f9510f638423e11375abf0223",
 	"repository": "public-ui/kolibri",
-	"runId": 44536909225,
-	"generatedAt": "2026-11-19T14:15:01.530Z",
-	"digest": "sha256:a71ccf4458093613d4701b135c8beff1e9d186e071e34875b1dd3499ff5e9785",
+	"runId": 46868281572,
+	"generatedAt": "2026-12-02T11:37:05.281Z",
+	"digest": "sha256:75b0a2ddce035c639ae9897e58b8bde8b4383b7586604461aa8ae26f87ee4fed",
 	"baseline": {
-		"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+		"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 3094,
-		"changed": 1,
+		"unchanged": 3088,
+		"changed": 7,
 		"added": 21,
 		"removed": 0,
 		"error": 0
@@ -30,32 +30,32 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:04.906Z",
-					"digest": "sha256:0ee6f812ab97a4625d82ac90b4ad955962fb1090aedb6d4ada4e784ceca6c970",
+					"createdAt": "2026-12-01T04:39:29.817Z",
+					"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 442,
-				"changed": 0,
+				"unchanged": 440,
+				"changed": 2,
 				"added": 3,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:1ff1deea08cf52bcd1be51ecda069f119e6754a31f12021183c34ba8df5303b7",
+			"digest": "sha256:4ea810629dfe5b12d6ec7b9a1736ebbc5ae3f82c576aa0e14a6038ed972ca976",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -67,31 +67,31 @@
 					"name": "alert-basic--default",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:0a4488d43b6ffd3b918e8bb227d522788164cbbbbde2456823b79a54a2fc61c3"
+					"hash": "sha256:98de4f3b49c19a3dd74433afed8cf76073bc26f5be4cb3fe51de50d43f9acf39"
 				},
 				{
 					"name": "alert-basic--error",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:9f8ac255c0c22441df6a2eb872a7f00a408a19d7a1e9ac6e2f7de5673d1f7f9e"
+					"hash": "sha256:ce8e2462ce942ce58eb61cb626130c85981a1361eac95473b2fa35b648f2adcd"
 				},
 				{
 					"name": "alert-basic--info",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:4fdfb50ee3f8a519f0a1e64a43d3e2d70db361d292fff175b23b88a90fce34e0"
+					"hash": "sha256:5b5712f451cccfa65ac652055a5041363e00e4b1170f52ed289164e919327112"
 				},
 				{
 					"name": "alert-basic--success",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:24f4ca087db454317542eae54821b435eb2e95f875c2e419d763e7ce1edb5260"
+					"hash": "sha256:355b2a0fddcaf601eb7fe9564ee2827b688b5615b2fec77333ccad1fdb82c892"
 				},
 				{
 					"name": "alert-basic--warning",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:9b0719e267b54997414a9641827647f526ed7c60f3b3a9ad2d0711388b4fba76"
+					"hash": "sha256:7a959dd9921b8098739b27596364cec6b256759c7b4222c4945bd3b7a0ebfe08"
 				},
 				{
 					"name": "alert-card-msg--default",
@@ -1159,67 +1159,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4f10c3176d762579c0bf4872e0dda810073b1f5ab687eef228ebaf86e37d2050"
+					"hash": "sha256:34e7a97016155bbfdb1b998382d113a7abc207830e3583990ae57f5bab3d9479"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5dcf3b5d98221c5b5206768227185d8c0808f300568f38753042f8516368ec7e"
+					"hash": "sha256:8a2ab6dc9344cfed9bf32982c5d5f3eecf8678406dde732088d32a520d94ef17"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:be17ef227c4b647065e15457841e7161b6d1aee987cfcf44d5e77560317b8ce9"
+					"hash": "sha256:011a7af9873bddcfc3b8a99d7937ee0b98042dec94a24258401a2b6a5ac7b87e"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5574bb25f3e821af965e32078a03fc5bb5d07a351faf4311ed710fa21aedce00"
+					"hash": "sha256:fbef029276220e9464ce16dc64a30c15ed676fd2f352d50851e08c7e790c0e66"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5923d80b8161b187a5568cb838a95b5b066251d45f4b3848afa1775c7be26dcf"
+					"hash": "sha256:4b6303bddd0ad72450b65aab1e254737e81ed47faa6a036912e3cfb4fa5c0656"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:242d11ae155ed2f612f2624796f87afde5aee5dba93ecfb4eab13bb26b21c438"
+					"hash": "sha256:70a86ea86db91b32449df50ade52259846de7cd7bd57a4e89bb581f7c69ddad0"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5c4470f6d5983f5f39c6578953bbcf75fa08936c9d6a7caeda438c2f2759d1cd"
+					"hash": "sha256:46a0fd286ea1f759597476d923ee83835709f7894da7d471e5055d9dbce95b88"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:47eb73191260462a4228e93e4030b3c954f025dec957a12f7c088d43ff437762"
+					"hash": "sha256:8c1a289feb06e79a13fac4220fa240f0bfe5fd047e0dd8e7c5f3c891fb7309ce"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:86be77f189649c4f4ae56abb84385610942a92fd48b9dc6d3852f335c0436287"
+					"hash": "sha256:d594ba9f12114e791b8a3de48a5890b95852e913860a8857ce3eb93ee9adea19"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b67a802c5fe9489fc3ab08f745e9cbbb918cf1b7574bb13570802ff7e2db219d"
+					"hash": "sha256:3f88c78b18dafb5a8c054664e94af37964a5f5f94b352d0d2f1e0b59ff84c6ed"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1ec236279f39179aea6f8e081f791fb9612d00bf071285890bc066c18d6130c6"
+					"hash": "sha256:066fe34d3c521dd989903b237be3cc25d697de82a1c6f0664f3f2afbac9d12be"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -1789,7 +1789,7 @@
 					"name": "input-text-variant-noColumns--variant-left",
 					"route": "input-text-variant-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:105045d130a68461f3610dedd001440dceec8f2f29667d5cfad677c6d22dbe61"
+					"hash": "sha256:3c4df931384d90821fa945b5e2d6220291379d01268a6992a02e5cd9a987849e"
 				},
 				{
 					"name": "link-basic--basic",
@@ -2149,7 +2149,7 @@
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c810edf45ebbd9e525aa7ca7798e0564a49b522337b76341ef9ee5c8f95d1ee4"
+					"hash": "sha256:265868c7c7c838b91e18297212d2b17fec704c89a01f816600db1ce7ba038297"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
@@ -2273,15 +2273,25 @@
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
-					"route": "scenarios-same-height-of-all-form-elements-with-label",
-					"status": "unchanged",
-					"hash": "sha256:a6c29bd9e9e8f934fcf31015e0c428ccd54334ec4751eeab7fbb2d615c4cd3c9"
+					"route": "scenarios/same-height-of-all-form-elements-with-label",
+					"status": "changed",
+					"hash": "sha256:205db20bcc335eb2347d40907bf5a2825be8df4616acf5b2272f382252a21980",
+					"diffPixels": 352,
+					"diffRatio": 0.000837,
+					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label.expected.png",
+					"actual": "test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label.actual.png",
+					"diff": "test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label.diff.png"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
-					"route": "scenarios-same-height-of-all-interactive-elements",
-					"status": "unchanged",
-					"hash": "sha256:af3a470a46b792736786cf921363946d0caf06adb858a15bf5634afc4a7c5ea3"
+					"route": "scenarios/same-height-of-all-interactive-elements",
+					"status": "changed",
+					"hash": "sha256:22f54c3de1a2a58ec03ca1d887d30ad58031948446d313705345949c91d4331a",
+					"diffPixels": 352,
+					"diffRatio": 0.0011,
+					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.expected.png",
+					"actual": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.actual.png",
+					"diff": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.diff.png"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -2515,7 +2525,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -2659,21 +2669,21 @@
 					"name": "textarea-basic-noColumns--label-with-icon-left",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:0cef191a575c9ba2524b7fc107d3c94689b39c7a72b71ab8fb869dc65df7220b",
+					"hash": "sha256:ec0d96a38cb15cab1b192983ebe72f6dd793fb57502923af70bebda57838aa6f",
 					"actual": "test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:2ff17f04f3555fb6e37a5eb29ddf37495db24ee3ca4ea5801c41933293cc9794",
+					"hash": "sha256:e4a34cc06ad3b441dc3a792cf53a8b1db36b72497227ccf67de61fef19637a89",
 					"actual": "test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left-and-right.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:10349329b5ae6fdd73a51f85b76bf65fa6d1e49850ffcb472800228ce21db09b",
+					"hash": "sha256:60499bdc787cbe3b28f33d9c26813b6f32ae2b4bd55ea68c8f6a8609f7494bb5",
 					"actual": "test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-right.actual.png"
 				},
 				{
@@ -2734,32 +2744,32 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:36:39.703Z",
-					"digest": "sha256:bdb6a9f1387b3527494b6ff123c703701d4cbff6d11c17984b5f40e5d856d51b",
+					"createdAt": "2026-12-01T04:40:16.568Z",
+					"digest": "sha256:09487d0cf9f3e1cdfe316950b4e82a08c1778926562b2dad2b20090c3323f625",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 442,
-				"changed": 0,
+				"unchanged": 440,
+				"changed": 2,
 				"added": 3,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:b71c4e082cd90e5c0ed099d5145e02b9c3d6075309337a2f64adebb2c1994237",
+			"digest": "sha256:75e56d53c04dc225efc6bde8dfd4ca00abd9c1d17a9ab3d6735022f4b542ab34",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:3ce78c319dc190749cc244a1d80e916986bb2832128bf1c42a0718825f7c2169"
+					"hash": "sha256:41a309127daabb5f2f1513c5bd1b613349661a3aac07e4149581db92152e4a68"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -2771,31 +2781,31 @@
 					"name": "alert-basic--default",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:d06daaccde270b2f48465fbacf98e4a4aa48eff8b36f867f52f3ba4b6d1fcc36"
+					"hash": "sha256:5a5b9fb0ea4001b888dafd07720a63025a29905e4b0cbfe278a7d04503e3f369"
 				},
 				{
 					"name": "alert-basic--error",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:7ee1b1a4c24318fca40f7572a623cd525543e69831e44d325015233698901501"
+					"hash": "sha256:b4250beda5bcc3f47cb029ca3aa119c1dfd75fe73cc155e4961b3591e9469bfc"
 				},
 				{
 					"name": "alert-basic--info",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:49b1826e2cb83465624a0055bfb3e15dcd525ed9481b0946d8571aacfb18e4aa"
+					"hash": "sha256:b60e5b21960696c76e3ff67a22841097d5e1c8f54962a8814cedece079a91dfd"
 				},
 				{
 					"name": "alert-basic--success",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:b002c0bc3408b026ca12fab4dd82329f408287fcf4dce4b84cf765381cd45adf"
+					"hash": "sha256:ce5702f72aa7bf2ddd01ae57646d15649bfda4fbc4fa06f405c28d506d617eba"
 				},
 				{
 					"name": "alert-basic--warning",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:a486fec9ed409bd9eafb92e0bca4e9c3f40e3658112555c92d3794806828a340"
+					"hash": "sha256:53585b346f6072b2bd6052d3b37f249c51d0f36c5b5392e4e66553dcbd6458ec"
 				},
 				{
 					"name": "alert-card-msg--default",
@@ -3125,31 +3135,31 @@
 					"name": "input-checkbox-basic-noColumns--left-access-key",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:c8abd15d5d6e35a1cc67da156c49ab6ac2ec35294bbeefc346886446fc53c075"
+					"hash": "sha256:8baff01793e385368cd606f8c4b226af92d38c86a97ab534a154a4b13c5725ef"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-checked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5fc1ed8309a18c27421768697955a5c32530d26253c6dfa90c5fb02e11549668"
+					"hash": "sha256:a2a9afc57f5041f6eb67ca77a98fde7ae3d83e2055da63489c180b6554d9c3bc"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-checked-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:3fb44a2f3df74622a607a01e80b6f7ab7188ec62d5ac475bb4e04fac1e818ad0"
+					"hash": "sha256:daaf3b941ded47d296b0838ca345dea82c4055036cbd7038234ea89b2f1ceec1"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:417da2a20e94637e8ccdf42219f9ced852888e20c57fd5c952566e8b09af7b1c"
+					"hash": "sha256:9f2c13cd8ed590de413243ce3590876acbd6408f5ee0a76c42567af18fd5931b"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-error",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:c4c7b232ecaeabdc5bc75648133ab01741ea8e8fcbc90c3c3f30e99b67c0b85a"
+					"hash": "sha256:08dbbcbf40e628712df787ebc73865f25a2d98493be4eae4c96864504baed688"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-hide-error",
@@ -3161,67 +3171,67 @@
 					"name": "input-checkbox-basic-noColumns--left-indet-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:2252ec068c3a1c8423bda6e9dde6eccc96e4cdbf3b5b9ecd1f91a22f18e65bfd"
+					"hash": "sha256:f104dc1fe2a131067fd679594ac3f77a9dacc8bfe2cbe6739ac820eec34f6768"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-indeterminate",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:e31f36772523502910a918caa090e4ab20708210cd341165afab138dee2173ca"
+					"hash": "sha256:24fbb4079010610d2f9b238de9b8056aef28eda0b5e3c438e62b2fb12674ec11"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-info-popover",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d3d1366cdbdb0cd2149cd95d13fd31bc6ba853ae984f01f5d83a8297b64ba0f6"
+					"hash": "sha256:976bddd1d23541a38017f6ccb771aaabb6a82753e8a6dca2f6e5273cb41f24dd"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-long-label",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:56e66dda673f2c8652a90d1b80e55e1faa0d6c1b5d8a8129fd5d03bfe4c0f3d4"
+					"hash": "sha256:b22ea48d8c461506edb654792ea20ed42d40a2e2aaa5b637f667a18a4cdbd64d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-short-key",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:255bb224be1f899493b8a05bf7407a37451960d47a876cc491c2135c86a231c1"
+					"hash": "sha256:fa929a7d8206e30021914758633188b241a87061da8dce40f024eb00774a27d7"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-unchecked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:44f8686e06ea8ca4e1f5657ee17e7ce9c9ec13e5c374ef2ea21f859e91185e9c"
+					"hash": "sha256:b09a47db191950f4463fd5cbfb5f9a7d7461dc568af52197f335263671f4a81b"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-access-key",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:45bc5cf73a76411053726a6cb76ddd1cc45d27eb7aecb3f32aa670dbbd1c18a4"
+					"hash": "sha256:5a514aa385b93eb550a24842933ba1359456c2c230e2f4df95881c91c8552059"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-checked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:14d7b77c94b1f88dd280177e7ad911387bb898984649a467a5841c5446d51028"
+					"hash": "sha256:59fc14584a5138742def342741eb062ea06c195745706dd6f76716387db50d44"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-checked-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:cbc48cd8d97888dc2e8cf19c106c99ec5250c695c78f030664c759ecc02275d2"
+					"hash": "sha256:3b748aa73581b82d132a2bd0f3023d0a37b8931b6aa23b10b6724874baefac6a"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1e89525a79cd2f376e3f5580536b1915547da9169373a7b3b5de9f6cb74b1cd0"
+					"hash": "sha256:779374a06645af7ed48fdb9bb50226622eaab0ac6fef2ca87d2f4812aa4d5467"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-error",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:a9d660193b12afebe711e83a3b45d726e79c49153b87bc1f93e4594e9d38ca57"
+					"hash": "sha256:27a6075a96e5fc3b2ec14407c8a69675eb487239c2c3bbce5c0fe9b9c563bf5e"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-hide-error",
@@ -3233,37 +3243,37 @@
 					"name": "input-checkbox-basic-noColumns--right-indet-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:0da1568050ac27b3b1a84bd0d3b29a16d79c48f1b47c9ecce44100246260b3c6"
+					"hash": "sha256:9630f20df9223d3507fa1179ee51994a9603a14bb0f6668e5b31717e2ceec2a7"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-indeterminate",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:22f7d184f9b8771e0cf94488d26531acb22ed56004413dc50cf11fc9f0f3d4a3"
+					"hash": "sha256:0500b3bbc6c2e0db309bf6ad7a946a1df6bfbee430f910ae2168d503c76488e9"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-info-popover",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:103ca7bb393aa5c048296e9721f57bdc6ff31facd8dd55e9731bd7a6e1a797b4"
+					"hash": "sha256:4b4200b7c12d0d1ab46a2dc3ec7555c8db8a71f27069285aa9342edad2d71784"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-long-label",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:ae2e625d2c0ef685a488878f6204056cdc7b8238cec607d20e8ca678e3dfcda6"
+					"hash": "sha256:6926ca3cc50ac2ab18c0dec9beff4737f34bf4b46d610a4fbd3117f9e9afaed5"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-short-key",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:ba8ff05556ea6553773c8338a5ec9501aa3111340f5068ff8736298ed8184f52"
+					"hash": "sha256:1438ea2babcc6d1edc6d6c36da2a5860133ec3ed5214c1de4b5cc04095ac8b65"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-unchecked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:87d5c602ece6649418ed3f9df15e744ffea824897c9622811e2f0eedf3c50fe9"
+					"hash": "sha256:b41d873c0b0444ff5accc0ea509496a8b6ac4d1b1ab633a8835cfb46a365bdf7"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-access-key",
@@ -3863,67 +3873,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:9870900ddaf87e30896e86283f3e048f312d0fdc7050c126ab157a30703a1b8f"
+					"hash": "sha256:efd22c71c250cd0a1d98fbd61ff0f9f55d053d38d1a46bc59c9f4404fd4ce5a7"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:e5f85228fcd97a194051bb1ebe346510a218aa6f58d41b98626a0bf275d9d93e"
+					"hash": "sha256:93853bf1b27b4e496bab65602bf92f8515e019eb0d28cc18eb1fb8608a20e69c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:777919891affb23c960937a34e5cb53969eab8bb030c992fa71a3563d7ecf04a"
+					"hash": "sha256:7db5581412ff7e76234ca8067c023a7264a89b5826686e9a6e13decbc9fdd4cc"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b8a259788d1a53ee82fcf23539741acbe0f2dba356e4807fd6dce79b69c9df23"
+					"hash": "sha256:a39af22a34f8c96fbda9393ab3aceb3cfd2e4b490cd0197a99d74dbb70a8eabe"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:817528ab1e03f95ec0af116edab1668505a02450ec266f1747d9ca81c3da1594"
+					"hash": "sha256:e1f0fd44bbb808aaa4aae18c01af7dd700df39ea7baa256b80b40c9c24c0e43c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:c94f6070516b21c01c063305cf649bd038e3e4a378214912c7cfec9db5113ad6"
+					"hash": "sha256:8201b6649ae64529caf0b1bafc8c2333b4f996246b714e218fd24ca99b9a4af4"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:04370692fbe7e4a797eb0db3e1d7513e6f498fef52370f1030a8a4a0f4ce9879"
+					"hash": "sha256:6946cfdb77438ddf6b60e6a1f515ffde4488805c3cd25c9e49fe4b11bf0216d1"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d5c9a94c294586544de188f491e86b6d7ad9a7a782370466005d6a5eb7f2fcd4"
+					"hash": "sha256:3d1080f9017fc6b619d47d78c429e3c8da78722d0f8ccede97bec675e8b9c92e"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:65b9eb774a7ddd139900c024bac39df67ea8bb12de4a358126312f59fe0d9f73"
+					"hash": "sha256:334c740060c89a4bf09ba3c2738411459de44708795d28703abd249567d8af3f"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:551452544d6deb22022c5f7775875fc44542449a3816595fdb263dab334e8672"
+					"hash": "sha256:19370d680319defa13081f612be18c0730f250eb1a548b816b0cd7e72f130dd9"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:bf9f33b34cb1f5122a9bd2a604384aa77600cfcf45121e1b343f17a0c99393dc"
+					"hash": "sha256:e22ea8ca1c6ed03ac8762b9025804196719b96ea6661a40b4d7490d48c0ab4b6"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -4709,7 +4719,7 @@
 					"name": "scenarios-focus-elements-component-inputCheckbox",
 					"route": "scenarios-focus-elements-component-inputCheckbox",
 					"status": "unchanged",
-					"hash": "sha256:5cab2d30cfe7ad4b09229635e3589c86ddd135aac6f908ff06cd6d33d241d5c5"
+					"hash": "sha256:48284c3b90d7edd464649d259a1f146bd5306087f8d3a1de6c0f53028db9ef44"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputColor",
@@ -4853,7 +4863,7 @@
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5d25f53a5c28346d45e213e966914241dd0ac5c6bc6f807dedd3f3861333e7d7"
+					"hash": "sha256:91c5781d88aa9e5525c22852eb809c82d7db3df87df1bf1700d0a21935d6334f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
@@ -4889,7 +4899,7 @@
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b4d7e31452c9c25993674b656e2feb237b2d35b638a5e3da886f442c26bcd448"
+					"hash": "sha256:53748cfcfc3a3040766c769ea80910e74e2224a0410fd90a4d857f00cc90d2d1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
@@ -4977,15 +4987,25 @@
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
-					"route": "scenarios-same-height-of-all-form-elements-with-label",
-					"status": "unchanged",
-					"hash": "sha256:6a5ba377b4ac28c6e3ced53d45bc1512b4fcd8c74a97f0af4ba2e292b4108cda"
+					"route": "scenarios/same-height-of-all-form-elements-with-label",
+					"status": "changed",
+					"hash": "sha256:188b8a71760260c3041ae6df108de2252db4b86a1ffa0bc212b3717dbd8925de",
+					"diffPixels": 207,
+					"diffRatio": 0.000492,
+					"expected": "theme-bwst/scenarios-same-height-of-all-form-elements-with-label.expected.png",
+					"actual": "theme-bwst/scenarios-same-height-of-all-form-elements-with-label.actual.png",
+					"diff": "theme-bwst/scenarios-same-height-of-all-form-elements-with-label.diff.png"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
-					"route": "scenarios-same-height-of-all-interactive-elements",
-					"status": "unchanged",
-					"hash": "sha256:0666956293ad2cc2b401570611f41a982763abd2e1d3f4dc9b8da67b2a7cd5c1"
+					"route": "scenarios/same-height-of-all-interactive-elements",
+					"status": "changed",
+					"hash": "sha256:f26ebd314f57cf22de2871ff573b816c6023b557a07cc1301905aaa46d2c8c79",
+					"diffPixels": 207,
+					"diffRatio": 0.000647,
+					"expected": "theme-bwst/scenarios-same-height-of-all-interactive-elements.expected.png",
+					"actual": "theme-bwst/scenarios-same-height-of-all-interactive-elements.actual.png",
+					"diff": "theme-bwst/scenarios-same-height-of-all-interactive-elements.diff.png"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -5219,7 +5239,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:131fc7b9ee980726d740d37aae107aaf0e7fd192694c64bae396ad2926dfa94e"
+					"hash": "sha256:c28a4c0bd6f4621b28313dd930197677e130ab1fbf23db00faae32bdbefc335e"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -5363,21 +5383,21 @@
 					"name": "textarea-basic-noColumns--label-with-icon-left",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:52e9978dfd0907898331079030c40eb6a4dd1db919d126b3402d79b4cc358de8",
+					"hash": "sha256:16d2bfa177ed71e66cb3d09c53d2539726ee964c206e503357a99198ffe8df9a",
 					"actual": "theme-bwst/textarea-basic-noColumns--label-with-icon-left.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:05c13893f2cfe49577b1da2e5e6b06f84340ff5000921f2e6ef25b0e1f6cf08e",
+					"hash": "sha256:279f08ff6ff2cc50898c874a6b0ff0d1cb949f4bb81bd5f018192bddeb548321",
 					"actual": "theme-bwst/textarea-basic-noColumns--label-with-icon-left-and-right.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:139d254cc3ccd3eef02147840e248a079841a5312326d016e878a2b8e8e770f7",
+					"hash": "sha256:ae01a243c7e55a62d8caee3abbf931d15f46ebc21d0593fdc01bc1a9429aeee9",
 					"actual": "theme-bwst/textarea-basic-noColumns--label-with-icon-right.actual.png"
 				},
 				{
@@ -5438,32 +5458,32 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:04.906Z",
-					"digest": "sha256:0ee6f812ab97a4625d82ac90b4ad955962fb1090aedb6d4ada4e784ceca6c970",
+					"createdAt": "2026-12-01T04:39:29.817Z",
+					"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 442,
-				"changed": 0,
+				"unchanged": 440,
+				"changed": 2,
 				"added": 3,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:1ff1deea08cf52bcd1be51ecda069f119e6754a31f12021183c34ba8df5303b7",
+			"digest": "sha256:4ea810629dfe5b12d6ec7b9a1736ebbc5ae3f82c576aa0e14a6038ed972ca976",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -5475,31 +5495,31 @@
 					"name": "alert-basic--default",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:0a4488d43b6ffd3b918e8bb227d522788164cbbbbde2456823b79a54a2fc61c3"
+					"hash": "sha256:98de4f3b49c19a3dd74433afed8cf76073bc26f5be4cb3fe51de50d43f9acf39"
 				},
 				{
 					"name": "alert-basic--error",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:9f8ac255c0c22441df6a2eb872a7f00a408a19d7a1e9ac6e2f7de5673d1f7f9e"
+					"hash": "sha256:ce8e2462ce942ce58eb61cb626130c85981a1361eac95473b2fa35b648f2adcd"
 				},
 				{
 					"name": "alert-basic--info",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:4fdfb50ee3f8a519f0a1e64a43d3e2d70db361d292fff175b23b88a90fce34e0"
+					"hash": "sha256:5b5712f451cccfa65ac652055a5041363e00e4b1170f52ed289164e919327112"
 				},
 				{
 					"name": "alert-basic--success",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:24f4ca087db454317542eae54821b435eb2e95f875c2e419d763e7ce1edb5260"
+					"hash": "sha256:355b2a0fddcaf601eb7fe9564ee2827b688b5615b2fec77333ccad1fdb82c892"
 				},
 				{
 					"name": "alert-basic--warning",
 					"route": "alert-basic",
 					"status": "unchanged",
-					"hash": "sha256:9b0719e267b54997414a9641827647f526ed7c60f3b3a9ad2d0711388b4fba76"
+					"hash": "sha256:7a959dd9921b8098739b27596364cec6b256759c7b4222c4945bd3b7a0ebfe08"
 				},
 				{
 					"name": "alert-card-msg--default",
@@ -6567,67 +6587,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4f10c3176d762579c0bf4872e0dda810073b1f5ab687eef228ebaf86e37d2050"
+					"hash": "sha256:34e7a97016155bbfdb1b998382d113a7abc207830e3583990ae57f5bab3d9479"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5dcf3b5d98221c5b5206768227185d8c0808f300568f38753042f8516368ec7e"
+					"hash": "sha256:8a2ab6dc9344cfed9bf32982c5d5f3eecf8678406dde732088d32a520d94ef17"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:be17ef227c4b647065e15457841e7161b6d1aee987cfcf44d5e77560317b8ce9"
+					"hash": "sha256:011a7af9873bddcfc3b8a99d7937ee0b98042dec94a24258401a2b6a5ac7b87e"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5574bb25f3e821af965e32078a03fc5bb5d07a351faf4311ed710fa21aedce00"
+					"hash": "sha256:fbef029276220e9464ce16dc64a30c15ed676fd2f352d50851e08c7e790c0e66"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5923d80b8161b187a5568cb838a95b5b066251d45f4b3848afa1775c7be26dcf"
+					"hash": "sha256:4b6303bddd0ad72450b65aab1e254737e81ed47faa6a036912e3cfb4fa5c0656"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:242d11ae155ed2f612f2624796f87afde5aee5dba93ecfb4eab13bb26b21c438"
+					"hash": "sha256:70a86ea86db91b32449df50ade52259846de7cd7bd57a4e89bb581f7c69ddad0"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5c4470f6d5983f5f39c6578953bbcf75fa08936c9d6a7caeda438c2f2759d1cd"
+					"hash": "sha256:46a0fd286ea1f759597476d923ee83835709f7894da7d471e5055d9dbce95b88"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:47eb73191260462a4228e93e4030b3c954f025dec957a12f7c088d43ff437762"
+					"hash": "sha256:8c1a289feb06e79a13fac4220fa240f0bfe5fd047e0dd8e7c5f3c891fb7309ce"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:86be77f189649c4f4ae56abb84385610942a92fd48b9dc6d3852f335c0436287"
+					"hash": "sha256:d594ba9f12114e791b8a3de48a5890b95852e913860a8857ce3eb93ee9adea19"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b67a802c5fe9489fc3ab08f745e9cbbb918cf1b7574bb13570802ff7e2db219d"
+					"hash": "sha256:3f88c78b18dafb5a8c054664e94af37964a5f5f94b352d0d2f1e0b59ff84c6ed"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1ec236279f39179aea6f8e081f791fb9612d00bf071285890bc066c18d6130c6"
+					"hash": "sha256:066fe34d3c521dd989903b237be3cc25d697de82a1c6f0664f3f2afbac9d12be"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -7197,7 +7217,7 @@
 					"name": "input-text-variant-noColumns--variant-left",
 					"route": "input-text-variant-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:105045d130a68461f3610dedd001440dceec8f2f29667d5cfad677c6d22dbe61"
+					"hash": "sha256:3c4df931384d90821fa945b5e2d6220291379d01268a6992a02e5cd9a987849e"
 				},
 				{
 					"name": "link-basic--basic",
@@ -7557,7 +7577,7 @@
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c810edf45ebbd9e525aa7ca7798e0564a49b522337b76341ef9ee5c8f95d1ee4"
+					"hash": "sha256:265868c7c7c838b91e18297212d2b17fec704c89a01f816600db1ce7ba038297"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
@@ -7681,15 +7701,25 @@
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
-					"route": "scenarios-same-height-of-all-form-elements-with-label",
-					"status": "unchanged",
-					"hash": "sha256:a6c29bd9e9e8f934fcf31015e0c428ccd54334ec4751eeab7fbb2d615c4cd3c9"
+					"route": "scenarios/same-height-of-all-form-elements-with-label",
+					"status": "changed",
+					"hash": "sha256:205db20bcc335eb2347d40907bf5a2825be8df4616acf5b2272f382252a21980",
+					"diffPixels": 352,
+					"diffRatio": 0.000837,
+					"expected": "theme-default/scenarios-same-height-of-all-form-elements-with-label.expected.png",
+					"actual": "theme-default/scenarios-same-height-of-all-form-elements-with-label.actual.png",
+					"diff": "theme-default/scenarios-same-height-of-all-form-elements-with-label.diff.png"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
-					"route": "scenarios-same-height-of-all-interactive-elements",
-					"status": "unchanged",
-					"hash": "sha256:af3a470a46b792736786cf921363946d0caf06adb858a15bf5634afc4a7c5ea3"
+					"route": "scenarios/same-height-of-all-interactive-elements",
+					"status": "changed",
+					"hash": "sha256:22f54c3de1a2a58ec03ca1d887d30ad58031948446d313705345949c91d4331a",
+					"diffPixels": 352,
+					"diffRatio": 0.0011,
+					"expected": "theme-default/scenarios-same-height-of-all-interactive-elements.expected.png",
+					"actual": "theme-default/scenarios-same-height-of-all-interactive-elements.actual.png",
+					"diff": "theme-default/scenarios-same-height-of-all-interactive-elements.diff.png"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -7923,7 +7953,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -8067,21 +8097,21 @@
 					"name": "textarea-basic-noColumns--label-with-icon-left",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:0cef191a575c9ba2524b7fc107d3c94689b39c7a72b71ab8fb869dc65df7220b",
+					"hash": "sha256:ec0d96a38cb15cab1b192983ebe72f6dd793fb57502923af70bebda57838aa6f",
 					"actual": "theme-default/textarea-basic-noColumns--label-with-icon-left.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:2ff17f04f3555fb6e37a5eb29ddf37495db24ee3ca4ea5801c41933293cc9794",
+					"hash": "sha256:e4a34cc06ad3b441dc3a792cf53a8b1db36b72497227ccf67de61fef19637a89",
 					"actual": "theme-default/textarea-basic-noColumns--label-with-icon-left-and-right.actual.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-with-icon-right",
 					"route": "textarea/basic?noColumns",
 					"status": "added",
-					"hash": "sha256:10349329b5ae6fdd73a51f85b76bf65fa6d1e49850ffcb472800228ce21db09b",
+					"hash": "sha256:60499bdc787cbe3b28f33d9c26813b6f32ae2b4bd55ea68c8f6a8609f7494bb5",
 					"actual": "theme-default/textarea-basic-noColumns--label-with-icon-right.actual.png"
 				},
 				{
@@ -8142,13 +8172,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:53.238Z",
-					"digest": "sha256:707d4287475fbb4c2e29919ff5d07de4d512d64165d39be8ea4a35336b63e9a8",
+					"createdAt": "2026-12-01T04:39:41.743Z",
+					"digest": "sha256:0f406b09036ca3234cb044718c835e9cbfa920785068d00e694b68fbee4ff2d3",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -8161,13 +8191,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:928e19ffbd7c90f625ca0388f4874f70f9722cceb39a556cb6487db1dcce1bac",
+			"digest": "sha256:9540b9a832a6d2daf14514eccfcb09f559b44252c35269fdfd5c12c86313ea7a",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ec6fc0b8fad17303c004ded29d13fa4a3f8afc04697d7d976a3a99bbff460971"
+					"hash": "sha256:26f2e06e6b3c840f12e679f92a80ccd6c79e9d63d5565b212f983ddb6774f9bf"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -9271,67 +9301,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:57d42a817221c1fa8a9fb6b5d1cea1644017d85c98fade06eec0c73e3dd1c12d"
+					"hash": "sha256:842d5aa77f3ae0ed6d496a8be59497b263348ba4105d22a19a0d174231fb6c92"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:369c8b7bd57903a8f4942eaebb392becb1d49cf01d41eced0573b76643eaba98"
+					"hash": "sha256:a876055b7c6469c07c6c2527316631a82ad39c9604aa5d66ffbf9f269a36ee78"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6321e7ae6516ee9d0bc94a421e0033cc6bb5b5a3132a4d721af30f49e26c662c"
+					"hash": "sha256:af0f1f7bc757dc76ece6366460e046a48310803c504284ca7c2027f4329b7fda"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:7f208165710a340bf55dbe9544ca302dacbcda24543a7a4d51f9ab493a076b05"
+					"hash": "sha256:048189c444b63f8a22eedf0d1acb6e8431d23e8bcbc0b5052171a3736e68f9e5"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5aeb6c9b67b716289c8df77f4cb9bfc042aba66e59495f368e8b0996c5f6cef9"
+					"hash": "sha256:2df42f7bdea3d0697310c82c75611321dc4c7e6d0811eca017b41c7d9c7e3da4"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:c97cfc8a8a830e135c1d5675999c9d5bdbc531a0f4c08ae13a48769f204a02cd"
+					"hash": "sha256:b3c85dbf4518e593e1215b1e7972656be13fb82c2625f88d57fac64ee17616fd"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1ec2287a903c38132f3c6bced77041722b07918e3624c8673e77a10d1d1bc125"
+					"hash": "sha256:fb4c0e7998c251cb8b048a11173016fb36a3ed13d5d57d274f27679e627c2277"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1a1a8c7b73c46a12fb5caa338827d8078ea01f19c1263304b08e8b05d94de739"
+					"hash": "sha256:db1f9dfc98b473812478d6c709b2754354b70148cf9215c786aa30c392af70ac"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b2a2d7b006da0a36aa9870f85b7a754edab84c5e2c205427cfcd16129ce5c3b8"
+					"hash": "sha256:5424a2e28ac4d6c0fefc51eebdb44ce60f3f65bda273278d8955223fd7e9eb9d"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6e91ebfcb5fcbd4637711136eab0600723c47818cf7f9c0e07ed55a6ebcf5d3d"
+					"hash": "sha256:2bb82107de6c259184accba1c74443da06b0411dc1a794de960c062fd2b56799"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:f9b55022d06b615408614ea6a9e80ee7c536b83d85d67e95fad1271c36e06ac4"
+					"hash": "sha256:136d7432fef1b12ac0ea4d894a831e0132a0ab00639e08afbce990d9ca05f906"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -10387,13 +10417,13 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios-same-height-of-all-form-elements-with-label",
 					"status": "unchanged",
-					"hash": "sha256:85e21e76fc2a43bb7bdf0421206b65660b68c0ffe95546640c86cd322fcbbbe7"
+					"hash": "sha256:dcc15280b339d1954585249c31b2700cff7a3fcec450acae56052ca43dd85ffc"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios-same-height-of-all-interactive-elements",
 					"status": "unchanged",
-					"hash": "sha256:408d5f4af90bfc17b427b0d388f3fd90fe958e356c23ee0afdc5939ba10627d4"
+					"hash": "sha256:1c61be8dd19e48f59b38899f6e5d3a128d5e5a90a734a498b7fb91775c0b0906"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -10603,37 +10633,37 @@
 					"name": "table-stateful-with-selection--selection",
 					"route": "table-stateful-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:d2be0bf171073d4dc9f39590457ce4148308292cebdb732a6a56d73449a87c9b"
+					"hash": "sha256:92a17e25be4a98b3195003f74355992b8968e4320268a691685f674590080648"
 				},
 				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:583d4193fe743ab6b04fa210bed70684197233a318ae1e094db20be7219524b1"
+					"hash": "sha256:cd6a93669eea802f8f55dafd2c27445799ab9b23ab98baa8d598f910190140a8"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
 					"route": "table-stateless-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:52c91e26483a551477c3a6ec755f4b764287d16b906b9931cc6b549ca64203c3"
+					"hash": "sha256:5f52f54fb3b8488fdb77b4a6487f8e3f461a8b4edc113474e4451f2f66e0d652"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:286590589449d4b96e132f334d23bb9501a2b70e24607bc746a228b957a5b652"
+					"hash": "sha256:3578651abe7669ab4f3dcd95a4d36ac8bd6ea2a0d7659344f437a71e3c06e95a"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:d89eff695c872bd6ae6b233b874a63960af25bc6e378b1252974b39f1f05c296"
+					"hash": "sha256:14556a3793325371dd92cebe064eb7b106c1b59a17ee4039773201f83d88fc03"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
 					"route": "table-sticky-header",
 					"status": "unchanged",
-					"hash": "sha256:d63912bd2f9db51d94c614bfd75953cddc8c52ed351a3dd7354c23e9ba4a14ae"
+					"hash": "sha256:37dd60255ef96408fb30bd0bd071c595f6312bd9760dcbc6a89b17475e4476e7"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -10846,13 +10876,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:50.947Z",
-					"digest": "sha256:ce51b44d1c4bc825a212d89d9e9dce5d5a92bd1084fc4eb8947d3ab854a293c7",
+					"createdAt": "2026-12-01T04:39:52.228Z",
+					"digest": "sha256:2233c4e049a5cc3fdb0ae39660a8ecf98a9580dfa326bb7918497917ff8e20d4",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -10865,13 +10895,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:e5073c91a795dee23b679181531c26d469a114c20c1e1e303eec2f70b6a0ddda",
+			"digest": "sha256:ac505f7497e7f71af7f684843ab03abc17346265957f91029bbf0ceebd9bf701",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae2f04ab7a6eaf4c65632998679d741b6b6c107f6ff311069b39e8ace910ddc9"
+					"hash": "sha256:20655bb678998fae5ccbe0f8ad07e522637ccb205bdc874fe061c2b65abd1f03"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -11189,7 +11219,7 @@
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
 					"status": "unchanged",
-					"hash": "sha256:ebabbc02b7cb128e986a507c7e6e2ac18a18d2a642eb5434315149bae25a477e"
+					"hash": "sha256:56721705f3cb04757b944713056bb19e8eabea9cffcc9a56b4df8fe5cf85f43f"
 				},
 				{
 					"name": "drawer-basic-align-left",
@@ -11201,7 +11231,7 @@
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
 					"status": "unchanged",
-					"hash": "sha256:71b0ce522787d0bace1dc4a5ca751e865e7a9c0d27ac474d587a609e260ca641"
+					"hash": "sha256:4dd5e0dd8c2ed02a73809b42fc63a976acc04f3eff13b33efb5d0c282438ff83"
 				},
 				{
 					"name": "drawer-basic-align-top",
@@ -11975,67 +12005,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:a5d2bb9a95d875b1ea921d0ac850b5aabe33836e67a6ab01cb8062db46c91591"
+					"hash": "sha256:ebba03a12f25e26bd751cd07ea96c72b5df7f10d7f5538d2a46df01b3b26361f"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:936b3112180e041d6d62de55859b255d444e89e42ce8e879ad53eb76b61ed7e6"
+					"hash": "sha256:23a6c6bec483ba41de61fad7475abcfb7e2f0e9732b2911bbb89d1bb50acedd2"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b89ec0af71a79878562f94b9274c3f2fe7e51b1ee675c8e23c34a309a5b2087f"
+					"hash": "sha256:2bd53933bae3061ef206674b949e94c829c76bf5d1dd65b3078d7d06564cfe38"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4fbdc1573dd90ea17c6f8dd690610271900abd6314d30d82365fb82ea6bd91fe"
+					"hash": "sha256:933edb939b9a9be9ac5e4f0d893e970bd030440322810a8263c65e93437c7531"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:410cbec6eb5dc3c3d6de6c9b23a2d05e36f6be23f4ad991d095c77104a5f6260"
+					"hash": "sha256:eb9b7cadccf1e05722deae3ec1aa183d383e6b6c839de9ee20aa6b814d4ff105"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:162f62cc9aecbf709bacfd1df618c70a6ffe88e2c75e0f2b7c35a1aba6c5be94"
+					"hash": "sha256:5373a8d077aed176bd54d095c1726a35f0e1f1bd73d8b7e5e6e6e7d7d827d47c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5c5d4e00200698056314307b2525e75744190ec7c02e96a656e162943c0de4f4"
+					"hash": "sha256:3499f7e838e36c6ed0bbac2545bf6ffc30e20dbc9e7d8393067b2a2424cc6816"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:65bb331b345306c647ab8c06dfa6f84230b72b799b709964c5f75189e64e8070"
+					"hash": "sha256:76dbe1dec965788619b563d7c0a31f11fea7ba15b108dfe359cc99c810a4a4fe"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:c7c69bcbce48622db201817810cb4a2199c1a680eff8c953e35b32957f5b870d"
+					"hash": "sha256:11c652c95412f4668fe3b79863e4c41296ae63f789a975f380b52bab47fcf8a7"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6c5a26304636607638f6039d66758a61abee783bb87bbfd4ae9d8edee30d87b3"
+					"hash": "sha256:9405465716fe9fa01419625b0afccb9c0da3b1c8d74740cb0da1353a59b71f9a"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:e33b24be57b59e8ef40d4c4cdc4a259fb61228af5d3bfb3d676d6ecb6b1116cd"
+					"hash": "sha256:f3803621000a1dc169127acc3bd2ac008dc7844445296e15b90fdd27dd8e4277"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -12683,7 +12713,7 @@
 					"name": "modal-basic-show-dialog-true",
 					"route": "modal-basic-show-dialog-true",
 					"status": "unchanged",
-					"hash": "sha256:b87d85c64c9119d1c212d17a615d147e7863e60ca89fdb7f07131e3d41395a33"
+					"hash": "sha256:6fb8d9587e116be8aeb4358225b702cd38195b1c44d135ce822c3ece64dbc90f"
 				},
 				{
 					"name": "nav-basic--navigation-submenu",
@@ -12731,7 +12761,7 @@
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
 					"status": "unchanged",
-					"hash": "sha256:132a5d5fe692377941b39a81b9c6de6f123d4f8b53407d9077f24416c1b17ae0"
+					"hash": "sha256:4e7941a799fd2df63933c16b3df69407a3924eebf81231dd96cf918124704f08"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -12791,7 +12821,7 @@
 					"name": "scenarios-focus-elements-component-button",
 					"route": "scenarios-focus-elements-component-button",
 					"status": "unchanged",
-					"hash": "sha256:6411362ba8ae6a556562c540eb733fcbe80c31954d11002d625fe7bac934003e"
+					"hash": "sha256:cf239d922fa228b29cedc423d8af7f145dfb630154b1921ca013cc78b0987aa5"
 				},
 				{
 					"name": "scenarios-focus-elements-component-buttonLink",
@@ -12893,13 +12923,13 @@
 					"name": "scenarios-focus-elements-component-linkButton",
 					"route": "scenarios-focus-elements-component-linkButton",
 					"status": "unchanged",
-					"hash": "sha256:156b92bfbdc212bbe9a4e04a7cd7b7c3f6b20443062078d2e2b42b6a9ad4c79e"
+					"hash": "sha256:444440fa40c6be8795858b67d9c4215ad2d0637d4a2f5311e3fa7e2a0c87a56c"
 				},
 				{
 					"name": "scenarios-focus-elements-component-popoverButton",
 					"route": "scenarios-focus-elements-component-popoverButton",
 					"status": "unchanged",
-					"hash": "sha256:9093d0656ac71bc2945de7df12b35219a093cc6bae0466acde1c0c99656cbc38"
+					"hash": "sha256:3caa1f9b36c6ee4d3f9e92845f939e0449c9196f4c14be8aca55f5024e847480"
 				},
 				{
 					"name": "scenarios-focus-elements-component-select",
@@ -12929,7 +12959,7 @@
 					"name": "scenarios-focus-elements-component-splitButton",
 					"route": "scenarios-focus-elements-component-splitButton",
 					"status": "unchanged",
-					"hash": "sha256:ba4109aa8eac02de20feb71a656004f9cf890dccc99f5de821b70f4809163817"
+					"hash": "sha256:3b760df52e6e5124bed94a0cfb927c0a6987b6316901cbc87207d2ad473ca35d"
 				},
 				{
 					"name": "scenarios-focus-elements-component-tabs",
@@ -12947,7 +12977,7 @@
 					"name": "scenarios-focus-elements-component-toolbar",
 					"route": "scenarios-focus-elements-component-toolbar",
 					"status": "unchanged",
-					"hash": "sha256:aa5c369baae4d6dc5c98ed2633f3ba98ef57d8c2380f8e7f7d50b8a9e695134b"
+					"hash": "sha256:520fa144df296af73d32d4b66d6fdf2c58ee5f59d0d70a23a099b9a404592add"
 				},
 				{
 					"name": "scenarios-focus-elements-component-tree",
@@ -13091,13 +13121,13 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios-same-height-of-all-form-elements-with-label",
 					"status": "unchanged",
-					"hash": "sha256:d44c4f29e92899c18a699304fd54fd92717965d1132a7c50e76a91f4bb440da8"
+					"hash": "sha256:20b45793e55d7db6533e53a144f70ae4779b559dd57212c2fb8fb5728502f4e3"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios-same-height-of-all-interactive-elements",
 					"status": "unchanged",
-					"hash": "sha256:1f63fb370e0c0e095f2487a706b356152f236e81f5d92d554a7084ba5de34a8b"
+					"hash": "sha256:c98d0665f57cd3cdec85bfef15ca7f90aaccb9cffbfd8bdb371fb15a9a2ada64"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -13331,7 +13361,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:b38f268e456e3eb7f9a73ad3b48e483c58693398f0c96c16bd432804b8e5431c"
+					"hash": "sha256:510cb7f3c0e6ce9b69dc90129d06e34e28fd152d29abcb52f65bdbf41bf1af44"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -13565,13 +13595,13 @@
 			"baseline": {
 				"files": 443,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:44.796Z",
-					"digest": "sha256:850d93387ab408edcdddca6db70a6bd2f56f127fc08a688636529bfbb1701d98",
+					"createdAt": "2026-12-01T04:40:08.859Z",
+					"digest": "sha256:9f1dd04772ed60e44da64453e2aaa0777d6ff71310dd0eb5cfcbdfb969cb53dc",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -13584,13 +13614,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:cb141bb60af40e8ab31d907a44d569f148c215b8c3334e01c83d44aa0af81a2f",
+			"digest": "sha256:9d6b3f3e619058d4a4c2b81a850dcb2c74089f6087f9a298e3281a1f606a12f6",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:05b65e1549552ce5fd57db3c7f993c47e323d72e2f6a624b5302160689a0ef6e"
+					"hash": "sha256:1f4d442faa2d6a643e551884e4881570f28bf1f1aaba25733e0a323808230a00"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -16050,7 +16080,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:13367041ef80fdedf921b2ed91f76a4427649c4ea5f430d78630791a4ef98756"
+					"hash": "sha256:08643434801e55d248f950fb1f78f838d7f57806689f57ed3aa5ab17be0b5bbd"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -16275,13 +16305,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "794c476ec5c05015522158bce3c421d01fc987fa",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 44480168869,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-19T07:37:39.134Z",
-					"digest": "sha256:35f2a2b1529429f3d21fd119758323fdb6baa31c528d19a5ae82fe24ce1e50bd",
+					"createdAt": "2026-12-01T04:39:29.826Z",
+					"digest": "sha256:8fd5d137942fcfa73524fa3be440c309e70cc61c4e2c64ec38dd6e3f5ca8586d",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -16294,13 +16324,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0f52194ce5b16963f4fa1183a7c7e2a7fb465177509d3162c8e27713276b8c82",
+			"digest": "sha256:d309e24829ade8f0c7d0e53c9878e81f62498ccae2703192623d548476afda5b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae6c36d77f8faebbea9ad48392f75f2f782a94c7c603e0a8798b51f803679f73"
+					"hash": "sha256:a9a8dead5fd68b4a1b777624b322a4dc3dc694c64b87c08b07e56241db80fd76"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -17404,67 +17434,67 @@
 					"name": "input-file-basic-noColumns--hide-label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b9b56a188325bbffee69c0e59c1511a4a64fe3dba20f9aff36ed73d8728ada3f"
+					"hash": "sha256:6641273455f398351ec6dbf7b928b326c0a22ff17f665cc9f2e06111da45a572"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6789cbaa2f22b58812b9988ad0d0ff3518051adb2628b5d0f1f715f716c5dc73"
+					"hash": "sha256:d99ab43fa430ef61d31cc89846e0e5fbf077e9b02bf06bd91118fd262ea243c4"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6567339f7a1db82910529c0f83c0be7575462875fa1b6bf2425ea0d06521955b"
+					"hash": "sha256:321d15fa54770e9b20aef286dd607e513386a23baaa2e1963e53f6724a86c2b5"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:429798c76dc91612a0f65ba1dff86202c5c51ea864a5836263d91ca44f0a6de2"
+					"hash": "sha256:a817c2e9a78ee2ee2283b749daa3d6a20d44858cc0cfbf21c74595806004643a"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:7a9e0036e1bd593d2f3e2a30d1c9a280bfa74fd27b9f82b71fc7228662251881"
+					"hash": "sha256:d8022ab6489873e10656c2dcec0fe6d751ecab40690fdcc32a2da96e25774613"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:ffe255a67d782950aa1954be58815bc00143b3ca96edb659c373823d11a65b45"
+					"hash": "sha256:c9b06776387eb61ad0768b0acabcd508a24a1fec13cb1730fcef8623a99ccc6e"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6ab03364e7d8846b7603efd20de27350588ce6565c05fee14021c3affe2dadf6"
+					"hash": "sha256:2c1e76580e56e2db26caa1815b8c65af2288620f918c6dfeece97e3f223d48cc"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:2816e6132f5a1581f01f0b929742edecc0751e66802ef81b09cb4d4c67106a97"
+					"hash": "sha256:c8c3f6c5352f929b596a2e080ec5e3328672ee7e1573b40177773513d736bb4b"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:8fb1106e28883101c67890bc21f3871912ed8f1e1882d9c46e7bc9a049b801ed"
+					"hash": "sha256:f71703682b1a0604e4b0c89d0a2b5f76c52782c348389fabddc7f9239d3225a2"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5261f92fd4c95ba438cbd46b4661fd434e650c67c252d57805c5077b607efb7b"
+					"hash": "sha256:82ac3df6d6ed3c20bcc671b9f2890f21f6efeb88b2f5e47a1e24418405c7b431"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:29bad2bf7d5c88f4a06c1050cb1be565463ef94d01907c18ae802b3112c55632"
+					"hash": "sha256:92b8ce8162c4d4e0ff5f161b2dcc046a2e0454ace3008fb1fb17b25eea13f6e9"
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
@@ -18274,13 +18304,13 @@
 					"name": "scenarios-focus-elements-component-inputFile",
 					"route": "scenarios-focus-elements-component-inputFile",
 					"status": "unchanged",
-					"hash": "sha256:0952b2c3e6588c5f6db7de8b6863fa397fe72131afdecadc957d7ab6c65873f4"
+					"hash": "sha256:d5d6c45bf8df9a9e74e5db50a345ce2eac998242ca33f977b84f01974f02b086"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputFileMultiple",
 					"route": "scenarios-focus-elements-component-inputFileMultiple",
 					"status": "unchanged",
-					"hash": "sha256:3a1789bfdb9083568942a68308c4047f2c28e06e414d4c9778f7a7006f22ba22"
+					"hash": "sha256:e8191695c5ce513e8ac117c31fcc13f3c3776600d0b720d768e35d58a8593991"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputNumber",
@@ -18520,13 +18550,13 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios-same-height-of-all-form-elements-with-label",
 					"status": "unchanged",
-					"hash": "sha256:4e516ee011e002c448a661b90f07d480d8acefc9b21a01a40cc2d615a33bcb19"
+					"hash": "sha256:0a142c919d7d5054dd5470e9cf15299ed5fef8f1ea4f6fc2b5b2e9046019907f"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios-same-height-of-all-interactive-elements",
 					"status": "unchanged",
-					"hash": "sha256:d2628c48e1fd1f52703429c413a0f4d02cb1038b58d3a98eec124feffea6f02d"
+					"hash": "sha256:b38e65cf33921b8a190cc1c7a6ee8f664528622888f83d7d0520446f87d04c06"
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
@@ -18760,7 +18790,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:8cc546428dd0878d1a900c2976dde9ba81cd5db4887d9bbb047342a4e7cced64"
+					"hash": "sha256:58ca6c55d79dcc218f953b452d25c3085cb7b4cbce85e1da7c7979fd5eab84a1"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",

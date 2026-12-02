@@ -1,15 +1,15 @@
 {
 	"schema": 1,
-	"state": "success",
-	"description": "22 visual changes approved by ItzGerSte",
-	"computedAt": "2026-11-19T14:15:02.641Z",
+	"state": "pending",
+	"description": "7 changed, 21 added – 13 of 28 approved, review pending",
+	"computedAt": "2026-12-02T11:37:06.992Z",
 	"pr": 11619,
-	"head": "b5c8ca2e7808146df3bba3e5b6a87974135f59f0",
-	"digest": "sha256:a71ccf4458093613d4701b135c8beff1e9d186e071e34875b1dd3499ff5e9785",
+	"head": "d253e55d8ecc932f9510f638423e11375abf0223",
+	"digest": "sha256:75b0a2ddce035c639ae9897e58b8bde8b4383b7586604461aa8ae26f87ee4fed",
 	"counts": {
-		"changes": 22,
-		"open": 0,
-		"approved": 22,
+		"changes": 28,
+		"open": 15,
+		"approved": 13,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
@@ -18,50 +18,65 @@
 		"ItzGerSte"
 	],
 	"items": {
+		"test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "approved",
-			"notes": [],
-			"by": "ItzGerSte"
+			"state": "open",
+			"notes": []
 		},
 		"theme-desy/textarea-basic-noColumns--label-with-icon-left": {
 			"state": "approved",
