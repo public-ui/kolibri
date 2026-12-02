@@ -38,7 +38,9 @@ $visible-options: 5;
 		}
 
 		&__picker .kol-custom-suggestions-options-group {
-			border-radius: 0;
+			// Every layer of the picker rounds the lower corners the same way, so no square background
+			// peeks out behind the rounded border.
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
 			border: none;
 		}
 
