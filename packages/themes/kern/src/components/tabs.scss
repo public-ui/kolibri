@@ -16,6 +16,10 @@
 			.kol-button {
 				@include ghostButton();
 
+				.kol-button__interactive-element {
+					border-bottom: transparent solid 3px;
+				}
+
 				&.kol-button--normal,
 				&.selected {
 					text-decoration: none;
@@ -29,12 +33,8 @@
 					@include focus-outline($angularBorder: true);
 				}
 
-				&.selected {
+				&.selected .kol-button__interactive-element {
 					border-bottom-color: var(--kern-color-action-default);
-
-					.kol-button__interactive-element {
-						border-bottom-color: var(--kern-color-action-default);
-					}
 				}
 			}
 		}
