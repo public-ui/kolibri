@@ -37,7 +37,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@State()
 	private renderCount = 0;
 
-	private item!: PaginationItem;
+	private item?: PaginationItem;
 
 	protected readonly propsConfig: PropsConfigShape = paginationPropsConfig;
 
@@ -49,7 +49,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_boundaryCount')
 	public watchBoundaryCount(value?: BoundaryCountPropType): void {
-		this.item.applyBoundaryCount(value);
+		this.item?.applyBoundaryCount(value);
 	}
 
 	/**
@@ -60,7 +60,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_customClass')
 	public watchCustomClass(value?: CustomClassPropType): void {
-		this.item.applyCustomClass(value);
+		this.item?.applyCustomClass(value);
 	}
 
 	/**
@@ -71,7 +71,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_hasButtons')
 	public watchHasButtons(value?: boolean | Stringified<PaginationHasButton>): void {
-		this.item.applyHasButtons(value);
+		this.item?.applyHasButtons(value);
 	}
 
 	/**
@@ -82,7 +82,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		this.item.applyLabel(value, this.isRequired('label'));
+		this.item?.applyLabel(value, this.isRequired('label'));
 	}
 
 	/**
@@ -94,7 +94,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_max')
 	public watchMax(value?: MaxPropType): void {
-		this.item.applyMax(value, this.isRequired('max'));
+		this.item?.applyMax(value, this.isRequired('max'));
 	}
 
 	/**
@@ -105,7 +105,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_on')
 	public watchOn(value?: KoliBriPaginationButtonCallbacks): void {
-		this.item.applyOn(value);
+		this.item?.applyOn(value);
 	}
 
 	/**
@@ -116,7 +116,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_page')
 	public watchPage(value?: PagePropType): void {
-		this.item.applyPage(value);
+		this.item?.applyPage(value);
 	}
 
 	/**
@@ -127,7 +127,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_pageSize')
 	public watchPageSize(value?: PageSizePropType): void {
-		this.item.applyPageSize(value);
+		this.item?.applyPageSize(value);
 	}
 
 	/**
@@ -138,7 +138,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_pageSizeOptions')
 	public watchPageSizeOptions(value?: Stringified<number[]>): void {
-		this.item.applyPageSizeOptions(value);
+		this.item?.applyPageSizeOptions(value);
 	}
 
 	/**
@@ -149,7 +149,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_siblingCount')
 	public watchSiblingCount(value?: SiblingCountPropType): void {
-		this.item.applySiblingCount(value);
+		this.item?.applySiblingCount(value);
 	}
 
 	/**
@@ -160,7 +160,7 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 
 	@Watch('_tooltipAlign')
 	public watchTooltipAlign(value?: TooltipAlignPropType): void {
-		this.item.applyTooltipAlign(value);
+		this.item?.applyTooltipAlign(value);
 	}
 
 	public componentWillLoad(): void {
@@ -196,17 +196,17 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	}
 
 	public componentDidRender(): void {
-		this.item.sync();
+		this.item?.sync();
 	}
 
 	public disconnectedCallback(): void {
-		this.item.destroy();
+		this.item?.destroy();
 	}
 
 	public render(): JSX.Element {
 		return (
 			<Host>
-				<PaginationFC {...this.item.getFcProps()} />
+				<PaginationFC {...this.item!.getFcProps()} />
 			</Host>
 		);
 	}
