@@ -179,7 +179,7 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 	 * Defines where to show the Popover preferably: top, right, bottom or left.
 	 */
 	@Prop()
-	public _popoverAlign?: PopoverAlignPropType = 'right';
+	public _popoverAlign?: PopoverAlignPropType = 'bottom';
 
 	@Watch('_popoverAlign')
 	public watchPopoverAlign(value?: PopoverAlignPropType): void {
