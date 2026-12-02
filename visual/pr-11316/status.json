@@ -2,7 +2,7 @@
 	"schema": 1,
 	"state": "failure",
 	"description": "11 of 11 visual changes rejected",
-	"computedAt": "2026-12-02T13:58:43.493Z",
+	"computedAt": "2026-12-02T14:36:38.180Z",
 	"pr": 11316,
 	"head": "9802858abeec3cdf02f7610ebeb9b4a0a671705e",
 	"digest": "sha256:c242bebcf29eb457c0f46be76f9f17f6fcd0f99db9dcf3b690942b67903fd1a0",
