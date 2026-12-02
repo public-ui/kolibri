@@ -144,7 +144,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 	private readonly translateClearSearch = translate('kol-clear-search');
 
-	private readonly translateSearch = translate('kol-search');
+	private readonly translateFilter = translate('kol-filter');
 
 	private readonly translateNoResultsMessage = translate('kol-no-results-message');
 
@@ -985,14 +985,13 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 						<div class={clsx('kol-single-select__picker', { 'kol-single-select__picker--open': this.isOpen })} hidden={!this.isOpen || isDisabled}>
 							<div class="kol-single-select__search">
 								<label class="kol-single-select__search-label" htmlFor={searchInputId}>
-									{this.translateSearch}
+									{this.translateFilter}
 								</label>
 								<input
 									class="kol-single-select__search-input"
 									id={searchInputId}
 									type="text"
 									value={this.filterQuery}
-									placeholder={this.getRenderProp('placeholder')}
 									aria-controls={listboxId}
 									aria-activedescendant={this.getActiveDescendant()}
 									autocapitalize="off"

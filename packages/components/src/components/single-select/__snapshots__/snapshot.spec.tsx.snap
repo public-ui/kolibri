@@ -33,9 +33,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -94,9 +94,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -155,9 +155,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -216,9 +216,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -290,9 +290,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -357,9 +357,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -424,9 +424,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -487,9 +487,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -586,9 +586,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -647,9 +647,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -717,9 +717,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -787,9 +787,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -848,9 +848,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -912,9 +912,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -973,9 +973,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -1034,9 +1034,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -1095,9 +1095,9 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
@@ -1161,9 +1161,9 @@ exports[`kol-single-select should render with _label=[{"text":"partly english","
             <div class="kol-single-select__picker" hidden="">
               <div class="kol-single-select__search">
                 <label class="kol-single-select__search-label" for="single-select-search-nonce">
-                  kol-search
+                  kol-filter
                 </label>
-                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" placeholder="Hier steht ein Platzhaltertext" type="text" value="">
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
               </div>
               <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
                 <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
