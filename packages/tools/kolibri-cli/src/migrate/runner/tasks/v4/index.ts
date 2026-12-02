@@ -9,8 +9,6 @@ import { UpdateLoaderImportPathTask } from './loader';
 import { RenameTagNameKolModalToKolDialog } from './modal';
 import { RemoveMsgPropsTasks } from './msg';
 import { RenamePasswordVariantToVisibilityToggleTasks } from './password-variant';
-import { RemoveToastVariantTask } from './toast';
-import { RemoveToasterGetInstanceOptionsTask } from './toaster';
 
 export const v4Tasks: AbstractTask[] = [];
 
@@ -21,8 +19,6 @@ v4Tasks.push(...RenameClearButtonPropTasks);
 v4Tasks.push(RenameKolFocusMethodsTask.getInstance('^4'));
 v4Tasks.push(RenameTagNameKolModalToKolDialog);
 v4Tasks.push(...RenameKolEventNamesTasks);
-v4Tasks.push(RemoveToastVariantTask.getInstance('^4'));
-v4Tasks.push(RemoveToasterGetInstanceOptionsTask.getInstance('^4'));
 v4Tasks.push(UpdateLoaderImportPathTask.getInstance('^4'));
 v4Tasks.push(...RenamePasswordVariantToVisibilityToggleTasks);
 v4Tasks.push(RemoveAbbrLabelPropTask);

@@ -48,7 +48,6 @@ export enum TagEnum {
 	'table-stateless',
 	tabs,
 	textarea,
-	'toast-container',
 	toolbar,
 	tooltip,
 	tree,

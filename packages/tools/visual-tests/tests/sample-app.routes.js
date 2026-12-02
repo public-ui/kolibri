@@ -17,7 +17,7 @@ export const ROUTES = new Map();
  *   - skip: boolean (Default: false)
  *   - forceFullPage: boolean (Default: false) – capture the route as one full-page screenshot instead
  *     of one element screenshot per `data-visual-block` container. Required for routes without blocks:
- *     overlays that extend beyond any block (dialog, drawer, toast, open popover), focus-dependent
+ *     overlays that extend beyond any block (dialog, drawer, open popover), focus-dependent
  *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
  *   - viewportSize:
  *     - width (Default: 800)
@@ -677,15 +677,6 @@ ROUTES.set('textarea/with-counter', {
 		viewportSize: {
 			width: 200,
 			height: 0,
-		},
-	},
-});
-ROUTES.set('toast/configurator', {
-	snapshot: {
-		forceFullPage: true,
-		viewportSize: {
-			width: 600,
-			height: 750,
 		},
 	},
 });
