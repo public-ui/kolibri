@@ -1,1 +1,0 @@
-import"./index-BY05S9YD-DI3PalRi.js";import{T as e,u as t}from"./base-web-component-O8gLADdp-CCphjo0j.js";var n=[0,1,2,3,4,5,6],r=t(`level`,0,t=>e(t),e=>n.includes(e));export{r as t};
