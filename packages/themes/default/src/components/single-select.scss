@@ -46,6 +46,8 @@ $visible-options: 5;
 			// The search row lies above the option list that follows in the DOM, so the focus ring of
 			// the clear button is not painted over by it.
 			z-index: 1;
+			// The same height as the trigger input; the clear button may exceed it with its focus ring.
+			height: to-rem(40);
 			padding: 0 to-rem(12);
 			border-bottom: var(--border-width) solid var(--color-subtle);
 
