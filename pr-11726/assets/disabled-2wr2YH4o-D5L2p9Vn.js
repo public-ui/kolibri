@@ -1,0 +1,1 @@
+import"./index-BuQEFYLA-CP-EvLzm.js";import{u as e,x as t}from"./base-web-component-HN1FdhXb-DSDsWJvG.js";var n=e(`disabled`,!1,t);export{n as t};
