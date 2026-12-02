@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "failure",
-	"description": "11 of 13 visual changes rejected",
-	"computedAt": "2026-12-02T13:15:28.103Z",
+	"description": "11 of 11 visual changes rejected",
+	"computedAt": "2026-12-02T13:56:35.042Z",
 	"pr": 11316,
-	"head": "f26deaf5ab0992878f40c88da75d37020ebc78de",
-	"digest": "sha256:1f9a94c79943cfd96c5c73f329e6da4945c66fc4f4f7075ec1fc6b8f86cad2a0",
+	"head": "9802858abeec3cdf02f7610ebeb9b4a0a671705e",
+	"digest": "sha256:c242bebcf29eb457c0f46be76f9f17f6fcd0f99db9dcf3b690942b67903fd1a0",
 	"counts": {
-		"changes": 13,
-		"open": 2,
+		"changes": 11,
+		"open": 0,
 		"approved": 0,
 		"rejected": 11,
 		"routeErrors": 0,
@@ -18,14 +18,6 @@
 		"laske185"
 	],
 	"items": {
-		"test-tag-name-transformer/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-desy/table-sticky-header--sticky-header": {
 			"state": "rejected",
 			"notes": [
