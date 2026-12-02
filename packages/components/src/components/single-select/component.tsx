@@ -64,7 +64,7 @@ import { validateAccessAndShortKey } from '../../schema/validators/access-and-sh
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { containsDeepActiveElement, deepActiveElement } from '../../utils/element-focus';
-import { createCtaRef, delegateFocus, focusNextTabbableAfter, preventFocus } from '../../utils/element-interaction';
+import { createCtaRef, delegateFocus, focusNextTabbableAfter, focusPreviousTabbableBefore, preventFocus } from '../../utils/element-interaction';
 import { createEventWithTarget, KolEvent } from '../../utils/events';
 
 /**
@@ -688,10 +688,16 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 				this.closePicker();
 				break;
 			case 'Tab':
-				this.isOpen = false;
-				this.filterQuery = '';
-				this.focusedIndex = -1;
-				focusNextTabbableAfter(this.host as HTMLElement);
+				// The default tab action would move the focus on from the element the helper focused.
+				event.preventDefault();
+				if (event.shiftKey) {
+					focusPreviousTabbableBefore(this.host as HTMLElement);
+				} else {
+					this.isOpen = false;
+					this.filterQuery = '';
+					this.focusedIndex = -1;
+					focusNextTabbableAfter(this.host as HTMLElement);
+				}
 				break;
 		}
 	};
@@ -854,6 +860,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		const shortKey = this.getRenderProp('shortKey') || undefined;
 		const hideLabel = this.getRenderProp('hideLabel');
 		const label = this.getRenderProp('label');
+		// The value span joins the described-by relation: a div combobox announces its label only,
+		// and assistive technology reads the selected text like an input value otherwise not at all.
+		const valueId = createRelatedUniqueId(this.id, 'value');
+		const describedBy = this.inputValue ? [valueId, ...ariaDescribedBy] : ariaDescribedBy;
 
 		return {
 			id,
@@ -862,7 +872,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			tabindex: disabled ? -1 : 0,
 			...(accessKey ? { 'aria-keyshortcuts': accessKey } : {}),
 			'aria-controls': createRelatedUniqueId(id, 'listbox'),
-			'aria-describedby': ariaDescribedBy.length > 0 ? ariaDescribedBy.join(' ') : undefined,
+			'aria-describedby': describedBy.length > 0 ? describedBy.join(' ') : undefined,
 			'aria-disabled': disabled ? 'true' : undefined,
 			'aria-expanded': this.isOpen ? 'true' : 'false',
 			'aria-haspopup': 'listbox',
@@ -882,7 +892,9 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		return (
 			<div {...this.getTriggerAttributes()} ref={this.ctaRef}>
 				{this.inputValue ? (
-					<span class="kol-single-select__value">{this.inputValue}</span>
+					<span class="kol-single-select__value" id={createRelatedUniqueId(this.id, 'value')}>
+						{this.inputValue}
+					</span>
 				) : placeholder ? (
 					<span class="kol-single-select__placeholder">{placeholder}</span>
 				) : null}

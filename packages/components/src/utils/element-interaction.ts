@@ -57,6 +57,15 @@ export function focusNextTabbableAfter(host: HTMLElement): void {
 	next?.focus();
 }
 
+/** Moves the focus to the last tabbable element that precedes the host in the document order and does not belong to the host. */
+export function focusPreviousTabbableBefore(host: HTMLElement): void {
+	const previous = Array.from(document.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR))
+		.filter((element) => element !== host && element.getRootNode() !== host.shadowRoot)
+		.filter((element) => host.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING)
+		.pop();
+	previous?.focus();
+}
+
 type MethodDecorator_ = (_target: object, _key: string, descriptor: PropertyDescriptor) => PropertyDescriptor;
 
 function makeMethodDecorator(fn: (this_: Record<string, unknown>) => Promise<void>): MethodDecorator_ {

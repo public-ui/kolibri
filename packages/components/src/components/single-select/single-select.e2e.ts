@@ -428,7 +428,7 @@ test.describe(COMPONENT_NAME, () => {
 		test.beforeEach(async ({ page }) => {
 			await setContentWithRetry(
 				page,
-				`<form><kol-single-select _label="Input" _options='${JSON.stringify(KEYBOARD_OPTIONS)}'></kol-single-select><button id="after" type="button">After</button></form>`,
+				`<button id="before" type="button">Before</button><form><kol-single-select _label="Input" _options='${JSON.stringify(KEYBOARD_OPTIONS)}'></kol-single-select><button id="after" type="button">After</button></form><button id="after2" type="button">After 2</button>`,
 			);
 			await recordEvents(page);
 			await page.locator('.kol-single-select__input').focus();
@@ -642,6 +642,39 @@ test.describe(COMPONENT_NAME, () => {
 			await page.locator('#after').focus();
 			await page.waitForChanges();
 			expect(await readEvents(page)).toEqual([['change', null]]);
+		});
+
+		test('moves the focus out of the field on Tab without skipping and backwards on Shift+Tab', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await getFocused(page)).toBe('input');
+
+			await page.keyboard.press('Tab');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(false);
+			// The helper focused the button after the field; the native Tab must not skip to the next one.
+			expect(await page.evaluate(() => document.activeElement?.id)).toBe('after');
+
+			// Shift+Tab leaves the field backwards from the filter field.
+			await page.locator('.kol-single-select__input').click();
+			await page.waitForChanges();
+			await page.locator('.kol-single-select__search-input').press('Shift+Tab');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(false);
+			expect(await page.evaluate(() => document.activeElement?.id)).toBe('before');
+		});
+
+		test('names the selected value for assistive technology and drops it without a selection', async ({ page }) => {
+			const trigger = page.locator('.kol-single-select__input');
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('Enter');
+			await page.waitForChanges();
+			expect(await trigger.getAttribute('aria-describedby')).toContain('single-select-value');
+
+			await page.locator('.kol-single-select__delete button').click();
+			await page.waitForChanges();
+			expect((await trigger.getAttribute('aria-describedby')) ?? '').not.toContain('single-select-value');
 		});
 
 		test('closes the picker with a toggle click while the focus is in the search field', async ({ page }) => {
