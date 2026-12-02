@@ -648,6 +648,9 @@ export type KoliBriComponentsBemSchema = {
 			'search-input': {
 				modifiers: null;
 			};
+			'search-label': {
+				modifiers: null;
+			};
 			value: {
 				modifiers: null;
 			};
@@ -1356,6 +1359,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			search: { modifiers: null },
 			'search-clear': { modifiers: null },
 			'search-input': { modifiers: null },
+			'search-label': { modifiers: null },
 			value: { modifiers: null },
 		},
 		modifiers: new Set(['open']),

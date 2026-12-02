@@ -144,7 +144,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 	private readonly translateClearSearch = translate('kol-clear-search');
 
-	private readonly translateSearchOptions = translate('kol-search-options');
+	private readonly translateSearch = translate('kol-search');
 
 	private readonly translateNoResultsMessage = translate('kol-no-results-message');
 
@@ -937,6 +937,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		const showNoResults = this.isOpen && !isDisabled && this.hasNoResults();
 		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons') });
 		const listboxId = createRelatedUniqueId(this.id, 'listbox');
+		const searchInputId = createRelatedUniqueId(this.id, 'search');
 
 		return (
 			<Host>
@@ -983,12 +984,15 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 						</ListboxGroupFC>
 						<div class={clsx('kol-single-select__picker', { 'kol-single-select__picker--open': this.isOpen })} hidden={!this.isOpen || isDisabled}>
 							<div class="kol-single-select__search">
+								<label class="kol-single-select__search-label" htmlFor={searchInputId}>
+									{this.translateSearch}
+								</label>
 								<input
 									class="kol-single-select__search-input"
+									id={searchInputId}
 									type="text"
 									value={this.filterQuery}
 									placeholder={this.getRenderProp('placeholder')}
-									aria-label={this.translateSearchOptions}
 									aria-controls={listboxId}
 									aria-activedescendant={this.getActiveDescendant()}
 									autocapitalize="off"

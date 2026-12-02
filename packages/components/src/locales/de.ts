@@ -45,7 +45,7 @@ export default {
 	'pagination-position-top': 'oben',
 	progress: 'Fortschritt',
 	readonly: 'schreibgeschützt',
-	'search-options': 'Optionen durchsuchen',
+	search: 'Suchen',
 	'show-password': 'Passwort einblenden',
 	'show-suggestions': 'Vorschläge anzeigen',
 	sort: 'sortieren',

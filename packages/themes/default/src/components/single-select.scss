@@ -56,6 +56,11 @@ $visible-options: 5;
 			}
 		}
 
+		&__search-label {
+			color: var(--color-subtle);
+			margin-right: to-rem(8);
+		}
+
 		&__search-input {
 			padding: to-rem(8) 0;
 
