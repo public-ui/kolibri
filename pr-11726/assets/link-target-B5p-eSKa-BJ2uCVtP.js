@@ -1,1 +1,0 @@
-import"./index-BuQEFYLA-CP-EvLzm.js";import{A as e,u as t}from"./base-web-component-HN1FdhXb-DSDsWJvG.js";var n=t(`target`,``,e);export{n as t};
