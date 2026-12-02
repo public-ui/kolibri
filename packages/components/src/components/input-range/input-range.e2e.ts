@@ -51,7 +51,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			await expect(page.locator('input[type=number]')).toHaveValue('30');
-			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRangeElement) => element._value)).toBe('30');
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRangeElement) => element._value)).toBe(30);
 		});
 
 		test('moves the slider while typing and keeps the typed text', async ({ page }) => {
