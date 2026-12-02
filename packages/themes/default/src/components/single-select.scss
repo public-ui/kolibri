@@ -28,5 +28,45 @@ $visible-options: 5;
 			margin-top: -2px;
 			margin-bottom: -2px;
 		}
+
+		// The picker merges the search row and the option list into one box hanging off the trigger.
+		&__picker {
+			background-color: var(--color-overlay);
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
+			border: var(--border-width) solid var(--color-subtle);
+		}
+
+		&__picker .kol-custom-suggestions-options-group {
+			border-radius: 0;
+			border: none;
+		}
+
+		&__search {
+			padding: 0 to-rem(12);
+			border-bottom: var(--border-width) solid var(--color-subtle);
+
+			// The search field keeps the keyboard focus while the picker is open; the bottom border
+			// turning into the primary color is its focus indicator.
+			&:focus-within {
+				border-bottom-color: var(--color-primary-variant);
+			}
+		}
+
+		&__search-input {
+			padding: to-rem(8) 0;
+
+			&:focus {
+				outline: none;
+			}
+
+			&::placeholder {
+				color: var(--color-subtle);
+			}
+		}
+
+		&__search-clear {
+			margin-top: -2px;
+			margin-bottom: -2px;
+		}
 	}
 }

@@ -520,6 +520,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		// Without the owned check above the commit Enter would bubble here after the picker closed
 		// and open it again. A focused button inside the field, e.g. the clear button, consumes its
 		// own Enter and Space as the native click, so the trigger route leaves it alone.
+		if (this.isOpen && event.key === 'Escape') {
+			this.closePicker();
+			return;
+		}
 		if (!this.isOpen && containsDeepActiveElement(this.host) && deepActiveElement()?.tagName !== 'BUTTON') {
 			this.handleTriggerKeyDown(event);
 		}
@@ -780,13 +784,9 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	};
 
 	private handleTriggerClick = (event: MouseEvent): void => {
-		if (!this.isOpen) {
-			this.openPicker();
-			// The opening render focuses the search field; a trigger focus here would undo it.
-			this.handleClick(event);
-			return;
-		}
-		this.ctaRef.el?.focus();
+		// The opening render focuses the search field; a trigger focus here would undo it. With the
+		// picker open the search field keeps the focus as well.
+		this.openPicker();
 		this.handleClick(event);
 	};
 
