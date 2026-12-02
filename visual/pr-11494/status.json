@@ -1,0 +1,118 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "14 added, 7 removed – 12 of 21 approved, review pending",
+	"computedAt": "2026-12-02T09:31:11.355Z",
+	"pr": 11494,
+	"head": "a499408af7c23867dca8c2a8bcf5b256c05efc4a",
+	"digest": "sha256:a8c108028328d8605bf703b392f625fbf37f90feab7e6aa791bd84ea8a8fcad0",
+	"counts": {
+		"changes": 21,
+		"open": 9,
+		"approved": 12,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [
+		"deleonio"
+	],
+	"items": {
+		"test-tag-name-transformer/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"test-tag-name-transformer/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"test-tag-name-transformer/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/form-error-list--error-list": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/form-error-list-submitted-true--error-list": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-default/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-default/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-desy/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-desy/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-ecl/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-ecl/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-kern/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"theme-kern/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/form-error-list--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"unstyled/form-error-list-submitted-true--error-list": {
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
+		},
+		"unstyled/form-result-submitted-true--form-result": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
