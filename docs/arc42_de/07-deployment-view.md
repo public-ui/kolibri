@@ -56,7 +56,7 @@ graph TB
 | ------------------ | --------------------------------- | --------------------------------------------- |
 | **Betriebssystem** | Windows 10+, macOS 11+ oder Linux | Plattformunabhängige Entwicklung              |
 | **Node.js**        | Version 22.x (erforderlich)       | Runtime für Build-Tools                       |
-| **pnpm**           | Version 10.x                      | Paketmanager                                  |
+| **pnpm**           | Version 12.x                      | Paketmanager                                  |
 | **Git**            | Version 2.30+                     | Versionskontrolle                             |
 | **IDE**            | VS Code (empfohlen)               | Code-Bearbeitung mit TypeScript-Unterstützung |
 | **Browser**        | Chrome/Edge (zum Testen)          | Entwicklung und Testing                       |
@@ -71,8 +71,8 @@ cd kolibri
 # Node.js 22 installieren
 # (plattformspezifische Installation)
 
-# pnpm aktivieren
-corepack enable pnpm
+# pnpm installieren
+npm install -g pnpm@12
 
 # Abhängigkeiten installieren
 pnpm i --ignore-scripts
