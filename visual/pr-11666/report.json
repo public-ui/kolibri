@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11666,
-	"head": "0719099541bd8bd8a3af1320695f494c005dda56",
+	"head": "b5d3aab41fa41a5efb8ae42d70128a39f7717158",
 	"repository": "public-ui/kolibri",
-	"runId": 45515289002,
-	"generatedAt": "2026-11-25T00:17:34.897Z",
-	"digest": "sha256:91d40ab760d9b43deee13e5a9d488e4b37371d2d58e43533feaa4e326c287b61",
+	"runId": 46868855616,
+	"generatedAt": "2026-12-02T11:36:10.591Z",
+	"digest": "sha256:ce49b45665524218ad337c14cee69c24b5f4ca5c228ff12165220100bf37d38a",
 	"baseline": {
-		"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+		"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -30,13 +30,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:07:08.155Z",
-					"digest": "sha256:9654968bb97ca6512711ff5c0dbff948747c27e0a50fdbf8d1ce275434ce1ec1",
+					"createdAt": "2026-12-01T04:39:29.817Z",
+					"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -49,13 +49,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:9654968bb97ca6512711ff5c0dbff948747c27e0a50fdbf8d1ce275434ce1ec1",
+			"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -2515,7 +2515,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -2713,13 +2713,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:05:33.111Z",
-					"digest": "sha256:0665dbd09454045bc28f1b8d16c2b8165afa93c8b066c8593f1d7b0b2bc5acf2",
+					"createdAt": "2026-12-01T04:40:16.568Z",
+					"digest": "sha256:09487d0cf9f3e1cdfe316950b4e82a08c1778926562b2dad2b20090c3323f625",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -2732,13 +2732,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0665dbd09454045bc28f1b8d16c2b8165afa93c8b066c8593f1d7b0b2bc5acf2",
+			"digest": "sha256:09487d0cf9f3e1cdfe316950b4e82a08c1778926562b2dad2b20090c3323f625",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:3ce78c319dc190749cc244a1d80e916986bb2832128bf1c42a0718825f7c2169"
+					"hash": "sha256:41a309127daabb5f2f1513c5bd1b613349661a3aac07e4149581db92152e4a68"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -5198,7 +5198,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:131fc7b9ee980726d740d37aae107aaf0e7fd192694c64bae396ad2926dfa94e"
+					"hash": "sha256:c28a4c0bd6f4621b28313dd930197677e130ab1fbf23db00faae32bdbefc335e"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -5396,13 +5396,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:07:08.155Z",
-					"digest": "sha256:9654968bb97ca6512711ff5c0dbff948747c27e0a50fdbf8d1ce275434ce1ec1",
+					"createdAt": "2026-12-01T04:39:29.817Z",
+					"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -5415,13 +5415,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:9654968bb97ca6512711ff5c0dbff948747c27e0a50fdbf8d1ce275434ce1ec1",
+			"digest": "sha256:b00ff98a75624ed98e275094c2c43f89ef8b5dba05544728b0bf6bc054f13aad",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -7881,7 +7881,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -8079,13 +8079,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:06:48.392Z",
-					"digest": "sha256:66b08ccb4537a7e9b61478c3940e9fc00395814383c95ee669a64a4e719868e4",
+					"createdAt": "2026-12-01T04:39:41.743Z",
+					"digest": "sha256:0f406b09036ca3234cb044718c835e9cbfa920785068d00e694b68fbee4ff2d3",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -8098,13 +8098,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:66b08ccb4537a7e9b61478c3940e9fc00395814383c95ee669a64a4e719868e4",
+			"digest": "sha256:0f406b09036ca3234cb044718c835e9cbfa920785068d00e694b68fbee4ff2d3",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ec6fc0b8fad17303c004ded29d13fa4a3f8afc04697d7d976a3a99bbff460971"
+					"hash": "sha256:26f2e06e6b3c840f12e679f92a80ccd6c79e9d63d5565b212f983ddb6774f9bf"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -10540,37 +10540,37 @@
 					"name": "table-stateful-with-selection--selection",
 					"route": "table-stateful-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:d2be0bf171073d4dc9f39590457ce4148308292cebdb732a6a56d73449a87c9b"
+					"hash": "sha256:92a17e25be4a98b3195003f74355992b8968e4320268a691685f674590080648"
 				},
 				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:583d4193fe743ab6b04fa210bed70684197233a318ae1e094db20be7219524b1"
+					"hash": "sha256:cd6a93669eea802f8f55dafd2c27445799ab9b23ab98baa8d598f910190140a8"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
 					"route": "table-stateless-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:52c91e26483a551477c3a6ec755f4b764287d16b906b9931cc6b549ca64203c3"
+					"hash": "sha256:5f52f54fb3b8488fdb77b4a6487f8e3f461a8b4edc113474e4451f2f66e0d652"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:286590589449d4b96e132f334d23bb9501a2b70e24607bc746a228b957a5b652"
+					"hash": "sha256:3578651abe7669ab4f3dcd95a4d36ac8bd6ea2a0d7659344f437a71e3c06e95a"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:d89eff695c872bd6ae6b233b874a63960af25bc6e378b1252974b39f1f05c296"
+					"hash": "sha256:14556a3793325371dd92cebe064eb7b106c1b59a17ee4039773201f83d88fc03"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
 					"route": "table-sticky-header",
 					"status": "unchanged",
-					"hash": "sha256:d63912bd2f9db51d94c614bfd75953cddc8c52ed351a3dd7354c23e9ba4a14ae"
+					"hash": "sha256:37dd60255ef96408fb30bd0bd071c595f6312bd9760dcbc6a89b17475e4476e7"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -10762,13 +10762,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:06:48.043Z",
-					"digest": "sha256:d4b696c93f3710f92654020386e856982f57f11ec43908abfcfdbe871be8e5de",
+					"createdAt": "2026-12-01T04:39:52.228Z",
+					"digest": "sha256:2233c4e049a5cc3fdb0ae39660a8ecf98a9580dfa326bb7918497917ff8e20d4",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -10781,13 +10781,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:d4b696c93f3710f92654020386e856982f57f11ec43908abfcfdbe871be8e5de",
+			"digest": "sha256:2233c4e049a5cc3fdb0ae39660a8ecf98a9580dfa326bb7918497917ff8e20d4",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae2f04ab7a6eaf4c65632998679d741b6b6c107f6ff311069b39e8ace910ddc9"
+					"hash": "sha256:20655bb678998fae5ccbe0f8ad07e522637ccb205bdc874fe061c2b65abd1f03"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -13247,7 +13247,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:e691a0136c0759a244abccdd5382730aa6af2e5fe987a3120e54e140cad48565"
+					"hash": "sha256:510cb7f3c0e6ce9b69dc90129d06e34e28fd152d29abcb52f65bdbf41bf1af44"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -13445,13 +13445,13 @@
 			"baseline": {
 				"files": 443,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:05:35.957Z",
-					"digest": "sha256:850d93387ab408edcdddca6db70a6bd2f56f127fc08a688636529bfbb1701d98",
+					"createdAt": "2026-12-01T04:40:08.859Z",
+					"digest": "sha256:9f1dd04772ed60e44da64453e2aaa0777d6ff71310dd0eb5cfcbdfb969cb53dc",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -13464,13 +13464,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:850d93387ab408edcdddca6db70a6bd2f56f127fc08a688636529bfbb1701d98",
+			"digest": "sha256:9f1dd04772ed60e44da64453e2aaa0777d6ff71310dd0eb5cfcbdfb969cb53dc",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:05b65e1549552ce5fd57db3c7f993c47e323d72e2f6a624b5302160689a0ef6e"
+					"hash": "sha256:1f4d442faa2d6a643e551884e4881570f28bf1f1aaba25733e0a323808230a00"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -15930,7 +15930,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:13367041ef80fdedf921b2ed91f76a4427649c4ea5f430d78630791a4ef98756"
+					"hash": "sha256:08643434801e55d248f950fb1f78f838d7f57806689f57ed3aa5ab17be0b5bbd"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
@@ -16134,13 +16134,13 @@
 			"baseline": {
 				"files": 442,
 				"meta": {
-					"sha": "e55cb89e54bb997946a27f11df455b1d6b1a5e8a",
+					"sha": "ff7b9af98ad31104b0a1b4c6c44d1bd03f38924f",
 					"ref": "release/4",
-					"runId": 45398936330,
+					"runId": 46576606317,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-11-24T13:06:31.996Z",
-					"digest": "sha256:2c667cdb89ff8dbd11250bd1256abc2d471afc22941cf4b13c362d9746d4c75b",
+					"createdAt": "2026-12-01T04:39:29.826Z",
+					"digest": "sha256:8fd5d137942fcfa73524fa3be440c309e70cc61c4e2c64ec38dd6e3f5ca8586d",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -16153,13 +16153,13 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:2c667cdb89ff8dbd11250bd1256abc2d471afc22941cf4b13c362d9746d4c75b",
+			"digest": "sha256:8fd5d137942fcfa73524fa3be440c309e70cc61c4e2c64ec38dd6e3f5ca8586d",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae6c36d77f8faebbea9ad48392f75f2f782a94c7c603e0a8798b51f803679f73"
+					"hash": "sha256:a9a8dead5fd68b4a1b777624b322a4dc3dc694c64b87c08b07e56241db80fd76"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -18619,7 +18619,7 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:aa43b2bda5199705df2b93f3aa704e06ab3bb273ec17f6d016345856a734ff7e"
+					"hash": "sha256:58ca6c55d79dcc218f953b452d25c3085cb7b4cbce85e1da7c7979fd5eab84a1"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
