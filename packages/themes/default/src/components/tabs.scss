@@ -55,12 +55,12 @@
 			gap: var(--button-group-gap);
 			order: var(--button-group-order);
 			flex-wrap: wrap;
-			padding-block: to-rem(4);
 		}
 
 		&__tablist {
 			display: flex;
 			gap: var(--button-group-gap);
+			flex: 1;
 			flex-wrap: wrap;
 		}
 
