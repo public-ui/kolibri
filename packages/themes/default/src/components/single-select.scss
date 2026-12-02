@@ -30,6 +30,13 @@ $visible-options: 5;
 			margin-bottom: -2px;
 		}
 
+		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
+		// field at the height of every other input.
+		&__input {
+			height: to-rem(40);
+			min-height: 0;
+		}
+
 		// The picker merges the search row and the option list into one box hanging off the trigger.
 		&__picker {
 			background-color: var(--color-overlay);
