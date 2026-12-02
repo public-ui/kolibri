@@ -1,5 +1,25 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+
+import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
+import { CheckboxFC } from '../../internal/functional-components/form-field/checkbox';
+import { FormFieldFC } from '../../internal/functional-components/form-field/component';
+import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
+import type { InputFCProps } from '../../internal/functional-components/form-field/input';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { InputCheckboxApi } from '../../internal/functional-components/input-checkbox/api';
+import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
+import {
+	accessKeyProp,
+	checkboxValueProp,
+	checkedProp,
+	iconsInputCheckboxProp,
+	indeterminateProp,
+	labelAlignProp,
+	requiredProp,
+	shortKeyProp,
+	variantInputCheckboxProp,
+} from '../../internal/props';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -13,7 +33,6 @@ import type {
 	HintPropType,
 	IndeterminatePropType,
 	InputCheckboxIconsProp,
-	InputCheckboxProps,
 	InputTypeOnDefault,
 	KolFocusOptions,
 	LabelAlignPropType,
@@ -28,32 +47,15 @@ import type {
 	TooltipAlignPropType,
 	TouchedPropType,
 } from '../../schema';
-import type { InputCheckboxVariantPropType } from '../../schema/props/variant-input-checkbox';
+import { bem } from '../../schema/bem-registry';
+import type { InputCheckboxVariantPropType } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
-
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { CheckboxFC } from '../../internal/functional-components/form-field/checkbox';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
-import type { InputFCProps } from '../../internal/functional-components/form-field/input';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputCheckboxApi } from '../../internal/functional-components/input-checkbox/api';
-import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
-import {
-	accessKeyProp,
-	checkboxValueProp,
-	checkedProp,
-	iconsInputCheckboxProp,
-	indeterminateProp,
-	labelAlignProp,
-	requiredProp,
-	shortKeyProp,
-	variantInputCheckboxProp,
-} from '../../internal/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { submitFormOnEnter } from '../form/controller';
+
+const checkboxBem = bem.forBlock('kol-input-checkbox');
 
 /**
  * The **Checkbox** input type generates a rectangular box that can be activated and deactivated by clicking. When activated, a colored checkmark is shown inside the box.
@@ -70,18 +72,24 @@ import { submitFormOnEnter } from '../form/controller';
 })
 export class KolInputCheckbox
 	extends BaseFormFieldWebComponent<InputCheckboxApi>
-	implements ClickableElement, FocusableElement, InputCheckboxProps, WebComponentInterface<InputCheckboxApi>
+	implements ClickableElement, FocusableElement, WebComponentInterface<InputCheckboxApi>
 {
-	@Element() protected readonly host?: HTMLKolInputCheckboxElement;
+	@Element()
+	protected readonly host?: HTMLKolInputCheckboxElement;
 
-	@State() public id = createUniqueId('input-checkbox');
+	@State()
+	public id = createUniqueId('input-checkbox');
 
 	/** Whether the info popover of the label is open. */
-	@State() public infoPopoverOpen = false;
+	@State()
+	public infoPopoverOpen = false;
 
-	@State() public inputHasFocus = false;
+	@State()
+	public inputHasFocus = false;
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
+
+	protected readonly propsConfig: PropsConfigShape = inputCheckboxPropsConfig;
 
 	public constructor() {
 		super();
@@ -91,39 +99,45 @@ export class KolInputCheckbox
 	/**
 	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
 	 */
-	@Prop() public _accessKey?: AccessKeyPropType = undefined;
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
 
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
+		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * References an external element by ID that provides accessible details for this input.
+	 *
+	 * Behavior and screen reader support: see `AriaDetailsPropType` and KNOWN_ISSUES.md.
+	 */
+	@Prop()
+	public _ariaDetails?: AriaDetailsPropType = undefined;
+
+	@Watch('_ariaDetails')
+	public watchAriaDetails(value?: AriaDetailsPropType): void {
+		this.applyAriaDetails(value);
 	}
 
 	/**
 	 * Defines whether the checkbox is checked or not. Can be read and written.
 	 */
-	@Prop({ mutable: true, reflect: true }) public _checked?: CheckedPropType = false;
+	@Prop({ mutable: true, reflect: true })
+	public _checked?: CheckedPropType = false;
 
 	@Watch('_checked')
 	public watchChecked(value?: CheckedPropType): void {
-		checkedProp.apply(value, (v) => this.setRenderProp('checked', v));
+		this.applyProp(checkedProp, value);
 		this.syncFormAssociatedValue();
-	}
-
-	/**
-	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
-	 */
-	@Prop() public _hideMsg?: HideMsgPropType = false;
-
-	@Watch('_hideMsg')
-	public watchHideMsg(value?: HideMsgPropType): void {
-		this.applyHideMsg(value);
 	}
 
 	/**
 	 * Makes the element not focusable and ignore all events.
 	 */
-	@Prop() public _disabled?: DisabledPropType = false;
+	@Prop()
+	public _disabled?: DisabledPropType = false;
 
 	@Watch('_disabled')
 	public watchDisabled(value?: DisabledPropType): void {
@@ -134,7 +148,8 @@ export class KolInputCheckbox
 	 * Hides the caption by default and displays the caption text with a tooltip when the
 	 * interactive element is focused or the mouse is over it.
 	 */
-	@Prop() public _hideLabel?: HideLabelPropType = false;
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
 
 	@Watch('_hideLabel')
 	public watchHideLabel(value?: HideLabelPropType): void {
@@ -142,9 +157,21 @@ export class KolInputCheckbox
 	}
 
 	/**
+	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
+	 */
+	@Prop()
+	public _hideMsg?: HideMsgPropType = false;
+
+	@Watch('_hideMsg')
+	public watchHideMsg(value?: HideMsgPropType): void {
+		this.applyHideMsg(value);
+	}
+
+	/**
 	 * Defines the hint text.
 	 */
-	@Prop() public _hint?: HintPropType = '';
+	@Prop()
+	public _hint?: HintPropType = '';
 
 	@Watch('_hint')
 	public watchHint(value?: HintPropType): void {
@@ -154,18 +181,31 @@ export class KolInputCheckbox
 	/**
 	 * Defines the icon classnames.
 	 */
-	@Prop() public _icons?: Stringified<InputCheckboxIconsProp> = undefined;
+	@Prop()
+	public _icons?: Stringified<InputCheckboxIconsProp> = undefined;
 
 	/** Merges the given icons into the current ones, so the other states keep their icons. */
 	@Watch('_icons')
 	public watchIcons(value?: Stringified<InputCheckboxIconsProp>): void {
-		iconsInputCheckboxProp.apply(value, (v) => this.setRenderProp('icons', { ...this.getRenderProp('icons'), ...v }));
+		this.applyProp(iconsInputCheckboxProp, value, (v) => this.setRenderProp('icons', { ...this.getRenderProp('icons'), ...v }));
+	}
+
+	/**
+	 * Puts the checkbox in the indeterminate state, does not change the value of _checked.
+	 */
+	@Prop({ mutable: true, reflect: true })
+	public _indeterminate?: IndeterminatePropType = undefined;
+
+	@Watch('_indeterminate')
+	public watchIndeterminate(value?: IndeterminatePropType): void {
+		this.applyProp(indeterminateProp, value);
 	}
 
 	/**
 	 * Defines the informational popover after the label.
 	 */
-	@Prop() public _infoPopover?: FormFieldLabelInfoPopoverProps = undefined;
+	@Prop()
+	public _infoPopover?: FormFieldLabelInfoPopoverProps = undefined;
 
 	@Watch('_infoPopover')
 	public watchInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
@@ -173,19 +213,10 @@ export class KolInputCheckbox
 	}
 
 	/**
-	 * Puts the checkbox in the indeterminate state, does not change the value of _checked.
-	 */
-	@Prop({ mutable: true, reflect: true }) public _indeterminate?: IndeterminatePropType = undefined;
-
-	@Watch('_indeterminate')
-	public watchIndeterminate(value?: IndeterminatePropType): void {
-		indeterminateProp.apply(value, (v) => this.setRenderProp('indeterminate', v));
-	}
-
-	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
 	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelWithExpertSlotPropType): void {
@@ -195,17 +226,19 @@ export class KolInputCheckbox
 	/**
 	 * Defines which alignment should be used for presentation.
 	 */
-	@Prop() public _labelAlign?: LabelAlignPropType = 'right';
+	@Prop()
+	public _labelAlign?: LabelAlignPropType = 'right';
 
 	@Watch('_labelAlign')
 	public watchLabelAlign(value?: LabelAlignPropType): void {
-		labelAlignProp.apply(value, (v) => this.setRenderProp('labelAlign', v));
+		this.applyProp(labelAlignProp, value);
 	}
 
 	/**
 	 * Defines the properties for a message rendered as Alert component.
 	 */
-	@Prop() public _msg?: Stringified<MsgPropType> = undefined;
+	@Prop()
+	public _msg?: Stringified<MsgPropType> = undefined;
 
 	@Watch('_msg')
 	public watchMsg(value?: Stringified<MsgPropType>): void {
@@ -215,7 +248,8 @@ export class KolInputCheckbox
 	/**
 	 * Defines the technical name of an input field.
 	 */
-	@Prop() public _name?: NamePropType = undefined;
+	@Prop()
+	public _name?: NamePropType = undefined;
 
 	@Watch('_name')
 	public watchName(value?: NamePropType): void {
@@ -223,9 +257,10 @@ export class KolInputCheckbox
 	}
 
 	/**
-	 * Gibt die EventCallback-Funktionen für das Input-Event an.
+	 * Defines the callback functions for input events.
 	 */
-	@Prop() public _on?: InputTypeOnDefault = undefined;
+	@Prop()
+	public _on?: InputTypeOnDefault = undefined;
 
 	@Watch('_on')
 	public watchOn(value?: InputTypeOnDefault): void {
@@ -235,34 +270,23 @@ export class KolInputCheckbox
 	/**
 	 * Makes the input element required.
 	 */
-	@Prop() public _required?: RequiredPropType = false;
+	@Prop()
+	public _required?: RequiredPropType = false;
 
 	@Watch('_required')
 	public watchRequired(value?: RequiredPropType): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
-	}
-
-	/**
-	 * References an external element by ID that provides accessible details for this input.
-	 * Uses ElementInternals.ariaDetailsElements to cross the Shadow DOM boundary.
-	 * Supported by desktop screen readers (NVDA, JAWS with Chrome/Firefox).
-	 * Not yet supported by mobile screen readers (TalkBack, VoiceOver iOS).
-	 */
-	@Prop() public _ariaDetails?: AriaDetailsPropType = undefined;
-
-	@Watch('_ariaDetails')
-	public watchAriaDetails(value?: AriaDetailsPropType): void {
-		this.applyAriaDetails(value);
+		this.applyProp(requiredProp, value);
 	}
 
 	/**
 	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
 	 */
-	@Prop() public _shortKey?: ShortKeyPropType = undefined;
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
 
 	@Watch('_shortKey')
 	public watchShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
+		this.applyProp(shortKeyProp, value);
 		validateAccessAndShortKey(this._accessKey, value);
 	}
 
@@ -270,7 +294,8 @@ export class KolInputCheckbox
 	 * Selector for synchronizing the value with another input element.
 	 * @internal
 	 */
-	@Prop() public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
+	@Prop()
+	public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
 
 	@Watch('_syncValueBySelector')
 	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
@@ -280,7 +305,8 @@ export class KolInputCheckbox
 	/**
 	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
 	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'top';
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'top';
 
 	@Watch('_tooltipAlign')
 	public watchTooltipAlign(value?: TooltipAlignPropType): void {
@@ -290,7 +316,8 @@ export class KolInputCheckbox
 	/**
 	 * Shows if the input was touched by a user.
 	 */
-	@Prop({ mutable: true, reflect: true }) public _touched?: TouchedPropType = false;
+	@Prop({ mutable: true, reflect: true })
+	public _touched?: TouchedPropType = false;
 
 	@Watch('_touched')
 	public watchTouched(value?: TouchedPropType): void {
@@ -300,7 +327,8 @@ export class KolInputCheckbox
 	/**
 	 * Defines the value of the element.
 	 */
-	@Prop() public _value: StencilUnknown = true;
+	@Prop()
+	public _value: StencilUnknown = true;
 
 	/**
 	 * `null` and `undefined` are kept as value instead of falling back to the default `true`: the
@@ -311,7 +339,7 @@ export class KolInputCheckbox
 		if (value === null || value === undefined) {
 			this.setRenderProp('value', value as unknown as NonNullable<StencilUnknown>);
 		} else {
-			checkboxValueProp.apply(value, (v) => this.setRenderProp('value', v));
+			this.applyProp(checkboxValueProp, value);
 		}
 		this.syncFormAssociatedValue();
 	}
@@ -319,20 +347,20 @@ export class KolInputCheckbox
 	/**
 	 * Defines which variant should be used for presentation.
 	 */
-	@Prop() public _variant?: InputCheckboxVariantPropType = 'default';
+	@Prop()
+	public _variant?: InputCheckboxVariantPropType = 'default';
 
 	@Watch('_variant')
 	public watchVariant(value?: InputCheckboxVariantPropType): void {
-		variantInputCheckboxProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantInputCheckboxProp, value);
 	}
 
 	/**
 	 * Returns the current value.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async getValue(): Promise<StencilUnknown> {
-		return this.getModelValue();
+	public getValue(): Promise<StencilUnknown> {
+		return Promise.resolve(this.getModelValue());
 	}
 
 	/**
@@ -340,43 +368,45 @@ export class KolInputCheckbox
 	 */
 	@Method()
 	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
 
 	/**
 	 * Clicks the primary interactive element inside this component.
 	 */
 	@Method()
 	@delegateClick('ctaRef')
-	public async click(): Promise<void> {}
+	public async click(): Promise<void> {
+		return Promise.resolve();
+	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(inputCheckboxPropsConfig);
-
 		this._touched = this._touched === true;
-		this.watchAriaDetails(this._ariaDetails);
-		this.watchName(this._name);
-		this.watchSyncValueBySelector(this._syncValueBySelector);
-		this.watchTouched(this._touched);
 		this.watchAccessKey(this._accessKey);
-		this.watchMsg(this._msg);
-		this.watchDisabled(this._disabled);
-		this.watchHideMsg(this._hideMsg);
-		this.watchHideLabel(this._hideLabel);
-		this.watchHint(this._hint);
-		this.watchInfoPopover(this._infoPopover);
-		this.watchLabel(this._label);
-		this.watchShortKey(this._shortKey);
-		this.watchOn(this._on);
-		this.watchTooltipAlign(this._tooltipAlign);
-		this.watchRequired(this._required);
+		this.watchAriaDetails(this._ariaDetails);
 		this.watchChecked(this._checked);
+		this.watchDisabled(this._disabled);
+		this.watchHideLabel(this._hideLabel);
+		this.watchHideMsg(this._hideMsg);
+		this.watchHint(this._hint);
 		this.watchIcons(this._icons);
 		this.watchIndeterminate(this._indeterminate);
+		this.watchInfoPopover(this._infoPopover);
+		this.watchLabel(this._label);
+		this.watchLabelAlign(this._labelAlign);
+		this.watchMsg(this._msg);
+		this.watchName(this._name);
+		this.watchOn(this._on);
+		this.watchRequired(this._required);
+		this.watchShortKey(this._shortKey);
+		this.watchSyncValueBySelector(this._syncValueBySelector);
+		this.watchTooltipAlign(this._tooltipAlign);
+		this.watchTouched(this._touched);
 		this.watchValue(this._value);
 		this.watchVariant(this._variant);
-		this.watchLabelAlign(this._labelAlign);
 	}
 
 	public componentDidRender(): void {
@@ -492,11 +522,11 @@ export class KolInputCheckbox
 			<Host>
 				<FormFieldFC
 					{...this.getFormFieldProps({
-						class: clsx('kol-input-checkbox', {
-							'kol-input-checkbox--checked': checked,
-							'kol-input-checkbox--indeterminate': indeterminate,
-							[`kol-input-checkbox--variant-${variant}`]: true,
-							[`kol-input-checkbox--label-align-${this.getRenderProp('labelAlign')}`]: true,
+						class: checkboxBem({
+							checked,
+							indeterminate,
+							[`variant-${variant}`]: true,
+							[`label-align-${this.getRenderProp('labelAlign')}`]: true,
 						}),
 						accessKey,
 						shortKey,
@@ -506,10 +536,10 @@ export class KolInputCheckbox
 					})}
 				>
 					<FieldControlFC
-						class={clsx('kol-input-checkbox__field-control', {
-							'kol-input-checkbox__field-control--checked': checked,
-							'kol-input-checkbox__field-control--indeterminate': indeterminate,
-							[`kol-input-checkbox__field-control--variant-${variant}`]: true,
+						class={checkboxBem('field-control', {
+							checked,
+							indeterminate,
+							[`variant-${variant}`]: true,
 						})}
 						id={this.id}
 						label={this.getRenderProp('label')}

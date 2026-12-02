@@ -1,7 +1,8 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { QuoteApi } from '../../internal/functional-components/quote/api';
 import { quotePropsConfig } from '../../internal/functional-components/quote/api';
 import { QuoteFC } from '../../internal/functional-components/quote/component';
@@ -19,15 +20,17 @@ import type { HrefPropType, LabelLangSegmentsPropType, QuotePropType } from '../
 	shadow: true,
 })
 export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponentInterface<QuoteApi> {
+	protected readonly propsConfig: PropsConfigShape = quotePropsConfig;
+
 	/**
-	 * Sets the target URI of the link or citation source.
+	 * Defines the target URI of the link.
 	 */
 	@Prop()
 	public _href!: HrefPropType;
 
 	@Watch('_href')
 	public watchHref(value?: HrefPropType): void {
-		hrefProp.apply(value, (v) => this.setRenderProp('href', v), this.isRequired('href'));
+		this.applyProp(hrefProp, value);
 	}
 
 	/**
@@ -38,7 +41,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_label')
 	public watchLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
@@ -49,7 +52,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_quote')
 	public watchQuote(value?: QuotePropType): void {
-		quoteProp.apply(value, (v) => this.setRenderProp('quote', v));
+		this.applyProp(quoteProp, value);
 	}
 
 	/**
@@ -60,16 +63,14 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_variant')
 	public watchVariant(value?: QuoteVariantType): void {
-		variantQuoteProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantQuoteProp, value);
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(quotePropsConfig);
-
-		hrefProp.apply(this._href, (v) => this.setRenderProp('href', v), this.isRequired('href'));
-		labelLangSegmentsProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		quoteProp.apply(this._quote, (v) => this.setRenderProp('quote', v));
-		variantQuoteProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
+		this.watchHref(this._href);
+		this.watchLabel(this._label);
+		this.watchQuote(this._quote);
+		this.watchVariant(this._variant);
 	}
 
 	public render(): JSX.Element {

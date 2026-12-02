@@ -9,6 +9,7 @@ import type {
 	TooltipAlignPropType,
 } from '../../../schema';
 import { buildBadgeTextString, trimLabel } from '../../../schema';
+import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
@@ -66,6 +67,11 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 
 	protected formAssociation!: FormAssociationBehavior;
 
+	/** The native control (`input`, `select` or `textarea`) that carries the ARIA relations of the field. */
+	private ariaDetailsTarget?: HTMLElement;
+	/** The element references last pushed to the target, so unchanged renders skip the DOM write. */
+	private pushedDetailsElements?: HTMLElement[];
+
 	private readonly tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 
 	private readonly smartButton = createButtonItem(() => this.host);
@@ -87,6 +93,20 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	 * leaves the host of an enabled field; `inputHasFocus` is reset on every blur.
 	 */
 	private focusEventSent = false;
+
+	/** The element the label tooltip hangs on; kept for the listener re-sync on reconnect. */
+	private tooltipAnchor?: HTMLDivElement;
+
+	public connectedCallback(): void {
+		/* A reattached element does not re-render, so the listeners destroyed in
+		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
+		   unset and the syncs no-op. */
+		this.syncFormField();
+		if (this.tooltipAnchor && this.isTooltipShown()) {
+			this.tooltipBehavior.initContext(this.tooltipAnchor);
+			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
+		}
+	}
 
 	/**
 	 * `ResolvedProps<Api>` cannot be resolved for a generic `Api`, so `setRenderProp('label', …)` does
@@ -110,6 +130,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	protected syncFormField(): void {
 		this.smartButton.syncListeners();
 		this.infoPopover.syncListeners();
+		this.syncAriaDetails();
 	}
 
 	/** Call from `disconnectedCallback`. */
@@ -117,17 +138,6 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		this.tooltipBehavior.destroy();
 		this.smartButton.destroy();
 		this.infoPopover.destroy();
-	}
-
-	public connectedCallback(): void {
-		/* A reattached element does not re-render, so the listeners destroyed in
-		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
-		   unset and the syncs no-op. */
-		this.syncFormField();
-		if (this.tooltipAnchor && this.isTooltipShown()) {
-			this.tooltipBehavior.initContext(this.tooltipAnchor);
-			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
-		}
 	}
 
 	/**
@@ -160,47 +170,71 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	// --- Prop application (the concrete element's watchers delegate here) ---
 
 	protected applyAriaDetails(value?: string): void {
-		ariaDetailsProp.apply(value, (v) => this.shared.setRenderProp('ariaDetails', v));
-		this.formAssociation.watchAriaDetails(value);
+		this.applyProp(ariaDetailsProp, value);
+		this.syncAriaDetails();
+	}
+
+	/**
+	 * Pushes the elements referenced by `_ariaDetails` onto the native control via
+	 * `ariaDetailsElements`: plain `aria-details` IDREFs cannot cross the shadow boundary, and the
+	 * control — not the host — is the element assistive technology operates. The control may mount
+	 * after the prop was set and the referenced element may enter the tree after the first
+	 * resolution, so every render re-resolves and writes only changes.
+	 */
+	private syncAriaDetails(): void {
+		const target = this.host?.shadowRoot?.querySelector<HTMLElement>('input, select, textarea');
+		if (!target || !('ariaDetailsElements' in target)) {
+			return;
+		}
+		const elements = resolveTargets(this.host, this.shared.getRenderProp('ariaDetails'));
+		const pushed = this.pushedDetailsElements;
+		const changed =
+			target !== this.ariaDetailsTarget ||
+			(pushed?.length ?? 0) !== elements.length ||
+			(pushed?.some((element, index) => element !== elements[index]) ?? false);
+		if (!changed) {
+			return;
+		}
+		this.ariaDetailsTarget = target;
+		this.pushedDetailsElements = elements;
+		target.ariaDetailsElements = elements.length ? elements : null;
 	}
 
 	protected applyDisabled(value?: boolean): void {
-		disabledProp.apply(value, (v) => this.shared.setRenderProp('disabled', v));
+		this.applyProp(disabledProp, value);
 	}
 
 	protected applyHideLabel(value?: boolean): void {
-		hideLabelProp.apply(value, (v) => this.shared.setRenderProp('hideLabel', v));
+		this.applyProp(hideLabelProp, value);
 	}
 
 	protected applyHideMsg(value?: boolean): void {
-		hideMsgProp.apply(value, (v) => this.shared.setRenderProp('hideMsg', v));
+		this.applyProp(hideMsgProp, value);
 	}
 
 	protected applyHint(value?: string): void {
-		hintProp.apply(value, (v) => this.shared.setRenderProp('hint', v));
+		this.applyProp(hintProp, value);
 	}
 
 	protected applyInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
-		infoPopoverProp.apply(value, (v) => this.shared.setRenderProp('infoPopover', v));
+		this.applyProp(infoPopoverProp, value);
 	}
 
-	/** `false` enables the expert slot, which the field renders for an empty label. */
 	protected applyLabel(value?: LabelWithExpertSlotPropType): void {
-		const label: unknown = value;
-		labelWithExpertSlotProp.apply(label === false ? '' : value, (v) => this.shared.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelWithExpertSlotProp, value);
 	}
 
 	protected applyMsg(value?: Stringified<MsgPropType>): void {
-		msgProp.apply(value, (v) => this.shared.setRenderProp('msg', v));
+		this.applyProp(msgProp, value);
 	}
 
 	protected applyName(value?: string): void {
-		nameProp.apply(value, (v) => this.shared.setRenderProp('name', v));
+		this.applyProp(nameProp, value);
 		this.formAssociation.watchName(value);
 	}
 
 	protected applyOn(value?: InputTypeOnDefault): void {
-		inputCallbacksProp.apply(value, (v) => this.shared.setRenderProp('on', v));
+		this.applyProp(inputCallbacksProp, value);
 	}
 
 	protected applySyncValueBySelector(value?: string): void {
@@ -209,11 +243,11 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 
 	/** Form fields show the tooltip on top by default; the shared prop defaults to `'right'`. */
 	protected applyTooltipAlign(value?: TooltipAlignPropType): void {
-		tooltipAlignProp.apply(value ?? 'top', (v) => this.shared.setRenderProp('tooltipAlign', v));
+		this.applyProp(tooltipAlignProp, value ?? 'top');
 	}
 
 	protected applyTouched(value?: boolean): void {
-		touchedProp.apply(value, (v) => this.shared.setRenderProp('touched', v));
+		this.applyProp(touchedProp, value);
 	}
 
 	// --- Event handling of the native control ---
@@ -313,9 +347,6 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	private showAsAlert(): boolean {
 		return Boolean(this.shared.getRenderProp('touched')) && !this.shared.getState('inputHasFocus');
 	}
-
-	/** The element the label tooltip hangs on; kept for the listener re-sync on reconnect. */
-	private tooltipAnchor?: HTMLDivElement;
 
 	private readonly setInputRef = (el?: HTMLDivElement): void => {
 		this.tooltipAnchor = el;

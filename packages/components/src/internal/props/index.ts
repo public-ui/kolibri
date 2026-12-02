@@ -45,7 +45,8 @@ export * from './has-counter';
 export * from './has-create-button';
 export * from './has-icons-when-expanded';
 export * from './has-settings-menu';
-export * from './helpers/factory';
+/** The shape type of every prop definition; the factory functions in `helpers/` serve the prop modules only. */
+export type { Prop, PropDefinition } from './helpers/factory';
 export * from './hide-label';
 export * from './hide-msg';
 export * from './high';
@@ -69,6 +70,7 @@ export * from './input-text-type';
 export * from './kolibri-color';
 export * from './label';
 export * from './label-align';
+export * from './label-decorative';
 export * from './label-lang-segment';
 export * from './label-with-expert-slot';
 export * from './labeled';

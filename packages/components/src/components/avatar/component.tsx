@@ -1,10 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
+
 import type { AvatarApi } from '../../internal/functional-components/avatar/api';
 import { avatarPropsConfig } from '../../internal/functional-components/avatar/api';
 import { AvatarFC } from '../../internal/functional-components/avatar/component';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { colorProp, labelProp, srcProp } from '../../internal/props';
 import type { ColorPair, LabelPropType, SrcPropType } from '../../schema';
 import { trimLabel } from '../../schema';
@@ -57,6 +58,8 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 	@State()
 	public initials: string = '';
 
+	protected readonly propsConfig: PropsConfigShape = avatarPropsConfig;
+
 	/**
 	 * Defines the backgroundColor and foregroundColor.
 	 */
@@ -65,7 +68,7 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_color')
 	public watchColor(value?: string | ColorPair): void {
-		colorProp.apply(value, (v) => this.setRenderProp('color', v));
+		this.applyProp(colorProp, value);
 	}
 
 	/**
@@ -76,14 +79,10 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(
-			value,
-			(v) => {
-				this.setRenderProp('label', v);
-				this.setState('initials', normalizeInitials(v));
-			},
-			this.isRequired('label'),
-		);
+		this.applyProp(labelProp, value, (v) => {
+			this.setRenderProp('label', v);
+			this.setState('initials', normalizeInitials(v));
+		});
 	}
 
 	/**
@@ -94,22 +93,13 @@ export class KolAvatar extends BaseWebComponent<AvatarApi> implements WebCompone
 
 	@Watch('_src')
 	public watchSrc(value?: SrcPropType): void {
-		srcProp.apply(value, (v) => this.setRenderProp('src', v));
+		this.applyProp(srcProp, value);
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(avatarPropsConfig);
-
-		colorProp.apply(this._color, (v) => this.setRenderProp('color', v));
-		labelProp.apply(
-			this._label,
-			(v) => {
-				this.setRenderProp('label', v);
-				this.setState('initials', normalizeInitials(v));
-			},
-			this.isRequired('label'),
-		);
-		srcProp.apply(this._src, (v) => this.setRenderProp('src', v));
+		this.watchColor(this._color);
+		this.watchLabel(this._label);
+		this.watchSrc(this._src);
 	}
 
 	public render(): JSX.Element {

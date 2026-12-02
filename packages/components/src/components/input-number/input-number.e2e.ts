@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 import type { E2EPage } from '@stencil/playwright';
 import { test } from '@stencil/playwright';
+
 import { testInputValueReflection } from '../../e2e';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
@@ -252,7 +253,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Click the step up button
-			const stepUpButton = page.locator('[data-testid="kol-input-number-step-up"]');
+			const stepUpButton = page.locator('.kol-input-number__step-button-up');
 			await stepUpButton.click();
 			await page.waitForChanges();
 
@@ -282,7 +283,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Click the step down button
-			const stepDownButton = page.locator('[data-testid="kol-input-number-step-down"]');
+			const stepDownButton = page.locator('.kol-input-number__step-button-down');
 			await stepDownButton.click();
 			await page.waitForChanges();
 
@@ -312,7 +313,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Click the step up button
-			const stepUpButton = page.locator('[data-testid="kol-input-number-step-up"]');
+			const stepUpButton = page.locator('.kol-input-number__step-button-up');
 			await stepUpButton.click();
 			await page.waitForChanges();
 
@@ -338,7 +339,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Click the step up button
-			const stepUpButton = page.locator('[data-testid="kol-input-number-step-up"]');
+			const stepUpButton = page.locator('.kol-input-number__step-button-up');
 			await stepUpButton.click();
 			await page.waitForChanges();
 
@@ -379,7 +380,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			// Click the step up button
-			const stepUpButton = page.locator('[data-testid="kol-input-number-step-up"]');
+			const stepUpButton = page.locator('.kol-input-number__step-button-up');
 			await stepUpButton.click();
 			await page.waitForChanges();
 

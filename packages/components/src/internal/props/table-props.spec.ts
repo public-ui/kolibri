@@ -1,4 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals';
+
 import { fixedColsProp } from './fixed-cols';
 import { tableDataProp } from './table-data';
 import { tableHeadersProp } from './table-headers';
@@ -31,6 +32,12 @@ describe('tableDataProp', () => {
 describe('tableHeadersProp', () => {
 	it('normalizes an omitted direction to an empty list', () => {
 		expect(applied(tableHeadersProp, { horizontal: [[{ key: 'a', label: 'A' }]] })).toEqual({ horizontal: [[{ key: 'a', label: 'A' }]], vertical: [] });
+	});
+
+	it('ignores a direction that is no list of header rows', () => {
+		const callback = jest.fn();
+		tableHeadersProp.apply({ horizontal: [{ key: 'a', label: 'A' }] }, callback);
+		expect(callback).not.toHaveBeenCalled();
 	});
 
 	it('ignores headers with a non-numeric width', () => {

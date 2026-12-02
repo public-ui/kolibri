@@ -10,15 +10,15 @@ Laufzeit nicht oder rendert beim ersten Durchlauf falsch:
 
 1. **Deklaration** — `@Prop() public _myProp?: string;`
 2. **Watcher** — `@Watch('_myProp')`, der die Prop-Factory inline anwendet
-3. **Anwendung beim Laden** — dieselbe Anwendung in `componentWillLoad()`, **nach**
-   `this.initRenderProps(propsConfig)`
+3. **Anwendung beim Laden** — dieselbe Anwendung in `componentWillLoad()`
 
 ```typescript
-@Prop() public _myProp?: string;
+@Prop()
+public _myProp?: string;
 
 @Watch('_myProp')
 public watchMyProp(value?: string): void {
-	myProp.apply(value, (v) => this.setRenderProp('myProp', v));
+	this.applyProp(myProp, value);
 }
 ```
 
@@ -34,23 +34,27 @@ Controller-/Aspect-Klasse:
 
 ```typescript
 @Component({ tag: 'kol-my-component', styleUrls: { default: './style.scss' }, shadow: true })
-export class KolMyComponent extends BaseWebComponent<MyApi> implements MyProps, WebComponentInterface<MyApi> {
-	@Element() protected readonly host?: HTMLKolMyComponentElement;
+export class KolMyComponent extends BaseWebComponent<MyApi> implements WebComponentInterface<MyApi> {
+	@Element()
+	protected readonly host?: HTMLKolMyComponentElement;
 
 	// Optional: Behavior komponieren (nur für echt wiederverwendbare Logik)
 	private readonly tooltipBehavior = new TooltipBehavior(this.stateAccess);
 
-	@Prop() public _myProp?: string;
+	protected readonly propsConfig: PropsConfigShape = myPropsConfig;
 
-	@State() public myState = '';
+	@Prop()
+	public _myProp?: string;
+
+	@State()
+	public myState = '';
 
 	@Watch('_myProp')
 	public watchMyProp(value?: string): void {
-		myProp.apply(value, (v) => this.setRenderProp('myProp', v));
+		this.applyProp(myProp, value);
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(myPropsConfig);
 		this.watchMyProp(this._myProp);
 		this.tooltipBehavior.componentWillLoad({ label: this._label }); // nur mit Behavior
 	}
@@ -156,7 +160,7 @@ packages/components/src/
 │       ├── style.scss
 │       ├── snapshot.spec.tsx        <- Jest-Snapshots (ko-lokalisiert!)
 │       ├── __snapshots__/
-│       └── interaction.e2e.ts       <- Playwright, optional
+│       └── <component>.e2e.ts       <- Playwright, optional
 └── internal/
     ├── functional-components/
     │   └── <komponente>/

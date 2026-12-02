@@ -7,11 +7,10 @@ import { BadgeFC } from '../../internal/functional-components/badge/component';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
 import type { ResolvedButtonProps } from '../../internal/functional-components/button/resolve-props';
 import { resolveButtonProps } from '../../internal/functional-components/button/resolve-props';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
 import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../internal/props';
 import type {
-	BadgeProps,
 	FocusableElement,
 	InternalButtonProps,
 	KolFocusOptions,
@@ -21,7 +20,7 @@ import type {
 	Stringified,
 } from '../../schema';
 import { featureHint, objectObjectHandler, setEventTarget } from '../../schema';
-import { createUniqueId, nonce } from '../../utils/dev.utils';
+import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -40,12 +39,15 @@ featureHint(`[KolBadge] Optimierung des _color-Properties (rgba, rgb, hex usw.).
 	},
 	shadow: true,
 })
-export class KolBadge extends BaseWebComponent<BadgeApi> implements BadgeProps, FocusableElement, WebComponentInterface<BadgeApi> {
-	@Element() protected readonly host?: HTMLKolBadgeElement;
+export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableElement, WebComponentInterface<BadgeApi> {
+	@Element()
+	protected readonly host?: HTMLKolBadgeElement;
 
-	@State() public labelId: string = createUniqueId('badge-label');
+	@State()
+	public labelId: string = createUniqueId('badge-label');
 
-	@State() public ariaDescriptionId: string = nonce();
+	@State()
+	public ariaDescriptionId: string = createUniqueId('aria-description');
 
 	protected readonly ctaRef = createCtaRef<HTMLButtonElement>();
 
@@ -63,40 +65,46 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements BadgeProps, 
 	 */
 	private smartButtonProps?: ResolvedButtonProps;
 
+	protected readonly propsConfig: PropsConfigShape = badgePropsConfig;
+
 	/**
 	 * Defines the backgroundColor and foregroundColor.
 	 */
-	@Prop() public _color?: Stringified<PropColor> = '#000';
+	@Prop()
+	public _color?: Stringified<PropColor> = '#000';
 
 	@Watch('_color')
 	public watchColor(value?: Stringified<PropColor>): void {
-		colorProp.apply(value, (v) => this.setRenderProp('color', v));
+		this.applyProp(colorProp, value);
 	}
 
 	/**
 	 * Defines the icon classnames.
 	 */
-	@Prop() public _icons?: Stringified<KoliBriIconsProp> = undefined;
+	@Prop()
+	public _icons?: Stringified<KoliBriIconsProp> = undefined;
 
 	@Watch('_icons')
 	public watchIcons(value?: Stringified<KoliBriIconsProp>): void {
-		spanIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
+		this.applyProp(spanIconsProp, value);
 	}
 
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelWithExpertSlotPropType): void {
-		labelWithExpertSlotProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelWithExpertSlotProp, value);
 	}
 
 	/**
 	 * Allows to add a button with an arbitrary action within the element (_hide-label only).
 	 */
-	@Prop() public _smartButton?: Stringified<InternalButtonProps> = undefined;
+	@Prop()
+	public _smartButton?: Stringified<InternalButtonProps> = undefined;
 
 	@Watch('_smartButton')
 	public watchSmartButton(value?: Stringified<InternalButtonProps>): void {
@@ -108,12 +116,13 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements BadgeProps, 
 	 */
 	@Method()
 	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(badgePropsConfig);
 		// A badge without `_smartButton` renders no button at all, so the seeded default must not
 		// survive initialization — see `applySmartButton`.
 		this.unsetRenderProp('smartButton');
@@ -143,7 +152,7 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements BadgeProps, 
 			this.unsetRenderProp('smartButton');
 			this.smartButtonProps = undefined;
 			if (value !== undefined && value !== null) {
-				smartButtonProp.apply(value, (smartButton) => {
+				this.applyProp(smartButtonProp, value, (smartButton) => {
 					this.setRenderProp('smartButton', smartButton);
 					this.smartButtonProps = resolveButtonProps({ ...smartButton, _hideLabel: true, _ariaControls: this.labelId }, this.host);
 					this.tooltipBehavior.componentWillLoad({

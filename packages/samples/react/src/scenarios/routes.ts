@@ -2,7 +2,6 @@ import type { Routes } from '../shares/types';
 import { AccordionComponentContent } from './accordionComponentContent';
 import { ButtonShortkeyTable } from './button-shortkey-table';
 import { ChangeTabindex } from './change-tabindex';
-import { CustomTooltipCssProperties } from './custom-tooltip-css-properties';
 import { DateInForm } from './date-in-form';
 import { DisabledInteractiveElements } from './disabled-interactive-elements';
 import { FocusElements } from './focus-elements';
@@ -15,7 +14,6 @@ import { RHFBasic } from './react-hook-form/basic';
 import { RHFDisabled } from './react-hook-form/disabled';
 import { SameHeightOfAllFormElements } from './same-height-of-all-form-elements-with-label';
 import { SameHeightOfAllInteractiveElements } from './same-height-of-all-interactive-elements';
-import { Skeleton } from './skeleton';
 import { StaticForm } from './static-form';
 import { ToolbarItemOrder } from './toolbar-item-order';
 import { TooltipPositioning } from './tooltip-positioning';
@@ -25,7 +23,6 @@ export const SCENARIO_ROUTES: Routes = {
 	scenarios: {
 		'button-shortkey-table': ButtonShortkeyTable,
 		'change-tabindex': ChangeTabindex,
-		'custom-tooltip-css-properties': CustomTooltipCssProperties,
 		'date-in-form': DateInForm,
 		'disabled-interactive-scenario': DisabledInteractiveElements,
 		'focus-elements': FocusElements,
@@ -43,6 +40,5 @@ export const SCENARIO_ROUTES: Routes = {
 		'accordion-components': AccordionComponentContent,
 		'z-index': ZIndexScenario,
 		'performance-test': PerformanceTest,
-		skeleton: Skeleton,
 	},
 };

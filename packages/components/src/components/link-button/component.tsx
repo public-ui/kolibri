@@ -2,8 +2,6 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { LinkApi } from '../../internal/functional-components/link/api';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -19,9 +17,7 @@ import type {
 	HrefPropType,
 	IconsPropType,
 	InlinePropType,
-	KolFocusOptions,
 	LabelWithExpertSlotPropType,
-	LinkButtonProps,
 	LinkOnCallbacksPropType,
 	LinkTargetPropType,
 	ShortKeyPropType,
@@ -29,7 +25,7 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
-import { nonce } from '../../utils/dev.utils';
+import { createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { BaseLinkWebComponent } from '../link/base';
 
@@ -45,19 +41,24 @@ import { BaseLinkWebComponent } from '../link/base';
 	},
 	shadow: true,
 })
-export class KolLinkButton extends BaseLinkWebComponent implements ClickableElement, FocusableElement, LinkButtonProps, WebComponentInterface<LinkApi> {
-	@Element() protected readonly host?: HTMLKolLinkButtonElement;
+export class KolLinkButton extends BaseLinkWebComponent implements ClickableElement, FocusableElement {
+	@Element()
+	protected readonly host?: HTMLKolLinkButtonElement;
 
-	@State() public ariaCurrent: string = '';
+	@State()
+	public ariaCurrent: string = '';
 
-	@State() public ariaDescriptionId: string = nonce();
+	@State()
+	public ariaDescriptionId: string = createUniqueId('aria-description');
 
-	@State() public expertSlot: boolean = false;
+	@State()
+	public expertSlot: boolean = false;
 
 	/**
 	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
 	 */
-	@Prop() public _accessKey?: AccessKeyPropType = undefined;
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
 
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
@@ -65,19 +66,10 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	}
 
 	/**
-	 * Defines the value for the aria-current attribute.
-	 */
-	@Prop() public _ariaCurrentValue?: AriaCurrentValuePropType = undefined;
-
-	@Watch('_ariaCurrentValue')
-	public watchAriaCurrentValue(value?: AriaCurrentValuePropType): void {
-		this.applyAriaCurrentValue(value);
-	}
-
-	/**
 	 * Defines which elements are controlled by this component. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls)
 	 */
-	@Prop() public _ariaControls?: AriaControlsPropType = undefined;
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
 
 	@Watch('_ariaControls')
 	public watchAriaControls(value?: AriaControlsPropType): void {
@@ -85,9 +77,21 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	}
 
 	/**
+	 * Defines the value for the aria-current attribute.
+	 */
+	@Prop()
+	public _ariaCurrentValue?: AriaCurrentValuePropType = undefined;
+
+	@Watch('_ariaCurrentValue')
+	public watchAriaCurrentValue(value?: AriaCurrentValuePropType): void {
+		this.applyAriaCurrentValue(value);
+	}
+
+	/**
 	 * Defines the value for the aria-description attribute.
 	 */
-	@Prop() public _ariaDescription?: AriaDescriptionPropType = undefined;
+	@Prop()
+	public _ariaDescription?: AriaDescriptionPropType = undefined;
 
 	@Watch('_ariaDescription')
 	public watchAriaDescription(value?: AriaDescriptionPropType): void {
@@ -97,7 +101,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines the custom class attribute if _variant="custom" is set.
 	 */
-	@Prop() public _customClass?: CustomClassPropType = undefined;
+	@Prop()
+	public _customClass?: CustomClassPropType = undefined;
 
 	@Watch('_customClass')
 	public watchCustomClass(value?: CustomClassPropType): void {
@@ -107,7 +112,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Makes the element not focusable and ignore all events.
 	 */
-	@Prop() public _disabled?: DisabledPropType = false;
+	@Prop()
+	public _disabled?: DisabledPropType = false;
 
 	@Watch('_disabled')
 	public watchDisabled(value?: DisabledPropType): void {
@@ -117,7 +123,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Tells the browser that the link contains a file. Optionally sets the filename.
 	 */
-	@Prop() public _download?: DownloadPropType = undefined;
+	@Prop()
+	public _download?: DownloadPropType = undefined;
 
 	@Watch('_download')
 	public watchDownload(value?: DownloadPropType): void {
@@ -128,7 +135,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	 * Hides the caption by default and displays the caption text with a tooltip when the
 	 * interactive element is focused or the mouse is over it.
 	 */
-	@Prop() public _hideLabel?: HideLabelPropType = false;
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
 
 	@Watch('_hideLabel')
 	public watchHideLabel(value?: HideLabelPropType): void {
@@ -138,7 +146,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines the target URI of the link.
 	 */
-	@Prop() public _href!: HrefPropType;
+	@Prop()
+	public _href!: HrefPropType;
 
 	@Watch('_href')
 	public watchHref(value?: HrefPropType): void {
@@ -148,7 +157,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines the icon classnames.
 	 */
-	@Prop() public _icons?: IconsPropType = undefined;
+	@Prop()
+	public _icons?: IconsPropType = undefined;
 
 	@Watch('_icons')
 	public watchIcons(value?: IconsPropType): void {
@@ -158,7 +168,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines whether the component is displayed as a standalone block or inline without enforcing a minimum size of 44px.
 	 */
-	@Prop() public _inline?: InlinePropType = false;
+	@Prop()
+	public _inline?: InlinePropType = false;
 
 	@Watch('_inline')
 	public watchInline(value?: InlinePropType): void {
@@ -168,7 +179,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
 	 */
-	@Prop() public _label?: LabelWithExpertSlotPropType = undefined;
+	@Prop()
+	public _label?: LabelWithExpertSlotPropType = undefined;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelWithExpertSlotPropType): void {
@@ -178,7 +190,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines the callback functions for links.
 	 */
-	@Prop() public _on?: LinkOnCallbacksPropType = undefined;
+	@Prop()
+	public _on?: LinkOnCallbacksPropType = undefined;
 
 	@Watch('_on')
 	public watchOn(value?: LinkOnCallbacksPropType): void {
@@ -190,7 +203,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	 *
 	 * @deprecated We prefer the semantic role of the HTML element and do not allow for customization. We will remove this prop in the future.
 	 */
-	@Prop() public _role?: AlternativeButtonLinkRolePropType = undefined;
+	@Prop()
+	public _role?: AlternativeButtonLinkRolePropType = undefined;
 
 	@Watch('_role')
 	public watchRole(): void {
@@ -201,7 +215,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
 	 */
-	@Prop() public _shortKey?: ShortKeyPropType = undefined;
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
 
 	@Watch('_shortKey')
 	public watchShortKey(value?: ShortKeyPropType): void {
@@ -211,7 +226,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines where to open the link.
 	 */
-	@Prop() public _target?: LinkTargetPropType = undefined;
+	@Prop()
+	public _target?: LinkTargetPropType = undefined;
 
 	@Watch('_target')
 	public watchTarget(value?: LinkTargetPropType): void {
@@ -221,7 +237,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
 	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'right';
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'right';
 
 	@Watch('_tooltipAlign')
 	public watchTooltipAlign(value?: TooltipAlignPropType): void {
@@ -231,7 +248,8 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	/**
 	 * Defines which variant should be used for presentation.
 	 */
-	@Prop() public _variant?: VariantClassNamePropType = getFeatureFlag('buttonVariantDefault', this.host) ?? 'normal';
+	@Prop()
+	public _variant?: VariantClassNamePropType = getFeatureFlag('buttonVariantDefault', this.host) ?? 'normal';
 
 	@Watch('_variant')
 	public watchVariant(value?: VariantClassNamePropType): void {
@@ -243,23 +261,27 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	 */
 	@Method()
 	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
+	public focus(options?: FocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
 
 	/**
 	 * Clicks the primary interactive element inside this component.
 	 */
 	@Method()
 	@delegateClick('ctaRef')
-	public async click(): Promise<void> {}
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
 
 	public componentWillLoad(): void {
-		this.initLinkRenderProps();
+		this.unsetLinkTabIndex();
 
 		this.watchAccessKey(this._accessKey);
-		this.watchAriaCurrentValue(this._ariaCurrentValue);
 		this.watchAriaControls(this._ariaControls);
+		this.watchAriaCurrentValue(this._ariaCurrentValue);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);

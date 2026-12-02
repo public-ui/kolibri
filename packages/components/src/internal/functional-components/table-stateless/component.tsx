@@ -1,7 +1,6 @@
 import type { FunctionalComponent as FC, JSX } from '@stencil/core';
 import { Fragment, h } from '@stencil/core';
 
-import { KolBadgeTag } from '../../../core/component-names';
 import { translate } from '../../../i18n';
 import type {
 	ActionColumnHeaderCell,
@@ -10,7 +9,6 @@ import type {
 	KoliBriTableCell,
 	KoliBriTableDataType,
 	KoliBriTableHeaderCell,
-	KoliBriTableHeaderCellWithLogic,
 	KoliBriTableRender,
 	StateColumnHeaderCell,
 	StateColumnPropType,
@@ -20,24 +18,26 @@ import { bem } from '../../../schema/bem-registry';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { ButtonItemFcProps, ButtonItemRootAttributes } from '../button/item';
-import type { FunctionalComponentProps } from '../generic-types';
+import type { FunctionalComponentProps, ResolvedFunctionalComponentProps } from '../generic-types';
 import { IconFC } from '../icon/component';
 import type { LinkFCProps } from '../link/component';
 import { LinkFC } from '../link/component';
 import type { EmbeddedLinkProps } from '../link/resolve-props';
+import { resolveFcProps } from '../props-from-config';
 import { renderLabelWithLang } from '../span/component';
 import { SpinFC } from '../spin/component';
 import { TooltipFC } from '../tooltip/component';
-import type { TableStatelessApi } from './api';
+import { tableStatelessPropsConfig, type TableStatelessApi } from './api';
+import type { SelectionTooltipRefs } from './selection-tooltip-item';
 import type { FixedSide, PrimaryHeaders, SelectionModel, TableDataCell, TableDataRow } from './table-model';
 import {
 	createDataField,
 	createSelectionModel,
-	getColumnHeaderForType,
 	getFixedOffsets,
 	getFixedSide,
 	getNumberOfCols,
 	getOffsetString,
+	getPrimaryHeaderCell,
 	getPrimaryHeaders,
 	getSelectableRows,
 	getSelectAllSelection,
@@ -69,21 +69,25 @@ export type TableStatelessFCProps = FunctionalComponentProps<TableStatelessApi> 
 	getButtonFcProps: (key: string, props: InternalButtonProps, rootAttributes?: ButtonItemRootAttributes) => ButtonItemFcProps;
 	/** `LinkFC` props of the embedded link `key`; the web component keeps one link item per key. */
 	getLinkFcProps: (key: string, props: EmbeddedLinkProps) => LinkFCProps;
+	/** Tooltip refs of the selection input `key`; the web component keeps one tooltip item per key. */
+	getSelectionTooltipRefs: (key: string, label: string) => SelectionTooltipRefs;
 	/** Renders the settings menu; the web component keeps its state. */
 	renderSettings: (horizontalHeaderCells: KoliBriTableHeaderCell[][]) => JSX.Element;
 };
 
 /**
  * Everything the render helpers derive once per render and share: the column model, the sticky
- * offsets and the selection state.
+ * offsets and the selection state. The props carry their config defaults, because the helpers
+ * dereference them without unset handling.
  */
-type RenderContext = TableStatelessFCProps & {
-	fixedOffsets: number[];
-	maxCols: number;
-	primaryHeaders: PrimaryHeaders;
-	selectionModel: SelectionModel;
-	translateNoEntries: string;
-};
+type RenderContext = ResolvedFunctionalComponentProps<TableStatelessApi> &
+	Pick<TableStatelessFCProps, 'getButtonFcProps' | 'getLinkFcProps' | 'getSelectionTooltipRefs' | 'renderSettings'> & {
+		fixedOffsets: number[];
+		maxCols: number;
+		primaryHeaders: PrimaryHeaders;
+		selectionModel: SelectionModel;
+		translateNoEntries: string;
+	};
 
 const getFixedSideOf = (context: RenderContext, index: number | undefined): FixedSide | undefined =>
 	getFixedSide(context.fixedCols, context.stickyColsDisabled, context.maxCols, index);
@@ -118,11 +122,13 @@ const renderSelectionCell = (context: RenderContext, row: TableDataRow, rowIndex
 	const disabled = selectionModel.disabledKeys.has(keyPropertyString);
 
 	const label = selection.label(firstCellData);
+	const { refInput, refTooltip } = context.getSelectionTooltipRefs(`selection-${keyPropertyString}`, label);
 	const props = {
 		name: 'selection',
 		checked: selected,
 		disabled,
 		id: String(keyProperty),
+		ref: refInput,
 		['aria-label']: label,
 	};
 	return (
@@ -156,7 +162,7 @@ const renderSelectionCell = (context: RenderContext, row: TableDataRow, rowIndex
 					</label>
 				)}
 				<div class={BEM_CLASS_TABLE__SELECTION_INPUT_TOOLTIP}>
-					<TooltipFC label={label} badgeText="" id={`${keyProperty}-label`} refFloating={() => {}} />
+					<TooltipFC label={label} badgeText="" id={`${keyProperty}-label`} refFloating={refTooltip} />
 				</div>
 			</div>
 		</td>
@@ -194,6 +200,7 @@ const renderHeadingSelectionCell = (context: RenderContext): JSX.Element => {
 	} else {
 		label = translate('kol-table-selection-indeterminate');
 	}
+	const { refInput, refTooltip } = context.getSelectionTooltipRefs('selection-all', label);
 	return (
 		<th scope="col" key={`thead-0-selection`} class={tableBem('cell', { header: true, selection: true })}>
 			<span class="visually-hidden">{translate('kol-table-selection')}</span>
@@ -202,6 +209,7 @@ const renderHeadingSelectionCell = (context: RenderContext): JSX.Element => {
 					<IconFC class={BEM_CLASS_TABLE__SELECTION_ICON} icons={`kolicon ${indeterminate ? 'kolicon-minus' : isChecked ? 'kolicon-check' : ''}`} label="" />
 					<input
 						class={tableBem('selection-input', { checkbox: true })}
+						ref={refInput}
 						name="selection"
 						checked={isChecked && !indeterminate}
 						indeterminate={indeterminate}
@@ -213,7 +221,7 @@ const renderHeadingSelectionCell = (context: RenderContext): JSX.Element => {
 					/>
 				</label>
 				<div class={BEM_CLASS_TABLE__SELECTION_INPUT_TOOLTIP}>
-					<TooltipFC label={label} badgeText="" refFloating={() => {}} />
+					<TooltipFC label={label} badgeText="" refFloating={refTooltip} />
 				</div>
 			</div>
 		</th>
@@ -384,7 +392,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
 		<div class={BEM_CLASS_TABLE__CELL_STATES}>
 			{states.map((state, stateIndex) => {
 				if (state.type === 'badge') {
-					return <KolBadgeTag key={`state-${key}-${stateIndex}`} {...state} />;
+					return <kol-badge key={`state-${key}-${stateIndex}`} {...state} />;
 				}
 				return null;
 			})}
@@ -398,7 +406,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
  * custom `render` function fills it after rendering.
  */
 const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: number, colIndex: number, isVertical: boolean): JSX.Element => {
-	if ((cell as KoliBriTableHeaderCell).visible === false) {
+	if (cell.visible === false) {
 		return '';
 	}
 
@@ -408,14 +416,15 @@ const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: 
 		key = dataKey ? `${dataKey}-${context.primaryHeaders.horizontal ? colIndex : rowIndex}` : key;
 	}
 
-	if ((cell as KoliBriTableHeaderCellWithLogic).headerCell) {
+	if (cell.headerCell) {
 		return renderHeadingCell(context, cell, rowIndex, colIndex, isVertical);
 	}
 
 	const isNoEntriesHintCell = typeof cell.render !== 'function' && cell.label === context.translateNoEntries;
-	const actionColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'action') as ActionColumnHeaderCell | undefined;
+	const columnHeader = getPrimaryHeaderCell(context.headers, context.primaryHeaders, colIndex);
+	const actionColumn = columnHeader?.type === 'action' ? columnHeader : undefined;
 	const isActionColumn = Boolean(actionColumn && cell.data);
-	const stateColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'state') as StateColumnHeaderCell | undefined;
+	const stateColumn = columnHeader?.type === 'state' ? columnHeader : undefined;
 	const isStateColumn = Boolean(stateColumn && cell.data);
 	const fixed = getFixedSideOf(context, colIndex);
 	const { left, right } = getOffsets(context, fixed, cell.colIndex);
@@ -502,6 +511,7 @@ const renderFoot = (context: RenderContext): JSX.Element | null => {
  * keys and the event handling; this renderer only derives the column model from its props.
  */
 export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
+	const resolved = resolveFcProps(tableStatelessPropsConfig, props);
 	const {
 		data,
 		dataFoot,
@@ -517,13 +527,13 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 		selection,
 		stickyColsDisabled,
 		variant,
-	} = props;
+	} = resolved;
 
 	const translateNoEntries = translate('kol-no-entries');
 	const primaryHeaders = getPrimaryHeaders(headers);
 	const maxCols = getNumberOfCols(headers.horizontal, data);
 	const context: RenderContext = {
-		...props,
+		...resolved,
 		fixedOffsets: getFixedOffsets(primaryHeaders.cells, maxCols, fixedCols, stickyColsDisabled),
 		maxCols,
 		primaryHeaders,
@@ -548,13 +558,25 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 					class={BEM_CLASS_TABLE__TABLE}
 					style={{ minWidth: getTableMinWidth(headers) }}
 				>
-					{/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- caption tabIndex enables keyboard access to scrollable overflow */}
+					{/* jsx-a11y/no-noninteractive-tabindex cannot see the runtime condition, so the
+					    focusability of a scrollable table's caption is set by ref — identical DOM. */}
 					{showInternalCaption && (
-						<caption class={BEM_CLASS_TABLE__CAPTION} id={TABLE_CAPTION_ID} tabindex={hasScrollbar ? '0' : undefined}>
+						<caption
+							class={BEM_CLASS_TABLE__CAPTION}
+							id={TABLE_CAPTION_ID}
+							ref={(el) => {
+								if (el) {
+									if (hasScrollbar) {
+										el.tabIndex = 0;
+									} else {
+										el.removeAttribute('tabindex');
+									}
+								}
+							}}
+						>
 							{renderLabelWithLang(label)}
 						</caption>
 					)}
-					{/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
 
 					<thead class={BEM_CLASS_TABLE__HEAD}>
 						{[

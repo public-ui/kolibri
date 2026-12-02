@@ -1,18 +1,19 @@
 import type { JSX } from '@stencil/core';
-import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stencil/core';
+import { Component, Element, h, Host, Listen, Method, Prop, transformTag, Watch } from '@stencil/core';
 
 import { KolTreeItemTag, KolTreeTag } from '../../core/component-names';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { TreeApi } from '../../internal/functional-components/tree/api';
 import { treePropsConfig } from '../../internal/functional-components/tree/api';
 import { TreeFC } from '../../internal/functional-components/tree/component';
+import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
 import { labelProp } from '../../internal/props';
-import type { FocusableElement, KolFocusOptions, LabelPropType, TreeProps } from '../../schema';
+import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
 import { delegateFocus } from '../../utils/element-focus';
-import { registerOpenItemsCache, unregisterOpenItemsCache } from './open-items-cache';
 
-const isTreeItem = (element?: Element | null): element is HTMLKolTreeItemElement => element?.tagName === KolTreeItemTag.toUpperCase();
+const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemElement =>
+	(element as Element | null | undefined)?.tagName === transformTag(KolTreeItemTag).toUpperCase();
 
 /**
  * @slot - Children as TreeItem Components
@@ -24,8 +25,9 @@ const isTreeItem = (element?: Element | null): element is HTMLKolTreeItemElement
 	},
 	shadow: true,
 })
-export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, TreeProps, WebComponentInterface<TreeApi> {
-	@Element() protected readonly host?: HTMLKolTreeElement;
+export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, WebComponentInterface<TreeApi> {
+	@Element()
+	protected readonly host?: HTMLKolTreeElement;
 
 	private observer?: MutationObserver;
 
@@ -37,14 +39,17 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	private rafHandle?: number;
 
+	protected readonly propsConfig: PropsConfigShape = treePropsConfig;
+
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() public _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
 	}
 
 	/**
@@ -67,7 +72,6 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(treePropsConfig);
 		this.watchLabel(this._label);
 
 		this.handleTreeChange();
@@ -87,8 +91,17 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	@Listen('keydown')
 	public async handleKeyDown(event: KeyboardEvent): Promise<void> {
+		if (event.key === 'Tab' && event.shiftKey && event.target !== this.host) {
+			/* The host precedes the items in the tab order. Shift+Tab from an item skips it, otherwise
+			   the focus delegation of `handleFocusIn` would send the focus straight back into the tree.
+			   `handleFocusOut` restores the tab stop once the focus has left the tree. */
+			this.host?.setAttribute('tabindex', '-1');
+			return;
+		}
+
+		/* Read from the event path: inside the shadow root of an application, `document.activeElement` is that application's host. */
+		const currentTreeItem = event.composedPath().find(isTreeItem);
 		const openItems = await this.getOpenTreeItemElements();
-		const currentTreeItem: HTMLKolTreeItemElement | undefined | null = document.activeElement?.closest(KolTreeItemTag);
 		const hasModifierKeyPressed = event.metaKey || event.altKey || event.ctrlKey || event.shiftKey;
 
 		if (!openItems || !currentTreeItem) {
@@ -166,7 +179,7 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 				break;
 			}
 			case '*': {
-				const siblings = currentTreeItem.parentElement?.querySelectorAll(KolTreeItemTag);
+				const siblings = currentTreeItem.parentElement?.querySelectorAll<HTMLKolTreeItemElement>(transformTag(KolTreeItemTag));
 				siblings?.forEach((element) => {
 					void element.expand();
 				});
@@ -177,8 +190,8 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	@Listen('focusin')
 	public handleFocusIn(event: FocusEvent): void {
-		// Only delegate if no tree item is already focused
-		if (event.target === this.host && !document.activeElement?.closest(KolTreeItemTag)) {
+		// Only delegate when the host itself receives the focus from outside the tree. Focus coming back from a tree item stays on the host.
+		if (event.target === this.host && !this.isWithinTree(event.relatedTarget)) {
 			// Defer to next frame to ensure tree is fully ready
 			requestAnimationFrame(() => {
 				void this.focus();
@@ -188,10 +201,17 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	@Listen('focusout')
 	public handleFocusOut(event: FocusEvent): void {
-		if (event.relatedTarget && !(event.relatedTarget as Element).closest(KolTreeTag)) {
+		if (!this.isWithinTree(event.relatedTarget)) {
+			this.host?.setAttribute('tabindex', '0');
+		}
+		if (event.relatedTarget && !(event.relatedTarget as Element).closest(transformTag(KolTreeTag))) {
 			/* Tree lost focus */
 			this.ensureActiveItemVisibility();
 		}
+	}
+
+	private isWithinTree(node: EventTarget | null): boolean {
+		return node instanceof Node && node !== this.host && (this.host?.contains(node) ?? false);
 	}
 
 	/** Called by a tree item of this tree whenever it expands or collapses. */
@@ -241,7 +261,7 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 	 */
 	private getTreeItemElements(): HTMLKolTreeItemElement[] {
 		return this.getTopLevelTreeItems().reduce((accumulator: HTMLKolTreeItemElement[], currentValue: HTMLKolTreeItemElement) => {
-			const children = currentValue.querySelectorAll(KolTreeItemTag);
+			const children = currentValue.querySelectorAll<HTMLKolTreeItemElement>(transformTag(KolTreeItemTag));
 
 			return [...accumulator, currentValue, ...children];
 		}, []);
@@ -284,7 +304,7 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 				if (rootNode._active) {
 					return rootNode;
 				}
-				const childMatch = rootNode.querySelector<HTMLKolTreeItemElement>(`${KolTreeItemTag}[_active="true"]`);
+				const childMatch = rootNode.querySelector<HTMLKolTreeItemElement>(`${transformTag(KolTreeItemTag)}[_active="true"]`);
 				if (childMatch?._active) {
 					return childMatch;
 				}
@@ -306,7 +326,9 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	public render(): JSX.Element {
 		return (
-			<Host>
+			// The host is the tab stop of the tree and hands the focus on to the active item (`handleFocusIn`):
+			// documented exception to the bare `<Host>`.
+			<Host tabindex="0">
 				<TreeFC handleSlotchange={this.handleSlotchange} label={this.getRenderProp('label')} />
 			</Host>
 		);

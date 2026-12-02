@@ -3,12 +3,12 @@ import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
 import { translate } from '../../i18n';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { KolibriApi } from '../../internal/functional-components/kolibri/api';
 import { kolibriPropsConfig } from '../../internal/functional-components/kolibri/api';
 import { KolibriFC } from '../../internal/functional-components/kolibri/component';
 import { kolibriColorProp, labeledProp } from '../../internal/props';
-import type { KolibriProps, LabeledPropType, PropColor, Stringified } from '../../schema';
+import type { LabeledPropType, PropColor, Stringified } from '../../schema';
 
 @Component({
 	tag: 'kol-kolibri',
@@ -17,31 +17,34 @@ import type { KolibriProps, LabeledPropType, PropColor, Stringified } from '../.
 	},
 	shadow: true,
 })
-export class KolKolibri extends BaseWebComponent<KolibriApi> implements KolibriProps, WebComponentInterface<KolibriApi> {
+export class KolKolibri extends BaseWebComponent<KolibriApi> implements WebComponentInterface<KolibriApi> {
 	private readonly translateKolibriLogo = translate('kol-kolibri-logo');
+
+	protected readonly propsConfig: PropsConfigShape = kolibriPropsConfig;
 
 	/**
 	 * Defines the color of the logo and label.
 	 */
-	@Prop() public _color?: Stringified<PropColor> = '#003c78';
+	@Prop()
+	public _color?: Stringified<PropColor> = '#003c78';
 
 	@Watch('_color')
 	public watchColor(value?: Stringified<PropColor>): void {
-		kolibriColorProp.apply(value, (v) => this.setRenderProp('color', v));
+		this.applyProp(kolibriColorProp, value);
 	}
 
 	/**
 	 * Defines whether the component has a label.
 	 */
-	@Prop() public _labeled?: LabeledPropType = true;
+	@Prop()
+	public _labeled?: LabeledPropType = true;
 
 	@Watch('_labeled')
 	public watchLabeled(value?: LabeledPropType): void {
-		labeledProp.apply(value, (v) => this.setRenderProp('labeled', v));
+		this.applyProp(labeledProp, value);
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(kolibriPropsConfig);
 		this.watchColor(this._color);
 		this.watchLabeled(this._labeled);
 	}

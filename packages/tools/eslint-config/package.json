@@ -1,12 +1,37 @@
 {
 	"name": "@public-ui/eslint-config",
-	"version": "4.3.0-rc.1",
+	"version": "5.0.0-beta.4",
+	"license": "EUPL-1.2",
+	"homepage": "https://public-ui.github.io",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/public-ui/kolibri",
+		"directory": "packages/tools/eslint-config"
+	},
+	"bugs": {
+		"url": "https://github.com/public-ui/kolibri/issues",
+		"email": "kolibri@itzbund.de"
+	},
+	"author": {
+		"name": "Informationstechnikzentrum Bund",
+		"email": "kolibri@itzbund.de"
+	},
 	"description": "Shared ESLint flat config presets and custom rules for the KoliBri monorepo.",
-	"private": true,
+	"keywords": [
+		"eslint",
+		"eslint-config",
+		"kolibri",
+		"stencil",
+		"web-components"
+	],
 	"type": "module",
 	"exports": {
 		".": "./index.js"
 	},
+	"files": [
+		"index.js",
+		"rules"
+	],
 	"scripts": {
 		"format": "prettier --check ."
 	},
@@ -15,7 +40,7 @@
 		"@stencil-community/eslint-plugin": "0.10.0",
 		"@typescript-eslint/eslint-plugin": "8.58.2",
 		"@typescript-eslint/parser": "8.58.2",
-		"eslint-plugin-boundaries": "7.2.0",
+		"eslint-plugin-boundaries": "7.4.2",
 		"eslint-plugin-json": "5.0.0",
 		"eslint-plugin-jsx-a11y": "6.10.2",
 		"eslint-plugin-react": "7.37.5",

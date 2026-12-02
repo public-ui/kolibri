@@ -1,13 +1,12 @@
-/* eslint-disable no-console */
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
 import { translate } from '../../i18n';
 import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { PaginationFC } from '../../internal/functional-components/pagination/component';
 import type { PaginationInput, PaginationItem } from '../../internal/functional-components/pagination/item';
 import { createPaginationItem } from '../../internal/functional-components/pagination/item';
 import type { TableStatefulApi } from '../../internal/functional-components/table-stateful/api';
+import { TableStatefulFC } from '../../internal/functional-components/table-stateful/component';
 import type { SortData } from '../../internal/functional-components/table-stateful/model';
 import {
 	buildHeaderCells,
@@ -17,11 +16,14 @@ import {
 	hasHeadersInBothDirections,
 	headerKeysChanged,
 	initializeSortFromHeaders,
+	redeclaresActiveSort,
 	selectDisplayedData,
 	sortRows,
 } from '../../internal/functional-components/table-stateful/model';
+import type { TablePagination } from '../../internal/props';
 import {
 	allowMultiSortProp,
+	isTablePaginationShown,
 	paginationPositionProp,
 	tableDataFootProp,
 	tableDataProp,
@@ -29,8 +31,6 @@ import {
 	tableStatefulCallbacksProp,
 	tableStatefulHeadersProp,
 } from '../../internal/props';
-import type { TablePagination } from '../../internal/props/table-pagination';
-import { isTablePaginationShown } from '../../internal/props/table-pagination';
 import type {
 	AllowMultiSortPropType,
 	ChangeHeaderCellsEventPayload,
@@ -50,7 +50,7 @@ import type {
 	Stringified,
 	TableDataFootPropType,
 	TableDataPropType,
-	TableHeaderCells,
+	TableHeadersPropType,
 	TableLoadingPropType,
 	TableSelectionPropType,
 	TableStatefulCallbacksPropType,
@@ -59,7 +59,6 @@ import type {
 import { devHint, trimLabel } from '../../schema';
 import { Callback } from '../../schema/enums';
 import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props/aria-labelledby';
-import { attachInternals, type HostInternals } from '../../utils/aria-labelledby';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 import { BaseTableStatelessWebComponent } from '../table-stateless/base';
 
@@ -84,7 +83,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	 * The header cells adjusted in the settings menu (visibility, width, order). They are reapplied on
 	 * every render, so sorting, paging, selecting or new data keep the adjustments.
 	 */
-	@State() private adjustedHeaderCells?: TableHeaderCells;
+	@State() private adjustedHeaderCells?: KoliBriTableHeaders;
 
 	/** The pagination settings; page and page size follow the pagination. */
 	@State() private pagination: TablePagination = { _page: 1, _pageSize: 10, _max: 0 };
@@ -101,8 +100,6 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	@State() public sortedData: KoliBriTableDataType[] = [];
 
 	@State() public stickyColsDisabled: boolean = false;
-
-	private internals?: HostInternals;
 
 	/** All rows of `_data`; the displayed page is sliced from the sorted rows. */
 	private data: KoliBriTableDataType[] = [];
@@ -174,10 +171,23 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	};
 
 	/**
+	 * Defines whether to allow multi sort.
+	 */
+	@Prop() public _allowMultiSort?: AllowMultiSortPropType = undefined;
+
+	@Watch('_allowMultiSort')
+	public watchAllowMultiSort(value?: AllowMultiSortPropType): void {
+		this.applyProp(allowMultiSortProp, value, (v) => {
+			this.allowMultiSort = v;
+		});
+	}
+
+	/**
 	 * References an external element by ID that serves as the accessible label for this table.
-	 * Uses ElementInternals.ariaLabelledByElements to cross the Shadow DOM boundary.
-	 * Supported by desktop screen readers (NVDA, JAWS with Chrome/Firefox).
-	 * Not yet supported by mobile screen readers (TalkBack, VoiceOver iOS) — use `_label` instead.
+	 * The component resolves the IDs and sets them as element references (`ariaLabelledByElements`)
+	 * on the native `<table>` inside the shadow root, because IDREF attributes cannot cross that
+	 * boundary. Desktop screen readers (NVDA, JAWS with Chrome/Firefox) follow the references;
+	 * VoiceOver and TalkBack do not — use `_label` instead.
 	 */
 	@Prop() public _ariaLabelledby?: AriaLabelledbyPropType = undefined;
 
@@ -187,25 +197,13 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	}
 
 	/**
-	 * Defines whether to allow multi sort.
-	 */
-	@Prop() public _allowMultiSort?: AllowMultiSortPropType = undefined;
-
-	@Watch('_allowMultiSort')
-	public watchAllowMultiSort(value?: AllowMultiSortPropType): void {
-		allowMultiSortProp.apply(value, (v) => {
-			this.allowMultiSort = v;
-		});
-	}
-
-	/**
 	 * Defines the primary table data.
 	 */
 	@Prop() public _data!: TableDataPropType;
 
 	@Watch('_data')
 	public watchData(value?: TableDataPropType): void {
-		tableDataProp.apply(value, (rows) => {
+		this.applyProp(tableDataProp, value, (rows) => {
 			this.data = rows;
 			setTimeout(this.updateSortedData);
 		});
@@ -218,7 +216,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 
 	@Watch('_dataFoot')
 	public watchDataFoot(value?: TableDataFootPropType): void {
-		tableDataFootProp.apply(value, (rows) => {
+		this.applyProp(tableDataFootProp, value, (rows) => {
 			this.setRenderProp('dataFoot', rows);
 			setTimeout(this.updateSortedData);
 		});
@@ -235,19 +233,34 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	}
 
 	/**
+	 * Enables the settings menu if true (default: false).
+	 */
+	@Prop() public _hasSettingsMenu?: HasSettingsMenuPropType = undefined;
+
+	@Watch('_hasSettingsMenu')
+	public watchHasSettingsMenu(value?: HasSettingsMenuPropType): void {
+		this.applyHasSettingsMenu(value);
+	}
+
+	/**
 	 * Defines the horizontal and vertical table headers.
 	 */
-	@Prop() public _headers!: Stringified<KoliBriTableHeaders>;
+	@Prop() public _headers!: TableHeadersPropType;
 
 	@Watch('_headers')
-	public watchHeaders(value?: Stringified<KoliBriTableHeaders>): void {
-		tableStatefulHeadersProp.apply(value, (headers) => {
-			// Adjusted header cells fit only the same columns. A new object with the same keys (common with
-			// inline headers in React) keeps them.
-			if (headerKeysChanged(this.headers, headers)) {
+	public watchHeaders(value?: TableHeadersPropType): void {
+		this.applyProp(tableStatefulHeadersProp, value, (headers) => {
+			// Adjusted header cells and the current sort fit only the same columns. A new object with the same
+			// keys (common with inline headers in React) keeps both; resetSort() re-reads the declared sort.
+			// The first headers always apply: keyless header cells would be read as unchanged by their keys.
+			const firstHeaders = !this.headers.horizontal?.length && !this.headers.vertical?.length;
+			if (firstHeaders || headerKeysChanged(this.headers, headers)) {
 				this.adjustedHeaderCells = undefined;
-			}
-			if (this.initializeSort(headers)) {
+				this.initializeSort(headers);
+				setTimeout(() => this.updateSortedData());
+			} else if (redeclaresActiveSort(headers, this.sortData)) {
+				/* A non-structural re-set that re-declares the direction of the active sort replaces it. */
+				this.initializeSort(headers);
 				setTimeout(() => this.updateSortedData());
 			}
 			if (hasHeadersInBothDirections(headers)) {
@@ -281,6 +294,18 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	}
 
 	/**
+	 * Defines the callback functions for table events.
+	 */
+	@Prop() public _on?: TableStatefulCallbacksPropType = undefined;
+
+	@Watch('_on')
+	public watchOn(value?: TableStatefulCallbacksPropType): void {
+		this.applyProp(tableStatefulCallbacksProp, value, (v) => {
+			this.statefulOn = v;
+		});
+	}
+
+	/**
 	 * Defines whether to show the data distributed over multiple pages.
 	 */
 	@Prop() public _pagination?: boolean | Stringified<KoliBriTablePaginationProps> = undefined;
@@ -288,7 +313,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	@Watch('_pagination')
 	public watchPagination(value?: boolean | Stringified<KoliBriTablePaginationProps>): void {
 		this.showPagination = isTablePaginationShown(value);
-		tablePaginationProp.apply(value, (v) => {
+		this.applyProp(tablePaginationProp, value, (v) => {
 			this.pagination = v;
 		});
 	}
@@ -300,7 +325,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 
 	@Watch('_paginationPosition')
 	public watchPaginationPosition(value?: PaginationPositionPropType): void {
-		paginationPositionProp.apply(value, (v) => {
+		this.applyProp(paginationPositionProp, value, (v) => {
 			this.paginationPosition = v;
 		});
 	}
@@ -313,28 +338,6 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	@Watch('_selection')
 	public watchSelection(value?: TableSelectionPropType): void {
 		this.applySelection(value);
-	}
-
-	/**
-	 * Defines the callback functions for table events.
-	 */
-	@Prop() public _on?: TableStatefulCallbacksPropType = undefined;
-
-	@Watch('_on')
-	public watchOn(value?: TableStatefulCallbacksPropType): void {
-		tableStatefulCallbacksProp.apply(value, (v) => {
-			this.statefulOn = v;
-		});
-	}
-
-	/**
-	 * Enables the settings menu if true (default: false).
-	 */
-	@Prop() public _hasSettingsMenu?: HasSettingsMenuPropType = undefined;
-
-	@Watch('_hasSettingsMenu')
-	public watchHasSettingsMenu(value?: HasSettingsMenuPropType): void {
-		this.applyHasSettingsMenu(value);
 	}
 
 	/**
@@ -351,33 +354,30 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	 * Returns the selected rows.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async getSelection(): Promise<KoliBriTableDataType[] | null> {
-		return this.getSelectedData((this.getRenderProp('selection') || undefined)?.selectedKeys || []);
+	public getSelection(): Promise<KoliBriTableDataType[] | null> {
+		return Promise.resolve(this.getSelectedData((this.getRenderProp('selection') || undefined)?.selectedKeys || []));
 	}
 
 	/**
 	 * Resets the sort state to the default values defined in the `_headers` prop.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async resetSort(): Promise<void> {
+	public resetSort(): Promise<void> {
 		this.initializeSort(this.headers);
 		this.updateSortedData();
+		return Promise.resolve();
 	}
 
 	public componentWillLoad(): void {
-		this.initTableRenderProps();
 		this.applyOn(this.statelessOn);
-		this.internals = attachInternals(this.host);
-		// Early resolution: if the external element is already in the DOM, the first render already uses
-		// it, so the AT sees the correct name from the start.
-		this.resolveExternalLabel(this._ariaLabelledby);
-
+		// The watchers apply the props. If the external label element is already in the DOM, the first
+		// render already resolves it and the assistive technology reads the correct name from the start.
 		this.watchAllowMultiSort(this._allowMultiSort);
+		this.watchAriaLabelledby(this._ariaLabelledby);
 		this.watchData(this._data);
 		this.watchDataFoot(this._dataFoot);
 		this.watchFixedCols(this._fixedCols);
+		this.watchHasSettingsMenu(this._hasSettingsMenu);
 		this.watchHeaders(this._headers);
 		this.watchLabel(this._label);
 		this.watchLoading(this._loading);
@@ -385,7 +385,6 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		this.watchPagination(this._pagination);
 		this.watchPaginationPosition(this._paginationPosition);
 		this.watchSelection(this._selection);
-		this.watchHasSettingsMenu(this._hasSettingsMenu);
 		this.watchVariant(this._variant);
 	}
 
@@ -439,13 +438,12 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		this.moveCheckboxFocus(event);
 	}
 
-	private initializeSort(headers: KoliBriTableHeaders): boolean {
-		const { sortData, hasSortedCells, missingKey } = initializeSortFromHeaders(headers, this.allowMultiSort);
+	private initializeSort(headers: KoliBriTableHeaders): void {
+		const { sortData, missingKey } = initializeSortFromHeaders(headers, this.allowMultiSort);
 		if (missingKey) {
 			devHint(`[KolTableStateful] A sortable column requires the 'key' property.`);
 		}
 		this.sortData = sortData;
-		return hasSortedCells;
 	}
 
 	private readonly updateSortedData = (): void => {
@@ -457,7 +455,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		this.emitSortChange(sortChangePayload);
 	};
 
-	private buildHeaderCells(): TableHeaderCells {
+	private buildHeaderCells(): KoliBriTableHeaders {
 		return buildHeaderCells(this.headers, this.adjustedHeaderCells, this.sortData, this.disableSort, this.allowMultiSort);
 	}
 
@@ -545,30 +543,27 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 	}
 
 	private resolveExternalLabel(value?: AriaLabelledbyPropType): void {
-		this.externalLabelElements = validateAriaLabelledby(this, this.host, this.internals, value);
+		this.externalLabelElements = validateAriaLabelledby(this, this.host, value);
 		this.syncTableLabel(this.externalLabelElements);
 	}
 
-	private renderPagination(position: PaginationPosition): JSX.Element {
-		const item = this.paginationItems[position];
+	private renderTableStatefulFC(): JSX.Element {
 		return (
-			item && (
-				<div class={`kol-table-stateful__pagination kol-table-stateful__pagination--${this.paginationPosition}`}>
-					<div class="kol-table-stateful__pagination-wrapper">
-						<PaginationFC {...item.getFcProps()} />
-					</div>
-				</div>
-			)
+			<TableStatefulFC
+				paginationTop={this.paginationItems.top?.getFcProps()}
+				paginationBottom={this.paginationItems.bottom?.getFcProps()}
+				paginationPosition={this.paginationPosition}
+			>
+				{this.renderTableStatelessFC()}
+			</TableStatefulFC>
 		);
 	}
 
 	public render(): JSX.Element {
 		return (
-			<Host class="kol-table-stateful">
-				{this.renderPagination('top')}
-				{this.renderTableStatelessFC()}
-				{this.renderPagination('bottom')}
-			</Host>
+			// The host keeps the class `kol-table-stateful`, which consumers of the element can select —
+			// documented exception to the no-Host-class convention, same as kol-select.
+			<Host class="kol-table-stateful">{this.renderTableStatefulFC()}</Host>
 		);
 	}
 }
