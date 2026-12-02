@@ -2,10 +2,10 @@
 	"schema": 1,
 	"state": "failure",
 	"description": "29 of 35 visual changes rejected",
-	"computedAt": "2026-12-01T14:26:56.507Z",
+	"computedAt": "2026-12-02T11:46:50.630Z",
 	"pr": 11316,
-	"head": "4114d5a2c25aacbfc98ca8f1df723e57c7ff6173",
-	"digest": "sha256:d22003b264f461a723e6ea035ae501babca91fe1044efd7e779df6d5a1efdd1c",
+	"head": "80380a627b4a0e2d23697b6d2c5530b6fe28428f",
+	"digest": "sha256:bb4c37dcf59a54e4a9677b5ba80567c613f166ac39778440619c6f426a2dea7d",
 	"counts": {
 		"changes": 35,
 		"open": 6,
