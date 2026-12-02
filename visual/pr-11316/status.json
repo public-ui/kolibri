@@ -1,16 +1,16 @@
 {
 	"schema": 1,
 	"state": "failure",
-	"description": "29 of 35 visual changes rejected",
-	"computedAt": "2026-12-02T12:46:12.108Z",
+	"description": "11 of 13 visual changes rejected",
+	"computedAt": "2026-12-02T13:15:28.103Z",
 	"pr": 11316,
-	"head": "eb62a1da815338ee143e7907e88a25984e421de8",
-	"digest": "sha256:bb4c37dcf59a54e4a9677b5ba80567c613f166ac39778440619c6f426a2dea7d",
+	"head": "f26deaf5ab0992878f40c88da75d37020ebc78de",
+	"digest": "sha256:1f9a94c79943cfd96c5c73f329e6da4945c66fc4f4f7075ec1fc6b8f86cad2a0",
 	"counts": {
-		"changes": 35,
-		"open": 6,
+		"changes": 13,
+		"open": 2,
 		"approved": 0,
-		"rejected": 29,
+		"rejected": 11,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -18,104 +18,13 @@
 		"laske185"
 	],
 	"items": {
-		"test-tag-name-transformer/scenarios-focus-elements-component-tabs": {
-			"state": "rejected",
-			"notes": [
-				{
-					"by": "laske185",
-					"text": "Nicht mehr die komplette Breite."
-				}
-			],
-			"by": "laske185"
-		},
-		"test-tag-name-transformer/scenarios-label-lang--label-lang-tabs": {
-			"state": "rejected",
-			"notes": [
-				{
-					"by": "laske185",
-					"text": "Da ist jetzt mehr Freiraum."
-				}
-			],
-			"by": "laske185"
-		},
-		"test-tag-name-transformer/tabs-basic--icons": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"test-tag-name-transformer/tabs-basic--regular": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
 		"test-tag-name-transformer/tabs-create-button--create-button": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"test-tag-name-transformer/tabs-icons-only--icons-only": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-bwst/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": [
-				{
-					"by": "laske185",
-					"text": "Die Linien sind nicht mehr durchgezogen am Tabrand"
-				}
-			]
-		},
-		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
 			"state": "open",
 			"notes": []
-		},
-		"theme-bwst/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/scenarios-focus-elements-component-tabs": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-default/scenarios-label-lang--label-lang-tabs": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-default/tabs-basic--icons": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-default/tabs-basic--regular": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
 		},
 		"theme-default/tabs-create-button--create-button": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-default/tabs-icons-only--icons-only": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"theme-desy/table-sticky-header--sticky-header": {
 			"state": "rejected",
@@ -137,42 +46,7 @@
 			],
 			"by": "laske185"
 		},
-		"theme-kern/scenarios-focus-elements-component-tabs": {
-			"state": "rejected",
-			"notes": [
-				{
-					"by": "laske185",
-					"text": "Unterstreichung fehlt."
-				}
-			],
-			"by": "laske185"
-		},
-		"theme-kern/scenarios-label-lang--label-lang-tabs": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
 		"theme-kern/table-sticky-header--sticky-header": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-kern/tabs-basic--icons": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-kern/tabs-basic--regular": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-kern/tabs-create-button--create-button": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"theme-kern/tabs-icons-only--icons-only": {
 			"state": "rejected",
 			"notes": [],
 			"by": "laske185"
