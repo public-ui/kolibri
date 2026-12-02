@@ -618,6 +618,32 @@ test.describe(COMPONENT_NAME, () => {
 			});
 		}
 
+		test('hides the clear button while the picker is open and removes the selection with the delete key', async ({ page }) => {
+			const component = page.locator(COMPONENT_NAME);
+			const clearButton = page.locator('.kol-single-select__delete button');
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('Enter');
+			await page.waitForChanges();
+			await readEvents(page);
+
+			// While the picker is open the delete button of the trigger is hidden; the delete key removes
+			// the selection instead.
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			await expect(clearButton).toHaveCount(0);
+
+			await page.keyboard.press('Delete');
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([['input', null]]);
+			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
+			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
+
+			await page.locator('#after').focus();
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([['change', null]]);
+		});
+
 		test('closes the picker with a toggle click while the focus is in the search field', async ({ page }) => {
 			await page.keyboard.press('ArrowDown');
 			await page.waitForChanges();

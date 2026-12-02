@@ -629,6 +629,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 	private handleTriggerKeyDown(event: KeyboardEvent): void {
 		switch (event.key) {
+			case 'Delete':
+				event.preventDefault();
+				this.clearSelection();
+				break;
 			case 'Enter':
 			case ' ':
 			case 'NumpadEnter':
@@ -671,6 +675,13 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			case 'NumpadEnter':
 				event.preventDefault();
 				this.handleConfirmKey(event);
+				break;
+			case 'Delete':
+				// With filter text the key deletes characters; without it removes the selection.
+				if (!this.filterQuery) {
+					event.preventDefault();
+					this.clearSelection();
+				}
 				break;
 			case 'Escape':
 				event.preventDefault();
@@ -947,7 +958,8 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 					>
 						<ListboxGroupFC block="kol-single-select">
 							{this.renderTrigger()}
-							{this.inputValue && this.getRenderProp('hasClearButton') && (
+							{/* The delete button would be next to the search row of the open picker; the selection is removable with the delete key there. */}
+							{this.inputValue && this.getRenderProp('hasClearButton') && !this.isOpen && (
 								<ButtonFC
 									{...this.clearButton.getFcProps(
 										{
