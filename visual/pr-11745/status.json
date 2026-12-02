@@ -1,15 +1,15 @@
 {
 	"schema": 1,
-	"state": "success",
-	"description": "7 visual changes approved by BF150",
-	"computedAt": "2026-12-02T12:55:57.305Z",
+	"state": "pending",
+	"description": "7 removed – 0 of 7 approved, review pending",
+	"computedAt": "2026-12-02T13:07:49.488Z",
 	"pr": 11745,
-	"head": "a6a201e44ce4fbbd424e824abe9ff1b4f7302cb1",
-	"digest": "sha256:2cdbd065dca5a784c0e8bdeba353031c68afd764cd0f477aba61625cee4a5ca3",
+	"head": "317d16268f3f74abbeb72fa25a96ccb1d978c9fa",
+	"digest": "sha256:590fa4ed6df7e2ca0ae96c4d37b2b3cff39faf3fc010f30992cf8c83bd93f56f",
 	"counts": {
 		"changes": 7,
-		"open": 0,
-		"approved": 7,
+		"open": 7,
+		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
@@ -19,39 +19,32 @@
 	],
 	"items": {
 		"test-tag-name-transformer/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"theme-bwst/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"theme-desy/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"theme-ecl/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"theme-kern/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		},
 		"unstyled/toast-configurator": {
-			"state": "approved",
-			"notes": [],
-			"by": "BF150"
+			"state": "open",
+			"notes": []
 		}
 	}
 }
