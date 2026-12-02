@@ -1,1 +1,0 @@
-import"./index-BY05S9YD-DI3PalRi.js";import{_ as e,g as t}from"./base-web-component-O8gLADdp-DeBylfpL.js";var n=/^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/,r=e=>typeof e==`string`&&n.test(e),i=e,a=e=>e===``||t(e),o=e=>e===``||i(e);export{a as i,i as n,o as r,r as t};
