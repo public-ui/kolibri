@@ -618,6 +618,17 @@ test.describe(COMPONENT_NAME, () => {
 			});
 		}
 
+		test('closes the picker with a toggle click while the focus is in the search field', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await getFocused(page)).toBe('input');
+
+			await page.locator('.kol-custom-suggestions-toggle').click();
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(false);
+			expect(await getFocused(page)).toBe('trigger');
+		});
+
 		test('leaves the field on Tab while the listbox is open and shows all options when reopened', async ({ page }) => {
 			await page.keyboard.press('ArrowDown');
 			await page.keyboard.press('ArrowDown');
