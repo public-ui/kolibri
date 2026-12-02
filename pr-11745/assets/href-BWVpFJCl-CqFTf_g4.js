@@ -1,0 +1,1 @@
+import"./index-BY05S9YD-DI3PalRi.js";import{A as e,u as t}from"./base-web-component-O8gLADdp-CCphjo0j.js";var n=t(`href`,``,e,e=>typeof e==`string`);export{n as t};

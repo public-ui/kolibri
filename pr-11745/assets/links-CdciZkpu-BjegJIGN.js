@@ -1,0 +1,1 @@
+import{W as e}from"./index-BY05S9YD-DI3PalRi.js";import{b as t,u as n}from"./base-web-component-O8gLADdp-CCphjo0j.js";function r(r){return n(`links`,[],e=>t(e),e=>e.every(e=>typeof e==`object`&&!!e&&(typeof e._href==`string`||typeof e._label==`string`)),{hints:(t,n)=>e(r,n.length)})}export{r as t};
