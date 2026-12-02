@@ -60,7 +60,6 @@
 		&__tablist {
 			display: flex;
 			gap: var(--button-group-gap);
-			flex: 1;
 			flex-wrap: wrap;
 		}
 
@@ -128,6 +127,10 @@
 			--button-group-order: 0;
 			--button-group-gap: 0;
 			--button-group-flex-direction: column;
+
+			&__tablist {
+				flex: 1;
+			}
 		}
 	}
 }
