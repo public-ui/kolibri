@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11742,
-	"head": "8fdba6cc262a497155024c7cb2d76195c7a565bd",
+	"head": "82e0ef0ea211b481287c75944beb3c43988616cf",
 	"repository": "public-ui/kolibri",
-	"runId": 46851873447,
-	"generatedAt": "2026-12-02T10:00:19.338Z",
-	"digest": "sha256:843b88d3099ea8a80e6f69dec6fc6569600058e50eeffde2e9fef72c80616185",
+	"runId": 46870931500,
+	"generatedAt": "2026-12-02T11:50:50.001Z",
+	"digest": "sha256:3e144dd1852bca07837a8330af9125349de8f0112bf9955c9eeedfb2ea41c844",
 	"baseline": {
 		"sha": "1e3823b7b945abcafdc61d367ccbde33e6f902e2",
 		"ref": "release/4",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 3021,
-		"changed": 74,
+		"unchanged": 3041,
+		"changed": 54,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -43,13 +43,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 428,
-				"changed": 14,
+				"unchanged": 438,
+				"changed": 4,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:07a312740754079972c5bd3cbcef5ea180991c2dc0f826d865c1870c7a867688",
+			"digest": "sha256:cec6770c80f50f74a7ae87278a0e7ba1733abb5e9053d8cbb7424727efb268a7",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -1789,9 +1789,9 @@
 					"name": "input-text-variant-noColumns--variant-left",
 					"route": "input-text/variant?noColumns",
 					"status": "changed",
-					"hash": "sha256:61f176455a30fbd6420a4d98da7102e6db816448702a198fdb95ffe959b2fd1b",
-					"diffPixels": 10789,
-					"diffRatio": 0.015762,
+					"hash": "sha256:f475cbedecf5e25a45ce816d5036479eb89111ed66f28f2a544525715beab2b1",
+					"diffPixels": 10614,
+					"diffRatio": 0.015572,
 					"sizeMismatch": {
 						"expected": [
 							719,
@@ -1799,7 +1799,7 @@
 						],
 						"actual": [
 							719,
-							952
+							948
 						]
 					},
 					"expected": "test-tag-name-transformer/input-text-variant-noColumns--variant-left.expected.png",
@@ -2116,9 +2116,9 @@
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios/focus-elements?component=singleSelect",
 					"status": "changed",
-					"hash": "sha256:f37c0b9855e076455efb1357c7f5ef74a3f40f49cbd4fd761abd59dfe60b486d",
-					"diffPixels": 2715,
-					"diffRatio": 0.083028,
+					"hash": "sha256:9a368c65ad709f07e0787ab2616808db89689f495d8339cc23c38d6c1b40d2a9",
+					"diffPixels": 2145,
+					"diffRatio": 0.068095,
 					"sizeMismatch": {
 						"expected": [
 							300,
@@ -2126,7 +2126,7 @@
 						],
 						"actual": [
 							300,
-							109
+							105
 						]
 					},
 					"expected": "test-tag-name-transformer/scenarios-focus-elements-component-singleSelect.expected.png",
@@ -2305,9 +2305,9 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:e5e2b7e5439a22b11ed354db2ec961cb9ef4226304be49b9fe3bb7a9a3dcd036",
-					"diffPixels": 2931,
-					"diffRatio": 0.006965,
+					"hash": "sha256:4dac9d7a57b0588bbbca30b7b1d17f8d7c159a3d8c945ec7b2772e9d57ca1835",
+					"diffPixels": 2855,
+					"diffRatio": 0.006785,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -2315,7 +2315,7 @@
 						],
 						"actual": [
 							800,
-							449
+							445
 						]
 					},
 					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label.expected.png",
@@ -2326,9 +2326,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:86b64446f05e638005bfc62ac0fad2f2e71fd78f6a86c4a140753fbbaad44b98",
-					"diffPixels": 2679,
-					"diffRatio": 0.008372,
+					"hash": "sha256:19e57673e2bf8ee99aa77247950203ab8d9fd69158d383c944c83b8a7cfcbd42",
+					"diffPixels": 2603,
+					"diffRatio": 0.008134,
 					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -2395,213 +2395,63 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ab9d34344ca99aa13e48fd360fc463a96fc6dfef595a70928a05cf2c9e149fcf",
-					"diffPixels": 2062,
-					"diffRatio": 0.05954,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4c5b09dedf87d44abb6341d2819a5abdce4c53efab3202e1de78a663254b720a"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:bc54889863ba9257def5a2d4a67afd07597c3d4373c3ae59f5c50cae8c0ffd56",
-					"diffPixels": 2231,
-					"diffRatio": 0.062725,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							72
-						],
-						"actual": [
-							468,
-							76
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-access-key.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-access-key.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-access-key.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:011c119654c989a6428eccb84e5bb63a6fbcc818fa289a69bd0dca08dc1ff199"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-boolean-values",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:2ea53802b976ea129ffc927b73ed2ea2eaefe824ce022341aed4bdfc20f22d9d",
-					"diffPixels": 2100,
-					"diffRatio": 0.060638,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-boolean-values.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-boolean-values.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-boolean-values.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5a8c6da4eece26a9e3405c87ede48c28e97a3c325944186efbada35f7fc4ef61"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-disabled",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:96ec5269ab1e75e5937fe030821837be5c4a5bd3c0160ac20534ce2724b9c921",
-					"diffPixels": 2080,
-					"diffRatio": 0.060883,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							69
-						],
-						"actual": [
-							468,
-							73
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9abacab93ddae437b0c8afdfac9348bac576d10032aaf2007ede1e0949dd4700"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-disabled-options",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:71fabf240a8fdb152d51e2f312ed7920e4f61adc7f27bab3e2a5348b11599631",
-					"diffPixels": 2285,
-					"diffRatio": 0.050859,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							96
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled-options.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled-options.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-disabled-options.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a9246a6ee3c345df7e74e9e33840757a32f9537a57f9c0ff83836a7ad34857c9"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:05b2d408987bed4c1d2dcf3c4f33ee105fc84162bf3a9a2dcbb989e42bd1fa29",
-					"diffPixels": 2062,
-					"diffRatio": 0.044505,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							95
-						],
-						"actual": [
-							468,
-							99
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:588e822704b840ce99a371af5730995630a938006cf5a44bbc8c8acc335e3343"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d709fe1ddbc07d6a603d762377e7868335956c1cdfbd126bfc2653402c58faa3",
-					"diffPixels": 2446,
-					"diffRatio": 0.055016,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							91
-						],
-						"actual": [
-							468,
-							95
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-hint.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-hint.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-hint.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4752ebb7bc0b9ce98da5ac409905da1d4f102e654c10eed41c357e78ecc705e8"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-long-labels",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ddc84b11871f7888c698b56de7d8992040227d71f69140be9f48bfeaf95450a3",
-					"diffPixels": 2127,
-					"diffRatio": 0.061417,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-long-labels.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-long-labels.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-long-labels.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:89a1407244182e8daddf6ced6c1473810a05d462d80d38562fb506c117befcae"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-no-clear-button",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ef219338aab17b65a77220a1b65c33af78cbfce4abd5058018187f254892a037",
-					"diffPixels": 2180,
-					"diffRatio": 0.062948,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-no-clear-button.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-no-clear-button.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-no-clear-button.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6f6de378509b5000cc7bc947bcdd27523943ec33e18881c61430c6174a2a243d"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-short-key",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ee73f666af472c778bc693303958d6bf87dbf272b759d7e5ae48120db08331ce",
-					"diffPixels": 2231,
-					"diffRatio": 0.062725,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							72
-						],
-						"actual": [
-							468,
-							76
-						]
-					},
-					"expected": "test-tag-name-transformer/single-select-basic-noColumns--label-short-key.expected.png",
-					"actual": "test-tag-name-transformer/single-select-basic-noColumns--label-short-key.actual.png",
-					"diff": "test-tag-name-transformer/single-select-basic-noColumns--label-short-key.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:72a48a10b28f747ad7c47fed768e1d3be50e7fd94abc50ad63316148266752ee"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -5719,13 +5569,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 428,
-				"changed": 14,
+				"unchanged": 438,
+				"changed": 4,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:07a312740754079972c5bd3cbcef5ea180991c2dc0f826d865c1870c7a867688",
+			"digest": "sha256:cec6770c80f50f74a7ae87278a0e7ba1733abb5e9053d8cbb7424727efb268a7",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -7465,9 +7315,9 @@
 					"name": "input-text-variant-noColumns--variant-left",
 					"route": "input-text/variant?noColumns",
 					"status": "changed",
-					"hash": "sha256:61f176455a30fbd6420a4d98da7102e6db816448702a198fdb95ffe959b2fd1b",
-					"diffPixels": 10789,
-					"diffRatio": 0.015762,
+					"hash": "sha256:f475cbedecf5e25a45ce816d5036479eb89111ed66f28f2a544525715beab2b1",
+					"diffPixels": 10614,
+					"diffRatio": 0.015572,
 					"sizeMismatch": {
 						"expected": [
 							719,
@@ -7475,7 +7325,7 @@
 						],
 						"actual": [
 							719,
-							952
+							948
 						]
 					},
 					"expected": "theme-default/input-text-variant-noColumns--variant-left.expected.png",
@@ -7792,9 +7642,9 @@
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios/focus-elements?component=singleSelect",
 					"status": "changed",
-					"hash": "sha256:f37c0b9855e076455efb1357c7f5ef74a3f40f49cbd4fd761abd59dfe60b486d",
-					"diffPixels": 2715,
-					"diffRatio": 0.083028,
+					"hash": "sha256:9a368c65ad709f07e0787ab2616808db89689f495d8339cc23c38d6c1b40d2a9",
+					"diffPixels": 2145,
+					"diffRatio": 0.068095,
 					"sizeMismatch": {
 						"expected": [
 							300,
@@ -7802,7 +7652,7 @@
 						],
 						"actual": [
 							300,
-							109
+							105
 						]
 					},
 					"expected": "theme-default/scenarios-focus-elements-component-singleSelect.expected.png",
@@ -7981,9 +7831,9 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:e5e2b7e5439a22b11ed354db2ec961cb9ef4226304be49b9fe3bb7a9a3dcd036",
-					"diffPixels": 2931,
-					"diffRatio": 0.006965,
+					"hash": "sha256:4dac9d7a57b0588bbbca30b7b1d17f8d7c159a3d8c945ec7b2772e9d57ca1835",
+					"diffPixels": 2855,
+					"diffRatio": 0.006785,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -7991,7 +7841,7 @@
 						],
 						"actual": [
 							800,
-							449
+							445
 						]
 					},
 					"expected": "theme-default/scenarios-same-height-of-all-form-elements-with-label.expected.png",
@@ -8002,9 +7852,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:86b64446f05e638005bfc62ac0fad2f2e71fd78f6a86c4a140753fbbaad44b98",
-					"diffPixels": 2679,
-					"diffRatio": 0.008372,
+					"hash": "sha256:19e57673e2bf8ee99aa77247950203ab8d9fd69158d383c944c83b8a7cfcbd42",
+					"diffPixels": 2603,
+					"diffRatio": 0.008134,
 					"expected": "theme-default/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-default/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-default/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -8071,213 +7921,63 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ab9d34344ca99aa13e48fd360fc463a96fc6dfef595a70928a05cf2c9e149fcf",
-					"diffPixels": 2062,
-					"diffRatio": 0.05954,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4c5b09dedf87d44abb6341d2819a5abdce4c53efab3202e1de78a663254b720a"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:bc54889863ba9257def5a2d4a67afd07597c3d4373c3ae59f5c50cae8c0ffd56",
-					"diffPixels": 2231,
-					"diffRatio": 0.062725,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							72
-						],
-						"actual": [
-							468,
-							76
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-access-key.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-access-key.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-access-key.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:011c119654c989a6428eccb84e5bb63a6fbcc818fa289a69bd0dca08dc1ff199"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-boolean-values",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:2ea53802b976ea129ffc927b73ed2ea2eaefe824ce022341aed4bdfc20f22d9d",
-					"diffPixels": 2100,
-					"diffRatio": 0.060638,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-boolean-values.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-boolean-values.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-boolean-values.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5a8c6da4eece26a9e3405c87ede48c28e97a3c325944186efbada35f7fc4ef61"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-disabled",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:96ec5269ab1e75e5937fe030821837be5c4a5bd3c0160ac20534ce2724b9c921",
-					"diffPixels": 2080,
-					"diffRatio": 0.060883,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							69
-						],
-						"actual": [
-							468,
-							73
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-disabled.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-disabled.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-disabled.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9abacab93ddae437b0c8afdfac9348bac576d10032aaf2007ede1e0949dd4700"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-disabled-options",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:71fabf240a8fdb152d51e2f312ed7920e4f61adc7f27bab3e2a5348b11599631",
-					"diffPixels": 2285,
-					"diffRatio": 0.050859,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							96
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-disabled-options.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-disabled-options.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-disabled-options.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a9246a6ee3c345df7e74e9e33840757a32f9537a57f9c0ff83836a7ad34857c9"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:05b2d408987bed4c1d2dcf3c4f33ee105fc84162bf3a9a2dcbb989e42bd1fa29",
-					"diffPixels": 2062,
-					"diffRatio": 0.044505,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							95
-						],
-						"actual": [
-							468,
-							99
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:588e822704b840ce99a371af5730995630a938006cf5a44bbc8c8acc335e3343"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d709fe1ddbc07d6a603d762377e7868335956c1cdfbd126bfc2653402c58faa3",
-					"diffPixels": 2446,
-					"diffRatio": 0.055016,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							91
-						],
-						"actual": [
-							468,
-							95
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-hint.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-hint.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-hint.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4752ebb7bc0b9ce98da5ac409905da1d4f102e654c10eed41c357e78ecc705e8"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-long-labels",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ddc84b11871f7888c698b56de7d8992040227d71f69140be9f48bfeaf95450a3",
-					"diffPixels": 2127,
-					"diffRatio": 0.061417,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-long-labels.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-long-labels.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-long-labels.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:89a1407244182e8daddf6ced6c1473810a05d462d80d38562fb506c117befcae"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-no-clear-button",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ef219338aab17b65a77220a1b65c33af78cbfce4abd5058018187f254892a037",
-					"diffPixels": 2180,
-					"diffRatio": 0.062948,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							74
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-no-clear-button.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-no-clear-button.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-no-clear-button.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6f6de378509b5000cc7bc947bcdd27523943ec33e18881c61430c6174a2a243d"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-short-key",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ee73f666af472c778bc693303958d6bf87dbf272b759d7e5ae48120db08331ce",
-					"diffPixels": 2231,
-					"diffRatio": 0.062725,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							72
-						],
-						"actual": [
-							468,
-							76
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--label-short-key.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--label-short-key.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--label-short-key.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:72a48a10b28f747ad7c47fed768e1d3be50e7fd94abc50ad63316148266752ee"
 				},
 				{
 					"name": "skip-nav-basic",
