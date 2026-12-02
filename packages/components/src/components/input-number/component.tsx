@@ -503,7 +503,7 @@ export class KolInputNumber
 
 	/** The value of the native input as a number */
 	private readInputValue(): number | null {
-		return parseFloat(this.ctaRef.el?.value ?? '');
+		return this.ctaRef.el?.valueAsNumber ?? null;
 	}
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */
