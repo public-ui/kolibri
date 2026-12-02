@@ -42,6 +42,10 @@ $visible-options: 5;
 		}
 
 		&__search {
+			position: relative;
+			// The search row lies above the option list that follows in the DOM, so the focus ring of
+			// the clear button is not painted over by it.
+			z-index: 1;
 			padding: 0 to-rem(12);
 			border-bottom: var(--border-width) solid var(--color-subtle);
 
