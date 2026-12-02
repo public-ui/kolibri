@@ -1,147 +1,163 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "7 changed, 21 added – 13 of 28 approved, review pending",
-	"computedAt": "2026-12-02T11:37:06.992Z",
+	"state": "failure",
+	"description": "3 of 28 visual changes rejected",
+	"computedAt": "2026-12-02T15:22:20.667Z",
 	"pr": 11619,
 	"head": "d253e55d8ecc932f9510f638423e11375abf0223",
 	"digest": "sha256:75b0a2ddce035c639ae9897e58b8bde8b4383b7586604461aa8ae26f87ee4fed",
 	"counts": {
 		"changes": 28,
-		"open": 15,
-		"approved": 13,
-		"rejected": 0,
+		"open": 0,
+		"approved": 25,
+		"rejected": 3,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
 	"reviewers": [
-		"ItzGerSte"
+		"ItzGerSte",
+		"deleonio"
 	],
 	"items": {
 		"test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-desy/textarea-basic-noColumns--label-with-icon-left": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-desy/textarea-basic-noColumns--label-with-icon-left-and-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-desy/textarea-basic-noColumns--label-with-icon-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-ecl/textarea-basic-noColumns--hide-label-error": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "approved",
+			"state": "rejected",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "approved",
+			"state": "rejected",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "approved",
+			"state": "rejected",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-kern/textarea-basic-noColumns--label-with-icon-left": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-kern/textarea-basic-noColumns--label-with-icon-left-and-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"theme-kern/textarea-basic-noColumns--label-with-icon-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"unstyled/textarea-basic-noColumns--label-with-icon-left": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"unstyled/textarea-basic-noColumns--label-with-icon-left-and-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		},
 		"unstyled/textarea-basic-noColumns--label-with-icon-right": {
 			"state": "approved",
 			"notes": [],
-			"by": "ItzGerSte"
+			"by": "deleonio"
 		}
 	}
 }
