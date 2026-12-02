@@ -59,11 +59,11 @@ export const FormResult: FC = () => {
 					<div className="flex flex-col gap-2">
 						{submittedValue !== null &&
 							(submittedValue.length > 0 ? (
-								<KolAlert _alert _label="Successfully saved" _type="success">
+								<KolAlert _alert _label="Successfully saved" _type="success" _variant="card">
 									The data has been saved.
 								</KolAlert>
 							) : (
-								<KolAlert _alert _label="Saving failed" _type="error">
+								<KolAlert _alert _label="Saving failed" _type="error" _variant="card">
 									Please enter a value before saving.
 								</KolAlert>
 							))}
