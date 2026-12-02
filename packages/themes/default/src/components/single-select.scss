@@ -5,6 +5,7 @@
 @use '../mixins/custom-suggestions-option' as *;
 @use '../mixins/custom-suggestions-options-group' as *;
 @use '../mixins/custom-suggestions-toggle' as *;
+@use '../mixins/focus-outline' as *;
 @use '../mixins/input-text.scss' as *;
 
 $option-height: to-rem(40);
@@ -39,6 +40,18 @@ $visible-options: 5;
 		&__picker .kol-custom-suggestions-options-group {
 			border-radius: 0;
 			border: none;
+		}
+
+		// The picker does not clip with an overflow, so the last option rounds its own lower corners
+		// into the rounded picker box.
+		&__picker .kol-custom-suggestions-option:last-child {
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
+		}
+
+		// While the picker is open the focus lives in the filter field; the field box keeps its
+		// outline around the whole field.
+		.kol-input-container:has(.kol-single-select__search-input:focus) {
+			@include focus-outline;
 		}
 
 		&__search {
