@@ -133,6 +133,10 @@
 			box-shadow: none;
 			border-color: var(--text-border-color);
 		}
+
+		&__interactive-element:is(:disabled, [aria-disabled='true']) {
+			cursor: not-allowed;
+		}
 	}
 
 	.kol-close-button {
