@@ -35,9 +35,7 @@
 			}
 		}
 
-		// The textarea is the one text-like field without a `.kol-input` element: its native
-		// element carries the block class, so the icon offsets address it explicitly.
-		&:has(&__adornment--start:not(:empty)) :is(.#{$clickable-classname}, .kol-textarea) {
+		&:has(&__adornment--start:not(:empty)) .#{$clickable-classname} {
 			padding-left: to-rem(48);
 		}
 
@@ -45,7 +43,7 @@
 			padding-left: to-rem(76);
 		}
 
-		&:has(&__adornment--end:not(:empty)) :is(.#{$clickable-classname}, .kol-textarea) {
+		&:has(&__adornment--end:not(:empty)) .#{$clickable-classname} {
 			padding-right: to-rem(48);
 		}
 
