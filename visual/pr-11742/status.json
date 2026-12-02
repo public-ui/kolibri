@@ -2,9 +2,9 @@
 	"schema": 1,
 	"state": "pending",
 	"description": "74 changed – 0 of 74 approved, review pending",
-	"computedAt": "2026-12-02T07:54:51.301Z",
+	"computedAt": "2026-12-02T10:00:20.197Z",
 	"pr": 11742,
-	"head": "660c1d1c54e3e8291d556de91342f5f227f969b8",
+	"head": "8fdba6cc262a497155024c7cb2d76195c7a565bd",
 	"digest": "sha256:843b88d3099ea8a80e6f69dec6fc6569600058e50eeffde2e9fef72c80616185",
 	"counts": {
 		"changes": 74,
