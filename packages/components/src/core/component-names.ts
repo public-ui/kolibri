@@ -52,7 +52,6 @@ export const KolTableStatefulTag = 'kol-table-stateful';
 export const KolTableStatelessTag = 'kol-table-stateless';
 export const KolTabsTag = 'kol-tabs';
 export const KolTextareaTag = 'kol-textarea';
-export const KolToastContainerTag = 'kol-toast-container';
 export const KolToolbarTag = 'kol-toolbar';
 export const KolTreeItemTag = 'kol-tree-item';
 export const KolTreeTag = 'kol-tree';

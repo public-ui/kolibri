@@ -69,7 +69,6 @@ export default {
 	'table-settings-not-move': 'Column "{{column}}" cannot be moved.',
 	'table-sort-order': 'Priority {{order}}',
 	'table-visible-range': 'Entries {{start}} to {{end}} of {{total}}',
-	'toast-close-all': 'Close all notifications',
 	version: 'Version number',
 	warning: 'Warning',
 };

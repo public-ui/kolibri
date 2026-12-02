@@ -1,6 +1,6 @@
-import { ToasterService } from '@public-ui/components';
 import { KolInputText } from '@public-ui/react-v19';
 import * as React from 'react';
+import { useAlert } from '../../hooks/useAlert';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
@@ -19,17 +19,7 @@ const icons = {
 };
 
 export const InputTextSmartButton = () => {
-	const toaster = ToasterService.getInstance(document);
-
-	const handleClick = {
-		onClick: () => {
-			void toaster.enqueue({
-				description: 'Smart-Button clicked',
-				label: `Toaster`,
-				type: 'default',
-			});
-		},
-	};
+	const { dummyClickEventHandler } = useAlert();
 
 	return (
 		<div className="grid gap-4">
@@ -43,8 +33,8 @@ export const InputTextSmartButton = () => {
 					_type="text"
 					_smartButton={{
 						...smartButtonProps,
-						_label: 'Open Toast',
-						_on: handleClick,
+						_label: 'Open Alert',
+						_on: { onClick: dummyClickEventHandler },
 					}}
 					_icons={icons}
 				></KolInputText>

@@ -4,7 +4,7 @@
  * The registration runs through one of the two entry points per test — the adapter bridge or
  * `bootstrap({ transformTagName })` — because each has to cover the React proxies and the root
  * entry on its own. Both resolve the host through the transformed tag, so the adapter components
- * and the elements the root entry creates (the toast container) share one tag scheme.
+ * and the elements the root entry creates share one tag scheme.
  */
 
 import { bootstrap } from '@public-ui/components';

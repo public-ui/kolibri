@@ -69,7 +69,6 @@ export default {
 	'table-settings-not-move': 'Spalte "{{column}}" kann nicht verschoben werden.',
 	'table-sort-order': 'Priorität {{order}}',
 	'table-visible-range': 'Einträge {{start}} bis {{end}} von {{total}}',
-	'toast-close-all': 'Alle Benachrichtigungen schließen',
 	version: 'Versionsnummer',
 	warning: 'Warnung',
 };
