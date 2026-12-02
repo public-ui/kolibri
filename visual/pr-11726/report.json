@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11726,
-	"head": "c7bdc681269b7243760eb45e637240f8718db155",
+	"head": "282a05e293a5d56e1366cb028876d83dcd2daa74",
 	"repository": "public-ui/kolibri",
-	"runId": 46844888952,
-	"generatedAt": "2026-12-02T09:08:05.844Z",
-	"digest": "sha256:2cdbd065dca5a784c0e8bdeba353031c68afd764cd0f477aba61625cee4a5ca3",
+	"runId": 46910219290,
+	"generatedAt": "2026-12-02T15:17:49.032Z",
+	"digest": "sha256:008b4ac6ac2425be219bc1480b0aba16be88ff8354d9e9ddcdb6ec5fd63c74c4",
 	"baseline": {
-		"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+		"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -30,13 +30,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:05:05.633Z",
-					"digest": "sha256:d14bdff255ac21e2996910226a8464a2745b1daed0778f38d61e41de1e01be0f",
+					"createdAt": "2026-12-02T14:36:38.093Z",
+					"digest": "sha256:99d472a547d7fd1dcb0beb5a85333f96323926f86fc554b9dac5a0f01fdb4e89",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -49,7 +49,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:d14bdff255ac21e2996910226a8464a2745b1daed0778f38d61e41de1e01be0f",
+			"digest": "sha256:99d472a547d7fd1dcb0beb5a85333f96323926f86fc554b9dac5a0f01fdb4e89",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -400,10 +400,16 @@
 					"hash": "sha256:81903814280e97b3d5c86ac1adee3e2d9a8b346873771213d7f68ee19d354316"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:b64477117ef29ff9f4fc98d564b8d5e673b1d322be240aa86cd3899f6a78ea2b"
+					"hash": "sha256:2d3cd82bab026373b9764f9911b763b2673ae4e269ef4df89243833e2f5553fc"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:e5594bc00370aaf6bcaf1786e3b61b8007e4409f7f09fe37f30fe1207bc48a3c"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -2686,12 +2692,6 @@
 					"hash": "sha256:7fc9644af7f810fdd2e9c2099abd3a9b49d84c485e86ef75329e431bc03b1bf2"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:18ad0f429b5b44d83ab226ee0481ee27ab560fe7211cb5b03715e6cbef6b0eb5"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -2737,13 +2737,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:03:55.669Z",
-					"digest": "sha256:59ff60ce1a6358a1a4eea7ac047119215c1fcc7d3e3b488e83d8b7a7bb90e15f",
+					"createdAt": "2026-12-02T14:36:43.935Z",
+					"digest": "sha256:ea445ad3d4e98737b458e85bdbcdb4856c402d8f09c631c84f387ce426fc4901",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -2756,7 +2756,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:59ff60ce1a6358a1a4eea7ac047119215c1fcc7d3e3b488e83d8b7a7bb90e15f",
+			"digest": "sha256:ea445ad3d4e98737b458e85bdbcdb4856c402d8f09c631c84f387ce426fc4901",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -3107,10 +3107,16 @@
 					"hash": "sha256:f772cebc69105e22f7790dd4241dd0b0557ac860560318aa5ad85b9703ac6568"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:19a655a217902df9c7897f9fc4e6aad559ea7c91aaa9617b7ce2143b65c766bb"
+					"hash": "sha256:8f2d1971a9beca275284b79ad010fcf3b71d324cf55fa16754427f1587badb62"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:ad9bdcd8ae4abf5ad7c6d5a51bdde0066a63c1a0033ecd1e9f1f5f4e065091db"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -5393,12 +5399,6 @@
 					"hash": "sha256:a006df5a3770206fa9076c67a84531f9c1b7a605f02045feec1c15406f0a8e36"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:d741e8538b974fa8ff3112a2ca24578975c164bcadd3056c7162ca46ecf535e9"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -5444,13 +5444,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:05:05.633Z",
-					"digest": "sha256:d14bdff255ac21e2996910226a8464a2745b1daed0778f38d61e41de1e01be0f",
+					"createdAt": "2026-12-02T14:36:38.093Z",
+					"digest": "sha256:99d472a547d7fd1dcb0beb5a85333f96323926f86fc554b9dac5a0f01fdb4e89",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -5463,7 +5463,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:d14bdff255ac21e2996910226a8464a2745b1daed0778f38d61e41de1e01be0f",
+			"digest": "sha256:99d472a547d7fd1dcb0beb5a85333f96323926f86fc554b9dac5a0f01fdb4e89",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5814,10 +5814,16 @@
 					"hash": "sha256:81903814280e97b3d5c86ac1adee3e2d9a8b346873771213d7f68ee19d354316"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:b64477117ef29ff9f4fc98d564b8d5e673b1d322be240aa86cd3899f6a78ea2b"
+					"hash": "sha256:2d3cd82bab026373b9764f9911b763b2673ae4e269ef4df89243833e2f5553fc"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:e5594bc00370aaf6bcaf1786e3b61b8007e4409f7f09fe37f30fe1207bc48a3c"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -8100,12 +8106,6 @@
 					"hash": "sha256:7fc9644af7f810fdd2e9c2099abd3a9b49d84c485e86ef75329e431bc03b1bf2"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:18ad0f429b5b44d83ab226ee0481ee27ab560fe7211cb5b03715e6cbef6b0eb5"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -8151,13 +8151,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:04:29.493Z",
-					"digest": "sha256:64f50c4ab1b07c32e28b5a5d95c489d723f35a75c5624817b9103c2d1879be59",
+					"createdAt": "2026-12-02T14:37:00.426Z",
+					"digest": "sha256:00f2c557ebaaf4f2560ca929e14cf1f0b4a8d1893106497262eefc75e6b7567e",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -8170,7 +8170,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:64f50c4ab1b07c32e28b5a5d95c489d723f35a75c5624817b9103c2d1879be59",
+			"digest": "sha256:00f2c557ebaaf4f2560ca929e14cf1f0b4a8d1893106497262eefc75e6b7567e",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8521,10 +8521,16 @@
 					"hash": "sha256:b527a3bea18a4361c556f2f18d3b153d8d369080ed8b84ec5027803879b603ad"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:5ae35a4aceda494a35d4b3b8b1fe1fd1670697a84ae7ad3c54e31d7153306aec"
+					"hash": "sha256:e966ad86287e7bdcd4bdde43a710dcb1ba38255bd9a4dce1fcf3c418fe3cea4b"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:6661ab70ac56c801f38d65d87b2f2f79cf68d7ef543df875ecf767e49dec7548"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -10807,12 +10813,6 @@
 					"hash": "sha256:cdfd41cda86e699561c56dcfc2c11539b1a06f63757197cef15dee348ccbfa71"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:b39852d4e5a241783fccd1e6007c9d2ed534e856c4a3817fa4e71670712925f9"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -10858,13 +10858,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:04:09.559Z",
-					"digest": "sha256:0160b69573016482ec014bf6308ff052d1a243ecc979a5d40a724310130f6e22",
+					"createdAt": "2026-12-02T14:36:33.559Z",
+					"digest": "sha256:2b5569018f33cdd2adfc1f207485a12c352ca12a7a21fe667845afa3d0b792ff",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -10877,7 +10877,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0160b69573016482ec014bf6308ff052d1a243ecc979a5d40a724310130f6e22",
+			"digest": "sha256:2b5569018f33cdd2adfc1f207485a12c352ca12a7a21fe667845afa3d0b792ff",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11228,10 +11228,16 @@
 					"hash": "sha256:7b033cd71412277123f2741c80fb27a61796fbf86ca323325eed36ee196ffac1"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:0a2ec93f34837fe21cbe6a1085310a829be21a5460d473ceb698bcff9888a063"
+					"hash": "sha256:68e233aea0d58ee7400dd5b8bbce9637e05d4683b1bb839fa31a6c3f745a148c"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:666304cc1af6eefd74702ba7340354c18312bd244f7e864646aced1314ef64cc"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -13514,12 +13520,6 @@
 					"hash": "sha256:ed9eb7d4112640a20bbe4291598af12abc1c06644931c163eff47a622d09a1dc"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:ff08c1b98caca311b0cac8943b9caf7ff65c1ad78c2b0cdf7e8a234729dd6b90"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -13565,13 +13565,13 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:04:20.788Z",
-					"digest": "sha256:ed23b0c78fc9e3b11c8ea5b7202846ac327f4c2e13dfc8fc3b64a2aea23949df",
+					"createdAt": "2026-12-02T14:37:34.804Z",
+					"digest": "sha256:649859c910fb2547223927f6ea5de7164a385bba2df635ed2b09b1e5d6ee7165",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -13584,7 +13584,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:ed23b0c78fc9e3b11c8ea5b7202846ac327f4c2e13dfc8fc3b64a2aea23949df",
+			"digest": "sha256:649859c910fb2547223927f6ea5de7164a385bba2df635ed2b09b1e5d6ee7165",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13935,10 +13935,16 @@
 					"hash": "sha256:fab3cb201fbdd572925d235c44a1776798bd41e1b4dec00f1076597c51e97026"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:a80dbe1d572f62c41fa583f493f211fc660aa0b8d11fd377b2437979d819dfc6"
+					"hash": "sha256:5ea689e142cb6bf25b211dd756ff862ec9165e337a44917b4ae79a4ca693f7cc"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:f72098135e722ea95f3102fbe2bc05d218a46de0b5cc742846babb7bd7475fbf"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -16227,12 +16233,6 @@
 					"hash": "sha256:5f49879e1a608f42662a8b77c4a69dbecbe290fc4f903c1b12b0ae97bae5638d"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:7b9343471c88fe77b4441c2f54e5800ef13bb6c5dd6fee77bdea9b797b9cb511"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -16278,13 +16278,13 @@
 			"baseline": {
 				"files": 446,
 				"meta": {
-					"sha": "679ec336d4b01302c248f81dbf8b23eb5b83f8b0",
+					"sha": "45563bb6bf071ab3ff5bb09e673843baff9b1beb",
 					"ref": "develop",
-					"runId": 46743652671,
+					"runId": 46903476430,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-01T21:04:54.773Z",
-					"digest": "sha256:4fd29471689262a35fbb50cdda2847ff85756d8290870f49c32a112e5e9e0e35",
+					"createdAt": "2026-12-02T14:37:29.606Z",
+					"digest": "sha256:1a92183e0d38de84db546dfb13789648b2be53e8d218617f0ed929a390cdd28b",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -16297,7 +16297,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:4fd29471689262a35fbb50cdda2847ff85756d8290870f49c32a112e5e9e0e35",
+			"digest": "sha256:1a92183e0d38de84db546dfb13789648b2be53e8d218617f0ed929a390cdd28b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16648,10 +16648,16 @@
 					"hash": "sha256:9ab0b2ecd2b4cef8834825d1c8e5c6a08f91fa986e411e4c85ae69205e349b73"
 				},
 				{
-					"name": "form-error-list--error-list",
-					"route": "form-error-list",
+					"name": "form-error-list-submitted-true--error-list",
+					"route": "form-error-list-submitted-true",
 					"status": "unchanged",
-					"hash": "sha256:be4a32fc8050b98b5cd3c2982b156a721f5d65867c3a0038f3fc48eec0df91b7"
+					"hash": "sha256:004cbd563a1bbe0442d44870769c971d48a0880d7deb8833f1845cca32e987f9"
+				},
+				{
+					"name": "form-result-submitted-true--form-result",
+					"route": "form-result-submitted-true",
+					"status": "unchanged",
+					"hash": "sha256:2295ac2023bdbc581fe5a20b9f32fc07e52e55596bf32c771b360f122e5855ef"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -18932,12 +18938,6 @@
 					"route": "textarea-with-counter",
 					"status": "unchanged",
 					"hash": "sha256:b74a1c546eb8444ffc697d7938d1abe0cc9b629ce1b7dac99cea09377d1d94cf"
-				},
-				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:ff8370d7c658c65736321e276b32f4626918add8fd6d0d79a960055c6647c053"
 				},
 				{
 					"name": "toolbar-basic--horizontal",

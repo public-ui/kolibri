@@ -2,10 +2,10 @@
 	"schema": 1,
 	"state": "success",
 	"description": "No visual changes",
-	"computedAt": "2026-12-02T09:08:07.084Z",
+	"computedAt": "2026-12-02T15:17:50.099Z",
 	"pr": 11726,
-	"head": "c7bdc681269b7243760eb45e637240f8718db155",
-	"digest": "sha256:2cdbd065dca5a784c0e8bdeba353031c68afd764cd0f477aba61625cee4a5ca3",
+	"head": "282a05e293a5d56e1366cb028876d83dcd2daa74",
+	"digest": "sha256:008b4ac6ac2425be219bc1480b0aba16be88ff8354d9e9ddcdb6ec5fd63c74c4",
 	"counts": {
 		"changes": 0,
 		"open": 0,
