@@ -2,9 +2,9 @@
 	"schema": 1,
 	"state": "failure",
 	"description": "3 of 28 visual changes rejected",
-	"computedAt": "2026-12-02T15:22:20.667Z",
+	"computedAt": "2026-12-02T15:55:47.894Z",
 	"pr": 11619,
-	"head": "d253e55d8ecc932f9510f638423e11375abf0223",
+	"head": "d6ded9cf025879fdc5d17ad29f4b74d5ed86ab88",
 	"digest": "sha256:75b0a2ddce035c639ae9897e58b8bde8b4383b7586604461aa8ae26f87ee4fed",
 	"counts": {
 		"changes": 28,
