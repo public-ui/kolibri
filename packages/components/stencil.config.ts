@@ -54,7 +54,6 @@ const TAGS = [
 	'kol-table-stateless',
 	'kol-tabs',
 	'kol-textarea',
-	'kol-toast-container',
 	'kol-toolbar',
 	'kol-tree',
 	'kol-tree-item',

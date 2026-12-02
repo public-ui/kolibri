@@ -194,7 +194,6 @@ export default [
 				{ type: 'i18n', pattern: 'src/i18n.ts', mode: 'file' },
 				{ type: 'utils', pattern: 'src/utils', mode: 'folder' },
 				{ type: 'e2e-helpers', pattern: 'src/e2e', mode: 'folder' },
-				/* Pre-migration heritage: only deprecated components (kol-toast-container) import from here. */
 				{ type: 'legacy-functional-components', pattern: 'src/functional-components', mode: 'folder' },
 				{ type: 'internal-functional-components', pattern: 'src/internal/functional-components', mode: 'folder' },
 				{ type: 'internal-props', pattern: 'src/internal/props', mode: 'folder' },

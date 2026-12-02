@@ -1,7 +1,6 @@
 export { setTagTransformer, transformTag } from '@stencil/core';
 export { getDefaultThemeName } from 'adopted-style-sheets';
 export * from './components.d';
-export { ToasterService } from './components/toaster/toaster';
 export { bootstrap, isInitialized, register } from './core/bootstrap';
 export { getRegisteredTagNameTransformer, registerTagNameTransformer } from './core/tag-transformer';
 export * from './enums/bund';
@@ -23,8 +22,6 @@ export type {
 	RadioOption,
 	SelectOption,
 	StateColumnPropType,
-	Toast,
-	ToasterOptions,
 	W3CInputValue,
 } from './schema';
 export { BEM } from './schema/bem-registry';

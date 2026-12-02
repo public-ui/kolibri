@@ -9,7 +9,7 @@ import * as ts from 'typescript';
  * (`{this.renderButtonFC()}`).
  *
  * `HOST_ATTRIBUTES` lists the documented exceptions that set an attribute on the host.
- * `kol-toast-container` and `kol-tooltip-wc` are deprecated and keep their own render.
+ * `kol-tooltip-wc` is deprecated and keeps its own render.
  */
 const HOST_ATTRIBUTES: Record<string, string[]> = {
 	'select/component.tsx': ['class'],
@@ -17,7 +17,7 @@ const HOST_ATTRIBUTES: Record<string, string[]> = {
 	'tree/component.tsx': ['tabindex'],
 };
 
-const EXCLUDED = ['toaster/shadow.tsx', 'tooltip/component.tsx'];
+const EXCLUDED = ['tooltip/component.tsx'];
 
 const COMPONENTS = path.join(__dirname);
 const SRC = path.join(COMPONENTS, '..');
