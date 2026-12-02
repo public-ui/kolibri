@@ -5,9 +5,6 @@ import { useSearchParams } from 'react-router';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
-const DEFAULT_VALUE = 'Max';
-const CHANGED_VALUE = 'Changed value';
-
 export const FormResult: FC = () => {
 	const dialogRef = useRef<HTMLKolDialogElement>(null);
 	const [searchParams] = useSearchParams();
@@ -16,12 +13,12 @@ export const FormResult: FC = () => {
 	 * tests capture the error alert; the plain route keeps the alerts as the result of a submit.
 	 */
 	const submitted = searchParams.get('submitted') === 'true';
-	const [value, setValue] = useState(() => (submitted ? CHANGED_VALUE : DEFAULT_VALUE));
-	const [submittedValue, setSubmittedValue] = useState<string | null>(() => (submitted ? CHANGED_VALUE : null));
+	const [value, setValue] = useState('');
+	const [submittedValue, setSubmittedValue] = useState<string | null>(() => (submitted ? '' : null));
 
 	/**
-	 * Submitting the example value succeeds; any other value is treated as invalid to show the
-	 * error variant of the result alert.
+	 * Submitting a value succeeds; an empty input is treated as invalid to show the error variant of
+	 * the result alert.
 	 */
 	const handleSubmit = () => {
 		setSubmittedValue(value);
@@ -29,14 +26,14 @@ export const FormResult: FC = () => {
 
 	/**
 	 * KolForm suppresses the native reset, so the dialog asks for confirmation before the field is
-	 * restored to its default value.
+	 * cleared.
 	 */
 	const handleReset = () => {
 		void dialogRef.current?.showModal();
 	};
 
-	const resetToDefault = () => {
-		setValue(DEFAULT_VALUE);
+	const clearInput = () => {
+		setValue('');
 		setSubmittedValue(null);
 		void dialogRef.current?.closeModal();
 	};
@@ -45,14 +42,15 @@ export const FormResult: FC = () => {
 		<>
 			<SampleDescription>
 				<p>
-					This sample shows a form with a prefilled input field. Submitting the example value shows a success alert, submitting a changed value shows an error
-					alert — both rendered above the input field. Reset asks for confirmation in a dialog before the input is restored to its default value.
+					This sample shows a form with an empty input field. Submitting a value shows a success alert, submitting without a value shows an error alert — both
+					rendered above the input field. Reset asks for confirmation in a dialog before the input is cleared.
 				</p>
 			</SampleDescription>
 
 			<SampleBlock id="form-result" className="grid gap-2">
 				<KolForm
 					className="w-full"
+					_requiredText={false}
 					_on={{
 						onSubmit: handleSubmit,
 						onReset: handleReset,
@@ -60,13 +58,13 @@ export const FormResult: FC = () => {
 				>
 					<div className="flex flex-col gap-2">
 						{submittedValue !== null &&
-							(submittedValue === DEFAULT_VALUE ? (
+							(submittedValue.length > 0 ? (
 								<KolAlert _alert _label="Successfully saved" _type="success">
 									The data has been saved.
 								</KolAlert>
 							) : (
 								<KolAlert _alert _label="Saving failed" _type="error">
-									The changed value could not be saved.
+									Please enter a value before saving.
 								</KolAlert>
 							))}
 						<KolInputText id="first-name" _label="First name" _value={value} _on={{ onChange: (_, value) => setValue(String(value ?? '')) }} />
@@ -78,9 +76,9 @@ export const FormResult: FC = () => {
 				</KolForm>
 
 				<KolDialog ref={dialogRef} _label="Reset input" _variant="card" _width="30%">
-					<p className="mt-0">Do you really want to reset your changes?</p>
+					<p className="mt-0">Do you really want to clear your input?</p>
 					<div className="flex flex-wrap gap-2">
-						<KolButton _label="Yes, reset" _on={{ onClick: resetToDefault }} _variant="primary" />
+						<KolButton _label="Yes, clear" _on={{ onClick: clearInput }} _variant="primary" />
 						<KolButton _label="No" _on={{ onClick: () => void dialogRef.current?.closeModal() }} _variant="tertiary" />
 					</div>
 				</KolDialog>
