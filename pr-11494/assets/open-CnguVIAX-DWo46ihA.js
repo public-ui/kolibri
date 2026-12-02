@@ -1,1 +1,0 @@
-import{f as e,o as t}from"./base-web-component-B0QkUucC-C0Ex_eFF.js";var n=t(`open`,!1,e);export{n as t};
