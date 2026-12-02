@@ -1,0 +1,1 @@
+import{b as e,l as t}from"./props-from-config-BFfwDsy3-BVIHApbl.js";var n=t(`spellCheck`,void 0,e);export{n as t};
