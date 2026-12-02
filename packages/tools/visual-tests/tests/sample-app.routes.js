@@ -123,6 +123,14 @@ ROUTES.set('form/error-list?submitted=true', {
 		},
 	},
 });
+ROUTES.set('form/result?submitted=true', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 500,
+		},
+	},
+});
 ROUTES.set('heading/basic', {
 	snapshot: {
 		viewportSize: {
