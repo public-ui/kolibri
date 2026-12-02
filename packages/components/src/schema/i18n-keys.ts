@@ -45,6 +45,7 @@ export enum KeyEnum {
 	'pagination-position-top',
 	progress,
 	readonly,
+	'search-options',
 	'show-password',
 	'show-suggestions',
 	sort,

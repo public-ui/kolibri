@@ -6,7 +6,7 @@ import { ButtonFC } from '../../internal/functional-components/button/component'
 import { createButtonItem } from '../../internal/functional-components/button/item';
 import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { CustomSuggestionsOptionFC, CustomSuggestionsOptionsGroupFC } from '../../internal/functional-components/form-field/custom-suggestions';
+import { CustomSuggestionsOptionFC } from '../../internal/functional-components/form-field/custom-suggestions';
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
@@ -64,19 +64,19 @@ import type { EventDetail } from '../../schema/interfaces/EventDetail';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
-import { containsDeepActiveElement } from '../../utils/element-focus';
-import { createCtaRef, delegateFocus, preventFocus } from '../../utils/element-interaction';
+import { containsDeepActiveElement, deepActiveElement } from '../../utils/element-focus';
+import { createCtaRef, delegateFocus, focusNextTabbableAfter, preventFocus } from '../../utils/element-interaction';
 import { createEventWithTarget, KolEvent } from '../../utils/events';
 
 /**
  * The **SingleSelect** component creates a dropdown list from which exactly one predefined option can be selected.
  *
- * Like `kol-input-radio` and `kol-select`, the field holds a single choice. The clear button
- * removes the selection and empties the input text: all options show again and the field can go
- * back to empty at any time. While the field holds the focus, the typed text filters the options,
- * and a text naming an option by its exact label selects it right away; on leave the input shows
- * the label of the selected option again. The selection reports `input`; `change` follows when the
- * focus leaves the field, and a form `reset` restores the value the field carried when it loaded.
+ * The field shows the selected option in a readonly trigger and filters the options in a separate
+ * search field inside the listbox. The clear button removes the selection and empties the input
+ * text: the field goes back to empty, which is always reachable this way. While the picker is
+ * open, the typed text filters the options, and a text naming an option by its exact label
+ * selects it right away; the selection reports `input`, the matching `change` follows when the
+ * focus leaves the field. A form `reset` restores the value the field carried when it loaded.
  * Without a value the field starts empty.
  *
  * @slot - The label of the input field.
@@ -109,15 +109,29 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	@State()
 	public blockSuggestionMouseOver = false;
 
-	/** The options matching the text of the input. */
+	/** The options matching the text of the search field. */
 	@State()
 	public filteredOptions: Option<StencilUnknown>[] = [];
 
-	/** The text of the input: the label of the selected option or the text typed to filter the options. */
+	/** The label of the selected option, shown by the readonly trigger. */
 	@State()
 	public inputValue = '';
 
+	/** The filter text of the search field inside the listbox. */
+	@State()
+	public filterQuery = '';
+
 	private readonly clearButton = createButtonItem(() => this.host);
+
+	private readonly searchClearButton = createButtonItem(() => this.host);
+
+	/** The search input of the open listbox. */
+	private searchInput?: HTMLInputElement;
+
+	/** Focuses the search input once the opened picker is rendered. */
+	private pendingSearchFocus = false;
+	/** Set by the search field key handler; the host route skips the event it has already handled. */
+	private searchKeyOwned = false;
 
 	/** Whether the value changed since the last `change`; the change is reported when the focus leaves the field. */
 	private pendingChange = false;
@@ -128,6 +142,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
 	private readonly translateDeleteSelection = translate('kol-delete-selection');
+
+	private readonly translateClearSearch = translate('kol-clear-search');
+
+	private readonly translateSearchOptions = translate('kol-search-options');
 
 	private readonly translateNoResultsMessage = translate('kol-no-results-message');
 
@@ -306,11 +324,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			this._value = firstEnabledOption ? firstEnabledOption.value : null;
 			this.formAssociation.setFormAssociatedValue(this._value);
 		}
-		if (this.isOpen) {
-			this.setFilteredOptionsByQuery(this.inputValue);
-		} else {
-			this.updateInputValue(this._value);
-		}
+		this.updateInputValue(this._value);
 	}
 
 	/**
@@ -468,22 +482,52 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	public componentDidRender(): void {
 		this.syncFormField();
 		this.clearButton.syncListeners();
+		this.searchClearButton.syncListeners();
+		if (this.isOpen && this.pendingSearchFocus) {
+			this.searchInput = this.host?.shadowRoot?.querySelector('.kol-single-select__search-input') ?? undefined;
+			this.searchInput?.focus();
+			if (this.searchInput) {
+				this.pendingSearchFocus = false;
+			}
+		}
 	}
 
 	public disconnectedCallback(): void {
 		this.host?.closest('form')?.removeEventListener('reset', this.handleFormReset);
 		this.clearButton.destroy();
+		this.searchClearButton.destroy();
 		this.destroyFormField();
 	}
 
+	/**
+	 * The focus lives in the search field while the picker is open and on the trigger while it is
+	 * closed. The listener ignores the `keydown` CustomEvents of the component's own `emit` chain —
+	 * they share the native event name and would re-enter this handler endlessly. The search field
+	 * binds its own navigation; the host listener serves only the trigger.
+	 */
 	@Listen('keydown')
-	public handleHostKeyDown(event: KeyboardEvent): void {
-		this.handleListboxKeyDown(event);
+	public handleHostKeyDown(event: Event): void {
+		if (!(event instanceof KeyboardEvent)) {
+			return;
+		}
+		this.handleKeyDown(event);
+		if (this.searchKeyOwned) {
+			this.searchKeyOwned = false;
+			return;
+		}
+		// The trigger opens with its keys while the field holds the focus; the target of the event is
+		// whatever element the focus sits on inside the field, so the routing checks the field, not it.
+		// Without the owned check above the commit Enter would bubble here after the picker closed
+		// and open it again. A focused button inside the field, e.g. the clear button, consumes its
+		// own Enter and Space as the native click, so the trigger route leaves it alone.
+		if (!this.isOpen && containsDeepActiveElement(this.host) && deepActiveElement()?.tagName !== 'BUTTON') {
+			this.handleTriggerKeyDown(event);
+		}
 	}
 
 	@Listen('mousemove')
 	public handleMouseEvent(): void {
-		this.handleListboxMouseMove();
+		this.blockSuggestionMouseOver = false;
 	}
 
 	/** Waits for the focus to settle, so a move between the elements of the field is no focus of the field. */
@@ -497,18 +541,17 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	/**
-	 * Waits for the focus to settle, so a move between the elements of the field is no blur of the
-	 * field. On leaving, the input shows the label of the selected option again: the typed text is
-	 * only a filter while the field holds the focus.
+	 * Waits for the focus to settle. On leaving, the trigger shows the label of the selected option
+	 * again and the pending `change` is reported.
 	 */
 	@Listen('focusout')
 	public handleFocusOut(event: FocusEvent): void {
-		this.selectOptionByInputValue();
 		setTimeout(() => {
 			if (this.inputHasFocus && !containsDeepActiveElement(this.host)) {
 				this.reportPendingChange();
 				this.handleBlur(event);
 				this.isOpen = false;
+				this.filterQuery = '';
 				this.updateInputValue(this._value);
 			}
 		});
@@ -533,34 +576,109 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		this.moveFocus(this.filteredOptions ? this.filteredOptions.length - 1 - this.focusedIndex : 0, -1);
 	}
 
-	/** Enter, NumpadEnter and Space: clear the filter on the clear button, select the focused option, or open the listbox. */
+	/**
+	 * The highlight follows the keyboard navigation while the focus stays in the search field: the
+	 * active option carries the modifier class, the search field points at it through
+	 * `aria-activedescendant` and it is scrolled into view.
+	 */
+	protected focusOption(index: number): void {
+		const count = this.getOptionCount();
+		if (count === 0 || index < 0 || index >= count) {
+			return;
+		}
+		this.blockSuggestionMouseOver = true;
+		this.optionRefs[this.focusedIndex]?.classList.remove('kol-custom-suggestions-option--active');
+		this.focusedIndex = index;
+		const activeOption = this.optionRefs[index];
+		activeOption?.classList.add('kol-custom-suggestions-option--active');
+		activeOption?.scrollIntoView({ block: 'nearest' });
+		this.searchInput?.setAttribute('aria-activedescendant', this.getOptionId(index));
+	}
+
+	/** Commits the active option. */
 	protected handleConfirmKey(event: KeyboardEvent): void {
-		if (this.clearButtonFocused) {
-			this.clearSelection();
-			event.preventDefault();
-		} else if (this.isOpen) {
-			if (this.selectFocusedOption()) {
-				this.ctaRef.el?.focus();
-				this.handleListboxEvent(event, false);
-			}
-		} else {
-			this.toggleListbox(event);
+		event.preventDefault();
+		if (this.selectFocusedOption()) {
+			this.closePicker();
 		}
 	}
 
-	/** Opens the listbox with the focus on the option whose label is the text of the input, or closes it. */
-	private readonly toggleListbox = (event: Event): void => {
-		event?.preventDefault();
+	private openPicker(): void {
 		if (this.getRenderProp('disabled') === true) {
 			return;
 		}
+		// The focus flag precedes the state changes: a change triggers the render that consumes the
+		// flag in componentDidRender, so it has to be set before the first render is scheduled.
+		this.pendingSearchFocus = true;
+		this.isOpen = true;
+		this.filterQuery = '';
+		this.focusedIndex = -1;
+		this.blockSuggestionMouseOver = false;
+		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+	}
+
+	private closePicker(): void {
+		this.isOpen = false;
+		this.filterQuery = '';
+		this.focusedIndex = -1;
 		this.ctaRef.el?.focus();
-		if (this.isOpen) {
-			this.isOpen = false;
-		} else {
-			this.isOpen = true;
-			const selectedIndex = Array.isArray(this.filteredOptions) ? this.filteredOptions.findIndex((option) => option.label === this.inputValue) : -1;
-			this.focusOption(selectedIndex >= 0 ? selectedIndex : -1);
+	}
+
+	private handleTriggerKeyDown(event: KeyboardEvent): void {
+		switch (event.key) {
+			case 'Enter':
+			case ' ':
+			case 'NumpadEnter':
+			case 'ArrowDown':
+			case 'ArrowUp':
+				event.preventDefault();
+				this.openPicker();
+				break;
+		}
+	}
+
+	private readonly handleSearchKeyDown = (event: KeyboardEvent): void => {
+		this.searchKeyOwned = true;
+		switch (event.key) {
+			case 'ArrowDown':
+				event.preventDefault();
+				this.moveFocus(1);
+				break;
+			case 'ArrowUp':
+				event.preventDefault();
+				this.moveFocus(-1);
+				break;
+			case 'Home':
+				event.preventDefault();
+				this.focusFirstOption();
+				break;
+			case 'End':
+				event.preventDefault();
+				this.focusLastOption();
+				break;
+			case 'PageDown':
+				event.preventDefault();
+				this.moveFocus(10);
+				break;
+			case 'PageUp':
+				event.preventDefault();
+				this.moveFocus(-10, -1);
+				break;
+			case 'Enter':
+			case 'NumpadEnter':
+				event.preventDefault();
+				this.handleConfirmKey(event);
+				break;
+			case 'Escape':
+				event.preventDefault();
+				this.closePicker();
+				break;
+			case 'Tab':
+				this.isOpen = false;
+				this.filterQuery = '';
+				this.focusedIndex = -1;
+				focusNextTabbableAfter(this.host as HTMLElement);
+				break;
 		}
 	};
 
@@ -577,18 +695,6 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		return false;
 	}
 
-	/** Typeahead on the list: the first enabled option starting with the character. */
-	private focusOptionStartingWith(char: string): void {
-		const charLowerCase = char.toLowerCase();
-		const index =
-			Array.isArray(this.filteredOptions) &&
-			this.filteredOptions.findIndex((option) => (option.label as string).toLowerCase().startsWith(charLowerCase) && !option.disabled);
-
-		if (typeof index === 'number' && index >= 0) {
-			this.focusOption(index);
-		}
-	}
-
 	private setFilteredOptionsByQuery(query: string | undefined): void {
 		if (query === undefined) {
 			return;
@@ -602,17 +708,16 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		}
 	}
 
-	/** Shows the label of the option with the value, or an empty input without one. */
+	/** Shows the label of the option with the value, or an empty trigger without one. */
 	private updateInputValue(value?: StencilUnknown): void {
 		const matchedOption = this.getRenderProp('options')?.find((option) => option.value === value);
 		this.inputValue = matchedOption ? String(matchedOption.label) : '';
 	}
 
-	/** Selecting the selected option again only restores its label and the full list, without events. */
+	/** Selecting the selected option again only restores its label, without events. */
 	private selectOption(option: Option<StencilUnknown>): void {
 		if (option.value === this._value) {
 			this.inputValue = option.label as string;
-			this.filteredOptions = [...this.getRenderProp('options')];
 			return;
 		}
 
@@ -621,8 +726,6 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 
 		const detail = { name: this.getRenderProp('name') ?? '', value: option.value };
 		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), option.value);
-
-		this.filteredOptions = [...this.getRenderProp('options')];
 		this.formAssociation.setFormAssociatedValue(this._value);
 		this.pendingChange = true;
 	}
@@ -641,23 +744,18 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	/**
-	 * Removes the selection and clears the text of the input, lists all options and opens the
-	 * listbox. The removal reports `input` with `null` right away; the matching `change` follows
-	 * when the focus leaves the field.
+	 * Removes the selection and lists all options again: the picker stays open with the search field
+	 * focused, so a new selection is one step away. The removal reports `input` with `null` right
+	 * away; the matching `change` follows when the focus leaves the field.
 	 *
-	 * The focus moves to the input before the text is cleared: the clear button disappears with the
-	 * text, and a render that removes the focused button makes the browser blur it in the middle of
-	 * the patch, which leaves the listbox closed.
+	 * The focus flag precedes the state changes: a change triggers the render that consumes the flag
+	 * in componentDidRender, so it has to be set before the first render is scheduled.
 	 */
 	private clearSelection(): void {
 		if (this.getRenderProp('disabled') === true) {
 			return;
 		}
 
-		this.ctaRef.el?.focus();
-		this.focusedIndex = -1;
-		this.inputValue = '';
-		this.filteredOptions = [...this.getRenderProp('options')];
 		if (this._value !== null && this._value !== undefined) {
 			this._value = null;
 			this.formAssociation.setFormAssociatedValue(null);
@@ -665,44 +763,29 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), null);
 			this.pendingChange = true;
 		}
+		this.pendingSearchFocus = true;
 		this.isOpen = true;
-	}
-
-	/**
-	 * Runs whenever the focus leaves an element of the field: a text equal to an option label
-	 * (case-insensitive) selects that option, otherwise a selected value restores the full list
-	 * (#10501, #10617).
-	 */
-	private selectOptionByInputValue(): void {
-		const options = this.getRenderProp('options');
-		const matchingOption = options?.find((option) => (option.label as string)?.toLowerCase() === this.inputValue?.toLowerCase());
-
-		if (matchingOption) {
-			this.selectOption(matchingOption);
-		} else {
-			this.filteredOptions = [...(options ?? [])];
-		}
-	}
-
-	/**
-	 * Typing filters the options and opens the listbox. A typed text that names an option by its
-	 * exact label selects that option right away — like the typeahead of a native select — and fires
-	 * its `input` event; the matching `change` follows when the focus leaves the field.
-	 */
-	private readonly handleSingleSelectInput = (event: Event): void => {
-		const value = (event.target as HTMLInputElement).value;
-		this.inputValue = value;
-		this.isOpen = true;
-		this.setFilteredOptionsByQuery(value);
 		this.focusedIndex = -1;
-		const typedOption = this.getRenderProp('options')?.find((option) => (option.label as string)?.toLowerCase() === value?.toLowerCase());
-		if (typedOption && typedOption.value !== this._value) {
-			this.selectOption(typedOption);
+		this.filterQuery = '';
+		this.inputValue = '';
+		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+	}
+
+	private togglePicker = (): void => {
+		if (this.isOpen) {
+			this.closePicker();
+		} else {
+			this.openPicker();
 		}
 	};
 
-	private readonly handleSingleSelectClick = (event: MouseEvent): void => {
-		this.toggleListbox(event);
+	private handleTriggerClick = (event: MouseEvent): void => {
+		if (!this.isOpen) {
+			this.openPicker();
+			// The opening render focuses the search field; a trigger focus here would undo it.
+			this.handleClick(event);
+			return;
+		}
 		this.ctaRef.el?.focus();
 		this.handleClick(event);
 	};
@@ -710,14 +793,6 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	/** The input reports the blur; `focusout` on the host decides whether the focus left the field. */
 	private readonly handleInputBlur = (event: FocusEvent): void => {
 		this.handleFocusLeave(event);
-	};
-
-	private readonly handleDropdownKeyDown = (event: KeyboardEvent): void => {
-		if (event.key.length === 1 && /[a-z0-9]/i.test(event.key)) {
-			event.preventDefault();
-			this.isOpen = true;
-			this.focusOptionStartingWith(event.key);
-		}
 	};
 
 	/**
@@ -728,20 +803,36 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		this.pendingChange = false;
 		this.focusedIndex = -1;
 		this.isOpen = false;
+		this.filterQuery = '';
 		this._value = this.initialValue;
 		this.updateInputValue(this._value);
 		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
 		this.formAssociation.setFormAssociatedValue(this._value);
 	};
 
-	private readonly handleClearButtonClick = (): void => {
-		this.clearSelection();
-		this.ctaRef.el?.focus();
-		// Firefox sends no blur to the removed button.
-		this.clearButtonFocused = false;
+	/** The search field of the open picker: typing filters, exact labels commit, keys navigate. */
+	private readonly handleSearchInput = (event: Event): void => {
+		const value = (event.target as HTMLInputElement).value;
+		this.filterQuery = value;
+		this.setFilteredOptionsByQuery(value);
+		this.focusedIndex = -1;
+		const typedOption = this.getRenderProp('options')?.find((option) => (option.label as string)?.toLowerCase() === value?.toLowerCase());
+		if (typedOption && typedOption.value !== this._value) {
+			this.selectOption(typedOption);
+		}
 	};
 
-	private getInputProps(): InputFCProps {
+	private readonly handleSearchClearButtonClick = (): void => {
+		this.filterQuery = '';
+		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+		this.searchInput?.focus();
+	};
+
+	private readonly handleClearButtonClick = (): void => {
+		this.clearSelection();
+	};
+
+	private getTriggerProps(): InputFCProps {
 		const { ariaDescribedBy, hasError } = this.getAria();
 		const id = this.id;
 		const disabled = this.getRenderProp('disabled') === true;
@@ -764,11 +855,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			touched: this.getRenderProp('touched'),
 			msg: this.getRenderProp('msg'),
 			...(shortKey ? { 'aria-keyshortcuts': shortKey } : {}),
-			'aria-activedescendant': this.getActiveDescendant(),
-			'aria-autocomplete': 'both',
 			'aria-controls': createRelatedUniqueId(id, 'listbox'),
 			'aria-describedby': ariaDescribedBy.length > 0 ? ariaDescribedBy.join(' ') : undefined,
 			'aria-expanded': this.isOpen ? 'true' : 'false',
+			'aria-haspopup': 'listbox',
 			'aria-label': hideLabel && typeof label === 'string' ? label : undefined,
 			'aria-labelledby': createRelatedUniqueId(id, 'label'),
 			autocapitalize: 'off',
@@ -778,13 +868,15 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			ref: this.ctaRef,
 			role: 'combobox',
 			type: 'text',
-			onBlur: this.handleInputBlur,
-			onClick: this.handleSingleSelectClick,
-			onFocus: this.handleFocus,
-			onInput: this.handleSingleSelectInput,
-			onKeyDown: this.handleKeyDown,
-			ariaDescribedBy,
+			readonly: true,
 			'aria-invalid': hasError ? 'true' : undefined,
+			onBlur: this.handleInputBlur,
+			onClick: this.handleTriggerClick,
+			onFocus: this.handleFocus,
+			// The click focuses the search field of the opened picker; without this, the browser's click
+			// default would refocus the trigger after the picker already focused the search field.
+			onMouseDown: preventFocus,
+			ariaDescribedBy,
 		} as InputFCProps;
 	}
 
@@ -802,11 +894,12 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 				id={this.getOptionId(index)}
 				index={index}
 				option={option.label}
-				searchTerm={this.inputValue}
+				searchTerm={this.filterQuery}
 				ref={(el) => {
 					if (el) this.optionRefs[index] = el;
 				}}
 				selected={this._value === option.value}
+				active={index === this.focusedIndex}
 				disabled={option.disabled ? true : false}
 				onClick={(event: Event) => {
 					if (option.disabled) {
@@ -814,16 +907,10 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 					}
 					event.preventDefault();
 					this.selectOption(option);
-					this.isOpen = false;
-					this.ctaRef.el?.focus();
+					this.closePicker();
 				}}
 				onMouseOver={() => {
 					if (!this.blockSuggestionMouseOver && !option.disabled) {
-						this.focusOption(index);
-					}
-				}}
-				onFocus={() => {
-					if (!option.disabled) {
 						this.focusOption(index);
 					}
 				}}
@@ -839,6 +926,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		const isDisabled = this.getRenderProp('disabled') === true;
 		const showNoResults = this.isOpen && !isDisabled && this.hasNoResults();
 		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons') });
+		const listboxId = createRelatedUniqueId(this.id, 'listbox');
 
 		return (
 			<Host>
@@ -859,7 +947,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 						endAdornment={endAdornment}
 					>
 						<ListboxGroupFC block="kol-single-select">
-							<InputFC {...this.getInputProps()} />
+							<InputFC {...this.getTriggerProps()} />
 							{this.inputValue && this.getRenderProp('hasClearButton') && (
 								<ButtonFC
 									{...this.clearButton.getFcProps(
@@ -871,9 +959,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 											_disabled: isDisabled,
 											_on: {
 												onClick: this.handleClearButtonClick,
-												onFocus: this.handleClearButtonFocus,
-												onBlur: this.handleClearButtonBlur,
-												// The click keeps the focus on the input: the button disappears while the input
+												// The click keeps the focus on the trigger: the button disappears while the trigger
 												// holds the focus, and a focus move to the removed button breaks the patch.
 												onMouseDown: preventFocus,
 											},
@@ -882,20 +968,63 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 									)}
 								/>
 							)}
-							<SingleSelectToggleFC disabled={isDisabled} handleClick={this.toggleListbox} />
+							<SingleSelectToggleFC disabled={isDisabled} handleClick={this.togglePicker} />
 						</ListboxGroupFC>
-						<CustomSuggestionsOptionsGroupFC
-							blockSuggestionMouseOver={this.blockSuggestionMouseOver}
-							onKeyDown={this.handleDropdownKeyDown}
-							style={{ '--visible-options': `${this.getRenderProp('rows') ?? 5}` }}
-							hidden={!this.isOpen || isDisabled}
-							id={createRelatedUniqueId(this.id, 'listbox')}
-							aria-labelledby={createRelatedUniqueId(this.id, 'label')}
-						>
-							{this.renderOptions()}
-						</CustomSuggestionsOptionsGroupFC>
-						{showNoResults && <SingleSelectNoResultsFC message={this.translateNoResultsMessage} />}
-						<SingleSelectNoResultsStatusFC message={showNoResults ? this.translateNoResultsMessage : ''} />
+						<div class={clsx('kol-single-select__picker', { 'kol-single-select__picker--open': this.isOpen })} hidden={!this.isOpen || isDisabled}>
+							<div class="kol-single-select__search">
+								<input
+									class="kol-single-select__search-input"
+									type="text"
+									value={this.filterQuery}
+									placeholder={this.getRenderProp('placeholder')}
+									aria-label={this.translateSearchOptions}
+									aria-controls={listboxId}
+									aria-activedescendant={this.getActiveDescendant()}
+									autocapitalize="off"
+									autocorrect="off"
+									autocomplete="off"
+									ref={(el) => {
+										this.searchInput = el as HTMLInputElement;
+									}}
+									onFocus={this.handleFocus}
+									onBlur={this.handleInputBlur}
+									onInput={this.handleSearchInput}
+									onKeyDown={this.handleSearchKeyDown}
+								/>
+								{this.filterQuery && this.getRenderProp('hasClearButton') && (
+									<ButtonFC
+										{...this.searchClearButton.getFcProps(
+											{
+												_icons: 'kolicon-cross',
+												_label: this.translateClearSearch,
+												_hideLabel: true,
+												_variant: 'ghost',
+												_disabled: isDisabled,
+												_on: {
+													onClick: this.handleSearchClearButtonClick,
+													onMouseDown: preventFocus,
+												},
+											},
+											{ class: 'kol-single-select__search-clear' },
+										)}
+									/>
+								)}
+							</div>
+							<ul
+								class={clsx('kol-custom-suggestions-options-group', {
+									'kol-custom-suggestions-options-group--open': this.isOpen,
+									'kol-custom-suggestions-options-group--cursor-hidden': this.blockSuggestionMouseOver,
+								})}
+								id={listboxId}
+								role="listbox"
+								aria-labelledby={createRelatedUniqueId(this.id, 'label')}
+								style={{ '--visible-options': `${this.getRenderProp('rows') ?? 5}` }}
+							>
+								{this.renderOptions()}
+							</ul>
+							{showNoResults && <SingleSelectNoResultsFC message={this.translateNoResultsMessage} />}
+							<SingleSelectNoResultsStatusFC message={showNoResults ? this.translateNoResultsMessage : ''} />
+						</div>
 					</InputContainerFC>
 				</FormFieldFC>
 			</Host>

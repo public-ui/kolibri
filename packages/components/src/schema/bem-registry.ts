@@ -598,7 +598,7 @@ export type KoliBriComponentsBemSchema = {
 		modifiers: null;
 	};
 	'kol-custom-suggestions-option': {
-		modifiers: Set<'disabled'>;
+		modifiers: Set<'active' | 'disabled'>;
 	};
 	'kol-custom-suggestions-options-group': {
 		modifiers: Set<'cursor-hidden' | 'open'>;
@@ -1310,7 +1310,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		modifiers: null,
 	},
 	'kol-custom-suggestions-option': {
-		modifiers: new Set(['disabled']),
+		modifiers: new Set(['active', 'disabled']),
 	},
 	'kol-custom-suggestions-options-group': {
 		modifiers: new Set(['cursor-hidden', 'open']),

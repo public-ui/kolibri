@@ -10,7 +10,7 @@ const options: Option<StencilUnknown>[] = [
 ];
 
 const fireInput = (instance: KolSingleSelect, value: string): void => {
-	instance['handleSingleSelectInput']({ target: { value } } as unknown as Event);
+	instance['handleSearchInput']({ target: { value } } as unknown as Event);
 };
 
 describe('kol-single-select value semantics (#11654)', () => {

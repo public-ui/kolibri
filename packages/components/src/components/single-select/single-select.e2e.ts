@@ -28,14 +28,34 @@ const KEYBOARD_OPTIONS = [
 
 type RecordingWindow = Window & { recorded: unknown[] };
 
-/** The text of the focused option, `input` while the input has the focus. */
+/**
+ * The text of the focused option, `trigger` while the trigger input has the focus, `input` while
+ * the search input has the focus and the tag name of anything else.
+ */
 const getFocused = (page: Page) =>
 	page.locator(COMPONENT_NAME).evaluate((element: HTMLElement) => {
 		const active = element.shadowRoot?.activeElement;
-		return active?.tagName === 'LI' ? active.textContent : (active?.tagName.toLowerCase() ?? null);
+		if (active?.tagName === 'LI') {
+			return active.textContent;
+		}
+		const className = typeof active?.className === 'string' ? active.className : '';
+		if (className.includes('kol-single-select__search-input')) {
+			return 'input';
+		}
+		if (className.includes('kol-single-select__input')) {
+			return 'trigger';
+		}
+		return active?.tagName.toLowerCase() ?? null;
 	});
 
 const isOpen = (page: Page) => page.locator('.kol-custom-suggestions-options-group--open').isVisible();
+
+/** The text of the option the search field points at via `aria-activedescendant`, `input` without one. */
+const getActiveOptionText = (page: Page) =>
+	page.locator(COMPONENT_NAME).evaluate((element: HTMLElement) => {
+		const activeId = element.shadowRoot?.querySelector('.kol-single-select__search-input')?.getAttribute('aria-activedescendant');
+		return activeId ? (element.shadowRoot?.querySelector(`#${activeId}`)?.textContent ?? null) : 'input';
+	});
 
 const getOptionTexts = (page: Page) => page.locator('li.kol-custom-suggestions-option').allTextContents();
 
@@ -83,6 +103,7 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(page.getByRole('listbox')).toBeVisible();
 
 			await page.keyboard.press('Escape');
+			await page.keyboard.press('Escape');
 
 			await expect(page.getByRole('listbox')).toHaveCount(0);
 		});
@@ -106,10 +127,10 @@ test.describe(COMPONENT_NAME, () => {
 		test('should filter options when typing and select the filtered one', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Input" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
 			const input = page.locator('input.kol-single-select__input');
+			const search = page.locator('.kol-single-select__search-input');
 			await input.click();
 
-			await page.locator('input.kol-single-select__input').focus();
-			await page.locator('input.kol-single-select__input').fill('We');
+			await search.fill('We');
 
 			await expect(page.getByText('West')).toBeVisible();
 			await expect(page.getByText('North')).toHaveCount(0);
@@ -162,14 +183,14 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(clearButton).not.toBeVisible();
 		});
 
-		test('should select option with SPACE key & close list', async ({ page }) => {
+		test('should select the active option with Enter & close list', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Input" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
 			const input = page.locator('input.kol-single-select__input');
+			const search = page.locator('.kol-single-select__search-input');
 			await input.click();
 
-			await input.click();
-			await input.press('ArrowDown');
-			await input.press('Space');
+			await page.keyboard.press('ArrowDown');
+			await search.press('Enter');
 
 			await expect(page.locator('kol-single-select')).toHaveJSProperty('_value', 'N');
 
@@ -208,7 +229,9 @@ test.describe(COMPONENT_NAME, () => {
 		test('should display no results message when input does not match', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Test" _options='[{"label":"North","value":"N"}]'></kol-single-select>`);
 			const input = page.locator('input.kol-single-select__input');
-			await input.fill('Something');
+			const search = page.locator('.kol-single-select__search-input');
+			await input.click();
+			await search.fill('Something');
 			const noResult = page.locator('.kol-single-select__no-results-message');
 			await expect(noResult).toHaveText('Keine Ergebnisse gefunden.');
 			await expect(noResult).toBeVisible();
@@ -216,7 +239,9 @@ test.describe(COMPONENT_NAME, () => {
 
 		test('announces the no results message outside of the listbox, which stays empty', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Test" _options='[{"label":"North","value":"N"}]'></kol-single-select>`);
-			await page.locator('input.kol-single-select__input').fill('Something');
+			const input = page.locator('input.kol-single-select__input');
+			await input.click();
+			await page.locator('.kol-single-select__search-input').fill('Something');
 
 			await expect(page.getByRole('status')).toHaveText('Keine Ergebnisse gefunden.');
 			await expect(page.locator('[role="listbox"] [role="alert"]')).toHaveCount(0);
@@ -407,9 +432,14 @@ test.describe(COMPONENT_NAME, () => {
 			);
 			await recordEvents(page);
 			await page.locator('input.kol-single-select__input').focus();
+			await page.waitForChanges();
 		});
 
 		test('moves through the enabled options with the arrow keys, Home, End, PageUp and PageDown', async ({ page }) => {
+			// The first ArrowDown opens the picker; the navigation starts in the search field.
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await getActiveOptionText(page)).toBe('input');
 			const steps: [string, string | null][] = [
 				['ArrowDown', 'Alpha'],
 				['ArrowDown', 'Gamma'],
@@ -420,39 +450,51 @@ test.describe(COMPONENT_NAME, () => {
 				['PageUp', 'Epsilon'],
 				['ArrowUp', 'Delta'],
 			];
-			for (const [key, focused] of steps) {
+			for (const [key, active] of steps) {
 				await page.keyboard.press(key);
 				await page.waitForChanges();
-				expect([key, await getFocused(page)]).toEqual([key, focused]);
+				expect([key, await getActiveOptionText(page)]).toEqual([key, active]);
 			}
 			expect(await isOpen(page)).toBe(true);
 		});
 
-		test('focuses the first option starting with a typed character', async ({ page }) => {
+		test('filters to the options containing a typed character', async ({ page }) => {
 			await page.keyboard.press('ArrowDown');
-			await page.keyboard.press('e');
+			await page.locator('.kol-single-select__search-input').press('e');
 			await page.waitForChanges();
-			expect(await getFocused(page)).toBe('Epsilon');
+			expect(await getOptionTexts(page)).toEqual(['Beta', 'Delta', 'Epsilon']);
 		});
 
-		test('selects with Space and Enter without submitting the form, and reopens with Enter', async ({ page }) => {
+		test('selects with search field and Enter without submitting the form, and reopens with Enter', async ({ page }) => {
 			const component = page.locator(COMPONENT_NAME);
+			// ArrowUp öffnet den Picker mit Fokus im Suchfeld; der zweite ArrowUp aktiviert die letzte Option
 			await page.keyboard.press('ArrowUp');
-			await page.keyboard.press('Space');
+			await page.waitForChanges();
+			await page.keyboard.press('ArrowUp');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(true);
+			expect(await getActiveOptionText(page)).toBe('Epsilon');
+
+			await page.keyboard.press('Enter');
 			await page.waitForChanges();
 			expect(await readEvents(page)).toEqual([['input', 'e']]);
 			expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('Epsilon');
+			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'trigger']);
 
 			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
 			expect(await readEvents(page)).toEqual([['input', 'a']]);
-			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'input']);
+			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'trigger']);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('a');
 
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
-			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'Alpha']);
+			// The opening focuses the search field again.
+			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 			expect(await readEvents(page)).toEqual([]);
 
 			// The change is reported once, with the final value, when the focus leaves the field.
@@ -467,7 +509,8 @@ test.describe(COMPONENT_NAME, () => {
 				element._value = 'a';
 			});
 			await page.waitForChanges();
-			await page.locator('input.kol-single-select__input').fill('gam');
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').fill('gam');
 			await page.waitForChanges();
 			expect([await isOpen(page), await getOptionTexts(page)]).toEqual([true, ['Gamma']]);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('a');
@@ -475,7 +518,8 @@ test.describe(COMPONENT_NAME, () => {
 		});
 
 		test('selects the option whose label matches the typed text when the focus leaves', async ({ page }) => {
-			await page.locator('input.kol-single-select__input').fill('gamma');
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').fill('gamma');
 			await page.locator('#after').focus();
 			await page.waitForChanges();
 			expect(await readEvents(page)).toEqual([
@@ -491,10 +535,10 @@ test.describe(COMPONENT_NAME, () => {
 				element._value = 'a';
 			});
 			await page.waitForChanges();
-			await page.locator('input.kol-single-select__input').fill('gam');
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').fill('gam');
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await getOptionTexts(page)).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon']);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('a');
 			// The typed text was only a filter; the input shows the selected value again.
 			expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('Alpha');
@@ -503,7 +547,8 @@ test.describe(COMPONENT_NAME, () => {
 
 		test('empties the input on leave when nothing is selected', async ({ page }) => {
 			const component = page.locator(COMPONENT_NAME);
-			await page.locator('input.kol-single-select__input').fill('xyz');
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').fill('xyz');
 			await page.locator('#after').focus();
 			await page.waitForChanges();
 			expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('');
@@ -536,17 +581,18 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await readEvents(page)).toEqual([['change', null]]);
 		});
 
-		test('clears the typed text without a selection when the clear button is clicked', async ({ page }) => {
+		test('clears the typed text without a selection when the search clear button is clicked', async ({ page }) => {
 			const component = page.locator(COMPONENT_NAME);
-			const clearButton = page.locator('.kol-single-select__delete button');
-			await page.locator('input.kol-single-select__input').fill('gam');
+			const searchClear = page.locator('.kol-single-select__search-clear button');
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').fill('gam');
 			await page.waitForChanges();
-			await expect(clearButton).toHaveCount(1);
-			await clearButton.click();
+			await expect(searchClear).toHaveCount(1);
+			await searchClear.click();
 			await page.waitForChanges();
 			expect(await readEvents(page)).toEqual([]);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
-			expect(await page.locator('input.kol-single-select__input').inputValue()).toBe('');
+			expect(await page.locator('.kol-single-select__search-input').inputValue()).toBe('');
 			expect(await isOpen(page)).toBe(true);
 		});
 
@@ -574,12 +620,14 @@ test.describe(COMPONENT_NAME, () => {
 
 		test('leaves the field on Tab while the listbox is open and shows all options when reopened', async ({ page }) => {
 			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('ArrowDown');
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
 			await readEvents(page);
 
-			// Clear drücken, dann tippen, ohne dass der Text ein Label matcht
-			await page.locator('input.kol-single-select__input').type('d');
+			// Tippen, ohne dass der Text ein Label matcht
+			await page.locator('input.kol-single-select__input').click();
+			await page.locator('.kol-single-select__search-input').type('d');
 			await page.waitForChanges();
 			await page.keyboard.press('Tab');
 			await page.waitForChanges();
@@ -595,5 +643,37 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await getOptionTexts(page)).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon']);
 			expect(await readEvents(page)).toEqual([]);
 		});
+	});
+});
+
+test.describe('reopen after clear and unmatched filter', () => {
+	test('shows all options when reopening after clear, type and leave', async ({ page }) => {
+		await setContentWithRetry(
+			page,
+			`<kol-single-select _label="Input" _options='${JSON.stringify(OPTIONS)}'></kol-single-select><button id="after" type="button">After</button>`,
+		);
+		const input = page.locator('input.kol-single-select__input');
+		const clearButton = page.locator('.kol-single-select__delete button');
+		const getOptionCount = () =>
+			page.evaluate(() => document.querySelector('kol-single-select')?.shadowRoot?.querySelectorAll('.kol-custom-suggestions-options-group li').length);
+
+		await input.click();
+		await page.getByRole('listbox').getByText('East').click({ force: true });
+		await expect(input).toHaveValue('East');
+
+		await clearButton.click({ force: true });
+		await expect(input).toHaveValue('');
+
+		await page.locator('.kol-single-select__search-input').type('d');
+		expect(await getOptionCount()).toBe(0);
+
+		await page.keyboard.press('Tab');
+		await expect(await isOpen(page)).toBe(false);
+
+		await input.click();
+		await page.keyboard.press('ArrowDown');
+		expect(await isOpen(page)).toBe(true);
+		expect(await getOptionCount()).toBe(OPTIONS.length);
+		expect(await page.locator('kol-single-select').evaluate((e: HTMLKolSingleSelectElement) => e._value)).toBeNull();
 	});
 });
