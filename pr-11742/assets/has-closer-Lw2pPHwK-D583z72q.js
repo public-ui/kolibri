@@ -1,1 +1,0 @@
-import{b as e,l as t}from"./props-from-config-DtTPDDGn-DL5A4exU.js";var n=t(`hasCloser`,!1,e);export{n as t};

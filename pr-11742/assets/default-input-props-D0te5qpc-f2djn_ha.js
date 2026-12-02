@@ -1,0 +1,1 @@
+import"./index-BrUYklD2-vgXEq34z.js";import{M as e}from"./props-from-config-DtTPDDGn-BK9AK4co.js";function t({ariaDescribedBy:t,hideLabel:n,label:r}){return{title:``,autoCapitalize:`off`,autoCorrect:`off`,"aria-describedby":t?.length?t.join(` `):void 0,"aria-label":n&&r?e(r):void 0}}export{t};
