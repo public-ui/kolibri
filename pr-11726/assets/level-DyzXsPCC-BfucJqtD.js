@@ -1,0 +1,1 @@
+import"./index-DeuyQou8-BrsFgcLS.js";import{l as e,w as t}from"./props-from-config--ILF0Bqs-DWi0b2rL.js";var n=[0,1,2,3,4,5,6],r=e(`level`,0,e=>t(e),e=>n.includes(e));export{r as t};

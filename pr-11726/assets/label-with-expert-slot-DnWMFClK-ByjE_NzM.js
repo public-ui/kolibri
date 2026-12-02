@@ -1,0 +1,1 @@
+import"./index-DeuyQou8-BrsFgcLS.js";import{T as e,l as t}from"./props-from-config--ILF0Bqs-DWi0b2rL.js";import{i as n}from"./validators-61kS9xZo-CHd8AMkZ.js";import{t as r}from"./label-hints-7g2Te5fa-BvphbbdL.js";var i=t(`label`,``,e,n,{hints:r});export{i as t};
