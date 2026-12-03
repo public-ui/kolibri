@@ -6,7 +6,7 @@ import type { PropsConfigShape, WebComponentInterface } from '../../internal/fun
 import type { PaginationApi } from '../../internal/functional-components/pagination/api';
 import { paginationPropsConfig } from '../../internal/functional-components/pagination/api';
 import { PaginationFC } from '../../internal/functional-components/pagination/component';
-import type { PaginationItem, PaginationPropsStore, PaginationRenderProps } from '../../internal/functional-components/pagination/item';
+import type { PaginationRenderProps } from '../../internal/functional-components/pagination/item';
 import { createPaginationItem } from '../../internal/functional-components/pagination/item';
 import type {
 	BoundaryCountPropType,
@@ -37,9 +37,18 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@State()
 	private renderCount = 0;
 
-	private item!: PaginationItem;
-
 	protected readonly propsConfig: PropsConfigShape = paginationPropsConfig;
+
+	private readonly item = createPaginationItem({
+		getEventTarget: () => this.host,
+		requestRender: () => {
+			this.renderCount++;
+		},
+		store: {
+			get: (key: keyof PaginationRenderProps) => this.getRenderProp(key as never),
+			set: (key: keyof PaginationRenderProps, value: unknown) => this.setRenderProp(key as never, value as never),
+		},
+	});
 
 	/**
 	 * Defines the amount of pages to show next to the outer arrow buttons.
@@ -164,17 +173,6 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	}
 
 	public componentWillLoad(): void {
-		const store = {
-			get: (key: keyof PaginationRenderProps) => this.getRenderProp(key as never),
-			set: (key: keyof PaginationRenderProps, value: unknown) => this.setRenderProp(key as never, value as never),
-		} as PaginationPropsStore;
-		this.item = createPaginationItem({
-			getEventTarget: () => this.host,
-			requestRender: () => {
-				this.renderCount++;
-			},
-			store,
-		});
 		this.item.load(
 			{
 				boundaryCount: this._boundaryCount,
