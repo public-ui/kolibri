@@ -1,1 +1,0 @@
-import{E as e}from"./index-BZoKrJE3-CP-EvLzm.js";import{A as t,k as n}from"./index-B6U16f-Q.js";var r=(e,r)=>(n()??t(`de`)).translate(e,r);e()&&(r=e=>e);export{r as t};
