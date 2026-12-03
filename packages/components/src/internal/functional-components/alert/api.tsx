@@ -39,7 +39,7 @@ export type AlertApi = ApiFromConfig<
 			/**
 			 * DOM id of the heading, referenced by the content's aria-describedby attribute.
 			 * Generated once per web component instance — unique even when several alerts render
-			 * into the same shadow root (toast container, form).
+			 * into the same shadow root (form).
 			 */
 			headingId: string;
 			/**

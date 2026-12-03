@@ -7,8 +7,6 @@ import { BaseFormFieldWebComponent } from '../../internal/functional-components/
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { NumberValueType } from '../../internal/functional-components/form-field/number-value';
-import { getNumberValueType, parseInputNumberValue, remapNumberValue } from '../../internal/functional-components/form-field/number-value';
 import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { IconFC } from '../../internal/functional-components/icon/component';
@@ -48,7 +46,6 @@ import type {
 	LabelWithExpertSlotPropType,
 	MsgPropType,
 	NamePropType,
-	NumberString,
 	PlaceholderPropType,
 	ReadOnlyPropType,
 	RequiredPropType,
@@ -105,9 +102,6 @@ export class KolInputNumber
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
-	/** Type in which `_value` was set; `getValue()` and the events return the value in this type. */
-	private valueType: NumberValueType = 'null';
-
 	/**
 	 * Whether the field has a value, rendered as the root class `has-value`. It is a plain field, not
 	 * state: it follows the initial value and every `change`, and the class follows with the next
@@ -130,7 +124,7 @@ export class KolInputNumber
 
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
+		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
 	}
 
@@ -155,7 +149,7 @@ export class KolInputNumber
 
 	@Watch('_autoComplete')
 	public watchAutoComplete(value?: AutoCompletePropType): void {
-		autoCompleteProp.apply(value, (v) => this.setRenderProp('autoComplete', v));
+		this.applyProp(autoCompleteProp, value);
 	}
 
 	/**
@@ -211,7 +205,7 @@ export class KolInputNumber
 
 	@Watch('_icons')
 	public watchIcons(value?: IconsHorizontalPropType): void {
-		horizontalIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
+		this.applyProp(horizontalIconsProp, value);
 	}
 
 	/**
@@ -240,22 +234,22 @@ export class KolInputNumber
 	 * Defines the maximum value of the element.
 	 */
 	@Prop()
-	public _max?: number | NumberString = undefined;
+	public _max?: number = undefined;
 
 	@Watch('_max')
-	public watchMax(value?: number | NumberString): void {
-		inputMaxProp.apply(value, (v) => this.setRenderProp('max', v));
+	public watchMax(value?: number): void {
+		this.applyProp(inputMaxProp, value);
 	}
 
 	/**
 	 * Defines the smallest possible input value.
 	 */
 	@Prop()
-	public _min?: number | NumberString = undefined;
+	public _min?: number = undefined;
 
 	@Watch('_min')
-	public watchMin(value?: number | NumberString): void {
-		inputMinProp.apply(value, (v) => this.setRenderProp('min', v));
+	public watchMin(value?: number): void {
+		this.applyProp(inputMinProp, value);
 	}
 
 	/**
@@ -299,7 +293,7 @@ export class KolInputNumber
 
 	@Watch('_placeholder')
 	public watchPlaceholder(value?: PlaceholderPropType): void {
-		placeholderProp.apply(value, (v) => this.setRenderProp('placeholder', v));
+		this.applyProp(placeholderProp, value);
 	}
 
 	/**
@@ -310,7 +304,7 @@ export class KolInputNumber
 
 	@Watch('_readOnly')
 	public watchReadOnly(value?: ReadOnlyPropType): void {
-		readOnlyProp.apply(value, (v) => this.setRenderProp('readOnly', v));
+		this.applyProp(readOnlyProp, value);
 	}
 
 	/**
@@ -321,7 +315,7 @@ export class KolInputNumber
 
 	@Watch('_required')
 	public watchRequired(value?: RequiredPropType): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
+		this.applyProp(requiredProp, value);
 	}
 
 	/**
@@ -332,7 +326,7 @@ export class KolInputNumber
 
 	@Watch('_shortKey')
 	public watchShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
+		this.applyProp(shortKeyProp, value);
 		validateAccessAndShortKey(this._accessKey, value);
 	}
 
@@ -347,7 +341,7 @@ export class KolInputNumber
 		if (value === undefined || value === null) {
 			this.unsetRenderProp('smartButton');
 		} else {
-			smartButtonProp.apply(value, (v) => this.setRenderProp('smartButton', v));
+			this.applyProp(smartButtonProp, value);
 		}
 	}
 
@@ -355,11 +349,11 @@ export class KolInputNumber
 	 * Defines the step size for value changes.
 	 */
 	@Prop()
-	public _step?: number | NumberString = undefined;
+	public _step?: number = undefined;
 
 	@Watch('_step')
-	public watchStep(value?: number | NumberString): void {
-		stepProp.apply(value, (v) => this.setRenderProp('step', v));
+	public watchStep(value?: number): void {
+		this.applyProp(stepProp, value);
 	}
 
 	/**
@@ -370,7 +364,7 @@ export class KolInputNumber
 
 	@Watch('_suggestions')
 	public watchSuggestions(value?: SuggestionsPropType): void {
-		suggestionsProp.apply(value, (v) => this.setRenderProp('suggestions', v));
+		this.applyProp(suggestionsProp, value);
 	}
 
 	/**
@@ -411,16 +405,13 @@ export class KolInputNumber
 	 * Defines the value of the element.
 	 */
 	@Prop({ mutable: true, reflect: true })
-	public _value?: number | NumberString | null = undefined;
+	public _value?: number | null = undefined;
 
 	/** A value reset to `null` keeps the remembered type. */
 	@Watch('_value')
-	public watchValue(value?: number | NumberString | null): void {
-		inputNumberValueProp.apply(value, (v) => this.setRenderProp('value', v));
+	public watchValue(value?: number | null): void {
+		this.applyProp(inputNumberValueProp, value);
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
-		if (value !== undefined && value !== null) {
-			this.valueType = getNumberValueType(value);
-		}
 	}
 
 	/**
@@ -431,15 +422,19 @@ export class KolInputNumber
 
 	@Watch('_variant')
 	public watchVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	/**
 	 * Returns the current value.
 	 */
 	@Method()
-	public getValue(): Promise<number | NumberString | null> {
-		return Promise.resolve(this.remapValue(this.getRenderProp('value')));
+	public getValue(): Promise<number | null> {
+		const value = this.getRenderProp('value');
+		if (Number.isNaN(value) || value === null || value === undefined) {
+			return Promise.resolve(null);
+		}
+		return Promise.resolve(this.getRenderProp('value'));
 	}
 
 	/**
@@ -506,13 +501,13 @@ export class KolInputNumber
 		this.destroyFormField();
 	}
 
-	private remapValue(value?: number | null): number | NumberString | null {
-		return remapNumberValue(value, this.valueType);
-	}
-
-	/** The value of the native input in the type in which `_value` was set. */
-	private readInputValue(): number | NumberString | null {
-		return this.remapValue(parseInputNumberValue(this.ctaRef.el?.value));
+	/** The value of the native input as a number */
+	private readInputValue(): number | null {
+		const value = this.ctaRef.el?.valueAsNumber;
+		if (Number.isNaN(value) || value === null || value === undefined) {
+			return null;
+		}
+		return value;
 	}
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */

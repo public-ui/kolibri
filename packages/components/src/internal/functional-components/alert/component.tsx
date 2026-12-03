@@ -37,7 +37,7 @@ const UNSET_BUTTON_PROP = undefined as never;
  * to sync the listeners in.
  *
  * All remaining HTML attributes (`id`, `role`, `aria-*`, `ref`, …) are forwarded onto the root
- * node — internal consumers (form, form-field-msg, toast-item) rely on that passthrough.
+ * node — internal consumers (form, form-field-msg) rely on that passthrough.
  */
 /** The consumer's callbacks stay with the web component, which invokes them in its closer handler. */
 export type AlertFCProps = Omit<FunctionalComponentProps<AlertApi>, 'on'>;

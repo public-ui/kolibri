@@ -88,7 +88,7 @@ export const ButtonShortKey: FC = () => {
 
 				<p>
 					This button wires the announced short key up manually: a <code>keydown</code> listener triggers the same action as a click. Press <kbd>Alt</kbd> +{' '}
-					<kbd>M</kbd> (or click the button) to open the toast.
+					<kbd>M</kbd> (or click the button) to show the event.
 				</p>
 				<div className="flex flex-wrap gap-4">
 					<KolButton _label="With working M short key" _shortKey={interactiveShortKey} _on={dummyEventHandler} />

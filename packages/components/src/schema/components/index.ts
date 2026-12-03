@@ -12,4 +12,3 @@ export * from './table';
 export * from './tableStateless';
 export * from './tabs';
 export * from './textarea';
-export * from './toaster';

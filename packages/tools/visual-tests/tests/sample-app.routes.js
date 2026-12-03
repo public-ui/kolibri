@@ -17,7 +17,7 @@ export const ROUTES = new Map();
  *   - skip: boolean (Default: false)
  *   - forceFullPage: boolean (Default: false) – capture the route as one full-page screenshot instead
  *     of one element screenshot per `data-visual-block` container. Required for routes without blocks:
- *     overlays that extend beyond any block (dialog, drawer, toast, open popover), focus-dependent
+ *     overlays that extend beyond any block (dialog, drawer, open popover), focus-dependent
  *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
  *   - viewportSize:
  *     - width (Default: 800)
@@ -114,11 +114,21 @@ ROUTES.set('form/basic', {
 		},
 	},
 });
-ROUTES.set('form/error-list', {
+/* The viewport is taller than the block with the rendered error list: Firefox captures blocks taller
+   than the viewport by scrolling and stitching, which smears the 1px edges of the error list box. */
+ROUTES.set('form/error-list?submitted=true', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
-			height: 600,
+			height: 800,
+		},
+	},
+});
+ROUTES.set('form/result?submitted=true', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 500,
 		},
 	},
 });
@@ -203,6 +213,14 @@ ROUTES.set('input-email/counter?noColumns', {
 	},
 });
 ROUTES.set('input-file/basic?noColumns', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 0,
+		},
+	},
+});
+ROUTES.set('input-file/with-file?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -670,15 +688,6 @@ ROUTES.set('textarea/with-counter', {
 		viewportSize: {
 			width: 200,
 			height: 0,
-		},
-	},
-});
-ROUTES.set('toast/configurator', {
-	snapshot: {
-		forceFullPage: true,
-		viewportSize: {
-			width: 600,
-			height: 750,
 		},
 	},
 });

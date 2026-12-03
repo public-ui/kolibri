@@ -543,3 +543,19 @@ import { setTagNameTransformer } from '@public-ui/vue';
 setTagNameTransformer((tagName) => `${tagName}-app`);
 await register(DEFAULT, defineCustomElements);
 ```
+
+## Number props of `kol-input-number` and `kol-input-range` accept `number` only
+
+The `numberString` type is removed. The props `_value`, `_min`, `_max` and `_step` of
+`kol-input-number` and `kol-input-range` accept and return `number` only — numeric strings are
+rejected by the prop validation. Applications that passed strings must pass numbers instead:
+
+```tsx
+// before
+<KolInputNumber _value="5" _min="0" _max="10" _step="1" />
+// after
+<KolInputNumber _value={5} _min={0} _max={10} _step={1} />
+```
+
+`onInput`, `onChange` and `getValue()` return a `number`, or `null` while the field is empty — no
+longer the type the value was set with.

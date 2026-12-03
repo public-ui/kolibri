@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/components",
-	"version": "5.0.0-beta.3",
+	"version": "5.0.0-beta.4",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -87,7 +87,7 @@
 		"lint:stylelint": "stylelint \"src/**/*.{css,scss}\"",
 		"lint:stylelint:components": "stylelint src/components/**/*.{css,scss}",
 		"lint:tsc": "tsc --noemit",
-		"dev": "cross-env NODE_ENV=development stencil build --dev --watch",
+		"dev": "cross-env NODE_ENV=development stencil build --prod --watch",
 		"prod": "stencil build --prod",
 		"test": "pnpm test:unit && pnpm test:e2e",
 		"test:e2e": "playwright test",
