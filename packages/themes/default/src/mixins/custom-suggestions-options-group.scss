@@ -20,5 +20,17 @@
 			right: 0;
 			left: auto;
 		}
+
+		.kol-custom-suggestions-option {
+			max-width: 100%;
+
+			white-space: normal;
+			overflow-wrap: anywhere;
+
+			> span {
+				min-width: 0;
+				max-width: 100%;
+			}
+		}
 	}
 }

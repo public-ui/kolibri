@@ -34,8 +34,8 @@ export const SingleSelectOpenListbox: FC = () => {
 		<>
 			<SampleDescription>
 				<p>
-					Shows a SingleSelect in a narrow container with long option labels. The open listbox grows with its widest option, is at least as wide as the field
-					and never wider than 90% of the viewport.
+					Shows a SingleSelect in a narrow container with long option labels. The open listbox grows with its widest option, is at least as wide as the field,
+					caps at 90% of the viewport, and wraps unbreakable tokens cleanly instead of clipping them.
 				</p>
 			</SampleDescription>
 
@@ -44,6 +44,10 @@ export const SingleSelectOpenListbox: FC = () => {
 					ref={ref}
 					_label="Authority"
 					_options={[
+						{
+							label: 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaftsmitgliederversammlungsprotokoll',
+							value: 'donaudampfschifffahrt',
+						},
 						{ label: 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz', value: 'rindfleisch' },
 						{ label: 'Brandenburgisches Landesamt für Denkmalpflege und Archäologisches Landesmuseum', value: 'bldam' },
 						{ label: 'Kraftfahrzeug-Haftpflichtversicherung', value: 'kfv' },
