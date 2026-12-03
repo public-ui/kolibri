@@ -1,0 +1,1 @@
+import{k as e,l as t}from"./props-from-config-BRUVpzj0-BaAi_BEZ.js";var n=t(`src`,``,e);export{n as t};
