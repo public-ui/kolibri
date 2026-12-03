@@ -14,4 +14,7 @@ function validateCustomClass(value: string): boolean {
 	return value === '' || isSafeClassName(value);
 }
 
+/**
+ * @deprecated Use variant instead. We will remove this prop in v5.
+ */
 export const customClassProp = createPropDefinition<CustomClassProp>('customClass', '', normalizeString, validateCustomClass);
