@@ -3,7 +3,6 @@ import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stenci
 
 import { translate } from '../../i18n';
 import type { SplitButtonWebComponentInterface } from '../../internal/functional-components/button/api';
-import type { PopoverButtonItem } from '../../internal/functional-components/popover-button/item';
 import { createPopoverButtonItem } from '../../internal/functional-components/popover-button/item';
 import { SplitButtonFC } from '../../internal/functional-components/split-button/component';
 import type {
@@ -64,7 +63,18 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	 * refs and the fully resolved `PopoverButtonFC` props. The primary half is orchestrated by the
 	 * inherited button implementation, so the two halves never share a render-prop store.
 	 */
-	private dropdownItem!: PopoverButtonItem;
+	private readonly dropdownItem = createPopoverButtonItem({
+		getEventTarget: () => this.dropdownElement,
+		getFlagHost: () => this.host,
+		getOpen: () => this.dropdownOpen,
+		hideLabel: true,
+		icons: 'kolicon-chevron-down',
+		label: translate('kol-split-button-dropdown-label-open'),
+		popoverAlign: 'bottom',
+		setOpen: (open) => {
+			this.dropdownOpen = open;
+		},
+	});
 
 	private dropdownElement?: HTMLDivElement;
 
@@ -148,7 +158,7 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	@Watch('_disabled')
 	public watchDisabled(value?: DisabledPropType): void {
 		this.applyDisabled(value);
-		this.dropdownItem?.setDisabled(value);
+		this.dropdownItem.setDisabled(value);
 	}
 
 	/**
@@ -352,20 +362,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 		this.watchVariant(this._variant);
 
 		this.initTooltipBehavior();
-
-		this.dropdownItem = createPopoverButtonItem({
-			disabled: this._disabled,
-			getEventTarget: () => this.dropdownElement,
-			getFlagHost: () => this.host,
-			getOpen: () => this.dropdownOpen,
-			hideLabel: true,
-			icons: 'kolicon-chevron-down',
-			label: translate('kol-split-button-dropdown-label-open'),
-			popoverAlign: 'bottom',
-			setOpen: (open) => {
-				this.dropdownOpen = open;
-			},
-		});
 	}
 
 	public componentDidRender(): void {
