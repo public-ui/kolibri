@@ -1,16 +1,16 @@
 {
 	"schema": 1,
-	"state": "failure",
-	"description": "18 of 32 visual changes rejected",
-	"computedAt": "2026-11-25T01:20:56.238Z",
+	"state": "success",
+	"description": "32 visual changes approved by BF150, deleonio",
+	"computedAt": "2026-12-03T08:15:59.043Z",
 	"pr": 11444,
 	"head": "fbc48c6c116fa596b1b0a5adda6a83ee8ae51eab",
 	"digest": "sha256:f5d54805c4b2f530931411df85146a0b68a65e45bb626308d56ef38d333fe0d5",
 	"counts": {
 		"changes": 32,
 		"open": 0,
-		"approved": 14,
-		"rejected": 18,
+		"approved": 32,
+		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -20,12 +20,12 @@
 	],
 	"items": {
 		"test-tag-name-transformer/card-basic--basic": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"test-tag-name-transformer/card-basic--basic-320": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -40,7 +40,7 @@
 			"by": "deleonio"
 		},
 		"test-tag-name-transformer/card-linked--linked": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -55,12 +55,12 @@
 			"by": "deleonio"
 		},
 		"theme-default/card-basic--basic": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-default/card-basic--basic-320": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -75,17 +75,17 @@
 			"by": "deleonio"
 		},
 		"theme-default/card-linked--linked": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/card-basic--basic": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/card-basic--basic-320": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -100,37 +100,37 @@
 			"by": "deleonio"
 		},
 		"theme-desy/card-linked--linked": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/dialog-basic-show-dialog-true": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/drawer-basic-align-left": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/drawer-basic-align-left-closer-true": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/drawer-basic-align-top": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-desy/modal-basic-show-dialog-true": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-ecl/card-basic--basic-320": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -145,12 +145,12 @@
 			"by": "deleonio"
 		},
 		"theme-kern/card-basic--basic": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-kern/card-basic--basic-320": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
@@ -165,7 +165,7 @@
 			"by": "deleonio"
 		},
 		"theme-kern/card-linked--linked": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
