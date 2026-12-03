@@ -602,14 +602,6 @@ ROUTES.set('table/stateless', {
 		skip: true,
 	},
 });
-ROUTES.set('table/sticky-header', {
-	snapshot: {
-		viewportSize: {
-			width: 1300,
-			height: 1000,
-		},
-	},
-});
 ROUTES.set('table/sticky-cols', {
 	snapshot: {
 		viewportSize: {
