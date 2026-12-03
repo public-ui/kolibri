@@ -32,7 +32,12 @@ import type { KoliBriTableHeaders } from '@public-ui/components';
 import type { FC } from 'react';
 
 export const LabelLang: FC = () => {
-	const defaultLabel = (component: string) => [{ text: component }, { text: 'partly english', lang: 'en' }, { text: ' Label', lang: 'de' }];
+	const defaultLabel = (component: string) => [
+		{ text: 'Bezeichnung für', lang: 'de' },
+		{ text: 'Component ', lang: 'en' },
+		{ text: component, lang: 'en' },
+		{ text: ' mit unterschiedlichen Sprachauszeichnungen' },
+	];
 
 	const navLinks = [
 		{
