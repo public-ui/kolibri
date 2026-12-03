@@ -2,10 +2,10 @@
 	"schema": 1,
 	"state": "success",
 	"description": "32 visual changes approved by BF150, deleonio",
-	"computedAt": "2026-12-03T08:15:59.043Z",
+	"computedAt": "2026-12-03T08:41:52.274Z",
 	"pr": 11444,
-	"head": "fbc48c6c116fa596b1b0a5adda6a83ee8ae51eab",
-	"digest": "sha256:f5d54805c4b2f530931411df85146a0b68a65e45bb626308d56ef38d333fe0d5",
+	"head": "63e477f8b51408e4c3ff5b17dde980077466b3bb",
+	"digest": "sha256:4b9d36f00b5b6d1a583f006956cebbaa1f51fc6e639be8346c9e4fe2e1b4d9df",
 	"counts": {
 		"changes": 32,
 		"open": 0,
