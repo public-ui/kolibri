@@ -1,0 +1,1 @@
+import"./index-BZoKrJE3-CP-EvLzm.js";import{u as e,x as t}from"./base-web-component-sM_dd2Hu-U6ELBfAf.js";var n=e(`spellCheck`,void 0,t);export{n as t};
