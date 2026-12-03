@@ -1,0 +1,96 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "19 changed – 0 of 19 approved, review pending",
+	"computedAt": "2026-12-03T02:20:24.090Z",
+	"pr": 11750,
+	"head": "eb3075ebc61f2b31112788acb6092522859e5923",
+	"digest": "sha256:32cb483562546acc85fdb236dd710e421311c3bffae54780500494ec1cddd6ad",
+	"counts": {
+		"changes": 19,
+		"open": 19,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateful-with-selection--selection": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateful-with-single-selection--single-selection": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateless-with-selection--selection": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateless-with-single-selection--single-selection": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-sticky-header--sticky-header": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/abbr-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/table-sticky-cols--sticky-cols": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
