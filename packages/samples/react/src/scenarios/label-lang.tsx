@@ -33,7 +33,7 @@ import type { FC } from 'react';
 
 export const LabelLang: FC = () => {
 	const defaultLabel = (component: string) => [
-		{ text: 'Bezeichnung für', lang: 'de' },
+		{ text: 'Bezeichnung für ', lang: 'de' },
 		{ text: 'Component ', lang: 'en' },
 		{ text: component, lang: 'en' },
 		{ text: ' mit unterschiedlichen Sprachauszeichnungen' },
