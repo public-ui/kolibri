@@ -3,7 +3,7 @@
 		"@commitlint/cli": "21.2.2",
 		"@commitlint/config-conventional": "21.2.2",
 		"husky": "9.1.7",
-		"lerna": "10.0.1",
+		"lerna": "10.1.2",
 		"license-report": "6.8.5",
 		"lint-staged": "17.4.1",
 		"npm-check-updates": "23.1.0",
