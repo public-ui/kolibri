@@ -1,0 +1,1 @@
+import"./index-pU_TFzVC-BdJE9J2A.js";import{u as e,x as t}from"./base-web-component-C_eQTLyY-K-1MLkpy.js";var n=e(`hasCloser`,!1,t);export{n as t};
