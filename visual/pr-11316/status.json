@@ -1,16 +1,16 @@
 {
 	"schema": 1,
 	"state": "failure",
-	"description": "11 of 11 visual changes rejected",
-	"computedAt": "2026-12-02T14:36:38.180Z",
+	"description": "6 of 13 visual changes rejected",
+	"computedAt": "2026-12-03T09:03:06.002Z",
 	"pr": 11316,
-	"head": "9802858abeec3cdf02f7610ebeb9b4a0a671705e",
-	"digest": "sha256:c242bebcf29eb457c0f46be76f9f17f6fcd0f99db9dcf3b690942b67903fd1a0",
+	"head": "84116571df11b957e43cf9a9541dc8f4278564be",
+	"digest": "sha256:339b42f531869efd1f291c4dcdc5c5c28bc5997aae0f221430cbba359f968854",
 	"counts": {
-		"changes": 11,
-		"open": 0,
+		"changes": 13,
+		"open": 7,
 		"approved": 0,
-		"rejected": 11,
+		"rejected": 6,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -18,30 +18,39 @@
 		"laske185"
 	],
 	"items": {
+		"test-tag-name-transformer/table-sticky-header--sticky-header": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/table-sticky-header--sticky-header": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/table-sticky-header--sticky-header": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-desy/table-sticky-header--sticky-header": {
-			"state": "rejected",
+			"state": "open",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Was ist hier los? Wie kann das geändert sein? Das ist doch neu?"
 				}
-			],
-			"by": "laske185"
+			]
 		},
 		"theme-ecl/table-sticky-header--sticky-header": {
-			"state": "rejected",
+			"state": "open",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Oben wird einfach was abgeschnitten?"
 				}
-			],
-			"by": "laske185"
+			]
 		},
 		"theme-kern/table-sticky-header--sticky-header": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		},
 		"unstyled/scenarios-focus-elements-component-tabs": {
 			"state": "rejected",
@@ -59,14 +68,13 @@
 			"by": "laske185"
 		},
 		"unstyled/table-sticky-header--sticky-header": {
-			"state": "rejected",
+			"state": "open",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Oben was weg geschnitten. Ich verstehe den Snapshot nicht."
 				}
-			],
-			"by": "laske185"
+			]
 		},
 		"unstyled/tabs-basic--icons": {
 			"state": "rejected",
@@ -91,16 +99,6 @@
 		"unstyled/tabs-icons-only--icons-only": {
 			"state": "rejected",
 			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/toast-configurator": {
-			"state": "rejected",
-			"notes": [
-				{
-					"by": "laske185",
-					"text": "Wieso ändert sich der Toast?"
-				}
-			],
 			"by": "laske185"
 		}
 	}

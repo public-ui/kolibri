@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11316,
-	"head": "9802858abeec3cdf02f7610ebeb9b4a0a671705e",
+	"head": "84116571df11b957e43cf9a9541dc8f4278564be",
 	"repository": "public-ui/kolibri",
-	"runId": 46892235502,
-	"generatedAt": "2026-12-02T13:56:33.885Z",
-	"digest": "sha256:c242bebcf29eb457c0f46be76f9f17f6fcd0f99db9dcf3b690942b67903fd1a0",
+	"runId": 47069536425,
+	"generatedAt": "2026-12-03T09:03:04.671Z",
+	"digest": "sha256:339b42f531869efd1f291c4dcdc5c5c28bc5997aae0f221430cbba359f968854",
 	"baseline": {
-		"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+		"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,10 +17,10 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 3119,
-		"changed": 11,
+		"unchanged": 3110,
+		"changed": 6,
 		"added": 0,
-		"removed": 0,
+		"removed": 7,
 		"error": 0
 	},
 	"packages": [
@@ -28,34 +28,34 @@
 			"package": "test-tag-name-transformer",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:13.789Z",
-					"digest": "sha256:42de113a7a2a483b3c0ca28bb9b08b344bffa5cd76b35fc6296a3e29e198a3b0",
+					"createdAt": "2026-12-03T08:42:21.032Z",
+					"digest": "sha256:64596cd16d33ffdb859efeaa869d5e7464762a5fc586a98aa17869eb1a8464a9",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 447,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:42de113a7a2a483b3c0ca28bb9b08b344bffa5cd76b35fc6296a3e29e198a3b0",
+			"digest": "sha256:64596cd16d33ffdb859efeaa869d5e7464762a5fc586a98aa17869eb1a8464a9",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -2545,13 +2545,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
 					"route": "table-sticky-header",
-					"status": "unchanged",
-					"hash": "sha256:9cdf7c713d14e4dedad846945e317ee98968685e67d50514b468ee83c0b1baee"
+					"status": "removed",
+					"hash": "sha256:9cdf7c713d14e4dedad846945e317ee98968685e67d50514b468ee83c0b1baee",
+					"expected": "test-tag-name-transformer/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -2692,12 +2693,6 @@
 					"hash": "sha256:7fc9644af7f810fdd2e9c2099abd3a9b49d84c485e86ef75329e431bc03b1bf2"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:18ad0f429b5b44d83ab226ee0481ee27ab560fe7211cb5b03715e6cbef6b0eb5"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -2741,34 +2736,34 @@
 			"package": "theme-bwst",
 			"themeDir": "theme-bwst",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:02:59.907Z",
-					"digest": "sha256:b49568123eb20ee5ce064fe3fc0af1ca842db73ac9a18fd097dba5a2b8ee9fe6",
+					"createdAt": "2026-12-03T08:42:04.463Z",
+					"digest": "sha256:5a403cbfbfdf55e16421d13daaa2005c6c728d797aa98f25d563ea7cebf4cc47",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 447,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:b49568123eb20ee5ce064fe3fc0af1ca842db73ac9a18fd097dba5a2b8ee9fe6",
+			"digest": "sha256:5a403cbfbfdf55e16421d13daaa2005c6c728d797aa98f25d563ea7cebf4cc47",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:d98c9d05d22f3d857a9d7e49041799a6f55ef15a911c300c66d6b9a409118239"
+					"hash": "sha256:b1f0b715042014398e38177f21efcedc1834000855296099e4b6f30134e3e537"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -5258,13 +5253,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:826907b1c19d3018a234dddd765bcadc3900cf46fc3cc36be3cd1ed69fd9eb24"
+					"hash": "sha256:e03bbdd1eb5800f4de71e77590a3e52978183b9346a064ea2fe7de522ac52509"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
 					"route": "table-sticky-header",
-					"status": "unchanged",
-					"hash": "sha256:ea0eb128dcce0f0e423e6bfd1172418ec7f7de7a27762d714bcaa94357c2789a"
+					"status": "removed",
+					"hash": "sha256:ea0eb128dcce0f0e423e6bfd1172418ec7f7de7a27762d714bcaa94357c2789a",
+					"expected": "theme-bwst/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -5405,12 +5401,6 @@
 					"hash": "sha256:a006df5a3770206fa9076c67a84531f9c1b7a605f02045feec1c15406f0a8e36"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:d741e8538b974fa8ff3112a2ca24578975c164bcadd3056c7162ca46ecf535e9"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -5454,34 +5444,34 @@
 			"package": "theme-default",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:13.789Z",
-					"digest": "sha256:42de113a7a2a483b3c0ca28bb9b08b344bffa5cd76b35fc6296a3e29e198a3b0",
+					"createdAt": "2026-12-03T08:42:21.032Z",
+					"digest": "sha256:64596cd16d33ffdb859efeaa869d5e7464762a5fc586a98aa17869eb1a8464a9",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 447,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:42de113a7a2a483b3c0ca28bb9b08b344bffa5cd76b35fc6296a3e29e198a3b0",
+			"digest": "sha256:64596cd16d33ffdb859efeaa869d5e7464762a5fc586a98aa17869eb1a8464a9",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:fb65108fd6f4c1e31229fa2f9518f62f60fa94c053decc4cfa74c98d6d8aba53"
+					"hash": "sha256:faee847ed014bf92c2510da857174a740d09fbab0a7c5ffc0c0a20428eefdaa3"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -7971,13 +7961,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:bdabf1a33570eca5f2872bf6650e00870621c094abada7b97cf32d95d410d21d"
+					"hash": "sha256:1be7d42e822d08e1e0148f44150dfa95dab0407bc9dccad5d96e4c79b58cf3be"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
 					"route": "table-sticky-header",
-					"status": "unchanged",
-					"hash": "sha256:9cdf7c713d14e4dedad846945e317ee98968685e67d50514b468ee83c0b1baee"
+					"status": "removed",
+					"hash": "sha256:9cdf7c713d14e4dedad846945e317ee98968685e67d50514b468ee83c0b1baee",
+					"expected": "theme-default/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -8118,12 +8109,6 @@
 					"hash": "sha256:7fc9644af7f810fdd2e9c2099abd3a9b49d84c485e86ef75329e431bc03b1bf2"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:18ad0f429b5b44d83ab226ee0481ee27ab560fe7211cb5b03715e6cbef6b0eb5"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -8167,34 +8152,34 @@
 			"package": "theme-desy",
 			"themeDir": "theme-desyv11",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:09.137Z",
-					"digest": "sha256:5fb662e94c56a7b88bf11ab07ab46a2c16a947bae40bf8f18c06ee2c49ef53d2",
+					"createdAt": "2026-12-03T08:42:15.211Z",
+					"digest": "sha256:e7ba6f81d89f42d086c12e9ea00bb18f81c90f9691bfef126184542936049148",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 1,
+				"unchanged": 445,
+				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:861ce1ac065fa205de8a4e2f881a59ec1ed09bc0d92760b8568c0f084f92f1a2",
+			"digest": "sha256:e7ba6f81d89f42d086c12e9ea00bb18f81c90f9691bfef126184542936049148",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ec6fc0b8fad17303c004ded29d13fa4a3f8afc04697d7d976a3a99bbff460971"
+					"hash": "sha256:26f2e06e6b3c840f12e679f92a80ccd6c79e9d63d5565b212f983ddb6774f9bf"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -10660,42 +10645,38 @@
 					"name": "table-stateful-with-selection--selection",
 					"route": "table-stateful-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:d2be0bf171073d4dc9f39590457ce4148308292cebdb732a6a56d73449a87c9b"
+					"hash": "sha256:92a17e25be4a98b3195003f74355992b8968e4320268a691685f674590080648"
 				},
 				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:583d4193fe743ab6b04fa210bed70684197233a318ae1e094db20be7219524b1"
+					"hash": "sha256:cd6a93669eea802f8f55dafd2c27445799ab9b23ab98baa8d598f910190140a8"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
 					"route": "table-stateless-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:52c91e26483a551477c3a6ec755f4b764287d16b906b9931cc6b549ca64203c3"
+					"hash": "sha256:5f52f54fb3b8488fdb77b4a6487f8e3f461a8b4edc113474e4451f2f66e0d652"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
-					"hash": "sha256:286590589449d4b96e132f334d23bb9501a2b70e24607bc746a228b957a5b652"
+					"hash": "sha256:3578651abe7669ab4f3dcd95a4d36ac8bd6ea2a0d7659344f437a71e3c06e95a"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:d89eff695c872bd6ae6b233b874a63960af25bc6e378b1252974b39f1f05c296"
+					"hash": "sha256:14556a3793325371dd92cebe064eb7b106c1b59a17ee4039773201f83d88fc03"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
-					"route": "table/sticky-header",
-					"status": "changed",
-					"hash": "sha256:225e8eb5de66e3e66a51900aa1c5187a90f74973fba38eceec91813c925711fe",
-					"diffPixels": 21,
-					"diffRatio": 0.000001,
-					"expected": "theme-desy/table-sticky-header--sticky-header.expected.png",
-					"actual": "theme-desy/table-sticky-header--sticky-header.actual.png",
-					"diff": "theme-desy/table-sticky-header--sticky-header.diff.png"
+					"route": "table-sticky-header",
+					"status": "removed",
+					"hash": "sha256:37dd60255ef96408fb30bd0bd071c595f6312bd9760dcbc6a89b17475e4476e7",
+					"expected": "theme-desy/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -10836,12 +10817,6 @@
 					"hash": "sha256:cdfd41cda86e699561c56dcfc2c11539b1a06f63757197cef15dee348ccbfa71"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:b39852d4e5a241783fccd1e6007c9d2ed534e856c4a3817fa4e71670712925f9"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -10885,34 +10860,34 @@
 			"package": "theme-ecl",
 			"themeDir": "theme-ecl_ec",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:13.450Z",
-					"digest": "sha256:cce80e42862fe4a082f5bbd25ae48be8178c1fe089c0752a00b4753d7ab15888",
+					"createdAt": "2026-12-03T08:41:20.921Z",
+					"digest": "sha256:22535b433dbed5fbdd87a591899fdb5bd15ee730927b732d9e78a63ae25d708b",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 1,
+				"unchanged": 445,
+				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:f03520d24fdc75af295e5809c005527e4eefc0ad945d329bacc8eb3be6b9212d",
+			"digest": "sha256:22535b433dbed5fbdd87a591899fdb5bd15ee730927b732d9e78a63ae25d708b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae2f04ab7a6eaf4c65632998679d741b6b6c107f6ff311069b39e8ace910ddc9"
+					"hash": "sha256:20655bb678998fae5ccbe0f8ad07e522637ccb205bdc874fe061c2b65abd1f03"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -13402,18 +13377,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:e691a0136c0759a244abccdd5382730aa6af2e5fe987a3120e54e140cad48565"
+					"hash": "sha256:510cb7f3c0e6ce9b69dc90129d06e34e28fd152d29abcb52f65bdbf41bf1af44"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
-					"route": "table/sticky-header",
-					"status": "changed",
-					"hash": "sha256:04372404b384db73b787fd77a7d4c919e489c95313cf8e8a43c337653fda2d45",
-					"diffPixels": 625,
-					"diffRatio": 0.000029,
-					"expected": "theme-ecl/table-sticky-header--sticky-header.expected.png",
-					"actual": "theme-ecl/table-sticky-header--sticky-header.actual.png",
-					"diff": "theme-ecl/table-sticky-header--sticky-header.diff.png"
+					"route": "table-sticky-header",
+					"status": "removed",
+					"hash": "sha256:4d7b6e87ff49f4db845866e5bcedd00c417db6d97536ee1556c1aa8e161813c8",
+					"expected": "theme-ecl/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -13554,12 +13525,6 @@
 					"hash": "sha256:ed9eb7d4112640a20bbe4291598af12abc1c06644931c163eff47a622d09a1dc"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:ff08c1b98caca311b0cac8943b9caf7ff65c1ad78c2b0cdf7e8a234729dd6b90"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -13603,34 +13568,34 @@
 			"package": "theme-kern",
 			"themeDir": "theme-kern_v2",
 			"baseline": {
-				"files": 448,
+				"files": 447,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:03.953Z",
-					"digest": "sha256:74a97fba99824578b554d0efe21eab879e96501baab768e164f55301699c7834",
+					"createdAt": "2026-12-03T08:41:29.844Z",
+					"digest": "sha256:ab418535f0626d17d0d089468afff6b491c4b8ea29f1c8e8d06b6c6a4c418b31",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 1,
+				"unchanged": 446,
+				"changed": 0,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:5d17f0c665f5091b9e5240da0e36d60f33559a1e69d77c44c2d764b23e7aaec5",
+			"digest": "sha256:ab418535f0626d17d0d089468afff6b491c4b8ea29f1c8e8d06b6c6a4c418b31",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:05b65e1549552ce5fd57db3c7f993c47e323d72e2f6a624b5302160689a0ef6e"
+					"hash": "sha256:1f4d442faa2d6a643e551884e4881570f28bf1f1aaba25733e0a323808230a00"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -16120,18 +16085,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:13367041ef80fdedf921b2ed91f76a4427649c4ea5f430d78630791a4ef98756"
+					"hash": "sha256:08643434801e55d248f950fb1f78f838d7f57806689f57ed3aa5ab17be0b5bbd"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
-					"route": "table/sticky-header",
-					"status": "changed",
-					"hash": "sha256:ac8a8bd8db3e821f9c00ad6122c48177ba2d9a69a0c63c9ea3f0498942d3b975",
-					"diffPixels": 2499,
-					"diffRatio": 0.000137,
-					"expected": "theme-kern/table-sticky-header--sticky-header.expected.png",
-					"actual": "theme-kern/table-sticky-header--sticky-header.actual.png",
-					"diff": "theme-kern/table-sticky-header--sticky-header.diff.png"
+					"route": "table-sticky-header",
+					"status": "removed",
+					"hash": "sha256:3228cee8aacaa2504bf0acd47f539090fe0d82cbda7fcfff304ddb7fe8e6f9cc",
+					"expected": "theme-kern/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-0",
@@ -16278,12 +16239,6 @@
 					"hash": "sha256:5f49879e1a608f42662a8b77c4a69dbecbe290fc4f903c1b12b0ae97bae5638d"
 				},
 				{
-					"name": "toast-configurator",
-					"route": "toast-configurator",
-					"status": "unchanged",
-					"hash": "sha256:7b9343471c88fe77b4441c2f54e5800ef13bb6c5dd6fee77bdea9b797b9cb511"
-				},
-				{
 					"name": "toolbar-basic--horizontal",
 					"route": "toolbar-basic",
 					"status": "unchanged",
@@ -16327,15 +16282,15 @@
 			"package": "unstyled",
 			"themeDir": "theme-unstyled",
 			"baseline": {
-				"files": 447,
+				"files": 446,
 				"meta": {
-					"sha": "81866e7275fb47b2d82b22d8c98acfeda9f411fe",
+					"sha": "5ac2ebf0b6a452c36acaf5b8cd4a8fe518aa46c5",
 					"ref": "develop",
-					"runId": 46866306383,
+					"runId": 47067913227,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-02T11:03:12.624Z",
-					"digest": "sha256:946c462dd9c72d8056457921b6dc7ea31d46c1ed2b7b18f7e3b1420793aac482",
+					"createdAt": "2026-12-03T08:42:24.362Z",
+					"digest": "sha256:9d8f47fb3254e55679dc7f2a5162fb9c2a1b8118ccbd4d317366ef27b2f447f4",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -16343,18 +16298,18 @@
 			},
 			"summary": {
 				"unchanged": 439,
-				"changed": 8,
+				"changed": 6,
 				"added": 0,
-				"removed": 0,
+				"removed": 1,
 				"error": 0
 			},
-			"digest": "sha256:d0d8da60d0022ee1c4208f9414ca6cf7c391b93dee46bffef8e17bdd2afe1cba",
+			"digest": "sha256:dfdab670fdfb9289389b211593dae762003732e36da756869f99dd38f661001c",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
 					"route": "abbr-basic",
 					"status": "unchanged",
-					"hash": "sha256:ae6c36d77f8faebbea9ad48392f75f2f782a94c7c603e0a8798b51f803679f73"
+					"hash": "sha256:a9a8dead5fd68b4a1b777624b322a4dc3dc694c64b87c08b07e56241db80fd76"
 				},
 				{
 					"name": "accordion-basic--basic",
@@ -18854,18 +18809,14 @@
 					"name": "table-sticky-cols--sticky-cols",
 					"route": "table-sticky-cols",
 					"status": "unchanged",
-					"hash": "sha256:aa43b2bda5199705df2b93f3aa704e06ab3bb273ec17f6d016345856a734ff7e"
+					"hash": "sha256:58ca6c55d79dcc218f953b452d25c3085cb7b4cbce85e1da7c7979fd5eab84a1"
 				},
 				{
 					"name": "table-sticky-header--sticky-header",
-					"route": "table/sticky-header",
-					"status": "changed",
-					"hash": "sha256:ec136c390a05a5d9f176eb0a660a62d2154921fb7bcd54adabc22a16dada5e95",
-					"diffPixels": 768,
-					"diffRatio": 0.000063,
-					"expected": "unstyled/table-sticky-header--sticky-header.expected.png",
-					"actual": "unstyled/table-sticky-header--sticky-header.actual.png",
-					"diff": "unstyled/table-sticky-header--sticky-header.diff.png"
+					"route": "table-sticky-header",
+					"status": "removed",
+					"hash": "sha256:5c080ef46bfbe22381169075d7ce0a843e9c708725cb39f9e77a80b9becedd22",
+					"expected": "unstyled/table-sticky-header--sticky-header.expected.png"
 				},
 				{
 					"name": "table-variant--variant-no",
@@ -19024,17 +18975,6 @@
 					"route": "textarea-with-counter",
 					"status": "unchanged",
 					"hash": "sha256:b74a1c546eb8444ffc697d7938d1abe0cc9b629ce1b7dac99cea09377d1d94cf"
-				},
-				{
-					"name": "toast-configurator",
-					"route": "toast/configurator",
-					"status": "changed",
-					"hash": "sha256:25ce3f000b04345b690d6f67bb5e1f3e375b1702b26c6ba55e38539a28a8ad91",
-					"diffPixels": 5828,
-					"diffRatio": 0.012951,
-					"expected": "unstyled/toast-configurator.expected.png",
-					"actual": "unstyled/toast-configurator.actual.png",
-					"diff": "unstyled/toast-configurator.diff.png"
 				},
 				{
 					"name": "toolbar-basic--horizontal",
