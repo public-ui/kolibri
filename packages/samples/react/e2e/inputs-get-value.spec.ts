@@ -10,7 +10,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('InputText').fill('Hello Playwright!');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"Hello Playwright!"');
+		await expect(scenario.locator('pre')).toHaveText('"Hello Playwright!"');
 	});
 
 	test('KolInputCheckbox (value)', async ({ page }) => {
@@ -18,7 +18,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.locator('kol-input-checkbox').click();
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"Checkbox True Value"');
+		await expect(scenario.locator('pre')).toHaveText('"Checkbox True Value"');
 	});
 
 	test('KolInputCheckbox (boolean)', async ({ page }) => {
@@ -26,7 +26,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.locator('kol-input-checkbox').click();
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('true');
+		await expect(scenario.locator('pre')).toHaveText('true');
 	});
 
 	test('KolInputColor', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputColor').fill('#cc006e');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"#cc006e"');
+		await expect(scenario.locator('pre')).toHaveText('"#cc006e"');
 	});
 
 	test('KolInputDate', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputDate').fill('2024-05-24');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"2024-05-24"');
+		await expect(scenario.locator('pre')).toHaveText('"2024-05-24"');
 	});
 
 	test('KolInputEmail', async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputEmail').fill('test@example.com');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"test@example.com"');
+		await expect(scenario.locator('pre')).toHaveText('"test@example.com"');
 	});
 
 	test('KolInputFile', async ({ page }) => {
@@ -62,7 +62,7 @@ test.describe('inputs-get-value', () => {
 		});
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('FileList{KoliBri.txt}');
+		await expect(scenario.locator('pre')).toHaveText('FileList{KoliBri.txt}');
 	});
 
 	test('KolInputNumber', async ({ page }) => {
@@ -70,7 +70,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputNumber').fill('42');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"42"');
+		await expect(scenario.locator('pre')).toHaveText('"42"');
 	});
 
 	test('KolInputPassword', async ({ page }) => {
@@ -78,7 +78,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputPassword').fill('hunter2');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"hunter2"');
+		await expect(scenario.locator('pre')).toHaveText('"hunter2"');
 	});
 
 	test('KolInputRange', async ({ page }) => {
@@ -86,7 +86,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolInputRange').fill('42');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('42');
+		await expect(scenario.locator('pre')).toHaveText('42');
 	});
 
 	test('KolInputRadio', async ({ page }) => {
@@ -94,7 +94,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('Rio de Janeiro').check();
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"Rio de Janeiro"');
+		await expect(scenario.locator('pre')).toHaveText('"Rio de Janeiro"');
 	});
 
 	test('KolSelect', async ({ page }) => {
@@ -102,7 +102,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolSelect').selectOption('Rio de Janeiro');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('["Rio de Janeiro"]');
+		await expect(scenario.locator('pre')).toHaveText('["Rio de Janeiro"]');
 	});
 
 	test('KolSingleSelect', async ({ page }) => {
@@ -111,7 +111,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByRole('option', { name: 'New York' }).click();
 		await scenario.getByRole('button', { name: /getValue\(\)/ }).click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"New York"');
+		await expect(scenario.locator('pre')).toHaveText('"New York"');
 	});
 
 	test('KolCombobox', async ({ page }) => {
@@ -119,7 +119,7 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByRole('combobox').fill('Atlantis');
 		await scenario.getByRole('button', { name: /getValue\(\)/ }).click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"Atlantis"');
+		await expect(scenario.locator('pre')).toHaveText('"Atlantis"');
 	});
 
 	test('KolTextarea', async ({ page }) => {
@@ -127,20 +127,20 @@ test.describe('inputs-get-value', () => {
 		await scenario.getByLabel('KolTextarea').fill('Hello Playwright!');
 		await scenario.locator('kol-button').click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"Hello Playwright!"');
+		await expect(scenario.locator('pre')).toHaveText('"Hello Playwright!"');
 	});
 
 	test('KolButton', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-button');
 		await scenario.getByRole('button', { name: /getValue\(\)/ }).click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"KolButton value"');
+		await expect(scenario.locator('pre')).toHaveText('"KolButton value"');
 	});
 
 	test('KolButtonLink', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-buttonLink');
 		await scenario.getByRole('button', { name: /getValue\(\)/ }).click();
 
-		expect(await scenario.locator('pre').innerText()).toBe('"KolButtonLink value"');
+		await expect(scenario.locator('pre')).toHaveText('"KolButtonLink value"');
 	});
 });
