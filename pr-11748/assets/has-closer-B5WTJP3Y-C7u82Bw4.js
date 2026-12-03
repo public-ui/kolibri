@@ -1,1 +1,0 @@
-import{b as e,l as t}from"./props-from-config-BRUVpzj0-BAteEIr2.js";var n=t(`hasCloser`,!1,e);export{n as t};
