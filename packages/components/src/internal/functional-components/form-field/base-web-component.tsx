@@ -142,7 +142,8 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 
 	/**
 	 * The info popover of the label, `undefined` without `_infoPopover`. Its toggle button is a ghost
-	 * button by default; it always hides its label and renders inline.
+	 * button by default; it always hides its label and renders inline. The popover opens right of the
+	 * toggle: below it, it would cover the input of the field.
 	 */
 	protected getInfoPopover(): FormFieldInfoPopover | undefined {
 		const infoPopover = this.shared.getRenderProp('infoPopover');
@@ -151,7 +152,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		}
 		const { _content, ...popoverButton } = infoPopover;
 		return {
-			popoverButton: this.infoPopover.getFcProps({ _variant: 'ghost', ...popoverButton, _hideLabel: true, _inline: true }),
+			popoverButton: this.infoPopover.getFcProps({ _variant: 'ghost', _popoverAlign: 'right', ...popoverButton, _hideLabel: true, _inline: true }),
 			content: _content,
 		};
 	}
