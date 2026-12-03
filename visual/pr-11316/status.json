@@ -1,16 +1,16 @@
 {
 	"schema": 1,
-	"state": "failure",
-	"description": "6 of 13 visual changes rejected",
-	"computedAt": "2026-12-03T09:20:37.054Z",
+	"state": "success",
+	"description": "13 visual changes approved by laske185, BF150",
+	"computedAt": "2026-12-03T10:43:48.988Z",
 	"pr": 11316,
 	"head": "84116571df11b957e43cf9a9541dc8f4278564be",
 	"digest": "sha256:339b42f531869efd1f291c4dcdc5c5c28bc5997aae0f221430cbba359f968854",
 	"counts": {
 		"changes": 13,
 		"open": 0,
-		"approved": 7,
-		"rejected": 6,
+		"approved": 13,
+		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -60,19 +60,19 @@
 			"by": "BF150"
 		},
 		"unstyled/scenarios-focus-elements-component-tabs": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Nach unten gerutscht."
 				}
 			],
-			"by": "laske185"
+			"by": "BF150"
 		},
 		"unstyled/scenarios-label-lang--label-lang-tabs": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
-			"by": "laske185"
+			"by": "BF150"
 		},
 		"unstyled/table-sticky-header--sticky-header": {
 			"state": "approved",
@@ -85,29 +85,29 @@
 			"by": "BF150"
 		},
 		"unstyled/tabs-basic--icons": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [
 				{
 					"by": "laske185",
 					"text": "Schon im Base-Style verrschiebt es sich nach unten."
 				}
 			],
-			"by": "laske185"
+			"by": "BF150"
 		},
 		"unstyled/tabs-basic--regular": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
-			"by": "laske185"
+			"by": "BF150"
 		},
 		"unstyled/tabs-create-button--create-button": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
-			"by": "laske185"
+			"by": "BF150"
 		},
 		"unstyled/tabs-icons-only--icons-only": {
-			"state": "rejected",
+			"state": "approved",
 			"notes": [],
-			"by": "laske185"
+			"by": "BF150"
 		}
 	}
 }
