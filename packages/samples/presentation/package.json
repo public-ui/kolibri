@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/presentation",
-	"version": "4.7.0-rc.2",
+	"version": "4.7.0-rc.3",
 	"description": "This package contains presentation samples for the KoliBri/Public UI",
 	"license": "EUPL-1.2",
 	"repository": {
@@ -36,7 +36,7 @@
 		"@public-ui/theme-kern": "workspace:*",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
-		"react-router": "8.4.0"
+		"react-router": "8.5.3"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
@@ -51,7 +51,7 @@
 		"@vitejs/plugin-react-swc": "4.3.3",
 		"adopted-style-sheets": "1.2.0-rc.3",
 		"eslint": "9.39.5",
-		"happy-dom": "20.14.6",
+		"happy-dom": "21.0.4",
 		"knip": "6.42.1",
 		"prettier": "3.9.10",
 		"prettier-plugin-organize-imports": "4.3.0",

@@ -23,11 +23,11 @@ export PATH="/tmp/node-v22.13.0-linux-x64/bin:$PATH"
 node --version  # Should show v22.x.x
 ```
 
-### 2. Enable pnpm
+### 2. Install pnpm
 
 ```bash
-corepack enable pnpm
-pnpm --version  # Should show 10.x.x
+npm install -g pnpm@12
+pnpm --version  # Should show 12.x.x
 ```
 
 ### 3. Install Dependencies

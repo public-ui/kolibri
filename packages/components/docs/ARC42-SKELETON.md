@@ -102,6 +102,7 @@ The blueprint enforces unidirectional data flow. The WC owns the full lifecycle:
 The WC **is** the orchestrator. It extends `BaseWebComponent<Api>`, which provides:
 
 - `propsConfig` — the concrete component declares its props config as this field. The base seeds the render-prop store with its defaults on the first access, so even a `@Watch` fired by a prop assignment before `componentWillLoad` finds the defaults (#11449).
+- **Lifecycle safety contract**: every `@Watch` and every lifecycle hook (`componentDidRender`, `disconnectedCallback` included) must run safely before and without `componentWillLoad` — frameworks assign props synchronously, and elements are removed before the load lifecycle completes. Structures created in `componentWillLoad` (orchestration items, factories that mutate the render store at creation) are therefore never accessed from watchers or lifecycle hooks; watchers apply values through prop definitions and the render store instead (#11744, #11746).
 - `setRenderProp(key, value)` / `getRenderProp(key)` — store and read normalized render props.
 - `setRawProp(key, value)` / `getRawProp(key)` — store/read the last raw (unprocessed) `@Prop` value, useful for change detection in watchers.
 - `stateAccess` — a `{ setState, getState }` bundle passed to composed Behaviors.

@@ -73,10 +73,15 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
 
+      # The scanned branches pin different pnpm majors.
+      - name: Read pnpm major version from engines
+        id: pnpm-version
+        run: echo "major=$(node -p "require('./package.json').engines.pnpm.match(/\\d+/)[0]")" >> "$GITHUB_OUTPUT"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: ${{ steps.pnpm-version.outputs.major }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -110,10 +115,15 @@ jobs:
           persist-credentials: false
           ref: ${{ matrix.branch }}
 
+      # The scanned branches pin different pnpm majors.
+      - name: Read pnpm major version from engines
+        id: pnpm-version
+        run: echo "major=$(node -p "require('./package.json').engines.pnpm.match(/\\d+/)[0]")" >> "$GITHUB_OUTPUT"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 10
+          version: ${{ steps.pnpm-version.outputs.major }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
