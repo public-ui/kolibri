@@ -21,7 +21,7 @@ import { generateBemClassNames } from 'typed-bem';
  */
 export type KoliBriComponentsBemSchema = {
 	'kol-abbr': {
-		modifiers: null;
+		modifiers: Set<'has-label'>;
 	};
 	'kol-accordion': {
 		elements: {
@@ -110,6 +110,9 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 			link: {
+				modifiers: null;
+			};
+			image: {
 				modifiers: null;
 			};
 		};
@@ -992,7 +995,7 @@ export const bem = generateBemClassNames<KoliBriComponentsBemSchema>();
  */
 const BEM: KoliBriComponentsBemSchema = {
 	'kol-abbr': {
-		modifiers: null,
+		modifiers: new Set(['has-label']),
 	},
 	'kol-alert': {
 		elements: {
@@ -1035,6 +1038,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			'close-button': { modifiers: null },
 			content: { modifiers: null },
 			header: { modifiers: null },
+			image: { modifiers: null },
 			link: { modifiers: null },
 		},
 		modifiers: null,

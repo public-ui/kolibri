@@ -74,7 +74,7 @@
 		"@angular/platform-browser-dynamic": "21.2.25",
 		"@public-ui/components": "workspace:*",
 		"@swc/core": "1.16.22",
-		"happy-dom": "20.14.6",
+		"happy-dom": "21.0.4",
 		"minimatch": "10.2.6",
 		"reflect-metadata": "0.2.2",
 		"rimraf": "6.1.3",

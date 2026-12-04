@@ -16,12 +16,6 @@ $visible-options: 5;
 	@include kol-custom-suggestions-toggle-theme;
 
 	.kol-combobox {
-		&__group {
-			display: inline-flex;
-			width: 100%;
-			align-items: center;
-		}
-
 		&__delete {
 			margin-top: -2px;
 			margin-bottom: -2px;

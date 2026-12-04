@@ -55,6 +55,7 @@ ROUTES.set('button/short-key');
 ROUTES.set('card/basic');
 ROUTES.set('card/linked');
 ROUTES.set('card/headlines');
+ROUTES.set('card/image');
 ROUTES.set('combobox/basic?noColumns');
 ROUTES.set('details/basic');
 ROUTES.set('dialog/basic?show-dialog=true', {
@@ -471,6 +472,11 @@ ROUTES.set('single-select/basic?noColumns', {
 		},
 	},
 });
+ROUTES.set('single-select/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
+	},
+});
 ROUTES.set('split-button/basic', {
 	snapshot: {
 		viewportSize: {
@@ -600,14 +606,6 @@ ROUTES.set('table/stateless', {
 			height: 400,
 		},
 		skip: true,
-	},
-});
-ROUTES.set('table/sticky-header', {
-	snapshot: {
-		viewportSize: {
-			width: 1300,
-			height: 1000,
-		},
 	},
 });
 ROUTES.set('table/sticky-cols', {
