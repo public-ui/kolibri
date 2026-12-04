@@ -101,7 +101,7 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 	@State()
 	public filteredSuggestions?: SuggestionsPropType;
 
-	protected readonly ctaRef = createCtaRef<HTMLElement>();
+	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
 	private readonly clearButton = createButtonItem(() => this.host);
 

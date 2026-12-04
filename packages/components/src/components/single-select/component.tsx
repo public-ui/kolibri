@@ -125,7 +125,10 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
 	},
 	shadow: true,
 })
-export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> implements FocusableElement, WebComponentInterface<SingleSelectApi> {
+export class KolSingleSelect
+	extends BaseListboxWebComponent<SingleSelectApi, HTMLDivElement>
+	implements FocusableElement, WebComponentInterface<SingleSelectApi>
+{
 	@Element()
 	protected readonly host?: HTMLKolSingleSelectElement;
 
@@ -176,7 +179,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	/** The value the field carried when it loaded; a form `reset` restores it. */
 	private initialValue: StencilUnknown = null;
 
-	protected readonly ctaRef = createCtaRef<HTMLElement>();
+	protected readonly ctaRef = createCtaRef<HTMLDivElement>();
 
 	private readonly translateDeleteSelection = translate('kol-delete-selection');
 
