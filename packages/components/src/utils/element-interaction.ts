@@ -39,50 +39,6 @@ export function createCtaRef<T extends HTMLElement = HTMLElement>(isInactive?: (
  */
 export const preventFocus = (event: MouseEvent): void => event.preventDefault();
 
-const TABBABLE_SELECTOR =
-	'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
-
-const inHost = (host: HTMLElement, element: Element): boolean => element === host || host.contains(element);
-
-/**
- * Collects the tabbable elements outside the host in document order, following shadow roots: the
- * flat document selectors cannot see into the shadow roots of the components around the field, so
- * their inner focusables would be missed. Hidden and inert elements are skipped.
- */
-function collectTabbableOutside(host: HTMLElement): HTMLElement[] {
-	const elements: HTMLElement[] = [];
-	const visit = (root: Document | ShadowRoot): void => {
-		for (const element of Array.from(root.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR))) {
-			if (!inHost(host, element) && (element.checkVisibility?.() ?? true)) {
-				elements.push(element);
-			}
-		}
-		for (const element of Array.from(root.querySelectorAll<HTMLElement>('*'))) {
-			if (element.shadowRoot && !inHost(host, element)) {
-				visit(element.shadowRoot);
-			}
-		}
-	};
-	visit(document);
-	return elements.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-}
-
-/**
- * Moves the focus to the first tabbable element that follows the host in the document order and
- * does not belong to the host; without a following element the focus stays where it is.
- *
- * The browser's Tab key cannot do this for an element inside the shadow root: its walk enters the
- * shadow tree, so it lands on the next focusable control of the field instead of leaving the field.
- * Field keyboard handlers that leave the field on Tab call this after closing their overlay.
- */
-export function focusNextTabbableAfter(host: HTMLElement): void {
-	collectTabbableOutside(host)
-		.find((element) => host.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
-		?.focus();
-}
-
-/** Moves the focus to the last tabbable element that precedes the host in the document order and does not belong to the host. */
-
 type MethodDecorator_ = (_target: object, _key: string, descriptor: PropertyDescriptor) => PropertyDescriptor;
 
 function makeMethodDecorator(fn: (this_: Record<string, unknown>) => Promise<void>): MethodDecorator_ {
