@@ -1,48 +1,57 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "7 added – 0 of 7 approved, review pending",
-	"computedAt": "2026-12-04T09:37:19.980Z",
+	"state": "failure",
+	"description": "4 of 7 visual changes rejected",
+	"computedAt": "2026-12-04T11:43:18.876Z",
 	"pr": 11520,
 	"head": "8a52c5410c21ed429d591b75c1d5a47ec66623f4",
 	"digest": "sha256:ef02f125639cbab933baf130e4a9c12f5f51d2bf160b12e82a62671ddcd77f06",
 	"counts": {
 		"changes": 7,
-		"open": 7,
-		"approved": 0,
-		"rejected": 0,
+		"open": 0,
+		"approved": 3,
+		"rejected": 4,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"deleonio"
+	],
 	"items": {
 		"test-tag-name-transformer/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-bwst/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-desy/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-ecl/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-kern/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"unstyled/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "deleonio"
 		}
 	}
 }
