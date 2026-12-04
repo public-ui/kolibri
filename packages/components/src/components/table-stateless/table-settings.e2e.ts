@@ -142,11 +142,20 @@ test.describe('kol-table-settings', () => {
 			const settingsButton = page.getByTestId('popover-button').locator('button');
 			await settingsButton.click();
 
-			// Hide all columns
+			// Hide all columns. A click can lose its onInput to the settings re-render, so
+			// verify the toggle actually flipped and click again until every column is hidden:
+			// applying with a still visible column closes the popover instead of showing the
+			// error message this test is about.
 			const checkboxes = page.getByRole('checkbox');
-			for (const checkbox of await checkboxes.all()) {
-				await checkbox.click();
-			}
+			await expect(async () => {
+				for (const checkbox of await checkboxes.all()) {
+					if (await checkbox.isChecked()) {
+						await checkbox.click();
+					}
+				}
+				const checkedStates = await Promise.all((await checkboxes.all()).map((checkbox) => checkbox.isChecked()));
+				expect(checkedStates.some((checked) => checked)).toBe(false);
+			}).toPass({ timeout: 15000 });
 
 			const applyButton = page.getByTestId('table-settings-apply');
 			await applyButton.click();
@@ -159,17 +168,31 @@ test.describe('kol-table-settings', () => {
 			const settingsButton = page.getByTestId('popover-button').locator('button');
 			await settingsButton.click();
 
-			// Hide all columns
+			// Hide all columns. A click can lose its onInput to the settings re-render, so
+			// verify the toggle actually flipped and click again until every column is hidden.
 			const checkboxes = page.getByRole('checkbox');
-			for (const checkbox of await checkboxes.all()) {
-				await checkbox.click();
-			}
+			await expect(async () => {
+				for (const checkbox of await checkboxes.all()) {
+					if (await checkbox.isChecked()) {
+						await checkbox.click();
+					}
+				}
+				const checkedStates = await Promise.all((await checkboxes.all()).map((checkbox) => checkbox.isChecked()));
+				expect(checkedStates.some((checked) => checked)).toBe(false);
+			}).toPass({ timeout: 15000 });
 
 			const applyButton = page.getByTestId('table-settings-apply');
 			await applyButton.click();
 
-			// Show one column
-			await checkboxes.first().click();
+			// Show one column, verified the same way: applying only removes the error message
+			// when the toggle actually flipped to visible.
+			const firstCheckbox = checkboxes.first();
+			await expect(async () => {
+				if (!(await firstCheckbox.isChecked())) {
+					await firstCheckbox.click();
+				}
+				expect(await firstCheckbox.isChecked()).toBe(true);
+			}).toPass({ timeout: 15000 });
 			await applyButton.click();
 
 			const errorMessage = page.locator('kol-table-settings-wc kol-alert-wc');

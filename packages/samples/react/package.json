@@ -41,13 +41,13 @@
 		"react-dom": "19.2.7",
 		"react-hook-form": "7.80.0",
 		"react-number-format": "5.4.5",
-		"react-router": "7.18.0",
-		"react-router-dom": "7.18.0",
+		"react-router": "7.18.5",
+		"react-router-dom": "7.18.5",
 		"tslib": "2.8.1",
 		"typescript": "5.9.3",
-		"vite": "7.3.5",
+		"vite": "7.3.7",
 		"world_countries_lists": "3.3.0",
-		"zod": "4.4.3"
+		"zod": "4.6.6"
 	},
 	"devDependencies": {
 		"@eslint/eslintrc": "3.3.5",
