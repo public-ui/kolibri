@@ -75,3 +75,39 @@ jobs:
             packages/themes/**/test-results/**/*.png
             packages/test-tag-name-transformer/test-results/**/*.png
             !**/node_modules
+
+  e2e-tests:
+    # release/1 has no e2e suites yet; this job reports the ruleset-required
+    # `e2e-tests` status check and runs the suites as soon as they are
+    # introduced on the branch.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+          run_install: false
+      - name: Run available e2e suites
+        run: |
+          ran=0
+          if grep -q '"test:e2e"' packages/components/package.json; then
+            echo 'Running @public-ui/components e2e'
+            pnpm --filter @public-ui/components test:e2e
+            ran=1
+          fi
+          if [ -d packages/samples/react/e2e ]; then
+            echo 'Running @public-ui/sample-react e2e'
+            pnpm --filter @public-ui/sample-react^... build
+            pnpm --filter @public-ui/sample-react test:e2e
+            ran=1
+          fi
+          if [ "$ran" = "0" ]; then
+            echo 'No e2e suites exist on this branch yet.'
+          fi
