@@ -57,6 +57,11 @@ ROUTES.set('card/linked');
 ROUTES.set('card/headlines');
 ROUTES.set('card/image');
 ROUTES.set('combobox/basic?noColumns');
+ROUTES.set('combobox/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
+	},
+});
 ROUTES.set('details/basic');
 ROUTES.set('dialog/basic?show-dialog=true', {
 	snapshot: {
