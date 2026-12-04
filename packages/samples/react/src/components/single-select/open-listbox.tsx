@@ -39,7 +39,8 @@ export const SingleSelectOpenListbox: FC = () => {
 				</p>
 			</SampleDescription>
 
-			<div style={{ width: '12rem' }}>
+			{/* The visual-tests host runs a 625% html font-size baseline, which makes rem-based widths explode; the pixel width keeps this container a narrow field on any host. */}
+			<div style={{ width: '192px' }}>
 				<KolSingleSelect
 					ref={ref}
 					_label="Authority"
