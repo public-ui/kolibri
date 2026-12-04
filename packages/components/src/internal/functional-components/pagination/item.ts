@@ -39,7 +39,7 @@ import { createPageSizeSelect } from './page-size-select';
 export type PaginationRenderProps = ResolvedFunctionalComponentProps<PaginationApi>;
 
 /** Where the item keeps its render props; `kol-pagination` passes its own render props. */
-export type PaginationPropsStore = {
+type PaginationPropsStore = {
 	get<K extends keyof PaginationRenderProps>(key: K): PaginationRenderProps[K];
 	set<K extends keyof PaginationRenderProps>(key: K, value: PaginationRenderProps[K]): void;
 };

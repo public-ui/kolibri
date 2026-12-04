@@ -59,7 +59,7 @@ const KOL_BUTTON_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'CustomClassPropType',
 		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set.',
+		doc: 'Defines the custom class attribute if _variant="custom" is set. @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.',
 	},
 	_disabled: {
 		kind: 'prop',
