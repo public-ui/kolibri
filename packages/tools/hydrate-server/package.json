@@ -57,11 +57,11 @@
 		"test:update:unit": "cross-env SNAPSHOT_UPDATE=1 pnpm run test:mocha"
 	},
 	"dependencies": {
-		"@grpc/grpc-js": "1.14.4",
+		"@grpc/grpc-js": "1.14.7",
 		"@grpc/proto-loader": "0.8.1",
 		"@public-ui/hydrate": "workspace:*",
 		"commander": "14.0.3",
-		"fastify": "5.8.5"
+		"fastify": "5.12.8"
 	},
 	"devDependencies": {
 		"@eslint/eslintrc": "3.3.5",
