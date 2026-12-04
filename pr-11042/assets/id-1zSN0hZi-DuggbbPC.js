@@ -1,0 +1,1 @@
+import"./index-BZoKrJE3-CP-EvLzm.js";import{A as e,u as t}from"./base-web-component-BamcPniu-C5DpoIZ6.js";var n=t(`id`,``,e);export{n as t};
