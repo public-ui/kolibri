@@ -1,0 +1,756 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "163 changed, 21 added – 0 of 184 approved, review pending",
+	"computedAt": "2026-12-04T14:47:44.043Z",
+	"pr": 11763,
+	"head": "12abc15acc2cc03339a8d3d882704ba85fc8c934",
+	"digest": "sha256:3c1126d79f0d9efae08ce5faad7852bc1207e9697f2bd4c725ca24f1ab465674",
+	"counts": {
+		"changes": 184,
+		"open": 184,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--hide-label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-accordion": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-alert": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-badge": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-breadcrumb": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-button": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-button-link": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-card": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-checkbox": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-details": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-heading": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-input": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-link": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-link-button": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-meter": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-nav": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-progress": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-quote": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-table": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-toolbar": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-label-lang--label-lang-tree": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
