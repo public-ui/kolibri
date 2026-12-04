@@ -1,0 +1,68 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "12 changed – 0 of 12 approved, review pending",
+	"computedAt": "2026-12-04T16:08:30.419Z",
+	"pr": 11765,
+	"head": "1939b8c5199961c8de99aa32145e64784e14c87a",
+	"digest": "sha256:0ada6f5f8cb245b868344343d5328ef0438a8d665550bae29545c89ce70ac9fd",
+	"counts": {
+		"changes": 12,
+		"open": 12,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-desy/input-checkbox-basic-noColumns--left-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--left-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--left-indet-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--left-indeterminate": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--left-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--right-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--right-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--right-indet-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--right-indeterminate": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-checkbox-basic-noColumns--right-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateful-with-selection--selection": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-stateless-with-selection--selection": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
