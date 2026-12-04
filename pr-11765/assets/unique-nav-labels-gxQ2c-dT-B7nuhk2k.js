@@ -1,0 +1,1 @@
+import{h as e}from"./index-j3atvltj-iITq_0m1.js";import{M as t}from"./props-from-config-BRUVpzj0-C5sphaS7.js";var n=new Set;function r(r){let i=t(r);n.has(i)?e.warn(`There already is a nav element with the label "${i}"`):n.add(i)}function i(e){let r=t(e);n.delete(r)}export{i as n,r as t};
