@@ -91,11 +91,15 @@
 			}
 		}
 
-		/* focus styles */
+		/*
+		 * Forced colors replace the color of an author outline with a browser-chosen one, while a
+		 * system color named here is kept. `CanvasText` paints the ring in the text color, so the
+		 * focus indicator is always as strong as the text it surrounds.
+		 */
 		.kol-button__interactive-element,
 		.kol-link__interactive-element {
 			&:focus-visible {
-				outline: 2px solid Highlight;
+				outline: 2px solid CanvasText;
 				outline-offset: 2px;
 			}
 		}
