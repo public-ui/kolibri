@@ -1,21 +1,20 @@
 {
 	"schema": 1,
-	"state": "failure",
-	"description": "3 of 28 visual changes rejected",
-	"computedAt": "2026-12-04T11:50:43.701Z",
+	"state": "pending",
+	"description": "9 changed, 21 added – 25 of 30 approved, review pending",
+	"computedAt": "2026-12-04T12:06:45.205Z",
 	"pr": 11619,
-	"head": "d6ded9cf025879fdc5d17ad29f4b74d5ed86ab88",
-	"digest": "sha256:75b0a2ddce035c639ae9897e58b8bde8b4383b7586604461aa8ae26f87ee4fed",
+	"head": "b313f91894fab3612a43126d19efafb640a89799",
+	"digest": "sha256:3823ee410e051e39df969be5b4015dd67f1461fb8abce2397fc78a8e4b84347f",
 	"counts": {
-		"changes": 28,
-		"open": 0,
+		"changes": 30,
+		"open": 5,
 		"approved": 25,
-		"rejected": 3,
+		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
 	"reviewers": [
-		"ItzGerSte",
 		"deleonio"
 	],
 	"items": {
@@ -109,25 +108,30 @@
 			"notes": [],
 			"by": "deleonio"
 		},
+		"theme-ecl/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-ecl/textarea-basic-noColumns--hide-label-error": {
 			"state": "approved",
 			"notes": [],
 			"by": "deleonio"
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"theme-ecl/textarea-basic-noColumns--label-with-icon-right": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"theme-kern/textarea-basic-noColumns--label-with-icon-left": {
 			"state": "approved",
