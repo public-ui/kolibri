@@ -5,30 +5,7 @@
 		border-color: var(--color-subtle);
 		border-style: solid;
 		border-radius: var(--border-radius);
-		right: auto;
-		left: 0;
-		width: max-content;
-		min-width: 100%;
-		max-width: 90vw;
 		max-height: calc($option-height * $visible-options + to-rem(2));
 		border-width: 1px;
-
-		:dir(rtl) &,
-		[dir='rtl'] & {
-			right: 0;
-			left: auto;
-		}
-
-		.kol-custom-suggestions-option {
-			max-width: 100%;
-
-			white-space: normal;
-			overflow-wrap: anywhere;
-
-			> span {
-				min-width: 0;
-				max-width: 100%;
-			}
-		}
 	}
 }

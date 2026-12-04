@@ -5,8 +5,6 @@
 		border-color: var(--color-subtle);
 		border-style: solid;
 		border-radius: var(--border-radius);
-		right: to-rem(-8);
-		left: to-rem(-8);
 		max-height: calc($option-height * $visible-options + to-rem(2));
 		border-width: 1px;
 	}
