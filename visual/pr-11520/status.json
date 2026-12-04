@@ -2,10 +2,10 @@
 	"schema": 1,
 	"state": "pending",
 	"description": "7 added – 0 of 7 approved, review pending",
-	"computedAt": "2026-12-03T03:34:41.284Z",
+	"computedAt": "2026-12-04T09:37:19.980Z",
 	"pr": 11520,
-	"head": "21f7fb81da082d716c30ed1842dc3175f5967733",
-	"digest": "sha256:b0f51dc48efbd116d1e91f420a95bb51f1922a7ea7e785cfd501c22724b568ce",
+	"head": "8a52c5410c21ed429d591b75c1d5a47ec66623f4",
+	"digest": "sha256:ef02f125639cbab933baf130e4a9c12f5f51d2bf160b12e82a62671ddcd77f06",
 	"counts": {
 		"changes": 7,
 		"open": 7,
