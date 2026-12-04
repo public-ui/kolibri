@@ -100,6 +100,7 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 
 	/**
 	 * Defines the custom class attribute if _variant="custom" is set.
+	 * @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.
 	 */
 	@Prop()
 	public _customClass?: CustomClassPropType = undefined;
