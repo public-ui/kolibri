@@ -136,4 +136,5 @@ pnpm audit signatures --package=@public-ui/components@<version>
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
 - [Known Issues](http://public-ui.github.io/en/docs/known-issues)
 - [Component tests with Vitest](./docs/HOWTO_COMPONENT_TESTS_VITEST.md)
+- [Testkonzept für Anwendungen mit KoliBri (Unit, Komponente, E2E)](./docs/TESTKONZEPT_ANWENDUNGEN.de.md)
 - [Security](./docs/SECURITY.md)
