@@ -1,0 +1,48 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "7 added – 0 of 7 approved, review pending",
+	"computedAt": "2026-12-04T15:27:46.047Z",
+	"pr": 11764,
+	"head": "9a58b585a031d6c4ba68627d7c14cab73eab908d",
+	"digest": "sha256:1f88e240514f9f2ccc9af05b25473782ee6a36429f2595663c36784713b941ef",
+	"counts": {
+		"changes": 7,
+		"open": 7,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
