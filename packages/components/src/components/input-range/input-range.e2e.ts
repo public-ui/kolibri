@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
 import { testInputValueReflection } from '../../e2e';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
@@ -50,7 +51,7 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			await expect(page.locator('input[type=number]')).toHaveValue('30');
-			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRangeElement) => element._value)).toBe('30');
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRangeElement) => element._value)).toBe(30);
 		});
 
 		test('moves the slider while typing and keeps the typed text', async ({ page }) => {

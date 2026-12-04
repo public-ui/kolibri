@@ -1,6 +1,6 @@
 ---
 name: pr-audit
-description: Prüft Pull Requests interner und externer Contributor im KoliBri-Repo gegen ihr verlinktes Issue und führt die Folgeschritte aus. Befehle - `audit` (Standard, schreibt nichts) listet ohne PR-Angabe zuerst alle offenen, reviewbereiten und grünen PRs zur Auswahl auf (alle oder je Contributor, sequenziell oder parallel per Subagent) und liefert danach eine Ampel-Tabelle mit Status (Draft, Ready, Gemergt, Geschlossen), Gesamtstatus (grün, gelb, rot) und den Spalten "Minimalistisch & korrekt zum Issue", "Sauber & ordentlich" und "Sicher" (warn, hint, ready), dazu Out-of-Scope-Änderungen, Folgepunkte und Label-Empfehlungen; das Audit schließt die Code-Kommentar-Prüfung nach der Entscheidungs-Kathedrale aus Abschnitt 4.4 ein (keine Historien- oder Redundanz-Kommentare, Erläuterungen nur so wenig wie unbedingt nötig); `comment` schreibt je offenem PR einen Kommentar in der Sprache des PRs an den Autor, was im Scope des Issues bis Grün zu tun ist; `tickets` legt Folge-Issues an, die den PR als Ursprung nennen; `consolidate` setzt die Folgepunkte gemergter PRs, die ihr ursprüngliches Issue vervollständigen, in einem Sammel-PR um, der die zugehörigen Tickets schließt; `labels` setzt die empfohlenen `release:*`-Labels. Nutze diesen Skill immer, wenn der Nutzer PRs von Internen, Externen, Contributorn oder der Community prüfen, kommentieren, labeln oder daraus Folge-Issues oder einen Sammel-PR machen will - auch bei Formulierungen wie "sind die PRs korrekt und sicher", "review die PRs von <Name>", "gibt es einen neuen Stand bei den PRs", "ist da Schadcode drin", "ist der PR mergebar", "Ampel für die PRs", "prüfe die Code-Kommentare im PR", "fordere den Autor zur Nachbesserung auf", "kommentiere den PR", "leg die Folgetickets an", "setz die Nachbesserungen der gemergten PRs in einem PR um", "korrigier die Release-Labels" oder wenn eine Liste von PR-Links ohne weitere Anweisung kommt.
+description: Prüft Pull Requests interner und externer Contributor im KoliBri-Repo gegen ihr verlinktes Issue und führt die Folgeschritte aus. Befehle - `audit` (Standard, schreibt nichts) listet ohne PR-Angabe zuerst alle offenen, reviewbereiten und grünen PRs zur Auswahl auf (alle oder je Contributor, sequenziell oder parallel per Subagent) und liefert danach eine Ampel-Tabelle mit Status (Draft, Ready, Gemergt, Geschlossen), Gesamtstatus (grün, gelb, rot) und den Spalten "Minimalistisch & korrekt zum Issue", "Sauber & ordentlich" und "Sicher" (warn, hint, ready), dazu Out-of-Scope-Änderungen, Folgepunkte und Label-Empfehlungen; das Audit schließt die Code-Kommentar-Prüfung nach der Entscheidungs-Kathedrale aus Abschnitt 4.4 ein (keine Historien- oder Redundanz-Kommentare, Erläuterungen nur so wenig wie unbedingt nötig) und Breaking-Change-PRs nach dem Fünf-Punkte-Check aus Abschnitt 4.5 (Label, Body, BREAKING_CHANGES-Datei, Migrations-Task, Alversions-Tasks); `comment` schreibt je offenem PR einen Kommentar in der Sprache des PRs an den Autor, was im Scope des Issues bis Grün zu tun ist; `tickets` legt Folge-Issues an, die den PR als Ursprung nennen; `consolidate` setzt die Folgepunkte gemergter PRs, die ihr ursprüngliches Issue vervollständigen, in einem Sammel-PR um, der die zugehörigen Tickets schließt; `labels` setzt die empfohlenen `release:*`-Labels. Nutze diesen Skill immer, wenn der Nutzer PRs von Internen, Externen, Contributorn oder der Community prüfen, kommentieren, labeln oder daraus Folge-Issues oder einen Sammel-PR machen will - auch bei Formulierungen wie "sind die PRs korrekt und sicher", "review die PRs von <Name>", "gibt es einen neuen Stand bei den PRs", "ist da Schadcode drin", "ist der PR mergebar", "Ampel für die PRs", "prüfe die Code-Kommentare im PR", "fordere den Autor zur Nachbesserung auf", "kommentiere den PR", "leg die Folgetickets an", "setz die Nachbesserungen der gemergten PRs in einem PR um", "korrigier die Release-Labels" oder wenn eine Liste von PR-Links ohne weitere Anweisung kommt.
 ---
 
 # PRs prüfen (intern und extern)
@@ -173,13 +173,14 @@ Prüfen:
 
 Bewerten:
 
-| Fall                                                                                             | Wert     | Beispiel                                                                                                             |
-| ------------------------------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| Akzeptanzkriterium fehlt oder ist falsch umgesetzt                                               | **warn** | #11084 (erste Fassung): `componentDidUpdate` hob nach jedem Render die Verzögerung der `aria-live`-Ansage auf.       |
-| Lösung reicht weiter als nötig, mit riskanter Wirkung                                            | **warn** | #11086: `!important` auf allen Eigenschaften von `.visually-hidden` wirkt global und nimmt Themes die Übersteuerung. |
-| Änderung außerhalb des Issues mit riskanter Wirkung (API, global, Themes)                        | **warn** | Ein PR ändert nebenbei den Default einer öffentlichen Prop.                                                          |
-| Harmlose Änderung außerhalb des Issues → zusätzlich OOS-Punkt                                    | **hint** | #11084: `classList.add`/`remove` statt `toggle`, nur wegen der Testumgebung.                                         |
-| Lücke zum Issue in einem Randbereich, die das Issue nur am Rand berührt → FU-Punkt, Bezug: Issue | **hint** | #11074: Das selten genutzte Theme `ECL_EU` bekam den Abstand nicht.                                                  |
+| Fall                                                                                                          | Wert     | Beispiel                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Akzeptanzkriterium fehlt oder ist falsch umgesetzt                                                            | **warn** | #11084 (erste Fassung): `componentDidUpdate` hob nach jedem Render die Verzögerung der `aria-live`-Ansage auf.                                             |
+| Lösung reicht weiter als nötig, mit riskanter Wirkung                                                         | **warn** | #11086: `!important` auf allen Eigenschaften von `.visually-hidden` wirkt global und nimmt Themes die Übersteuerung.                                       |
+| Änderung außerhalb des Issues mit riskanter Wirkung (API, global, Themes)                                     | **warn** | Ein PR ändert nebenbei den Default einer öffentlichen Prop.                                                                                                |
+| Änderung an einer `api.tsx` (Member umbenannt, entfernt oder umtypisiert — Callbacks und Refs eingeschlossen) | **warn** | Die Props-Config und der `*Api`-Typ definieren die API vollständig (ARC42, _Public API Contract_); der PR muss die Änderung explizit nennen und begründen. |
+| Harmlose Änderung außerhalb des Issues → zusätzlich OOS-Punkt                                                 | **hint** | #11084: `classList.add`/`remove` statt `toggle`, nur wegen der Testumgebung.                                                                               |
+| Lücke zum Issue in einem Randbereich, die das Issue nur am Rand berührt → FU-Punkt, Bezug: Issue              | **hint** | #11074: Das selten genutzte Theme `ECL_EU` bekam den Abstand nicht.                                                                                        |
 
 FU-Punkte markieren den PR nur bis zur Ticket-Anlage; sobald das Folge-Issue existiert, gilt Abschnitt 5.
 
@@ -197,6 +198,7 @@ Commit-Historie des PRs sagt im Audit nichts. Typische Befunde und ihr Wert:
 | Überflüssiger oder jetzt redundanter Code. Beispiel #11087: drei `hasValue`-Zuweisungen, die `applyValue()` schon erledigt.                                                  | **hint** |
 | PR-Beschreibung passt nicht zum Diff (fließt in die Release-Notes)                                                                                                           | **hint** |
 | Release-Label fehlt oder ist falsch (Regeln in Abschnitt 6.6). Labels setzen Maintainer, nicht der Autor.                                                                    | **hint** |
+| Breaking Change ohne eigenen Eintrag in der Breaking-Changes-Datei des Ziel-Majors (Fünf-Punkte-Check in Abschnitt 4.5)                                                      | **warn** |
 | Theming-Vertrag verletzt: neue oder geänderte DOM-Elemente oder BEM-Klassen ohne angepasste Themes oder ohne Liste der Klassen in der PR-Beschreibung                        | **warn** |
 | Regelverstoß aus `AGENTS.md` mit Wirkung: `overflow: hidden`, Farbschema im Basis-Styling, `!important` ohne Begründung, Deprecation ohne Migrationsaufgabe                  | **warn** |
 | Regelverstoß aus `AGENTS.md` ohne Wirkung: Reihenfolge (Listen, Imports, Union-Literale, Objekt-Schlüssel in Testdaten), Member-Reihenfolge, Code-Kommentare (Abschnitt 4.4) | **hint** |
@@ -313,6 +315,31 @@ verschieben den Gesamtstatus nach Abschnitt 5 wie jeder andere Befund.
 - `// The scroll lock is counted per owner; the item is the owner of its dialog's lock.` → Stufe 7,
   **ready** — eine nicht ableitbare Zuständigkeits-Regel in minimaler Fassung.
 
+### 4.5 Breaking Changes prüfen
+
+Jeder PR, der die öffentliche API ändert oder entfernt (Props, Methoden, Events, Slots, exportierte
+Typen, Default-Werte von Props, ganze Komponenten), oder dessen Issue oder Beschreibung selbst
+„Breaking Change" sagt, läuft zusätzlich durch diesen Check. Fehlende Punkte sind Befunde in
+„Sauber & ordentlich":
+
+1. **Label** `release:breaking-change` als Hauptlabel — Entfernung ganzer Komponenten oder Typen,
+   Verhaltens-Kippung von Prop-Defaults und Typeinengungen (`numberString` → `number`) sind kein
+   `improvement`, `fix` oder `feature`. Fehlt oder falsch → **hint** (Maintainer setzen Labels,
+   Abschnitt 11 ändert).
+2. **Body** beschreibt den Bruch: was bricht, was stattdessen zu nutzen ist. Leer oder
+   Satzfragment → **hint** — der Body ist der Changelog-Text der Release Notes.
+3. **`docs/BREAKING_CHANGES.v5.md`** hat einen eigenen Eintrag: Sektion mit Was, Before/After und
+   „was stattdessen zu nutzen ist". Fehlt → **warn**. Die Datei wird je PR neu geprüft — eine
+   frühere „kein Eintrag"-Entscheidung gilt nur für ihren eigenen PR, nicht für den nächsten
+   (#11726: der Check fehlte, weil #11745 ihn abgewählt hatte).
+4. **Migrations-Task**: das v5-Task-Set hat ein Muster für Entfernungs-Tasks
+   (`RemoveTagNameKolTooltipWc`). Ob ein Task angebracht ist, entscheidet der Maintainer — fehlt
+   er, benennt der Audit ihn als **hint** mit dem Muster-Verweis (#11745: bewusst kein Task).
+5. **Alversions-Tasks bleiben unberührt**: „Entfernung in v5" heißt nicht „Entfernung der
+   Migrationstasks der Vorgängerversionen" — die Sets im kolibri-cli migrieren Nutzer-Code
+   unabhängig vom components-Bestand. Ihre Löschung ist eine Änderung außerhalb des Issues →
+   OOS-Punkt mit **warn** (#11745: nach Nutzer-Korrektur restauriert).
+
 ## 5. Gesamtstatus
 
 Der Gesamtstatus folgt allein aus den drei Spalten:
@@ -394,17 +421,17 @@ Ein Hauptlabel nach der wichtigsten Änderung, dazu Zusatzlabels, wenn sie zutre
 Inhalt des Diffs, nicht der PR-Titel (die Automation `pr-release-label-automation.yml` leitet das Label
 nur aus dem Titel ab). Kategorien aus `.github/release.yml`:
 
-| Label                     | Art    | Wann                                                                               | Beispiel                       |
-| ------------------------- | ------ | ---------------------------------------------------------------------------------- | ------------------------------ |
-| `release:breaking-change` | Haupt  | Inkompatible Änderung der öffentlichen API (Props, Methoden, Events, Slots, Typen) |                                |
-| `release:feature`         | Haupt  | Neue Funktion oder neues Sample                                                    | #11080 (neues Sample)          |
-| `release:fix`             | Haupt  | Behebt ein Fehlverhalten                                                           | #11062 (Listener nie entfernt) |
-| `release:improvement`     | Haupt  | Verbessert Verhalten, das kein Fehler war, z. B. Performance                       |                                |
-| `release:engineering`     | Haupt  | Ohne Wirkung für Nutzer der Bibliothek: Refactoring, Tests, CI, Tooling            | #11072 (nur `cla.yml`)         |
-| `release:doc`             | Haupt  | Nur Dokumentation                                                                  |                                |
-| `release:sample`          | Zusatz | Der PR ändert Samples (`packages/samples`)                                         | #11079 (Sample entfernt)       |
-| `release:theming`         | Zusatz | Neue oder geänderte DOM-Elemente oder BEM-Klassen                                  | #11086 (zusätzliches Element)  |
-| `release:ignore`          | –      | Nie empfehlen, nie setzen, nie entfernen                                           |                                |
+| Label                     | Art    | Wann                                                                                                                                                                                   | Beispiel                       |
+| ------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `release:breaking-change` | Haupt  | Inkompatible Änderung der öffentlichen API (Props, Methoden, Events, Slots, Typen), auch Default-Kippungen von Props oder Entfernung ganzer Komponenten/Typen (Check in Abschnitt 4.5) |                                |
+| `release:feature`         | Haupt  | Neue Funktion oder neues Sample                                                                                                                                                        | #11080 (neues Sample)          |
+| `release:fix`             | Haupt  | Behebt ein Fehlverhalten                                                                                                                                                               | #11062 (Listener nie entfernt) |
+| `release:improvement`     | Haupt  | Verbessert Verhalten, das kein Fehler war, z. B. Performance                                                                                                                           |                                |
+| `release:engineering`     | Haupt  | Ohne Wirkung für Nutzer der Bibliothek: Refactoring, Tests, CI, Tooling                                                                                                                | #11072 (nur `cla.yml`)         |
+| `release:doc`             | Haupt  | Nur Dokumentation                                                                                                                                                                      |                                |
+| `release:sample`          | Zusatz | Der PR ändert Samples (`packages/samples`)                                                                                                                                             | #11079 (Sample entfernt)       |
+| `release:theming`         | Zusatz | Neue oder geänderte DOM-Elemente oder BEM-Klassen                                                                                                                                      | #11086 (zusätzliches Element)  |
+| `release:ignore`          | –      | Nie empfehlen, nie setzen, nie entfernen                                                                                                                                               |                                |
 
 Ein falsches Hauptlabel wird ersetzt, z. B. `release:improvement` → `release:fix` bei #11062.
 

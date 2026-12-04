@@ -1,42 +1,26 @@
 import type { KoliBriTableHeaders } from '@public-ui/components';
-import { ToasterService } from '@public-ui/components';
 import { createReactRenderElement, KolButton, KolTableStateful } from '@public-ui/react-v19';
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 import { SampleBlock } from '../components/SampleBlock';
 import { SampleDescription } from '../components/SampleDescription';
+import { useAlert } from '../hooks/useAlert';
 import { getRoot } from '../shares/react-roots';
 
-const RowActions: FC<{ label: string }> = ({ label }) => {
-	const toaster = ToasterService.getInstance(document);
+const RowActions: FC<{ label: string }> = () => {
+	const { dummyClickEventHandler } = useAlert();
 	const editButtonRef = useRef<HTMLKolButtonElement | null>(null);
 	const deleteButtonRef = useRef<HTMLKolButtonElement | null>(null);
-
-	const handleEditClick = () => {
-		toaster.enqueue({
-			label: 'Edit clicked',
-			description: `The button "edit" has been clicked for ${label}`,
-			type: 'info',
-		});
-	};
-
-	const handleDeleteClick = () => {
-		toaster.enqueue({
-			label: 'Delete clicked',
-			description: `The button "delete" has been clicked for ${label}`,
-			type: 'warning',
-		});
-	};
 
 	const handleKeyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
 		switch (event.code) {
 			case 'KeyE':
 				void editButtonRef.current?.focus();
-				handleEditClick();
+				dummyClickEventHandler();
 				return;
 			case 'KeyD':
 				void deleteButtonRef.current?.focus();
-				handleDeleteClick();
+				dummyClickEventHandler();
 				return;
 		}
 	};
@@ -49,8 +33,8 @@ const RowActions: FC<{ label: string }> = ({ label }) => {
 			}}
 			onKeyUp={handleKeyUp}
 		>
-			<KolButton ref={editButtonRef} _label={'Edit'} _shortKey={'e'} _on={{ onClick: handleEditClick }} />
-			<KolButton ref={deleteButtonRef} _label={'Delete'} _shortKey={'d'} _variant={'danger'} _on={{ onClick: handleDeleteClick }} />
+			<KolButton ref={editButtonRef} _label={'Edit'} _shortKey={'e'} _on={{ onClick: dummyClickEventHandler }} />
+			<KolButton ref={deleteButtonRef} _label={'Delete'} _shortKey={'d'} _variant={'danger'} _on={{ onClick: dummyClickEventHandler }} />
 		</div>
 	);
 };

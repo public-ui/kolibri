@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
+
 import {
 	isEnumOption,
-	isNumberString,
 	normalizeArray,
 	normalizeBoolean,
 	normalizeBooleanToken,
@@ -98,19 +98,6 @@ describe('normalizeNumber', () => {
 	});
 });
 
-describe('isNumberString', () => {
-	it.each<unknown>(['0', '5', '007', '12.5', '0.25', '-1', '+1', '1e3', '-2.5E-3', '.5', '5.'])('accepts %p', (value) => {
-		expect(isNumberString(value)).toBe(true);
-	});
-
-	it.each<unknown>(['', ' 5', '5 ', '-', '.', 'e3', '1e', '1e400', '0x10', '1,5', '1.2.3', 'abc', 'NaN', 'Infinity', 5, undefined, null])(
-		'rejects %p',
-		(value) => {
-			expect(isNumberString(value)).toBe(false);
-		},
-	);
-});
-
 describe('normalizeInputNumber', () => {
 	it.each<[unknown, number]>([
 		[0, 0],
@@ -118,12 +105,6 @@ describe('normalizeInputNumber', () => {
 		[-3, -3],
 		[1.5, 1.5],
 		[Infinity, Infinity],
-		['0', 0],
-		['007', 7],
-		['12.5', 12.5],
-		['-5', -5],
-		['1e3', 1000],
-		['.5', 0.5],
 	])('normalizes %p to %p', (value, expected) => {
 		expect(normalizeInputNumber(value)).toBe(expected);
 	});

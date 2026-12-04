@@ -183,4 +183,14 @@
  * which is exactly where its icon rules live.
  */
 	@include icon;
+
+	/*
+	 * The abbreviation with its tooltip is a plain tab stop: it draws the same ring as the
+	 * interactive elements of this theme.
+	 */
+	.kol-abbr:focus {
+		outline: var(--ecl-color-primary) solid 2px;
+		border-radius: 2px;
+		outline-offset: 2px;
+	}
 }

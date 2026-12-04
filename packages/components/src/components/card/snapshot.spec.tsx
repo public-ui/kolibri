@@ -1,9 +1,8 @@
 import { KolCardTag } from '../../core/component-names';
-import type { CardProps } from '../../schema';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolCard } from './component';
 
-executeSnapshotTests<CardProps>(
+executeSnapshotTests(
 	KolCardTag,
 	[KolCard],
 	[
@@ -38,5 +37,7 @@ executeSnapshotTests<CardProps>(
 		{ _label: 'Überschrift', _href: '#/blank_link', _target: '_blank', _level: 2 },
 
 		{ _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }] },
+
+		{ _label: 'Überschrift', _image: { uri: 'https://some-url.tld/images/awesome.jpg', alt: 'awesome alt text' } },
 	],
 );

@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { IconApi } from '../../internal/functional-components/icon/api';
@@ -29,7 +30,7 @@ export class KolIcon extends BaseWebComponent<IconApi> implements WebComponentIn
 
 	@Watch('_icons')
 	public watchIcons(value?: string): void {
-		iconsProp.apply(value, (v) => this.setRenderProp('icons', v));
+		this.applyProp(iconsProp, value);
 	}
 
 	/**
@@ -40,12 +41,12 @@ export class KolIcon extends BaseWebComponent<IconApi> implements WebComponentIn
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelDecorativeProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelDecorativeProp, value);
 	}
 
 	public componentWillLoad(): void {
-		iconsProp.apply(this._icons, (v) => this.setRenderProp('icons', v));
-		labelDecorativeProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.watchIcons(this._icons);
+		this.watchLabel(this._label);
 	}
 
 	public render(): JSX.Element {

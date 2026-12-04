@@ -16,7 +16,8 @@
 		}
 
 		&__container {
-			position: relative;
+			// The container stays above the adornments as a grid item; positioned descendants, such as the
+			// custom suggestions options group, anchor to this field's padding box, not to the container.
 			z-index: 1;
 		}
 
@@ -28,6 +29,12 @@
 				display: grid;
 				place-items: center;
 			}
+		}
+
+		&__smart-button {
+			position: relative;
+			// the smart button lies above the container
+			z-index: 2;
 		}
 	}
 }

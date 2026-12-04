@@ -149,7 +149,6 @@ const PROBLEMATIC_COMPONENTS = new Set([
 	'kol-form', // setTimeout in controller
 	'kol-details', // toggleTimeout
 	'kol-pagination', // Multiple setTimeout
-	'kol-toaster', // Multiple setTimeout
 	'kol-popover-button', // setTimeout + @floating-ui/dom autoUpdate
 	'kol-popover', // addEventListener zu document.body ohne disconnectedCallback
 	'kol-accordion', // setTimeout ohne disconnectedCallback
@@ -161,7 +160,6 @@ const PROBLEMATIC_COMPONENTS = new Set([
 	'kol-spin', // Memory explosion (582MB heap, 1.2GB RSS)
 	'kol-split-button', // Server crashes
 	'kol-tabs', // Server crashes
-	'kol-toast-container', // Server crashes
 	'kol-toolbar', // Server crashes
 	'kol-tree', // Server crashes
 	'kol-tree-item', // Server crashes
@@ -273,7 +271,7 @@ function getComponentCategory(componentName) {
 	if (['kol-card', 'kol-accordion', 'kol-dialog', 'kol-modal', 'kol-drawer', 'kol-details'].includes(componentName)) {
 		return 'layout';
 	}
-	if (['kol-alert', 'kol-progress', 'kol-spin', 'kol-toast-container'].includes(componentName)) {
+	if (['kol-alert', 'kol-progress', 'kol-spin'].includes(componentName)) {
 		return 'feedback';
 	}
 	if (['kol-breadcrumb', 'kol-nav', 'kol-tabs', 'kol-skip-nav'].includes(componentName)) {

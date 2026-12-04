@@ -13,6 +13,8 @@ import type { EmbeddedLinkProps } from '../../internal/functional-components/lin
 import type { TableStatelessApi } from '../../internal/functional-components/table-stateless/api';
 import { tableStatelessPropsConfig } from '../../internal/functional-components/table-stateless/api';
 import { TABLE_CAPTION_ID, TableStatelessFC } from '../../internal/functional-components/table-stateless/component';
+import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
+import { createTableStatelessSelectionTooltipItem } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
 import { createTableSettings } from '../../internal/functional-components/table-stateless/settings';
 import { getNumberOfCols, getPrimaryHeaders } from '../../internal/functional-components/table-stateless/table-model';
 import type { TableHeaders } from '../../internal/props';
@@ -115,6 +117,13 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		(item) => item.destroy(),
 	);
 
+	/** The tooltips of the selection inputs, one item per key the table FC renders. */
+	private readonly selectionTooltipItems = createItemPool<SelectionTooltipItem>(
+		() => createTableStatelessSelectionTooltipItem(),
+		(item) => item.syncListeners(),
+		(item) => item.destroy(),
+	);
+
 	protected readonly propsConfig: PropsConfigShape = tableStatelessPropsConfig;
 
 	// --- Lifecycle ---
@@ -134,6 +143,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		this.cellRenderTimeouts.clear();
 		this.buttonItems.destroy();
 		this.linkItems.destroy();
+		this.selectionTooltipItems.destroy();
 		this.settings.destroy();
 	}
 
@@ -141,54 +151,55 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 	protected syncTableItems(): void {
 		this.buttonItems.endRender();
 		this.linkItems.endRender();
+		this.selectionTooltipItems.endRender();
 		this.settings.sync();
 	}
 
 	// --- Prop application ---
 
 	protected applyData(value?: TableDataPropType): void {
-		tableDataProp.apply(value, (rows) => {
+		this.applyProp(tableDataProp, value, (rows) => {
 			this.setRenderProp('data', rows);
 			this.setState('rowKeys', createRowKeys(rows, this.getState('rowKeys')));
 		});
 	}
 
 	protected applyDataFoot(value?: TableDataFootPropType): void {
-		tableDataFootProp.apply(value, (v) => this.setRenderProp('dataFoot', v));
+		this.applyProp(tableDataFootProp, value);
 	}
 
 	protected applyFixedCols(value?: FixedColsPropType): void {
-		fixedColsProp.apply(value, (v) => this.setRenderProp('fixedCols', v));
+		this.applyProp(fixedColsProp, value);
 		this.updateStickyColsDisabled();
 	}
 
 	protected applyHasSettingsMenu(value?: HasSettingsMenuPropType): void {
-		hasSettingsMenuProp.apply(value, (v) => this.setRenderProp('hasSettingsMenu', v));
+		this.applyProp(hasSettingsMenuProp, value);
 	}
 
 	protected applyHeaders(value?: TableHeadersPropType): void {
-		tableHeadersProp.apply(value, (headers) => this.setRenderProp('headers', withHeaderCellSettings(headers)), this.isRequired('headers'));
+		this.applyProp(tableHeadersProp, value, (headers) => this.setRenderProp('headers', withHeaderCellSettings(headers)));
 	}
 
 	protected applyLabel(value?: LabelLangSegmentsPropType): void {
-		labelLangSegmentsProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	protected applyLoading(value?: TableLoadingPropType): void {
-		tableLoadingProp.apply(value, (v) => this.setRenderProp('loading', v));
+		this.applyProp(tableLoadingProp, value);
 	}
 
 	protected applyOn(value?: TableCallbacksPropType): void {
-		tableCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(tableCallbacksProp, value);
 	}
 
 	protected applySelection(value?: TableSelectionPropType): void {
-		tableSelectionProp.apply(value, (v) => this.setRenderProp('selection', v));
+		this.applyProp(tableSelectionProp, value);
 		this.updateStickyColsDisabled();
 	}
 
 	protected applyVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	/**
@@ -379,9 +390,12 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	private readonly getLinkFcProps = (key: string, props: EmbeddedLinkProps): LinkFCProps => this.linkItems.get(key).getFcProps(props);
 
+	private readonly getSelectionTooltipRefs = (key: string, label: string): SelectionTooltipRefs => this.selectionTooltipItems.get(key).getRefs(label);
+
 	protected renderTableStatelessFC(): JSX.Element {
 		this.buttonItems.beginRender();
 		this.linkItems.beginRender();
+		this.selectionTooltipItems.beginRender();
 		this.settings.beginRender();
 		return (
 			<TableStatelessFC
@@ -391,6 +405,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 				fixedCols={this.getRenderProp('fixedCols')}
 				getButtonFcProps={this.getButtonFcProps}
 				getLinkFcProps={this.getLinkFcProps}
+				getSelectionTooltipRefs={this.getSelectionTooltipRefs}
 				renderSettings={this.renderSettings}
 				handleRenderCell={this.handleRenderCell}
 				handleSelectionChange={this.handleSelectionChange}

@@ -69,7 +69,6 @@ export enum KeyEnum {
 	'table-settings-not-move',
 	'table-sort-order',
 	'table-visible-range',
-	'toast-close-all',
 	version,
 	warning,
 }

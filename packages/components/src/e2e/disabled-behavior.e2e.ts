@@ -1,11 +1,12 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
 import { setContentWithRetry } from './utils/setContentWithRetry';
 
 /**
  * Library-wide contract of the disabled state: a disabled interactive element is marked with
  * `aria-disabled`, stays focusable and in the tab order, and ignores every activation. The lint
- * rules `kolibri/no-native-disabled` and `kolibri/common-no-native-disabled-selector` check the
+ * rules `kolibri/no-native-disabled` and `kolibri/common-disabled-bem-modifier` check the
  * source; this test checks the rendered result, including values computed at runtime.
  */
 

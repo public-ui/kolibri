@@ -2,12 +2,6 @@
 @mixin listbox-common {
 	.kol-single-select,
 	.kol-combobox {
-		&__group {
-			display: inline-flex;
-			width: 100%;
-			align-items: center;
-		}
-
 		&__input {
 			position: relative;
 			padding: 0;

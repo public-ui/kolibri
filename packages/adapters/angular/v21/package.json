@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/angular-v21",
-	"version": "5.0.0-beta.2",
+	"version": "5.0.0-beta.4",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -74,7 +74,7 @@
 		"@angular/platform-browser-dynamic": "21.2.25",
 		"@public-ui/components": "workspace:*",
 		"@swc/core": "1.16.22",
-		"happy-dom": "20.14.6",
+		"happy-dom": "21.0.4",
 		"minimatch": "10.2.6",
 		"reflect-metadata": "0.2.2",
 		"rimraf": "6.1.3",

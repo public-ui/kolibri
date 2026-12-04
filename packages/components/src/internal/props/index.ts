@@ -45,7 +45,8 @@ export * from './has-counter';
 export * from './has-create-button';
 export * from './has-icons-when-expanded';
 export * from './has-settings-menu';
-export * from './helpers/factory';
+/** The shape type of every prop definition; the factory functions in `helpers/` serve the prop modules only. */
+export type { Prop, PropDefinition } from './helpers/factory';
 export * from './hide-label';
 export * from './hide-msg';
 export * from './high';
@@ -55,6 +56,7 @@ export * from './href';
 export * from './icons';
 export * from './icons-input-checkbox';
 export * from './id';
+export * from './image';
 export * from './image-callbacks';
 export * from './indeterminate';
 export * from './info-popover';

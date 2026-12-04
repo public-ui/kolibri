@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/sample-react",
-	"version": "5.0.0-beta.2",
+	"version": "5.0.0-beta.4",
 	"description": "This app contains samples for the KoliBri/Public UI",
 	"type": "module",
 	"license": "EUPL-1.2",
@@ -45,7 +45,7 @@
 		"@public-ui/components": "workspace:*",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
-		"react-router": "8.4.0"
+		"react-router": "8.5.3"
 	},
 	"files": [
 		"assets",

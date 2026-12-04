@@ -3,6 +3,7 @@
 @use './global/icons' as *;
 @use './kern/tokens/index';
 @use './mixins/badge-text-hint.mixin' as *;
+@use './mixins/focus-outline.mixin' as *;
 
 @layer kol-theme-global {
 	/* Properties */
@@ -54,5 +55,13 @@
 	// Quote
 	blockquote {
 		margin: var(--kern-metric-space-small) var(--kern-metric-space-large);
+	}
+
+	/*
+	 * The abbreviation with its tooltip is a plain tab stop: it draws the same ring as the
+	 * interactive elements of this theme.
+	 */
+	.kol-abbr:focus {
+		@include focus-outline;
 	}
 }
