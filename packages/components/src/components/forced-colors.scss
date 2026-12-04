@@ -14,9 +14,18 @@
 				border: 2px solid ButtonBorder;
 			}
 
+			&--disabled {
+				opacity: 0.7;
+			}
+
 			&--disabled &__text {
 				color: GrayText;
 				border-color: GrayText;
+			}
+
+			&__interactive-element:focus-visible {
+				outline: 2px solid CanvasText;
+				outline-offset: 2px;
 			}
 		}
 
@@ -41,6 +50,60 @@
 		textarea:disabled {
 			color: GrayText;
 			border-color: GrayText;
+		}
+
+		.kol-form-field--disabled {
+			opacity: 0.7;
+
+			.kol-form-field__label,
+			.kol-input-container__filename {
+				color: GrayText;
+			}
+
+			.kol-input-container {
+				color: GrayText;
+				border-color: GrayText;
+			}
+		}
+
+		.kol-field-control--disabled .kol-field-control__label {
+			color: GrayText;
+		}
+
+		.kol-checkbox {
+			&--checked &__input,
+			&--indeterminate &__input {
+				color: SelectedItem;
+
+				&.kol-input--disabled {
+					color: GrayText;
+					border-color: GrayText;
+
+					&::after {
+						color: GrayText;
+					}
+				}
+			}
+		}
+
+		.kol-input-range {
+			&__input {
+				border: 1px solid CanvasText;
+
+				&::-webkit-slider-thumb {
+					background-color: CanvasText;
+					border: 1px solid CanvasText;
+				}
+			}
+
+			&--disabled &__input {
+				border: 1px solid GrayText;
+
+				&::-webkit-slider-thumb {
+					background-color: GrayText;
+					border: 1px solid GrayText;
+				}
+			}
 		}
 
 		.kol-card,
@@ -88,19 +151,6 @@
 						background-color: SelectedItem;
 					}
 				}
-			}
-		}
-
-		/*
-		 * Forced colors replace the color of an author outline with a browser-chosen one, while a
-		 * system color named here is kept. `CanvasText` paints the ring in the text color, so the
-		 * focus indicator is always as strong as the text it surrounds.
-		 */
-		.kol-button__interactive-element,
-		.kol-link__interactive-element {
-			&:focus-visible {
-				outline: 2px solid CanvasText;
-				outline-offset: 2px;
 			}
 		}
 	}
