@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-and-check:
     # The pinned Playwright cannot install browsers on the ubuntu-26.04 runner image.
     runs-on: ubuntu-24.04
     steps:
