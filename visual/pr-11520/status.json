@@ -1,16 +1,16 @@
 {
 	"schema": 1,
-	"state": "failure",
-	"description": "4 of 7 visual changes rejected",
-	"computedAt": "2026-12-04T12:08:11.194Z",
+	"state": "pending",
+	"description": "7 added – 3 of 7 approved, review pending",
+	"computedAt": "2026-12-04T12:11:18.515Z",
 	"pr": 11520,
-	"head": "8a52c5410c21ed429d591b75c1d5a47ec66623f4",
-	"digest": "sha256:ef02f125639cbab933baf130e4a9c12f5f51d2bf160b12e82a62671ddcd77f06",
+	"head": "5fc2dff6a4461d307f22068c34e438c40e4adce6",
+	"digest": "sha256:63df69e0a4589dd2a7f311d170ce57ed63d3d98d8bd3af83fbb27ec63e415a2d",
 	"counts": {
 		"changes": 7,
-		"open": 0,
+		"open": 4,
 		"approved": 3,
-		"rejected": 4,
+		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -34,24 +34,20 @@
 			"by": "deleonio"
 		},
 		"theme-desy/single-select-open-listbox-open-listbox-true": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"theme-ecl/single-select-open-listbox-open-listbox-true": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"theme-kern/single-select-open-listbox-open-listbox-true": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"unstyled/single-select-open-listbox-open-listbox-true": {
-			"state": "rejected",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		}
 	}
 }

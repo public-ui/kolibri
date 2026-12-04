@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11520,
-	"head": "8a52c5410c21ed429d591b75c1d5a47ec66623f4",
+	"head": "5fc2dff6a4461d307f22068c34e438c40e4adce6",
 	"repository": "public-ui/kolibri",
-	"runId": 47305437159,
-	"generatedAt": "2026-12-04T09:37:19.189Z",
-	"digest": "sha256:ef02f125639cbab933baf130e4a9c12f5f51d2bf160b12e82a62671ddcd77f06",
+	"runId": 47329256631,
+	"generatedAt": "2026-12-04T12:11:17.408Z",
+	"digest": "sha256:63df69e0a4589dd2a7f311d170ce57ed63d3d98d8bd3af83fbb27ec63e415a2d",
 	"baseline": {
 		"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
 		"ref": "develop",
@@ -8209,7 +8209,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:150b1485431cdb2b461e31932c23b6be18606cca25e3dd91ff71d129cd860baf",
+			"digest": "sha256:ce35389440c0396e1ab31e219488f0de133d7a6bdaa68bc2bfa6d679d2222e0f",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10609,7 +10609,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:b2dc7da940a669df8733fbbf81ef200475a0682120dd804b671e39b2291846f6",
+					"hash": "sha256:d9e0cef2f9a0fec2a84011b9ed10fbfc78d710b47cfe764731bb73ac9af2dafe",
 					"actual": "theme-desy/single-select-open-listbox-open-listbox-true.actual.png"
 				},
 				{
@@ -10929,7 +10929,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:6d1412092b09cc98fecaf4dfd6e5b33e51f9a8bb6b5b6d3311ae261547ff132b",
+			"digest": "sha256:2530e833514ba10cd2057653a84f6045767edba81b501821e7bbc3db9d8edda2",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13329,7 +13329,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:835d736a5f9c0922a84b1aa14c587b492c311010294f0885c3abe1c83dd09469",
+					"hash": "sha256:296d432459af22b1f90bd2959a8f36fc0a0bc0f836c0c76125e920086b6bb6d0",
 					"actual": "theme-ecl/single-select-open-listbox-open-listbox-true.actual.png"
 				},
 				{
@@ -13649,7 +13649,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0a21664e1a92fb100d79702256a5a070a1729cf82d87527e392a6d7285e893ba",
+			"digest": "sha256:6141f463c446e5a715fa7f6c757c729e816268de5563e7d54da214f0b309733b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16049,7 +16049,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:b763201acb6907c4858895c7e00da7bd63306efdca3fdd3c014cf6d2cb2ada3b",
+					"hash": "sha256:9630a0eaf081b744597cc01868cc6402a38b7b42de6337b1802e7a51b5575506",
 					"actual": "theme-kern/single-select-open-listbox-open-listbox-true.actual.png"
 				},
 				{
@@ -16375,7 +16375,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:90b5c6c89546312b1441b63024e37457bb4abf3debb347531c4963d76aae380e",
+			"digest": "sha256:7e86fdeadfd50d4807917b24d453ba820da04248d1fcaaca359519c7125f2867",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -18775,7 +18775,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:bee99241937a340df137cf16f048e10d38d3f04bbb04b7eb49109e13b181e339",
+					"hash": "sha256:ad9f2678d900f6e941ac61f3c951abe7c454e5b0c858c62e49429aca1a4c90e0",
 					"actual": "unstyled/single-select-open-listbox-open-listbox-true.actual.png"
 				},
 				{
