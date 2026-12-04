@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "54 changed – 0 of 54 approved, review pending",
-	"computedAt": "2026-12-04T01:32:24.674Z",
+	"description": "59 changed – 0 of 59 approved, review pending",
+	"computedAt": "2026-12-04T15:16:03.571Z",
 	"pr": 11655,
-	"head": "2ef833d12cf4a29b9b9372f37dc01657aa678b9c",
-	"digest": "sha256:9aea7e7ba1a69f06fd29f70cfc7ee20b177539f0809bf503e47dc1eb4c8a341a",
+	"head": "f69f38289c1d701c49cb03a62c8429736093bd53",
+	"digest": "sha256:824e0a3c17a127fafac254f31137812511efc0cea47a3420b0d9432a4ebcb01f",
 	"counts": {
-		"changes": 54,
-		"open": 54,
+		"changes": 59,
+		"open": 59,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -29,6 +29,10 @@
 			"notes": []
 		},
 		"test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
@@ -64,6 +68,10 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-bwst/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-default/input-text-variant-noColumns--variant-left": {
 			"state": "open",
 			"notes": []
@@ -77,6 +85,10 @@
 			"notes": []
 		},
 		"theme-default/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
@@ -132,7 +144,7 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/scenarios-focus-elements-component-singleSelect": {
+		"theme-desy/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
@@ -156,7 +168,7 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/scenarios-focus-elements-component-singleSelect": {
+		"theme-ecl/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
@@ -177,6 +189,10 @@
 			"notes": []
 		},
 		"theme-kern/single-select-basic-noColumns--label-long-labels": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
@@ -229,6 +245,10 @@
 			"notes": []
 		},
 		"unstyled/single-select-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		}

@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11655,
-	"head": "2ef833d12cf4a29b9b9372f37dc01657aa678b9c",
+	"head": "f69f38289c1d701c49cb03a62c8429736093bd53",
 	"repository": "public-ui/kolibri",
-	"runId": 47241426433,
-	"generatedAt": "2026-12-04T01:32:23.822Z",
-	"digest": "sha256:9aea7e7ba1a69f06fd29f70cfc7ee20b177539f0809bf503e47dc1eb4c8a341a",
+	"runId": 47359123965,
+	"generatedAt": "2026-12-04T15:16:02.721Z",
+	"digest": "sha256:824e0a3c17a127fafac254f31137812511efc0cea47a3420b0d9432a4ebcb01f",
 	"baseline": {
-		"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+		"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 3076,
-		"changed": 54,
+		"unchanged": 3099,
+		"changed": 59,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -28,28 +28,28 @@
 			"package": "test-tag-name-transformer",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:02:48.903Z",
-					"digest": "sha256:b4a5b1536a2cadceb767f4695a9b0a63be32eb3e649fec37ee62baf66b88d143",
+					"createdAt": "2026-12-04T15:00:19.246Z",
+					"digest": "sha256:b4e6f9eda1d94d1ee935cf3560500931f51bcf64e2b1bb42a6feb05ffc031f8e",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 443,
-				"changed": 4,
+				"unchanged": 446,
+				"changed": 5,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:00db4adde2ad01368f43734ac0232415e1983907807a9d573f8fb89ad37db1b0",
+			"digest": "sha256:aa4348763b9dfd2a53e04105bd1eb5b96d017355ba5ca038415ac5bb06e9afab",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2215,141 +2215,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9d5f54611faf0e9d3141f65cef16437126d9f02a9044fd073fb19d4e74901f64"
+					"hash": "sha256:e8544de65018f3ed4d31c232511d8a7bc6c9e7c54a029f1388e852c31464de07"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:265868c7c7c838b91e18297212d2b17fec704c89a01f816600db1ce7ba038297"
+					"hash": "sha256:c2e1dbf839c8bdedfc81d1678a25deddb8aba9714278b332ffde5cdaf79a193a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3236cc1513e71d7374d2f35b3887619b963e88b3b29d6970845d5fa035f0b76f"
+					"hash": "sha256:2f04a789cceb26d2aa652bd87389730204c5301d508859aea1cfee08b3b3d6a1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:223905ce83dca4f63d882d3939b76214abe439e0c27e20c4f6cf2d8aa17efd99"
+					"hash": "sha256:d1040fe2612c93b1402ccc4e46b690ec99a4978a84547be39888775b56c1e382"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b5e41c438d3f0c3fb627c0f1a3da823da0a0656abe0d67fe7dc55b683f7a9387"
+					"hash": "sha256:f252f91b1e70904c6dc9a7f3f7d0a89ccf10a66ce3cce3fff6a76b424d918434"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:818263d3eca17bc183fef960f36d774fa83fbb5ad7855ed33b7a9a0fcb85992c"
+					"hash": "sha256:1245ce25815773398da2fa25c19cc581e85ee6b8598aa562612a826f97c2e830"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:94a41a92d78d2e03b118f8270737487036afcae16255ef45a5960e677388a29a"
+					"hash": "sha256:b7b25aba947563a8c7f5f88139b788a820ce96b4f7dc906c6bd1984fb82026cb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ffa8ade42b536a8b78b9ac7b66fec4eaa0259dda73cff220872bc6c44fcfe991"
+					"hash": "sha256:dc0b1f8d9a88248e5db53cfddbebd72768ad7cbf077b34341cc0ccfefefb4e5f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b57866bf7e0e2ee71605a872e4791ce8bc8447ffaf089e6ebfc4439a1386b8cd"
+					"hash": "sha256:93f0146cf88c34eb7d40b4ee8f68ef365ce71efdb9d25601cd1fba7c45328fa9"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:69180457301951a7fd06bfb79726df6f2e86fba4071da40d11bd62e3e119c5ca"
+					"hash": "sha256:df3179b1335af2063975b6fc249399115a5cca694a511ddf0f3eb3728b64e791"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:118731c6b395cf497402cc75dfe2a5e6047cd8b03b4e6b77e7aa57eaa47429de"
+					"hash": "sha256:7afce5da5fb8a51c69226adeae0dff7e89a926d022a434256db7b7a603df0c40"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:271ce76f3ba1dc2f7853e13e7e5112d64e0f328f929afb2232df4fbff6bc0063"
+					"hash": "sha256:66ca59d326b0294e6fd5c9912c3d1d3a5195012e4b450b972a27ab4f349831cb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:4d553096e6143b44776189737e338932be009a394d2d24a56255331d28be8255"
+					"hash": "sha256:5bff2250922fc7b2a961a3f23b3d60f00f8ca9f522a9efed1146defadbca36ee"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:49b42af08a60a1f61701f4b906e0b5044c66d7c9fa5473a3aac2744f17bdad21"
+					"hash": "sha256:4d3aa143770ade3d89398fcf622da403bca58e3dce18c1461cc95fed2fa6c6d0"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ed52b47e58a0cb49f6d22a3e0896ccc6973cd47551de7b4a63bfa12dd29f4c38"
+					"hash": "sha256:9e2d75c61a129dcbb0f991239694aa83eb3d2f9dfd7886e10eedec5744021598"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:04e30a0b23b5469ca078df6cfb7b1ee50909c56762be087de790cd546da2f66c"
+					"hash": "sha256:3e83b6af543f3a9cb6f106b00082d0e2c5002e4e9d9242489b75965435db1d4a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d4439b10bc95c2cb1ac0bf926337305b81fcc5a796ae82a952e0af78b956a40f"
+					"hash": "sha256:12d30a807ecfaed27782d94eaeea97042ac9fcaf2a40a235b8e2348b0e9127f6"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f1c882d26439bd39ca6569f42c89a126919afbb3beb2103780294c12ca785bd1"
+					"hash": "sha256:88c0226ccde6d8e2b2ae77d3d1a042b44f5a6078342063bab320d49af852e39c"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:735605c1f3f019560172171e17e498e330cef8eb055dc34e5f2d1d8263a8e2d6"
+					"hash": "sha256:2b88787d1efedae6ca64f3c43281520d0d9046f61838232b3b5b093c97f8f257"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:157be2c6aee2d84cf690ef353147d5211304fc411c72a51fe0207039e6b4131d"
+					"hash": "sha256:7ebfb4fc5f973003e459201b309d3a81a40f68917798e0c5796ad99437efc019"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d3741c2727fd89648cfc156ceb069572902747a90e8a01a04264547bab2a4cec"
+					"hash": "sha256:3a64f72bbe770a66347fe2698295189904bf445a596dd0354ca79fed141b9c8b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ff6afae7d11bf3807cff3112c95d2ea5a5758e293a2d2b5595bfd4a4d8d0a92e"
+					"hash": "sha256:389b0f7e3942a563ed10c3ea97a26f1d783154f2f052ea896e3aa57f5f8daa7e"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:4dac9d7a57b0588bbbca30b7b1d17f8d7c159a3d8c945ec7b2772e9d57ca1835",
-					"diffPixels": 2855,
-					"diffRatio": 0.006785,
+					"hash": "sha256:1a5b34768807aabd9a81e89707ed39723f8534e9b61d61bae8e02061db4ca46d",
+					"diffPixels": 3789,
+					"diffRatio": 0.008936,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -2357,7 +2357,7 @@
 						],
 						"actual": [
 							800,
-							445
+							530
 						]
 					},
 					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label.expected.png",
@@ -2368,9 +2368,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:19e57673e2bf8ee99aa77247950203ab8d9fd69158d383c944c83b8a7cfcbd42",
-					"diffPixels": 2603,
-					"diffRatio": 0.008134,
+					"hash": "sha256:4dc68e8f84b1bf57f3d570fc5cadaa502e90d87efb274813f60405810a1e80a0",
+					"diffPixels": 3566,
+					"diffRatio": 0.011144,
 					"expected": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -2494,6 +2494,17 @@
 					"route": "single-select-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:72a48a10b28f747ad7c47fed768e1d3be50e7fd94abc50ad63316148266752ee"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:6c3c4348350c7527adf71ab6f0cdb5d839b571c97d429c412c6e1f6ce634c746",
+					"diffPixels": 7607,
+					"diffRatio": 0.023772,
+					"expected": "test-tag-name-transformer/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "test-tag-name-transformer/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "test-tag-name-transformer/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -2742,6 +2753,24 @@
 					"hash": "sha256:8346b0ea8bbf8412ae32f3484215e41e992bcaff2ee9784765b73ac7ab294786"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ec0d96a38cb15cab1b192983ebe72f6dd793fb57502923af70bebda57838aa6f"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e4a34cc06ad3b441dc3a792cf53a8b1db36b72497227ccf67de61fef19637a89"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:60499bdc787cbe3b28f33d9c26813b6f32ae2b4bd55ea68c8f6a8609f7494bb5"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -2791,28 +2820,28 @@
 			"package": "theme-bwst",
 			"themeDir": "theme-bwst",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:02:11.552Z",
-					"digest": "sha256:e5bdfbb597310e8305183457c96e0149591350df6cc087f0eb8d53b5136e2ab6",
+					"createdAt": "2026-12-04T14:59:48.609Z",
+					"digest": "sha256:ac9555a0698b14818264cc09cd49123ffb9a63d747145a835170cdad64091b05",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 439,
-				"changed": 8,
+				"unchanged": 442,
+				"changed": 9,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:dc37b40bdd8c85d093f1010300461a2710280276b2b04f0f98804695345448e5",
+			"digest": "sha256:91cb4b8372b587fbffa25a3ca084eef473a5c025e94273525a443ee1c7d08cec",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -4963,141 +4992,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:8abffbb313a001f95198574019cbd6754ff17dcd8d50415804712be8daefe774"
+					"hash": "sha256:a8352c9d69d603769f0aef7bbc0157f69374e75ff211484ac8dcf411ff5e24b7"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:a7324ebb3ad86e22c08eb2f88cf5df42a521d1717a5b2e2cb66cd0000b39b5b5"
+					"hash": "sha256:8c8c3b3c3796a5886d26fb8276e62c8adb056de33c944524ac898110b0e9cedf"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:066b413d0788b20c6b36a57c63429bdfd615abe3fb0dbd5d467210b8ca25ef13"
+					"hash": "sha256:8ea90880677c6e81dd2abb6e36e4e2d14731b3f08c53c25596eb6363e7837a61"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:1001b12c5ca547b01c396b50408d983b98dabbbba9f11af1a6cfcaaba115a198"
+					"hash": "sha256:26cf67b68ee83cf6f04f0b51a95e4ce0932a830faea3a04d22f1462aecdc5d4f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3e29c83d867a1049d544eda8445646c31e086c89802b2997d9976bc5260c03d1"
+					"hash": "sha256:39bf4995d037649b41b81d9b70a64161e32b9feadba951c43918fe1da33f6a5c"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:8b7a6283f55e414bba69b9d8dd0cec369647c85cc662bccd123978235edd6fb6"
+					"hash": "sha256:d963562f1db2551277f214ad69b7ba3c075d28bf3672d8153a3eceed585401bc"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:611c619fe0a8fa209f63cfc73f5b2dade5c372f13ee13853020de366b7cecb48"
+					"hash": "sha256:f8e7d8a935d4dc634bfc3c47c181ee838f3ab4e47ff3e1519b78eb15a34e3ad3"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9717ca15de88ff540719126f2a74e346e99eefd66d774396f805258d51362264"
+					"hash": "sha256:c16e944e9c4128893b0c8d1470012134b15b631d241cdb915605261be2e84fbd"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:716c74c3bb7377709ed5dcaf8bf74b7322eb3f5ea67b0b5d77728135913f61fc"
+					"hash": "sha256:5c4e37b80a2dc90165cf3e69317304c798d2514da28be46d85bb3d737bdeb435"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:dfab4484d5917a8dbc686740bdca5eac59bd5440782af3838e5458f69d555541"
+					"hash": "sha256:04873fa031089930289fe5ee83af970f8013856112314c10aac520c1b693c2f4"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:52b69045dd7060c1432d0cac92ded3093cb84564c2d656bb67a9d6ffef63d849"
+					"hash": "sha256:dfa7310f2f9ed7d454871d433a21d0cad27a0f5d545d5d8b067dfaafe4fc1437"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c88384184dbda6e8992a6f15d39c36db4da86798b48d0070d962ba34dda6b6f9"
+					"hash": "sha256:845b3cea470fca539309ab166ddbba8d6cc2315127119cb0b74834477f36f970"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:081211e99f8284c0da09472efd38fc64765b24550a2bf00765973e88ee1314a5"
+					"hash": "sha256:c2b242ab69d22cc306c0c1ec87aa6cc5947c042ab21280fa387168c60efb633e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:91a8f6af14347635e56622652bae9ef63575a8ea8ac3b97fd718cf43f6127999"
+					"hash": "sha256:2861d6d91e5961d1b30607594a8597b3bacbabbc22c39f80e78dbc35a55c64c7"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5e96c37da567c6cb42776081aa042745fcfab2893a54c2bfba293fdbb6e79e67"
+					"hash": "sha256:2f1ddfeac15e84e9237ff0182bd9e2263b31fa01c1ce1beb0dadf4cdaa907710"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9871366a6d9ea23a44eafbad0bd65cf2f741fae9a7b5cc66a80da39ef48fb4b2"
+					"hash": "sha256:dc801dff4bb5299ee3ded6a0e6acb3ff805b0ce98eaf03e61577a1b1ba41577b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:46b3e0b61018c9501b0b6585c8834182f840e9408100fea758c1d0d0989e1a6f"
+					"hash": "sha256:349e8571839d8e0ba79fb325096ae10d94d46f1905a9373686c6c0c18e2cc5d2"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:37483788b62e4c3da5cd34241890ec159cd7c51628a4add59160c770981b4bfb"
+					"hash": "sha256:c96b33b7a877868ca3101b1807b6645198eb1b74ff9a18c865b95f97e5ef28c4"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d888894f1319c5a45b82ad7e3abfbc658a34ba333d8b5fdf18620de76f0d06aa"
+					"hash": "sha256:b115fe8a0f4e6d3b1122504482f9e7c044b0b62299353590a23217feb34f23d8"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:0bd13648331ce3bad09dc1351f2974410515c75dc549f3d69df0ac331ef5b28d"
+					"hash": "sha256:b0f33fb793548ed9111a40be1bc6803017a93bc5f87d222da1323843b3953d8e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5ee0310c29701fac634bd5cd98a08e51d38b3f7e740b7c42df6b9671457f849b"
+					"hash": "sha256:65e33de9801c4296bc2c05b0e018068f505a35cc68577bcf0541d2b247cfc2d9"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9d692049708475d1fc2a155b2fdd14de83294009e34511263726d3a09144c0a7"
+					"hash": "sha256:6b2cdac296a6a593ca1c45d39fbc91da7d5deea69165d9cb2a5da0c21a7ed3f9"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:6e12bd871de6f721debe2983dacff83061cc925cb5b9e64c7f5e33acee9b509b",
-					"diffPixels": 1895,
-					"diffRatio": 0.004503,
+					"hash": "sha256:c18d2d3ae1848dcdce32892299e6b0d2d9b8c6c511628aa343d7fc4024ebd8a7",
+					"diffPixels": 2363,
+					"diffRatio": 0.005542,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -5105,7 +5134,7 @@
 						],
 						"actual": [
 							800,
-							448
+							533
 						]
 					},
 					"expected": "theme-bwst/scenarios-same-height-of-all-form-elements-with-label.expected.png",
@@ -5116,9 +5145,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:84f7a9edb4f732ceac57bb86375c11a90f2bd11b3a8b789076a16ea5f69e3df8",
-					"diffPixels": 1559,
-					"diffRatio": 0.004872,
+					"hash": "sha256:38aa82bee7ce37190d9d257e1b1cd669ea81bde919be1f5bad20ec612e6547bb",
+					"diffPixels": 2040,
+					"diffRatio": 0.006375,
 					"expected": "theme-bwst/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-bwst/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-bwst/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -5317,6 +5346,17 @@
 					"route": "single-select-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:f6c9f3013c5baab0bb1cd1a2c88bdb8ba9e3effee15d5b60b81512f50e5b503b"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:3d1d8b7c8332e4482324e3a409bd9e9b0a144e80eb95cdcc585d38c87cb19aef",
+					"diffPixels": 6488,
+					"diffRatio": 0.020275,
+					"expected": "theme-bwst/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "theme-bwst/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "theme-bwst/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -5565,6 +5605,24 @@
 					"hash": "sha256:dede5fdcf552787310af5c80cd1bc414e84cc764491060f32a49ec5979354b9e"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2b625ef0d169c73e158421eb829ed4b52027fceefb0d1038cf6c19fbd70c3edd"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:1e7ccea735d85c5285428682555b8ad3f19d4bad77af94d6485e7dfa0613148a"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5f21baf350dce37758745202c02fd0accd179d76bc5ffd8b357bbd0fc7f19d63"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -5614,28 +5672,28 @@
 			"package": "theme-default",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:02:48.903Z",
-					"digest": "sha256:b4a5b1536a2cadceb767f4695a9b0a63be32eb3e649fec37ee62baf66b88d143",
+					"createdAt": "2026-12-04T15:00:19.246Z",
+					"digest": "sha256:b4e6f9eda1d94d1ee935cf3560500931f51bcf64e2b1bb42a6feb05ffc031f8e",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 443,
-				"changed": 4,
+				"unchanged": 446,
+				"changed": 5,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:00db4adde2ad01368f43734ac0232415e1983907807a9d573f8fb89ad37db1b0",
+			"digest": "sha256:aa4348763b9dfd2a53e04105bd1eb5b96d017355ba5ca038415ac5bb06e9afab",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -7801,141 +7859,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9d5f54611faf0e9d3141f65cef16437126d9f02a9044fd073fb19d4e74901f64"
+					"hash": "sha256:e8544de65018f3ed4d31c232511d8a7bc6c9e7c54a029f1388e852c31464de07"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:265868c7c7c838b91e18297212d2b17fec704c89a01f816600db1ce7ba038297"
+					"hash": "sha256:c2e1dbf839c8bdedfc81d1678a25deddb8aba9714278b332ffde5cdaf79a193a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3236cc1513e71d7374d2f35b3887619b963e88b3b29d6970845d5fa035f0b76f"
+					"hash": "sha256:2f04a789cceb26d2aa652bd87389730204c5301d508859aea1cfee08b3b3d6a1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:223905ce83dca4f63d882d3939b76214abe439e0c27e20c4f6cf2d8aa17efd99"
+					"hash": "sha256:d1040fe2612c93b1402ccc4e46b690ec99a4978a84547be39888775b56c1e382"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b5e41c438d3f0c3fb627c0f1a3da823da0a0656abe0d67fe7dc55b683f7a9387"
+					"hash": "sha256:f252f91b1e70904c6dc9a7f3f7d0a89ccf10a66ce3cce3fff6a76b424d918434"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:818263d3eca17bc183fef960f36d774fa83fbb5ad7855ed33b7a9a0fcb85992c"
+					"hash": "sha256:1245ce25815773398da2fa25c19cc581e85ee6b8598aa562612a826f97c2e830"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:94a41a92d78d2e03b118f8270737487036afcae16255ef45a5960e677388a29a"
+					"hash": "sha256:b7b25aba947563a8c7f5f88139b788a820ce96b4f7dc906c6bd1984fb82026cb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ffa8ade42b536a8b78b9ac7b66fec4eaa0259dda73cff220872bc6c44fcfe991"
+					"hash": "sha256:dc0b1f8d9a88248e5db53cfddbebd72768ad7cbf077b34341cc0ccfefefb4e5f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b57866bf7e0e2ee71605a872e4791ce8bc8447ffaf089e6ebfc4439a1386b8cd"
+					"hash": "sha256:93f0146cf88c34eb7d40b4ee8f68ef365ce71efdb9d25601cd1fba7c45328fa9"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:69180457301951a7fd06bfb79726df6f2e86fba4071da40d11bd62e3e119c5ca"
+					"hash": "sha256:df3179b1335af2063975b6fc249399115a5cca694a511ddf0f3eb3728b64e791"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:118731c6b395cf497402cc75dfe2a5e6047cd8b03b4e6b77e7aa57eaa47429de"
+					"hash": "sha256:7afce5da5fb8a51c69226adeae0dff7e89a926d022a434256db7b7a603df0c40"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:271ce76f3ba1dc2f7853e13e7e5112d64e0f328f929afb2232df4fbff6bc0063"
+					"hash": "sha256:66ca59d326b0294e6fd5c9912c3d1d3a5195012e4b450b972a27ab4f349831cb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:4d553096e6143b44776189737e338932be009a394d2d24a56255331d28be8255"
+					"hash": "sha256:5bff2250922fc7b2a961a3f23b3d60f00f8ca9f522a9efed1146defadbca36ee"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:49b42af08a60a1f61701f4b906e0b5044c66d7c9fa5473a3aac2744f17bdad21"
+					"hash": "sha256:4d3aa143770ade3d89398fcf622da403bca58e3dce18c1461cc95fed2fa6c6d0"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ed52b47e58a0cb49f6d22a3e0896ccc6973cd47551de7b4a63bfa12dd29f4c38"
+					"hash": "sha256:9e2d75c61a129dcbb0f991239694aa83eb3d2f9dfd7886e10eedec5744021598"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:04e30a0b23b5469ca078df6cfb7b1ee50909c56762be087de790cd546da2f66c"
+					"hash": "sha256:3e83b6af543f3a9cb6f106b00082d0e2c5002e4e9d9242489b75965435db1d4a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d4439b10bc95c2cb1ac0bf926337305b81fcc5a796ae82a952e0af78b956a40f"
+					"hash": "sha256:12d30a807ecfaed27782d94eaeea97042ac9fcaf2a40a235b8e2348b0e9127f6"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f1c882d26439bd39ca6569f42c89a126919afbb3beb2103780294c12ca785bd1"
+					"hash": "sha256:88c0226ccde6d8e2b2ae77d3d1a042b44f5a6078342063bab320d49af852e39c"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:735605c1f3f019560172171e17e498e330cef8eb055dc34e5f2d1d8263a8e2d6"
+					"hash": "sha256:2b88787d1efedae6ca64f3c43281520d0d9046f61838232b3b5b093c97f8f257"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:157be2c6aee2d84cf690ef353147d5211304fc411c72a51fe0207039e6b4131d"
+					"hash": "sha256:7ebfb4fc5f973003e459201b309d3a81a40f68917798e0c5796ad99437efc019"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d3741c2727fd89648cfc156ceb069572902747a90e8a01a04264547bab2a4cec"
+					"hash": "sha256:3a64f72bbe770a66347fe2698295189904bf445a596dd0354ca79fed141b9c8b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ff6afae7d11bf3807cff3112c95d2ea5a5758e293a2d2b5595bfd4a4d8d0a92e"
+					"hash": "sha256:389b0f7e3942a563ed10c3ea97a26f1d783154f2f052ea896e3aa57f5f8daa7e"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:4dac9d7a57b0588bbbca30b7b1d17f8d7c159a3d8c945ec7b2772e9d57ca1835",
-					"diffPixels": 2855,
-					"diffRatio": 0.006785,
+					"hash": "sha256:1a5b34768807aabd9a81e89707ed39723f8534e9b61d61bae8e02061db4ca46d",
+					"diffPixels": 3789,
+					"diffRatio": 0.008936,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -7943,7 +8001,7 @@
 						],
 						"actual": [
 							800,
-							445
+							530
 						]
 					},
 					"expected": "theme-default/scenarios-same-height-of-all-form-elements-with-label.expected.png",
@@ -7954,9 +8012,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:19e57673e2bf8ee99aa77247950203ab8d9fd69158d383c944c83b8a7cfcbd42",
-					"diffPixels": 2603,
-					"diffRatio": 0.008134,
+					"hash": "sha256:4dc68e8f84b1bf57f3d570fc5cadaa502e90d87efb274813f60405810a1e80a0",
+					"diffPixels": 3566,
+					"diffRatio": 0.011144,
 					"expected": "theme-default/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-default/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-default/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -8080,6 +8138,17 @@
 					"route": "single-select-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:72a48a10b28f747ad7c47fed768e1d3be50e7fd94abc50ad63316148266752ee"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:6c3c4348350c7527adf71ab6f0cdb5d839b571c97d429c412c6e1f6ce634c746",
+					"diffPixels": 7607,
+					"diffRatio": 0.023772,
+					"expected": "theme-default/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "theme-default/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "theme-default/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -8328,6 +8397,24 @@
 					"hash": "sha256:8346b0ea8bbf8412ae32f3484215e41e992bcaff2ee9784765b73ac7ab294786"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ec0d96a38cb15cab1b192983ebe72f6dd793fb57502923af70bebda57838aa6f"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e4a34cc06ad3b441dc3a792cf53a8b1db36b72497227ccf67de61fef19637a89"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:60499bdc787cbe3b28f33d9c26813b6f32ae2b4bd55ea68c8f6a8609f7494bb5"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -8377,28 +8464,28 @@
 			"package": "theme-desy",
 			"themeDir": "theme-desyv11",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:01:24.829Z",
-					"digest": "sha256:557761b7c53bb4a3f457de27298bdcd09318f5dca00a5aa39c0385ea4eacaac5",
+					"createdAt": "2026-12-04T14:59:18.951Z",
+					"digest": "sha256:4f04b061a1ee86263f5d92f7967532c21089fc793f9781d10cbe7ce02fed82db",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 434,
-				"changed": 13,
+				"unchanged": 437,
+				"changed": 14,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:3381c7f038c4a752c923dde1f2badcca307c5ade07670389da66268b16950341",
+			"digest": "sha256:bf24e3e67fac000d0366c8999464d362a0e0b89a984604a60cce83528eac60fc",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10282,13 +10369,13 @@
 					"name": "pagination-basic--basic",
 					"route": "pagination-basic",
 					"status": "unchanged",
-					"hash": "sha256:3fe1d8b67b2cea3a95e567acb6baf19af0ed9996875dbbdcdfbb3cba3f7bd1ef"
+					"hash": "sha256:c0df8d080c09d8c9352f346952cff9ac7de14524d37c9ac1c411fbaa9841ae23"
 				},
 				{
 					"name": "pagination-basic--basic-320",
 					"route": "pagination-basic",
 					"status": "unchanged",
-					"hash": "sha256:1f61fd3d1f988bd981f21a145c189d7997ed89b735e9dcbb860e5dcc70c9016b"
+					"hash": "sha256:0ee1cbc8f6708444875857729bb7fd1469e68e54fef838fa4c12d025f16263a4"
 				},
 				{
 					"name": "pagination-button-visibility--button-visibility",
@@ -10480,7 +10567,7 @@
 					"name": "scenarios-focus-elements-component-select",
 					"route": "scenarios-focus-elements-component-select",
 					"status": "unchanged",
-					"hash": "sha256:3c6ba10efe0fa3d951753f82c6ade3cb18d9e526d4eab6ff0c257bfd714fa08f"
+					"hash": "sha256:98ec7726a737a9001c8c3dc436a28db0d05a5e050495e5ce044efdc3edf9b3b5"
 				},
 				{
 					"name": "scenarios-focus-elements-component-selectMultiple",
@@ -10492,9 +10579,9 @@
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios/focus-elements?component=singleSelect",
 					"status": "changed",
-					"hash": "sha256:a50ec3b516bda703d2120983c7f17c72349aedcb28142a08543746470eb284c9",
-					"diffPixels": 1673,
-					"diffRatio": 0.054142,
+					"hash": "sha256:b42846a3e7de4721ab82542ecda00e83e8cddb6e8c794d686e9f11d4f17d707d",
+					"diffPixels": 1386,
+					"diffRatio": 0.047143,
 					"sizeMismatch": {
 						"expected": [
 							300,
@@ -10502,7 +10589,7 @@
 						],
 						"actual": [
 							300,
-							103
+							98
 						]
 					},
 					"expected": "theme-desy/scenarios-focus-elements-component-singleSelect.expected.png",
@@ -10549,141 +10636,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:45660ac8cb24745c57bbe57f9efe44cb43fbc11435ef2b79e0f0300b921aad29"
+					"hash": "sha256:0c6c5f55af1dcc52289b79b4814bdfd1c0aaf69e35938c735bcf7de637926f0d"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:68fe9af8480578a7d059d86675c83d6fda0e2dc39ff0d66284656ea99e7047bc"
+					"hash": "sha256:96105209e603a574e75f24109138511cef5ff6fffe6ed8749998f3af4a87b748"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3fa4e520189813940e3ac3ade3d4afc098accc7e334edf87fe74cd20df1d51ca"
+					"hash": "sha256:08ae82324f3e401a13e2d075b04705b44750422b1c3c5f455e2e431204c964b2"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:62bbec30e9c353c7752cbde952d84d80cffd7ab69d80110b6f10b218bb61485c"
+					"hash": "sha256:b472a257d9ccc0cbeac2d4441e8c7a2ebf50690d23e89a5b33c0c08ce42565f6"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b7fca8d05f4e1c1613e0cbe8bab667e2e36ad6575ed76272437bca5185c38a7e"
+					"hash": "sha256:5d2da898723f55518addcb8eefd60c11ae16968b645108c9b7a5f166e519c2dc"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6e2fcc501aa2617e138a31ed9befb1277ef63d2399754f3aef6f83dcf9a62cdc"
+					"hash": "sha256:4f4c17acda6c33ec6a28f1d743f48b2dcd2db6cbeb3edfd95a07d1c325ef7460"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5ace8ce78ad0d8eec58789e6ebfaa74da6d2c22460e65988c8606da4304a7dbb"
+					"hash": "sha256:027c680573fd24f5fb69a3764219019d04c0848ba1e48dc33f4137e4fdb4b345"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3ab1e3c4d5e5c526355e87c0637289b925617af4e7f85630868c2bd5b964be03"
+					"hash": "sha256:b93ab037e0202378b1c702de4f54ec3771eca5d2425e91cd61c9ee192f22341f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:3d4bf85a1e8b872bb70247bfe99b4b770c3d033531322ed1cf15f624051255e9"
+					"hash": "sha256:45a5b58cbac9445d20e1f975c84572e1e82c5debfc269ec5bd47805072a8d8af"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:1d6bff19964b49ed099680994eb54e72455d72afb53af25b91e2a153fd8a9dd7"
+					"hash": "sha256:17e3be27b9765d140e18601c2322c93c917bf37b6e03a189682e24dc901202a6"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9171aad8ae012158eae35d6c14c1b167d7ba951c167fc6e90ec065862b366313"
+					"hash": "sha256:bc001c41fee4feec1b9484890a4ece617794758afc49fae0e854b28d94f5bbbd"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d99bb5d4745b53015517c52c65c040dedf7e728e8a4190106ad39426a4814051"
+					"hash": "sha256:2d2a5264a25a6ef833cd8b6c8c62104ba7ed9767b3ab29d14d73de43b3184e8f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5aed88f3cfda8df7e39852f94c0599f7528083d8c0704114ee7ab29ee7d4c11d"
+					"hash": "sha256:32d5d7520cdabd0b13e9fdd2b2390961308e4d67acd71997c5cfdc07b2d3e504"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f355bef1f6b6cf3972f0f80aefa8a64367a6bcc16c43281c86428b98da88f939"
+					"hash": "sha256:b3b8eb88792ecdf206787c0154a9fd181ad5f5e57c9e65647526c070ceba7db1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f901d6dbef2a35caaaa65fb65ca960f286386a596713690ae28175a93647dda0"
+					"hash": "sha256:4a5a4ec99ef3e3b67dbf7a37af62bdcc5152237919158804014222aa356edc9f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:1122879b6cc727665e7cea0c3fa69d74cf2690484ca5cda04d50b653e176b207"
+					"hash": "sha256:3ec7626ab3dd90824fb94e18834287570a59fdab154085e25d95c21f35636d36"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:0fb23608bb85ac7932d2c5eb5cfe8356166829ef754a68685fd8f733b6275a8c"
+					"hash": "sha256:366e8c120d3563e3b206cda6acc5c4d88abafa0d5f1f6b4113ae03ab8f7cf8e1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ce4ab3b75f8a02bc2476c2fa2897666e9b4e3872cbb97837af533bb1dd9961ba"
+					"hash": "sha256:251ff51aba14536e3858cb424905336e993943b0d06ffedd79360fe5c5fff048"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6633610741febae0bc398c82055411c2d99b9ca14818ed74419c05ae2d8b2fa5"
+					"hash": "sha256:035138f7fe42e434d7e31bd9305c6fa45745af428e7ce54884e501cdd0d1fd03"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b73011c4209faf1e4edaba7ed03b82e7222fd60bab53a84ad00eef3fb2ee709a"
+					"hash": "sha256:e015fae0d545e6053e4d34edfe8838352ab9201fd23aab17c47eb10d06622b04"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6f8a4caa7756248d9e290db7c093b28741a96895c8245ed570d68c625ea9467c"
+					"hash": "sha256:226f4c43baa60570da613f2f93f912d489933bb4a6c148d457647533f89455bf"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:e549b2533a4fc4cba05fb6c4a58e2fef68f5206cca6a65f16fc93c304da03959"
+					"hash": "sha256:87d6fc0911b25be6ae17e6976819d890b40d9851d71c5dc1b504c90e4b796f55"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:a02934575fbc373a5303d203727f50bf11f044b36b1a45e0ffc6be7eaaa9b570",
-					"diffPixels": 2022,
-					"diffRatio": 0.006225,
+					"hash": "sha256:42e5e27cf113d5be63d0a269af91c16562ec57566b1d54aeb1013c6c6318ea0f",
+					"diffPixels": 2015,
+					"diffRatio": 0.006204,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -10702,9 +10789,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:71526d5a465412b3556c154f2c3cc1917aca42405f5e92ba30cb3c2cfcf7fd1c",
-					"diffPixels": 1706,
-					"diffRatio": 0.005331,
+					"hash": "sha256:91421b154f8df6da7f711eaac87a9f6c12d85d62bfa1ea96bc41d87fabf0e3a6",
+					"diffPixels": 1699,
+					"diffRatio": 0.005309,
 					"expected": "theme-desy/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-desy/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-desy/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -10713,31 +10800,31 @@
 					"name": "select-basic-noColumns--hide-label-error",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:f3c64ab3ffd2f1fb0d9fe4dacddabefbe3c051f3c8a3895ea53090241097a37f"
+					"hash": "sha256:7a5831631c13bac6e3ca00ece83096d839c486c730662f156d8ff82cdb2fd995"
 				},
 				{
 					"name": "select-basic-noColumns--label-access-key",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:7ddc721ca473703530de9e6b50f5629c0f402859c7a10c58daae10533914a5e4"
+					"hash": "sha256:039af875fe870623227691a03e1fc2a167803560e6ff20922cd1119825f00764"
 				},
 				{
 					"name": "select-basic-noColumns--label-disabled",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6020565c096b2b62cbfda5ee61fc8f16c1898ae79f3560fecfff5e9fe186acaf"
+					"hash": "sha256:dd45046eef134048a4ca4131e7778acd112027c6ebe48a0ebb206f78c3c07745"
 				},
 				{
 					"name": "select-basic-noColumns--label-error",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:3f7a9d9d266cb9d1065e96c2fefcc66e9ca381fef98003e3fb9e94149fa1d101"
+					"hash": "sha256:e8f7443624beff3e86eef9c0ee08c565b2861f61193053a85e66146f4fe94031"
 				},
 				{
 					"name": "select-basic-noColumns--label-grouped",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:2eb33260cd241b95648bab00b14445999f2a322c42d833ee8c40449616e1d2d4"
+					"hash": "sha256:d3f3dc55626e5acb0c80b14f00a3bfdb6c242d9f723efc38447b0d1073e9c5fb"
 				},
 				{
 					"name": "select-basic-noColumns--label-grouped-multiple",
@@ -10761,13 +10848,13 @@
 					"name": "select-basic-noColumns--label-salutation-icons",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d76a949d4bbb84e3b1c61809abc875086617c0ebe408e2dff5374727cfd23ea3"
+					"hash": "sha256:6c76c2e9b44c9fd949aca64eb9d6c1d93a9ae176a1ff0261d658b21218526fc3"
 				},
 				{
 					"name": "select-basic-noColumns--label-short-key",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6d3b0145b85a363af4398db5ae2bc8f46087ce3881cf4ce987db34c263ffefa4"
+					"hash": "sha256:8cd3a55dacf90ab3a1b2741ffa4346ff1c25125749229e4bb3980c455e6893e5"
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
@@ -10980,6 +11067,17 @@
 					"diff": "theme-desy/single-select-basic-noColumns--label-short-key.diff.png"
 				},
 				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:6cbced225592252bf3f6b11d234e2ca6535e3c57a6b0d1e84b5d11d4d18e2f7c",
+					"diffPixels": 6684,
+					"diffRatio": 0.020887,
+					"expected": "theme-desy/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "theme-desy/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "theme-desy/single-select-open-listbox-open-listbox-true.diff.png"
+				},
+				{
 					"name": "skip-nav-basic",
 					"route": "skip-nav-basic",
 					"status": "unchanged",
@@ -11109,7 +11207,7 @@
 					"name": "table-with-pagination--with-pagination",
 					"route": "table-with-pagination",
 					"status": "unchanged",
-					"hash": "sha256:6b777ebce73bdbdf387f71f516c2757fb209a940fa3edf08ad9f15e778fad81e"
+					"hash": "sha256:77c5ee008309c080b5543f8f3aad6fff2ba007c2e84413a60ea7ed8549b15c38"
 				},
 				{
 					"name": "tabs-basic--icons",
@@ -11226,6 +11324,24 @@
 					"hash": "sha256:d3f11d517a4b19a633959d5e44f315ac83d46485080368e90ede33c33b3ff8d5"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b7c6fb721dd47fc0600e58c9fb858aaff754b0a66a963876a770d57a59f8ece0"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8b04bbddcce87b5890e8792885799d8811d8055f236da70e2f45e5f4fe7b5af0"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3b5fcf586c933f6e2fc45c4e8e2dd6534a944d4ca54fabde289d91f5f62b4d79"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -11275,28 +11391,28 @@
 			"package": "theme-ecl",
 			"themeDir": "theme-ecl_ec",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:01:28.101Z",
-					"digest": "sha256:cfd7f0f1bddc5e725e231f72ce63ced455cbe546cc897c97ac536df5e529e5bc",
+					"createdAt": "2026-12-04T15:00:37.427Z",
+					"digest": "sha256:598074abdac503a7131c5e4688178dddcf43b6760ebf457caa3fbb656cec7c81",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 445,
 				"changed": 6,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:37cebb3c7b06e6e8267a558b69e813adddf9e62b3d9d407af01774473bc4d1da",
+			"digest": "sha256:9afd0edc114f60952e45c47f64d2ea4fe419b6a5259e604632e3299f405c0cdc",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -12442,7 +12558,7 @@
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:933edb939b9a9be9ac5e4f0d893e970bd030440322810a8263c65e93437c7531"
+					"hash": "sha256:32985ab9f61c190dfad76316c7079ecef1880f69fc51db244f54a83495da967c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
@@ -13388,24 +13504,9 @@
 				},
 				{
 					"name": "scenarios-focus-elements-component-singleSelect",
-					"route": "scenarios/focus-elements?component=singleSelect",
-					"status": "changed",
-					"hash": "sha256:2b5b190c611418e19e16cd11f9a40ada8fb933ad06797b2cc51f0a8bccf62522",
-					"diffPixels": 1084,
-					"diffRatio": 0.030883,
-					"sizeMismatch": {
-						"expected": [
-							300,
-							110
-						],
-						"actual": [
-							300,
-							117
-						]
-					},
-					"expected": "theme-ecl/scenarios-focus-elements-component-singleSelect.expected.png",
-					"actual": "theme-ecl/scenarios-focus-elements-component-singleSelect.actual.png",
-					"diff": "theme-ecl/scenarios-focus-elements-component-singleSelect.diff.png"
+					"route": "scenarios-focus-elements-component-singleSelect",
+					"status": "unchanged",
+					"hash": "sha256:13e8af85975f419679435426cad6c13e55d9d57b7eaa0457f5cfa9f67f005379"
 				},
 				{
 					"name": "scenarios-focus-elements-component-skipNav",
@@ -13447,141 +13548,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:2090ff222fe6f155e33110765dd7551413273d80832658caa0ba987f0d586395"
+					"hash": "sha256:f5bd9df2a405b98bdf72f136e728852dbf3f004af4eb10002d5e7371a9094e19"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5d99fc201af0534494da773ab6acc4d3803b323e6b0b23177b36cb98c0047018"
+					"hash": "sha256:984635adfb9ea88e06ab696511f71ede5bc842ea6d351083731095cb9e387204"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:207d80c22e0ec111a733ec1e74f5ceaf50b008700c21f7862b6bf6ca6f325a0a"
+					"hash": "sha256:728271107772c656cc11acd931e73fbe1dcf3130272e1cabb9946a814d0adc7a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:89013c54178d15602c2f221115a7030ddceb7d6f0ff5531c653ed0b773023d72"
+					"hash": "sha256:0acdc4f6fba42d018b9244f4419be4a307d9d7de7fc875fb147db148921c195b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:a3797445328884ced371d56ed5eeffe8ba19de8e12d877aa96ad9bb5595133da"
+					"hash": "sha256:5b88eef2845abddc640a5f02e7a1df88be94b486f46bdfcbbc34059d426446dc"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b146017e77f885afbd63b5cbab2b783c284db72fd6baf59f76ff8bf52cc69919"
+					"hash": "sha256:f8ac4cad56251f47ea3b14bab16ae6d272befa82bd79a01b1c92d27d9c121eaf"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f5a5e83ef72f1451a0220caec79690c4dda22f683bb532b31f79f8c40e1c9921"
+					"hash": "sha256:d8076c8adcb5ab7266b38d7198a4161ac8f8ce27f4509fd39a0716c0cce21168"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:a88d04fd0b1acb7b603df8ceeb63083a4edf49ba050bda32967af631d9e1cbf2"
+					"hash": "sha256:b28cdc3854ef79fa322cedd80d80042bd2884e13ec0233680514bbf4f88c6fba"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ec1b3cbea964ff91c1bdcf9520fe4fb3963b466a8c1f252e7d4ca70f6c0c2d24"
+					"hash": "sha256:ab2a73af6c7dfaf51aed91c72c075dbd2189c36ba83d9b92478c5e8fb17cd792"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:932a1a9264cee808cd672127af5db42663200014a3333cb10dd65b849ed1de3b"
+					"hash": "sha256:6d824578f0f9086d6ef561c08d34a830e8eb5d85e996d60ce6f3898097f0475b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:7b64079bd4b60f18f4234ab5aa78dfe3070853cead8f20736d10004f8fef51cd"
+					"hash": "sha256:893fe7059666eab04714bea959e0dea143b15fb8a23a47b8b4125f6697908cd8"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:18cdee5d4343eafaf8f2f55e2aff3169b76a01c2ab055c9902748d356d05f22b"
+					"hash": "sha256:9fa697ed8f75a24fe0b0503885ba87596e471f7d04aa98e5a07ac4a3c7d1fcf1"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6834b6d6a8deddf1cd9b0a242d4d5df43549b66bf92808a70adbd171453ea73a"
+					"hash": "sha256:eaa48375bb58312254a64cbb8e7cd31617966656558252ffda8327a8f2e59e37"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:dad16a4a1ead3c79e0f24c66239edaa6175e6f962a6bd37de8f65381ba15d6a2"
+					"hash": "sha256:89234b2cea619062ab0047641389ab54ce73dfac13c5a49cf44443218ae74f19"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:143b6c82dc92fefa14597dabaa21118e5b4ff251166caccd57d4204a34c6a9c0"
+					"hash": "sha256:d4177fda727f88a90a91c53604f488b3193ae7cbf32ee4a855b713ac421afc0d"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:78754243ca357c680195ad4cc29ee945598cd245f7d993847a486a6ddd16d077"
+					"hash": "sha256:ffea4eb03530239b7cbd76a447ed5016296370cd22bae5e69d98d05fea05cbc0"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6c3e47d807da6875f73c0539dde3c9ef2c67b3092e665d3a6f1f85099df92f47"
+					"hash": "sha256:d5d866a4bd7a39d899ede24ee15d351fc739e9c2a59ff5013f14032d64e6647f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:24f48435959abc10845b21f777500e80775ad9da71100bfb18f94e45aed38401"
+					"hash": "sha256:c0e3ab2be6ff6b971504e1f57930d92c9cfe1c5225f4215db704362b10ea54aa"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:e4727fcd5f8a8311221a7cde2141e1d3e0df684d5adf712429ad84f89028e4d9"
+					"hash": "sha256:6bcf492da4158ef100d56ae7bd7829f7f8b1591c65bc905735b0da96ea10bc99"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:1ebbba24e4756087c1997cb451c2171d58d06ace7fcf46e630d4d3f51fb7a556"
+					"hash": "sha256:fcbc8655370aa847b6bad48139086314646714404bf699a28c571d54910e4f15"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:e0d04e2a6e20c334e2c708e57565a43e082a1bafa96d67031ae2e6feeca692a6"
+					"hash": "sha256:e4ff95d6cfb3f27e8f97cae4341f471b6cdf0400799c4dd2c41398ee9b5859b9"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ef1a7385c03c7027475f3ad51d75e855afd65454db4a398aa208cd2428500d05"
+					"hash": "sha256:bbe7f422f60ed516ef913c7c5b2dcb5b6542b141721547783c70e3d345b0ca84"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:15d6f1807335228190971b3ad7d4cf7ca087571c07a13bb228d71b169122a163",
-					"diffPixels": 2617,
-					"diffRatio": 0.006662,
+					"hash": "sha256:80e6c89e5d6f0bc6baaa85b174f600a29a2d627f185f34af5b3a6e4cf3158137",
+					"diffPixels": 2670,
+					"diffRatio": 0.006797,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -13600,9 +13701,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:dd1536e3c21cb6dd4c82760673164de0d1a4677ac6f8daeb1d1d408fcdda8d0b",
-					"diffPixels": 1886,
-					"diffRatio": 0.005894,
+					"hash": "sha256:190e07b7751b62d557e758a37305554c382a0cf56f147fbdd820d4425ee1faee",
+					"diffPixels": 1723,
+					"diffRatio": 0.005384,
 					"expected": "theme-ecl/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-ecl/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-ecl/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -13741,6 +13842,17 @@
 					"route": "single-select-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:b7ef5200acc55156a0825b6b83f1c333c73d2ca7639a27bf7e05b7fd2073d050"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:cfe001161d42f57477501c0be7b23bd87ae49763482d3e572f8904e214c6996b",
+					"diffPixels": 6851,
+					"diffRatio": 0.021409,
+					"expected": "theme-ecl/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "theme-ecl/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "theme-ecl/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -13908,7 +14020,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:298cd2771f0ee5ba0d31dfc783ac73cb3285978ec281a1b6b00079f109d80629"
+					"hash": "sha256:506aef26e92a5db8402ea5e6649eaa80b81df1f1f6ba6f2ad2d5227f4b643ac8"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -13989,6 +14101,24 @@
 					"hash": "sha256:f754c951d2f38e415723a5975b8964fa0803eb5cb1d0198b61bf130734d811da"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3b6138f9ebe315ea113efd1dbbebf6606e0e2fc37bca6eef62236f6f0fbe34fe"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:dc9b50da1632655db53ae37dd0796b3b2d040764537f854c13a99f06404cc2c1"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:aedbbe01fd12e9e497f7e705d0a649691f9f6f28e0b877d2ca7f51709e273ab1"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -14038,28 +14168,28 @@
 			"package": "theme-kern",
 			"themeDir": "theme-kern_v2",
 			"baseline": {
-				"files": 448,
+				"files": 452,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:01:39.895Z",
-					"digest": "sha256:3bcd7cddd6888501384690883c300d52b0f1193d7380535cd9269b19016de1b1",
+					"createdAt": "2026-12-04T15:00:00.499Z",
+					"digest": "sha256:c6ed811ae587be13b9a9fabfc52417f1fa4c26ab8380346c7b80d4edf4e94b5c",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 442,
+				"unchanged": 446,
 				"changed": 6,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:474fed8b9209b3f2fee9f81ab3344bdd3817d80937047862bf5da0a082a02c72",
+			"digest": "sha256:5ae393ee8cccbf518a3a90e4c97b1d8bc9403c9ebf00c8d5fb8c70acb171b55a",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16151,24 +16281,9 @@
 				},
 				{
 					"name": "scenarios-focus-elements-component-singleSelect",
-					"route": "scenarios/focus-elements?component=singleSelect",
-					"status": "changed",
-					"hash": "sha256:ddad53c7eb85bca0a9aab0d68cf6bdd79cc4035bc38cafd8d2c5fa4bf3885f0f",
-					"diffPixels": 2153,
-					"diffRatio": 0.056958,
-					"sizeMismatch": {
-						"expected": [
-							300,
-							122
-						],
-						"actual": [
-							300,
-							126
-						]
-					},
-					"expected": "theme-kern/scenarios-focus-elements-component-singleSelect.expected.png",
-					"actual": "theme-kern/scenarios-focus-elements-component-singleSelect.actual.png",
-					"diff": "theme-kern/scenarios-focus-elements-component-singleSelect.diff.png"
+					"route": "scenarios-focus-elements-component-singleSelect",
+					"status": "unchanged",
+					"hash": "sha256:f28784b697f54487095da046df1ccaeb18ea9af12025e09f41f2489cb4db8fb6"
 				},
 				{
 					"name": "scenarios-focus-elements-component-skipNav",
@@ -16210,151 +16325,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:8c60864c031d14db771e87eea2ef89887fdc4b86150017e7d76bbc1d1d1b6a3a"
+					"hash": "sha256:adefc926db49fc261a8fe09dc81cc9de68a026f9e824639f3a49029a72c5aeeb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:6ebc2ec720d67dcfdecf30fe25916b7ac0d5772f8314e285df8dbadc73233d5f"
+					"hash": "sha256:35013687e0db7d7d179ac08bf202a485341e959abbefceac277f3cb9cead9b1e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:0f073ed4a1553bc60a8491f7e0fc7e3b1e69482c21da36bad481d4dd90873541"
+					"hash": "sha256:ed97be91a529921d16463f6d2ef1701278c2a03bffc941f3f29b200bea45d3ce"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d43d41afa39558e589b87739244a652a8645e84cedadadfc02f6fd9fc838e574"
+					"hash": "sha256:f78ecd259b77f3c6bee9e9127c5d74d830feb671c3a64d5318c27bdcc66a9e7e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:2d551d7045521fce3ae819657d905973adc74e5d15669e64b3b295e381fa8e3d"
+					"hash": "sha256:d728bf61a88b528b1bea71c93392c4197e0aa3876d5bd9bf093140b8855e9d27"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9b9437091ab113cebdc2b229915c6413c539d30d275da3d721f0c4a54ff859f4"
+					"hash": "sha256:4a94a2708185390725bb64811fd6ae9a10d141471973660538b5f0695c17485b"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:ab9c451b5a7e6024c5c9be014ff3e1962924f7c46e1ae89b628c14a45ddb42c1"
+					"hash": "sha256:085bb31d8d9490f71176b58ce0768294e35996bb40bc68186729fce119fcb56f"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:7dbe9037434ecfbd527d58cfafd0926b5e3433e555f06a113ff7277e48e5837c"
+					"hash": "sha256:cae567985c539b6e15f4f102df9db38541b274c79a13bfd6c2ae2bab74d020b8"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f06f6e45637af9ab7118241bcd02e884b520c170f40b1f8343afebf5142b3ab9"
+					"hash": "sha256:393a149b746bfdb64630e0b48291656062d45478511d90c0341391f61b4673ac"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:a46a4fc06372100138e0385d0bb5a8389f2598bee4a721b4049959c4229929be"
+					"hash": "sha256:0acf4714cd65312e0fa8d9d11f99d571e8c4ee2cf6a6bbe196f75d4b8113507d"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d1696614d98939cae16d336e38a1264573c8639bea2e1fecf290b064adb7438b"
+					"hash": "sha256:7c2b5eb61d4b9b62f4178019596768f937722af4839050aaa6294faa3abe7dc3"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c18b51f3267503fd2cad089f6d55ae6c8d87fa7972a78dac2053cef9aa78f209"
+					"hash": "sha256:94382cfd3b3e09b4ac1767946071779f1b5708a5913c3bac4b03747f0723a564"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:b38e36d9e7ac6d5b2389c8722abc950d464fd1bddd2f4b8124e7dd52ad6d8c80"
+					"hash": "sha256:91806436a54ed9eedc9a2697065c431dd55f405c3ecc15b51fbfe4dfac8bb100"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:68bb2338b8b2acb47bd147a7f34956bf1ee6aaec2dddbca53fccec3566d39156"
+					"hash": "sha256:2462d50d556e7c9be7783d9594449eea9f1874371aa6b01d90ec3fb62a4cc04d"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f93903ecae469230e3cfb68b41dbac0de57cb1f5ab5ecb5e7d3b9ae480bda1a2"
+					"hash": "sha256:71d5c085d6569cf36ab4abaf4ec4f6fdb746fa8ef45082b4aa9abdda0f3ba343"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:90216befbb4a21f4b99887b09930ef01e1fba940a9686947d1ed25d40d330226"
+					"hash": "sha256:8d76aaaea8928d02e6c114505032ed790bd7a0273447b27dcec1fa25bb418411"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:113e74d6adfe19375e612e16604e597530f93f9b25131f4312a6f3a6b0c2d227"
+					"hash": "sha256:b6aa462b444ef51c86c79830cb238c971c2e9771131f448cc72dc26228394bf9"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:65426e3192bee69af458cc2f34d089418011d9377cde7d9c867c5229cb311065"
+					"hash": "sha256:0a61d603a3bd7fce4f5148ebe24475a056862e4bdd37c14e7000d5f0e9371397"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:7a999ed4bfae83c0513c9548c9d333ea324660753ba189f6f7bb5b08fa17687e"
+					"hash": "sha256:ab019583230899551121fb26fe5e8b2fa2552be1802e872103b17e4b14d736af"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d79270276f37fd335e2e2d6ba80f25f7a7a50fee3374cd557dc3beb3c1166e9f"
+					"hash": "sha256:7a36fc0abb2b21561ddcb8e504a8ec8ac8c724cbcf07f6fc483e0e77657837c2"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:4484a8d8b33ff3c82a463bc531d8b923ace79784b25e4f3420e49543b1d35376"
+					"hash": "sha256:cfd5e959f16b44733b6ed565b04cf1036488006484f47ab217e26162a606f8bc"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:d955fa6ecb157e725f868a72122dfd8f1992cb878d72af20c44114e54a40b0af"
+					"hash": "sha256:a3ba19fd2c2e0c3a0e3e9ec14a09bfeaa5776180cc4a83357f3074fc1bbc6709"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:930b85192cd14328b37c7ad36aef6b10d0138c829a3c5626c4adf35a45e9f6d2",
-					"diffPixels": 2227,
-					"diffRatio": 0.004686,
-					"sizeMismatch": {
-						"expected": [
-							800,
-							592
-						],
-						"actual": [
-							800,
-							594
-						]
-					},
+					"hash": "sha256:6e4b8f8dd3e91586ddf90de17b24714f95f0d11af0c2e32b5e1b625a4b8050fa",
+					"diffPixels": 310,
+					"diffRatio": 0.000655,
 					"expected": "theme-kern/scenarios-same-height-of-all-form-elements-with-label.expected.png",
 					"actual": "theme-kern/scenarios-same-height-of-all-form-elements-with-label.actual.png",
 					"diff": "theme-kern/scenarios-same-height-of-all-form-elements-with-label.diff.png"
@@ -16363,19 +16468,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:9497639ba683d2fdf184e35956cab6aae73ce855bff868f200e60b2044480fd7",
-					"diffPixels": 1931,
-					"diffRatio": 0.005247,
-					"sizeMismatch": {
-						"expected": [
-							800,
-							458
-						],
-						"actual": [
-							800,
-							460
-						]
-					},
+					"hash": "sha256:fff8278bf2d27d6ce0a94c30165d4e06d737d2369b1e9803e224f8250c3a594c",
+					"diffPixels": 310,
+					"diffRatio": 0.000846,
 					"expected": "theme-kern/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "theme-kern/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "theme-kern/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -16432,7 +16527,7 @@
 					"name": "select-basic-noColumns--label-salutation-icons",
 					"route": "select-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d7172f2c0b4e2d62a41be9b26e3bf88a55508fd2b4d472244e3c9ebcfd049b43"
+					"hash": "sha256:1a114f8666a262cdc13a36b0510eceb7a1bd83e7b87ccff0d7991eb49d72dae3"
 				},
 				{
 					"name": "select-basic-noColumns--label-short-key",
@@ -16514,6 +16609,17 @@
 					"route": "single-select-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:94372a771823584744fd4f23152394faae1c832b0ae296c6fe87b6a0da3cd155"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:094d871e93379e95ec5d45cad25654e1e796db679ac0537bf1286ceb507c6cc9",
+					"diffPixels": 6550,
+					"diffRatio": 0.020469,
+					"expected": "theme-kern/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "theme-kern/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "theme-kern/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -16768,6 +16874,24 @@
 					"hash": "sha256:85bd651ccbe3a8cbe61558d2a3c3d124461a2bc8f1f051dcac1ab59cb216c317"
 				},
 				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:898a5a9f7f84ebd3bb16bfc47b249846900d904efd046d3c022002eec13baa22"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a6a064769bb83ec1503a395800303d3207dfd473a98670c623cf70c3ff43ca90"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f9b77e6572a28e51108c9cec271714103c1acfa7172dfa57fc809dfb4a1413b2"
+				},
+				{
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea-with-counter",
 					"status": "unchanged",
@@ -16817,28 +16941,28 @@
 			"package": "unstyled",
 			"themeDir": "theme-unstyled",
 			"baseline": {
-				"files": 447,
+				"files": 451,
 				"meta": {
-					"sha": "5fb4940d838d7e82221d64d7841eee24c52dc4c2",
+					"sha": "dbd974c71a197a8aff17ffcd1a93da0d8b0678b4",
 					"ref": "develop",
-					"runId": 47110470905,
+					"runId": 47358773389,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-03T13:02:34.322Z",
-					"digest": "sha256:116a4532518dd29706b5fbe876dcb7af631b7ec8ad593e4065ebfad546ec9de9",
+					"createdAt": "2026-12-04T15:00:02.584Z",
+					"digest": "sha256:c29d814fbece08364670cbf3e522d69ba0b09334e10d616487ac4620a51522dd",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 434,
-				"changed": 13,
+				"unchanged": 437,
+				"changed": 14,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:408bdfee77a8ff4a5cc617665d8b5e772399fb8e2586220adb1c053c920b7649",
+			"digest": "sha256:8a1efb2328c6bafc415e91450b67612ae0ed7380a0e4c4f25e55ea06ea9e6919",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -17132,37 +17256,37 @@
 					"name": "combobox-basic-noColumns--hide-label-error",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:25ecea0818a82c2b541d24c31a63918005695467429a7f81b0f35c770bbb0bef"
+					"hash": "sha256:6430ac84e17edb59f812765ef39ad4a2b226cab269a59298fb4122c0fd9da1fd"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-access-key",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5348b36dbc90e7dba939753590e84ea729b31df2056ee6a37519ea6ac1255baa"
+					"hash": "sha256:961f0e262935b96002c753cc4e3cfa889a67b787e8163e7fd32de064a016ddcf"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-disabled",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:3a78c5d1448b57b1a624ba8c903844cc6337a8677299e6e146dd7dc8aecedabb"
+					"hash": "sha256:2c12f39edaff2734bb7e8231e1c3fc9026f85ac221c8e2c301466df4fa8aa88b"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-error",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:f266b67a69b273ceef008d102bb5275aa8c349545fcceede2f4132c3521803b5"
+					"hash": "sha256:bea5fd6ac418551402db62bf452cc8792275533429bc1efff276d8621baceeb5"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-hint",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d59876639213faa651903084db5c8217d231b1255db84beb8c262e8d3fa2b29a"
+					"hash": "sha256:e5448e4fcd3b531eb9b98ae6cf465bdf6a0a68446ce351cc0edcd93dcb7681b4"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-short-key",
 					"route": "combobox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:80fb21940740e0429e4aeaa81acd17c00e90efe7eb84b4baf4d3cb8c3c91a0d4"
+					"hash": "sha256:8a07bfae419d0d1a0e37a32e1ae86b136cd97b8ade327fd529788f5f20db0d63"
 				},
 				{
 					"name": "details-basic--basic",
@@ -18788,7 +18912,7 @@
 					"name": "scenarios-accordion-components",
 					"route": "scenarios-accordion-components",
 					"status": "unchanged",
-					"hash": "sha256:dae7f1d62dd45fceea2675a8e7b99a0e4df86072fe682f9522689761a7844412"
+					"hash": "sha256:249575fcef541846142efc4ac599b156276f20f080ee3548aa122dfff4471854"
 				},
 				{
 					"name": "scenarios-focus-elements-component-accordion",
@@ -18824,7 +18948,7 @@
 					"name": "scenarios-focus-elements-component-combobox",
 					"route": "scenarios-focus-elements-component-combobox",
 					"status": "unchanged",
-					"hash": "sha256:759cdaec5b1e999482996cc6064e1bfd4429576ac8c3de76962f6109481f2bc1"
+					"hash": "sha256:93137fbb4f55e5c00ea9dec317428bf0e6fd73666735b0f7345854be2b472d63"
 				},
 				{
 					"name": "scenarios-focus-elements-component-details",
@@ -18932,19 +19056,9 @@
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios/focus-elements?component=singleSelect",
 					"status": "changed",
-					"hash": "sha256:41170b134f620c84377bc5f5f7f635b386430cea10407717dd3a593849f6c706",
-					"diffPixels": 2300,
-					"diffRatio": 0.054374,
-					"sizeMismatch": {
-						"expected": [
-							300,
-							124
-						],
-						"actual": [
-							300,
-							141
-						]
-					},
+					"hash": "sha256:c587ad38ce460df97d3cf78f329b55cb181e756eff11f5bca127489b8a081d2c",
+					"diffPixels": 2830,
+					"diffRatio": 0.097251,
 					"expected": "unstyled/scenarios-focus-elements-component-singleSelect.expected.png",
 					"actual": "unstyled/scenarios-focus-elements-component-singleSelect.actual.png",
 					"diff": "unstyled/scenarios-focus-elements-component-singleSelect.diff.png"
@@ -18989,141 +19103,141 @@
 					"name": "scenarios-label-lang--label-lang-accordion",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:bb1fcfd30af75fa00991d2d19b7624445019acda11ee6e1d7f4530e43c9a9907"
+					"hash": "sha256:0b425f1bd44c2064c684c62efce82e06ef87f97b13f5728e684908c136286231"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-alert",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:a7f65d4cb6c1959d9491e57fa55e011c8e596698ed58885c5ad7d52d1a75b938"
+					"hash": "sha256:6a80c6e7969211f01c8e22440f8fb95b0e88b3cddf992c8a801017ab4555d904"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-badge",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:963fd37145219816bb21280c333e4d56c830ec09f63e02921c56f311c482731f"
+					"hash": "sha256:f22e8507a494b8988f1fc1bf44d8f40f59ffcee9406addd802a6e22429c0c785"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-breadcrumb",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:2df0dba75459d88fc5e2c9edab6ecafa3b465b7fa969e2b4b7baace46b4cad29"
+					"hash": "sha256:31a81c3d85c845d9a37ec84e060b0e4472f6fd378cbdde5131eb84210e7384b5"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9e7a8990f0744df55bdf467e2523f225ba41793deae0086236ec2b1a94c87968"
+					"hash": "sha256:18d735130fab8734f410c7f37027213bdd6d7f86d7d2745f6e2224d7fe7ed304"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-button-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5c58ccc6266a194054ae811a4787095feef3c96608539259681d3d9c54440001"
+					"hash": "sha256:796d1b2f7b1cec2778b7746642bca84bfdd2298fd7cb0f1e205621d1e3c8c1de"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-card",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c2e50ee98b95c330203155b36c1b189d12e8f1b81344c33b3aa3291f8d076b1f"
+					"hash": "sha256:593d9bbbc6f36d2711fd8c274b70a2362e2b63c9e7225d3acc065e06f18395fb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-checkbox",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:63e61a0f0e55ed87915bd1643bb3dcec380daab246f10ffc4aaa2c2e9a941826"
+					"hash": "sha256:6b5c8e1e83b7a9a258e33903543fb1a9a9162326dcf3e303fb28254938b0cb49"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-details",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:8d89c143037cf9e47a7f9f7db745bce36e5225bfa0163fdb0db54be1789f18ad"
+					"hash": "sha256:8bf2eb8eb80a521041b18f56d5ee41ab1e31eeb8b1acbfa7ff0449b5ee96e5a7"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-heading",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:2d81de0ff258cc63ae025b8bcf561e973450ce5779fea863c075c39093a73bd0"
+					"hash": "sha256:a5c035c09056f24e385eeb99120754c831eb0a63889ff5a567283a035230e45a"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:550518ba5623914c774ab82491c296a175c76833d1ed826dcecb7e4922507a13"
+					"hash": "sha256:4ba622b6d248bf3ca4df117f8180bca38ddfebe5823f1d029ca4c33c8b527424"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:fe9b36cca2738f2e9e4d8b0a1247f0a65e7eab48493b61d3d6b8af5fac3aff68"
+					"hash": "sha256:1489a478c9fa767596e7b2293a789c9eb386570e330964d83f3f81955083d102"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-link-button",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c6538cce6f0c6f979da6e47aeccd0db992b22966d45b267b0abfc0bb57d9ac77"
+					"hash": "sha256:63d4f038331e1978b9c657522d6a448d83a7e9e5971edec4b5c0edb8f43f7b74"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-meter",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:f355bef1f6b6cf3972f0f80aefa8a64367a6bcc16c43281c86428b98da88f939"
+					"hash": "sha256:2f0a9fe473637954ed292dfa7ac3151f00371c90ee5ddae3b53848258d224868"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-nav",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:9ae45de0d9472e07d71716ce42146630ffa4a1397671d622bc0afd557a7bb6f3"
+					"hash": "sha256:1018987d426fa2958f55a6bf12e22e6011d220e0520e1259c160d9f0b6694feb"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-popover",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:2d60c6d9b338cdbacbf12b0ab61155348b38af34f0c9a4690354a5f5edda3ead"
+					"hash": "sha256:4a24ed2f8eae2f0d1cf84beb739fdae9286ebcee05407b2fe998d35222c93b5c"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-progress",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:513d678d1b635ff733394113bc39d6f0c70a4ff09de86ccfd0def682ca710d10"
+					"hash": "sha256:d73e04cde1e5bb72b944958324adb28774c80522a4824e631d9e7c392b34ca5e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-quote",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:5969a4d7fab939e584d1ae019748b378142afafced0fa322222d9a39923af457"
+					"hash": "sha256:538f43c1ae2d094156b9a17b404d7d06f1ba42501a50f74a97444625f4b19135"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-table",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:901e0977307ba647927cd0ac3408c0016bb0b77ca664e375d3e77e1144252e46"
+					"hash": "sha256:017e5e1f8f377a404aa6eaf3d3ec9f150b615879420df0bac8508528e8dc92e2"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:c8b693ebfb53bf90cceca12902dcefc59678e427478b1046a80862f5f0793199"
+					"hash": "sha256:96a892353b5b9e9775ebeb21334c348441d5485f45e4c44d9275792541eba301"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:54d4bc8189cf6e9ec984aac3331c54d66a206d98baf0cc6bf9ebd31f9b2f418c"
+					"hash": "sha256:4c9cfc1d3229abdb6917abf99d6c2f01ae96b1a5b64bf0bff699b65544995529"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tree",
 					"route": "scenarios-label-lang",
 					"status": "unchanged",
-					"hash": "sha256:7cc06183ebfe5d9e0666d850e0ab24f8267192f11bd2036a3f28383691208562"
+					"hash": "sha256:0c50219408e14528ac7b74ec60e19adf67a5bd3f58718ea98db667610247ba14"
 				},
 				{
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios/same-height-of-all-form-elements-with-label",
 					"status": "changed",
-					"hash": "sha256:23faf40d38da8cecd364e79f104b9e92097105c6d6ec2596aa0518f651fad819",
-					"diffPixels": 2742,
-					"diffRatio": 0.008569,
+					"hash": "sha256:ef3f5021f77bfbfc30ba917c11f5992034039fe9a733bd07b5938acec211ecc6",
+					"diffPixels": 2301,
+					"diffRatio": 0.007191,
 					"expected": "unstyled/scenarios-same-height-of-all-form-elements-with-label.expected.png",
 					"actual": "unstyled/scenarios-same-height-of-all-form-elements-with-label.actual.png",
 					"diff": "unstyled/scenarios-same-height-of-all-form-elements-with-label.diff.png"
@@ -19132,9 +19246,9 @@
 					"name": "scenarios-same-height-of-all-interactive-elements",
 					"route": "scenarios/same-height-of-all-interactive-elements",
 					"status": "changed",
-					"hash": "sha256:f43b650cec6745cfa5c71a5f65f0dc904cbf6193ff5d8db0eb0552591339fd88",
-					"diffPixels": 2748,
-					"diffRatio": 0.008587,
+					"hash": "sha256:083f89466f6e173565bc9e8e0cfb15e6b0abe8860ac2803218415db2492206ee",
+					"diffPixels": 2137,
+					"diffRatio": 0.006678,
 					"expected": "unstyled/scenarios-same-height-of-all-interactive-elements.expected.png",
 					"actual": "unstyled/scenarios-same-height-of-all-interactive-elements.actual.png",
 					"diff": "unstyled/scenarios-same-height-of-all-interactive-elements.diff.png"
@@ -19203,19 +19317,9 @@
 					"name": "single-select-basic-noColumns--hide-label-error",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:27ba7eb16eec9ad161664250624f9088dc8e9999864623d17a993233845a6e3e",
-					"diffPixels": 2909,
-					"diffRatio": 0.056507,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							93
-						],
-						"actual": [
-							468,
-							110
-						]
-					},
+					"hash": "sha256:501c7d6e4fe16e57c2d213562c80edf4e6e123083877996c2e6d4efc01e91e41",
+					"diffPixels": 2078,
+					"diffRatio": 0.067275,
 					"expected": "unstyled/single-select-basic-noColumns--hide-label-error.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--hide-label-error.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--hide-label-error.diff.png"
@@ -19224,19 +19328,9 @@
 					"name": "single-select-basic-noColumns--label-access-key",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:063b005d495c216ebbb55e7ad5641df672f1728722c9ec076168a2b820ab14cb",
-					"diffPixels": 2256,
-					"diffRatio": 0.031302,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							137
-						],
-						"actual": [
-							468,
-							154
-						]
-					},
+					"hash": "sha256:d9c650ba8171c5d27b3ac6029c35fbb9047b6e40eb4ee9c6e09cac54b24f7401",
+					"diffPixels": 1897,
+					"diffRatio": 0.061415,
 					"expected": "unstyled/single-select-basic-noColumns--label-access-key.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-access-key.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-access-key.diff.png"
@@ -19245,19 +19339,9 @@
 					"name": "single-select-basic-noColumns--label-boolean-values",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a152ee8ae0c955ef01ccb6fe4cf85cebc986a78a23fc834087a33aebed742525",
-					"diffPixels": 2168,
-					"diffRatio": 0.030081,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							137
-						],
-						"actual": [
-							468,
-							154
-						]
-					},
+					"hash": "sha256:d62981124f0d383ac2b411f3ef82ece6a327eab0c282bf2bc358bfd3c777a181",
+					"diffPixels": 1744,
+					"diffRatio": 0.056462,
 					"expected": "unstyled/single-select-basic-noColumns--label-boolean-values.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-boolean-values.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-boolean-values.diff.png"
@@ -19266,19 +19350,9 @@
 					"name": "single-select-basic-noColumns--label-disabled",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:6bfee23e255478a6c4b38b1d7902be1075ff2a60e7fb819136d688e097e93046",
-					"diffPixels": 2197,
-					"diffRatio": 0.042677,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							93
-						],
-						"actual": [
-							468,
-							110
-						]
-					},
+					"hash": "sha256:f0bc41dba4993fc0660c4f61403d18111c556dbf8be04cfd794d29bfa573bc53",
+					"diffPixels": 2073,
+					"diffRatio": 0.067113,
 					"expected": "unstyled/single-select-basic-noColumns--label-disabled.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-disabled.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-disabled.diff.png"
@@ -19287,19 +19361,9 @@
 					"name": "single-select-basic-noColumns--label-disabled-options",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2e605789f6da2b488f2b6ba1a616509a841ca35c2ef76ad932cf50e273333488",
-					"diffPixels": 2401,
-					"diffRatio": 0.029316,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							158
-						],
-						"actual": [
-							468,
-							175
-						]
-					},
+					"hash": "sha256:398e39c6d35340d047e6de052c37e974b84d1c86cb29b8280f4aeeda6b9c732b",
+					"diffPixels": 1757,
+					"diffRatio": 0.043153,
 					"expected": "unstyled/single-select-basic-noColumns--label-disabled-options.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-disabled-options.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-disabled-options.diff.png"
@@ -19308,19 +19372,9 @@
 					"name": "single-select-basic-noColumns--label-error",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:13364bf81dd9f8a66c0872eab77716455e692b2e7d68c3e0ad51673cd81690df",
-					"diffPixels": 2890,
-					"diffRatio": 0.046782,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							115
-						],
-						"actual": [
-							468,
-							132
-						]
-					},
+					"hash": "sha256:db6749e8551185bab9cbf276fb055a26a366c727de259d7fd2c174372766985f",
+					"diffPixels": 2078,
+					"diffRatio": 0.050456,
 					"expected": "unstyled/single-select-basic-noColumns--label-error.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-error.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-error.diff.png"
@@ -19329,19 +19383,9 @@
 					"name": "single-select-basic-noColumns--label-hint",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:fcbb8f52e248f43f9e911cc68318780ebd8dec8778d3cf489ea1c973e1596e9d",
-					"diffPixels": 2507,
-					"diffRatio": 0.030611,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							158
-						],
-						"actual": [
-							468,
-							175
-						]
-					},
+					"hash": "sha256:eb3812872eea4ed2a75d9eb3a53e8137e25bc2137692a19aca2596cb7585576c",
+					"diffPixels": 1897,
+					"diffRatio": 0.046591,
 					"expected": "unstyled/single-select-basic-noColumns--label-hint.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-hint.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-hint.diff.png"
@@ -19350,19 +19394,9 @@
 					"name": "single-select-basic-noColumns--label-long-labels",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:8f7ea0cac2d8fb690e9a326a08dd9d2251232b64d2bc19beace5ba2c42344d78",
-					"diffPixels": 2204,
-					"diffRatio": 0.042813,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							93
-						],
-						"actual": [
-							468,
-							110
-						]
-					},
+					"hash": "sha256:68f78be3ee605305f5f1de19551c32d4955bf0916f55d624953d1da3ac17f622",
+					"diffPixels": 2078,
+					"diffRatio": 0.067275,
 					"expected": "unstyled/single-select-basic-noColumns--label-long-labels.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-long-labels.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-long-labels.diff.png"
@@ -19371,19 +19405,9 @@
 					"name": "single-select-basic-noColumns--label-no-clear-button",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9736740acc81d3c734916ef6f131441426191eb98fe658f98ead2f24a90a3a69",
-					"diffPixels": 2196,
-					"diffRatio": 0.042657,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							93
-						],
-						"actual": [
-							468,
-							110
-						]
-					},
+					"hash": "sha256:556e426026ac2a914328e3ff69d649f74196e2dfcc6e166a4608198cda26f326",
+					"diffPixels": 2073,
+					"diffRatio": 0.067113,
 					"expected": "unstyled/single-select-basic-noColumns--label-no-clear-button.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-no-clear-button.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-no-clear-button.diff.png"
@@ -19392,22 +19416,23 @@
 					"name": "single-select-basic-noColumns--label-short-key",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ad9c7bb5aa1e07100879e4d2de399f5abeb3cde141eedf88e35eeb16c60ee4b7",
-					"diffPixels": 2256,
-					"diffRatio": 0.031302,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							137
-						],
-						"actual": [
-							468,
-							154
-						]
-					},
+					"hash": "sha256:471d89bdee7160e395dcb19baf9848b0f3749ce32a2778e0cd43ecf0ced011b8",
+					"diffPixels": 1897,
+					"diffRatio": 0.061415,
 					"expected": "unstyled/single-select-basic-noColumns--label-short-key.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-short-key.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-short-key.diff.png"
+				},
+				{
+					"name": "single-select-open-listbox-open-listbox-true",
+					"route": "single-select/open-listbox?open-listbox=true",
+					"status": "changed",
+					"hash": "sha256:7a4671362098587c8cf9529d452647f6b1c9a08c04f75af19ff4996de7405a47",
+					"diffPixels": 5565,
+					"diffRatio": 0.017391,
+					"expected": "unstyled/single-select-open-listbox-open-listbox-true.expected.png",
+					"actual": "unstyled/single-select-open-listbox-open-listbox-true.actual.png",
+					"diff": "unstyled/single-select-open-listbox-open-listbox-true.diff.png"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -19654,6 +19679,24 @@
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
 					"hash": "sha256:850989d6e998d1f7de7bb582fc7bf83d18a31c89638d2e85ce3bceddcdd6eff6"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c70d4e1c92cfbbc29fa24c9a9952cec1bc06cbe330d5748052d644a9b018f6f9"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a53cb6133d67ef61f5889f9f1b8e9efa17e9181966585b552c0906fd61b27ecf"
+				},
+				{
+					"name": "textarea-basic-noColumns--label-with-icon-right",
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8ec56fb1bd160ba5e9d667a28e6cd59c00cb3dd0e51157933b713428ee1a0653"
 				},
 				{
 					"name": "textarea-with-counter--with-counter",
