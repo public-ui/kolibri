@@ -16,8 +16,9 @@
 		}
 
 		&__container {
-			// The container stays above the adornments as a grid item; positioned descendants, such as the
-			// custom suggestions options group, anchor to this field's padding box, not to the container.
+			position: relative;
+			// The container is a click area above the adornments and a stacking context for the tooltips
+			// of its text. Themes anchor absolutely positioned descendants on it, e.g. the select chevron.
 			z-index: 1;
 		}
 
