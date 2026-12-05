@@ -14,7 +14,9 @@ import { applyHappyDomWorkarounds } from './happy-dom-workarounds';
 
 applyHappyDomWorkarounds();
 
-await register(DEFAULT, []);
+/* These tests pin the focusable disabled model (`aria-disabled`, activation blocked in the
+   handlers), so the flag is set globally here instead of depending on the theme value. */
+await register(DEFAULT, [], { features: { disabledBehavior: 'focusable' } });
 
 // Stencil loads each component chunk lazily on its first use. The first `findBy*` query in a test
 // file includes that load, which can exceed the default timeout of 1000 ms.
