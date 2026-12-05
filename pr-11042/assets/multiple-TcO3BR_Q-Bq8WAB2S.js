@@ -1,1 +1,0 @@
-import"./index-BZoKrJE3-CP-EvLzm.js";import{u as e,x as t}from"./base-web-component-CHvRWm9X-CRn4Y_Gw.js";var n=e(`multiple`,!1,t);export{n as t};
