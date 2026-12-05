@@ -1,13 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
-import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
-
 import { testInputValueReflection } from '../../e2e';
 import { getAriaDetailsRefIds } from '../../e2e/aria-details';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-single-select';

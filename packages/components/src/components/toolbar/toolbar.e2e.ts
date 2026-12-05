@@ -2,7 +2,6 @@ import { expect, type Locator } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
-
 import type { ToolbarItemsPropType } from '../../schema';
 
 const COMPONENT_NAME = 'kol-toolbar';
