@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11767,
-	"head": "890a5a08e9b2367f26f1f1f5a1cc976e8b16a871",
+	"head": "ecd8d0101ef41bd29d01ba11e4182d3b8ed7c83d",
 	"repository": "public-ui/kolibri",
-	"runId": 47516273193,
-	"generatedAt": "2026-12-05T12:03:58.394Z",
-	"digest": "sha256:8fad8664d3417c6c392f63e9b18f8b566764bdf6b932c8c990c2b7e4f3b95591",
+	"runId": 47518074828,
+	"generatedAt": "2026-12-05T12:26:02.007Z",
+	"digest": "sha256:658d056c92c45e7d08e60eed96d999babbc25a012ffa2181a9e72a44289aabae",
 	"baseline": {
 		"sha": "cd9601fc5a47074a27c7656d235758731eba27ce",
 		"ref": "release/4",
@@ -13624,7 +13624,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:a7adab4637fcf90a17ed9e2867a26e1f63526ab7e5aa1636e81fc073daf36623",
+			"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13942,7 +13942,7 @@
 					"name": "combobox-open-listbox-open-listbox-true",
 					"route": "combobox/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:6ba06e02ed3a8f39b3d41b6383b4dfb255b87bd16fcaf063d1c07077dc29a4fd",
+					"hash": "sha256:c3183f3cd944413af0c02e58df14c11ebf8ed95c861b350d9d2fdba8c7720211",
 					"actual": "theme-kern/combobox-open-listbox-open-listbox-true.actual.png"
 				},
 				{
@@ -15989,7 +15989,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "added",
-					"hash": "sha256:e535c16093103acb24963c561329b5e27d8690e438f5dee0c7269f99874356e3",
+					"hash": "sha256:03772cf476cf8b4e79bc27fe5860d8d4f7d34f70c5a50db6909bf10a3b31c877",
 					"actual": "theme-kern/single-select-open-listbox-open-listbox-true.actual.png"
 				},
 				{
