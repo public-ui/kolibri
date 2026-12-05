@@ -1,6 +1,8 @@
 import { expect, type Locator } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 import type { ToolbarItemsPropType } from '../../schema';
 
 const COMPONENT_NAME = 'kol-toolbar';
@@ -78,6 +80,7 @@ test.describe(COMPONENT_NAME, () => {
 		await page.setContent(`<kol-toolbar _label="Toolbar Focus"></kol-toolbar>`);
 		const tb = page.locator('kol-toolbar');
 		await expect(tb).toHaveClass(/hydrated/);
+		await registerFocusableDisabledModel(page, 'kol-toolbar');
 
 		await tb.evaluate((el: HTMLKolToolbarElement) => {
 			el._items = [
@@ -105,6 +108,7 @@ test.describe(COMPONENT_NAME, () => {
 		await page.setContent(`<kol-toolbar _label="Toolbar Skip"></kol-toolbar>`);
 		const tb = page.locator('kol-toolbar');
 		await expect(tb).toHaveClass(/hydrated/);
+		await registerFocusableDisabledModel(page, 'kol-toolbar');
 
 		await tb.evaluate((el: HTMLKolToolbarElement) => {
 			el._items = [
@@ -134,6 +138,7 @@ test.describe(COMPONENT_NAME, () => {
 		await page.setContent(`<kol-toolbar _label="Toolbar Skip Back"></kol-toolbar>`);
 		const tb = page.locator('kol-toolbar');
 		await expect(tb).toHaveClass(/hydrated/);
+		await registerFocusableDisabledModel(page, 'kol-toolbar');
 
 		await tb.evaluate((el: HTMLKolToolbarElement) => {
 			el._items = [

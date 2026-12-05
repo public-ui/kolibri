@@ -1,6 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 import { testInputValueReflection } from '../../e2e';
 import { getAriaDetailsRefIds } from '../../e2e/aria-details';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
@@ -398,11 +400,14 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	test.describe('Keyboard and mouse', () => {
+		/* The keyboard tests pin the focusable disabled model: the arrow keys reach disabled options.
+		   The register runs after the content is set, and its label probe re-renders with the flag. */
 		test.beforeEach(async ({ page }) => {
 			await setContentWithRetry(
 				page,
 				`<form><kol-single-select _label="Input" _options='${JSON.stringify(KEYBOARD_OPTIONS)}'></kol-single-select><button id="after" type="button">After</button></form>`,
 			);
+			await registerFocusableDisabledModel(page, 'kol-single-select');
 			await recordEvents(page);
 			await page.locator('input.kol-single-select__input').focus();
 		});

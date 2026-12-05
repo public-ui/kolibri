@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 import { testInputValueReflection } from '../../e2e';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
@@ -156,6 +158,7 @@ test.describe(COMPONENT_NAME, () => {
 				{ label: 'C', value: 'c' },
 			])}'`;
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _value="a" ${options}></${COMPONENT_NAME}>`);
+			await registerFocusableDisabledModel(page, COMPONENT_NAME);
 			await page.locator('input').first().focus();
 
 			await page.keyboard.press('ArrowDown');
