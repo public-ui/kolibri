@@ -2,6 +2,7 @@
 @use 'mixins/palette' as *;
 @use 'mixins/to-rem' as *;
 @use 'mixins/icon' as *;
+@use './forced-colors' as *;
 
 @layer kol-theme-global {
 	:host {

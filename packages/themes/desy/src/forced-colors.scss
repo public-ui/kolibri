@@ -1,0 +1,28 @@
+/*
+ * This file contains all rules for forced-colors and highcontrast modes
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color to see all color keywords the browsers are providing
+ */
+@layer kol-theme-forced-colors {
+	@media (forced-colors: active) {
+		.kol-checkbox {
+			&--checked &__input,
+			&--indeterminate &__input {
+				color: SelectedItem;
+
+				&.kol-input--disabled {
+					color: CanvasText;
+					background: GrayText;
+					border-color: GrayText;
+
+					&::after {
+						color: GrayText;
+					}
+				}
+			}
+		}
+
+		.kol-input-radio__input:checked {
+			background-color: SelectedItem;
+		}
+	}
+}
