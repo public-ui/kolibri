@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "37 changed, 14 added – 0 of 51 approved, review pending",
-	"computedAt": "2026-12-05T07:50:53.126Z",
+	"description": "21 changed, 14 added – 0 of 35 approved, review pending",
+	"computedAt": "2026-12-05T11:25:15.094Z",
 	"pr": 11767,
-	"head": "7c0aaf4a5765b9cb52f7b9d375c5377a2ccde719",
-	"digest": "sha256:b5a4c92d1114035cfa8621ce030e3adb532ff44f44c67a5b0dbbf3b705184ade",
+	"head": "5afe32d44dd8bc06615b601469ec38d22a2f6db7",
+	"digest": "sha256:9935827ff34d81abcb42f0e81e21553e343dfb56b5aa4e277cff7409475d7355",
 	"counts": {
-		"changes": 51,
-		"open": 51,
+		"changes": 35,
+		"open": 35,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -44,63 +44,11 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/pagination-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/pagination-basic--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/scenarios-focus-elements-component-select": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--hide-label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--label-access-key": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--label-grouped": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--label-salutation-icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/select-basic-noColumns--label-short-key": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-desy/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/table-with-pagination--with-pagination": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-ecl/combobox-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/input-file-basic-noColumns--label-disabled": {
 			"state": "open",
 			"notes": []
 		},
@@ -109,18 +57,6 @@
 			"notes": []
 		},
 		"theme-kern/combobox-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/select-basic-noColumns--label-salutation-icons": {
 			"state": "open",
 			"notes": []
 		},
