@@ -1,0 +1,1 @@
+import{l as e}from"./index-BZoKrJE3-CP-EvLzm.js";var t=`native`,n=n=>e(`disabledBehavior`,n)===`focusable`?`focusable`:t,r=(e,t)=>e===`focusable`?{"aria-disabled":t?`true`:void 0}:{disabled:t||void 0};export{n,r as t};
