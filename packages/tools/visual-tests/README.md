@@ -75,12 +75,18 @@ Besides Playwright's own HTML report, every run writes a machine-readable summar
 | `unchanged` | captured and identical to the baseline                                            | –                                          |
 | `changed`   | captured and different (`diffPixels`, `diffRatio` or `sizeMismatch` say how much) | `expected`, `actual`, `diff`               |
 | `added`     | captured, but the baseline has no file for it                                     | `actual`                                   |
-| `removed`   | the baseline has a file, but no test captured it any more                         | `expected`                                 |
+| `removed`   | the baseline has a file, but no test captured it (route scheduled or gone)        | `expected`                                 |
 | `error`     | the baseline has a file, but its route failed before the block could be captured  | –                                          |
 
 Each item carries a `hash` of its content (`sha256:…`), and the report a `digest` over all hashes – approvals in the review are bound to those, not to commits. Routes that failed for other reasons than a screenshot difference (missing blocks, invisible blocks, timeouts) are listed under `errors`; `node scripts/visual-review/assert-no-errors.mjs <package>` turns them into a non-zero exit code.
 
 The spec captures every screenshot through `expect.soft`, so one differing block does not stop the remaining blocks of the route, and announces it with a `visual-snapshot` annotation – a passing comparison leaves no other trace, and the reporter needs that signal to tell `unchanged` from `removed`. With `--update-snapshots` the report is a manifest of the generated files instead (`mode: "update"`).
+
+A run judges the routes it schedules: a baseline file of a registered route that a file or grep filter kept out of the run (`kolibri-visual-test theme-snapshots.spec.js --grep=<route>`) is neither confirmed nor removed. Files of routes that are no longer registered count as removed, whatever the run scheduled.
+
+### Tag name transformer
+
+`packages/test-tag-name-transformer` builds the app with `ENABLE_TAG_NAME_TRANSFORMER=true`, so every KoliBri element is registered under a transformed tag name (`kol-button` becomes `kol-button-sample`). It compares the handout of the sample app with the capture of theme-default: `tests/sample-app.routes.js` registers `handout/basic` for the default theme only, and the package runs the snapshot spec for that route alone. A visual difference that only appears under transformed tag names shows up in the visual review of that package.
 
 ### Element screenshots (`data-visual-block`)
 

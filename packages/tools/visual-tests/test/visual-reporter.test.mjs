@@ -5,12 +5,14 @@ import * as path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import VisualReporter, { SNAPSHOT_ANNOTATION, SPEC_FILE, playwrightOutputName, routeToSnapshotName } from '../src/visual-reporter.js';
+import { ROUTES } from '../tests/sample-app.routes.js';
 
 const PLATFORM = process.platform;
 const SUFFIX = `-firefox-${PLATFORM}.png`;
 const SPEC_PATH = path.join('tests', SPEC_FILE);
 const CONFIG = { updateSnapshots: 'missing', projects: [{ name: 'firefox' }] };
-const SUITE = { suites: [{ project: () => ({ name: 'firefox' }) }] };
+/** The root suite of a run that schedules the snapshot test of a/basic. */
+const SUITE = { suites: [{ project: () => ({ name: 'firefox' }) }], allTests: () => [fakeTest('a/basic')] };
 
 /** A PNG header that declares `width` × `height` pixels – all the reporter reads from an image. */
 function png(width, height, salt = '') {
@@ -328,6 +330,26 @@ describe('VisualReporter', () => {
 		const report = readReport();
 		assert.deepEqual(report.errors, []);
 		assert.equal(report.summary.removed, 5, 'no snapshot test ran, so every baseline file counts as removed');
+	});
+
+	it('does not judge a registered route that the run does not schedule', () => {
+		const [route] = ROUTES.keys();
+		const uncaptured = `${routeToSnapshotName(route)}--x`;
+		write(path.join(baselineDir, `${uncaptured}${SUFFIX}`), png(4, 3, 'uncaptured'));
+		const reporter = createReporter();
+		reporter.onBegin(CONFIG, { suites: SUITE.suites, allTests: () => [] });
+		reporter.onEnd();
+
+		const { items, summary } = readReport();
+		const judged = items.map((item) => item.name);
+		assert.equal(judged.includes(uncaptured), false, 'filtered out of the run, so neither confirmed nor removed');
+		assert.equal(summary.removed, 5, 'the files of routes that are not registered still count as removed');
+
+		const scheduled = createReporter();
+		scheduled.onBegin(CONFIG, { suites: SUITE.suites, allTests: () => [fakeTest(route)] });
+		scheduled.onEnd();
+		const item = readReport().items.find((candidate) => candidate.name === uncaptured);
+		assert.equal(item?.status, 'removed', 'a scheduled route that captured nothing counts as removed');
 	});
 
 	it('lists failures of other spec files so the CI summary can fail on them', () => {
