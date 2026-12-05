@@ -54,25 +54,23 @@ gh pr list --repo public-ui/kolibri --state open --limit 300 \
   --json number,title,headRefName,body > /tmp/prs.json
 ```
 
-Der aktuelle Triage-Stand steht nicht in `--json`, sondern kommt aus der Suche über das Feld:
-
-```bash
-for v in "Good first issue" "Up for grabs" "Here be dragons" "Unclear"; do
-  gh issue list --repo public-ui/kolibri --state open --limit 300 \
-    --search "field.Triage:\"$v\"" --json number --jq "map(.number) | \"$v: \\(.)\""
-done
-for v in "Maybe someday" "Won't do"; do
-  gh issue list --repo public-ui/kolibri --state open --limit 300 \
-    --search "field.Desirability:\"$v\"" --json number --jq "map(.number) | \"$v: \\(.)\""
-done
-```
+Der aktuelle Triage-Stand steht nicht in `--json`. Die Suche über den Qualifier
+`field.Triage:"…"` ist unzuverlässig — der Qualifier wird teils ignoriert und liefert für
+jeden Wert dieselbe Treffermenge. Der verlässliche Lesepfad ist GraphQL `Issue.issueFieldValues`
+(Fragment `... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { name } } }`,
+gefiltert auf `.field.name == "Triage"`). Das Feld ist kein Project-v2-Feld und taucht in
+`projectItems.fieldValues` nicht auf. Dieselbe Abfrage liefert mit `optionId` zugleich die
+aktuellen Option-IDs, die `updateIssueField` jederzeit neu vergeben kann.
 
 Beanspruchte Issues aussortieren (kein Assignee, von keinem offenen PR referenziert —
-Issue-Nummern aus Titel, Branch-Name und Body aller offenen PRs):
+Issue-Nummern aus Titel, Branch-Name und Body aller offenen PRs; Branch-Namen tragen die
+Nummer oft ohne `#`, z. B. `fix/10544-forced-colors-optimisation`, also zusätzlich vier- bis
+fünfstellige Zahlenfolgen aus dem Branch-Namen matchen — eine vierstellige Zahl kann auch
+eine Jahreszahl sein, Treffer darum grob prüfen):
 
 ```bash
 jq -r '.[] | (.title + " " + .headRefName + " " + (.body // ""))' /tmp/prs.json \
-  | grep -oE '#[0-9]+' | tr -d '#' | sort -n | uniq > /tmp/pr-refs.txt
+  | grep -oE '#[0-9]+|/[0-9]{4,5}-' | grep -oE '[0-9]+' | sort -n | uniq > /tmp/pr-refs.txt
 jq -r '.[] | select((.assignees|length)==0) | "\(.number)\t\(.title)"' /tmp/issues.json \
   | awk -F'\t' 'BEGIN{while((getline l < "/tmp/pr-refs.txt")>0) ref[l]=1} !($1 in ref)'
 ```
@@ -97,9 +95,12 @@ Für jedes freie Issue in dieser Reihenfolge prüfen:
 
 Zusatzprüfungen für Vorschläge von `Good first issue` und `Up for grabs`:
 
-- **Lebendigkeitsprüfung:** das beschriebene Verhalten gegen den aktuellen Stand von
-  `release/4` verifizieren, bei alten Tickets zwingend. Teilerledigte Issues werden
-  rescoped oder ohne Wert geführt.
+- **Lebendigkeitsprüfung:** das beschriebene Verhalten gegen den Code verifizieren, bei
+  alten Tickets zwingend — Bugs gegen `release/4` (Bugfixes landen zuerst in der
+  Release-Linie), Features gegen `develop`. „Erledigt" zählt nur, wenn die Umsetzung im
+  zuständigen Branch liegt; ein Fix auf dem anderen Branch bleibt ein offener Port
+  (Muster: separates Backport-/Forward-Ticket). Teilerledigte Issues werden rescoped oder
+  ohne Wert geführt.
 - **Konfliktprüfung:** dasselbe Komponentengebiet mehrfach in der Wahl → nur ein Ticket
   bekommt den Vorschlag, der Rest wird mit Konfliktvermerk berichtet.
 
@@ -135,7 +136,7 @@ gh api graphql -f query='mutation($i:ID!){ setIssueFieldValue(input:{issueId:$i,
   -f i=<ISSUE_ID>
 ```
 
-Anschließend jede betroffene Abfrage per Suche `field.Triage:"<Wert>"` verifizieren und als
+Anschließend jeden geänderten Wert per GraphQL `issueFieldValues` neu lesen und als
 Linkliste melden; Werte an geschlossenen oder zwischenzeitlich beanspruchten Issues werden
 entfernt. Der Triage-Stand ist eine Momentaufnahme: Neue PRs können Tickets jederzeit
 beanspruchen, der nächste Durchlauf normalisiert das.
