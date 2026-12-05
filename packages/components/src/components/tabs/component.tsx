@@ -99,8 +99,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	protected readonly propsConfig: PropsConfigShape = tabsPropsConfig;
 
-	private disabledBehaviorCache?: DisabledBehavior;
-
 	/**
 	 * Defines the visual orientation of the component.
 	 */
@@ -491,13 +489,12 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	}
 
 	/**
-	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
-	 * theme constant, so the lookup against the host's ancestors runs once.
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
 	 */
 	/** The disabled model the active theme declares; every render and handler reads it. */
 	private get disabledBehavior(): DisabledBehavior {
-		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
-		return this.disabledBehaviorCache;
+		return getDisabledBehavior(this.host);
 	}
 
 	public render(): JSX.Element {

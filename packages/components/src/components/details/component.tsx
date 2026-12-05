@@ -85,8 +85,6 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 
 	protected readonly propsConfig: PropsConfigShape = collapsiblePropsConfig;
 
-	private disabledBehaviorCache?: DisabledBehavior;
-
 	/**
 	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
@@ -186,13 +184,12 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 	}
 
 	/**
-	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
-	 * theme constant, so the lookup against the host's ancestors runs once.
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
 	 */
 	/** The disabled model the active theme declares; every render and handler reads it. */
 	public get disabledBehavior(): DisabledBehavior {
-		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
-		return this.disabledBehaviorCache;
+		return getDisabledBehavior(this.host);
 	}
 
 	public render(): JSX.Element {

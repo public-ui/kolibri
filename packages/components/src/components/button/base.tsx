@@ -84,8 +84,6 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 
 	protected readonly propsConfig: PropsConfigShape = buttonPropsConfig;
 
-	private disabledBehaviorCache?: DisabledBehavior;
-
 	// --- Composed behaviors ---
 
 	protected readonly tooltipBehavior = new TooltipBehavior(this.stateAccess);
@@ -325,13 +323,12 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	 * button here.
 	 */
 	/**
-	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
-	 * theme constant, so the lookup against the host's ancestors runs once.
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
 	 */
 	/** The disabled model the active theme declares; every render and handler reads it. */
 	public get disabledBehavior(): DisabledBehavior {
-		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
-		return this.disabledBehaviorCache;
+		return getDisabledBehavior(this.host);
 	}
 
 	protected getButtonFCProps(): FunctionalComponentProps<ButtonApi> {

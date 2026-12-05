@@ -99,7 +99,6 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	private tooltipAnchor?: HTMLDivElement;
 
 	/** The disabled model cache of {@link disabledBehavior}. */
-	private disabledBehaviorCache?: DisabledBehavior;
 
 	public connectedCallback(): void {
 		/* A reattached element does not re-render, so the listeners destroyed in
@@ -167,8 +166,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	 */
 	/** The disabled model the active theme declares; every render and handler reads it. */
 	protected get disabledBehavior(): DisabledBehavior {
-		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
-		return this.disabledBehaviorCache;
+		return getDisabledBehavior(this.host);
 	}
 
 	/**

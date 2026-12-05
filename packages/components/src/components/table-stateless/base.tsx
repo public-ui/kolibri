@@ -131,8 +131,6 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	protected readonly propsConfig: PropsConfigShape = tableStatelessPropsConfig;
 
-	private disabledBehaviorCache?: DisabledBehavior;
-
 	// --- Lifecycle ---
 
 	protected observeScrollContainer(): void {
@@ -400,13 +398,12 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 	private readonly getSelectionTooltipRefs = (key: string, label: string): SelectionTooltipRefs => this.selectionTooltipItems.get(key).getRefs(label);
 
 	/**
-	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
-	 * theme constant, so the lookup against the host's ancestors runs once.
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
 	 */
 	/** The disabled model the active theme declares; every render and handler reads it. */
 	public get disabledBehavior(): DisabledBehavior {
-		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
-		return this.disabledBehaviorCache;
+		return getDisabledBehavior(this.host);
 	}
 
 	protected renderTableStatelessFC(): JSX.Element {

@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import type { E2EPage } from '@stencil/playwright';
 import { test } from '@stencil/playwright';
 
 import { setContentWithRetry } from './utils/setContentWithRetry';
@@ -12,23 +13,21 @@ import { setContentWithRetry } from './utils/setContentWithRetry';
  * lint rules `kolibri/no-native-disabled` and `kolibri/common-disabled-bem-modifier` check the
  * source; these tests check the rendered result, including values computed at runtime.
  *
- * The init script intercepts the theming store assignment, which happens during registration and
- * therefore before the first component renders.
+ * The focusable cases register the build entry with the feature flag right after the content is
+ * set: the next prop write re-renders, and the components then read the model live.
  */
-const requestFocusableModel = (page: { addInitScript: (script: () => void) => void }): void =>
-	page.addInitScript(() => {
-		let store: Record<string, unknown> | undefined;
-		Object.defineProperty(window, 'A11yUi', {
-			configurable: true,
-			set(value) {
-				store = value;
-				(value.FEATURES ??= {}).disabledBehavior = 'focusable';
-			},
-			get() {
-				return store;
-			},
-		});
-	});
+/** The module entry of the build under test, which exports `register` (see `input-behavior-contract.ts`). */
+const MODULE_ENTRY_PATH = `${(process.env.STENCIL_ENTRY_PATH ?? '/build/kolibri').replace(/\/[^/]*$/, '')}/index.esm.js`;
+
+/** Registers no theme and only the `disabledBehavior` feature flag, before the components render. */
+const registerWithFocusableModel = async (page: { evaluate: (fn: (entryPath: string) => Promise<void>, arg: string) => Promise<void> }): Promise<void> => {
+	await page.evaluate(async (entryPath: string) => {
+		const { register } = (await import(entryPath)) as {
+			register: (themes: unknown[], loaders: unknown[], options: object) => Promise<unknown>;
+		};
+		await register([], [], { features: { disabledBehavior: 'focusable' } });
+	}, MODULE_ENTRY_PATH);
+};
 
 type DisabledCase = {
 	tag: string;
@@ -36,6 +35,9 @@ type DisabledCase = {
 	attributes: string;
 	/** The interactive element inside the shadow root. */
 	selector: string;
+	/** The interactive element carries no native `disabled` attribute (`<a>`, `<summary>`): the native
+	   model of these is `aria-disabled` with `tabindex="-1"`, and their prevented click still bubbles. */
+	ariaBased?: boolean;
 };
 
 const OPTIONS = JSON.stringify([
@@ -47,10 +49,10 @@ const CASES: DisabledCase[] = [
 	{ tag: 'kol-button', attributes: `_label="Label"`, selector: 'button' },
 	{ tag: 'kol-button-link', attributes: `_label="Label"`, selector: 'button' },
 	{ tag: 'kol-popover-button', attributes: `_label="Label"`, selector: 'button' },
-	{ tag: 'kol-link', attributes: `_label="Label" _href="#target"`, selector: 'a' },
-	{ tag: 'kol-link-button', attributes: `_label="Label" _href="#target"`, selector: 'a' },
-	{ tag: 'kol-accordion', attributes: `_label="Label"`, selector: 'summary' },
-	{ tag: 'kol-details', attributes: `_label="Label"`, selector: 'summary' },
+	{ tag: 'kol-link', attributes: `_label="Label" _href="#target"`, selector: 'a', ariaBased: true },
+	{ tag: 'kol-link-button', attributes: `_label="Label" _href="#target"`, selector: 'a', ariaBased: true },
+	{ tag: 'kol-accordion', attributes: `_label="Label"`, selector: 'summary', ariaBased: true },
+	{ tag: 'kol-details', attributes: `_label="Label"`, selector: 'summary', ariaBased: true },
 	{ tag: 'kol-input-text', attributes: `_label="Label" _value="abc"`, selector: 'input' },
 	{ tag: 'kol-input-email', attributes: `_label="Label" _value="a@b.de"`, selector: 'input' },
 	{ tag: 'kol-input-password', attributes: `_label="Label" _value="secret" _visibility-toggle`, selector: 'input' },
@@ -71,32 +73,55 @@ const ACTIVATION_EVENTS = ['change', 'click', 'input', 'select', 'toggle'];
 
 type RecordedWindow = Window & { __activations?: string[] };
 
-for (const { tag, attributes, selector } of CASES) {
+/** Records every activation of the component: DOM events that reach the host and the `_on` callbacks. */
+const wireActivationRecording = async (page: E2EPage, tag: string): Promise<void> => {
+	const originalLabel: unknown = await page.locator(tag).evaluate((element: HTMLElement & { _label?: unknown; _on?: unknown }, eventTypes: string[]) => {
+		const activations: string[] = [];
+		(window as RecordedWindow).__activations = activations;
+		eventTypes.forEach((type) =>
+			element.addEventListener(type, (event: Event) => {
+				/* `host.click()` on a component without its own `click()` method dispatches a native click on
+					   the host itself; that is no activation of the element inside. */
+				if (event.composedPath()[0] !== element || event instanceof CustomEvent) {
+					activations.push(`event:${type}`);
+				}
+			}),
+		);
+		element._on = {
+			onChange: () => activations.push('callback:change'),
+			onClick: () => activations.push('callback:click'),
+			onInput: () => activations.push('callback:input'),
+			onSelect: () => activations.push('callback:select'),
+			onToggle: () => activations.push('callback:toggle'),
+		};
+		return element._label;
+	}, ACTIVATION_EVENTS);
+
+	/* The focusable cases register their feature flag after the content is set, and the components
+	   read the model live at render time. Writing the label forces the re-render that applies the
+	   model to components without an `_on` prop (e.g. kol-popover-button); the original label is
+	   restored afterwards. */
+	const probeLabel = `${typeof originalLabel === 'string' && originalLabel.length > 0 ? originalLabel : 'Label'} (disabled contract probe)`;
+	await page.locator(tag).evaluate((element: HTMLElement & { _label?: unknown }, label: string) => {
+		element._label = label;
+	}, probeLabel);
+	await page.waitForChanges();
+	await page.locator(tag).evaluate(
+		(element: HTMLElement & { _label?: unknown }, label: string) => {
+			element._label = label;
+		},
+		typeof originalLabel === 'string' && originalLabel.length > 0 ? originalLabel : 'Label',
+	);
+	await page.waitForChanges();
+};
+
+for (const { tag, attributes, selector, ariaBased } of CASES) {
 	test.describe(`${tag} when disabled in the focusable model`, () => {
 		test.beforeEach(async ({ page }) => {
-			await requestFocusableModel(page);
 			await setContentWithRetry(page, `<button id="before">before</button><${tag} ${attributes} _disabled></${tag}><button id="after">after</button>`);
-			await page.locator(tag).evaluate((element: HTMLElement & { _on?: unknown }, eventTypes: string[]) => {
-				const activations: string[] = [];
-				(window as RecordedWindow).__activations = activations;
-				eventTypes.forEach((type) =>
-					element.addEventListener(type, (event: Event) => {
-						/* `host.click()` on a component without its own `click()` method dispatches a native click on
-						   the host itself; that is no activation of the element inside. */
-						if (event.composedPath()[0] !== element || event instanceof CustomEvent) {
-							activations.push(`event:${type}`);
-						}
-					}),
-				);
-				element._on = {
-					onChange: () => activations.push('callback:change'),
-					onClick: () => activations.push('callback:click'),
-					onInput: () => activations.push('callback:input'),
-					onSelect: () => activations.push('callback:select'),
-					onToggle: () => activations.push('callback:toggle'),
-				};
-			}, ACTIVATION_EVENTS);
-			await page.waitForChanges();
+			// The register options set the model for the renders that follow: the `_on` write below re-renders.
+			await registerWithFocusableModel(page);
+			await wireActivationRecording(page, tag);
 		});
 
 		test('renders aria-disabled and no native disabled attribute', async ({ page }) => {
@@ -161,14 +186,14 @@ for (const { tag, attributes, selector } of CASES) {
 	test.describe(`${tag} when disabled in the native model`, () => {
 		test.beforeEach(async ({ page }) => {
 			await setContentWithRetry(page, `<button id="before">before</button><${tag} ${attributes} _disabled></${tag}><button id="after">after</button>`);
-			await page.waitForChanges();
+			await wireActivationRecording(page, tag);
 		});
 
 		test('renders the native disabled attribute and no aria-disabled marking', async ({ page }) => {
 			const interactive = page.locator(`${tag} ${selector}`).first();
-			// A link has no native `disabled` attribute; the native model marks it with `aria-disabled`
-			// and takes it out of the tab order instead.
-			if (['kol-link', 'kol-link-button'].includes(tag)) {
+			// Anchors and summaries carry no native `disabled` attribute: their native model is
+			// `aria-disabled` with `tabindex="-1"`, and their prevented click still bubbles.
+			if (ariaBased) {
 				await expect(interactive).toHaveAttribute('aria-disabled', 'true');
 				await expect(interactive).toHaveAttribute('tabindex', '-1');
 			} else {
@@ -204,7 +229,11 @@ for (const { tag, attributes, selector } of CASES) {
 			await page.locator(tag).evaluate(async (element: HTMLElement) => await element.click());
 			await page.waitForChanges();
 
-			expect(await page.evaluate(() => (window as RecordedWindow).__activations)).toEqual([]);
+			const activations = (await page.evaluate(() => (window as RecordedWindow).__activations)) ?? [];
+			// An aria-based element prevents the default action, which leaves the click event free to
+			// bubble: the host listener sees it, but no callback runs and no state changes.
+			const expected = ariaBased ? activations.filter((activation) => !activation.startsWith('event:click')) : activations;
+			expect(expected).toEqual([]);
 			expect(await readState()).toBe(before);
 		});
 	});
