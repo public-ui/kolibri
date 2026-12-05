@@ -1,18 +1,22 @@
 @use '../mixins/to-rem' as *;
+@use './popover-button' as *;
 
 @mixin kol-field-control-theme {
 	.kol-field-control {
-		&--required & {
-			&__label-text {
-				&::after {
-					padding-left: 0.125em;
-				}
-			}
+		&__label {
+			@include popover-button;
 
-			&__tooltip {
-				.span-label::after {
-					padding-left: 0.125em;
-				}
+			display: flex;
+			gap: to-rem(4);
+		}
+
+		&__label-text {
+			gap: 0;
+		}
+
+		&--disabled & {
+			&__label {
+				opacity: 0.5;
 			}
 		}
 	}

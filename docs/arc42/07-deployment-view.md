@@ -56,7 +56,7 @@ graph TB
 | -------------------- | -------------------------------- | ------------------------------------ |
 | **Operating System** | Windows 10+, macOS 11+, or Linux | Platform-independent development     |
 | **Node.js**          | Version 22.x (required)          | Runtime for build tools              |
-| **pnpm**             | Version 10.x                     | Package manager                      |
+| **pnpm**             | Version 12.x                     | Package manager                      |
 | **Git**              | Version 2.30+                    | Version control                      |
 | **IDE**              | VS Code (recommended)            | Code editing with TypeScript support |
 | **Browser**          | Chrome/Edge (for testing)        | Development and testing              |
@@ -71,8 +71,8 @@ cd kolibri
 # Install Node.js 22
 # (platform-specific installation)
 
-# Enable pnpm
-corepack enable pnpm
+# Install pnpm
+npm install -g pnpm@12
 
 # Install dependencies
 pnpm i --ignore-scripts
@@ -81,8 +81,8 @@ pnpm i --ignore-scripts
 pnpm -r build
 
 # Start development server
-cd packages/samples/react
-pnpm start
+cd packages/samples/presentation
+pnpm dev
 ```
 
 ### Development Ports

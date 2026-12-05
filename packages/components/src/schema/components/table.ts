@@ -1,8 +1,6 @@
-import type { Generic } from 'adopted-style-sheets';
-
-import type { PropHasSettingsMenu, PropLabel, PropTableData, PropTableDataFoot, PropTableSelection, StatefulPropTableCallbacks } from '../props';
-import type { PropPaginationPosition } from '../props/pagination-position';
-import type { KoliBriSortDirection, KoliBriTableDataType, KoliBriTableHeaderCell, KoliBriTableSelection, Stringified } from '../types';
+import type { ComponentPropsOptional, ComponentPropsRequired } from '../../internal/functional-components/generic-types';
+import type { KoliBriSortDirection, KoliBriTableDataType, KoliBriTableHeaderCell } from '../types';
+import type { BadgeProps } from './badge';
 import type { InternalButtonProps } from './button';
 import type { LinkProps } from './link';
 import type { KoliBriPaginationProps } from './pagination';
@@ -18,6 +16,13 @@ export type ActionColumnPropType =
 			type: 'link';
 	  } & LinkProps);
 
+/**
+ * State column item type that can be either a button or a link.
+ */
+export type StateColumnPropType = {
+	type: 'badge';
+} & BadgeProps;
+
 export type KoliBriTableSelectedHead = { key: string; label: string; sortDirection: KoliBriSortDirection };
 
 export type KoliBriDataCompareFn = (a: KoliBriTableDataType, b: KoliBriTableDataType, sortDirection?: KoliBriSortDirection) => number;
@@ -28,7 +33,7 @@ export type DefaultHeaderCell = KoliBriTableHeaderCell & {
 	sortDirection?: KoliBriSortDirection;
 };
 
-export type KoliBriTableHeaderCellWithLogic = DefaultHeaderCell | ActionColumnHeaderCell;
+export type KoliBriTableHeaderCellWithLogic = DefaultHeaderCell | ActionColumnHeaderCell | StateColumnHeaderCell;
 
 /**
  * Action column header cell that defines actions for each row.
@@ -39,54 +44,20 @@ export type ActionColumnHeaderCell = KoliBriTableHeaderCell & {
 	actions: (row: KoliBriTableDataType) => ActionColumnPropType[];
 };
 
+/**
+ * State column header cell that defines states for each row.
+ * The states function receives the row data and returns an array of state items (badges).
+ */
+export type StateColumnHeaderCell = KoliBriTableHeaderCell & {
+	type: 'state';
+};
+
 export type KoliBriTableHeaders = {
 	horizontal?: KoliBriTableHeaderCellWithLogic[][];
 	vertical?: KoliBriTableHeaderCellWithLogic[][];
 };
 
-export type KoliBriTablePaginationProps = Generic.Element.Members<
-	{
-		page: number;
-	},
-	KoliBriPaginationProps
->;
-type KoliBriTablePaginationStates = Generic.Element.Members<
-	{
-		page: number;
-		max: number;
-	},
-	KoliBriPaginationProps
->;
-
-type RequiredProps = {
-	headers: Stringified<KoliBriTableHeaders>;
-} & PropLabel &
-	PropTableData;
-type OptionalProps = {
-	allowMultiSort: boolean;
-	fixedCols: [number, number];
-	pagination: boolean | Stringified<KoliBriTablePaginationProps>;
-} & PropTableDataFoot &
-	PropPaginationPosition &
-	PropTableSelection &
-	StatefulPropTableCallbacks &
-	PropHasSettingsMenu;
-
-type RequiredStates = {
-	allowMultiSort: boolean;
-	fixedCols: [number, number];
-	data: KoliBriTableDataType[];
-	dataFoot: KoliBriTableDataType[];
-	headers: KoliBriTableHeaders;
-	pagination: KoliBriTablePaginationStates;
-	sortedData: KoliBriTableDataType[];
-} & PropLabel &
-	PropPaginationPosition;
-type OptionalStates = {
-	sortDirection: KoliBriSortDirection;
-	selection: KoliBriTableSelection;
-} & StatefulPropTableCallbacks &
-	PropHasSettingsMenu;
-
-export type TableStates = Generic.Element.Members<RequiredStates, OptionalStates>;
-export type TableAPI = Generic.Element.ComponentApi<RequiredProps, OptionalProps, RequiredStates, OptionalStates>;
+export type KoliBriTablePaginationProps = ComponentPropsRequired<{
+	page: number;
+}> &
+	ComponentPropsOptional<KoliBriPaginationProps>;

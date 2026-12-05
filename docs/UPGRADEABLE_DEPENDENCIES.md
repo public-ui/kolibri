@@ -8,11 +8,21 @@
 
 ## 🔴 Critical (Breaking Changes – Manual Work Required)
 
-### 1. **@stencil/core** | 4.38.3 → 4.43.3 (patch) / 5.0.0-next.0 (major)
+### 1. **@stencil/core** | 4.45.2 (latest 4.x) / 5.0.0-alpha.7 (major)
 
-- **Status:** v5 is in pre-release (next channel), v4.43.3 is latest stable
-- **Breaking Changes:**
-  - v5.0.0-next.0 is not production-ready (next channel)
+- **Status:** ✅ On the latest 4.x release. The component, hydrate and E2E suites (popover,
+  popover-button, split-button, table settings, tooltip) pass on 4.45.2.
+- **Local patch:** `patches/@stencil__core@4.45.2.patch` (registered in `pnpm-workspace.yaml`).
+  Since 4.39.0 the spec test transpiler resolves base classes from other files through
+  `tsGetSourceFile`, whose compiler host parses without parent nodes; `getText()` on such a node
+  throws, so every spec of a component whose imported base class extends another class fails to
+  run. The patch
+  passes `setParentNodes` to `createCompilerHost`. A version bump has to move or drop the patch.
+- **Re-test checklist for every bump:** unit snapshots (`pnpm --filter @public-ui/components test:unit`),
+  hydrate snapshots (`pnpm --filter @public-ui/hydrate test:unit`), the components E2E suite and the
+  visual tests of all themes.
+- **Breaking Changes (v5):**
+  - v5.0.0-alpha.7 is not production-ready (alpha channel)
   - Multiple output-target packages block v5 upgrade:
     - @public-ui/stencil-angular-output-target
     - @public-ui/stencil-react-output-target
@@ -20,7 +30,7 @@
     - @public-ui/stencil-vue-output-target
   - @stencil/playwright requires >=4.13.0, conflicts with 5.x
 - **Risk:** VERY HIGH – Core platform dependency
-- **Recommendation:** Stay on v4.43.3 until v5 is stable and output-targets are compatible
+- **Recommendation:** Stay on 4.x until the output targets support v5
 - **Effort:** Would require coordinating 4+ downstream packages
 
 ### 2. **eslint** | 9.39.4 → 10.1.0
@@ -71,10 +81,9 @@
 - **Effort:** LOW → MEDIUM – Config migration mostly automatic
 - **Roadmap:** [TypeScript 5.x to 6.0 Migration Guide](https://gist.github.com/privatenumber/3d2e80da28f84ee30b77d53e1693378f)
 
-### 5. **@angular/core** | 19.2.20 → 22.0.0-next.5 (Angular v19, v20, v21 adapters)
+### 5. **@angular/core** | 20.3.18 → 22.0.0-next.5 (Angular v20, v21 adapters)
 
 - **Packages Affected:**
-  - `/packages/adapters/angular/v19/`: 19.2.20 → 22.0.0-next.5
   - `/packages/adapters/angular/v20/`: 20.3.18 → 22.0.0-next.5
   - `/packages/adapters/angular/v21/`: 21.2.6 → 22.0.0-next.5
 - **Breaking Changes (v20+):**
@@ -177,7 +186,7 @@
 - **Effort:** LOW
 - **Upgrade Path:** Do together with eslint v10.0.0
 
-### 2. **minimatch** | 10.2.4 → 10.2.5 (React, Vue, Svelte, Angular v19/v20/v21)
+### 2. **minimatch** | 10.2.4 → 10.2.5 (React, Vue, Svelte, Angular v20/v21)
 
 - **Type:** Patch-level glob matching utility
 - **Risk:** VERY LOW
@@ -214,7 +223,7 @@
 - **Effort:** LOW
 - **Recommendation:** Wait for stable 8.0.0 release
 
-### 8. **zone.js** | 0.15.1 → 0.16.1 (Angular adapters v19-v21)
+### 8. **zone.js** | 0.15.1 → 0.16.1 (Angular adapters v20-v21)
 
 - **Type:** Angular zone management
 - **Dependency:** Follows Angular major versions
@@ -243,7 +252,8 @@
    - @public-ui/stencil-solid-output-target (requires >=2.17.2)
    - @public-ui/stencil-vue-output-target (requires >=4)
    - @stencil/playwright (requires >=4.13.0)
-   ACTION: Keep on v4.43.3 until output-targets are v5-compatible
+   ACTION: Stay on the latest 4.x (see Critical #1);
+   v5 blocked until output-targets are v5-compatible
 
 2. eslint@10.0.0 blocks:
    - @stencil-community/eslint-plugin (requires ^8.0.0 || ^9.0.0)
@@ -292,7 +302,7 @@
 
 - ❌ prettier@4.0.0-alpha → keep v3 until stable (blocked by prettier-plugin-organize-imports)
 - ❌ @stencil/core@5 → wait for output-target compatibility
-- ❌ Angular@22 → stay on v19/v20/v21 adapter versions (production-critical)
+- ❌ Angular@22 → stay on v20/v21 adapter versions (production-critical)
 - ❌ mocha@12, @babel/types@8 → wait for stable releases (beta only)
 
 ### Estimated Overall Effort

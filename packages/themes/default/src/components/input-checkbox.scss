@@ -4,29 +4,25 @@
 @use '../mixins/typography' as *;
 @use '../@shared/input-core' as *;
 @use '../mixins/field-control' as *;
-@use '../mixins/icon' as *;
+@use '../mixins/form-field' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
+	@include kol-form-field-theme;
+	@include kol-field-control-theme;
+
 	:host {
 		--theme-visibility-delay: 0.5s;
 	}
 
 	.kol-form-field {
-		$root: &;
-
 		&--disabled {
-			#{$root}__input {
+			.kol-form-field__input {
 				outline: none;
 			}
 		}
 	}
 
-	@include kol-field-control-theme;
-
 	.kol-field-control {
-		$root: &;
-
 		&--label-align-left:not(.kol-input-checkbox__field-control--variant-button) &__label {
 			padding-right: to-rem(6.4);
 		}
@@ -39,7 +35,7 @@
 	.kol-checkbox {
 		.kol-input {
 			@include kol-typography-body;
-			background-color: white;
+			background-color: var(--color-light);
 			border-color: var(--color-subtle);
 			border-style: solid;
 			border-radius: var(--border-radius);
@@ -69,7 +65,7 @@
 			}
 
 			&:not(:disabled):hover {
-				box-shadow: 0 2px 8px 2px rgb(8, 35, 48, 0.24);
+				box-shadow: 0 2px 8px 2px var(--color-shadow);
 				border-color: var(--color-primary);
 			}
 		}
@@ -85,9 +81,24 @@
 
 		.kol-input {
 			border-radius: var(--border-radius);
+
+			/* The box keeps its place; the click area sits as a 44px square centered over it, so the
+			   region is symmetric around the checkbox whether or not a label adds width. */
+			position: relative;
 			width: calc(6 * to-rem(4));
 			min-width: calc(6 * to-rem(4));
 			height: calc(6 * to-rem(4));
+
+			&::after {
+				transform: translate(-50%, -50%);
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: var(--a11y-min-size);
+				height: var(--a11y-min-size);
+
+				content: '';
+			}
 		}
 
 		.kol-icon {
@@ -97,6 +108,8 @@
 
 	.kol-checkbox--variant-switch {
 		.kol-icon {
+			// The base layer paints the switch icon black; it sits on the `--color-light` knob.
+			color: var(--color-ink);
 			left: to-rem(2);
 			width: 1.25em;
 			height: 1.25em;
@@ -120,7 +133,7 @@
 			}
 
 			&:before {
-				background-color: white;
+				background-color: var(--color-light);
 				border-radius: 1.25em;
 				position: absolute;
 				top: calc(0.25em - to-rem(2));
@@ -152,8 +165,6 @@
 	}
 
 	.kol-input-checkbox__field-control {
-		$root: &;
-
 		&--variant-button {
 			.kol-field-control {
 				&__input,
@@ -219,7 +230,7 @@
 					&__label {
 						color: var(--color-light);
 						background-color: var(--color-primary-variant);
-						box-shadow: 0 2px 8px 2px rgb(8, 35, 48, 0.24);
+						box-shadow: 0 2px 8px 2px var(--color-shadow);
 						border-color: var(--color-primary-variant);
 					}
 				}

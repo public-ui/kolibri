@@ -1,7 +1,7 @@
 # @public-ui/mcp
 
 [![npm](https://img.shields.io/npm/v/@public-ui/mcp)](https://www.npmjs.com/package/@public-ui/components)
-[![license](https://img.shields.io/npm/l/@public-ui/mcp)](https://github.com/public-ui/kolibri/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@public-ui/mcp)](https://github.com/public-ui/kolibri/blob/develop/LICENSE)
 [![downloads](https://img.shields.io/npm/dt/@public-ui/mcp)](https://www.npmjs.com/package/@public-ui/mcp)
 [![issues](https://img.shields.io/github/issues/public-ui/kolibri)](https://github.com/public-ui/kolibri/issues)
 [![pull requests](https://img.shields.io/github/issues-pr/public-ui/kolibri)](https://github.com/public-ui/kolibri/pulls)
@@ -111,16 +111,19 @@ kolibri-mcp
 
 #### VS Code Copilot (Local)
 
+Open the global configuration via `Strg` + `Shift` + `P` and search for "MCP: Open User Configuration" or define the MCP servers per project at `.vscode/mcp.json`. Add lokal server to the json file:
+
 ```json
 {
 	"servers": {
 		"kolibri": {
 			"command": "kolibri-mcp"
 		}
-	},
-	"inputs": []
+	}
 }
 ```
+
+For general documentation about MCP in VSCode see https://code.visualstudio.com/docs/agent-customization/mcp-servers.
 
 #### Claude Desktop (Local)
 

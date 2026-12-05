@@ -1,4 +1,3 @@
-npm dist-tag $1 @public-ui/angular-v19@$2 $3
 npm dist-tag $1 @public-ui/angular-v20@$2 $3
 npm dist-tag $1 @public-ui/angular-v21@$2 $3
 npm dist-tag $1 @public-ui/hydrate@$2 $3
@@ -16,6 +15,7 @@ npm dist-tag $1 @public-ui/components@$2 $3
 npm dist-tag $1 @public-ui/sample-react@$2 $3
 npm dist-tag $1 @public-ui/theme-bwst@$2 $3
 npm dist-tag $1 @public-ui/theme-default@$2 $3
+npm dist-tag $1 @public-ui/theme-desy@$2 $3
 npm dist-tag $1 @public-ui/theme-ecl@$2 $3
 npm dist-tag $1 @public-ui/theme-kern@$2 $3
 npm dist-tag $1 @public-ui/stylelint-rules@$2 $3

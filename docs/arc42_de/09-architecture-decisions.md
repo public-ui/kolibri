@@ -214,6 +214,7 @@ Fünf-Schichten-Styling-Architektur implementieren:
 - ✅ Barrierefreiheit kann nicht versehentlich gebrochen werden
 - ✅ Themes können Erscheinungsbild anpassen ohne Layout zu brechen
 - ✅ Vorhersagbare Style-Präzedenz
+- ✅ Color Schemes (Dark/Light) sind ausschließlich Theme-Sache; die Basis-Schichten bleiben scheme-neutral (siehe ADR-018)
 - ❌ Anfangs komplexer zu verstehen
 - ❌ Mehr Dateien zu warten
 - ❌ Strikte Konventionen erforderlich
@@ -446,6 +447,69 @@ SASS-Variablen exklusiv für interne Berechnungen und Styling im Basis-Theme ver
 - Design Tokens W3C-Format: Gleiche Probleme wie CSS Custom Properties für Basis-Theme
 - Keine Variablen überhaupt: Schlechte Wartbarkeit, Code-Duplizierung
 - Nur komponenten-spezifische CSS-Variablen: Durchquert noch Shadow-DOM-Grenze
+
+### ADR-018: Color Schemes (Dark/Light) leben in Themes, nicht im Basis-Styling
+
+**Status:** Akzeptiert
+
+**Kontext:**
+Die Fünf-Schichten-Styling-Architektur (ADR-008) trennt Layout (Basis-Schichten in `@public-ui/components`) von visuellem Design (Theme-Schichten in `@public-ui/theme-*`). Dark/Light-Color-Schemes waren nie explizit einer Schicht zugeordnet. Ohne Regel könnte ein Color Scheme im Basis-Styling eingeführt werden. Das würde jedes Theme an eine Basis-Farbentscheidung koppeln, die Kontrastverantwortung vom Theme wegverlagern und die `unstyled`-Baseline scheme-abhängig machen.
+
+**Entscheidung:**
+Color Schemes sind ausschließlich Theme-Sache:
+
+- Die Basis-Schichten `kol-a11y`, `kol-global` und `kol-component` fokussieren auf Layout und Struktur. Sie verwenden niemals `@media (prefers-color-scheme: …)`, die Eigenschaft `color-scheme`, `light-dark()`, scheme-abhängige Tokens oder Scheme-Modifier. Schwarz und Weiß in den Basis-Schichten bleiben ein Kontrast-Fallback, keine Farbgestaltung.
+- Themes setzen Dark/Light in `kol-theme-global` über Tokens auf `:host` um (Scheme-Umschaltung an einer Stelle: `color-scheme` + `light-dark()`, `prefers-color-scheme` oder ein Opt-in-Attribut) oder liefern einen separaten Dark-Export, der als zusätzliches Theme registriert wird. `kol-theme-component` referenziert nur Tokens.
+- `forced-colors` (Hochkontrast) ist ein Barrierefreiheitsmechanismus mit System-Farbschlüsselwörtern und bleibt in der Basis-Schicht `kol-forced-colors`. Es ist kein Dark Mode.
+
+Details: [Basis-Styling vs. Theming Konzept](../BASE_STYLING_VS_THEMING_CONCEPT.md).
+
+**Konsequenzen:**
+
+- ✅ Basis-Styling bleibt scheme-neutral; `unstyled` rendert unter `light` und `dark` identisch
+- ✅ Jedes Theme entscheidet unabhängig, ob und wie es Dark Mode anbietet
+- ✅ Kontrastnachweis (WCAG) je Scheme bleibt beim Theme, dem die Farben gehören
+- ✅ Klare Entscheidungsregel für das Verschieben von Styles zwischen Theme und Basis: ein Wert, der sich zwischen Light und Dark ändert, bleibt im Theme
+- ❌ Dark Mode gibt es nicht „umsonst“; jedes Theme muss ihn selbst umsetzen
+- ❌ Themes mit beiden Schemes benötigen Snapshots je Scheme
+
+**Betrachtete Alternativen:**
+
+- Color Scheme im Basis-Styling: Koppelt alle Themes an eine Basis-Palette, bricht die Layout-only-Regel
+- Color Scheme als Komponenten-Prop: Verlagert eine Design-Entscheidung in die Komponenten-API
+- Globale CSS Custom Properties, von der Host-Seite umgeschaltet: Nicht gekapselt, Konflikt mit ADR-009
+
+### ADR-019: Reservierte Z-Index-Ebenen
+
+**Status:** Akzeptiert
+
+**Kontext:**
+`z-index` entscheidet, welche Elemente über oder unter anderen liegen. Ohne Plan geraten Überlagerungen wie Tooltips, fixierte Tabellenteile oder Buttons über Klickflächen in die falsche Reihenfolge, und Anwendungen können nicht erkennen, welche Werte die Komponenten schon belegen.
+
+**Entscheidung:**
+KoliBri reserviert zwei Z-Index-Ebenen und hält alle eigenen Werte darin:
+
+- **Untere Ebene, 1 bis 10:** Stapelung innerhalb regulärer Komponenten, zum Beispiel:
+  - der Input-Container liegt über seinen Adornments und unter seinem Smart Button,
+  - ein offenes Collapsible oder ein Input-Container mit offenen Vorschlägen liegt über seinen Nachbarn,
+  - fixierte Tabellenspalten und -zeilen liegen über dem Inhalt der Tabelle,
+  - die Punkte von `kol-spin` stapeln sich untereinander.
+- **Obere Ebene, 1001 bis 1010:** Elemente, die über der Anwendung liegen:
+  - die Skip-Navigation liegt am höchsten (1010),
+  - danach folgen Tooltips (1007 und 1008),
+  - Toasts liegen über dem Inhalt der Anwendung (1001).
+- `0` hält ein Element auf der Grundebene; `auto` und die CSS-weiten Schlüsselwörter setzen keine Ebene.
+- Ein Kommentar direkt über jedem `z-index` nennt, worüber oder worunter das Element liegt.
+- Themes nutzen `z-index` so wenig wie möglich.
+
+Die Stylelint-Regel `kolibri/common-z-index-layers` setzt die Ebenen und den Kommentar in den Komponenten und in jedem Theme durch.
+
+**Konsequenzen:**
+
+- ✅ Anwendungen wissen, welche Ebenen die Komponenten belegen: 11 bis 1000 bleiben für sie frei.
+- ✅ Jeder `z-index` erklärt seinen Zweck, die Stapelreihenfolge bleibt im Review nachvollziehbar.
+- ❌ Anwendungen legen ihre eigenen Überlagerungen zwischen 11 und 1000.
+- ❌ Eine Komponente, die eine neue Ebene braucht, muss in die reservierten Bereiche passen.
 
 ## 9.2 Offene Entscheidungen
 

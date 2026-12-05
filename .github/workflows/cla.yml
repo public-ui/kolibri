@@ -15,7 +15,7 @@ jobs:
         uses: actions/create-github-app-token@v3
         id: app-token
         with:
-          app-id: ${{ secrets.APP_ID }}
+          client-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           repositories: 'kolibri,.github-private'
 
@@ -28,12 +28,12 @@ jobs:
           PERSONAL_ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           path-to-signatures: 'cla/kolibri/signatures-v1.0.json'
-          path-to-document: 'https://github.com/public-ui/kolibri/blob/main/docs/CLA.md' # e.g. a CLA or a DCO document
+          path-to-document: 'https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md' # e.g. a CLA or a DCO document
           remote-organization-name: 'public-ui'
           remote-repository-name: '.github-private'
           # branch should not be protected
           branch: 'main'
-          allowlist: actions-user,bot*,Copilot,claude,codex,copilot-swe-agent[bot]
+          allowlist: actions-user,bot*,Copilot,claude,codex,copilot-swe-agent[bot],mistral-vibe
 
           #below are the optional inputs - If the optional inputs are not given, then default values will be taken
           #remote-organization-name: enter the remote organization name where the signatures should be stored (Default is storing the signatures in the same repository)

@@ -1,38 +1,33 @@
 name: 01 - Publish
 
 env:
-  prefix: # 'v4-', when v5 is released
+  # Stays empty on develop. A release/<n> branch sets 'v<n>-' once major n+1 is released, so that it
+  # publishes to v<n>-latest and v<n>-next instead of moving latest and next.
+  prefix:
 
 on:
   workflow_dispatch:
     inputs:
-      increment:
+      release:
+        type: choice
+        description: What do you want to publish?
+        options:
+          - 'beta-new-major: first beta of the next major (4.5.x -> 5.0.0-beta.0), tag beta'
+          - 'beta-next: next beta of the current pre-release (5.0.0-beta.0 -> 5.0.0-beta.1), tag beta'
+          - 'rc-next: next RC of the current pre-release (4.5.0-rc.0 -> 4.5.0-rc.1), tag next'
+          - 'rc-new-minor: first RC of the next minor (4.5.x -> 4.6.0-rc.0), tag next'
+          - 'rc-new-patch: first RC of the next patch (4.5.0 -> 4.5.1-rc.0), tag next'
+          - 'stable-from-rc: finalize the current RC (4.5.0-rc.3 -> 4.5.0), tag latest'
+          - 'stable-patch: next patch (4.5.0 -> 4.5.1), tag latest'
+          - 'stable-minor: next minor (4.5.x -> 4.6.0), tag latest'
+          - 'dev: snapshot of the current commit without git push, tag dev'
+          - 'republish-beta: publish the current version as is, tag beta'
+          - 'republish-next: publish the current version as is, tag next'
+          - 'republish-latest: publish the current version as is, tag latest'
+      dry-run:
         type: boolean
-        description: 'Would you like to set the version before publishing? (Else: The current version from the code repository will be used.)'
-        default: true
-      tag:
-        type: choice
-        description: Which NPM tag should be assigned?
-        options:
-          - dev
-          - next
-          - latest
-      version: # see https://github.com/lerna/lerna/tree/main/libs/commands/version#semver-bump
-        type: choice
-        description: SemVer keyword for version bump
-        options:
-          - prerelease
-          - prepatch
-          - patch
-          - preminor
-          - minor
-      label: # see https://github.com/lerna/lerna/tree/main/libs/commands/version#--preid
-        type: choice
-        description: SemVer pre release label (optional)
-        options:
-          - rc
-          - beta
-          - alpha
+        description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
+        default: false
 
 permissions:
   contents: read
@@ -42,11 +37,42 @@ jobs:
   publish:
     if: github.repository == 'public-ui/kolibri'
     runs-on: ubuntu-latest
+    env:
+      PACKAGE_DIRS: |
+        packages/components
+        packages/adapters/angular/v20
+        packages/adapters/angular/v21
+        packages/adapters/react
+        packages/adapters/react-v19
+        packages/adapters/react-standalone
+        packages/adapters/solid
+        packages/adapters/svelte
+        packages/adapters/vue
+        packages/adapters/preact
+        packages/adapters/hydrate
+        packages/adapters/react-hook-form-adapter
+        packages/tools/eslint-config
+        packages/tools/hydrate-server
+        packages/tools/kolibri-cli
+        packages/tools/mcp
+        packages/tools/stylelint-rules
+        packages/themes/bwst
+        packages/themes/default
+        packages/themes/desy
+        packages/themes/ecl
+        packages/themes/kern
+        packages/themes
+        packages/samples/react
+        packages/tools/visual-tests
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     steps:
       - uses: actions/create-github-app-token@v3
         id: app-token
         with:
-          app-id: ${{ secrets.APP_ID }}
+          client-id: ${{ secrets.APP_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
 
       - name: Get GitHub App User ID
@@ -55,28 +81,28 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v5
+        uses: pnpm/action-setup@v6
         id: pnpm-install
         with:
-          version: 10
+          version: 12
 
       - name: Get pnpm store directory
         id: pnpm-cache
         shell: bash
         run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         name: Setup pnpm cache
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
@@ -85,173 +111,186 @@ jobs:
             ${{ runner.os }}-pnpm-store
 
       - name: Install
-        run: pnpm i --frozen-lockfile
+        run: pnpm ci
 
       - name: Configure Git user
         run: |
           git config --local user.email "${{ steps.get-user-id.outputs.user-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com"
           git config --local user.name "${{ steps.app-token.outputs.app-slug }}[bot]"
 
-      - name: Bump versions without dev-tag and with git push
-        if: github.event.inputs.increment == 'true' && github.event.inputs.tag != 'dev'
-        run: 'HUSKY=0 npx lerna version ${{github.event.inputs.version}} --preid=${{github.event.inputs.label}} --no-private --tag-version-prefix="" -m "chore: release %v" -y --force-publish'
+      - name: Resolve release
+        id: release
+        env:
+          RELEASE_INPUT: ${{ github.event.inputs.release }}
+        run: |
+          RELEASE="${RELEASE_INPUT%%:*}"
+          CURRENT=$(node -p "require('./package.json').version")
+          BUMP=""
+          PREID=""
+          TAG=""
+          NO_PUSH="false"
 
-      - name: Bump versions with dev-tag and without git push
-        if: github.event.inputs.increment == 'true' && github.event.inputs.tag == 'dev'
-        run: 'HUSKY=0 npx lerna version prerelease --preid=$GITHUB_SHA --no-private --tag-version-prefix="" -m "chore: release %v" -y --force-publish --no-push'
+          case "$RELEASE" in
+            beta-new-major) BUMP=premajor;   PREID=beta; TAG=beta ;;
+            beta-next)      BUMP=prerelease; PREID=beta; TAG=beta ;;
+            rc-next)        BUMP=prerelease; PREID=rc; TAG=next ;;
+            rc-new-minor)   BUMP=preminor;   PREID=rc; TAG=next ;;
+            rc-new-patch)   BUMP=prepatch;   PREID=rc; TAG=next ;;
+            stable-from-rc) BUMP=patch;      TAG=latest ;;
+            stable-patch)   BUMP=patch;      TAG=latest ;;
+            stable-minor)   BUMP=minor;      TAG=latest ;;
+            dev)            BUMP=prerelease; PREID="$GITHUB_SHA"; TAG=dev; NO_PUSH="true" ;;
+            republish-beta)   TAG=beta ;;
+            republish-next)   TAG=next ;;
+            republish-latest) TAG=latest ;;
+            *) echo "::error::Unknown release option '$RELEASE'"; exit 1 ;;
+          esac
 
-      - name: Build
+          case "$RELEASE" in
+            beta-new-major)
+              [[ "$CURRENT" != *-* ]] || { echo "::error::beta-new-major would start a new major from the pre-release $CURRENT. Use beta-next."; exit 1; }
+              ;;
+            beta-next)
+              [[ "$CURRENT" == *-beta.* ]] || { echo "::error::beta-next requires a current beta version, but the repository is at $CURRENT. Use beta-new-major to start a new beta line."; exit 1; }
+              ;;
+            rc-next)
+              [[ "$CURRENT" == *-rc.* ]] || { echo "::error::rc-next requires a current RC version, but the repository is at $CURRENT. Use rc-new-minor or rc-new-patch to start a new RC line."; exit 1; }
+              ;;
+            stable-from-rc)
+              [[ "$CURRENT" == *-* ]] || { echo "::error::stable-from-rc requires a current pre-release version, but the repository is at $CURRENT. Use stable-patch or stable-minor."; exit 1; }
+              ;;
+            stable-patch|stable-minor)
+              [[ "$CURRENT" != *-* ]] || { echo "::error::$RELEASE would only finalize the current pre-release $CURRENT. Use stable-from-rc."; exit 1; }
+              ;;
+          esac
+
+          if [ "$TAG" = "latest" ] && [ -z "$BUMP" ] && [[ "$CURRENT" == *-* ]]; then
+            echo "::error::Refusing to publish the pre-release $CURRENT with tag latest."
+            exit 1
+          fi
+
+          {
+            echo "bump=$BUMP"
+            echo "preid=$PREID"
+            echo "tag=$TAG"
+            echo "no-push=$NO_PUSH"
+            echo "current=$CURRENT"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Bump versions
+        if: steps.release.outputs.bump != ''
+        env:
+          BUMP: ${{ steps.release.outputs.bump }}
+          PREID: ${{ steps.release.outputs.preid }}
+          NO_PUSH: ${{ steps.release.outputs.no-push == 'true' || github.event.inputs.dry-run == 'true' }}
+        run: |
+          ARGS=("$BUMP")
+          [ -n "$PREID" ] && ARGS+=("--preid=$PREID")
+          [ "$NO_PUSH" = "true" ] && ARGS+=("--no-push")
+          HUSKY=0 node scripts/version.mjs "${ARGS[@]}"
+
+      - name: Validate resolved version
+        id: version
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG" = "latest" ] && [[ "$VERSION" == *-* ]]; then
+            echo "::error::Refusing to publish the pre-release $VERSION with tag latest."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        env:
+          RELEASE: ${{ github.event.inputs.release }}
+          CURRENT: ${{ steps.release.outputs.current }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.release.outputs.tag }}
+          DRY_RUN: ${{ github.event.inputs.dry-run }}
+        run: |
+          {
+            echo "### Publish"
+            echo "- **Release:** ${RELEASE%%:*}"
+            echo "- **Version:** \`$CURRENT\` → \`$VERSION\`"
+            echo "- **npm tag:** \`${{ env.prefix }}$TAG\`"
+            echo "- **Dry run:** $DRY_RUN"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build all packages
         run: pnpm -r build
 
-      - name: Build and publish components
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/components
+      - name: Publish all packages
         env:
           NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
           NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter angular v19
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/angular/v19
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter angular v20
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/angular/v20
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter angular v21
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/angular/v21
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter react
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/react
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter react-v19
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/react-v19
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter react-standalone
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/react-standalone
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter solid
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/solid
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter svelte
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/svelte
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter vue
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/vue
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter preact
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/preact
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter hydrate
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/hydrate
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish adapter react hook form
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/adapters/react-hook-form-adapter
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish tools kolibri-cli
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/tools/kolibri-cli
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish tools mcp
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/tools/mcp
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish theme default
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/themes/default
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish theme ecl
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/themes/ecl
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish theme kern
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/themes/kern
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish theme bwst
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/themes/bwst
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish themes
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/themes
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish sample react
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/samples/react
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-      - name: Build and publish tools visual-tests
-        run: pnpm publish --access public --provenance --no-git-checks --tag ${{env.prefix}}${{github.event.inputs.tag}} || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/tools/visual-tests
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          registry-url: https://npm.pkg.github.com
-
-      - name: Publish sample react
-        run: npm publish --access restricted || echo "⚠️ Publish skipped – package already exists"
-        working-directory: packages/samples/react
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Manage version tags for Netlify deployments
-      - name: Update version tag for stable deployments
-        if: github.event.inputs.tag == 'latest'
+          TAG: ${{ steps.release.outputs.tag }}
+          DRY_RUN: ${{ github.event.inputs.dry-run }}
         run: |
-          VERSION_TAG="${{env.prefix}}${{github.event.inputs.tag}}"
+          EXTRA=()
+          [ "$DRY_RUN" = "true" ] && EXTRA+=("--dry-run")
+
+          while read -r DIR; do
+            [ -z "$DIR" ] && continue
+            echo "Publishing package from ${DIR}"
+            # stdin is the package list: lifecycle scripts (e.g. npm-run-all2 in a prepare script)
+            # would otherwise consume the remaining lines and end the loop early.
+            (
+              cd "$DIR"
+              bash "${GITHUB_WORKSPACE}/scripts/safe-publish.sh" --access public --provenance --no-git-checks --tag "${{env.prefix}}${TAG}" "${EXTRA[@]}" < /dev/null
+            )
+          done <<< "$PACKAGE_DIRS"
+
+      - name: Verify all packages published to npmjs
+        if: github.event.inputs.dry-run != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{secrets.NPMJS_GRANULAR_TOKEN}}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "Verifying version: $VERSION"
+
+          PENDING=()
+          while read -r DIR; do
+            [ -z "$DIR" ] && continue
+            PENDING+=("$(node -p "require('./${DIR}/package.json').name")")
+          done <<< "$PACKAGE_DIRS"
+          COUNT=${#PENDING[@]}
+
+          # The registry needs a few minutes until a freshly published version is visible everywhere.
+          # Only the packages not yet found are checked again; --prefer-online bypasses npm's local
+          # packument cache, which would otherwise keep answering with the stale state.
+          MAX_ATTEMPTS=20
+          DELAY=30
+          for ((ATTEMPT = 1; ATTEMPT <= MAX_ATTEMPTS; ATTEMPT++)); do
+            echo "Attempt ${ATTEMPT}/${MAX_ATTEMPTS}: checking ${#PENDING[@]} package(s)"
+            STILL_PENDING=()
+            for PKG in "${PENDING[@]}"; do
+              PUBLISHED=$(npm view "${PKG}@${VERSION}" version --prefer-online --registry https://registry.npmjs.org 2>/dev/null || true)
+              if [ "$PUBLISHED" = "$VERSION" ]; then
+                echo "✅ ${PKG}@${VERSION}"
+              else
+                echo "⏳ ${PKG}@${VERSION} – not visible yet (got: '$PUBLISHED')"
+                STILL_PENDING+=("$PKG")
+              fi
+            done
+            PENDING=("${STILL_PENDING[@]}")
+            [ ${#PENDING[@]} -eq 0 ] && break
+            [ "$ATTEMPT" -lt "$MAX_ATTEMPTS" ] && sleep "$DELAY"
+          done
+
+          if [ ${#PENDING[@]} -ne 0 ]; then
+            echo ""
+            echo "❌ The following packages are NOT visible on npm after $((MAX_ATTEMPTS * DELAY / 60)) minutes:"
+            printf '  - %s\n' "${PENDING[@]}"
+            exit 1
+          fi
+
+          echo "✅ All ${COUNT} packages verified on npmjs registry."
+
+      - name: Update version tag for stable deployments
+        if: steps.release.outputs.tag == 'latest' && github.event.inputs.dry-run != 'true'
+        run: |
+          VERSION_TAG="${{env.prefix}}latest"
           echo "Updating version tag: $VERSION_TAG"
           git tag -d "$VERSION_TAG" 2>/dev/null || true
           git push origin ":refs/tags/$VERSION_TAG" 2>/dev/null || true

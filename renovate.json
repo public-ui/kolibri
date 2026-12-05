@@ -1,0 +1,168 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", "security:openssf-scorecard"],
+	"dependencyDashboard": true,
+	"dependencyDashboardTitle": "🤖 Renovate Dependency Dashboard",
+	"semanticCommits": "enabled",
+	"semanticCommitType": "chore",
+	"semanticCommitScope": "deps",
+	"timezone": "Europe/Berlin",
+	"schedule": ["after 6pm", "before 6am"],
+	"labels": ["dependencies", "renovate", "release:engineering"],
+	"rebaseWhen": "conflicted",
+	"prConcurrentLimit": 5,
+	"prHourlyLimit": 5,
+	"postUpdateOptions": ["pnpmDedupe"],
+	"platformAutomerge": true,
+	"automergeStrategy": "merge",
+	"configMigration": true,
+	"dependencyDashboardOSVVulnerabilitySummary": "all",
+	"baseBranchPatterns": ["develop", "release/4"],
+	"lockFileMaintenance": {
+		"enabled": true
+	},
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"labels": ["dependencies", "renovate", "release:engineering", "security"],
+		"schedule": ["at any time"]
+	},
+	"osvVulnerabilityAlerts": true,
+	"packageRules": [
+		{
+			"description": "Automerge all non-major updates (patch/minor/digest/pin/lockfile) once the pipelines are green — majors keep manual dashboard approval. Later rules below override this where an update is known-risky.",
+			"matchUpdateTypes": ["patch", "minor", "digest", "pin", "lockFileMaintenance"],
+			"automerge": true
+		},
+		{
+			"description": "Maintenance branches (release/1–release/3): disable all regular npm and GitHub Actions updates (patch, minor, major, digest, pin, lockFileMaintenance). Only vulnerability alerts remain active.",
+			"matchBaseBranches": ["release/3", "release/2", "release/1"],
+			"matchManagers": ["npm", "github-actions"],
+			"matchUpdateTypes": ["patch", "minor", "major", "digest", "pin", "lockFileMaintenance"],
+			"enabled": false
+		},
+		{
+			"description": "Maintenance branches: re-enable vulnerability-alert updates on release/1–release/3 so security fixes still get PRs and automerge (non-major via the global rule, major via dashboard approval).",
+			"matchBaseBranches": ["release/3", "release/2", "release/1"],
+			"vulnerabilityAlert": true,
+			"enabled": true
+		},
+		{
+			"description": "Major updates require manual approval via the dependency dashboard — KoliBri pins its major lines deliberately (Angular v20/v21, React 18/19, Stencil 4, ESLint 9, …).",
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Group GitHub Actions updates and automerge them.",
+			"matchManagers": ["github-actions"],
+			"groupName": "github-actions",
+			"addLabels": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+			"automerge": true
+		},
+		{
+			"description": "Group all @types/* packages and automerge low-risk type-definition bumps.",
+			"matchPackageNames": ["@types/*"],
+			"groupName": "type definitions",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Angular toolchain: never bump across majors within the same adapter folder (v20/v21 are intentionally pinned).",
+			"matchPackageNames": ["@angular/*", "@angular-devkit/*", "ng-packagr", "zone.js"],
+			"matchUpdateTypes": ["major"],
+			"enabled": false
+		},
+		{
+			"description": "Angular toolchain: group within-major updates per adapter folder and automerge safe patch/minor bumps.",
+			"matchFileNames": ["packages/adapters/angular/v*/**"],
+			"matchPackageNames": ["@angular/*", "@angular-devkit/*", "ng-packagr", "zone.js"],
+			"groupName": "Angular toolchain ({{baseBranch}})",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "React toolchain: never bump across majors (react/react-v19/react-standalone/precept adapters pin their React major).",
+			"matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+			"matchUpdateTypes": ["major"],
+			"enabled": false
+		},
+		{
+			"description": "React toolchain: group within-major updates across all React adapters.",
+			"matchFileNames": ["packages/adapters/react*/**"],
+			"matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+			"groupName": "React toolchain",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Stencil: require manual approval for ALL updates (@stencil/core carries a local pnpm patch, and every release changes runtime behavior that the E2E and visual tests have to confirm).",
+			"matchPackageNames": ["@stencil/*", "@stencil-community/*"],
+			"groupName": "Stencil",
+			"automerge": false,
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "@kern-ux/* (theming) is upgraded by hand together with theming work — surface on dashboard but do not open PRs automatically.",
+			"matchPackageNames": ["@kern-ux/*"],
+			"groupName": "kern-ux",
+			"automerge": false,
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "typescript-eslint: group minor/major bumps (must stay in sync with ESLint config).",
+			"matchPackageNames": ["@typescript-eslint/*", "typescript-eslint"],
+			"groupName": "typescript-eslint",
+			"matchUpdateTypes": ["minor", "major", "patch"],
+			"automerge": false
+		},
+		{
+			"description": "ESLint: group all ESLint-related packages and automerge minor/patch updates once pipelines are green — majors keep manual dashboard approval (mid-migration 9 → 10).",
+			"matchPackageNames": ["eslint", "@eslint/*", "eslint-plugin-*", "eslint-config-*"],
+			"groupName": "ESLint",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Jest: group all Jest packages and automerge safe patch updates (majors are breaking).",
+			"matchPackageNames": ["jest", "jest-*", "@types/jest", "babel-jest", "ts-jest"],
+			"groupName": "Jest",
+			"matchUpdateTypes": ["patch"],
+			"automerge": true
+		},
+		{
+			"description": "TypeScript: coordinate minor/major bumps manually (moves in lock-step with framework toolchains).",
+			"matchPackageNames": ["typescript"],
+			"groupName": "TypeScript",
+			"matchUpdateTypes": ["minor", "major", "patch"],
+			"automerge": false
+		},
+		{
+			"description": "Stylelint: group the Stylelint toolchain into a single PR.",
+			"matchPackageNames": ["stylelint", "stylelint-*"],
+			"groupName": "Stylelint",
+			"matchUpdateTypes": ["major", "minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Playwright: group Playwright packages into a single PR.",
+			"matchPackageNames": ["@playwright/test", "playwright", "playwright-*"],
+			"groupName": "Playwright",
+			"matchUpdateTypes": ["major", "minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Node.js tooling: group Vite/Rollup/ESBuild updates and automerge safe patches.",
+			"matchPackageNames": ["vite", "rollup", "esbuild", "@rollup/*", "@vitejs/*"],
+			"groupName": "Node.js build tooling",
+			"matchUpdateTypes": ["patch"],
+			"automerge": true
+		},
+		{
+			"description": "Testing utilities: group testing library updates (Jest DOM, Testing Library, etc.) and automerge patches.",
+			"matchPackageNames": ["@testing-library/*", "jest-environment-*", "@jest/*"],
+			"groupName": "Testing utilities",
+			"matchUpdateTypes": ["patch"],
+			"automerge": true
+		}
+	]
+}

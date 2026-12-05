@@ -1,6 +1,4 @@
-import type { Generic } from 'adopted-style-sheets';
 import type { KoliBriTableHeaderCell, Stringified } from '../types';
-import { emptyStringByArrayHandler, objectObjectHandler, parseJson, watchValidator } from '../utils';
 
 /* types */
 export type TableHeaderCells = {
@@ -15,31 +13,4 @@ export type TableHeaderCellsPropType = Stringified<TableHeaderCells>;
  */
 export type PropTableHeaderCells = {
 	headerCells: TableHeaderCellsPropType;
-};
-
-/* validator */
-export const validateTableHeaderCells = (component: Generic.Element.Component, value?: TableHeaderCellsPropType): void => {
-	emptyStringByArrayHandler(value, () => {
-		objectObjectHandler(value, () => {
-			try {
-				value = parseJson<TableHeaderCells>(value);
-			} catch (e) {
-				void e;
-			}
-			watchValidator(
-				component,
-				'_headerCells',
-				(value): boolean =>
-					typeof value === 'object' &&
-					value !== null &&
-					(value.horizontal === undefined ||
-						(Array.isArray(value.horizontal) && value.horizontal.find((headerRow) => !Array.isArray(headerRow)) === undefined)) &&
-					(value.vertical === undefined || (Array.isArray(value.vertical) && value.vertical.find((headerCol) => !Array.isArray(headerCol)) === undefined)) &&
-					[...(value.horizontal ?? []), ...(value.vertical ?? [])].flat().every((cell) => cell.width === undefined || typeof cell.width === 'number') &&
-					true,
-				new Set(['TableHeaderCellsPropType']),
-				value,
-			);
-		});
-	});
 };

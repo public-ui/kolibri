@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/theme-kern",
-	"version": "4.1.3",
+	"version": "4.7.0-rc.3",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -50,8 +50,8 @@
 		"lint:eslint": "eslint src",
 		"lint:stylelint": "stylelint \"src/**/*.{css,scss}\"",
 		"lint:tsc": "tsc --noemit",
-		"prepare": "cpy \"node_modules/@public-ui/components/assets/**/*\" assets --dot",
-		"start": "npm-run-all2 --parallel dev serve",
+		"prepare": "kolibri-copy-assets --dest assets @public-ui/components",
+		"preview": "npm-run-all2 --parallel dev serve",
 		"serve": "sh serve.sh KERN_V2",
 		"test": "cross-env THEME_MODULE=dist THEME_EXPORT=KERN_V2 THEME_CSS=$(pwd)/inject-assets.css kolibri-visual-test",
 		"test:update:e2e": "cross-env THEME_MODULE=dist THEME_EXPORT=KERN_V2 THEME_CSS=$(pwd)/inject-assets.css kolibri-visual-test --update-snapshots=changed theme-snapshots.spec.js",
@@ -59,42 +59,45 @@
 		"pretest:update:e2e": "pnpm build"
 	},
 	"devDependencies": {
-		"@eslint/eslintrc": "3.3.5",
-		"@eslint/js": "9.39.4",
 		"@kern-ux/native": "2.3.0",
 		"@public-ui/components": "workspace:*",
+		"@public-ui/eslint-config": "workspace:*",
 		"@public-ui/stylelint-rules": "workspace:*",
 		"@public-ui/visual-tests": "workspace:*",
-		"@rollup/plugin-commonjs": "29.0.2",
+		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-typescript": "12.3.0",
-		"@typescript-eslint/eslint-plugin": "8.58.1",
-		"@typescript-eslint/parser": "8.58.1",
-		"autoprefixer": "10.4.27",
-		"cpy-cli": "6.0.0",
+		"autoprefixer": "10.6.1",
 		"cross-env": "10.1.0",
-		"eslint": "9.39.4",
+		"eslint": "9.39.5",
 		"nodemon": "3.1.14",
-		"npm-run-all2": "8.0.4",
-		"postcss": "8.5.9",
-		"prettier": "3.8.1",
+		"npm-run-all2": "9.0.4",
+		"postcss": "8.5.31",
+		"prettier": "3.9.10",
 		"prettier-plugin-organize-imports": "4.3.0",
-		"rollup": "4.60.1",
+		"rollup": "4.64.10",
 		"rollup-plugin-postcss": "4.0.2",
-		"sass-embedded": "1.99.0",
-		"stylelint": "17.6.0",
+		"sass-embedded": "1.105.2",
+		"stylelint": "17.16.0",
 		"typescript": "5.9.3",
 		"unbuild": "3.6.1"
 	},
 	"peerDependencies": {
+		"@fontsource/fira-sans": "5.3.0",
 		"@public-ui/components": "workspace:*"
+	},
+	"peerDependenciesMeta": {
+		"@fontsource/fira-sans": {
+			"optional": true
+		}
 	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.mjs",
 			"require": "./dist/index.cjs"
-		}
+		},
+		"./assets/*": "./assets/*"
 	},
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.mjs",

@@ -3,14 +3,10 @@
 
 @mixin kol-input-theme {
 	.kol-input-container {
-		$root: &;
-
 		background-color: var(--color-light);
 		border-color: var(--color-subtle);
 		border-style: solid;
 		border-radius: var(--border-radius);
-		//space for focus outline
-		margin-top: to-rem(2);
 		padding: 0 to-rem(8);
 		border-width: 1px;
 		column-gap: to-rem(6);
@@ -49,15 +45,13 @@
 			border-width: 1px;
 			border-bottom: 2px solid var(--color-subtle);
 
-			#{$root}__container {
+			.kol-input-container__container {
 				padding-top: 1px;
 			}
 		}
 
 		&__smart-button {
-			position: relative;
-			z-index: 2;
-			.kol-button:focus {
+			.kol-button__interactive-element:focus {
 				@include focus-outline;
 			}
 		}

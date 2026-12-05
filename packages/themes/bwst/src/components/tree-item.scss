@@ -1,10 +1,7 @@
 @use '../mixins/to-rem' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
 	.kol-tree-item {
-		$root: &;
 		--tree-item-indentation: #{to-rem(20)};
 
 		&__link {
@@ -23,6 +20,12 @@
 
 				.kol-link {
 					color: var(--color-light);
+					outline-offset: 0;
+				}
+
+				/* The focus outline sits on the anchor inside the skeleton wrapper — offset 0 makes
+				   it cover the row border exactly like the former anchor-as-root did. */
+				.kol-link__interactive-element {
 					outline-offset: 0;
 				}
 			}

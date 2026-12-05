@@ -1,0 +1,156 @@
+@use '../functions/to-rem' as *;
+@use './focus-outline' as *;
+
+@mixin button($block-classname) {
+	.#{$block-classname} {
+		--a11y-min-size: #{to-rem(36)};
+		--button-main-color: var(--color-blue-100);
+		--button-hover-color: var(--color-blue-100-06);
+		--text-background-color: transparent;
+		--text-border-color: var(--button-main-color);
+		--text-border-width: var(--border-width-none);
+		--text-color: var(--button-main-color);
+
+		font-family: var(--font-family);
+
+		/* The skeleton DOM moves the focusable element into the wrapper. Suppress the UA focus
+		   ring on the real control; the theme ring is drawn on `__text` via the `:focus-within` rule
+		   further down. */
+		&:focus-within,
+		&__interactive-element:focus {
+			outline: none;
+		}
+
+		// danger is not part of desy, but for backwards compatibility added
+		&--destructive,
+		&--danger {
+			--button-main-color: var(--color-red-100);
+			--button-hover-color: var(--color-red-100-06);
+		}
+
+		&--primary {
+			@include primaryButton;
+		}
+
+		&--secondary {
+			@include secondaryButton;
+		}
+
+		&--tertiary {
+			@include tertiaryButton;
+		}
+
+		&:has(:disabled) {
+			opacity: 1;
+			--button-main-color: var(--color-black-60);
+		}
+
+		&:not(:has(:disabled), .#{$block-classname}--disabled):hover,
+		&:focus-within {
+			.#{$block-classname}__text::before {
+				background-color: var(--button-hover-color);
+			}
+		}
+
+		&__text {
+			color: var(--text-color);
+			background-color: var(--text-background-color);
+			border-color: var(--text-border-color);
+			border-style: solid;
+			border-radius: var(--radius-m);
+			position: relative;
+			min-height: to-rem(36);
+			border-width: var(--text-border-width, var(--border-width-m));
+
+			font-weight: 700;
+			transition: all 80ms cubic-bezier(0.65, 0, 0.35, 1);
+
+			&::before {
+				position: absolute;
+				inset: 0;
+
+				content: '';
+			}
+
+			&.kol-span--hide-label {
+				width: auto;
+				padding: to-rem(4) to-rem(4);
+			}
+
+			&:not(.kol-span--hide-label) {
+				min-width: to-rem(120);
+				padding: to-rem(4) to-rem(16); // vertical padding results in specified container height of 36px
+			}
+		}
+
+		&--hide-label &__text {
+			.kol-span__label {
+				display: none;
+			}
+		}
+
+		&:focus-within &__text {
+			@include focus-outline;
+			position: relative; // make sure focus outline is visible and not covered by adjacent element
+		}
+
+		.kol-span__container {
+			position: relative;
+			gap: to-rem(8);
+		}
+
+		.kol-icon {
+			font-size: to-rem(24);
+		}
+
+		.badge-text-hint {
+			color: var(--color-dark-blue-100);
+			background-color: var(--color-dark-blue-100-09);
+			border-radius: var(--radius-m);
+			padding: 0 0.3em;
+		}
+
+		&--inline,
+		&--inline .kol-span {
+			min-width: 0;
+			min-height: 0;
+
+			&.kol-span--hide-label {
+				padding: 0;
+			}
+
+			.kol-icon {
+				font-size: inherit;
+			}
+		}
+	}
+
+	.kol-close-button .#{$block-classname} {
+		@include tertiaryButton;
+	}
+}
+
+@mixin primaryButton() {
+	--text-background-color: var(--button-main-color);
+	--text-border-color: var(--button-main-color);
+	--text-border-width: var(--border-width-m);
+	--text-color: var(--color-white-100);
+	--button-hover-color: var(--color-black-100-12);
+
+	&:active .kol-span::before {
+		background-color: var(--color-black-100-24);
+	}
+}
+
+@mixin secondaryButton() {
+	--text-background-color: var(--color-white-100);
+	--text-border-color: var(--button-main-color);
+	--text-border-width: var(--border-width-m);
+	--text-color: var(--button-main-color);
+}
+
+@mixin tertiaryButton() {
+	--text-background-color: transparent;
+	--text-border-width: var(--border-width-none);
+	--text-color: var(--button-main-color);
+}

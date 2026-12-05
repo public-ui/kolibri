@@ -13,7 +13,6 @@ import dialogCss from './components/dialog.scss';
 import drawerCss from './components/drawer.scss';
 import formCss from './components/form.scss';
 import headingCss from './components/heading.scss';
-import iconCss from './components/icon.scss';
 import inputCheckboxCss from './components/input-checkbox.scss';
 import inputColorCss from './components/input-color.scss';
 import inputDateCss from './components/input-date.scss';
@@ -26,6 +25,7 @@ import inputRangeCss from './components/input-range.scss';
 import inputTextCss from './components/input-text.scss';
 import linkButtonCss from './components/link-button.scss';
 import linkCss from './components/link.scss';
+import meterCss from './components/meter.scss';
 import navCss from './components/nav.scss';
 import paginationCss from './components/pagination.scss';
 import popoverButtonCss from './components/popover-button.scss';
@@ -43,52 +43,65 @@ import toastContainerCss from './components/toast-container.scss';
 import toolbarCss from './components/toolbar.scss';
 import treeItemCss from './components/tree-item.scss';
 import treeCss from './components/tree.scss';
+import versionCss from './components/version.scss';
 import globalCss from './global.scss';
 
-export const DEFAULT = KoliBri.createTheme('default', {
-	GLOBAL: globalCss,
-	'KOL-ABBR': abbrCss,
-	'KOL-ACCORDION': accordionCss,
-	'KOL-ALERT': alertCss,
-	'KOL-BADGE': badgeCss,
-	'KOL-BREADCRUMB': breadcrumbCss,
-	'KOL-BUTTON': buttonCss,
-	'KOL-BUTTON-LINK': buttonLinkCss,
-	'KOL-CARD': cardCss,
-	'KOL-COMBOBOX': comboboxCss,
-	'KOL-DETAILS': detailsCss,
-	'KOL-DIALOG': dialogCss,
-	'KOL-DRAWER': drawerCss,
-	'KOL-FORM': formCss,
-	'KOL-HEADING': headingCss,
-	'KOL-ICON': iconCss,
-	'KOL-INPUT-CHECKBOX': inputCheckboxCss,
-	'KOL-INPUT-COLOR': inputColorCss,
-	'KOL-INPUT-DATE': inputDateCss,
-	'KOL-INPUT-EMAIL': inputEmailCss,
-	'KOL-INPUT-FILE': inputFileCss,
-	'KOL-INPUT-NUMBER': inputNumberCss,
-	'KOL-INPUT-PASSWORD': inputPasswordCss,
-	'KOL-INPUT-RADIO': inputRadioCss,
-	'KOL-INPUT-RANGE': inputRangeCss,
-	'KOL-INPUT-TEXT': inputTextCss,
-	'KOL-LINK': linkCss,
-	'KOL-LINK-BUTTON': linkButtonCss,
-	'KOL-NAV': navCss,
-	'KOL-PAGINATION': paginationCss,
-	'KOL-POPOVER-BUTTON': popoverButtonCss,
-	'KOL-PROGRESS': progressCss,
-	'KOL-QUOTE': quoteCss,
-	'KOL-SELECT': selectCss,
-	'KOL-SINGLE-SELECT': singleSelect,
-	'KOL-SKIP-NAV': skipNavCss,
-	'KOL-SPLIT-BUTTON': splitButtonCss,
-	'KOL-TABLE-STATEFUL': tableStatefulCss,
-	'KOL-TABLE-STATELESS': tableStatelessCss,
-	'KOL-TABS': tabsCss,
-	'KOL-TEXTAREA': textareaCss,
-	'KOL-TOAST-CONTAINER': toastContainerCss,
-	'KOL-TOOLBAR': toolbarCss,
-	'KOL-TREE': treeCss,
-	'KOL-TREE-ITEM': treeItemCss,
-});
+export const DEFAULT = KoliBri.createTheme(
+	'default',
+	{
+		GLOBAL: globalCss,
+		'KOL-ABBR': abbrCss,
+		'KOL-ACCORDION': accordionCss,
+		'KOL-ALERT': alertCss,
+		'KOL-BADGE': badgeCss,
+		'KOL-BREADCRUMB': breadcrumbCss,
+		'KOL-BUTTON': buttonCss,
+		'KOL-BUTTON-LINK': buttonLinkCss,
+		'KOL-CARD': cardCss,
+		'KOL-COMBOBOX': comboboxCss,
+		'KOL-DETAILS': detailsCss,
+		'KOL-DIALOG': dialogCss,
+		'KOL-DRAWER': drawerCss,
+		'KOL-FORM': formCss,
+		'KOL-HEADING': headingCss,
+		'KOL-INPUT-CHECKBOX': inputCheckboxCss,
+		'KOL-INPUT-COLOR': inputColorCss,
+		'KOL-INPUT-DATE': inputDateCss,
+		'KOL-INPUT-EMAIL': inputEmailCss,
+		'KOL-INPUT-FILE': inputFileCss,
+		'KOL-INPUT-NUMBER': inputNumberCss,
+		'KOL-INPUT-PASSWORD': inputPasswordCss,
+		'KOL-INPUT-RADIO': inputRadioCss,
+		'KOL-INPUT-RANGE': inputRangeCss,
+		'KOL-INPUT-TEXT': inputTextCss,
+		'KOL-LINK': linkCss,
+		'KOL-LINK-BUTTON': linkButtonCss,
+		'KOL-METER': meterCss,
+		'KOL-MODAL': dialogCss,
+		'KOL-NAV': navCss,
+		'KOL-PAGINATION': paginationCss,
+		'KOL-POPOVER-BUTTON': popoverButtonCss,
+		'KOL-PROGRESS': progressCss,
+		'KOL-QUOTE': quoteCss,
+		'KOL-SELECT': selectCss,
+		'KOL-SINGLE-SELECT': singleSelect,
+		'KOL-SKIP-NAV': skipNavCss,
+		'KOL-SPLIT-BUTTON': splitButtonCss,
+		'KOL-TABLE-STATEFUL': tableStatefulCss,
+		'KOL-TABLE-STATELESS': tableStatelessCss,
+		'KOL-TABS': tabsCss,
+		'KOL-TEXTAREA': textareaCss,
+		'KOL-TOAST-CONTAINER': toastContainerCss,
+		'KOL-TOOLBAR': toolbarCss,
+		'KOL-TREE': treeCss,
+		'KOL-TREE-ITEM': treeItemCss,
+		'KOL-VERSION': versionCss,
+	},
+	{
+		breadcrumbCurrentPage: 'show',
+		buttonVariantDefault: 'normal',
+		inputNumberButtons: 'show',
+	},
+);
+
+export * from './variants';

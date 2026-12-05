@@ -6,5 +6,27 @@
 	.kol-button {
 		--color-mute-variant: var(--kern-color-feedback-info-background);
 		--color-text: var(--kern-color-layout-text-default);
+
+		padding: 0;
+
+		&__interactive-element {
+			line-height: inherit;
+		}
+
+		&:not(&--stretched):focus-within {
+			box-shadow:
+				var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 2px var(--kern-color-action-on-default),
+				var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 4px var(--kern-color-action-focus-border-inside),
+				var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 6px var(--kern-color-action-focus-border-outside);
+			outline-color: transparent;
+			border-radius: var(--kern-metric-border-radius-small, 0.125rem);
+			position: relative;
+			// box shadow above content
+			z-index: 1;
+		}
+
+		.kol-button__interactive-element:focus {
+			outline: none;
+		}
 	}
 }

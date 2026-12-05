@@ -3,6 +3,7 @@
 @use './global/icons' as *;
 @use './kern/tokens/index';
 @use './mixins/badge-text-hint.mixin' as *;
+@use './mixins/focus-outline.mixin' as *;
 
 @layer kol-theme-global {
 	/* Properties */
@@ -45,5 +46,23 @@
 	// Quote
 	blockquote {
 		margin: var(--kern-metric-space-small) var(--kern-metric-space-large);
+	}
+
+	/* A disabled `fieldset` only groups its controls, which are dimmed themselves. */
+	.disabled label,
+	.disabled:focus-within label,
+	[aria-disabled='true'],
+	[aria-disabled='true']:focus,
+	[disabled]:where(:not(fieldset)),
+	[disabled]:where(:not(fieldset)):focus {
+		opacity: var(--action-state-opacity-disabled, 0.4);
+	}
+
+	/*
+	 * The abbreviation with its tooltip is a plain tab stop: it draws the same ring as the
+	 * interactive elements of this theme.
+	 */
+	.kol-abbr:focus {
+		@include focus-outline;
 	}
 }

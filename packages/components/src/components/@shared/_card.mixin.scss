@@ -32,7 +32,23 @@
 		}
 
 		&__close-button {
+			position: relative;
+			/* Lifts the closer above the stretched link area of `&__link::after`. */
+			z-index: 1;
+
 			grid-area: close;
+		}
+
+		&:has(&__link) {
+			position: relative;
+		}
+
+		&__link::after {
+			position: absolute;
+			inset: 0;
+
+			content: '';
+			cursor: pointer;
 		}
 	}
 }

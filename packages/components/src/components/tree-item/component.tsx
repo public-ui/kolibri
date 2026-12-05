@@ -1,134 +1,168 @@
-import { Component, Element, h, Host, type JSX, Method, Prop, State, Watch } from '@stencil/core';
+import type { JSX } from '@stencil/core';
+import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { KolLinkWcTag, KolTreeTag } from '../../core/component-names';
-import { IconFC } from '../../internal/functional-components/icon/component';
-import type { ActivePropType, HrefPropType, LabelPropType, OpenPropType, TreeItemAPI, TreeItemStates } from '../../schema';
-import { validateActive, validateHref, validateLabel, validateOpen } from '../../schema';
-import clsx from '../../utils/clsx';
-import { nonce } from '../../utils/dev.utils';
+import { KolTreeTag } from '../../core/component-names';
+import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
+import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
+import type { TreeItemApi } from '../../internal/functional-components/tree-item/api';
+import { treeItemPropsConfig } from '../../internal/functional-components/tree-item/api';
+import { TreeItemFC } from '../../internal/functional-components/tree-item/component';
+import { invalidateOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
+import { activeProp, ariaCurrentValueProp, hrefProp, labelLangSegmentsProp, openProp } from '../../internal/props';
+import type { HrefPropType, KolFocusOptions, LabelLangSegmentsPropType, OpenPropType } from '../../schema';
+import { createUniqueId } from '../../utils/dev.utils';
+import { createCtaRef, directFocus } from '../../utils/element-interaction';
+import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
 /**
- * @internal
+ * @slot - Further Children as TreeItem Components
  */
 @Component({
-	tag: `kol-tree-item-wc`,
-	shadow: false,
+	tag: 'kol-tree-item', // keep in sync with `const TREE_ITEM_TAG_NAME`
+	styleUrls: {
+		default: './style.scss',
+	},
+	shadow: true,
 })
-export class KolTreeItemWc implements TreeItemAPI {
-	@Element() private readonly host?: HTMLKolTreeItemWcElement;
+export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebComponentInterface<TreeItemApi> {
+	@Element()
+	protected readonly host?: HTMLKolTreeItemElement;
 
-	private linkElement?: HTMLKolLinkWcElement;
-	private groupId = `tree-group-${nonce()}`;
+	@State()
+	public ariaCurrent: string = '';
 
-	@State() private level?: number;
+	@State()
+	public groupId: string = createUniqueId('tree-group');
 
-	public render(): JSX.Element {
-		const { _href, _active, _hasChildren, _open, _label } = this.state;
-		return (
-			<Host onSlotchange={this.handleSlotchange.bind(this)}>
-				<li
-					class="kol-tree-item"
-					style={{
-						'--level': `${this.level}`,
-					}}
-				>
-					<KolLinkWcTag
-						class={clsx('kol-tree-item__link', {
-							'kol-tree-item__link--first-level': this.level === 0,
-							'kol-tree-item__link--active': _active,
-						})}
-						_href={_href}
-						_label=""
-						_role="treeitem"
-						_tabIndex={_active ? 0 : -1}
-						_ariaExpanded={_hasChildren ? _open : undefined}
-						_ariaOwns={_hasChildren ? this.groupId : undefined}
-						ref={(element?: HTMLKolLinkWcElement) => (this.linkElement = element!)}
-					>
-						<span class="kol-tree-item__link-inner" slot="expert">
-							{_hasChildren ? (
-								// eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events
-								<span
-									class="kol-tree-item__toggle-button"
-									onClick={(event) => (_open ? void this.handleCollapseClick(event) : void this.handleExpandClick(event))}
-								>
-									<IconFC
-										class="kol-tree-item__toggle-button-icon"
-										icons={`kolicon kolicon-${_open ? 'chevron-down' : 'chevron-right'}`}
-										label={'' /* Label deliberately left empty */}
-									/>
-								</span>
-							) : (
-								<span class="kol-tree-item__toggle-button-placeholder"></span>
-							)}
-							<span class="kol-tree-item__text">{_label}</span>
-						</span>
-					</KolLinkWcTag>
-					<ul class="kol-tree-item__children" hidden={!_hasChildren || !_open} role="group" id={this.groupId}>
-						<slot />
-					</ul>
-				</li>
-			</Host>
-		);
-	}
+	@State()
+	public hasChildren: boolean = false;
 
-	@State() public state: TreeItemStates = {
-		_active: false,
-		_hasChildren: false,
-		_href: '',
-		_label: '',
-		_open: false,
-	};
+	@State()
+	public level: number = 0;
+
+	@State()
+	public open: boolean = false;
+
+	protected readonly anchorRef = createCtaRef<HTMLAnchorElement>();
+
+	private unsubscribeOnLocationChange?: UnsubscribeFunction;
+
+	protected readonly propsConfig: PropsConfigShape = treeItemPropsConfig;
 
 	/**
 	 * If set (to true) the tree item is the active one.
 	 */
-	@Prop() _active?: OpenPropType;
+	@Prop()
+	public _active?: OpenPropType = undefined;
 
-	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
-	 */
-	@Prop() _label!: LabelPropType;
-
-	/**
-	 * Opens/expands the element when truthy, closes/collapses when falsy.
-	 */
-	@Prop() _open?: OpenPropType;
+	@Watch('_active')
+	public watchActive(value?: OpenPropType): void {
+		this.applyProp(activeProp, value);
+	}
 
 	/**
 	 * Defines the target URI of the link.
 	 */
-	@Prop() _href!: HrefPropType;
+	@Prop()
+	public _href!: HrefPropType;
 
-	@Watch('_active') validateActive(value?: ActivePropType): void {
-		validateActive(this, value || false);
+	@Watch('_href')
+	public watchHref(value?: HrefPropType): void {
+		this.applyProp(hrefProp, value);
 	}
 
-	@Watch('_label') validateLabel(value?: LabelPropType): void {
-		validateLabel(this, value);
+	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
+	 */
+	@Prop()
+	public _label!: LabelLangSegmentsPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelLangSegmentsPropType): void {
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
-	@Watch('_open') validateOpen(value?: OpenPropType): void {
-		validateOpen(this, value);
+	/**
+	 * Opens/expands the element when truthy, closes/collapses when falsy.
+	 */
+	@Prop()
+	public _open?: OpenPropType = undefined;
+
+	@Watch('_open')
+	public watchOpen(value?: OpenPropType): void {
+		this.applyProp(openProp, value, (v) => {
+			this.open = v;
+			invalidateOpenItemsCache(this.getTree());
+		});
 	}
 
-	@Watch('_href') validateHref(value?: HrefPropType): void {
-		validateHref(this, value);
+	/**
+	 * Focuses the link element.
+	 */
+	@Method()
+	@directFocus('anchorRef')
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
+
+	/**
+	 * Expands the tree item.
+	 */
+	@Method()
+	public expand(): Promise<void> {
+		this.setOpen(true);
+		return Promise.resolve();
+	}
+
+	/**
+	 * Collapses the tree item.
+	 */
+	@Method()
+	public collapse(): Promise<void> {
+		this.setOpen(false);
+		return Promise.resolve();
+	}
+
+	/**
+	 * Returns whether the tree item is expanded.
+	 */
+	@Method()
+	public isOpen(): Promise<boolean> {
+		return Promise.resolve(this.open);
 	}
 
 	public componentWillLoad(): void {
-		this.validateActive(this._active);
-		this.validateLabel(this._label);
-		this.validateOpen(this._open);
-		this.validateHref(this._href);
+		this.watchActive(this._active);
+		this.watchHref(this._href);
+		this.watchLabel(this._label);
+		this.watchOpen(this._open);
 
 		this.checkForChildren();
 		this.determineTreeItemDepth();
+
+		// The link marks itself as the current page, as `kol-link` does.
+		this.unsubscribeOnLocationChange = onLocationChange((location) => {
+			const ariaCurrent = location === this.getRenderProp('href') ? ariaCurrentValueProp.getDefaultValue() : '';
+			if (this.ariaCurrent !== ariaCurrent) {
+				this.ariaCurrent = ariaCurrent;
+			}
+		});
 	}
 
-	private determineTreeItemDepth() {
+	public disconnectedCallback(): void {
+		if (this.unsubscribeOnLocationChange) {
+			this.unsubscribeOnLocationChange();
+			this.unsubscribeOnLocationChange = undefined;
+		}
+	}
+
+	private determineTreeItemDepth(): void {
 		let level = 0;
-		let traverseItem: HTMLElement | null = (this.host?.parentNode as unknown as ShadowRoot)?.host.parentNode as HTMLElement;
+		let traverseItem: HTMLElement | null = this.host?.parentElement ?? null;
 		while (traverseItem !== null && traverseItem.tagName.toLowerCase() !== KolTreeTag && traverseItem !== document.body) {
 			traverseItem = traverseItem.parentElement;
 			level += 1;
@@ -136,104 +170,73 @@ export class KolTreeItemWc implements TreeItemAPI {
 		this.level = level;
 	}
 
-	private handleSlotchange() {
-		this.checkForChildren();
+	/**
+	 * Nested tree items are the elements assigned to the default slot. Read from the host's
+	 * children rather than from the slot, because the slot is not rendered yet on the first check.
+	 */
+	private checkForChildren(): void {
+		this.hasChildren = Array.from(this.host?.children ?? []).some((element) => !element.slot);
 	}
 
-	private checkForChildren() {
-		this.state = {
-			...this.state,
-			_hasChildren: Boolean(this.host?.querySelector('slot')?.assignedElements?.().length),
-		};
-	}
-
-	private getTreeParent(): (HTMLKolTreeWcElement & { invalidateOpenItemsCache(): void }) | undefined {
-		// Traverse up through shadow boundaries manually
+	/** The `kol-tree` this item belongs to, looked up across shadow boundaries. */
+	private getTree(): Element | undefined {
 		let element: Element | null | undefined = this.host;
 		while (element) {
-			// Try closest in current DOM tree
-			const parent = element.closest(KolTreeTag);
-			if (parent) {
-				// Found kol-tree (shadow wrapper), now find kol-tree-wc in its shadow DOM
-				const treeWc = parent.shadowRoot?.querySelector('kol-tree-wc');
-				if (treeWc) {
-					return treeWc as HTMLKolTreeWcElement & { invalidateOpenItemsCache(): void };
-				}
-				return undefined;
+			const tree = element.closest(KolTreeTag);
+			if (tree) {
+				return tree;
 			}
-			// Cross shadow boundary: go to shadow host, then to its parent
 			const shadowHost: Element | undefined = (element.getRootNode() as ShadowRoot)?.host;
 			if (!shadowHost || shadowHost === document.body) {
 				break;
 			}
-			element = shadowHost.parentElement;
+			element = shadowHost;
 		}
 		return undefined;
 	}
 
-	/**
-	 * Focuses the link element.
-	 */
-	@Method() async focus() {
-		if (this.host && this.linkElement) {
-			return Promise.resolve(this.linkElement.focus());
+	private setOpen(open: boolean): void {
+		if (this.hasChildren) {
+			this.open = open;
+			invalidateOpenItemsCache(this.getTree());
 		}
 	}
 
-	private async handleExpandClick(event: MouseEvent) {
+	private readonly handleAnchorClick = (): void => {
+		if (this.host) {
+			dispatchDomEvent(this.host, KolEvent.click, this.getRenderProp('href'));
+		}
+	};
+
+	private readonly handleSlotchange = (): void => {
+		this.checkForChildren();
+	};
+
+	/* The chevron sits inside the anchor: prevent the navigation, keep the focus on the item. */
+	private readonly handleToggleClick = (event: MouseEvent): void => {
 		event.preventDefault();
-		if (this.host && this.linkElement) {
-			await this.linkElement.focus();
-		}
-		await this.expand();
-	}
+		const open = this.open;
+		void this.focus().then(() => this.setOpen(!open));
+	};
 
-	/**
-	 * Expands the tree item.
-	 */
-	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async expand() {
-		if (this.state._hasChildren) {
-			this.state = {
-				...this.state,
-				_open: true,
-			};
-			// Invalidate the tree's cache of open items
-			void this.getTreeParent()?.invalidateOpenItemsCache?.();
-		}
-	}
-
-	private async handleCollapseClick(event: MouseEvent) {
-		event.preventDefault();
-		if (this.host && this.linkElement) {
-			await this.linkElement.focus();
-		}
-		await this.collapse();
-	}
-
-	/**
-	 * Collapses the tree item.
-	 */
-	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async collapse() {
-		if (this.state._hasChildren) {
-			this.state = {
-				...this.state,
-				_open: false,
-			};
-			// Invalidate the tree's cache of open items
-			void this.getTreeParent()?.invalidateOpenItemsCache?.();
-		}
-	}
-
-	/**
-	 * Returns whether the tree item is expanded.
-	 */
-	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async isOpen() {
-		return this.state._open ?? false;
+	public render(): JSX.Element {
+		return (
+			<Host>
+				<TreeItemFC
+					active={this.getRenderProp('active')}
+					ariaCurrent={this.ariaCurrent}
+					groupId={this.groupId}
+					handleAnchorClick={this.handleAnchorClick}
+					handleSlotchange={this.handleSlotchange}
+					handleToggleClick={this.handleToggleClick}
+					hasChildren={this.hasChildren}
+					href={this.getRenderProp('href')}
+					label={this.getRenderProp('label')}
+					level={this.level}
+					open={this.open}
+					refAnchor={this.anchorRef}
+				/>
+			</Host>
+		);
 	}
 }

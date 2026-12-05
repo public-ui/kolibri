@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import React from 'react';
 
 import { KolLink } from '@public-ui/react-v19';
+import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
 export const LinkBasic: FC = () => (
@@ -13,14 +14,15 @@ export const LinkBasic: FC = () => (
 			</p>
 		</SampleDescription>
 
-		<div className="grid gap-4">
+		<SampleBlock id="basic">
 			<KolLink _href="#/back-page" _inline={false} _label="Simple Link" />
 			<KolLink _disabled _href="#/back-page" _inline={false} _label="Simple Link (disabled)" />
 			<KolLink _hideLabel _icons="kolicon-house" _href="#/back-page" _inline={false} _label="Icon Link" />
 			<KolLink _disabled _hideLabel _icons="kolicon-house" _href="#/back-page" _inline={false} _label="Icon Link (disabled)" />
 			<p>
-				In this paragraph, a link is inserted that contains no additional attributes. <KolLink _href="#/back-page" _label="Simple Link" /> It is rendered by
-				default as a <strong>inline element</strong>.
+				In this paragraph, a standard link <KolLink _href="#/back-page" _label="Simple Link" /> and a disabled link{' '}
+				<KolLink _disabled _href="#/back-page" _label="Simple Link (disabled)" /> are inserted. They are rendered by default as <strong>inline elements</strong>
+				.
 			</p>
 			<p>
 				In this paragraph, a link is inserted that is rendered as an inline-block element.{' '}
@@ -32,6 +34,6 @@ export const LinkBasic: FC = () => (
 				the entire width of the parent element, causing a line break.
 			</p>
 			<KolLink _href="#/back-page" _inline={false} _label="Special Variant Link" _variant="theme-link" />
-		</div>
+		</SampleBlock>
 	</>
 );

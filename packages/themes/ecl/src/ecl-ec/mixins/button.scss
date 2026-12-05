@@ -1,122 +1,148 @@
 @use '../../mixins/to-rem' as *;
 
-@mixin kol-button($block-classname) {
+@mixin button($block-classname) {
 	.#{$block-classname} {
-		$root: &;
-		outline: none;
+		--button-main-color: var(--ecl-color-primary);
+		--button-hover-background-color: var(--ecl-color-primary-50);
+		--button-hover-text-color: var(--ecl-color-primary-180);
+		--button-text-color: var(--button-main-color);
+		--button-border-width: 1px;
+		--button-border-color: transparent;
 
-		text-decoration: none;
+		&__interactive-element:focus {
+			// Firefox repaints native form controls under user color overrides and drops author outlines, so the ring lives on the plain text box.
+			outline: none;
+			// The radius shapes the ring Firefox itself draws on the native button under a page color override.
+			border-radius: 2px;
 
-		appearance: none;
-
-		&:focus {
-			outline: var(--text-focus-outline-color) solid to-rem(2);
-			outline-offset: -4px;
+			.#{$block-classname}__text {
+				outline: var(--ecl-color-primary) solid 2px;
+				position: relative; // make sure focus outline is visible and not covered by adjacent element
+				outline-offset: 2px;
+			}
 		}
 
-		--text-focus-outline-color: var(--color-black);
+		&:not(:disabled, [aria-disabled='true'], .#{$block-classname}--disabled):hover {
+			--button-background-color: var(--button-hover-background-color);
+			--button-border-color: var(--ecl-color-primary-180);
+			--button-text-color: var(--button-hover-text-color);
+		}
 
+		// danger is not part of ecl, but for backwards compatibility added
+		&--danger,
 		&--primary {
-			--text-background-color: var(--color-blue);
-			--text-border-color: var(--color-blue);
-			--text-color: var(--color-white);
-
-			&:focus {
-				--text-focus-outline-color: var(--color-white);
-			}
-
-			&:not(:disabled):hover {
-				--text-background-color: var(--color-blue-130);
-				--text-border-color: var(--color-blue-130);
-			}
+			--button-background-color: var(--button-main-color);
+			--button-border-color: var(--button-main-color);
+			--button-text-color: var(--ecl-color-white);
+			--button-hover-background-color: var(--ecl-color-primary-180);
+			--button-hover-text-color: var(--ecl-color-white);
 		}
 
 		&--secondary {
-			--text-background-color: var(--color-white);
-			--text-border-color: var(--color-blue);
-			--text-color: var(--color-blue);
-
-			&:focus {
-				--text-focus-outline-color: var(--color-blue);
-			}
-
-			&:not(:disabled):hover {
-				--text-border-color: var(--color-blue-130);
-				--text-color: var(--color-blue-130);
-			}
+			--button-border-color: var(--button-main-color);
+			--button-background-color: var(--ecl-color-white);
 		}
 
-		&--normal {
-			--text-background-color: var(--color-yellow);
-			--text-border-color: var(--color-yellow);
-			--text-color: var(--color-black);
-
-			&:not(:disabled):hover {
-				--text-background-color: var(--color-yellow-120);
-				--text-border-color: var(--color-yellow-120);
-			}
+		&--tertiary {
+			--button-background-color: transparent;
+			--button-border-color: transparent;
 		}
 
-		&--danger {
-			--text-background-color: var(--color-red);
-			--text-border-color: var(--color-red);
-			--text-color: var(--color-white);
-
-			&:focus {
-				--text-focus-outline-color: var(--color-white);
-			}
-
-			&:not(:disabled):hover {
-				--text-background-color: var(--color-red);
-				--text-border-color: var(--color-red);
-			}
+		// danger is not part of ecl, but for backwards compatibility added
+		&--danger,
+		&--highlight {
+			--button-main-color: var(--ecl-color-secondary);
+			--button-text-color: var(--ecl-color-dark);
+			--button-hover-background-color: var(--ecl-color-secondary-80);
+			--button-hover-text-color: var(--ecl-color-dark);
 		}
 
-		&--ghost {
-			--text-background-color: transparent;
-			--text-border-color: transparent;
-			--text-color: var(--color-blue);
+		&--neutral {
+			--button-main-color: var(--ecl-color-dark-110);
+		}
 
-			&:focus {
-				--text-focus-outline-color: var(--color-blue);
-			}
+		&--neutral &--primary {
+			--button-text-color: var(--ecl-color-white);
+			--button-hover-background-color: var(--ecl-color-dark);
+		}
 
-			&:not(:disabled):hover {
-				--text-background-color: unset;
-				--text-border-color: transparent;
-				--text-color: var(--color-blue-130);
+		&--inverted {
+			--button-main-color: var(--ecl-color-white);
+			--button-text-color: var(--ecl-color-dark-110);
+			--button-hover-background-color: var(--ecl-color-neutral-40);
+			--button-hover-text-color: var(--ecl-color-dark);
+
+			&:not(:disabled, [aria-disabled='true'], .#{$block-classname}--disabled):hover {
+				--button-border-color: var(--ecl-color-neutral-40);
 			}
 		}
 
 		&__text {
-			color: var(--text-color);
-			background-color: var(--text-background-color);
-			border-color: var(--text-border-color);
-			border-style: solid;
+			color: var(--button-text-color);
+			background-color: var(--button-background-color);
+			border-radius: 2px;
 
-			border-radius: 0;
 			min-width: var(--a11y-min-size);
 			min-height: var(--a11y-min-size);
-			margin: 0;
-			padding: 0.25em 0.75em;
-			border-width: 2px;
+			padding: var(--ecl-spacing-xs) var(--ecl-spacing-m);
 
-			font-weight: var(--font-weight-bold);
 			line-height: 1.2;
+			border: var(--button-border-color) solid var(--button-border-width);
 
-			@at-root #{$root}--hide-label & {
-				.kol-span__label {
-					display: none;
+			.kol-span {
+				&__container {
+					gap: to-rem(8);
+				}
+
+				&__label {
+					word-break: keep-all;
 				}
 			}
 
-			@at-root #{$root}--secondary:focus & {
-				outline-offset: -6px;
-			}
-
-			@at-root #{$root}--ghost:focus & {
-				outline-offset: -2px;
+			&.kol-span--hide-label {
+				padding: var(--ecl-spacing-xs);
 			}
 		}
+
+		&--inline,
+		&--inline .#{$block-classname}__text {
+			min-width: 0;
+			min-height: 0;
+		}
+	}
+
+	.kol-close-button {
+		align-self: self-start;
+
+		/* The alert renders its closer as `ButtonFC` directly, so `kol-close-button` and the
+		   variant class sit on the same element there; the card still keeps the hook on a wrapper
+		   around the button. Both shapes stay addressed until the hook moves onto the button root
+		   everywhere. Specificity is 2 classes either way, as before the alert migration. */
+		&:is(.#{$block-classname}--normal),
+		.#{$block-classname}--normal {
+			@include ghost-button($block-classname);
+
+			--kol-focus-outline-offset: -2px;
+		}
+	}
+}
+
+@mixin ghost-button($block-classname) {
+	--button-background-color: transparent;
+	--button-border-color: transparent;
+	--button-border-width: 1px;
+	--button-text-color: var(--ecl-color-primary);
+
+	/* `:focus` never matches the wrapper; `:focus-within` covers the focus of the element inside. */
+	&:focus-within {
+		--button-focus-outline-color: var(--ecl-color-primary);
+		--button-focus-outline-offset: 0;
+		--button-focus-outline-width: 2px;
+	}
+
+	&:not(:disabled, [aria-disabled='true'], .#{$block-classname}--disabled):hover {
+		--button-background-color: var(--ecl-color-primary-20);
+		--button-border-color: var(--ecl-color-dark-80);
+		--button-text-color: var(--ecl-color-dark);
 	}
 }

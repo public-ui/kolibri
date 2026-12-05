@@ -3,14 +3,12 @@
 
 @mixin kol-input-theme {
 	.kol-input-container {
-		$root: &;
-
+		// A raised surface; the buttons and icons inside it stand on the field, not on the page.
+		--kol-surface: var(--color-light);
 		background-color: var(--color-light);
 		border-color: var(--color-subtle);
 		border-style: solid;
 		border-radius: var(--border-radius);
-		//space for focus outline
-		margin-top: to-rem(2);
 		padding: 0 to-rem(8);
 		border-width: 2px;
 		column-gap: to-rem(6);
@@ -29,6 +27,7 @@
 		}
 
 		&--disabled {
+			--kol-surface: var(--color-mute);
 			color: var(--color-text);
 			background-color: var(--color-mute);
 			cursor: not-allowed;
@@ -49,15 +48,13 @@
 			border-width: 1px;
 			border-bottom: 2px solid var(--color-subtle);
 
-			#{$root}__container {
+			.kol-input-container__container {
 				padding-top: 1px;
 			}
 		}
 
 		&__smart-button {
-			position: relative;
-			z-index: 2;
-			.kol-button:focus {
+			.kol-button__interactive-element:focus {
 				@include focus-outline;
 			}
 		}

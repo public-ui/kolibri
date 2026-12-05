@@ -1,36 +1,50 @@
-@use './required' as *;
 @use '../../mixins/to-rem' as *;
-@use '../mixins/alert' as *;
+@use './alert' as *;
+@use './popover-button' as *;
 
-@mixin kol-form-field-theme {
+@mixin form-field {
 	.kol-form-field {
-		color: var(--color-grey);
-		gap: var(--spacing-xs);
+		gap: var(--ecl-spacing-xs);
 
 		&__label {
-			font-weight: var(--font-weight-bold);
+			@include popover-button;
 
-			&-text::after {
-				@include kol-required-info;
+			display: flex;
+			gap: to-rem(4);
+			order: 1;
+
+			.kol-span__label::after {
+				color: var(--ecl-color-error);
+				margin-left: var(--ecl-spacing-2xs);
+				vertical-align: top;
+
+				font-size: var(--ecl-font-size-s);
+				line-height: var(--ecl-font-size-s);
+			}
+
+			&__read-only {
+				display: none;
 			}
 		}
 
 		&__hint {
-			font-size: to-rem(14);
+			margin-top: to-rem(-4);
+			order: 2;
+
+			font-size: var(--ecl-font-size-s);
+			line-height: var(--ecl-font-size-s);
 		}
 
 		&__msg {
-			@include kol-alert;
-
-			&.kol-alert--type-error {
-				@include kol-alert(--color-red);
-			}
+			order: 4;
 		}
 
-		&__counter {
-			&--exceeded {
-				color: var(--color-red);
-			}
+		&__input {
+			order: 3;
+		}
+
+		&__counter--exceeded {
+			color: var(--ecl-color-error);
 		}
 	}
 }

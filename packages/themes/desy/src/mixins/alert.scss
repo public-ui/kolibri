@@ -1,0 +1,188 @@
+@use '../functions/to-rem' as *;
+@use './button' as *;
+
+@mixin alert {
+	@include button('kol-alert__closer');
+
+	.kol-alert {
+		--alert-msg-text-color: var(--alert-accent-color);
+		color: var(--color-dark-blue-100);
+		background: var(--alert-background-color, #fdfefe);
+		position: relative;
+
+		font-family: var(--font-family);
+		line-height: 1.25;
+
+		&--variant-card {
+			box-shadow: inset to-rem(7) 0 0 var(--alert-accent-color);
+			border-radius: var(--radius-l);
+			max-width: to-rem(480);
+			padding: to-rem(4) to-rem(4) to-rem(16) to-rem(16);
+			gap: 0 to-rem(8);
+			grid-template-areas:
+				'icon heading close'
+				'icon content content';
+			grid-template-columns: min-content 1fr min-content;
+			grid-template-rows: min-content min-content;
+			border: var(--border-width-s) solid var(--alert-accent-color);
+
+			&:not(:has(.kol-alert__heading)) {
+				grid-template-areas: 'icon content close';
+				grid-template-rows: min-content;
+
+				.kol-alert__content {
+					padding-top: to-rem(12);
+				}
+			}
+
+			&:not(:has(.kol-alert__closer)) {
+				padding-right: to-rem(36);
+			}
+
+			.kol-alert__heading,
+			.kol-alert__icon {
+				padding-top: to-rem(12);
+			}
+
+			.kol-alert__closer {
+				align-items: flex-start;
+
+				font-size: to-rem(24);
+			}
+		}
+
+		&--variant-msg {
+			color: var(--alert-msg-text-color);
+			display: block;
+
+			&:has(.kol-alert__closer) {
+				padding-right: to-rem(26);
+			}
+
+			&:has(.kol-alert__icon) {
+				padding-left: to-rem(20);
+			}
+
+			/* The closer renders ButtonFC directly: `.kol-alert__closer` and `kol-button` sit on the
+			   same element, so the former `.kol-button` box rules now target the closer itself. The
+			   closer used to inherit `color` from `.kol-alert--variant-msg` (line above); now that
+			   `kol-button` sits on the same element, `.kol-close-button:is(.kol-button--normal)` in
+			   button.scss sets `--text-color` directly on it, which wins over the inherited `color`
+			   at `.kol-button__text { color: var(--text-color) }` — both are 2-class selectors, so
+			   whichever comes later in the compiled stylesheet wins regardless of intent. Re-declare
+			   `--text-color` here (3-class, `&.kol-button`) so the accent color wins deterministically. */
+			.kol-alert__closer.kol-button {
+				--text-color: var(--alert-msg-text-color);
+			}
+
+			.kol-alert__closer {
+				position: absolute;
+				/* `top` used to resolve via the element's static position (no explicit `top`). With
+				   a block-display closer that always resolved to 0; the `display: flex` ButtonFC
+				   root resolves its static position differently when preceded by a heading (it
+				   lands 20px down, matching the heading's height) — pin it explicitly instead of
+				   relying on the static-position calculation. */
+				top: 0;
+				right: 0;
+				width: to-rem(20);
+				min-width: to-rem(20);
+				height: to-rem(20);
+				min-height: to-rem(20);
+
+				font-size: to-rem(16);
+
+				/* The a11y min-size layer still pins the inner button — the 20px closer box has
+				   to be replicated on the interactive element too. */
+				.kol-button__interactive-element {
+					min-width: to-rem(20);
+					min-height: to-rem(20);
+				}
+			}
+
+			.kol-alert__heading,
+			.kol-alert__content {
+				display: inline;
+				margin-right: to-rem(4);
+			}
+
+			.kol-alert__icon {
+				display: flex;
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 0;
+				align-items: center;
+			}
+
+			&.kol-alert--type-default {
+				padding-left: 0;
+			}
+		}
+
+		&__closer {
+			--kol-icon-alternative: '\ea2a';
+		}
+
+		&--type-default {
+			--alert-accent-color: var(--color-blue-30);
+			--alert-background-color: #fcfdfe;
+			--alert-msg-text-color: var(--color-dark-blue-100);
+		}
+
+		&--type-error {
+			--alert-accent-color: var(--color-red-100);
+
+			&.kol-alert--variant-msg {
+				--kol-icon-alternative: '\ea3a';
+			}
+		}
+
+		&--type-info {
+			--alert-accent-color: var(--color-blue-100);
+
+			&.kol-alert--variant-msg {
+				--kol-icon-alternative: '\ea51';
+			}
+		}
+
+		&--type-success {
+			--alert-accent-color: var(--color-green-100);
+
+			&.kol-alert--variant-msg {
+				--kol-icon-alternative: '\ea19';
+			}
+		}
+
+		&--type-warning {
+			--alert-accent-color: var(--color-yellow-100);
+
+			&.kol-alert--variant-msg {
+				--kol-icon-alternative: '\ea03';
+			}
+		}
+
+		&__heading {
+			margin: 0;
+		}
+
+		&__icon {
+			color: var(--alert-accent-color);
+
+			.kol-alert--variant-card & {
+				font-size: to-rem(24);
+			}
+
+			.kol-alert--variant-msg & {
+				font-size: to-rem(16);
+
+				&::before {
+					content: var(--kol-icon-alternative);
+				}
+			}
+
+			.kol-alert--type-default & {
+				display: none;
+			}
+		}
+	}
+}

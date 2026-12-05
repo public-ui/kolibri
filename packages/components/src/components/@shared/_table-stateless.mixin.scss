@@ -11,8 +11,6 @@
 	@include kol-icon-styles();
 
 	.kol-table {
-		$root: &;
-
 		--kol-table-selection-col-width: var(--a11y-min-size);
 
 		display: block;
@@ -20,7 +18,7 @@
 		max-width: 100%;
 
 		&__scroll-container {
-			@at-root #{$root}:has(#{$root}__focus-element:focus) & {
+			.kol-table:has(.kol-table__focus-element:focus) & {
 				/* @see https://remysharp.com/til/css/focus-ring-default-styles */
 				outline: 5px auto Highlight;
 				outline: 5px auto -webkit-focus-ring-color;
@@ -39,10 +37,13 @@
 			text-align: start;
 		}
 
-		&__sort-button {
-			.kol-button {
-				color: inherit;
-			}
+		// table without caption but settings needs space above for the settings button
+		&__settings:not(:has(~ &__scroll-container &__caption)) {
+			min-height: var(--a11y-min-size);
+		}
+
+		&__sort-button.kol-button {
+			color: inherit;
 		}
 
 		&__sort {
@@ -63,21 +64,32 @@
 			.kol-button__text {
 				justify-items: start;
 			}
+
+			&:has(.kol-table__loader--shown) {
+				position: relative;
+				// der body braucht etwas höhe für die darstellung der lade animation
+				min-height: calc(var(--a11y-min-size) * 3);
+			}
 		}
 
 		&__cell {
 			&--align-left {
 				text-align: left;
 
-				.kol-button__text {
+				.kol-table__sort-button .kol-button__text {
 					align-items: start;
+					text-align: start;
+				}
+
+				.kol-table__cell-actions {
+					justify-content: flex-start;
 				}
 			}
 
 			&--align-center {
 				text-align: center;
 
-				& .kol-button__text {
+				.kol-table__sort-button .kol-button__text {
 					align-items: center;
 				}
 			}
@@ -85,8 +97,13 @@
 			&--align-right {
 				text-align: right;
 
-				.kol-button__text {
+				.kol-table__sort-button .kol-button__text {
 					align-items: end;
+					text-align: end;
+				}
+
+				.kol-table__cell-actions {
+					justify-content: flex-end;
 				}
 			}
 
@@ -95,7 +112,8 @@
 
 				position: sticky !important;
 				left: 0;
-				z-index: 2;
+				// sticky cols must lay over components in cols (inputs, selects, ...)
+				z-index: 7;
 				width: var(--kol-table-selection-col-width, auto);
 				min-width: var(--a11y-min-size);
 				min-height: var(--a11y-min-size);
@@ -114,14 +132,15 @@
 			&--sticky-right {
 				background-color: white;
 				position: sticky !important;
-				z-index: 1;
+				// sticky cols must lay over components in cols (inputs, ...)
+				z-index: 7;
 			}
 
 			&--sticky-left:nth-last-child(1 of .kol-table__cell--sticky-left) {
 				border-right: 2px solid black;
 			}
 
-			&--sticky-right:nth-child(1 of .kol-table__cell--sticky-left) {
+			&--sticky-right:nth-child(1 of .kol-table__cell--sticky-right) {
 				border-left: 2px solid black;
 			}
 		}
@@ -131,6 +150,13 @@
 			flex-wrap: wrap;
 			align-items: center;
 			justify-content: center;
+		}
+
+		&__cell-states {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: flex-start;
 		}
 
 		&__spacer {
@@ -147,17 +173,24 @@
 				min-height: var(--a11y-min-size);
 				align-items: center;
 				justify-content: center;
-				cursor: pointer;
-			}
 
-			&--disabled {
-				cursor: not-allowed;
+				/* The disabled modifier sits on the label, not on the selection wrapper: the former
+				   `&--disabled` one level up compiled to `.kol-table__selection--disabled`, which the
+				   component never renders, so the reset never applied. */
+				&:not(.kol-table__selection-label--disabled) {
+					cursor: pointer;
+				}
+
+				&--disabled {
+					cursor: not-allowed;
+				}
 			}
 
 			&-icon {
 				display: block;
 				position: absolute;
 				inset: auto;
+				// checkbox icon above background
 				z-index: 1;
 			}
 
@@ -176,7 +209,7 @@
 				}
 
 				&--checkbox {
-					background-color: rgb(255, 255, 255);
+					background-color: white;
 					display: flex;
 					position: relative;
 					min-width: calc(var(--a11y-min-size) / 2);
@@ -206,7 +239,7 @@
 					}
 
 					&:checked:before {
-						background-color: #000;
+						background-color: black;
 
 						@media (forced-colors: active) {
 							/* Give it a visible background in forced colors mode */
@@ -215,6 +248,20 @@
 					}
 				}
 			}
+		}
+
+		&__loader--shown {
+			background: white;
+			display: flex;
+			position: absolute;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			// the loader covers the cells and the sticky columns; a sticky head of a theme stays above it
+			z-index: 8;
+			align-items: center;
+			justify-content: center;
 		}
 	}
 }

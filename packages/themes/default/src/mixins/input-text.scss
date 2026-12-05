@@ -10,10 +10,13 @@
 		&::placeholder {
 			color: var(--color-subtle);
 		}
+
+		&:focus {
+			outline: none;
+		}
 	}
 
 	.kol-input-container {
-		position: relative;
 		padding: 0;
 		gap: 0;
 		grid-template-columns: auto max-content min-content;
@@ -21,6 +24,7 @@
 		&__adornment {
 			position: absolute;
 			top: to-rem(-2);
+			bottom: to-rem(-2);
 
 			&--start {
 				left: 0;
@@ -45,11 +49,6 @@
 
 		&:has(&__adornment--end &__icon + &__smart-button) .#{$clickable-classname} {
 			padding-right: to-rem(76);
-		}
-
-		&__container {
-			position: relative;
-			z-index: 1;
 		}
 	}
 }

@@ -1,12 +1,12 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Method, State } from '@stencil/core';
 
-import { translate } from '../../i18n';
-import { nonce } from '../../utils/dev.utils';
-
 import { KolButtonTag } from '../../core/component-names';
 import { KolToastItemFc } from '../../functional-components';
-import type { Toast, ToasterAPI, ToasterStates, ToastRenderFunction, ToastState } from '../../schema';
+import { translate } from '../../i18n';
+import type { Toast, ToastRenderFunction, ToastState } from '../../schema';
+import { Log } from '../../schema';
+import { createUniqueId } from '../../utils/dev.utils';
 
 const TRANSITION_TIMEOUT = 300;
 
@@ -21,8 +21,9 @@ const TRANSITION_TIMEOUT = 300;
 	},
 	shadow: true,
 })
-export class KolToastContainer implements ToasterAPI {
-	@State() public state: ToasterStates = {
+export class KolToastContainer {
+	@State()
+	public state: { _toastStates: ToastState[] } = {
 		_toastStates: [],
 	};
 
@@ -36,15 +37,14 @@ export class KolToastContainer implements ToasterAPI {
 	 * Adds a toast to the queue.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async enqueue(toast: Toast) {
+	public enqueue(toast: Toast): Promise<() => void> {
 		const newToastState: ToastState = {
 			toast: {
 				...toast,
 				variant: 'card',
 			},
 			status: 'adding',
-			id: `toast-${nonce()}`,
+			id: createUniqueId('toast'),
 		};
 		this.state = {
 			...this.state,
@@ -65,42 +65,22 @@ export class KolToastContainer implements ToasterAPI {
 			};
 		}, TRANSITION_TIMEOUT);
 
-		return () => {
+		return Promise.resolve(() => {
 			this.handleClose(newToastState);
-		};
-	}
-
-	private handleClose(toastState: ToastState) {
-		this.state = {
-			...this.state,
-			_toastStates: this.state._toastStates.map((localToastState) => {
-				if (localToastState.id === toastState.id) {
-					localToastState.status = 'removing';
-				}
-				return localToastState;
-			}),
-		};
-
-		setTimeout(() => {
-			this.state = {
-				...this.state,
-				_toastStates: this.state._toastStates.filter((localToastState) => localToastState.id !== toastState.id),
-			};
-			toastState.toast.onClose?.();
-		}, TRANSITION_TIMEOUT);
+		});
 	}
 
 	/**
 	 * Closes all toasts.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async closeAll(immediate: boolean = false) {
+	public closeAll(immediate: boolean = false): Promise<void> {
 		if (immediate) {
 			this.state = {
 				...this.state,
 				_toastStates: [],
 			};
+			this.knownRenderFunctions.clear();
 		} else {
 			const toastsToClose = [...this.state._toastStates]; // Create a snapshot of the open toasts at the time closeAll has been called
 
@@ -118,10 +98,45 @@ export class KolToastContainer implements ToasterAPI {
 					_toastStates: this.state._toastStates.filter((toastState) => toastsToClose.every((toastToClose) => toastToClose.id !== toastState.id)),
 				};
 				toastsToClose.forEach((toastState) => {
+					if (typeof toastState.toast.render === 'function') {
+						this.knownRenderFunctions.delete(toastState.toast.render);
+					}
 					toastState.toast.onClose?.();
 				});
 			}, TRANSITION_TIMEOUT);
 		}
+		return Promise.resolve();
+	}
+
+	public componentWillLoad(): void {
+		Log.warn(
+			'kol-toast-container is deprecated and will be removed in the next major version. Use kol-alert for inline notifications or kol-dialog for interactive messages instead. See https://github.com/public-ui/kolibri/issues/8372',
+		);
+	}
+
+	private handleClose(toastState: ToastState) {
+		const current = this.state._toastStates.find((t) => t.id === toastState.id);
+		if (!current || current.status === 'removing') {
+			return;
+		}
+
+		this.state = {
+			...this.state,
+			_toastStates: this.state._toastStates.map((localToastState) =>
+				localToastState.id === toastState.id ? { ...localToastState, status: 'removing' } : localToastState,
+			),
+		};
+
+		setTimeout(() => {
+			this.state = {
+				...this.state,
+				_toastStates: this.state._toastStates.filter((localToastState) => localToastState.id !== toastState.id),
+			};
+			if (typeof toastState.toast.render === 'function') {
+				this.knownRenderFunctions.delete(toastState.toast.render);
+			}
+			toastState.toast.onClose?.();
+		}, TRANSITION_TIMEOUT);
 	}
 
 	private handleToastRef(toastState: ToastState, element?: HTMLDivElement) {

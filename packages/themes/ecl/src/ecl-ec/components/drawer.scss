@@ -1,7 +1,11 @@
+@use '../mixins/card' as *;
+
 @layer kol-theme-component {
+	@include card();
+
 	.kol-drawer {
-		&__wrapper {
-			box-shadow: 0 0 calc(var(--spacing-2xs) / 2) var(--color-black);
+		&__dialog::backdrop {
+			background-color: var(--ecl-color-overlay-light);
 		}
 	}
 }

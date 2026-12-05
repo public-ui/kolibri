@@ -1,4 +1,5 @@
 @use '../a11y' as *;
+@use '../forced-colors' as *;
 @use '../preset' as *;
 @use 'mixins' as *;
 
@@ -39,28 +40,19 @@
 		cursor: pointer;
 	}
 
-	.kol-span {
-		$spanRoot: &;
-
-		&__label {
-			@at-root #{$spanRoot} &--hide-label & {
-				display: none;
-			}
-		}
-	}
-
 	/* Reset browser agent style. */
 	button:disabled {
 		color: unset;
 	}
 
+	/* A disabled `fieldset` only groups its controls; `cursor` is inherited and would reach the
+	   operable info popover in its legend. */
 	.disabled label,
 	.disabled:focus-within label,
 	[aria-disabled='true'],
 	[aria-disabled='true']:focus,
-	[disabled],
-	[disabled]:focus {
-		opacity: 0.5;
+	[disabled]:where(:not(fieldset)),
+	[disabled]:where(:not(fieldset)):focus {
 		outline: none;
 		cursor: not-allowed;
 	}
@@ -68,9 +60,5 @@
 	[aria-disabled='true']:focus .kol-span,
 	[disabled]:focus .kol-span {
 		outline: none !important;
-	}
-
-	.hastooltip {
-		z-index: 900 !important;
 	}
 }

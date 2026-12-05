@@ -1,14 +1,10 @@
-import type { Generic } from 'adopted-style-sheets';
+import type { ComponentPropsOptional, ComponentPropsRequired } from '../../internal/functional-components/generic-types';
 import type {
-	ButtonVariantPropType,
 	PropAccessKey,
 	PropAlternativeButtonLinkRole,
 	PropAriaControls,
 	PropAriaCurrentValue,
 	PropAriaDescription,
-	PropAriaExpanded,
-	PropAriaOwns,
-	PropCustomClass,
 	PropDisabled,
 	PropDownload,
 	PropHideLabel,
@@ -46,15 +42,4 @@ export type OptionalProps = {
 	PropShortKey &
 	PropTooltipAlign;
 
-type RequiredStates = PropAriaCurrentValue & PropIcons & PropHref;
-type OptionalStates = { ariaCurrent: string } & PropAriaExpanded &
-	PropAriaOwns &
-	PropCustomClass &
-	Omit<RequiredProps & OptionalProps, keyof RequiredStates> & {
-		variant: ButtonVariantPropType;
-	};
-
-export type LinkProps = Generic.Element.Members<RequiredProps, OptionalProps>;
-export type LinkStates = Generic.Element.Members<RequiredStates, OptionalStates>;
-export type LinkAPI = Generic.Element.ComponentApi<RequiredProps, OptionalProps, RequiredStates, OptionalStates>;
-export type InternalLinkAPI = Omit<LinkAPI, 'validateVariant'>;
+export type LinkProps = ComponentPropsRequired<RequiredProps> & ComponentPropsOptional<OptionalProps>;

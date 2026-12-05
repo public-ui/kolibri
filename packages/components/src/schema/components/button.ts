@@ -1,5 +1,4 @@
-import type { Generic } from 'adopted-style-sheets';
-
+import type { ComponentPropsOptional, ComponentPropsRequired } from '../../internal/functional-components/generic-types';
 import type {
 	AriaExpandedPropType,
 	PropAccessKey,
@@ -9,7 +8,6 @@ import type {
 	PropAriaSelected,
 	PropButtonCallbacks,
 	PropButtonType,
-	PropButtonVariant,
 	PropCustomClass,
 	PropDisabled,
 	PropHideLabel,
@@ -37,7 +35,7 @@ export type OptionalButtonProps = {
 	PropAriaSelected &
 	PropButtonCallbacks<StencilUnknown> &
 	PropButtonType &
-	PropButtonVariant &
+	PropVariantClassName &
 	PropCustomClass &
 	PropDisabled &
 	PropHideLabel &
@@ -49,18 +47,5 @@ export type OptionalButtonProps = {
 	PropSyncValueBySelector &
 	PropTooltipAlign;
 
-export type RequiredButtonStates = PropIcons & PropLabelWithExpertSlot & PropButtonCallbacks<StencilUnknown> & PropButtonType & PropButtonVariant;
-export type OptionalButtonStates = Omit<
-	OptionalButtonProps,
-	keyof PropIcons | keyof PropLabelWithExpertSlot | keyof PropButtonCallbacks<StencilUnknown> | keyof PropButtonType | keyof PropButtonVariant
->;
-
-export type ButtonProps = Generic.Element.Members<RequiredButtonProps, OptionalButtonProps>;
-export type InternalButtonProps = Generic.Element.Members<RequiredButtonProps, Omit<OptionalButtonProps, keyof PropButtonVariant> & PropVariantClassName>;
-export type ButtonStates = Generic.Element.Members<RequiredButtonStates, OptionalButtonStates>;
-export type ButtonAPI = Generic.Element.ComponentApi<
-	RequiredButtonProps,
-	Omit<OptionalButtonProps, keyof PropButtonVariant> & PropVariantClassName,
-	RequiredButtonStates,
-	OptionalButtonStates
->;
+export type ButtonProps = ComponentPropsRequired<RequiredButtonProps> & ComponentPropsOptional<OptionalButtonProps>;
+export type InternalButtonProps = ComponentPropsRequired<RequiredButtonProps> & ComponentPropsOptional<OptionalButtonProps>;

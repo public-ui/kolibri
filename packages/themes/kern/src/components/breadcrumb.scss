@@ -33,21 +33,28 @@
 	}
 
 	.kol-link {
-		color: var(--kern-color-layout-text-default);
 		border-radius: var(--kern-metric-border-radius-large);
-		padding: $vertical-padding $horizontal-padding;
+
+		padding: 0;
 		align-items: center;
 		justify-content: center;
 
-		font-size: to-rem(13);
+		&__interactive-element {
+			color: var(--kern-color-layout-text-default);
+			border-radius: var(--kern-metric-border-radius-large);
+			padding: $vertical-padding $horizontal-padding;
+			align-items: center;
+
+			font-size: to-rem(13);
+
+			&:hover {
+				color: var(--kern-color-action-default);
+				background: var(--kern-color-layout-background-hued);
+			}
+		}
 
 		.kol-icon {
 			font-size: to-rem(18);
-		}
-
-		&:hover {
-			color: var(--kern-color-action-default);
-			background: var(--kern-color-layout-background-hued);
 		}
 	}
 

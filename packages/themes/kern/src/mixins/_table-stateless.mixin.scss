@@ -29,6 +29,9 @@
 			padding: calc(var(--kern-metric-baseline-body-default-padding-top) + var(--kern-metric-space-small)) var(--kern-metric-space-x-small)
 				calc(var(--kern-metric-baseline-body-default-padding-bottom) + var(--kern-metric-space-small)) var(--kern-metric-space-x-small);
 
+			font-size: var(--kern-typography-font-size-static-medium);
+			line-height: var(--kern-typography-line-height-static-medium);
+
 			&--numeric {
 				text-align: right;
 			}
@@ -41,6 +44,13 @@
 			.kol-button {
 				font-size: var(--kern-typography-font-size-static-medium);
 				font-weight: var(--kern-typography-font-weight-semi-bold);
+
+				/* Firefox pins `font-weight: 400` directly on every `button` — the inner element would
+				   drop the weight themed on the wrapper (the button element itself before the skeleton
+				   migration), narrowing label and icon glyph advances. */
+				.kol-button__interactive-element {
+					font-weight: inherit;
+				}
 
 				.kol-span__container {
 					gap: var(--kern-metric-space-x-small);
@@ -108,6 +118,10 @@
 			@include kol-link('kol-link');
 		}
 
+		&__cell-states {
+			gap: to-rem(4);
+		}
+
 		&:has(.kol-table__selection-input--radio) {
 			--kol-input-radio-color: var(--kern-color-form-input-border);
 			--kol-input-radio-background-color: transparent;
@@ -117,6 +131,29 @@
 
 		&:not(:has(.kol-table__selection-input--radio)) {
 			@include checkbox('kol-table__selection');
+		}
+
+		&--striped &__row:nth-child(2n + 1) &__cell {
+			background-color: var(--kern-color-layout-background-hued);
+		}
+
+		&--small &__cell {
+			padding: calc(var(--kern-metric-baseline-body-small-padding-top) + var(--kern-metric-space-small))
+				calc(var(--kern-metric-space-none) + var(--kern-metric-space-x-small))
+				calc(var(--kern-metric-baseline-body-small-padding-bottom) + var(--kern-metric-space-small))
+				calc(var(--kern-metric-space-none) + var(--kern-metric-space-x-small));
+
+			font-size: var(--kern-typography-font-size-static-small);
+			line-height: var(--kern-typography-line-height-static-medium);
+		}
+
+		&--small &__caption {
+			padding: var(--kern-metric-baseline-heading-small-padding-top) var(--kern-metric-space-none) var(--kern-metric-baseline-heading-small-padding-bottom)
+				var(--kern-metric-space-none);
+
+			font-size: var(--kern-typography-font-size-static-medium);
+			font-weight: var(--kern-typography-font-weight-semi-bold);
+			line-height: var(--kern-typography-line-height-static-medium);
 		}
 	}
 

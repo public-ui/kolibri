@@ -18,14 +18,21 @@
 		.kol-link {
 			position: absolute;
 			left: to-rem(-99999);
-			z-index: 9999999;
+			// skip nav is above everything else
+			z-index: 1010;
 
 			line-height: 1;
 
-			&:focus {
-				background-color: #fff;
+			/* The link skeleton renders the focusable interactive element as
+			   `.kol-link__interactive-element` inside the `.kol-link` wrapper — the wrapper itself is
+			   never focused, so the wrapper must come back on-canvas via `:focus-within`. */
+			&:focus-within {
 				position: unset;
 				left: unset;
+			}
+
+			&__interactive-element:focus {
+				background-color: white;
 			}
 		}
 	}

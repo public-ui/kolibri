@@ -1,4 +1,5 @@
 import type { Generic } from 'adopted-style-sheets';
+
 import locale_de from '../locales/de';
 import locale_en from '../locales/en';
 
@@ -27,7 +28,7 @@ const replaceAll = function (text: string, search: string, replacement: string) 
 
 type Resources = Map<string, string>;
 
-export class I18nService {
+class I18nService {
 	private resourceMap = new Map<Generic.I18n.Locale.ISO_639_1, Resources>();
 	language: Generic.I18n.Locale.ISO_639_1;
 
@@ -109,12 +110,13 @@ export const getI18nInstance = () => {
 
 export const initializeI18n = (
 	lng: Generic.I18n.Locale.ISO_639_1,
-	translations:
+	translations?:
 		| Generic.I18n.RegisterPatch<Generic.I18n.Locale.ISO_639_1, string, string>
 		| Generic.I18n.RegisterPatch<Generic.I18n.Locale.ISO_639_1, string, string>[]
-		| Set<Generic.I18n.RegisterPatch<Generic.I18n.Locale.ISO_639_1, string, string>> = TRANSLATIONS,
+		| Set<Generic.I18n.RegisterPatch<Generic.I18n.Locale.ISO_639_1, string, string>>,
 ) => {
 	i18n = new I18nService(lng);
+	i18n.addTranslations(TRANSLATIONS);
 	i18n.addTranslations(translations);
 	return i18n;
 };

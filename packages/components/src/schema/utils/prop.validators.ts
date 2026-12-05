@@ -1,12 +1,9 @@
-import type { Generic } from 'adopted-style-sheets';
 import { getCssStyle, patchTheme, patchThemeTag } from 'adopted-style-sheets';
 import rgba from 'rgba-convert';
 import { hex, score } from 'wcag-contrast';
 
 import { getDocument, getExperimentalMode, Log } from './dev.utils';
 
-import type { Stringified } from '../types/common';
-import { devHint } from './a11y.tipps';
 // https://regex101.com/r/lSYLO9/1
 /**
  * Bei Stencil kann es vorkommen, dass bei der Übergabe eines komplexer Objekte
@@ -16,18 +13,6 @@ import { devHint } from './a11y.tipps';
 const OBJECT_OBJECT = /\[object Object\]/;
 export const objectObjectHandler = (value: unknown, cb: () => void): void => {
 	if (typeof value === 'string' && OBJECT_OBJECT.test(value)) {
-		return;
-	}
-	cb();
-};
-
-/**
- * Bei Stencil kann es vorkommen, dass bei der Übergabe eines leeren Array's
- * ein leerer String an die Web Component übergeben wird. Um den Nebeneffekt
- * abzufangen, wird dieser Fall abgefangen und nicht ausgeführt.
- */
-export const emptyStringByArrayHandler = (value: unknown, cb: () => void): void => {
-	if (typeof value === 'string' && value === '') {
 		return;
 	}
 	cb();
@@ -50,212 +35,6 @@ export const setEventTarget = (event: Event, target?: HTMLElement): void => {
 	Object.defineProperty(event, 'target', {
 		value: target,
 		writable: false,
-	});
-};
-
-const patchState = (component: Generic.Element.Component): void => {
-	component.nextHooks?.forEach((hooks, key) => {
-		const beforePatch = hooks.get('beforePatch') as Generic.Element.NextStateHooksCallback;
-		if (typeof beforePatch === 'function') {
-			beforePatch(component.nextState?.get(key), component.nextState as Map<string, unknown>, component, key);
-		}
-	});
-	/**
-	 * Wenn in beforePatch Methoden die Änderung verworfen wird,
-	 * muss auch nicht der State aktualisiert und neu gerendert
-	 * werden.
-	 */
-	if ((component.nextState as Map<string, unknown>)?.size > 0) {
-		component.state = {
-			...component.state,
-			...Object.fromEntries(component.nextState as Map<string, unknown>),
-		};
-		delete component.nextState;
-
-		component.nextHooks?.forEach((hooks, key) => {
-			const afterPatch = hooks.get('afterPatch') as Generic.Element.StateHooksCallback;
-			if (typeof afterPatch === 'function') {
-				afterPatch(component.state[key], component.state, component, key);
-			}
-		});
-	}
-	delete component.nextHooks;
-};
-
-export type SetStateHooks = {
-	afterPatch?: Generic.Element.StateHooksCallback;
-	beforePatch?: Generic.Element.NextStateHooksCallback;
-};
-
-export const setState = <T>(component: Generic.Element.Component, propName: string, value?: T | null | undefined, hooks: SetStateHooks = {}): void => {
-	if (component.nextHooks === undefined) {
-		component.nextHooks = new Map();
-	}
-	if (component.nextState === undefined) {
-		component.nextState = new Map();
-	}
-	const nextHooks = component.nextHooks.get(propName);
-	if (nextHooks instanceof Map === false) {
-		component.nextHooks.set(propName, new Map());
-	}
-	if (typeof hooks.afterPatch === 'function') {
-		component.nextHooks.get(propName)?.set('afterPatch', hooks.afterPatch);
-	}
-	if (typeof hooks.beforePatch === 'function') {
-		component.nextHooks.get(propName)?.set('beforePatch', hooks.beforePatch);
-	}
-	component.nextState.set(propName, value);
-	/**
-	 * Muss erst einmal in sync bleiben, da sonst der
-	 * Tooltip nicht korrekt ausgerichtet wird.
-	 */
-	// if (component.hydrated === true || !isTestMode()) {
-	// clearTimeout(component.timeout as NodeJS.Timeout);
-	// component.timeout = setTimeout(() => {
-	// 	clearTimeout(component.timeout as NodeJS.Timeout);
-	// 	patchState(component);
-	// }, 50);
-	// } else {
-	patchState(component);
-	// }
-};
-
-const logWarn = (component: Generic.Element.Component, propName: string, value: unknown, requiredGeneric: Set<string | null | undefined>): void => {
-	devHint(
-		`[${component.constructor.name}] The property value: (${value as string}) for '${propName}' is not valid. Allowed values are: ${Array.from(
-			requiredGeneric,
-		).join(', ')}`,
-	);
-};
-
-export type WatchOptions = {
-	defaultValue?: unknown;
-	hooks?: SetStateHooks;
-	required?: boolean;
-};
-
-export type WatchBooleanOptions = WatchOptions & {
-	defaultValue?: boolean | null;
-};
-
-export type WatchStringOptions = WatchOptions & {
-	defaultValue?: string | null;
-	maxLength?: number;
-	minLength?: number;
-};
-
-export type WatchNumberOptions = WatchOptions & {
-	defaultValue?: number | null;
-	min?: number;
-	max?: number;
-};
-
-export function watchValidator<T>(
-	component: Generic.Element.Component,
-	propName: string,
-	validationFunction: (value?: T) => boolean,
-	requiredGeneric: Set<string | null | undefined>,
-	value?: T,
-	options: WatchOptions = {},
-): void {
-	if (validationFunction(value)) {
-		/**
-		 * Triff zu, wenn der Wert VALIDE ist.
-		 */
-		setState(component, propName, value, options.hooks);
-	} else if (value === undefined && options.required !== true && validationFunction(options.defaultValue as T)) {
-		/**
-		 * Triff zu, wenn der Wert entweder ...
-		 * - UNDEFINED oder NULL
-		 * - und NICHT REQUIRED
-		 * ... ist.
-		 */
-		setState(component, propName, options.defaultValue, options.hooks);
-	} else {
-		/**
-		 * Triff zu, wenn der Wert NICHT valide ist.
-		 */
-		if (!options.required) {
-			requiredGeneric.add(null);
-		}
-		logWarn(component, propName, value, requiredGeneric);
-	}
-}
-
-export const watchBoolean = (component: Generic.Element.Component, propName: string, value?: boolean, options?: WatchBooleanOptions): void => {
-	watchValidator(component, propName, (value): boolean => typeof value === 'boolean', new Set(['Boolean {true, false}']), value, options);
-};
-
-export const watchString = (component: Generic.Element.Component, propName: string, value?: string, options: WatchStringOptions = {}): void => {
-	const minLength = typeof options.minLength === 'number' ? options?.minLength : 0;
-	watchValidator(
-		component,
-		propName,
-		(value): boolean =>
-			typeof value === 'string' && value.length >= minLength && (typeof options?.maxLength === 'undefined' || value.length <= options.maxLength),
-		new Set([`String`]),
-		value,
-		options,
-	);
-};
-
-export const watchNumber = (component: Generic.Element.Component, propName: string, value?: number, options?: WatchNumberOptions): void => {
-	watchValidator(
-		component,
-		propName,
-		(value): boolean =>
-			typeof value === 'number' &&
-			(typeof options?.min === 'undefined' || (typeof options?.min === 'number' && value >= options.min)) &&
-			(typeof options?.max === 'undefined' || (typeof options?.max === 'number' && value <= options.max)),
-		new Set(['Number']),
-		value,
-		options,
-	);
-};
-
-export const watchJsonArrayString = <T>(
-	component: Generic.Element.Component,
-	propName: string,
-	itemValidation: (item: T) => boolean,
-	value?: Stringified<T[]>,
-	arrayValidation: (items: T[]) => boolean = (items: T[]) => items === items, // nochmal hirnen
-	options: WatchOptions = {},
-): void => {
-	emptyStringByArrayHandler(value, () => {
-		objectObjectHandler(value, () => {
-			if (typeof value === 'undefined') {
-				value = [];
-			}
-			try {
-				try {
-					value = parseJson<T[]>(value);
-				} catch {
-					// value behält den ursprünglichen Wert
-				}
-				if (Array.isArray(value)) {
-					const invalid = value.find((item: T) => !itemValidation(item));
-					if (invalid === undefined && arrayValidation(value)) {
-						setState(component, propName, value, options.hooks);
-					} else {
-						objectObjectHandler(invalid, () => {
-							Log.debug(invalid);
-							throw new Error(`↑ The schema for the property (_options) is not valid. The value will not be changed.`);
-						});
-					}
-				} else {
-					objectObjectHandler(value, () => {
-						Log.debug(value);
-						throw new Error(`↑ The schema for the property (_options) is not valid. The value will not be changed.`);
-					});
-				}
-			} catch (error) {
-				/**
-				 * TODO: Wir haben einen Known-Bug beim Propergieren von Zeichenkettenliste (string[]).
-				 */
-				Log.debug(error);
-				// devHint(`Known bug: String array (string[])`);
-			}
-		});
 	});
 };
 
@@ -297,7 +76,14 @@ export const mapStringOrBoolean2String = (value?: string | boolean): string | un
 	return typeof value === 'string' ? value : mapBoolean2String(value);
 };
 
-const querySelectorShadow = <T extends Element>(selector: string, rootNode: Document | HTMLElement | ShadowRoot): T | null => {
+/**
+ * Traverses the DOM including shadow roots and slotted elements via BFS.
+ * `onNode` is called once per node; returning `true` stops traversal early.
+ */
+const traverseShadowDom = (rootNode: ParentNode, onNode: (node: ParentNode) => boolean): void => {
+	if (!rootNode) {
+		return;
+	}
 	const visited = new Set<Node>();
 	const queue: ParentNode[] = [rootNode];
 	let index = 0;
@@ -307,8 +93,8 @@ const querySelectorShadow = <T extends Element>(selector: string, rootNode: Docu
 			continue;
 		}
 		visited.add(current);
-		if (current instanceof Element && current.matches(selector)) {
-			return current as T;
+		if (onNode(current)) {
+			return;
 		}
 		const children = Array.from(current.children || []);
 		for (let i = 0; i < children.length; i++) {
@@ -326,41 +112,28 @@ const querySelectorShadow = <T extends Element>(selector: string, rootNode: Docu
 			}
 		}
 	}
-	return null;
 };
 
-const querySelectorAllShadow = <T extends Element>(selector: string, rootNode: Document | HTMLElement | ShadowRoot): T[] => {
-	const visited = new Set<Node>();
+const querySelectorShadow = <T extends Element>(selector: string, rootNode: ParentNode): T | null => {
+	let result: T | null = null;
+	traverseShadowDom(rootNode, (current) => {
+		if (current instanceof Element && current.matches(selector)) {
+			result = current as T;
+			return true;
+		}
+		return false;
+	});
+	return result;
+};
+
+const querySelectorAllShadow = <T extends Element>(selector: string, rootNode: ParentNode): T[] => {
 	const results: T[] = [];
-	const resultSet = new Set<Element>();
-	const queue: ParentNode[] = [rootNode];
-	let index = 0;
-	while (index < queue.length) {
-		const current = queue[index++];
-		if (visited.has(current)) {
-			continue;
-		}
-		visited.add(current);
-		if (current instanceof Element && current.matches(selector) && !resultSet.has(current)) {
+	traverseShadowDom(rootNode, (current) => {
+		if (current instanceof Element && current.matches(selector)) {
 			results.push(current as T);
-			resultSet.add(current);
 		}
-		const children = Array.from(current.children || []);
-		for (let i = 0; i < children.length; i++) {
-			queue.push(children[i]);
-		}
-		if (current instanceof HTMLElement && current.shadowRoot) {
-			queue.push(current.shadowRoot);
-		}
-		if (current instanceof HTMLSlotElement) {
-			const assigned = current.assignedNodes({ flatten: true });
-			for (let i = 0; i < assigned.length; i++) {
-				if (assigned[i] instanceof Element) {
-					queue.push(assigned[i] as HTMLElement);
-				}
-			}
-		}
-	}
+		return false;
+	});
 	return results;
 };
 

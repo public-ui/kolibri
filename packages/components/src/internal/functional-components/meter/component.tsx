@@ -1,28 +1,30 @@
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
-import type { TranslationKey } from '../../../i18n';
-import { translate } from '../../../i18n';
 
+import { translate } from '../../../i18n';
+import { trimLabel } from '../../../schema';
+import { bem } from '../../../schema/bem-registry';
+import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
+import { renderLabelWithLang } from '../span/component';
 import type { MeterApi } from './api';
 
 type MeterState = 'optimum' | 'suboptimal' | 'critical';
 
+const meterBem = bem.forBlock('kol-meter');
+
+/** Classifies the value like the native `<meter>`, which takes (min + max) / 2 as the optimum when none is set. */
 function getMeterState(value: number, min: number, max: number, low: number | undefined, high: number | undefined, optimum: number | undefined): MeterState {
 	const effectiveLow = low ?? min;
 	const effectiveHigh = high ?? max;
-
-	if (optimum === undefined) {
-		const inMidRegion = value >= effectiveLow && value <= effectiveHigh;
-		return inMidRegion ? 'optimum' : 'suboptimal';
-	}
+	const effectiveOptimum = optimum ?? (min + max) / 2;
 
 	const inLowRegion = value < effectiveLow;
 	const inHighRegion = value > effectiveHigh;
 	const inMidRegion = !inLowRegion && !inHighRegion;
 
-	const optimumInLow = optimum < effectiveLow;
-	const optimumInHigh = optimum > effectiveHigh;
+	const optimumInLow = effectiveOptimum < effectiveLow;
+	const optimumInHigh = effectiveOptimum > effectiveHigh;
 
 	if (optimumInLow) {
 		if (inLowRegion) return 'optimum';
@@ -38,97 +40,85 @@ function getMeterState(value: number, min: number, max: number, low: number | un
 	}
 }
 
-type MeterFCProps = Omit<FunctionalComponentProps<MeterApi>, 'high' | 'low' | 'optimum'> & {
+/**
+ * The web component passes every prop of this FC explicitly: the boundaries stay `undefined` when
+ * the consumer does not set them (no state classification then), while `max`, `min` and `unit`
+ * always carry their config default.
+ */
+type MeterFCProps = Omit<FunctionalComponentProps<MeterApi>, 'high' | 'low' | 'max' | 'min' | 'optimum' | 'unit'> & {
 	high: number | undefined;
 	low: number | undefined;
+	max: number;
+	min: number;
 	optimum: number | undefined;
+	unit: string;
 };
 
 export const MeterFC: FC<MeterFCProps> = (props) => {
-	const { high, label, low, liveValue, max, min, optimum, orientation, unit, value } = props;
+	const { high, label, low, max, min, optimum, orientation, unit, value } = props;
 
+	/** A missing value renders as “no value”: the native meter keeps its default, the display stays empty. */
+	const hasValue = value !== undefined && value !== null;
 	const isVertical = orientation === 'vertical';
 	const isPercentage = unit === '%';
-	const displayValue = isPercentage ? Math.round(((value - min) / (max - min)) * 100) : value;
-	const liveMeterValue = isPercentage ? `${Math.round(((liveValue - min) / (max - min)) * 100)}` : liveValue;
-	const valueColumnWidth = `${`${(isPercentage ? 100 : max) + 1}`.length}ch`;
-	const fillPercentage = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
-	const state = getMeterState(value, min, max, low, high, optimum);
+	// A degenerate range (min === max) has no progress, so the percentage is defined as 0 instead of NaN.
+	const displayValue = !hasValue ? '' : isPercentage ? (max === min ? 0 : Math.round(((value - min) / (max - min)) * 100)) : value;
+	const state = getMeterState(hasValue ? value : min, min, max, low, high, optimum);
 
 	// State classification is only meaningful when low or high boundaries are defined
 	const hasStateClassification = low !== undefined || high !== undefined;
-	const stateLabel = hasStateClassification ? translate(`kol-meter-state-${state}` as TranslationKey) : '';
+	let stateLabel = '';
+	if (hasStateClassification) {
+		if (state === 'critical') {
+			stateLabel = translate('kol-meter-state-critical');
+		} else if (state === 'optimum') {
+			stateLabel = translate('kol-meter-state-optimum');
+		} else {
+			stateLabel = translate('kol-meter-state-suboptimal');
+		}
+	}
 
-	const liveValueText = isPercentage
-		? translate('kol-live-value', { placeholders: { value: String(liveMeterValue), unit } })
-		: translate('kol-live-value-bounded', { placeholders: { value: String(liveMeterValue), max: String(max), unit } });
-	const liveValueWithState = hasStateClassification ? `${liveValueText} – ${stateLabel}` : liveValueText;
+	const staticValueText = !hasValue
+		? ''
+		: isPercentage
+			? translate('kol-live-value', { placeholders: { value: String(displayValue), unit } })
+			: translate('kol-live-value-bounded', { placeholders: { value: String(displayValue), max: String(max), unit } });
+	const staticValueWithState = hasStateClassification ? `${staticValueText} – ${stateLabel}` : staticValueText;
 
-	const fillClass = {
-		'kol-meter__bar-fill': true,
-		'kol-meter__bar-fill--optimum': state === 'optimum',
-		'kol-meter__bar-fill--suboptimal': state === 'suboptimal',
-		'kol-meter__bar-fill--critical': state === 'critical',
-	};
+	const charCount = max.toString().length > min.toString().length ? max.toString().length + 'ch' : min.toString().length + 'ch';
 
 	return (
-		<div class={{ 'kol-meter': true, 'kol-meter--vertical': isVertical }}>
-			<div aria-hidden="true" class="kol-meter__bar">
-				<div class="kol-meter__bar-label">
-					{label}
+		<BemRootNodeFC block="kol-meter" modifiers={{ vertical: isVertical }}>
+			<div class={meterBem('bar')}>
+				<div class={meterBem('bar-label')}>
+					{renderLabelWithLang(label)}
 					{hasStateClassification && (
-						<span class={`kol-meter__bar-state kol-meter__bar-state--${state}`}>
+						<span class={meterBem('bar-state', { [state]: true })}>
 							{' – '}
 							{stateLabel}
 						</span>
 					)}
 				</div>
 
-				{isVertical ? (
-					<div class="kol-meter__bar-track">
-						<div class={fillClass} style={{ height: `calc((100% - 6px) * ${fillPercentage / 100})` }}></div>
-					</div>
-				) : (
-					<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="12" overflow="visible">
-						<rect
-							class="kol-meter__bar-background"
-							x="1"
-							y="1"
-							height="11"
-							rx="5"
-							fill="currentColor"
-							stroke="currentColor"
-							stroke-width="3"
-							width="100%"
-						></rect>
-						<rect class="kol-meter__bar-border" x="1" y="1" height="11" rx="5" fill="currentColor" stroke="currentColor" stroke-width="1" width="100%"></rect>
-						<rect
-							class={fillClass}
-							x="3"
-							y="3"
-							height="7"
-							rx="3.5"
-							fill="currentColor"
-							stroke="currentColor"
-							stroke-width="3"
-							style={{ width: `calc(${fillPercentage}% - 4px)` }}
-						></rect>
-					</svg>
-				)}
-
-				<span class="kol-meter__value-unit">
-					<span class="kol-meter__value" style={isVertical ? {} : { width: valueColumnWidth }}>
+				<div class={meterBem('bar-track')}>
+					<meter
+						aria-label={trimLabel(label)}
+						aria-valuetext={staticValueWithState || undefined}
+						high={high}
+						low={low}
+						max={max}
+						min={min}
+						optimum={optimum}
+						value={hasValue ? value : undefined}
+					></meter>
+				</div>
+				<span class={meterBem('value-unit')}>
+					<span class={meterBem('value')} style={{ 'min-width': charCount }}>
 						{displayValue}
 					</span>
-					{'\u00A0'}
-					<span class="kol-meter__unit">{unit}</span>
+					<span class={meterBem('unit')}>{unit}</span>
 				</span>
 			</div>
-
-			<meter aria-label={label} class="visually-hidden" high={high} low={low} max={max} min={min} optimum={optimum} value={value}></meter>
-			<span aria-live="polite" aria-relevant="additions text" class="visually-hidden">
-				{liveValueWithState}
-			</span>
-		</div>
+		</BemRootNodeFC>
 	);
 };

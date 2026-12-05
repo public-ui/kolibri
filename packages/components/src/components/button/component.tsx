@@ -1,499 +1,349 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+
+import type { ButtonWebComponentInterface } from '../../internal/functional-components/button/api';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
+	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
 	AriaSelectedPropType,
-	ButtonAPI,
 	ButtonCallbacksPropType,
-	ButtonStates,
 	ButtonTypePropType,
+	ClickableElement,
 	CustomClassPropType,
 	DisabledPropType,
 	FocusableElement,
 	HideLabelPropType,
 	IconsPropType,
-	IdPropType,
 	InlinePropType,
+	KolFocusOptions,
 	LabelWithExpertSlotPropType,
+	NamePropType,
 	ShortKeyPropType,
 	StencilUnknown,
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	VariantClassNamePropType,
 } from '../../schema';
-import {
-	mapBoolean2String,
-	mapStringOrBoolean2String,
-	setEventTarget,
-	setState,
-	showExpertSlot,
-	validateAccessKey,
-	validateAlternativeButtonLinkRole,
-	validateAriaControls,
-	validateAriaDescription,
-	validateAriaExpanded,
-	validateAriaSelected,
-	validateButtonCallbacks,
-	validateButtonType,
-	validateCustomClass,
-	validateDisabled,
-	validateHideLabel,
-	validateIcons,
-	validateInline,
-	validateLabelWithExpertSlot,
-	validateShortKey,
-	validateTooltipAlign,
-	validateVariantClassName,
-	watchString,
-} from '../../schema';
-import { validateTabIndex } from '../../schema/props/tab-index';
-
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import { SpanFC } from '../../internal/functional-components/span/component';
-import { TooltipFC } from '../../internal/functional-components/tooltip/component';
-import { TooltipController } from '../../internal/functional-components/tooltip/controller';
-import type { AriaHasPopupPropType } from '../../schema/props/aria-has-popup';
-import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
-import clsx from '../../utils/clsx';
-import { setClick } from '../../utils/element-click';
-import { setFocus } from '../../utils/element-focus';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
-import { propagateResetEventToForm, propagateSubmitEventToForm } from '../form/controller';
-import { AssociatedInputController } from '../input-adapter-leanup/associated.controller';
+import { createUniqueId } from '../../utils/dev.utils';
+import { delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { BaseButtonWebComponent } from './base';
 
 /**
- * @internal
+ * The **Button** component is used to present users with action options and arrange them in a clear hierarchy. It helps users find the most important actions on a page or within a viewport and allows them to execute those actions. The button label clearly indicates which action will be triggered. Buttons allow users to confirm a change, complete steps in a task, or make decisions.
+ *
+ * @slot expert - Custom label content, e.g. for rich text or icons. https://public-ui.github.io/docs/concepts/expert-slot
  */
 @Component({
-	tag: 'kol-button-wc',
-	shadow: false,
+	tag: 'kol-button',
+	styleUrls: {
+		default: './style.scss',
+	},
+	shadow: true,
 })
-export class KolButtonWc implements ButtonAPI, FocusableElement {
-	@Element() private readonly host?: HTMLKolButtonWcElement;
-	private buttonRef?: HTMLButtonElement;
-	private readonly tooltipCtrl = new TooltipController(BaseWebComponent.stateLess);
+export class KolButton extends BaseButtonWebComponent implements ButtonWebComponentInterface, ClickableElement, FocusableElement {
+	@Element()
+	protected readonly host?: HTMLKolButtonElement;
+
+	@State()
+	public ariaDescriptionId: string = createUniqueId('aria-description');
+
+	public constructor() {
+		super();
+		this.initFormAssociation();
+	}
+
+	/**
+	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
+	 */
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
+
+	@Watch('_accessKey')
+	public watchAccessKey(value?: AccessKeyPropType): void {
+		this.applyAccessKey(value, this._shortKey);
+	}
+
+	/**
+	 * Defines which elements are controlled by this component. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls)
+	 */
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
+
+	@Watch('_ariaControls')
+	public watchAriaControls(value?: AriaControlsPropType): void {
+		this.applyAriaControls(value);
+	}
+
+	/**
+	 * Defines the value for the aria-description attribute.
+	 */
+	@Prop()
+	public _ariaDescription?: AriaDescriptionPropType = undefined;
+
+	@Watch('_ariaDescription')
+	public watchAriaDescription(value?: AriaDescriptionPropType): void {
+		this.applyAriaDescription(value);
+	}
+
+	/**
+	 * Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)
+	 */
+	@Prop()
+	public _ariaExpanded?: AriaExpandedPropType = undefined;
+
+	@Watch('_ariaExpanded')
+	public watchAriaExpanded(value?: AriaExpandedPropType): void {
+		this.applyAriaExpanded(value);
+	}
+
+	/**
+	 * Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)
+	 */
+	@Prop()
+	public _ariaSelected?: AriaSelectedPropType = undefined;
+
+	@Watch('_ariaSelected')
+	public watchAriaSelected(value?: AriaSelectedPropType): void {
+		this.applyAriaSelected(value);
+	}
+
+	/**
+	 * Defines the custom class attribute if _variant="custom" is set.
+	 * @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.
+	 */
+	@Prop()
+	public _customClass?: CustomClassPropType = undefined;
+
+	@Watch('_customClass')
+	public watchCustomClass(value?: CustomClassPropType): void {
+		this.applyCustomClass(value);
+	}
+
+	/**
+	 * Makes the element not focusable and ignore all events.
+	 */
+	@Prop()
+	public _disabled?: DisabledPropType = false;
+
+	@Watch('_disabled')
+	public watchDisabled(value?: DisabledPropType): void {
+		this.applyDisabled(value);
+	}
+
+	/**
+	 * Hides the caption by default and displays the caption text with a tooltip when the
+	 * interactive element is focused or the mouse is over it.
+	 */
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
+
+	@Watch('_hideLabel')
+	public watchHideLabel(value?: HideLabelPropType): void {
+		this.applyHideLabel(value);
+	}
+
+	/**
+	 * Defines the icon classnames.
+	 */
+	@Prop()
+	public _icons?: IconsPropType = undefined;
+
+	@Watch('_icons')
+	public watchIcons(value?: IconsPropType): void {
+		this.applyIcons(value);
+	}
+
+	/**
+	 * Defines whether the component is displayed as a standalone block or inline without enforcing a minimum size of 44px.
+	 */
+	@Prop()
+	public _inline?: InlinePropType = false;
+
+	@Watch('_inline')
+	public watchInline(value?: InlinePropType): void {
+		this.applyInline(value);
+	}
+
+	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
+	 */
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelWithExpertSlotPropType): void {
+		this.applyLabel(value);
+	}
+
+	/**
+	 * Defines the technical name of an input field.
+	 */
+	@Prop()
+	public _name?: NamePropType = undefined;
+
+	@Watch('_name')
+	public watchName(value?: NamePropType): void {
+		this.applyName(value);
+	}
+
+	/**
+	 * Defines the callback functions for button events.
+	 */
+	@Prop()
+	public _on?: ButtonCallbacksPropType<StencilUnknown> = undefined;
+
+	@Watch('_on')
+	public watchOn(value?: ButtonCallbacksPropType<StencilUnknown>): void {
+		this.applyOn(value);
+	}
+
+	/**
+	 * Defines the role of the components primary element.
+	 *
+	 * @deprecated We prefer the semantic role of the HTML element and do not allow for customization. We will remove this prop in the future.
+	 */
+	@Prop()
+	public _role?: AlternativeButtonLinkRolePropType = undefined;
+
+	@Watch('_role')
+	public watchRole(value?: AlternativeButtonLinkRolePropType): void {
+		this.applyRole(value);
+	}
+
+	/**
+	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
+	 */
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
+
+	@Watch('_shortKey')
+	public watchShortKey(value?: ShortKeyPropType): void {
+		this.applyShortKey(value, this._accessKey);
+	}
+
+	/**
+	 * Selector for synchronizing the value with another input element.
+	 * @internal
+	 */
+	@Prop()
+	public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
+
+	@Watch('_syncValueBySelector')
+	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
+		this.applySyncValueBySelector(value);
+	}
+
+	/**
+	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
+	 */
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'top';
+
+	@Watch('_tooltipAlign')
+	public watchTooltipAlign(value?: TooltipAlignPropType): void {
+		this.applyTooltipAlign(value);
+	}
+
+	/**
+	 * Defines either the type of the component or of the components interactive element.
+	 */
+	@Prop()
+	public _type?: ButtonTypePropType = 'button';
+
+	@Watch('_type')
+	public watchType(value?: ButtonTypePropType): void {
+		this.applyType(value);
+	}
+
+	/**
+	 * Defines the value of the element.
+	 */
+	@Prop()
+	public _value?: StencilUnknown = undefined;
+
+	@Watch('_value')
+	public watchValue(value?: StencilUnknown): void {
+		this.applyValue(value);
+	}
+
+	/**
+	 * Defines which variant should be used for presentation.
+	 */
+	@Prop()
+	public _variant?: VariantClassNamePropType = undefined;
+
+	@Watch('_variant')
+	public watchVariant(value?: VariantClassNamePropType): void {
+		this.applyVariant(value);
+	}
+
+	/**
+	 * Returns the current value.
+	 */
+	@Method()
+	public getValue(): Promise<StencilUnknown> {
+		return Promise.resolve(this._value);
+	}
 
 	/**
 	 * Sets focus on the internal element.
 	 */
 	@Method()
-	public async focus(): Promise<void> {
-		return setFocus(this.buttonRef!);
+	@delegateFocus('ctaRef')
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
 	}
 
 	/**
 	 * Clicks the primary interactive element inside this component.
 	 */
 	@Method()
+	@delegateClick('ctaRef')
 	public async click(): Promise<void> {
-		return setClick(this.buttonRef!);
-	}
-
-	private readonly setButtonRef = (ref?: HTMLButtonElement) => {
-		this.buttonRef = ref;
-	};
-
-	private readonly onClick = (event: MouseEvent) => {
-		event.stopPropagation();
-		this.tooltipCtrl.hideTooltip();
-
-		if (this.state._type === 'submit') {
-			propagateSubmitEventToForm({
-				form: this.host,
-				ref: this.buttonRef,
-			});
-		} else if (this.state._type === 'reset') {
-			propagateResetEventToForm({
-				form: this.host,
-				ref: this.buttonRef,
-			});
-		} else {
-			// TODO: Static form handling
-			this.controller.setFormAssociatedValue(this.state._value);
-
-			// Callback
-			if (typeof this.state._on?.onClick === 'function') {
-				setEventTarget(event, this.buttonRef);
-				this.state._on?.onClick(event, this.state._value);
-			}
-		}
-
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.click, this.state._value);
-		}
-	};
-
-	private readonly onMouseDown = (event: MouseEvent) => {
-		this.state?._on?.onMouseDown?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.mousedown);
-		}
-	};
-
-	private readonly onFocus = (event: FocusEvent) => {
-		this.state?._on?.onFocus?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.focus);
-		}
-	};
-
-	private readonly onBlur = (event: FocusEvent) => {
-		this.state?._on?.onBlur?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.blur);
-		}
-	};
-
-	public render(): JSX.Element {
-		const hasExpertSlot = showExpertSlot(this.state._label);
-		const ariaDescription = this.state._ariaDescription?.trim();
-		const badgeText = this.state._accessKey || this.state._shortKey;
-		const isDisabled = this.state._disabled === true;
-		const hideLabel = this.state._hideLabel === true;
-
-		return (
-			<Host>
-				<button
-					ref={this.setButtonRef}
-					accessKey={this.state._accessKey}
-					aria-controls={this.state._ariaControls}
-					aria-description={ariaDescription || undefined}
-					aria-expanded={mapBoolean2String(this.state._ariaExpanded)}
-					aria-haspopup={this._ariaHasPopup}
-					aria-keyshortcuts={this.state._shortKey}
-					aria-label={hideLabel && typeof this.state._label === 'string' && this.state._label.length > 0 ? this.state._label : undefined}
-					aria-selected={mapStringOrBoolean2String(this.state._ariaSelected)}
-					class={clsx('kol-button', {
-						'kol-button--disabled': isDisabled,
-						[`kol-button--${this.state._variant as string}`]: this.state._variant !== 'custom',
-						'kol-button--inline': this.state._inline === true,
-						'kol-button--standalone': this.state._inline === false,
-						'kol-button--hide-label': hideLabel,
-						[this.state._customClass as string]: typeof this.state._customClass === 'string' && this.state._customClass.length > 0,
-					})}
-					disabled={isDisabled}
-					id={this.state._id}
-					name={this.state._name}
-					onClick={this.onClick}
-					onMouseDown={this.onMouseDown}
-					onFocus={this.onFocus}
-					onBlur={this.onBlur}
-					role={this.state._role}
-					tabIndex={this.state._tabIndex}
-					type={this.state._type}
-				>
-					<SpanFC class="kol-button__text" badgeText={badgeText} icons={this.state._icons} hideLabel={hideLabel} label={hasExpertSlot ? '' : this.state._label}>
-						<slot name="expert" slot="expert"></slot>
-					</SpanFC>
-				</button>
-				{hideLabel && typeof this.state._label === 'string' && this.state._label.length > 0 && (
-					<div class="kol-button__tooltip">
-						<TooltipFC
-							badgeText={badgeText || ''}
-							label={this.state._label}
-							id={this.tooltipCtrl.getRenderProp('id')}
-							refFloating={this.tooltipCtrl.setTooltipElementRef}
-						/>
-					</div>
-				)}
-			</Host>
-		);
-	}
-
-	private readonly controller: AssociatedInputController;
-
-	/**
-	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
-	 */
-	@Prop() public _accessKey?: AccessKeyPropType;
-
-	/**
-	 * Defines which elements are controlled by this component. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls)
-	 */
-	@Prop() public _ariaControls?: string;
-
-	/**
-	 * Defines the value for the aria-description attribute.
-	 */
-	@Prop() public _ariaDescription?: AriaDescriptionPropType;
-
-	/**
-	 * Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)
-	 */
-	@Prop() public _ariaExpanded?: boolean;
-
-	/**
-	 * Defines the aria-haspopup attribute. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup)
-	 * @internal
-	 */
-	@Prop() public _ariaHasPopup?: AriaHasPopupPropType;
-
-	/**
-	 * Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)
-	 */
-	@Prop() public _ariaSelected?: boolean;
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop() public _customClass?: CustomClassPropType;
-
-	/**
-	 * Makes the element not focusable and ignore all events.
-	 */
-	@Prop() public _disabled?: boolean = false;
-
-	/**
-	 * Hides the caption by default and displays the caption text with a tooltip when the
-	 * interactive element is focused or the mouse is over it.
-	 * @TODO: Change type back to `HideLabelPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _hideLabel?: boolean = false;
-
-	/**
-	 * Defines the icon classnames (e.g. `_icons="fa-solid fa-user"`).
-	 */
-	@Prop() public _icons?: IconsPropType;
-
-	/**
-	 * Defines the internal ID of the primary component element.
-	 * @internal
-	 */
-	@Prop() public _id?: IdPropType;
-
-	/**
-	 * Defines whether the component is displayed as a standalone block or inline without enforcing a minimum size of 44px.
-	 */
-	@Prop() public _inline?: InlinePropType = false;
-
-	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `false` to enable the expert slot.
-	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
-
-	/**
-	 * Defines the technical name of an input field.
-	 */
-	@Prop() public _name?: string;
-
-	/**
-	 * Defines the callback functions for button events.
-	 */
-	@Prop() public _on?: ButtonCallbacksPropType<StencilUnknown>;
-
-	/**
-	 * Defines the role of the components primary element.
-	 */
-	@Prop() public _role?: AlternativeButtonLinkRolePropType;
-
-	/**
-	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
-	 */
-	@Prop() public _shortKey?: ShortKeyPropType;
-
-	/**
-	 * Selector for synchronizing the value with another input element.
-	 * @internal
-	 */
-	@Prop() public _syncValueBySelector?: SyncValueBySelectorPropType;
-
-	/**
-	 * Defines which tab-index the primary element of the component has. (https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex)
-	 */
-	@Prop() public _tabIndex?: number;
-
-	/**
-	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
-	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'top';
-
-	/**
-	 * Defines either the type of the component or of the components interactive element.
-	 */
-	@Prop() public _type?: ButtonTypePropType = 'button';
-
-	/**
-	 * Defines the value of the element.
-	 */
-	@Prop() public _value?: StencilUnknown;
-
-	/**
-	 * Defines which variant should be used for presentation.
-	 * @internal
-	 */
-	@Prop() public _variant?: VariantClassNamePropType;
-
-	@State() public state: ButtonStates = {
-		_icons: {},
-		_label: '', // ⚠ required
-		_on: {},
-		_type: 'button',
-		_variant: 'normal',
-	};
-
-	public constructor() {
-		this.controller = new AssociatedInputController(this, 'button', this.host);
-	}
-
-	@Watch('_accessKey')
-	public validateAccessKey(value?: AccessKeyPropType): void {
-		validateAccessKey(this, value);
-		validateAccessAndShortKey(value, this._shortKey);
-	}
-
-	@Watch('_ariaControls')
-	public validateAriaControls(value?: string): void {
-		validateAriaControls(this, value);
-	}
-
-	@Watch('_ariaDescription')
-	public validateAriaDescription(value?: AriaDescriptionPropType): void {
-		validateAriaDescription(this, value);
-	}
-
-	@Watch('_ariaExpanded')
-	public validateAriaExpanded(value?: AriaExpandedPropType): void {
-		validateAriaExpanded(this, value);
-	}
-
-	@Watch('_ariaSelected')
-	public validateAriaSelected(value?: AriaSelectedPropType): void {
-		validateAriaSelected(this, value);
-	}
-
-	@Watch('_customClass')
-	public validateCustomClass(value?: CustomClassPropType): void {
-		validateCustomClass(this, value);
-	}
-
-	@Watch('_disabled')
-	public validateDisabled(value?: DisabledPropType): void {
-		validateDisabled(this, value);
-	}
-
-	@Watch('_hideLabel')
-	public validateHideLabel(value?: HideLabelPropType): void {
-		validateHideLabel(this, value);
-	}
-
-	@Watch('_icons')
-	public validateIcons(value?: IconsPropType): void {
-		validateIcons(this, value);
-	}
-
-	@Watch('_id')
-	public validateId(value?: IdPropType): void {
-		watchString(this, '_id', value);
-	}
-
-	@Watch('_inline')
-	public validateInline(value?: InlinePropType): void {
-		validateInline(this, value, {
-			defaultValue: false,
-		});
-	}
-
-	@Watch('_label')
-	public validateLabel(value?: LabelWithExpertSlotPropType): void {
-		validateLabelWithExpertSlot(this, value, {
-			required: true,
-		});
-		this.tooltipCtrl.watchLabel(typeof value === 'string' ? value : undefined);
-	}
-
-	@Watch('_name')
-	public validateName(value?: string): void {
-		this.controller.validateName(value);
-	}
-
-	@Watch('_on')
-	public validateOn(value?: ButtonCallbacksPropType<StencilUnknown>): void {
-		validateButtonCallbacks(this, value);
-	}
-
-	@Watch('_role')
-	public validateRole(value?: AlternativeButtonLinkRolePropType): void {
-		validateAlternativeButtonLinkRole(this, value);
-	}
-
-	@Watch('_shortKey')
-	public validateShortKey(value?: ShortKeyPropType): void {
-		validateShortKey(this, value);
-		validateAccessAndShortKey(this._accessKey, value);
-	}
-
-	@Watch('_syncValueBySelector')
-	public validateSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
-		this.controller.validateSyncValueBySelector(value);
-	}
-
-	@Watch('_tabIndex')
-	public validateTabIndex(value?: number): void {
-		validateTabIndex(this, value);
-	}
-
-	@Watch('_tooltipAlign')
-	public validateTooltipAlign(value?: TooltipAlignPropType): void {
-		validateTooltipAlign(this, value);
-		this.tooltipCtrl.watchAlign(value);
-	}
-
-	@Watch('_type')
-	public validateType(value?: ButtonTypePropType): void {
-		validateButtonType(this, value);
-	}
-
-	@Watch('_value')
-	public validateValue(value?: StencilUnknown): void {
-		setState(this, '_value', value);
-		this.controller.setFormAssociatedValue(this.state._value);
-	}
-
-	@Watch('_variant')
-	public validateVariant(value?: VariantClassNamePropType): void {
-		validateVariantClassName(this, value);
+		return Promise.resolve();
 	}
 
 	public componentWillLoad(): void {
-		this.validateAccessKey(this._accessKey);
-		this.validateAriaControls(this._ariaControls);
-		this.validateAriaDescription(this._ariaDescription);
-		this.validateAriaExpanded(this._ariaExpanded);
-		this.validateAriaSelected(this._ariaSelected);
-		this.validateCustomClass(this._customClass);
-		this.validateDisabled(this._disabled);
-		this.validateHideLabel(this._hideLabel);
-		this.validateIcons(this._icons);
-		this.validateId(this._id);
-		this.validateInline(this._inline);
-		this.validateLabel(this._label);
-		this.validateName(this._name);
-		this.validateOn(this._on);
-		this.validateRole(this._role);
-		this.validateShortKey(this._shortKey);
-		this.validateSyncValueBySelector(this._syncValueBySelector);
-		this.validateTabIndex(this._tabIndex);
-		this.validateTooltipAlign(this._tooltipAlign);
-		this.validateType(this._type);
-		this.validateValue(this._value);
-		this.validateVariant(this._variant);
-		validateAccessAndShortKey(this._accessKey, this._shortKey);
-		this.tooltipCtrl.componentWillLoad({
-			label: typeof this.state._label === 'string' ? this.state._label : '',
-			align: this._tooltipAlign,
-		});
+		this.unsetButtonTabIndex();
+
+		this.watchAccessKey(this._accessKey);
+		this.watchAriaControls(this._ariaControls);
+		this.watchAriaDescription(this._ariaDescription);
+		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaSelected(this._ariaSelected);
+		this.watchCustomClass(this._customClass);
+		this.watchDisabled(this._disabled);
+		this.watchHideLabel(this._hideLabel);
+		this.watchIcons(this._icons);
+		this.watchInline(this._inline);
+		this.watchLabel(this._label);
+		this.watchName(this._name);
+		this.watchOn(this._on);
+		this.watchRole(this._role);
+		this.watchShortKey(this._shortKey);
+		this.watchSyncValueBySelector(this._syncValueBySelector);
+		this.watchTooltipAlign(this._tooltipAlign);
+		this.watchType(this._type);
+		this.watchValue(this._value);
+		this.watchVariant(this._variant);
+
+		this.initTooltipBehavior();
 	}
 
 	public componentDidRender(): void {
-		if (this.buttonRef) {
-			this.tooltipCtrl.syncListeners(undefined, this.buttonRef, true);
-		}
+		this.syncTooltipListeners();
 	}
 
 	public disconnectedCallback(): void {
-		this.tooltipCtrl.destroy();
+		this.destroyTooltipBehavior();
+	}
+
+	public render(): JSX.Element {
+		return <Host>{this.renderButtonFC()}</Host>;
 	}
 }

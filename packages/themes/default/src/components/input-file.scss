@@ -2,10 +2,8 @@
 @use '../mixins/input-text.scss' as *;
 @use '../mixins/to-rem' as *;
 @use '../mixins/button' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
 	@include kol-input-text('kol-input-container__container');
 	@include kol-button('kol-button');
 
@@ -21,21 +19,27 @@
 		&--is-dragover {
 			border-color: var(--color-primary);
 		}
-	}
 
-	.kol-button {
-		min-height: to-rem(40);
-		&__text {
-			white-space: nowrap;
-			border-bottom-left-radius: 0;
-			border-bottom-right-radius: calc(var(--border-radius) - 2px);
-			border-top-left-radius: 0;
-			border-top-right-radius: calc(var(--border-radius) - 2px);
+		&__button.kol-button {
+			/* The 40px override must shrink BOTH elements: the root (pinned to the 44px a11y
+			   minimum by the button styles) and the interactive element (pinned directly by the
+			   a11y layer). */
+			min-height: to-rem(40);
+
+			.kol-button__interactive-element {
+				min-height: to-rem(40);
+			}
+
+			.kol-button__text {
+				white-space: nowrap;
+				border-bottom-left-radius: 0;
+				border-bottom-right-radius: calc(var(--border-radius) - 2px);
+				border-top-left-radius: 0;
+				border-top-right-radius: calc(var(--border-radius) - 2px);
+			}
 		}
 	}
-
 	.kol-input {
-		background-color: transparent;
-		padding-top: calc(0.5em + to-rem(2));
+		opacity: 0;
 	}
 }

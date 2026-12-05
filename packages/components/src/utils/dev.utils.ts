@@ -1,7 +1,6 @@
-import { Log, getDocument, isTestMode, setColorContrastAnalysis, setExperimentalMode } from '../schema';
-
 import { Env } from '@stencil/core';
-import { getWindow } from '../schema';
+
+import { Log, getDocument, getWindow, isTestMode, setColorContrastAnalysis, setExperimentalMode } from '../schema';
 
 const initMeta = (): void => {
 	try {
@@ -35,17 +34,20 @@ const getKoliBri = (): Record<string, unknown> => {
 	return kolibri;
 };
 
-export { getKoliBri };
-
-export const initKoliBri = (): void => {
-	initMeta();
-	Log.debug(
-		`
+/**
+ * The browser console collapses consecutive spaces of a logged string. Non-breaking spaces keep the ASCII art aligned.
+ */
+const LOGO = `
 ,--. ,--.         ,--. ,--. ,-----.           ,--.
 |  .'   /  ,---.  |  | \`--' |  |) /_  ,--.--. \`--'
 |  .   '  | .-. | |  | ,--. |  .-.  \\ |  .--' ,--.
 |  |\\   \\ | '-' | |  | |  | |  '--' / |  |    |  |
-\`--' \`--´  \`---´  \`--' \`--' \`------´  \`--'    \`--'
+\`--' \`--´  \`---´  \`--' \`--' \`------´  \`--'    \`--'`.replace(/ /g, ' ');
+
+export const initKoliBri = (): void => {
+	initMeta();
+	Log.debug(
+		`${LOGO}
 🚹 The accessible HTML-Standard | 👉 https://public-ui.github.io | ${Env.kolibriVersion}
 	`,
 		{
@@ -79,3 +81,13 @@ if (isTestMode()) {
 }
 
 export { nonce };
+
+export const createUniqueId = (prefix: string): string => `${prefix}-${nonce()}`;
+
+export const createRelatedUniqueId = (baseId: string, suffix: string): string => {
+	const separatorIndex = baseId.lastIndexOf('-');
+	if (separatorIndex === -1) return `${baseId}-${suffix}`;
+	const lastSegment = baseId.slice(separatorIndex + 1);
+	const isNonce = lastSegment === 'nonce' || /^[0-9a-f]+$/.test(lastSegment);
+	return isNonce ? `${baseId.slice(0, separatorIndex)}-${suffix}-${lastSegment}` : `${baseId}-${suffix}`;
+};

@@ -5,15 +5,4 @@ export const spinPropsConfig = {
 	optional: [labelProp, showProp, variantSpinProp],
 } as const satisfies PropsConfigShape;
 
-export type SpinApi = ApiFromConfig<
-	typeof spinPropsConfig,
-	{
-		States: {
-			showToggled: boolean;
-		};
-		Callbacks: {
-			getTranslateActionRunning: () => string;
-			getTranslateActionDone: () => string;
-		};
-	}
->;
+export type SpinApi = ApiFromConfig<typeof spinPropsConfig>;

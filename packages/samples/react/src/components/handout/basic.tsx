@@ -35,7 +35,7 @@ import {
 import type { ComponentProps, FC } from 'react';
 import React from 'react';
 
-import { useToasterService } from '../../hooks/useToasterService';
+import { useAlert } from '../../hooks/useAlert';
 import { getRoot } from '../../shares/react-roots';
 import { getTheme, getThemeName } from '../../shares/store';
 import { TABLE_DATA, type TableDataType } from './table-data';
@@ -43,7 +43,7 @@ import { TABLE_DATA, type TableDataType } from './table-data';
 type KolButtonProps = ComponentProps<typeof KolButton>;
 
 function KolButtonWrapper(props: KolButtonProps & { style: Record<string, unknown> }) {
-	const { dummyClickEventHandler } = useToasterService();
+	const { dummyClickEventHandler } = useAlert();
 	const dummyEventHandler = {
 		onClick: dummyClickEventHandler,
 	};
@@ -182,7 +182,7 @@ const renderCellContent = (element: HTMLElement, content: React.ReactNode) => {
 };
 
 export const HandoutBasic: FC = () => {
-	const { dummyClickEventHandler } = useToasterService();
+	const { dummyClickEventHandler } = useAlert();
 
 	const dummyEventHandler = {
 		onClick: dummyClickEventHandler,
@@ -242,11 +242,7 @@ export const HandoutBasic: FC = () => {
 				<KolCard className="col-span-6 sm:col-span-6 md:col-span-3 xl:col-span-2" _label="Abbreviation and Progress" _level={2}>
 					<div slot="" className="grid gap-2 p-2">
 						<p>
-							I am <KolAbbr _label="as an example">e.g.</KolAbbr> an abbreviation.
-						</p>
-
-						<p>
-							I am <KolAbbr>e.g.</KolAbbr> an abbreviation without label.
+							The <KolAbbr _label="Web Content Accessibility Guidelines">WCAG</KolAbbr> describe accessible web content.
 						</p>
 						<KolProgress _variant="bar" _max={100} _value={33} _label="Progress" />
 						<KolProgress _variant="cycle" _max={100} _value={66} _label="Progress" />
@@ -455,7 +451,7 @@ export const HandoutBasic: FC = () => {
 								<KolInputRadio _orientation="horizontal" _options="[{'label':'Mr.','value':0},{'label':'Mrs.','value':1}]" _value="0" _label={`Salutation`} />
 								<KolInputCheckbox _label="">
 									<span slot="expert">
-										I accept the <KolAbbr _label="General Terms and Conditions">AGB</KolAbbr>.
+										I accept the <KolAbbr>AGB</KolAbbr>.
 									</span>
 								</KolInputCheckbox>
 							</div>

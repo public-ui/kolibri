@@ -8,20 +8,45 @@ packages:
   - packages/adapters/vue
   - packages/components
   - packages/icons
+  - packages/ecl-icons
   - packages/samples/angular
   - packages/samples/presentation
   - packages/samples/react
   - packages/test-tag-name-transformer
   - packages/themes/bwst
   - packages/themes/default
+  - packages/themes/desy
   - packages/themes/ecl
   - packages/themes/kern
   - packages/themes
   - packages/tools/benchmark-tests
+  - packages/tools/eslint-config
   - packages/tools/kolibri-cli
   - packages/tools/hydrate-server
   - packages/tools/mcp
+  - packages/tools/size-gate
   - packages/tools/stylelint-rules
   - packages/tools/visual-tests
-overrides:
-  '@hono/node-server@<1.19.13': '>=1.19.13'
+  - packages/unstyled
+
+allowBuilds:
+  '@evilmartians/lefthook': true
+  '@modelcontextprotocol/ext-apps': true
+  '@modelcontextprotocol/inspector': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  chromedriver: true
+  edgedriver: true
+  esbuild: true
+  geckodriver: true
+  lmdb: true
+  msgpackr-extract: true
+  protobufjs: true
+  ttf2woff2: true
+  unrs-resolver: true
+
+# pnpm reads its settings from this file only; a project `.npmrc` holds registry and auth settings.
+engineStrict: true
+saveExact: true
+shamefullyHoist: true
+workspaceConcurrency: 1

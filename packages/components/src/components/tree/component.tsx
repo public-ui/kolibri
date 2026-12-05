@@ -1,81 +1,87 @@
 import type { JSX } from '@stencil/core';
-import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stencil/core';
 
 import { KolTreeItemTag, KolTreeTag } from '../../core/component-names';
-import type { FocusableElement, LabelPropType, TreeAPI, TreeStates } from '../../schema';
-import { validateLabel } from '../../schema';
+import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { TreeApi } from '../../internal/functional-components/tree/api';
+import { treePropsConfig } from '../../internal/functional-components/tree/api';
+import { TreeFC } from '../../internal/functional-components/tree/component';
+import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
+import { labelProp } from '../../internal/props';
+import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import { delegateFocus } from '../../utils/element-focus';
+
+const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemElement =>
+	(element as Element | null | undefined)?.tagName === KolTreeItemTag.toUpperCase();
 
 /**
- * @internal
+ * @slot - Children as TreeItem Components
  */
 @Component({
-	tag: 'kol-tree-wc',
-	shadow: false,
+	tag: 'kol-tree',
+	styleUrls: {
+		default: './style.scss',
+	},
+	shadow: true,
 })
-export class KolTreeWc implements TreeAPI, FocusableElement {
-	@Element() private readonly host?: HTMLKolTreeWcElement;
+export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, WebComponentInterface<TreeApi> {
+	@Element()
+	protected readonly host?: HTMLKolTreeElement;
 
-	@State() public state: TreeStates = {
-		_label: '',
-	};
 	private observer?: MutationObserver;
+
 	private treeItemElements?: HTMLKolTreeItemElement[];
-	private cachedOpenItems?: HTMLKolTreeItemElement[] | undefined;
+
+	private cachedOpenItems?: HTMLKolTreeItemElement[];
+
 	private cacheValid = false;
+
 	private rafHandle?: number;
+
+	protected readonly propsConfig: PropsConfigShape = treePropsConfig;
 
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
-	@Prop() _label!: LabelPropType;
+	@Prop()
+	public _label!: LabelPropType;
 
-	@Watch('_label') validateLabel(value?: LabelPropType): void {
-		validateLabel(this, value);
+	@Watch('_label')
+	public watchLabel(value?: LabelPropType): void {
+		this.applyProp(labelProp, value);
 	}
 
 	/**
 	 * Sets focus on the first focusable tree item.
 	 */
 	@Method()
-	public async focus(): Promise<void> {
-		const openItems = await this.getOpenTreeItemElements();
-		await openItems?.[0]?.focus();
+	public async focus(options?: KolFocusOptions): Promise<void> {
+		if (this.host) {
+			await delegateFocus(this.host, async () => {
+				const openItems = await this.getOpenTreeItemElements();
+				await openItems?.[0]?.focus(options);
+			});
+		}
 	}
 
-	/**
-	 * Invalidates the cache for open tree items.
-	 * Called by tree-item when expand/collapse occurs.
-	 * @internal
-	 */
-	@Method()
-	public async invalidateOpenItemsCache(): Promise<void> {
-		await Promise.resolve((this.cacheValid = false));
-	}
-
-	public render(): JSX.Element {
-		return (
-			<Host onSlotchange={this.handleSlotchange.bind(this)}>
-				<nav class="kol-tree" aria-label={this.state._label}>
-					<ul class="kol-tree__treeview-navigation" role="tree" aria-label={this.state._label}>
-						<slot />
-					</ul>
-				</nav>
-			</Host>
-		);
-	}
-
-	private static isTreeItem(this: void, element?: HTMLElement | null): element is HTMLKolTreeItemElement {
-		return element?.tagName === KolTreeItemTag.toUpperCase();
+	public connectedCallback(): void {
+		if (this.host) {
+			registerOpenItemsCache(this.host, this.invalidateOpenItemsCache);
+		}
 	}
 
 	public componentWillLoad(): void {
-		this.validateLabel(this._label);
+		this.watchLabel(this._label);
 
 		this.handleTreeChange();
 		this.observeChildListMutations();
 	}
 
 	public disconnectedCallback(): void {
+		if (this.host) {
+			unregisterOpenItemsCache(this.host);
+		}
 		this.observer?.disconnect();
 		if (this.rafHandle !== undefined) {
 			cancelAnimationFrame(this.rafHandle);
@@ -83,94 +89,26 @@ export class KolTreeWc implements TreeAPI, FocusableElement {
 		}
 	}
 
-	private observeChildListMutations() {
-		this.observer = new MutationObserver(() => this.scheduleTreeChange());
-		this.observeTopLevelItems();
-	}
-
-	private handleSlotchange() {
-		this.observeTopLevelItems();
-		this.scheduleTreeChange();
-	}
-
-	private observeTopLevelItems() {
-		this.getTopLevelTreeItems()?.forEach((treeItem) => {
-			this.observer?.observe(treeItem, { childList: true, subtree: true });
-		});
-	}
-
-	private scheduleTreeChange() {
-		if (this.rafHandle) cancelAnimationFrame(this.rafHandle);
-		this.rafHandle = requestAnimationFrame(() => {
-			this.handleTreeChange();
-		});
-	}
-
-	private getTopLevelTreeItems(): HTMLKolTreeItemElement[] {
-		return (this.host?.querySelector('slot')?.assignedNodes?.() as HTMLElement[])?.filter(KolTreeWc.isTreeItem);
-	}
-
-	private handleTreeChange(): void {
-		this.treeItemElements = this.getTreeItemElements();
-		this.cacheValid = false;
-		void this.ensureActiveItemVisibility();
-	}
-
-	/**
-	 * Returns array of all TreeItem elements in the order they appear
-	 */
-	private getTreeItemElements(): HTMLKolTreeItemElement[] {
-		return this.getTopLevelTreeItems()?.reduce((accumulator: HTMLKolTreeItemElement[], currentValue: HTMLKolTreeItemElement) => {
-			const children = currentValue.querySelectorAll(KolTreeItemTag);
-
-			return [...accumulator, currentValue, ...children];
-		}, []);
-	}
-
-	private async getOpenTreeItemElements(): Promise<HTMLKolTreeItemElement[] | undefined> {
-		if (!this.treeItemElements) {
+	@Listen('keydown')
+	public async handleKeyDown(event: KeyboardEvent): Promise<void> {
+		if (event.key === 'Tab' && event.shiftKey && event.target !== this.host) {
+			/* The host precedes the items in the tab order. Shift+Tab from an item skips it, otherwise
+			   the focus delegation of `handleFocusIn` would send the focus straight back into the tree.
+			   `handleFocusOut` restores the tab stop once the focus has left the tree. */
+			this.host?.setAttribute('tabindex', '-1');
 			return;
 		}
 
-		// Cache-Hit: Return cached result
-		if (this.cacheValid && this.cachedOpenItems) {
-			return this.cachedOpenItems;
-		}
-
-		const areAllParentsOpen = async (element: HTMLKolTreeItemElement): Promise<boolean> => {
-			let parent = element.parentElement as HTMLKolTreeItemElement | null;
-			while (parent && KolTreeWc.isTreeItem(parent)) {
-				if (!(await parent.isOpen())) {
-					return false;
-				}
-				parent = parent.parentElement as HTMLKolTreeItemElement | null;
-			}
-			return true;
-		};
-
-		// Cache the result
-		this.cachedOpenItems = await Promise.all(
-			this.treeItemElements.map(async (item) => ({
-				item,
-				isOpen: await areAllParentsOpen(item),
-			})),
-		).then((results) => results.filter(({ isOpen }) => isOpen).map(({ item }) => item));
-		this.cacheValid = true;
-
-		return this.cachedOpenItems;
-	}
-
-	@Listen('keydown')
-	public async handleKeyDown(event: KeyboardEvent) {
+		/* Read from the event path: inside the shadow root of an application, `document.activeElement` is that application's host. */
+		const currentTreeItem = event.composedPath().find(isTreeItem);
 		const openItems = await this.getOpenTreeItemElements();
-		const currentTreeItem: HTMLKolTreeItemElement | undefined | null = document.activeElement?.closest(KolTreeItemTag);
 		const hasModifierKeyPressed = event.metaKey || event.altKey || event.ctrlKey || event.shiftKey;
 
 		if (!openItems || !currentTreeItem) {
 			return;
 		}
 
-		const currentIndex = openItems?.findIndex((elem) => elem === currentTreeItem);
+		const currentIndex = openItems.findIndex((elem) => elem === currentTreeItem);
 
 		switch (event.key) {
 			case 'ArrowDown': {
@@ -222,20 +160,14 @@ export class KolTreeWc implements TreeAPI, FocusableElement {
 				/* Ignore events with any modifier key to avoid breaking native browser or OS shortcuts such as ⌘+L */
 				if (!hasModifierKeyPressed) {
 					const char = event.key.toLowerCase();
-					const startIndex = openItems.indexOf(currentTreeItem) + 1;
+					const startIndex = currentIndex + 1;
+					const startsWithChar = (item: HTMLKolTreeItemElement): boolean => item.getAttribute('_label')?.trim().toLowerCase().startsWith(char) ?? false;
 
-					// Search from startIndex to end
-					let matchIndex = openItems.slice(startIndex).findIndex((item) => item.getAttribute('_label')?.trim().toLowerCase().startsWith(char));
-
-					// If not found, wrap around to beginning
+					// Search from the item after the current one to the end, then wrap around.
+					let matchIndex = openItems.slice(startIndex).findIndex(startsWithChar);
 					if (matchIndex === -1) {
-						matchIndex = openItems.slice(0, startIndex).findIndex((item) => item.getAttribute('_label')?.trim().toLowerCase().startsWith(char));
-						// Adjust matchIndex if found in wrap-around
-						if (matchIndex !== -1) {
-							// matchIndex is already correct (0-based from slice(0, startIndex))
-						}
+						matchIndex = openItems.slice(0, startIndex).findIndex(startsWithChar);
 					} else {
-						// matchIndex is from slice(startIndex), so add startIndex to get actual index
 						matchIndex += startIndex;
 					}
 
@@ -257,9 +189,9 @@ export class KolTreeWc implements TreeAPI, FocusableElement {
 	}
 
 	@Listen('focusin')
-	public handleFocusIn(event: FocusEvent) {
-		// Only delegate if no tree item is already focused
-		if (event.target === this.host && !document.activeElement?.closest(KolTreeItemTag)) {
+	public handleFocusIn(event: FocusEvent): void {
+		// Only delegate when the host itself receives the focus from outside the tree. Focus coming back from a tree item stays on the host.
+		if (event.target === this.host && !this.isWithinTree(event.relatedTarget)) {
 			// Defer to next frame to ensure tree is fully ready
 			requestAnimationFrame(() => {
 				void this.focus();
@@ -268,29 +200,119 @@ export class KolTreeWc implements TreeAPI, FocusableElement {
 	}
 
 	@Listen('focusout')
-	public handleFocusOut(event: FocusEvent) {
+	public handleFocusOut(event: FocusEvent): void {
+		if (!this.isWithinTree(event.relatedTarget)) {
+			this.host?.setAttribute('tabindex', '0');
+		}
 		if (event.relatedTarget && !(event.relatedTarget as Element).closest(KolTreeTag)) {
 			/* Tree lost focus */
 			this.ensureActiveItemVisibility();
 		}
 	}
 
-	private ensureActiveItemVisibility() {
+	private isWithinTree(node: EventTarget | null): boolean {
+		return node instanceof Node && node !== this.host && (this.host?.contains(node) ?? false);
+	}
+
+	/** Called by a tree item of this tree whenever it expands or collapses. */
+	private readonly invalidateOpenItemsCache = (): void => {
+		this.cacheValid = false;
+	};
+
+	private readonly handleSlotchange = (): void => {
+		this.observeTopLevelItems();
+		this.scheduleTreeChange();
+	};
+
+	private observeChildListMutations(): void {
+		this.observer = new MutationObserver(() => this.scheduleTreeChange());
+		this.observeTopLevelItems();
+	}
+
+	private observeTopLevelItems(): void {
+		this.getTopLevelTreeItems().forEach((treeItem) => {
+			this.observer?.observe(treeItem, { childList: true, subtree: true });
+		});
+	}
+
+	private scheduleTreeChange(): void {
+		if (this.rafHandle) cancelAnimationFrame(this.rafHandle);
+		this.rafHandle = requestAnimationFrame(() => {
+			this.handleTreeChange();
+		});
+	}
+
+	/**
+	 * The tree items assigned to the default slot. Read from the host's children rather than from
+	 * the slot, because the slot is not rendered yet when `componentWillLoad` needs them.
+	 */
+	private getTopLevelTreeItems(): HTMLKolTreeItemElement[] {
+		return Array.from(this.host?.children ?? []).filter((element): element is HTMLKolTreeItemElement => isTreeItem(element) && !element.slot);
+	}
+
+	private handleTreeChange(): void {
+		this.treeItemElements = this.getTreeItemElements();
+		this.cacheValid = false;
+		this.ensureActiveItemVisibility();
+	}
+
+	/**
+	 * Returns array of all TreeItem elements in the order they appear
+	 */
+	private getTreeItemElements(): HTMLKolTreeItemElement[] {
+		return this.getTopLevelTreeItems().reduce((accumulator: HTMLKolTreeItemElement[], currentValue: HTMLKolTreeItemElement) => {
+			const children = currentValue.querySelectorAll(KolTreeItemTag);
+
+			return [...accumulator, currentValue, ...children];
+		}, []);
+	}
+
+	private async getOpenTreeItemElements(): Promise<HTMLKolTreeItemElement[] | undefined> {
+		if (!this.treeItemElements) {
+			return;
+		}
+
+		if (this.cacheValid && this.cachedOpenItems) {
+			return this.cachedOpenItems;
+		}
+
+		const areAllParentsOpen = async (element: HTMLKolTreeItemElement): Promise<boolean> => {
+			let parent = element.parentElement;
+			while (isTreeItem(parent)) {
+				if (!(await parent.isOpen())) {
+					return false;
+				}
+				parent = parent.parentElement;
+			}
+			return true;
+		};
+
+		this.cachedOpenItems = await Promise.all(
+			this.treeItemElements.map(async (item) => ({
+				item,
+				isOpen: await areAllParentsOpen(item),
+			})),
+		).then((results) => results.filter(({ isOpen }) => isOpen).map(({ item }) => item));
+		this.cacheValid = true;
+
+		return this.cachedOpenItems;
+	}
+
+	private ensureActiveItemVisibility(): void {
 		const findActiveItem = (): HTMLKolTreeItemElement | undefined => {
-			const rootNodes = (this.host?.querySelector('slot')?.assignedNodes?.() as HTMLElement[])?.filter(KolTreeWc.isTreeItem) ?? [];
-			for (const rootNode of rootNodes) {
+			for (const rootNode of this.getTopLevelTreeItems()) {
 				if (rootNode._active) {
 					return rootNode;
 				}
-				const childMatch = rootNode.querySelector(`${KolTreeItemTag}[_active="true"]`);
-				if (childMatch && (childMatch as HTMLKolTreeItemElement)._active) {
-					return childMatch as HTMLKolTreeItemElement;
+				const childMatch = rootNode.querySelector<HTMLKolTreeItemElement>(`${KolTreeItemTag}[_active="true"]`);
+				if (childMatch?._active) {
+					return childMatch;
 				}
 			}
 		};
 
-		const expandParentElements = (element: HTMLKolTreeItemElement) => {
-			if (KolTreeWc.isTreeItem(element.parentElement)) {
+		const expandParentElements = (element: HTMLKolTreeItemElement): void => {
+			if (isTreeItem(element.parentElement)) {
 				void element.parentElement.expand();
 				expandParentElements(element.parentElement);
 			}
@@ -300,5 +322,15 @@ export class KolTreeWc implements TreeAPI, FocusableElement {
 		if (target) {
 			expandParentElements(target);
 		}
+	}
+
+	public render(): JSX.Element {
+		return (
+			// The host is the tab stop of the tree and hands the focus on to the active item (`handleFocusIn`):
+			// documented exception to the bare `<Host>`.
+			<Host tabindex="0">
+				<TreeFC handleSlotchange={this.handleSlotchange} label={this.getRenderProp('label')} />
+			</Host>
+		);
 	}
 }

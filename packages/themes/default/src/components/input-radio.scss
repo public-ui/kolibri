@@ -4,10 +4,8 @@
 @use '../mixins/form-field' as *;
 @use '../mixins/field-control' as *;
 @use '../mixins/focus-outline' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
 	@include kol-alert-theme;
 	@include kol-form-field-theme;
 	@include kol-field-control-theme;
@@ -24,11 +22,6 @@
 			font-weight: 700;
 		}
 
-		&__label {
-			display: inline-block;
-			padding: 0;
-		}
-
 		&__input {
 			gap: to-rem(4);
 
@@ -36,6 +29,10 @@
 				margin-top: calc(var(--spacing) / 2);
 				gap: var(--spacing) calc(var(--spacing) * 2);
 			}
+		}
+
+		&__msg {
+			order: 4;
 		}
 	}
 
@@ -55,7 +52,7 @@
 			line-height: 1.5;
 
 			&:not(:disabled):hover {
-				box-shadow: 0 2px 8px 2px rgb(8, 35, 48, 0.24);
+				box-shadow: 0 2px 8px 2px var(--color-shadow);
 				border-color: var(--color-primary);
 			}
 
@@ -76,6 +73,7 @@
 			}
 
 			&:disabled {
+				opacity: 0.5;
 				background-color: var(--color-mute-variant);
 			}
 		}

@@ -149,10 +149,8 @@ const PROBLEMATIC_COMPONENTS = new Set([
 	'kol-form', // setTimeout in controller
 	'kol-details', // toggleTimeout
 	'kol-pagination', // Multiple setTimeout
-	'kol-pagination-wc', // Same component, actual tag name
 	'kol-toaster', // Multiple setTimeout
 	'kol-popover-button', // setTimeout + @floating-ui/dom autoUpdate
-	'kol-popover-button-wc', // Same component, actual tag name
 	'kol-popover', // addEventListener zu document.body ohne disconnectedCallback
 	'kol-accordion', // setTimeout ohne disconnectedCallback
 	'kol-single-select', // setTimeout ohne disconnectedCallback
@@ -167,7 +165,6 @@ const PROBLEMATIC_COMPONENTS = new Set([
 	'kol-toolbar', // Server crashes
 	'kol-tree', // Server crashes
 	'kol-tree-item', // Server crashes
-	'kol-tree-item-wc', // Server crashes
 	'kol-link', // Memory explosion (51MB heap, 65MB RSS)
 	'kol-link-button', // CRITICAL: 137MB heap, 254MB RSS - causes complete server OOM after 20 components
 ]);

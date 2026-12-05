@@ -1,21 +1,24 @@
 import type { FC } from 'react';
-import React, { useMemo } from 'react';
-import { useLocation } from 'react-router';
-import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router';
 
 import PackageJson from '@public-ui/components/package.json';
 
 import { BackPage } from './components/BackPage';
 import { Sidebar } from './components/Sidebar';
+import { useColorScheme } from './hooks/useColorScheme';
 import { useSetCurrentLocation } from './hooks/useSetCurrentLocation';
+import { useVisualBlockOutline } from './hooks/useVisualBlockOutline';
 import { HideMenusContext } from './shares/HideMenusContext';
 import { ROUTES } from './shares/routes';
+import { sampleAppDataService } from './shares/sampleAppDataService';
 import { getTheme, getThemeName, setRegisteredThemes, setStorage, setTheme } from './shares/store';
-import { PUBLIC_THEMES, UNSTYLED_THEME } from './shares/theme';
+import { DARK_CAPABLE_THEMES, PUBLIC_THEMES, UNSTYLED_THEME } from './shares/theme';
 
 import type { Route as MyRoute, Routes as MyRoutes } from './shares/types';
 
 import type { Option } from '@public-ui/components';
+
 import type { Theme } from './shares/theme';
 
 setStorage(localStorage);
@@ -35,6 +38,26 @@ export const App: FC<Props> = ({ customThemes }) => {
 		return allThemes;
 	}, [customThemes]);
 	const theme: string = searchParams.get('theme') ?? getTheme();
+	const [isSampleAppDataInitialized, setIsSampleAppDataInitialized] = useState(() => sampleAppDataService.isInitialized(themes));
+
+	useEffect(() => {
+		let isActive = true;
+		const isInit = sampleAppDataService.isInitialized(themes);
+		const updateState = (value: boolean) => {
+			if (isActive) setIsSampleAppDataInitialized(value);
+		};
+		if (isInit) {
+			setTimeout(() => updateState(true), 0);
+			return;
+		}
+		updateState(false);
+		void sampleAppDataService.initialize(themes).then(() => {
+			updateState(true);
+		});
+		return () => {
+			isActive = false;
+		};
+	}, [themes]);
 
 	const getRouteList = (routes: MyRoutes, offset = '/'): string[] => {
 		let list: string[] = [];
@@ -66,19 +89,17 @@ export const App: FC<Props> = ({ customThemes }) => {
 							path={`${path}/all`}
 							element={
 								<div className="d-grid gap-4">
-									{themes
-										.filter((theme) => themes.map((t) => t.key).indexOf(theme.key) >= 0)
-										.map((theme) => (
-											<div className="d-grid gap-2" key={theme.key}>
-												<div className="mt-4">
-													<strong>{theme.name}</strong>
-												</div>
-												<div className="my-2">
-													<ThisRoute />
-												</div>
-												<hr aria-hidden="true" />
+									{themes.map((theme) => (
+										<div className="d-grid gap-2" key={theme.key}>
+											<div className="mt-4">
+												<strong>{theme.name}</strong>
 											</div>
-										))}
+											<div className="my-2">
+												<ThisRoute />
+											</div>
+											<hr aria-hidden="true" />
+										</div>
+									))}
 								</div>
 							}
 						/>,
@@ -105,8 +126,8 @@ export const App: FC<Props> = ({ customThemes }) => {
 		return tree;
 	};
 
-	const ROUTE_LIST = useMemo(() => getRouteList(ROUTES), [customThemes]);
-	const ROUTE_TREE = useMemo(() => getRouteTree(ROUTES), [customThemes]);
+	const ROUTE_LIST = useMemo(() => getRouteList(ROUTES), []);
+	const ROUTE_TREE = useMemo(() => getRouteTree(ROUTES), []);
 
 	const componentList: Map<string, Option<string>> = new Map();
 	ROUTE_LIST.forEach((route) => {
@@ -121,15 +142,35 @@ export const App: FC<Props> = ({ customThemes }) => {
 
 	setTheme(theme); // set for `getTheme` usages within the application
 	useSetCurrentLocation();
+	useVisualBlockOutline();
+	const supportsDark = DARK_CAPABLE_THEMES.includes(theme);
+	const [colorScheme, setColorScheme] = useColorScheme(supportsDark);
 
-	document.title = `KoliBri-Handout - ${getThemeName(getTheme())} | v${PackageJson.version}`;
-	document.body.setAttribute('class', theme);
-	document.body.dataset.theme = theme;
+	useEffect(() => {
+		document.title = `KoliBri-Handout - ${getThemeName(getTheme())} | v${PackageJson.version}`;
+		document.body.setAttribute('class', theme);
+		document.body.dataset.theme = theme;
+	}, [theme]);
 
 	const handleThemeChange = (theme: unknown) => {
-		setSearchParams({ theme: theme as string });
+		/* The updater form keeps the other parameters – replacing the object would drop `hideMenus`,
+		   `visualBlocks` and `colorScheme` on every theme change. */
+		setSearchParams((previous) => {
+			previous.set('theme', theme as string);
+			return previous;
+		});
 		window.location.reload();
 	};
+
+	if (!isSampleAppDataInitialized) {
+		return (
+			<HideMenusContext.Provider value={hideMenus}>
+				<main className="flex flex-col items-stretch p-4" id="route-container">
+					<p>Loading data</p>
+				</main>
+			</HideMenusContext.Provider>
+		);
+	}
 
 	return (
 		<HideMenusContext.Provider value={hideMenus}>
@@ -144,7 +185,10 @@ export const App: FC<Props> = ({ customThemes }) => {
 						routeList={ROUTE_LIST}
 						buildDate={process.env.BUILD_DATE}
 						commitHash={process.env.COMMIT_HASH}
+						colorScheme={colorScheme}
+						supportsDark={supportsDark}
 						onThemeChange={handleThemeChange}
+						onColorSchemeChange={setColorScheme}
 					/>
 				)}
 

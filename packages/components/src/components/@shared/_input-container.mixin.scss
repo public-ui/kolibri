@@ -1,8 +1,8 @@
 @mixin kol-input-container {
 	.kol-input-container {
-		$root: &;
 		background-color: transparent;
 		display: grid;
+		position: relative;
 		width: 100%;
 		min-width: var(--a11y-min-size);
 		min-height: var(--a11y-min-size);
@@ -17,6 +17,8 @@
 
 		&__container {
 			position: relative;
+			// the container is a click area above the adornments and a stacking context for the tooltips of its text
+			z-index: 1;
 		}
 
 		&__adornment {
@@ -25,9 +27,14 @@
 
 			.kol-icon {
 				display: grid;
-				min-height: var(--a11y-min-size);
 				place-items: center;
 			}
+		}
+
+		&__smart-button {
+			position: relative;
+			// the smart button lies above the container
+			z-index: 2;
 		}
 	}
 }

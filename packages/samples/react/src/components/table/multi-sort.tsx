@@ -2,7 +2,8 @@ import type { FC } from 'react';
 import React, { useState } from 'react';
 
 import type { KoliBriTableDataType, KoliBriTableHeaderCellWithLogic, KoliBriTableHeaders } from '@public-ui/components';
-import { KolButtonLink, KolHeading, KolTableStateful } from '@public-ui/react-v19';
+import { KolButtonLink, KolTableStateful } from '@public-ui/react-v19';
+import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
 const DATE_FORMATTER = Intl.DateTimeFormat('de-DE', {
@@ -58,6 +59,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 		compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) =>
 			(data0 as BacklogEntry).assignee.localeCompare((data1 as BacklogEntry).assignee, 'de'),
 		sortDirection: 'ASC',
+		width: 200,
 	},
 	{
 		label: 'Department',
@@ -65,6 +67,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 
 		compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) =>
 			(data0 as BacklogEntry).department.localeCompare((data1 as BacklogEntry).department, 'de'),
+		width: 200,
 	},
 	{
 		label: 'Priority',
@@ -74,6 +77,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 		compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) =>
 			PRIORITY_ORDER[(data0 as BacklogEntry).priority] - PRIORITY_ORDER[(data1 as BacklogEntry).priority],
 		sortDirection: 'DESC',
+		width: 150,
 	},
 	{
 		label: 'Status',
@@ -82,6 +86,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 		textAlign: 'center',
 		compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) =>
 			STATUS_ORDER[(data0 as BacklogEntry).status] - STATUS_ORDER[(data1 as BacklogEntry).status],
+		width: 150,
 	},
 	{
 		label: 'Open tickets',
@@ -89,6 +94,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 
 		textAlign: 'right',
 		compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) => (data0 as BacklogEntry).openTickets - (data1 as BacklogEntry).openTickets,
+		width: 100,
 	},
 	{
 		label: 'Last updated',
@@ -101,6 +107,7 @@ const TABLE_HEADER_CELLS: KoliBriTableHeaderCellWithLogic[] = [
 			else if ((data1 as BacklogEntry).date < (data0 as BacklogEntry).date) return 1;
 			else return 0;
 		},
+		width: 150,
 	},
 ];
 
@@ -125,8 +132,7 @@ export const MultiSortTable: FC = () => {
 			</SampleDescription>
 
 			<section className="w-full grid gap-6">
-				<section className="grid gap-4">
-					<KolHeading _level={2} _label="Vertical" />
+				<SampleBlock id="vertical" heading="Vertical">
 					<KolButtonLink _label="Reset Table" _on={{ onClick: () => setVerticalHeader({ vertical: [[...TABLE_HEADER_CELLS]] }) }}></KolButtonLink>
 					<KolTableStateful
 						_label="Sort Table with Order and Date"
@@ -135,12 +141,11 @@ export const MultiSortTable: FC = () => {
 						className="block"
 						_allowMultiSort={true}
 					/>
-				</section>
-				<section className="grid gap-4">
-					<KolHeading _level={2} _label="Horizontal" />
+				</SampleBlock>
+				<SampleBlock id="horizontal" heading="Horizontal">
 					<KolButtonLink _label="Reset Table" _on={{ onClick: () => setHorizontalHeader({ horizontal: [[...TABLE_HEADER_CELLS]] }) }}></KolButtonLink>
 					<KolTableStateful _label="Sort Table with Order and Date" _data={BACKLOG_DATA} _headers={horizontalHeader} className="block" _allowMultiSort={true} />
-				</section>
+				</SampleBlock>
 			</section>
 		</>
 	);

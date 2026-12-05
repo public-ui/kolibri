@@ -1,16 +1,13 @@
-@use '../mixins/to-rem' as *;
+@use './to-rem' as *;
 @use './button' as *;
 @use './focus-outline' as *;
+@use './dialog' as *;
 
 @mixin kol-table-settings-theme {
+	@include kol-dialog;
 	.kol-table-settings {
-		top: to-rem(8);
-		right: to-rem(8);
-
-		&__content {
-			padding: to-rem(24);
-			@include kol-button('kol-button'); // use buttons styles only in the content, not for the popover button
-		}
+		top: 0;
+		right: to-rem(5);
 
 		&__error-message {
 			display: block;
@@ -19,6 +16,7 @@
 
 		&__columns {
 			padding: to-rem(8); // some space for hover and focus styles
+			gap: to-rem(8);
 		}
 
 		&__actions {
@@ -31,7 +29,7 @@
 		}
 	}
 
-	.kol-button:focus {
+	.kol-button__interactive-element:focus {
 		@include focus-outline;
 	}
 }

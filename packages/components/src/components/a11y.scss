@@ -7,20 +7,29 @@
 @layer kol-a11y {
 	:host {
 		/*
-                 * Minimum size of interactive elements.
-                 */
-		--a11y-min-size: #{to-rem(44)};
+		 * Minimum size of interactive elements.
+		 *
+		 * The `max(…, 44px)` floor guarantees the WCAG 2.5.5 (AAA) target size of 44px:
+		 * `to-rem(44)` runs the value through a `calc()` rem round-trip which can lose
+		 * sub-pixel precision and resolve to e.g. 43.99px depending on the browser's
+		 * rounding, dropping just below the required minimum.
+		 */
+		--a11y-min-size: max(#{to-rem(44)}, 44px);
 		/*
 		 * No element should be used without verifying the contrast ratio of its background and font colors.
 		 * By initially setting the background color to white and the font color to black,
 		 * the contrast ratio is ensured and explicit adjustment is forced.
 		 */
-		color: black;
-		background-color: white;
+		--kol-a11y-font-color: black;
+		--kol-a11y-background-color: white;
+		color: var(--kol-a11y-font-color);
+		background-color: var(--kol-a11y-background-color);
+
 		/*
 		 * Verdana is an accessible font that can be used without requiring additional loading time.
 		 */
-		font-family: Verdana;
+		--kol-a11y-font-family: Verdana;
+		font-family: var(--kol-a11y-font-family);
 		/*
 		 * Letter spacing is required for all texts.
 		 */
@@ -103,14 +112,23 @@
 	* - https://www.a11yproject.com/posts/how-to-hide-content/
 	*/
 	.visually-hidden {
-		position: fixed;
+		/*
+		 * Theme layers take precedence over kol-a11y; !important is required on
+		 * position, margin, and padding to prevent theme rules from keeping visually
+		 * hidden messages in the layout flow (e.g. desy `.kol-alert { position: relative }`
+		 * and `&__msg { margin-top }`).
+		 */
+		position: fixed !important;
 		top: 0;
 		left: 0;
 		width: 1px;
 		height: 1px;
+		margin: 0 !important;
+		padding: 0 !important;
 		overflow: hidden;
 
 		white-space: nowrap;
+		border: 0;
 		clip-path: inset(50%);
 	}
 }

@@ -8,7 +8,7 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
 });
 
 const meta = {
-	url: 'https://github.com/public-ui/kolibri/blob/main/AGENTS.md#theming',
+	url: 'https://github.com/public-ui/kolibri/blob/develop/AGENTS.md#theming',
 	fixable: false,
 };
 
@@ -25,7 +25,7 @@ const ruleFunction = (primaryOption) => {
 		if (!normalizedPath.includes('/packages/components/')) return;
 		if (fileName === 'a11y.scss' || fileName === '_layer-order.scss') return;
 
-		const allowedLayers = ['kol-a11y', 'kol-global', 'kol-component'];
+		const allowedLayers = ['kol-a11y', 'kol-global', 'kol-component', 'kol-forced-colors'];
 
 		root.walkAtRules('layer', (atRule) => {
 			const layerNames = atRule.params.split(',').map((name) => name.trim());

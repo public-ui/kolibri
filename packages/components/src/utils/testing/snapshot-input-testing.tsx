@@ -1,9 +1,10 @@
+import type { ElementProps, ElementTag } from './snapshot-testing';
 import { executeSnapshotTests } from './snapshot-testing';
 
-export function executeInputSnapshotTests<Props extends Record<string, unknown>>(
-	ComponentName: string,
+export function executeInputSnapshotTests<Tag extends ElementTag>(
+	ComponentName: Tag,
 	components: unknown[],
-	extendedProps?: Partial<Props>,
+	extendedProps?: ElementProps<Tag>,
 	options: { hasSmartButton?: boolean } = {},
 ) {
 	const baseObj: unknown = {
@@ -11,8 +12,10 @@ export function executeInputSnapshotTests<Props extends Record<string, unknown>>
 		_name: 'field',
 		_placeholder: 'Hier steht ein Platzhaltertext',
 
-		...(extendedProps || ({} as Props)),
+		...extendedProps,
 	};
+
+	type Props = ElementProps<Tag>;
 
 	const propVariants: Props[] = [
 		{ ...(baseObj as Props) },
@@ -57,6 +60,7 @@ export function executeInputSnapshotTests<Props extends Record<string, unknown>>
 				},
 			},
 		},
+		{ ...(baseObj as Props), _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }] },
 	];
 
 	if (options?.hasSmartButton) {
@@ -70,5 +74,12 @@ export function executeInputSnapshotTests<Props extends Record<string, unknown>>
 		});
 	}
 
-	executeSnapshotTests<Props>(ComponentName, components, propVariants);
+	propVariants.push(
+		{ ...(baseObj as Props), _hideLabel: true },
+		{ ...(baseObj as Props), _infoPopover: { _label: 'Info', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' } },
+		{ ...(baseObj as Props), _msg: { _type: 'error', _description: 'Es ist ein Fehler aufgetreten' }, _touched: true },
+		{ ...(baseObj as Props), _variant: 'custom' },
+	);
+
+	executeSnapshotTests(ComponentName, components, propVariants);
 }

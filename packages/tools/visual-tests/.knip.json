@@ -1,4 +1,6 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
-	"ignoreDependencies": ["@public-ui/sample-react", "http-server"]
+	"entry": ["app/unocss.config.ts", "app/src/env.d.ts", "tests/**/*.spec.js"],
+	"ignore": ["playwright.config.js"],
+	"ignoreDependencies": ["http-server", "uno.css", "tslib"]
 }

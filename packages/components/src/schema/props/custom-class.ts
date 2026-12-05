@@ -1,20 +1,10 @@
-import type { Generic } from 'adopted-style-sheets';
-
-import { watchString } from '../utils';
-
 /* types */
 export type CustomClassPropType = string;
 
 /**
  * Defines the custom class attribute.
+ * @deprecated Use variant instead. We will remove this prop in v5.
  */
 export type PropCustomClass = {
 	customClass: CustomClassPropType;
-};
-
-/* validator */
-export const validateCustomClass = (component: Generic.Element.Component, value?: CustomClassPropType): void => {
-	watchString(component, '_customClass', value, {
-		defaultValue: '',
-	});
 };

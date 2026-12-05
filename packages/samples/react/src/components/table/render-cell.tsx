@@ -8,7 +8,7 @@ import { SampleDescription } from '../SampleDescription';
 import { DATE_FORMATTER } from './formatter';
 
 import type { IconsPropType, KoliBriTableCell, KoliBriTableHeaders } from '@public-ui/components';
-import { useToasterService } from '../../hooks/useToasterService';
+import { useAlert } from '../../hooks/useAlert';
 
 type Data = {
 	order: number;
@@ -41,7 +41,7 @@ function generateDataEntries(n: number): Data[] {
 const DATA: Data[] = generateDataEntries(100);
 
 function KolButtonWrapper({ label, icons }: { label: string; icons: IconsPropType }) {
-	const { dummyClickEventHandler } = useToasterService();
+	const { dummyClickEventHandler } = useAlert();
 
 	const dummyEventHandler = {
 		onClick: dummyClickEventHandler,
@@ -85,7 +85,7 @@ const HEADERS: KoliBriTableHeaders = {
 			{
 				label: 'Date (string)',
 				key: 'date',
-				width: 200,
+				width: 150,
 				textAlign: 'center',
 
 				/* Example 3: Render function using innerHTML. ⚠️Make sure to sanitize data to avoid XSS. */
@@ -97,7 +97,8 @@ const HEADERS: KoliBriTableHeaders = {
 			},
 			{
 				label: 'Action (react)',
-				width: 200,
+				key: 'action',
+				width: 250,
 
 				/* Example 4: Render function using React */
 				render: (el) => {
@@ -107,8 +108,8 @@ const HEADERS: KoliBriTableHeaders = {
 								display: `grid`,
 								gridAutoFlow: `column`,
 								alignItems: `end`,
-								gap: `1rem`,
-								maxWidth: `400px`,
+								gap: `4px`,
+								width: `190px`,
 							}}
 						>
 							<KolInputText _label="Input" />
@@ -127,6 +128,6 @@ export const TableRenderCell: FC = () => (
 			<p>This sample shows KolTableStateful using React render functions for the cell contents.</p>
 		</SampleDescription>
 
-		<KolTableStateful _label="Sort by date column" _data={DATA} _headers={HEADERS} className="w-full" />
+		<KolTableStateful _label="Sort by date column" _data={DATA} _headers={HEADERS} className="w-full" _hasSettingsMenu />
 	</>
 );

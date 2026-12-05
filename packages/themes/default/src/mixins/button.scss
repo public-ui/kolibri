@@ -7,7 +7,13 @@
 	}
 
 	.#{$block-classname} {
-		$root: &;
+		/* The shared skeleton mixin sets `text-align: left` on the interactive element (copied from
+		   the anchor case). A real `<button>` had the user-agent `text-align: center` before the
+		   migration, so a wrapping label (e.g. a narrow icon-only pill) would otherwise align left
+		   instead of centred. */
+		&__interactive-element {
+			text-align: center;
+		}
 
 		&__text {
 			border-style: solid;
@@ -15,10 +21,6 @@
 			border-width: var(--border-width);
 
 			font-weight: 700;
-		}
-
-		&:focus {
-			outline: none;
 		}
 
 		&--primary {
@@ -61,21 +63,31 @@
 		&--normal,
 		&--danger,
 		&--ghost {
-			&:not([disabled], [aria-disabled='true']):hover {
+			/* State predicates live on the interactive element: on the wrapper `:not([disabled])`
+			   would always be true, re-enabling hover styling for disabled buttons. Plain
+			   descendants, because `&__interactive-element` inside a modifier block would expand to
+			   the dead `.kol-button--primary__interactive-element`. The mixin is also included for
+			   `kol-link`: anchors carry no native `disabled`, their disabled state is `aria-disabled`. */
+			.#{$block-classname}__interactive-element:not([disabled], [aria-disabled='true']):hover {
 				--text-background-color: var(--color-primary-variant);
 				--text-border-color: var(--color-primary-variant);
 				--text-color: var(--color-light);
 
-				position: relative;
-				@include focus-outline;
+				.#{$block-classname}__text {
+					@include focus-outline;
+					position: relative; // make sure focus outline is visible and not covered by adjacent element
+				}
 			}
 		}
 
 		&--danger {
-			&:not([disabled], [aria-disabled='true']):hover {
+			.#{$block-classname}__interactive-element:not([disabled], [aria-disabled='true']):hover {
 				--text-background-color: var(--color-danger);
 				--text-border-color: var(--color-danger);
-				outline-color: var(--color-danger);
+
+				.#{$block-classname}__text {
+					outline-color: var(--color-danger);
+				}
 			}
 		}
 
@@ -92,36 +104,54 @@
 			&:hover {
 				color: var(--text-color);
 				background-color: var(--text-background-color);
-				box-shadow: 0 2px 8px 2px rgb(8, 35, 48, 0.24);
-				border-color: var(--text-border-color);
-			}
-
-			@at-root #{$root}--hide-label & {
-				padding: to-rem(12);
-
-				.kol-span__label {
-					display: none;
-				}
-			}
-
-			@at-root #{$root}:focus {
-				@include focus-outline;
-				position: relative; // make sure focus outline is visible and not covered by adjacent element
-			}
-
-			@at-root #{$root}:is(:disabled, [aria-disabled='true']):hover & {
-				color: var(--text-color);
-				background-color: var(--text-background-color);
-				box-shadow: none;
+				box-shadow: 0 2px 8px 2px var(--color-shadow);
 				border-color: var(--text-border-color);
 			}
 		}
+
+		&--hide-label &__text {
+			padding: to-rem(12);
+
+			.kol-span__label {
+				display: none;
+			}
+		}
+
+		&__interactive-element:focus {
+			// Firefox repaints native form controls under user color overrides and drops author outlines, so the ring lives on the plain text box.
+			outline: none;
+
+			.#{$block-classname}__text {
+				@include focus-outline;
+				position: relative; // make sure focus outline is visible and not covered by adjacent element
+			}
+		}
+
+		&__interactive-element:is(:disabled, [aria-disabled='true']):hover .#{$block-classname}__text {
+			color: var(--text-color);
+			background-color: var(--text-background-color);
+			box-shadow: none;
+			border-color: var(--text-border-color);
+		}
+
+		&__interactive-element:is(:disabled, [aria-disabled='true']) {
+			cursor: not-allowed;
+		}
 	}
 
-	.kol-close-button .#{$block-classname}--normal {
-		@include kol-button-ghost();
+	.kol-close-button {
+		align-self: self-start;
 
-		--kol-focus-outline-offset: -2px;
+		/* The alert renders its closer as `ButtonFC` directly, so `kol-close-button` and the
+		   variant class sit on the same element there; the card still keeps the hook on a wrapper
+		   around the button. Both shapes stay addressed until the hook moves onto the button root
+		   everywhere. Specificity is 2 classes either way, as before the alert migration. */
+		&:is(.#{$block-classname}--normal),
+		.#{$block-classname}--normal {
+			@include kol-button-ghost();
+
+			--kol-focus-outline-offset: -2px;
+		}
 	}
 }
 

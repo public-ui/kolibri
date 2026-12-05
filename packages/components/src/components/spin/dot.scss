@@ -44,7 +44,7 @@
 			width: to-rem(calc((var(--kol-spin-size, 13) * 3) + 2));
 			height: to-rem(calc(var(--kol-spin-size, 13) + (var(--kol-spin-border-width) * 2)));
 
-			&__element {
+			.kol-spin__spinner-element {
 				background-color: var(--kol-spin-color, var(--kol-theme-spin-color, #000));
 				border-radius: 50%;
 				position: absolute;
@@ -52,29 +52,33 @@
 				width: to-rem(var(--kol-spin-size, 13));
 				height: to-rem(var(--kol-spin-size, 13));
 				animation-timing-function: cubic-bezier(0, 1, 1, 0);
-				border: to-rem(var(--kol-spin-border-width)) solid #fff;
+				border: to-rem(var(--kol-spin-border-width)) solid white;
 
 				&--1 {
 					left: to-rem(var(--kol-spin-border-width));
+					// dot 1 behind dot 2
 					z-index: 0;
 					animation: 1s infinite spin1;
 				}
 
 				&--2 {
 					left: to-rem(var(--kol-spin-border-width));
+					// dot 2 above dot 1
 					z-index: 1;
 					animation: 1s infinite spin2;
 				}
 
 				&--3 {
 					left: to-rem(calc(var(--kol-spin-size, 13) + var(--kol-spin-border-width)));
+					// dot 3 above dot 4
 					z-index: 1;
 					animation: 1s infinite spin2;
 				}
 
-				&--4 {
+				&--neutral {
 					opacity: 0.6;
 					left: to-rem(calc((var(--kol-spin-size, 13) * 2) + var(--kol-spin-border-width)));
+					// dot 4 behind dot 3
 					z-index: 0;
 					animation: 1s infinite spin3;
 				}

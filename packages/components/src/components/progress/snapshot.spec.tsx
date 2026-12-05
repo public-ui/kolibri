@@ -1,9 +1,8 @@
 import { KolProgressTag } from '../../core/component-names';
-import type { ProgressProps } from '../../schema';
 import { executeSnapshotTests } from '../../utils/testing';
 import { KolProgress } from './component';
 
-executeSnapshotTests<ProgressProps>(
+executeSnapshotTests(
 	KolProgressTag,
 	[KolProgress],
 	[
@@ -29,5 +28,7 @@ executeSnapshotTests<ProgressProps>(
 		{ _label: 'Label', _variant: 'bar', _max: 42, _value: 21, _unit: 'kg' },
 		{ _label: 'Label', _variant: 'cycle', _max: 42, _value: 0, _unit: 'kg' },
 		{ _label: 'Label', _variant: 'cycle', _max: 42, _value: 21, _unit: 'kg' },
+
+		{ _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }] },
 	],
 );

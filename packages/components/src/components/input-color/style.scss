@@ -4,29 +4,14 @@
 @use '../@shared/input-container.mixin' as *;
 @use '../@shared/input.mixin' as *;
 @use '../@shared/mixins' as *;
+@use '../@shared/button.mixin' as *;
 
 @layer kol-component {
+	@include kol-embedded-button-box-styles('kol-button');
 	@include kol-alert;
 	@include kol-form-field;
 	@include kol-input-container;
 	@include kol-input;
-	.kol-input-color {
-		&__input {
-			&--color {
-				flex-grow: 1;
-			}
-
-			&--text {
-				width: to-rem(112);
-			}
-		}
-
-		&__inputs-wrapper {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-		}
-	}
 
 	.kol-input {
 		cursor: pointer;

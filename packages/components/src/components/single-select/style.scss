@@ -24,7 +24,8 @@
 	$visible-options: var(--visible-options, 5);
 
 	.kol-single-select {
-		&__delete {
+		/* Scoped to the group that holds the clear button: the info popover in the label renders a `.kol-button` as well. */
+		&__group {
 			@include kol-button-styles('kol-button');
 		}
 
@@ -39,15 +40,15 @@
 		.kol-custom-suggestions-options-group {
 			max-height: calc($option-height * $visible-options + to-rem(2)) !important;
 		}
+
+		&--open .kol-custom-suggestions-toggle {
+			transform: rotate(180deg);
+		}
 	}
 
 	.kol-custom-suggestions-toggle {
 		&:not(&--disabled) {
 			cursor: pointer;
-		}
-
-		&--disabled {
-			opacity: 0.5;
 		}
 	}
 }

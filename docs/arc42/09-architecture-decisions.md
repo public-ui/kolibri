@@ -214,6 +214,7 @@ Implement a five-layer styling architecture:
 - ✅ Accessibility can't be accidentally broken
 - ✅ Themes can customize appearance without breaking layout
 - ✅ Predictable style precedence
+- ✅ Color schemes (dark/light) are exclusively a theme concern; the base layers stay color-scheme neutral (see ADR-018)
 - ❌ More complex to understand initially
 - ❌ More files to maintain
 - ❌ Strict conventions required
@@ -446,6 +447,77 @@ Use SASS variables exclusively for internal calculations and styling in the base
 - Design Tokens W3C format: Same issues as CSS custom properties for base theme
 - No variables at all: Poor maintainability, code duplication
 - Component-specific CSS variables only: Still crosses Shadow DOM boundary
+
+### ADR-017: Skeleton Component Architecture Pattern
+
+**Status:** Superseded
+
+The controller layer this decision described no longer exists. The skeleton architecture of the components is documented in [ARC42-SKELETON](../../packages/components/docs/ARC42-SKELETON.md).
+
+### ADR-018: Color Schemes (Dark/Light) Live in Themes, Not in Base Styling
+
+**Status:** Accepted
+
+**Context:**
+The five-layer styling architecture (ADR-008) separates layout (base layers in `@public-ui/components`) from visual design (theme layers in `@public-ui/theme-*`). Dark/light color schemes were never explicitly assigned to a layer. Without a rule, a color scheme could be introduced in the base styling, which would couple every theme to a base color decision, move contrast responsibility away from the theme, and make the `unstyled` baseline scheme-dependent.
+
+**Decision:**
+Color schemes are exclusively a theme concern:
+
+- The base layers `kol-a11y`, `kol-global` and `kol-component` focus on layout and structure. They never use `@media (prefers-color-scheme: …)`, the `color-scheme` property, `light-dark()`, scheme-dependent tokens or scheme modifiers. Black and white in the base layers remain a contrast fallback, not a color design.
+- Themes implement dark/light in `kol-theme-global` via tokens on `:host` (scheme switch at one place: `color-scheme` + `light-dark()`, `prefers-color-scheme`, or an opt-in attribute) or ship a separate dark export registered as an additional theme. `kol-theme-component` only references tokens.
+- `forced-colors` (high contrast) is an accessibility mechanism using system color keywords and stays in the base `kol-forced-colors` layer. It is not a dark mode.
+
+Details: [Base Styling vs. Theming Concept](../BASE_STYLING_VS_THEMING_CONCEPT.md).
+
+**Consequences:**
+
+- ✅ Base styling stays color-scheme neutral; `unstyled` renders identically under `light` and `dark`
+- ✅ Every theme decides independently whether and how it offers dark mode
+- ✅ Contrast verification (WCAG) per scheme stays with the theme that owns the colors
+- ✅ Clear decision rule for moving styles between theme and base: a value that changes between light and dark stays in the theme
+- ❌ Dark mode is not available "for free"; each theme has to implement it
+- ❌ Themes that offer both schemes need snapshots per scheme
+
+**Alternatives Considered:**
+
+- Color scheme in the base styling: Couples all themes to one base palette, breaks the layout-only rule
+- Color scheme as a component prop: Moves a design decision into the component API
+- Global CSS custom properties switched by the host page: Not encapsulated, conflicts with ADR-009
+
+### ADR-019: Reserved Z-Index Layers
+
+**Status:** Accepted
+
+**Context:**
+`z-index` decides which elements lie above or below others. Used without a plan, overlays such as tooltips, sticky table parts or buttons above click areas end up in the wrong order, and applications cannot tell which values the components already occupy.
+
+**Decision:**
+KoliBri reserves two z-index layers and keeps all of its own values inside them:
+
+- **Low layer, 1 to 10:** stacking inside regular components, for example:
+  - the input container lies above its adornments and below its smart button,
+  - an open collapsible or an input container with open suggestions lies above its neighbours,
+  - sticky table columns and rows lie above the content of the table,
+  - the dots of `kol-spin` stack among each other.
+- **High layer, 1001 to 1010:** elements that lie above the application:
+  - the skip navigation lies highest (1010),
+  - tooltips follow (1007 and 1008),
+  - toasts lie above the application content (1001).
+- `0` keeps an element on the base layer; `auto` and the CSS-wide keywords set no layer.
+- A comment directly above every `z-index` names what the element lies above or below.
+- Themes use `z-index` as little as possible.
+
+The Stylelint rule `kolibri/common-z-index-layers` enforces the layers and the comment in the components and in every theme.
+
+**Consequences:**
+
+- ✅ Applications know which layers the components occupy: 11 to 1000 stay free for them.
+- ✅ Every `z-index` explains its purpose, which keeps the stacking order reviewable.
+- ❌ Applications place their own overlays between 11 and 1000.
+- ❌ A component that needs a new layer has to fit into the reserved ranges.
+
+---
 
 ## 9.2 Open Decisions
 

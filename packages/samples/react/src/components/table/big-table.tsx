@@ -1,11 +1,12 @@
 import type { FC } from 'react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import type { KoliBriTableHeaderCellWithLogic, KoliBriTableHeaders, KoliBriTableSelection } from '@public-ui/components';
 import { KolHeading, KolTableStateful } from '@public-ui/react-v19';
 import { useSearchParams } from 'react-router';
 import { SampleDescription } from '../SampleDescription';
-import { COMPLEX_DATA, configurableData } from './test-complex-data';
+import type { COMPLEX_DATA } from './test-complex-data';
+import { configurableData } from './test-complex-data';
 
 type Data = (typeof COMPLEX_DATA)[0];
 
@@ -29,7 +30,7 @@ export const TableBig: FC = () => {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const [rows, setRows] = useState<number>(50);
 	const [fixedCols, setFixedCols] = useState<[number, number]>([0, 0]);
-	var loaded = false;
+	const loaded = useRef(false);
 
 	const [headers, setHeaders] = useState<KoliBriTableHeaderCellWithLogic[]>(defaultHeaders);
 
@@ -38,7 +39,7 @@ export const TableBig: FC = () => {
 	};
 
 	function defineTable() {
-		if (loaded) {
+		if (loaded.current) {
 			return;
 		}
 
@@ -81,7 +82,7 @@ export const TableBig: FC = () => {
 			});
 		}
 
-		loaded = true;
+		loaded.current = true;
 	}
 
 	useEffect(() => defineTable(), [searchParams]);

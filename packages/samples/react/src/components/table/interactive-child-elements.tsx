@@ -1,22 +1,22 @@
-import type { ButtonVariantPropType, KoliBriTableCell, KoliBriTableHeaderCell } from '@public-ui/components';
+import type { KoliBriTableCell, KoliBriTableHeaderCell, VariantClassNamePropType } from '@public-ui/components';
 import { createReactRenderElement, KolButton, KolButtonLink, KolLink, KolLinkButton, KolTableStateless } from '@public-ui/react-v19';
 import type { ComponentProps, FC } from 'react';
 import React from 'react';
-import { useToasterService } from '../../hooks/useToasterService';
+import { useAlert } from '../../hooks/useAlert';
 import { getRoot } from '../../shares/react-roots';
 import { SampleDescription } from '../SampleDescription';
 
 type KolButtonProps = ComponentProps<typeof KolButton>;
 
 function KolButtonWrapper(props: KolButtonProps) {
-	const { dummyClickEventHandler } = useToasterService();
+	const { dummyClickEventHandler } = useAlert();
 	const dummyEventHandler = {
 		onClick: dummyClickEventHandler,
 	};
 	return <KolButton {...props} _on={dummyEventHandler} />;
 }
 
-const getButtonHeaderCell = (variant: ButtonVariantPropType): KoliBriTableHeaderCell => {
+const getButtonHeaderCell = (variant: VariantClassNamePropType): KoliBriTableHeaderCell => {
 	const variantLabel = `${variant}`;
 	const capitalizedVariant = variantLabel.charAt(0).toUpperCase() + variantLabel.slice(1);
 	return {
@@ -49,7 +49,7 @@ export const InteractiveChildElements: FC = () => (
 		<section className="w-full flex flex-col">
 			<KolTableStateless
 				_label="Button styles"
-				_headerCells={{
+				_headers={{
 					horizontal: [
 						[
 							getButtonHeaderCell('primary'),
@@ -87,7 +87,7 @@ export const InteractiveChildElements: FC = () => (
 
 			<KolTableStateless
 				_label="Link styles"
-				_headerCells={{
+				_headers={{
 					horizontal: [
 						[
 							{

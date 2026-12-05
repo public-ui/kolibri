@@ -27,6 +27,11 @@
 			background: var(--kern-color-feedback-danger-background);
 		}
 
+		&:focus {
+			outline: none;
+		}
+
+		&[multiple][size='1'],
 		&:not([multiple]) {
 			padding-right: calc(var(--a11y-min-size) + #{to-rem(7)});
 			padding-left: to-rem(7);
@@ -58,6 +63,14 @@
 				background-color: rgb(from var(--kern-color-action-default) r g b / var(--kern-color-action-state-opacity-active));
 			}
 		}
+
+		&[multiple] &__option {
+			padding: 0 to-rem(8);
+
+			&::before {
+				margin-right: to-rem(8);
+			}
+		}
 	}
 
 	.kol-form-field {
@@ -80,6 +93,7 @@
 			padding: 0 0 0 var(--kern-metric-space-default);
 		}
 
+		&__container:has(select[multiple][size='1']),
 		&__container:not(:has(select[multiple])) {
 			&::after {
 				transform: translateY(-50%);

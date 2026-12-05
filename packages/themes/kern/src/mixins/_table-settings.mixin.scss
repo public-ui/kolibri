@@ -1,21 +1,17 @@
 @use '~@public-ui/components/index' as *;
 @use './button.mixin' as *;
 @use './focus-outline.mixin' as *;
+@use './dialog.mixin' as *;
 
 @mixin kol-table-settings-theme {
+	@include dialog;
+
 	.kol-table-settings {
 		background: var(--kern-color-layout-background-default);
 		@include button('kol-button');
 
-		.kol-popover-button__button {
-			@include ghostButton('kol-button');
-		}
-
-		&__content {
-			border-radius: var(--kern-metric-border-radius-default);
-			padding: var(--kern-metric-space-default);
-
-			border: var(--kern-metric-border-width-light, 1px) solid var(--layout-border);
+		& > .kol-button {
+			@include ghostButton();
 		}
 
 		&__error-message {
@@ -25,6 +21,7 @@
 
 		&__columns {
 			padding: var(--kern-metric-space-small);
+			gap: var(--kern-metric-space-default) var(--kern-metric-space-small);
 		}
 
 		&__actions {
@@ -37,7 +34,7 @@
 		}
 	}
 
-	.kol-button:focus {
+	.kol-button__interactive-element:focus {
 		@include focus-outline;
 	}
 }

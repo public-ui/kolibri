@@ -18,19 +18,33 @@
 
 		background-color: var(--color-light);
 
-		display: flex;
 		width: 100%;
 		overflow: unset;
 	}
 
 	.kol-alert--variant-msg {
-		align-items: start;
+		gap: to-rem(4) to-rem(8);
+		align-items: center;
+
+		&:not(:has(.kol-alert__heading)) {
+			display: flex;
+
+			.kol-alert__closer {
+				order: 10; /* damit er immer ganz rechts ist */
+			}
+		}
 	}
 
 	.kol-alert--variant-card {
+		background-color: var(--alert-accent-color);
 		filter: drop-shadow(0 to-rem(2) to-rem(4) rgb(8, 35, 48, 0.24));
 		border-radius: var(--border-radius);
-		flex-direction: column;
+		gap: 0 to-rem(8);
+		grid-template-areas:
+			'icon heading close'
+			'content content content';
+		grid-template-columns: min-content 1fr min-content;
+		grid-template-rows: min-content min-content;
 		border: var(--border-width) solid var(--alert-accent-color);
 	}
 
@@ -54,47 +68,30 @@
 		--alert-accent-color: var(--color-warning);
 	}
 
-	.kol-alert__container {
-		display: flex;
-		gap: 0.5em;
-		place-items: center;
-
-		.kol-alert--variant-card & {
-			background-color: var(--alert-accent-color);
-			padding: to-rem(8) to-rem(16);
-		}
-	}
-
-	.kol-alert__container-content {
-		display: grid;
-		gap: to-rem(4);
-
-		.kol-alert--variant-card & {
-			width: 100%;
-			min-height: to-rem(20);
-		}
-	}
-
+	/* The closer renders ButtonFC directly: `kol-alert__closer` and `kol-button` sit on the same
+	   element, so the former descendant custom-property rules now target the closer itself. The
+	   extra `.kol-button` compound keeps 3-class specificity (matching the pre-merge descendant
+	   selector) so these rules still win over `.kol-close-button:is(.kol-button--normal)` in
+	   `button.scss`, which is tied at 2 classes otherwise and wins by source order alone. */
 	.kol-alert__closer {
-		place-self: center;
+		.kol-alert--variant-msg &.kol-button {
+			--text-color: var(--alert-accent-color);
 
-		.kol-button {
-			border-radius: 50%; // visible on focus
-			width: var(--a11y-min-size);
+			/* The closer's grid area spans the icon/heading row and the content row (see
+			   @shared/_alert.mixin.scss). Without an explicit height, the `display: flex` button
+			   stretches to the combined height of both rows plus the row-gap between them even with
+			   `align-self: self-start` on `.kol-close-button` — min-height alone isn't enough once
+			   row-gap + row heights exceed it (22 + 4 + 22 = 48px instead of 44px). The
+			   `variant-card` closer must NOT get this: its grid area is the header row only, and it
+			   is meant to stretch to that row's real height. */
 			height: var(--a11y-min-size);
-			cursor: pointer;
-
-			.kol-alert--variant-msg & {
-				--text-color: var(--alert-accent-color);
-			}
-
-			.kol-alert--variant-card & {
-				--text-color: var(--color-light);
-			}
 		}
 
-		.kol-icon {
-			font-size: to-rem(19.2);
+		.kol-alert--variant-card &.kol-button {
+			padding-right: to-rem(16);
+			padding-block: to-rem(8);
+
+			--text-color: var(--color-light);
 		}
 	}
 
@@ -107,7 +104,7 @@
 		.kol-alert--variant-card & {
 			color: var(--color-light);
 			display: flex;
-			width: 100%;
+			align-items: center;
 
 			font-size: to-rem(20);
 			line-height: 1;
@@ -120,19 +117,23 @@
 
 		.kol-alert--variant-msg & {
 			color: var(--alert-accent-color);
-			place-items: baseline;
+			align-self: center;
 		}
 
 		.kol-alert--variant-card & {
-			margin-top: to-rem(-4);
-			justify-self: right;
+			display: flex;
+			padding-left: to-rem(16);
+			align-items: center;
 
 			font-size: to-rem(20);
+			padding-block: to-rem(8);
 		}
 	}
 
 	.kol-alert__content {
 		.kol-alert--variant-card & {
+			background-color: var(--color-light);
+			border-radius: 0 0 var(--inner-border-radius) var(--inner-border-radius);
 			padding: to-rem(16);
 		}
 	}

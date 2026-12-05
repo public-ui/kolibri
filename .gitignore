@@ -1,16 +1,42 @@
 /.idea/
 /.nx/
+/.vibe/
+/.zcode/
 /license-reports/*.html
 /packages/**/pnpm-lock.yaml
 /test-migration/
 
+# Visual screenshots are not versioned: the baseline comes from the "Visual Baseline" workflow
+# (artifact per base commit) and is reviewed per pull request – see docs/visual-review.md.
+/packages/themes/*/snapshots/
+/packages/unstyled/snapshots/
+
+# The size baseline is not versioned either: the "Size Baseline" workflow computes it live on the
+# target branch and the pull-request run downloads it for the informational comparison – see
+# docs/SIZE_GATE.md. Locally it is written by `pnpm size:update` / `pnpm size:pull`.
+size-baseline.json
+
 # in all sub folders
+.playwright-mcp/
 .DS_Store/
 dist/
-node_modules/
+node_modules
+playwright-report/
+size-report/
+test-results/
+visual-report/
+visual-baseline/
 *.log
 *.tgz
 
+# lefthook installs its hooks into .git/hooks; the .husky directory is a leftover
+# from the former husky setup and must not be committed.
+.husky/
+
+# Generated index files (regenerated via pnpm prebuild / pnpm generate-*-index)
+/packages/tools/mcp/shared/*.json
+
+/packages/components/source-maps/
 /packages/components/src/components/*/readme.md
 # Diese Readme's wurde nicht in die Doku übernommen.
 !/packages/components/src/components/logo/readme.md
