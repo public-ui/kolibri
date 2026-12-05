@@ -19,9 +19,8 @@
 				color: var(--color-black-70);
 			}
 
-			.kol-form-field--disabled & {
-				opacity: 1;
-				color: var(--color-black-60);
+			.kol-form-field--disabled:not([class*='--disabled-native']) & {
+				color: var(--color-disabled-text);
 			}
 
 			&__read-only {

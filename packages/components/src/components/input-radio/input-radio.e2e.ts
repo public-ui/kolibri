@@ -5,6 +5,7 @@ import { testInputValueReflection } from '../../e2e';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-input-radio';
@@ -149,19 +150,21 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await focusedIndex(page)).toBe(2);
 		});
 
-		test('skips a disabled option', async ({ page }) => {
+		test('reaches a disabled option without selecting it', async ({ page }) => {
 			const options = `_options='${JSON.stringify([
 				{ label: 'A', value: 'a' },
 				{ disabled: true, label: 'B', value: 'b' },
 				{ label: 'C', value: 'c' },
 			])}'`;
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _value="a" ${options}></${COMPONENT_NAME}>`);
+			await registerFocusableDisabledModel(page, COMPONENT_NAME);
 			await page.locator('input').first().focus();
 
 			await page.keyboard.press('ArrowDown');
 			await page.waitForChanges();
 
-			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRadioElement) => element._value)).toBe('c');
+			expect(await focusedIndex(page)).toBe(1);
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRadioElement) => element._value)).toBe('a');
 		});
 	});
 

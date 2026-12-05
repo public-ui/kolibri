@@ -110,7 +110,7 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -372,6 +372,7 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 			<Host>
 				<PopoverButtonFC
 					accessKey={this.getRenderProp('accessKey')}
+					disabledBehavior={this.disabledBehavior}
 					ariaDescription={this.getRenderProp('ariaDescription')}
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					ariaHasPopup={this.getRenderProp('ariaHasPopup')}

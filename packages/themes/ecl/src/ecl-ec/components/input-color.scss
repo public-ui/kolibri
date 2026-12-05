@@ -13,6 +13,10 @@
 			&:focus {
 				outline: none;
 			}
+
+			&.kol-input--disabled:not([class*='--disabled-native']) {
+				background-color: var(--ecl-color-disabled-background);
+			}
 		}
 	}
 }

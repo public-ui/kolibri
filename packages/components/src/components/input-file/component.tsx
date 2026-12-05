@@ -138,7 +138,7 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -493,6 +493,7 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 			hideLabel: this.getRenderProp('hideLabel'),
 			label: this.getRenderProp('label'),
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			// The name prop defaults to `''`; an unnamed field renders no `name` attribute.
 			name: this.getRenderProp('name') || undefined,
 			...(accessKey ? { accessKey } : {}),
@@ -534,6 +535,7 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						class={{ 'kol-input-container--is-dragover': this.isDragover }}
 						disabled={disabled}
 						msg={this.getRenderProp('msg')}

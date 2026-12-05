@@ -5,7 +5,7 @@ exports[`kol-toolbar should render with _label="Label first item disabled" _item
   <template shadowrootmode="open">
     <div aria-label="Label first item disabled" class="kol-toolbar kol-toolbar--orientation-horizontal" role="toolbar">
       <div class="kol-toolbar__item">
-        <div class="kol-button kol-button--disabled kol-button--normal kol-button--standalone">
+        <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--normal kol-button--standalone">
           <button class="kol-button__interactive-element" disabled="" tabindex="-1" type="button">
             <span class="kol-button__text kol-span">
               <span class="kol-span__container">

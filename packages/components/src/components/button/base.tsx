@@ -57,6 +57,7 @@ import type {
 import { setEventTarget } from '../../schema';
 import type { AriaHasPopupPropType } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 import { propagateResetEventToForm, propagateSubmitEventToForm } from '../form/controller';
@@ -321,6 +322,15 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	 * (`kol-split-button`) hands the set to its own functional component instead of rendering the
 	 * button here.
 	 */
+	/**
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		return getDisabledBehavior(this.host);
+	}
+
 	protected getButtonFCProps(): FunctionalComponentProps<ButtonApi> {
 		return {
 			accessKey: this.getRenderProp('accessKey'),
@@ -332,6 +342,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 			ariaSelected: this.getRenderProp('ariaSelected'),
 			customClass: this.getRenderProp('customClass'),
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			handleBlur: this.handleBlur,
 			handleClick: this.handleClick,
 			handleFocus: this.handleFocus,

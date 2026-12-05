@@ -34,6 +34,14 @@ declare module 'adopted-style-sheets' {
 		 */
 		buttonVariantDefault: VariantClassNamePropType;
 		/**
+		 * Controls the disabled model of the interactive elements. When unset, the components treat
+		 * the flag as `'native'`: a disabled element carries the native `disabled` attribute, cannot
+		 * be reached with the keyboard and is not operable by the browser. `'focusable'` keeps the
+		 * element focusable and in the tab order, marks it with `aria-disabled` and cancels every
+		 * activation in the component handlers.
+		 */
+		disabledBehavior: 'native' | 'focusable';
+		/**
 		 * Controls the standard variant for tabs.
 		 * When set this is the variant used whenever no variant is provided
 		 */

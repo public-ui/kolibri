@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 test.describe('kol-accordion', () => {
 	test.describe('when accordion is enabled', () => {
 		test.beforeEach(async ({ page }) => {
@@ -108,8 +110,12 @@ test.describe('kol-accordion', () => {
 	});
 
 	test.describe('when accordion is disabled', () => {
+		/* These tests pin the focusable disabled model: the summary takes focus and the toggle is
+		   blocked in the handler. The register runs after the content is set, and the label probe in
+		   it re-renders with the flag applied. */
 		test.beforeEach(async ({ page }) => {
 			await page.setContent('<kol-accordion _label="Accordion Label" _disabled>Accordion contents</kol-accordion>');
+			await registerFocusableDisabledModel(page, 'kol-accordion');
 		});
 
 		test('should not show the accordion content after the title has been clicked', async ({ page }) => {
@@ -117,21 +123,32 @@ test.describe('kol-accordion', () => {
 			await expect(page.locator('.kol-accordion__content')).toHaveAttribute('aria-hidden', 'true');
 		});
 
-		test('should not take focus when the title is clicked', async ({ page }) => {
+		test('should take focus when the title is clicked', async ({ page }) => {
 			await page.locator('summary').click({ force: true });
 
 			await expect
 				.poll(() => page.locator('kol-accordion').evaluate((element: HTMLKolAccordionElement) => element.shadowRoot?.activeElement?.localName ?? null))
-				.toBeNull();
+				.toBe('summary');
 		});
 
-		test('should not take focus when the focus() method is called', async ({ page }) => {
+		test('should not open when Enter or Space is pressed', async ({ page }) => {
+			await page.locator('summary').focus();
+			await page.keyboard.press('Enter');
+			await page.keyboard.press('Space');
+			await page.waitForChanges();
+
+			await expect(page.locator('.kol-accordion__content')).toHaveAttribute('aria-hidden', 'true');
+		});
+
+		test('should take focus when the focus() method is called', async ({ page }) => {
 			const kolAccordion = page.locator('kol-accordion');
 
 			await kolAccordion.evaluate(async (element: HTMLKolAccordionElement) => await element.focus());
 			await page.waitForChanges();
 
-			await expect.poll(() => kolAccordion.evaluate((element: HTMLKolAccordionElement) => element.shadowRoot?.activeElement?.localName ?? null)).toBeNull();
+			await expect
+				.poll(() => kolAccordion.evaluate((element: HTMLKolAccordionElement) => element.shadowRoot?.activeElement?.localName ?? null))
+				.toBe('summary');
 		});
 
 		test('should not offer a pointer cursor', async ({ page }) => {
@@ -173,15 +190,16 @@ test.describe('kol-accordion', () => {
 	test.describe('tab order', () => {
 		/* Own `setContent` call: the stencil fixture serves the page from a single route and a second
 		   call inside a test would not reload it. */
-		test('should skip a disabled accordion', async ({ page }) => {
+		test('should include a disabled accordion', async ({ page }) => {
 			await page.setContent(
 				'<button id="before">before</button><kol-accordion _label="Accordion Label" _disabled>Accordion contents</kol-accordion><button id="after">after</button>',
 			);
+			await registerFocusableDisabledModel(page, 'kol-accordion');
 			await page.locator('#before').focus();
 
 			await page.keyboard.press('Tab');
 
-			await expect(page.locator('#after')).toBeFocused();
+			await expect(page.locator('summary')).toBeFocused();
 		});
 
 		test('should include an enabled accordion', async ({ page }) => {

@@ -51,6 +51,7 @@ import type {
 import { Log } from '../../schema';
 import { Callback } from '../../schema/enums';
 import { nonce } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
 const RESIZE_DEBOUNCE_DELAY = 150;
@@ -112,7 +113,11 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	/** The action links, one item per key the table FC renders. */
 	private readonly linkItems = createItemPool<LinkItem>(
-		() => createLinkItem(() => forceUpdate(this)),
+		() =>
+			createLinkItem(
+				() => forceUpdate(this),
+				() => this.host,
+			),
 		(item) => item.syncListeners(),
 		(item) => item.destroy(),
 	);
@@ -392,6 +397,15 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	private readonly getSelectionTooltipRefs = (key: string, label: string): SelectionTooltipRefs => this.selectionTooltipItems.get(key).getRefs(label);
 
+	/**
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		return getDisabledBehavior(this.host);
+	}
+
 	protected renderTableStatelessFC(): JSX.Element {
 		this.buttonItems.beginRender();
 		this.linkItems.beginRender();
@@ -400,6 +414,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		return (
 			<TableStatelessFC
 				data={this.getRenderProp('data')}
+				disabledBehavior={this.disabledBehavior}
 				dataFoot={this.getRenderProp('dataFoot')}
 				externalLabelElements={this.getState('externalLabelElements')}
 				fixedCols={this.getRenderProp('fixedCols')}

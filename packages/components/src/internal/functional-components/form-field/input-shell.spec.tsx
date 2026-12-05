@@ -17,7 +17,7 @@ describe('InputContainerFC', () => {
 	])('renders %s', async (_, props) => {
 		const page = await renderFunctionalComponentToSpecPage(() => (
 			<InputContainerFC {...props}>
-				<input />
+				<input aria-disabled={undefined} />
 			</InputContainerFC>
 		));
 		expect(page.root).toMatchSnapshot();
@@ -33,7 +33,7 @@ describe('getInputAdornments', () => {
 		});
 		const page = await renderFunctionalComponentToSpecPage(() => (
 			<InputContainerFC startAdornment={startAdornment} endAdornment={endAdornment}>
-				<input />
+				<input aria-disabled={undefined} />
 			</InputContainerFC>
 		));
 		expect(page.root).toMatchSnapshot();

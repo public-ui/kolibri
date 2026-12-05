@@ -153,7 +153,7 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -605,6 +605,7 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 			value: this.getRenderProp('value'),
 			accessKey: this.getRenderProp('accessKey') || undefined,
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			// The name prop defaults to `''`; an unnamed field renders no `name` attribute.
 			name: this.getRenderProp('name') || undefined,
 			rows: this.getRenderProp('rows'),
@@ -660,6 +661,7 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={disabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

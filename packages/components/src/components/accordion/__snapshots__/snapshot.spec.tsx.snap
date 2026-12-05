@@ -61,7 +61,7 @@ exports[`kol-accordion should render with _label="Überschrift" _open=false _dis
 exports[`kol-accordion should render with _label="Überschrift" _open=false _disabled=true 1`] = `
 <kol-accordion>
   <template shadowrootmode="open">
-    <details class="kol-accordion kol-accordion--disabled" style="--collapsible-transition-duration: 300ms;">
+    <details class="kol-accordion kol-accordion--disabled kol-accordion--disabled-native" style="--collapsible-transition-duration: 300ms;">
       <summary aria-controls="accordion-control-nonce" aria-disabled="true" class="kol-accordion__heading" id="accordion-heading-nonce" tabindex="-1">
         <strong class="kol-headline kol-headline--single kol-headline--strong">
           <span class="kol-span">
@@ -119,7 +119,7 @@ exports[`kol-accordion should render with _label="Überschrift" _open=true _disa
 exports[`kol-accordion should render with _label="Überschrift" _open=true _disabled=true 1`] = `
 <kol-accordion _open="">
   <template shadowrootmode="open">
-    <details class="kol-accordion kol-accordion--disabled kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
+    <details class="kol-accordion kol-accordion--disabled kol-accordion--disabled-native kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
       <summary aria-controls="accordion-control-nonce" aria-disabled="true" class="kol-accordion__heading" id="accordion-heading-nonce" tabindex="-1">
         <strong class="kol-headline kol-headline--single kol-headline--strong">
           <span class="kol-span">

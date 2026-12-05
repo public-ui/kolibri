@@ -75,9 +75,9 @@
 			padding-left: 0.125em;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label {
-				opacity: var(--action-state-opacity-disabled, 0.4);
+				color: var(--kern-color-action-disabled-text);
 			}
 		}
 

@@ -2,6 +2,7 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { bem } from '../../../schema/bem-registry';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { ResolvedButtonProps } from '../button/resolve-props';
@@ -22,6 +23,8 @@ export type BadgeSmartButtonFCProps = Pick<
 	FunctionalComponentProps<BadgeApi>,
 	'ariaDescriptionId' | 'handleBlur' | 'handleClick' | 'handleFocus' | 'handleMouseDown' | 'labelId' | 'refSmartButton' | 'refTooltip'
 > & {
+	/** The disabled model the web component resolved from the `disabledBehavior` theme feature flag. */
+	disabledBehavior: DisabledBehavior;
 	/** The button props resolved by the web component, spread onto `ButtonFC`. */
 	resolvedButton: ResolvedButtonProps;
 };
@@ -58,6 +61,7 @@ export const BadgeFC: FC<BadgeFCProps> = ({ color, icons, label, smartButton }) 
 				<ButtonFC
 					{...smartButton.resolvedButton}
 					class={BEM_CLASS_BADGE__SMART_BUTTON}
+					disabledBehavior={smartButton.disabledBehavior}
 					ariaDescriptionId={smartButton.ariaDescriptionId}
 					handleBlur={smartButton.handleBlur}
 					handleClick={smartButton.handleClick}

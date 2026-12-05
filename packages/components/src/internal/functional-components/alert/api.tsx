@@ -41,8 +41,7 @@ export type AlertApi = ApiFromConfig<
 			 * Generated once per web component instance — unique even when several alerts render
 			 * into the same shadow root (form).
 			 */
-			headingId: string;
-			/**
+			headingId: string; /**
 			 * DOM id of the visually-hidden span that carries the closer button's aria description
 			 * (the alert label), referenced by its aria-describedby attribute.
 			 */

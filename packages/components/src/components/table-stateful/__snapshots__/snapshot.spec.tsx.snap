@@ -964,7 +964,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
                   <button aria-label="kol-page-next" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -991,7 +991,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
                   <button aria-label="kol-page-last" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -1285,7 +1285,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
                   <button aria-label="kol-page-next" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -1312,7 +1312,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
                   <button aria-label="kol-page-last" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -1579,7 +1579,7 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
           <nav aria-label="kol-table-pagination-label" class="kol-pagination__navigation">
             <ul class="kol-pagination__navigation-list">
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
                   <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -1606,7 +1606,7 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
                   <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -2682,7 +2682,7 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
           <nav aria-label="kol-table-pagination-label" class="kol-pagination__navigation">
             <ul class="kol-pagination__navigation-list">
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
                   <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -2709,7 +2709,7 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
                   <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -3064,7 +3064,7 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
                 </div>
               </li>
               <li>
-                <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+                <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
                   <button aria-label="kol-page-next" class="kol-button__interactive-element" disabled="" type="button">
                     <span class="kol-button__text kol-span kol-span--hide-label">
                       <span class="kol-span__container">
@@ -3268,7 +3268,7 @@ exports[`kol-table-stateful should render with the props passed to the stateless
                         ID
                       </span>
                       <kol-input-number _hidelabel="" _label="kol-table-settings-column-width" _min="1"></kol-input-number>
-                      <div class="kol-button kol-button--disabled kol-button--ghost kol-button--hide-label kol-button--standalone">
+                      <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--ghost kol-button--hide-label kol-button--standalone">
                         <button aria-label="kol-table-settings-not-move" class="kol-button__interactive-element" disabled="" type="button">
                           <span class="kol-button__text kol-span kol-span--hide-label">
                             <span class="kol-span__container">
@@ -3407,7 +3407,7 @@ exports[`kol-table-stateful should render with the props passed to the stateless
                           </div>
                         </div>
                       </div>
-                      <div class="kol-button kol-button--disabled kol-button--ghost kol-button--hide-label kol-button--standalone">
+                      <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--ghost kol-button--hide-label kol-button--standalone">
                         <button aria-label="kol-table-settings-not-move" class="kol-button__interactive-element" disabled="" type="button">
                           <span class="kol-button__text kol-span kol-span--hide-label">
                             <span class="kol-span__container">

@@ -129,7 +129,7 @@ export class KolInputColor
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -421,6 +421,7 @@ export class KolInputColor
 			hideLabel: this.getRenderProp('hideLabel'),
 			label: this.getRenderProp('label'),
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			name: name ? `${name}-color` : undefined,
 			...(accessKey ? { accessKey } : {}),
 			value: this.getRenderProp('value'),
@@ -461,6 +462,7 @@ export class KolInputColor
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={disabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

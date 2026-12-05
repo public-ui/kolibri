@@ -190,7 +190,7 @@ exports[`FormFieldFC renders no label and no hint 1`] = `
 `;
 
 exports[`FormFieldFC renders required, read-only and disabled 1`] = `
-<div class="kol-form-field kol-form-field--disabled kol-form-field--read-only kol-form-field--required">
+<div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--read-only kol-form-field--required">
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">

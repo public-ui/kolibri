@@ -160,7 +160,7 @@ exports[`kol-textarea should render with _label="Label" _name="field" _placehold
 exports[`kol-textarea should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _rows=5 _spellCheck=true _value="Value" _disabled=true 1`] = `
 <kol-textarea _value="Value">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-textarea">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-textarea">
       <label class="kol-form-field__label" for="textarea-nonce" id="textarea-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -174,8 +174,8 @@ exports[`kol-textarea should render with _label="Label" _name="field" _placehold
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
-          <div class="kol-input-container__container"><textarea autocapitalize="off" autocorrect="off" class="kol-textarea kol-textarea--disabled" disabled="" id="textarea-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" rows="5" spellcheck="" value="Value" style="resize: vertical;"></textarea>
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
+          <div class="kol-input-container__container"><textarea autocapitalize="off" autocorrect="off" class="kol-textarea kol-textarea--disabled kol-textarea--disabled-native" disabled="" id="textarea-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" rows="5" spellcheck="" value="Value" style="resize: vertical;"></textarea>
           </div>
         </div>
       </div>

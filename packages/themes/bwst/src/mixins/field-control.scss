@@ -29,9 +29,9 @@
 			font-weight: normal;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label {
-				opacity: 0.5;
+				color: var(--color-disabled-text);
 			}
 		}
 	}

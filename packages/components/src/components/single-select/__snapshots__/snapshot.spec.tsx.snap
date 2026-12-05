@@ -104,7 +104,7 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
 exports[`kol-single-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _disabled=true 1`] = `
 <kol-single-select>
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-single-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-single-select">
       <label class="kol-form-field__label" for="single-select-nonce" id="single-select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -118,10 +118,10 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-single-select__input" disabled="" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-single-select__input" disabled="" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-custom-suggestions-toggle--disabled kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
             <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">

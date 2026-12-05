@@ -4,11 +4,25 @@ import type { JSXBase } from '@stencil/core/internal';
 import type { MsgPropType, SelectOption, StencilUnknown, Stringified, W3CInputValue } from '../../../schema';
 import { getMsgType, isMsgDefinedAndInputTouched } from '../../../schema';
 import clsx from '../../../utils/clsx';
+import { disabledInteractiveAttributes } from '../../../utils/disabled-behavior';
+import { blockInactive } from '../../../utils/element-interaction';
 import { getBlockBem } from '../bem-root-node/block-bem';
 import type { DefaultInputProps } from './default-input-props';
 import { getDefaultInputProps } from './default-input-props';
 
 const selectBem = getBlockBem('kol-select');
+
+const PASS_THROUGH_KEYS = new Set(['Alt', 'Control', 'Escape', 'Meta', 'Shift', 'Tab']);
+
+/**
+ * Keeps a disabled select from opening its picker by keyboard. Its options are natively disabled,
+ * so no key can change the value; Tab and modifiers still move the focus.
+ */
+const blockPickerKeys = (event: KeyboardEvent): void => {
+	if (!PASS_THROUGH_KEYS.has(event.key)) {
+		event.preventDefault();
+	}
+};
 
 type SelectAttributes = JSXBase.SelectHTMLAttributes<HTMLSelectElement>;
 
@@ -125,6 +139,7 @@ export const SelectFC: FC<SelectFCProps> = (props) => {
 		msg,
 		touched,
 		disabled,
+		disabledBehavior,
 		required,
 		options,
 		value,
@@ -135,11 +150,15 @@ export const SelectFC: FC<SelectFCProps> = (props) => {
 		label,
 		...other
 	} = props;
+	/* The native model hands the disabled state to the browser, which blocks the picker itself; the
+	   `aria-disabled` marking and the picker-key guard belong to the focusable model alone. */
+	const focusableDisabled = Boolean(disabled) && disabledBehavior === 'focusable';
 
-	const selectProps: SelectAttributes = {
+	const selectProps: SelectAttributes & { 'aria-disabled'?: 'true' } = {
 		class: clsx(
 			selectBem({
 				disabled: Boolean(disabled),
+				'disabled-native': Boolean(disabled) && disabledBehavior !== 'focusable',
 				required: Boolean(required),
 				touched: Boolean(touched),
 				...(isMsgDefinedAndInputTouched(msg, touched) ? { [getMsgType(msg) as string]: true } : {}),
@@ -147,9 +166,12 @@ export const SelectFC: FC<SelectFCProps> = (props) => {
 			classNames,
 		),
 		required: required,
-		disabled: disabled,
 		...getDefaultInputProps({ ariaDescribedBy, hideLabel, label }),
 		...other,
+		...disabledInteractiveAttributes(disabledBehavior ?? 'native', Boolean(disabled)),
+		onClick: focusableDisabled ? blockInactive : other.onClick,
+		onKeyDown: focusableDisabled ? blockPickerKeys : other.onKeyDown,
+		onMouseDown: focusableDisabled ? blockInactive : other.onMouseDown,
 	};
 
 	return (

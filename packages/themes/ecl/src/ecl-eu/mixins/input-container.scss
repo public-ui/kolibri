@@ -21,6 +21,12 @@
 			border-color: var(--color-blue);
 		}
 
+		&--disabled:not([class*='--disabled-native']) {
+			color: var(--color-disabled-text);
+			background-color: var(--color-disabled-background);
+			border-color: var(--color-disabled-border);
+		}
+
 		&--disabled {
 			cursor: not-allowed;
 		}
@@ -28,5 +34,11 @@
 		&#{&}--error {
 			border-color: var(--color-red);
 		}
+	}
+
+	.kol-input--disabled:not([class*='--disabled-native']),
+	.kol-select--disabled:not([class*='--disabled-native']),
+	.kol-textarea--disabled:not([class*='--disabled-native']) {
+		color: var(--color-disabled-text);
 	}
 }

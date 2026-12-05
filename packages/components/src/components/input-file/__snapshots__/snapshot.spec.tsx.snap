@@ -262,7 +262,7 @@ exports[`kol-input-file should render with _label="Label" _name="field" _placeho
 exports[`kol-input-file should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _disabled=true 1`] = `
 <kol-input-file _placeholder="Hier steht ein Platzhaltertext">
   <template shadowrootmode="open">
-    <div class="file kol-form-field kol-form-field--disabled kol-input-file">
+    <div class="file kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-file">
       <label class="kol-form-field__label" for="input-file-nonce" id="input-file-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -276,13 +276,13 @@ exports[`kol-input-file should render with _label="Label" _name="field" _placeho
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
             <span class="kol-input-container__filename">
               kol-filename-text
             </span>
-            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled" disabled="" id="input-file-nonce" name="field" type="file">
-            <div aria-hidden="true" class="kol-button kol-button--disabled kol-button--primary kol-button--standalone kol-input-container__button">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native" disabled="" id="input-file-nonce" name="field" type="file">
+            <div aria-hidden="true" class="kol-button kol-button--disabled kol-button--disabled-native kol-button--primary kol-button--standalone kol-input-container__button">
               <button class="kol-button__interactive-element" disabled="" tabindex="-1" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">

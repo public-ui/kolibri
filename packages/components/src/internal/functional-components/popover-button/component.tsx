@@ -31,6 +31,7 @@ export const PopoverButtonFC: FC<PopoverButtonFCProps> = (props, children) => {
 		ariaSelected,
 		customClass,
 		disabled,
+		disabledBehavior,
 		handleBlur,
 		handleClick,
 		handleFocus,
@@ -77,6 +78,7 @@ export const PopoverButtonFC: FC<PopoverButtonFCProps> = (props, children) => {
 				ariaSelected={ariaSelected}
 				customClass={customClass}
 				disabled={disabled}
+				disabledBehavior={disabledBehavior}
 				handleBlur={handleBlur}
 				handleClick={handleClick}
 				handleFocus={handleFocus}

@@ -23,6 +23,7 @@ import type {
 	LinkTargetPropType,
 } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -208,12 +209,22 @@ export class KolCard extends BaseWebComponent<CardApi> implements ClickableEleme
 		}
 	};
 
+	/**
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		return getDisabledBehavior(this.host);
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
 				<CardFC
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					closeButtonProps={this.closeButtonProps}
+					disabledBehavior={this.disabledBehavior}
 					handleBlur={this.handleBlur}
 					handleClose={this.handleClose}
 					handleFocus={this.handleFocus}

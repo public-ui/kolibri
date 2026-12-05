@@ -1,4 +1,5 @@
 import { trimLabel, type LabelLangSegmentsPropType } from '../../../schema';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 
 /**
  * Attributes every native form control of a field gets: no title tooltip, no autocapitalization or
@@ -40,6 +41,8 @@ export type DefaultInputProps<T> = Omit<
 	/** Omitted by a secondary control the label does not reference, e.g. the range input of `kol-input-range`. */
 	id?: string;
 	ariaDescribedBy?: string[];
+	/** The disabled model the web component resolved from the `disabledBehavior` theme feature flag. Absent means the native model. */
+	disabledBehavior?: DisabledBehavior;
 	hideLabel?: boolean;
 	label?: LabelLangSegmentsPropType;
 };

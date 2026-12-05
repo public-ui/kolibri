@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 test.describe('kol-link', () => {
 	test.describe('Callbacks', () => {
 		test(`should call onClick callback when internal anchor emits click`, async ({ page }) => {
@@ -100,38 +102,50 @@ test.describe('kol-link', () => {
 	});
 
 	test.describe('when the link is disabled', () => {
+		/* These tests pin the focusable disabled model (see the accordion spec). */
 		test.beforeEach(async ({ page }) => {
 			await page.setContent('<kol-link _label="Link" _href="#target" _disabled></kol-link>');
+			await registerFocusableDisabledModel(page, 'kol-link');
 		});
 
-		test('should not take focus when clicked', async ({ page }) => {
+		test('should take focus but not navigate when clicked', async ({ page }) => {
 			await page.locator('kol-link a').click({ force: true });
 
 			await expect
 				.poll(() => page.locator('kol-link').evaluate((element: HTMLKolLinkElement) => element.shadowRoot?.activeElement?.localName ?? null))
-				.toBeNull();
+				.toBe('a');
+			expect(new URL(page.url()).hash).not.toBe('#target');
 		});
 
-		test('should not take focus when the focus() method is called', async ({ page }) => {
+		test('should render no href, so no browser shortcut can navigate', async ({ page }) => {
+			const anchor = page.locator('kol-link a');
+
+			await expect(anchor).not.toHaveAttribute('href');
+			await expect(anchor).toHaveAttribute('role', 'link');
+			await expect(anchor).toHaveAttribute('aria-disabled', 'true');
+		});
+
+		test('should take focus when the focus() method is called', async ({ page }) => {
 			const kolLink = page.locator('kol-link');
 
 			await kolLink.evaluate(async (element: HTMLKolLinkElement) => await element.focus());
 			await page.waitForChanges();
 
-			await expect.poll(() => kolLink.evaluate((element: HTMLKolLinkElement) => element.shadowRoot?.activeElement?.localName ?? null)).toBeNull();
+			await expect.poll(() => kolLink.evaluate((element: HTMLKolLinkElement) => element.shadowRoot?.activeElement?.localName ?? null)).toBe('a');
 		});
 	});
 
 	test.describe('tab order', () => {
-		test('should skip a disabled link', async ({ page }) => {
+		test('should include a disabled link', async ({ page }) => {
 			await page.setContent(
 				'<button id="before">before</button><kol-link _label="Link" _href="#target" _disabled></kol-link><button id="after">after</button>',
 			);
+			await registerFocusableDisabledModel(page, 'kol-link');
 			await page.locator('#before').focus();
 
 			await page.keyboard.press('Tab');
 
-			await expect(page.locator('#after')).toBeFocused();
+			await expect(page.locator('kol-link a')).toBeFocused();
 		});
 
 		test('should include an enabled link', async ({ page }) => {

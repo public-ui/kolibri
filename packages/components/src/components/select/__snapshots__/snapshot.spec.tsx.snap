@@ -82,7 +82,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -96,9 +96,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -382,7 +382,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _hideMsg=true _msg={"_type":"error","_description":"This is a combined error message"} _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field--hidden-msg kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field--hidden-msg kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -396,9 +396,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -1368,7 +1368,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _multiple=true _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -1382,9 +1382,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" multiple="" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" multiple="" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -2027,7 +2027,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _multiple=true _value=["Divers","Frau"] _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -2041,9 +2041,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" multiple="" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" multiple="" name="field">
               <option class="kol-select__option kol-select__option--disabled kol-select__option--selected" disabled="" selected="" value="-0">
                 Frau
               </option>
@@ -2876,7 +2876,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _rows=3 _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -2890,9 +2890,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -3418,7 +3418,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _rows=3 _multiple=true _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -3432,9 +3432,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" multiple="" name="field" size="3">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" multiple="" name="field" size="3">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -4387,7 +4387,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _tabIndex=-1 _required=true _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field--required kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field--required kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -4401,9 +4401,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--required" disabled="" id="select-nonce" name="field" required="">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native kol-select--required" disabled="" id="select-nonce" name="field" required="">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -5160,7 +5160,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _value="Herr" _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" _value="Herr" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -5174,9 +5174,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -5895,7 +5895,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _value="Unbekannt" _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" _value="Unbekannt" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -5909,9 +5909,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Frau
               </option>
@@ -6710,7 +6710,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Gruppe","options":[{"label":"Eins","value":1},{"label":"Zwei","value":2,"disabled":true}]},{"label":"Drei","value":3}] _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -6724,9 +6724,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <optgroup class="kol-select__optgroup kol-select__optgroup--disabled" disabled="" label="Gruppe">
                 <option class="kol-select__option kol-select__option--disabled kol-select__option--selected" disabled="" selected="" value="-0-0">
                   Eins
@@ -7485,7 +7485,7 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
 exports[`kol-select should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _options=[{"label":"Keine Angabe","value":""},{"label":"Gruppe","options":[{"label":"Eins","value":1},{"label":"Zwei","value":2,"disabled":true}]},{"label":"Drei","value":3}] _value=2 _disabled=true 1`] = `
 <kol-select _placeholder="Hier steht ein Platzhaltertext" _value="2" class="kol-select">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-form-field--has-value kol-form-field-select">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--has-value kol-form-field-select">
       <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -7499,9 +7499,9 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled" disabled="" id="select-nonce" name="field">
+            <select autocapitalize="off" autocorrect="off" class="kol-select kol-select--disabled kol-select--disabled-native" disabled="" id="select-nonce" name="field">
               <option class="kol-select__option kol-select__option--disabled" disabled="" value="-0">
                 Keine Angabe
               </option>

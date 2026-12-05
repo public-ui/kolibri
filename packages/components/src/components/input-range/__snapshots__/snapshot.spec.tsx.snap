@@ -130,7 +130,7 @@ exports[`kol-input-range should render with _label="Label" _name="field" _placeh
 exports[`kol-input-range should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value=5 _min=1 _max=10 _step=1 _disabled=true 1`] = `
 <kol-input-range _placeholder="Hier steht ein Platzhaltertext" _value="5">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-input-range range">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-range range">
       <label class="kol-form-field__label" for="input-range-nonce" id="input-range-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -144,11 +144,11 @@ exports[`kol-input-range should render with _label="Label" _name="field" _placeh
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
             <div class="kol-input-range__inputs-wrapper" style="--kolibri-input-range--input-number--width: calc(4ch + 2em);">
-              <input aria-hidden="true" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-range__input kol-input-range__input--range" disabled="" max="10" min="1" name="field-range" step="1" tabindex="-1" type="range" value="5">
-              <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-range__input kol-input-range__input--number" disabled="" id="input-range-nonce" max="10" min="1" name="field-number" step="1" type="number" value="5">
+              <input aria-hidden="true" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-range__input kol-input-range__input--range" disabled="" max="10" min="1" name="field-range" step="1" tabindex="-1" type="range" value="5">
+              <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-range__input kol-input-range__input--number" disabled="" id="input-range-nonce" max="10" min="1" name="field-number" step="1" type="number" value="5">
             </div>
           </div>
         </div>
@@ -677,7 +677,7 @@ exports[`kol-input-range should render with _label="Label" _name="field" _placeh
 exports[`kol-input-range should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value=5 _min=1 _max=10 _step=1 _suggestions=[1,2,3,4,5,6,7,8,9,10] _disabled=true 1`] = `
 <kol-input-range _placeholder="Hier steht ein Platzhaltertext" _value="5">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-input-range range">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-range range">
       <label class="kol-form-field__label" for="input-range-nonce" id="input-range-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -691,11 +691,11 @@ exports[`kol-input-range should render with _label="Label" _name="field" _placeh
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
             <div class="kol-input-range__inputs-wrapper" style="--kolibri-input-range--input-number--width: calc(4ch + 2em);">
-              <input aria-hidden="true" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-range__input kol-input-range__input--range" disabled="" list="input-range-list-nonce" max="10" min="1" name="field-range" step="1" tabindex="-1" type="range" value="5">
-              <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-range__input kol-input-range__input--number" disabled="" id="input-range-nonce" list="input-range-list-nonce" max="10" min="1" name="field-number" step="1" type="number" value="5">
+              <input aria-hidden="true" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-range__input kol-input-range__input--range" disabled="" list="input-range-list-nonce" max="10" min="1" name="field-range" step="1" tabindex="-1" type="range" value="5">
+              <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-range__input kol-input-range__input--number" disabled="" id="input-range-nonce" list="input-range-list-nonce" max="10" min="1" name="field-number" step="1" type="number" value="5">
             </div>
             <datalist id="input-range-list-nonce">
               <option value="1"></option>

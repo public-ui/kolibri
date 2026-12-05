@@ -25,10 +25,10 @@
 			padding-left: 0.125em;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label,
 			&__hint {
-				opacity: 0.5;
+				color: var(--color-disabled-text);
 			}
 		}
 

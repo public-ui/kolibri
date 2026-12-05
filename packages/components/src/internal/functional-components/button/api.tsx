@@ -1,4 +1,5 @@
 import type { KolFocusOptions } from '../../../schema';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import {
 	accessKeyProp,
 	ariaControlsProp,
@@ -107,6 +108,11 @@ export type ButtonApi = ApiFromConfig<
 			 * since aria-description lacks screen reader support.
 			 */
 			ariaDescriptionId: string;
+			/**
+			 * The disabled model the web component resolved from the `disabledBehavior` theme feature
+			 * flag. Internal: not a public prop, and every caller passes the model it resolved.
+			 */
+			disabledBehavior: DisabledBehavior;
 		};
 	}
 >;

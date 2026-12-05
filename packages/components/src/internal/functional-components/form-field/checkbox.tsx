@@ -33,6 +33,7 @@ export const CheckboxFC: FC<CheckboxFCProps> = ({ class: classNames, variant = '
 				checked: Boolean(inputProps.checked),
 				indeterminate: Boolean(inputProps.indeterminate),
 				disabled: Boolean(inputProps.disabled),
+				'disabled-native': Boolean(inputProps.disabled) && inputProps.disabledBehavior !== 'focusable',
 				required: Boolean(inputProps.required),
 				touched: Boolean(inputProps.touched),
 				...(isMsgDefinedAndInputTouched(inputProps.msg, inputProps.touched) ? { [getMsgType(inputProps.msg) as MsgTypeModifier]: true } : {}),

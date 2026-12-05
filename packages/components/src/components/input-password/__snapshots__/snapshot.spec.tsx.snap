@@ -157,7 +157,7 @@ exports[`kol-input-password should render with _label="Label" _name="field" _pla
 exports[`kol-input-password should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="Value" _disabled=true 1`] = `
 <kol-input-password>
   <template shadowrootmode="open">
-    <div class="has-value kol-form-field kol-form-field--disabled kol-input-password password">
+    <div class="has-value kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-password password">
       <label class="kol-form-field__label" for="input-password-nonce" id="input-password-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -171,9 +171,9 @@ exports[`kol-input-password should render with _label="Label" _name="field" _pla
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled" disabled="" id="input-password-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" type="password" value="Value">
+            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native" disabled="" id="input-password-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" type="password" value="Value">
           </div>
         </div>
       </div>

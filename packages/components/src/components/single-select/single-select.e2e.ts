@@ -6,6 +6,7 @@ import { getAriaDetailsRefIds } from '../../e2e/aria-details';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-single-select';
@@ -398,19 +399,22 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	test.describe('Keyboard and mouse', () => {
+		/* The keyboard tests pin the focusable disabled model: the arrow keys reach disabled options.
+		   The register runs after the content is set, and its label probe re-renders with the flag. */
 		test.beforeEach(async ({ page }) => {
 			await setContentWithRetry(
 				page,
 				`<form><kol-single-select _label="Input" _options='${JSON.stringify(KEYBOARD_OPTIONS)}'></kol-single-select><button id="after" type="button">After</button></form>`,
 			);
+			await registerFocusableDisabledModel(page, 'kol-single-select');
 			await recordEvents(page);
 			await page.locator('input.kol-single-select__input').focus();
 		});
 
-		test('moves through the enabled options with the arrow keys, Home, End, PageUp and PageDown', async ({ page }) => {
+		test('moves through the options, disabled ones included, with the arrow keys, Home, End, PageUp and PageDown', async ({ page }) => {
 			const steps: [string, string | null][] = [
 				['ArrowDown', 'Alpha'],
-				['ArrowDown', 'Gamma'],
+				['ArrowDown', 'Beta'],
 				['End', 'Epsilon'],
 				['ArrowDown', 'Alpha'],
 				['Home', 'Alpha'],

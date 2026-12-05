@@ -62,7 +62,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
 exports[`kol-input-color should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="#FFFFFF" _disabled=true 1`] = `
 <kol-input-color _placeholder="Hier steht ein Platzhaltertext">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-input-color">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-color">
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -76,9 +76,9 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-color__input kol-input-color__input--color" disabled="" id="input-color-nonce" name="field-color" type="color" value="#FFFFFF">
+            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-color__input kol-input-color__input--color" disabled="" id="input-color-nonce" name="field-color" type="color" value="#FFFFFF">
           </div>
         </div>
       </div>
@@ -608,7 +608,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
 exports[`kol-input-color should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="#FFFFFF" _suggestions=["#FF0000","#00FF00","#0000FF"] _disabled=true 1`] = `
 <kol-input-color _placeholder="Hier steht ein Platzhaltertext">
   <template shadowrootmode="open">
-    <div class="kol-form-field kol-form-field--disabled kol-input-color">
+    <div class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-input-color">
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -622,9 +622,9 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
-            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-color__input kol-input-color__input--color" disabled="" id="input-color-nonce" list="input-color-list-nonce" name="field-color" type="color" value="#FFFFFF">
+            <input autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-color__input kol-input-color__input--color" disabled="" id="input-color-nonce" list="input-color-list-nonce" name="field-color" type="color" value="#FFFFFF">
             <datalist id="input-color-list-nonce">
               <option value="#FF0000"></option>
               <option value="#00FF00"></option>

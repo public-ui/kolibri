@@ -4,6 +4,7 @@ import { h } from '@stencil/core';
 import KolHeadingFc from '../../../functional-components/Heading/Heading';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { ResolvedButtonProps } from '../button/resolve-props';
@@ -43,6 +44,8 @@ export type CardFCProps = Omit<FunctionalComponentProps<CardApi>, 'handleBlur' |
 	handleBlur?: FunctionalComponentProps<CardApi>['handleBlur'];
 	handleFocus?: FunctionalComponentProps<CardApi>['handleFocus'];
 	refCta?: FunctionalComponentProps<CardApi>['refCta'];
+	/** The disabled model the web component resolved from the theme feature flag. Absent means the native model, which is exact while the card renders no disabled control of its own. */
+	disabledBehavior?: DisabledBehavior;
 	/** The close button's normalized `ButtonFC` render props, resolved once by the web component. */
 	closeButtonProps: ResolvedButtonProps;
 };
@@ -64,6 +67,7 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 		ariaDescriptionId,
 		class: hostClass,
 		closeButtonProps,
+		disabledBehavior,
 		handleBlur,
 		handleClose,
 		handleFocus,
@@ -82,7 +86,15 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 	return (
 		<BemRootNodeFC component="article" aria-labelledby={headingId} block="kol-card" class={hostClass}>
 			{href.length > 0 ? (
-				<a class={BEM_CLASS_CARD__LINK} href={href} target={target || undefined} onBlur={handleBlur} onFocus={handleFocus} ref={refCta}>
+				<a
+					aria-disabled={undefined}
+					class={BEM_CLASS_CARD__LINK}
+					href={href}
+					target={target || undefined}
+					onBlur={handleBlur}
+					onFocus={handleFocus}
+					ref={refCta}
+				>
 					<CardHeadingFC headingId={headingId} label={label} level={level} />
 				</a>
 			) : (
@@ -95,6 +107,7 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 					<ButtonFC
 						{...closeButtonProps}
 						ariaDescriptionId={ariaDescriptionId}
+						disabledBehavior={disabledBehavior ?? 'native'}
 						handleBlur={NOOP}
 						handleClick={handleClose}
 						handleFocus={NOOP}

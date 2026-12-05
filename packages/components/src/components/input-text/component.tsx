@@ -130,7 +130,7 @@ export class KolInputText extends BaseTextInputWebComponent<InputTextApi> implem
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -624,6 +624,7 @@ export class KolInputText extends BaseTextInputWebComponent<InputTextApi> implem
 			<Host>
 				<FormFieldFC {...this.getTextFormFieldProps(clsx(textBem(), type))}>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={this.getRenderProp('disabled')}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

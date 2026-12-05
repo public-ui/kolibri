@@ -4,6 +4,7 @@ import { propagateResetEventToForm, propagateSubmitEventToForm } from '../../../
 import type { InternalButtonProps, StencilUnknown } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
+import { getDisabledBehavior } from '../../../utils/disabled-behavior';
 import { createCtaRef } from '../../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
@@ -134,6 +135,7 @@ export const createButtonItem = (getFlagHost: () => HTMLElement | undefined): Bu
 				...resolved,
 				...rootAttributes,
 				ariaDescriptionId,
+				disabledBehavior: getDisabledBehavior(getFlagHost()),
 				handleBlur,
 				handleClick,
 				handleFocus,

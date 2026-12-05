@@ -5,6 +5,7 @@ import type { LabelAlignPropType, LabelLangSegmentsPropType, MsgPropType, String
 import { buildBadgeTextString, getMsgType, isMsgDefinedAndInputTouched, showExpertSlot } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { TooltipFC } from '../tooltip/component';
 import { FormFieldHintFC } from './hint';
@@ -23,6 +24,8 @@ export type FieldControlFCProps = Omit<JSXBase.HTMLAttributes<HTMLDivElement>, '
 	shortKey?: string;
 	tooltipAlign?: TooltipAlignPropType;
 	disabled?: boolean;
+	/** The disabled model the web component resolved from the `disabledBehavior` theme feature flag. Absent means the native model. */
+	disabledBehavior?: DisabledBehavior;
 	msg?: Stringified<MsgPropType>;
 	touched?: boolean;
 	required?: boolean;
@@ -68,6 +71,7 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 		shortKey,
 		tooltipAlign,
 		disabled,
+		disabledBehavior,
 		msg,
 		touched,
 		required,
@@ -116,6 +120,7 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 			block="kol-field-control"
 			modifiers={{
 				disabled: Boolean(disabled),
+				'disabled-native': Boolean(disabled) && disabledBehavior !== 'focusable',
 				required: Boolean(required),
 				touched: Boolean(touched),
 				'hide-label': Boolean(hideLabel),

@@ -150,7 +150,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -485,11 +485,18 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		return Array.isArray(this.filteredOptions) ? this.filteredOptions.length : 0;
 	}
 
+	/* In the focusable model, disabled options are included so they stay reachable and are
+	   announced; `selectFocusedOption` refuses them. The native model skips them, like the browser
+	   skips the disabled options of a native `<select>`. */
 	protected moveFocus(delta: number, searchStep = 1): void {
 		if (!this.filteredOptions) {
 			return;
 		}
-		this.moveFocusSkippingDisabled(delta, searchStep, (index) => Boolean(this.filteredOptions[index].disabled));
+		if (this.disabledBehavior === 'focusable') {
+			this.moveFocusWrapping(delta);
+		} else {
+			this.moveFocusSkippingDisabled(delta, searchStep, (index) => Boolean(this.filteredOptions[index].disabled));
+		}
 	}
 
 	protected focusFirstOption(): void {
@@ -690,6 +697,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			hideLabel,
 			label,
 			disabled,
+			disabledBehavior: this.disabledBehavior,
 			name: this.getRenderProp('name') || undefined,
 			...(accessKey ? { accessKey } : {}),
 			value: this.inputValue,
@@ -787,6 +795,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={isDisabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

@@ -139,7 +139,7 @@ export class KolInputPassword
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -505,7 +505,10 @@ export class KolInputPassword
 	};
 
 	private getVisibilityToggle(): JSX.Element | null {
-		if (!this.getRenderProp('visibilityToggle')) {
+		// A disabled field is a single tab stop, so its toggle is not rendered.
+		// A disabled field is a single tab stop: in the focusable model its toggle is not rendered at
+		// all; the native model keeps it, natively disabled by the field's state.
+		if (!this.getRenderProp('visibilityToggle') || (this._disabled && this.disabledBehavior === 'focusable')) {
 			return null;
 		}
 		return (
@@ -533,6 +536,7 @@ export class KolInputPassword
 			<Host>
 				<FormFieldFC {...this.getTextFormFieldProps(clsx(passwordBem(), 'password'))}>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={this.getRenderProp('disabled')}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

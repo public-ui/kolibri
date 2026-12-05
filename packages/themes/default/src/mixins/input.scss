@@ -26,11 +26,20 @@
 			}
 		}
 
+		&--disabled:not([class*='--disabled-native']) {
+			--kol-surface: var(--color-disabled-background);
+			color: var(--color-disabled-text);
+			background-color: var(--color-disabled-background);
+		}
+
 		&--disabled {
-			--kol-surface: var(--color-mute);
-			color: var(--color-text);
-			background-color: var(--color-mute);
 			cursor: not-allowed;
+
+			.kol-input,
+			.kol-select,
+			.kol-textarea {
+				color: var(--color-disabled-text);
+			}
 		}
 
 		&:not(&--disabled, &:has(.kol-input--readonly)):hover {
@@ -43,7 +52,7 @@
 
 		&:has(.kol-input--readonly),
 		&:has(.kol-textarea--readonly),
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			border-color: var(--color-mute-variant);
 			border-width: 1px;
 			border-bottom: 2px solid var(--color-subtle);

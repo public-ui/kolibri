@@ -11,6 +11,7 @@ import type {
 import { buildBadgeTextString, trimLabel } from '../../../schema';
 import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../../utils/disabled-behavior';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
 	ariaDetailsProp,
@@ -35,7 +36,7 @@ import { createPopoverButtonItem } from '../popover-button/item';
 import { TooltipBehavior } from '../tooltip/behavior';
 import type { FormFieldBaseApi } from './api';
 import { getFormFieldAria } from './aria';
-import { type FormFieldFCProps, isLabelShownAsTooltip } from './component';
+import { isLabelShownAsTooltip, type FormFieldFCProps } from './component';
 import type { FormFieldInfoPopover } from './label';
 
 type FormFieldExtras = Pick<FormFieldFCProps, 'counter' | 'maxLength' | 'readOnly' | 'renderNoLabel' | 'renderNoTooltip' | 'required'> & {
@@ -97,6 +98,8 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	/** The element the label tooltip hangs on; kept for the listener re-sync on reconnect. */
 	private tooltipAnchor?: HTMLDivElement;
 
+	/** The disabled model cache of {@link disabledBehavior}. */
+
 	public connectedCallback(): void {
 		/* A reattached element does not re-render, so the listeners destroyed in
 		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
@@ -155,6 +158,15 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 			popoverButton: this.infoPopover.getFcProps({ _variant: 'ghost', _popoverAlign: 'right', ...popoverButton, _hideLabel: true, _inline: true }),
 			content: _content,
 		};
+	}
+
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup walks the host's ancestors only once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	protected get disabledBehavior(): DisabledBehavior {
+		return getDisabledBehavior(this.host);
 	}
 
 	/**
@@ -312,14 +324,14 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	 * e.g. the smart button, is no blur of the field. `handleBlur` also resets `inputHasFocus`.
 	 */
 	protected handleFocusLeave(event: FocusEvent): void {
-		if (this._disabled) {
-			return;
-		}
 		const host = this.eventHost;
 		const root = host?.shadowRoot || host;
 		const isFocusInside = root?.contains(event.relatedTarget as Node) || host === event.relatedTarget;
 		if (this.focusEventSent && !isFocusInside) {
-			this._touched = true;
+			// A disabled field is focusable but cannot be edited, so leaving it does not touch it.
+			if (this._disabled !== true) {
+				this._touched = true;
+			}
 			this.emit(KolEvent.blur);
 			this._on?.onBlur?.(event);
 			this.focusEventSent = false;
@@ -408,6 +420,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		return {
 			id,
 			disabled: shared.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			msg: shared.getRenderProp('msg'),
 			hint: shared.getRenderProp('hint'),
 			label,

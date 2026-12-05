@@ -1,3 +1,4 @@
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import {
 	accessKeyProp,
 	ariaDescriptionProp,
@@ -100,6 +101,11 @@ export type PopoverButtonApi = ApiFromConfig<
 			 * button's aria-describedby attribute (aria-description lacks screen reader support).
 			 */
 			ariaDescriptionId: string;
+			/**
+			 * The disabled model the web component resolved from the `disabledBehavior` theme feature
+			 * flag. Internal: not a public prop, and every caller passes the model it resolved.
+			 */
+			disabledBehavior: DisabledBehavior;
 			/**
 			 * Whether the popover is currently open. Derived from the native popover `toggle` event,
 			 * so class modifier and `aria-expanded` always match the real popover state.

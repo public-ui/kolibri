@@ -19,6 +19,7 @@ import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import applyPassesRequired from './rules/apply-passes-required.js';
 import decoratorOnOwnLine from './rules/decorator-on-own-line.js';
+import noNativeDisabled from './rules/no-native-disabled.js';
 import noTranslateCastOrConcat from './rules/no-translate-cast-or-concat.js';
 import propOptionalRequiresInitializer from './rules/prop-optional-requires-initializer.js';
 import propRequiredNoInitializer from './rules/prop-required-no-initializer.js';
@@ -31,10 +32,11 @@ export const kolibriPlugin = {
 	rules: {
 		'apply-passes-required': applyPassesRequired,
 		'decorator-on-own-line': decoratorOnOwnLine,
-		'prop-required-no-initializer': propRequiredNoInitializer,
-		'prop-optional-requires-initializer': propOptionalRequiresInitializer,
-		'require-barrel-import': requireBarrelImport,
+		'no-native-disabled': noNativeDisabled,
 		'no-translate-cast-or-concat': noTranslateCastOrConcat,
+		'prop-optional-requires-initializer': propOptionalRequiresInitializer,
+		'prop-required-no-initializer': propRequiredNoInitializer,
+		'require-barrel-import': requireBarrelImport,
 	},
 };
 

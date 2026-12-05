@@ -245,6 +245,52 @@ The `*Props` types of components that still have consumers (`ButtonProps`, `Inte
 props of a migrated element through the element itself, e.g. `Pick<HTMLKolAbbrElement, '_label'>`,
 or through the internal prop definitions in `src/internal/props`.
 
+## The disabled model is a theme option (`disabledBehavior`)
+
+A component with `_disabled` renders the native `disabled` attribute, exactly as before: the element
+cannot be reached with the keyboard, is not operable and its tooltip is unreachable. This behavior is
+the default for every theme.
+
+The focusable disabled model is opt-in through the theme feature flag `disabledBehavior`. With the
+value `'focusable'`, a disabled element renders `aria-disabled="true"` instead, stays focusable and in
+the tab order, is announced as unavailable by screen readers, has a reachable tooltip, and the
+component blocks every activation: click, Enter, Space, typing, arrow keys, drag and drop and the
+public `click()` method. Text-like inputs and textareas are additionally rendered `readonly`.
+
+What changes when a theme opts in:
+
+- **Tab order.** Disabled buttons, links, form fields, accordion and details headings, tabs and
+  toolbar items are tab stops now. Arrow key navigation in tabs, toolbars, radio groups and listboxes
+  also reaches disabled entries without selecting them.
+- **Focus.** `focus()` reaches a disabled element, and every theme draws the same focus indicator on it
+  as on an enabled one. The focusable model marks disabled elements by disabled color tokens instead of
+  opacity, which would also dim the focus ring.
+- **Links.** A disabled `kol-link` renders no `href` (so middle click and "open in new tab" cannot
+  navigate) and `role="link"` instead.
+- **Auxiliary controls.** A disabled field does not render its password toggle or its clear buttons,
+  so the field itself stays the only tab stop. In the native model these controls stay in the DOM,
+  hidden and natively disabled.
+- **Selectors.** Both models address the disabled state through the BEM `--disabled` modifier of the
+  block (e.g. `.kol-button--disabled`, `.kol-input--disabled`, `.kol-select--disabled`), not through
+  `:disabled`, `:enabled`, `[disabled]` or `[aria-disabled]`. Only `<option>` and `<optgroup>` inside
+  a native `<select>` keep the native attribute. The native model additionally marks each block root
+  with a `--disabled-native` modifier, so a theme can keep its pre-focusable disabled look (opacity
+  dimming) beside the focusable look.
+- **Form submission** is unchanged.
+
+A theme declares the model with the `disabledBehavior` feature flag; `@public-ui/theme-default`
+documents the option and ships `'native'`. An application overrides it globally through the
+`features` option of `register`:
+
+```js
+register(imports, defineCustomElements, { features: { disabledBehavior: 'focusable' } });
+```
+
+The model is enforced by the ESLint rule `kolibri/no-native-disabled` (a native `disabled` attribute
+is only allowed where it is gated on the flag) and the Stylelint rule
+`kolibri/common-disabled-bem-modifier`. No API changes, so there is no migration task in the KoliBri
+CLI.
+
 ## Removal of the deprecated `kol-tooltip-wc` element
 
 The `kol-tooltip-wc` element was the last remaining web component without Shadow DOM. It rendered the

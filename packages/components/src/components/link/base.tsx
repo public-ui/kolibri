@@ -56,6 +56,7 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { setEventTarget } from '../../schema';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -77,8 +78,8 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	/** The custom element; declared with `@Element()` by the concrete class. */
 	protected abstract readonly host?: HTMLElement;
 
-	/* An `<a>` carries no native `disabled`, so a disabled link stays focusable. Emptying the ref
-	   keeps the public `focus()` and `click()` methods from reaching it. */
+	/* A disabled element stays focusable, so the public `focus()` reaches it; the predicate keeps the
+	   public `click()` from activating it. */
 	protected readonly ctaRef = createCtaRef<HTMLAnchorElement>(() => this.getRenderProp('disabled') === true);
 
 	// --- Composed behaviors ---
@@ -275,6 +276,15 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 
 	// --- Render ---
 
+	/**
+	 * The disabled model the active theme declares through its `disabledBehavior` feature flag,
+	 * read live so a runtime switch of the flag reaches the next render.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		return getDisabledBehavior(this.host);
+	}
+
 	/** Renders `LinkFC` from the current render props and state. */
 	protected renderLinkFC(): JSX.Element {
 		return (
@@ -289,6 +299,7 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 				ariaOwns={this.getRenderProp('ariaOwns')}
 				customClass={this.getRenderProp('customClass')}
 				disabled={this.getRenderProp('disabled')}
+				disabledBehavior={this.disabledBehavior}
 				download={this.getRenderProp('download')}
 				handleAnchorClick={this.handleAnchorClick}
 				hideLabel={this.getRenderProp('hideLabel')}
