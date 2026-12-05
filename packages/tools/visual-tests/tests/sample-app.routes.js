@@ -1,13 +1,6 @@
 export const ROUTES = new Map();
 
-ROUTES.set('handout/basic', {
-	snapshot: {
-		skip: true,
-		zoom: {
-			skip: true,
-		},
-	},
-});
+const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
 
 /**
  * Actually we support the following options:
@@ -130,6 +123,16 @@ ROUTES.set('form/error-list', {
 		},
 	},
 });
+// theme-default captures the handout as one page: it is the reference for the tag name transformer
+// package (packages/test-tag-name-transformer), which renders the same page with transformed tag names
+// and compares. The other themes leave the showcase page out.
+if (themeName === 'default') {
+	ROUTES.set('handout/basic', {
+		snapshot: {
+			forceFullPage: true,
+		},
+	});
+}
 ROUTES.set('heading/basic', {
 	snapshot: {
 		viewportSize: {
