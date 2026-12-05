@@ -1,1 +1,0 @@
-import{k as e,l as t}from"./props-from-config-BRUVpzj0-D0ucPDij.js";var n=t(`href`,``,e,e=>typeof e==`string`);export{n as t};
