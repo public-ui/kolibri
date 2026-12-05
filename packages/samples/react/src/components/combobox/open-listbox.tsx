@@ -21,7 +21,7 @@ export const ComboboxOpenListbox: FC = () => {
 		let tries = 0;
 		const fire = (): void => {
 			const root = ref.current?.shadowRoot;
-			const toggle = root?.querySelector('.kol-combobox-toggle');
+			const toggle = root?.querySelector<HTMLButtonElement>('.kol-combobox-toggle');
 			const listbox = root?.querySelector('.kol-custom-suggestions-options-group');
 			if (!toggle || !listbox || listbox.hasAttribute('hidden')) {
 				toggle?.click();
