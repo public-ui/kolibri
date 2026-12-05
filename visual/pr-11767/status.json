@@ -1,15 +1,15 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "21 changed, 14 added – 34 of 35 approved, review pending",
-	"computedAt": "2026-12-05T20:32:15.659Z",
+	"description": "21 changed, 12 added – 32 of 33 approved, review pending",
+	"computedAt": "2026-12-05T22:59:24.370Z",
 	"pr": 11767,
-	"head": "7499d30f7fe3138572bc7fe73c809fabeefbe051",
-	"digest": "sha256:658d056c92c45e7d08e60eed96d999babbc25a012ffa2181a9e72a44289aabae",
+	"head": "57a772c1f228d6b79e222094395896b271b52307",
+	"digest": "sha256:897f547a5a825c122981542d5c18284a14021e1893c59b319fdc9ef3609a8acc",
 	"counts": {
-		"changes": 35,
+		"changes": 33,
 		"open": 1,
-		"approved": 34,
+		"approved": 32,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
@@ -18,16 +18,6 @@
 		"deleonio"
 	],
 	"items": {
-		"test-tag-name-transformer/combobox-open-listbox-open-listbox-true": {
-			"state": "approved",
-			"notes": [],
-			"by": "deleonio"
-		},
-		"test-tag-name-transformer/single-select-open-listbox-open-listbox-true": {
-			"state": "approved",
-			"notes": [],
-			"by": "deleonio"
-		},
 		"theme-bwst/combobox-open-listbox-open-listbox-true": {
 			"state": "approved",
 			"notes": [],
