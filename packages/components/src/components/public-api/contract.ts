@@ -170,7 +170,27 @@ export const extractApiTypeMembers = (source: string): ApiTypeContract => {
 /** Reads a source file of a component folder under `src/components`. */
 const readSource = (component: string, file: string): string => fs.readFileSync(path.join(__dirname, '..', component, file), 'utf8');
 
-const extractFrom = (component: string, file: string): ApiMember[] => extractPublicApi(readSource(component, file));
+/**
+ * The source of the class that the class declared in `file` extends, as a path relative to
+ * `src/components`, if that class lives under `src/components`. Stencil merges the decorated
+ * members of such a base into the extending component, so they belong to its public API.
+ */
+const baseSourceOf = (component: string, file: string): string | undefined => {
+	const source = readSource(component, file);
+	const base = source.match(/export class \w+ extends (\w+)/)?.[1];
+	if (!base) return undefined;
+	const specifier = source.match(new RegExp(`import \\{[^}]*\\b${base}\\b[^}]*\\} from '(\\.[^']+)'`))?.[1];
+	if (!specifier) return undefined;
+	const resolved = path.relative(path.join(__dirname, '..'), path.join(__dirname, '..', component, `${specifier}.tsx`));
+	return resolved.startsWith('..') || !fs.existsSync(path.join(__dirname, '..', resolved)) ? undefined : resolved;
+};
+
+/** The members of the class in `file` and of its base classes under `src/components`. */
+const extractFrom = (component: string, file: string): ApiMember[] => {
+	const base = baseSourceOf(component, file);
+	const inherited = base ? extractFrom(path.dirname(base), path.basename(base)) : [];
+	return [...inherited, ...extractPublicApi(readSource(component, file))];
+};
 
 /** Lists the public members of a component source that carry no JSDoc. */
 const findUndocumentedMembers = (component: string, file: string): string[] =>
