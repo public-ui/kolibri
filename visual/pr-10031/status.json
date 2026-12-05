@@ -1,19 +1,28 @@
 {
 	"schema": 1,
-	"state": "success",
-	"description": "No visual changes",
-	"computedAt": "2026-12-05T09:36:47.493Z",
+	"state": "pending",
+	"description": "2 added – 0 of 2 approved, review pending",
+	"computedAt": "2026-12-05T13:45:04.801Z",
 	"pr": 10031,
-	"head": "e590d9b00114ba3290456a901ddb07f0b1518f34",
-	"digest": "sha256:b9b31b7b3e98759bb48840b35620b4bc5808b5f101bf3324c2cc046b7f576971",
+	"head": "48e3d9c10b7de1866de01589bc0b607d6e66ac0f",
+	"digest": "sha256:ac27b33f209d16a1552a0d2a6cde40156c99cf1ee91158651e962821f630be55",
 	"counts": {
-		"changes": 0,
-		"open": 0,
+		"changes": 2,
+		"open": 2,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
 	"reviewers": [],
-	"items": {}
+	"items": {
+		"test-tag-name-transformer/handout-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/handout-basic": {
+			"state": "open",
+			"notes": []
+		}
+	}
 }
