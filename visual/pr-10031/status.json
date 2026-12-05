@@ -1,28 +1,32 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "2 added – 0 of 2 approved, review pending",
-	"computedAt": "2026-12-05T13:45:04.801Z",
+	"state": "success",
+	"description": "2 visual changes approved by deleonio",
+	"computedAt": "2026-12-05T14:23:17.542Z",
 	"pr": 10031,
 	"head": "48e3d9c10b7de1866de01589bc0b607d6e66ac0f",
 	"digest": "sha256:ac27b33f209d16a1552a0d2a6cde40156c99cf1ee91158651e962821f630be55",
 	"counts": {
 		"changes": 2,
-		"open": 2,
-		"approved": 0,
+		"open": 0,
+		"approved": 2,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"deleonio"
+	],
 	"items": {
 		"test-tag-name-transformer/handout-basic": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		},
 		"theme-default/handout-basic": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		}
 	}
 }
