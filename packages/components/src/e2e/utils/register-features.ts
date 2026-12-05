@@ -11,7 +11,7 @@ const MODULE_ENTRY_PATH = `${(process.env.STENCIL_ENTRY_PATH ?? '/build/kolibri'
  *
  * @param tag - The tag of the component under test, whose `_label` is written and restored.
  */
-export const registerFeatures = async (page: E2EPage, tag: string, features: Record<string, unknown>): Promise<void> => {
+const registerFeatures = async (page: E2EPage, tag: string, features: Record<string, unknown>): Promise<void> => {
 	await page.evaluate(
 		async ({ entryPath, flagMap }: { entryPath: string; flagMap: Record<string, unknown> }) => {
 			const { register } = (await import(entryPath)) as {
