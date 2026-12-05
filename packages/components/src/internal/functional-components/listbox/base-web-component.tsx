@@ -13,13 +13,17 @@ import { BaseFormFieldWebComponent } from '../form-field/base-web-component';
  * and last, and what Enter, NumpadEnter and Space do. The concrete element keeps what Stencil has to
  * see in the component class itself (DD16), including the `@Listen` handlers, which delegate here.
  */
-export abstract class BaseListboxWebComponent<Api extends FormFieldBaseApi> extends BaseFormFieldWebComponent<Api> {
+export abstract class BaseListboxWebComponent<
+	Api extends FormFieldBaseApi,
+	TriggerElement extends HTMLElement = HTMLInputElement,
+> extends BaseFormFieldWebComponent<Api> {
 	/** Declared with `@State()` by the concrete class. */
 	public abstract isOpen: boolean;
 	/** Hides the mouse cursor and ignores hovering while the keyboard moves through the options; declared with `@State()`. */
 	public abstract blockSuggestionMouseOver: boolean;
 
-	protected abstract readonly ctaRef: CtaRef<HTMLInputElement>;
+	/** The trigger element; the combobox renders an input, the single select a combobox div. */
+	protected abstract readonly ctaRef: CtaRef<TriggerElement>;
 	/** Declared with `@State()` by the concrete class. */
 	public abstract id: string;
 
