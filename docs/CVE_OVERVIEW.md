@@ -29,8 +29,8 @@
 | Severity |  v5 |  v4 |  v2 |
 | -------- | --: | --: | --: |
 | critical |   1 |   1 |   2 |
-| high     |  30 |  30 |  57 |
-| moderate |  14 |  14 |  44 |
+| high     |  33 |  33 |  60 |
+| moderate |  15 |  15 |  45 |
 | low      |   2 |   2 |  11 |
 | info     |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |
@@ -79,6 +79,7 @@
 | tar                    | high     | GHSA-ph3c-p786-j4rp | v2                | node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction |
 | tar                    | high     | GHSA-xm6h-2993-3ch9 | v5, v4, v2        | node-tar PathReservations.getDirs() quadratic memory amplification via unbounded |
 | tar                    | high     | GHSA-9hmx-4f52-v64x | v5, v4, v2        | node-tar: Decompression within the ratio limit is buffered in memory without bac |
+| tar                    | high     | GHSA-9239-v992-p74f | v5, v4, v2        | node-tar: Denial of service via unbounded memory allocation bypassing maxDecompr |
 | undici                 | high     | GHSA-rfgv-xxqx-mfg5 | v2                | undici vulnerable to Denial of Service via unrequested WebSocket subprotocol     |
 | undici                 | high     | GHSA-w293-vg96-wgc3 | v2                | undici vulnerable to TLS certificate validation bypass via dropped connect optio |
 | undici                 | high     | GHSA-xjj6-f33q-929c | v2                | undici vulnerable to Denial of Service via unhandled error on excessive content- |
@@ -92,6 +93,8 @@
 | websocket-driver       | high     | GHSA-7487-9gcw-9w8w | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by buffering of zero-length fragme |
 | websocket-driver       | high     | GHSA-v674-7268-hvqh | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by buffering of data received afte |
 | websocket-driver       | high     | GHSA-j7r2-xppq-m353 | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by small fragment frames holding l |
+| websocket-driver       | high     | GHSA-mxfr-rg9v-vp3c | v5, v4, v2        | websocket-driver: Server crash triggered by client sending message data in the s |
+| websocket-driver       | high     | GHSA-pgmr-8h6h-x8vv | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by client continuing to send messa |
 | basic-ftp              | moderate | GHSA-5pm8-86m8-9m6r | v5, v4, v2        | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
 | basic-ftp              | moderate | GHSA-r4jh-29pc-gfqr | v5, v4, v2        | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
 | decode-uri-component   | moderate | GHSA-vcc3-ghjq-m6fr | v2                | decode-uri-component: Denial of service via exponential decoding of malformed pe |
@@ -100,6 +103,7 @@
 | file-type              | moderate | GHSA-5v7r-6r5c-r473 | v5, v4            | file-type affected by infinite loop in ASF parser on malformed input with zero-s |
 | glob                   | moderate | GHSA-3g3m-2fjr-6pw4 | v5, v4, v2        | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal   |
 | glob                   | moderate | GHSA-qxr8-q827-836c | v5, v4, v2        | Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`      |
+| glob                   | moderate | GHSA-c6wh-w8c3-cv3g | v5, v4, v2        | Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contain |
 | http-proxy-middleware  | moderate | GHSA-vp89-2qrg-8fwc | v5, v4, v2        | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
 | js-yaml                | moderate | GHSA-mh29-5h37-fv8m | v2                | js-yaml has prototype pollution in merge (<<)                                    |
 | js-yaml                | moderate | GHSA-h67p-54hq-rp68 | v2                | JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases     |
