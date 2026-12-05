@@ -71,8 +71,8 @@
 
 		/* After all variants: overrides their colors, including those they set on focus. The focus
 		   ring stays, in a color that contrasts with the disabled background. */
-		&--disabled,
-		&--disabled:focus-within {
+		&--disabled:not([class*='--disabled-native']),
+		&--disabled:not([class*='--disabled-native']):focus-within {
 			@include disabled-button-colors;
 			--button-focus-outline-color: var(--ecl-color-dark);
 		}
@@ -148,7 +148,7 @@
 			--button-text-color: var(--ecl-color-dark);
 		}
 
-		.#{$disabled-block}--disabled & {
+		.#{$disabled-block}--disabled:not([class*='--disabled-native']) & {
 			@include disabled-button-colors;
 		}
 	} @else {

@@ -52,7 +52,7 @@
 				}
 			}
 
-			&.kol-input--disabled::-webkit-slider-thumb {
+			&.kol-input--disabled:not([class*='--disabled-native'])::-webkit-slider-thumb {
 				background-color: var(--ecl-color-disabled-text);
 			}
 		}

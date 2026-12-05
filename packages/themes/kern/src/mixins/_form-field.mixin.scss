@@ -75,7 +75,7 @@
 			padding-left: 0.125em;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label {
 				color: var(--kern-color-action-disabled-text);
 			}

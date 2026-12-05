@@ -14,6 +14,7 @@ import { labelProp, orientationProp, toolbarItemsProp } from '../../internal/pro
 import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, ToolbarItemsPropType } from '../../schema';
 import { KeyboardKey } from '../../schema/enums';
 import type { OrientationPropType } from '../../schema/props';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
 
@@ -43,6 +44,8 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 
 	protected readonly propsConfig: PropsConfigShape = toolbarPropsConfig;
 
+	private disabledBehaviorCache?: DisabledBehavior;
+
 	/**
 	 * Defines the functional elements of toolbar to render (e.g. kol-link, kol-button).
 	 */
@@ -55,7 +58,7 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 			this.setRenderProp('items', items);
 			this.itemRecords.forEach((record) => record.destroy());
 			this.itemRecords = items.map((item) => createToolbarEntryItem(item, () => this.host));
-			this.setFirstFocusableItemIndex();
+			this.setRovingTabIndex();
 		});
 	}
 
@@ -135,7 +138,7 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 
 		if (this.itemRecords.length === 0) return;
 		const step = pressedKey === KeyboardKey.ArrowUp || pressedKey === KeyboardKey.ArrowLeft ? -1 : 1;
-		const nextIndex = this.findNextFocusableItemIndex(this.currentIndex, step);
+		const nextIndex = this.findNextItemIndex(this.currentIndex, step);
 
 		if (nextIndex === undefined || nextIndex === this.currentIndex) {
 			return;
@@ -150,7 +153,7 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 	 */
 	@Listen('focusout', { capture: true })
 	public handleFocusout(event: FocusEvent): void {
-		if (event.target === this.host) this.setFirstFocusableItemIndex();
+		if (event.target === this.host) this.setRovingTabIndex();
 	}
 
 	/**
@@ -163,34 +166,48 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 	}
 
 	/**
-	 * Seeds the roving tabindex with the first focusable item. A disabled item stays focusable, so it
-	 * is a valid seed; only the `<hr>` separator cannot take focus. A toolbar without any focusable
-	 * item starts at the first item, so it keeps a tab stop.
+	 * Seeds the roving tabindex with the first focusable item. In the focusable model a disabled
+	 * item stays focusable, so it is a valid seed; only the `<hr>` separator cannot take focus. A
+	 * toolbar without any focusable item starts at the first item, so it keeps a tab stop. The
+	 * native model seeds with the first enabled item.
 	 */
-	private setFirstFocusableItemIndex(): void {
-		this.currentIndex = Math.max(
-			0,
-			this.itemRecords.findIndex((record) => record.type !== 'hr'),
-		);
+	private setRovingTabIndex(): void {
+		const isCandidate =
+			this.disabledBehavior === 'focusable'
+				? (record: ToolbarButtonItem | ToolbarLinkItem | ToolbarHRItem): boolean => record.type !== 'hr'
+				: (record: ToolbarButtonItem | ToolbarLinkItem | ToolbarHRItem): boolean => record.type !== 'hr' && !record.disabled;
+		this.currentIndex = Math.max(0, this.itemRecords.findIndex(isCandidate));
 	}
 
 	/**
 	 * Walks the items from `fromIndex` in `step` direction, wrapping around, and returns the first
-	 * focusable one. A disabled item stays focusable and is reached like an enabled one; only the
+	 * focusable one. In the focusable model a disabled item is reached like an enabled one; only the
 	 * `<hr>` separator is skipped rather than blocking the walk: stopping at it would make every
-	 * item behind it unreachable by keyboard.
+	 * item behind it unreachable by keyboard. The native model skips disabled items as well.
 	 *
 	 * @returns the index to move to, or `undefined` when no other item is focusable.
 	 */
-	private findNextFocusableItemIndex(fromIndex: number, step: -1 | 1): number | undefined {
+	private findNextItemIndex(fromIndex: number, step: -1 | 1): number | undefined {
+		const skipDisabled = this.disabledBehavior !== 'focusable';
 		const itemCount = this.itemRecords.length;
 		for (let offset = 1; offset <= itemCount; offset++) {
 			const candidate = (((fromIndex + step * offset) % itemCount) + itemCount) % itemCount;
-			if (this.itemRecords[candidate].type !== 'hr') {
+			const record = this.itemRecords[candidate];
+			if (record.type !== 'hr' && !(skipDisabled && record.disabled)) {
 				return candidate;
 			}
 		}
 		return undefined;
+	}
+
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	private get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
 	}
 
 	public render(): JSX.Element {

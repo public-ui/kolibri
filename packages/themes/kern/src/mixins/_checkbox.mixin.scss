@@ -42,8 +42,8 @@
 				}
 			}
 
-			&.kol-input--disabled,
-			&--disabled {
+			&.kol-input--disabled:not([class*='--disabled-native']),
+			&--disabled:not([class*='--disabled-native']) {
 				background: var(--kern-color-action-disabled-background);
 				outline: 0;
 				border-color: var(--kern-color-action-disabled-border);
@@ -72,7 +72,7 @@
 			pointer-events: none;
 		}
 
-		&--disabled,
+		&--disabled:not([class*='--disabled-native']),
 		&-label--disabled {
 			.kol-icon {
 				color: var(--kern-color-action-disabled-text);

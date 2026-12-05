@@ -33,6 +33,16 @@ export const blockInactive = (event: Event): void => {
 	event.stopPropagation();
 };
 
+/**
+ * `mousedown` handler that keeps a control from taking focus on click or tap.
+ *
+ * Elements whose disabled state is only `aria-disabled` — an `<a>`, a `<summary>` — stay focusable
+ * on pointer input in the native model: `tabindex="-1"` takes them out of the tab order but not
+ * out of the click focus, and focus is the default action of `mousedown`. A native `disabled`
+ * control refuses focus implicitly; these have to refuse it here.
+ */
+export const preventFocus = (event: MouseEvent): void => event.preventDefault();
+
 const getClickTarget = (ref?: CtaRef): HTMLElement | undefined => (ref?.isInactive?.() === true ? undefined : ref?.el);
 
 type MethodDecorator_ = (_target: object, _key: string, descriptor: PropertyDescriptor) => PropertyDescriptor;

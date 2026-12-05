@@ -497,6 +497,7 @@ export class KolInputEmail
 			<Host>
 				<FormFieldFC {...this.getTextFormFieldProps(clsx(emailBem(), 'email'))}>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={this.getRenderProp('disabled')}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

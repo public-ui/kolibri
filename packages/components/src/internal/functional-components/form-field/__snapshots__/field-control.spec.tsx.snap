@@ -1,9 +1,9 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CheckboxFC renders disabled with a touched error 1`] = `
-<label class="kol-checkbox kol-checkbox--disabled kol-checkbox--error kol-checkbox--touched kol-checkbox--variant-default">
+<label class="kol-checkbox kol-checkbox--disabled kol-checkbox--disabled-native kol-checkbox--error kol-checkbox--touched kol-checkbox--variant-default">
   <i aria-hidden="true" class="kol-checkbox__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
-  <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-checkbox__input kol-input kol-input--disabled kol-input--error kol-input--touched" id="id" type="checkbox">
+  <input autocapitalize="off" autocorrect="off" class="kol-checkbox__input kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched" disabled="" id="id" type="checkbox">
 </label>
 `;
 
@@ -117,7 +117,7 @@ exports[`FieldControlFC renders a touched error 1`] = `
 `;
 
 exports[`FieldControlFC renders disabled, required and read-only 1`] = `
-<div class="kol-field-control kol-field-control--disabled kol-field-control--read-only kol-field-control--required">
+<div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--read-only kol-field-control--required">
   <div class="kol-field-control__input">
     <input>
   </div>
@@ -249,8 +249,8 @@ exports[`RadioFC renders checked 1`] = `
 `;
 
 exports[`RadioFC renders disabled with a touched error 1`] = `
-<label class="kol-input-radio kol-input-radio--disabled kol-input-radio--error kol-input-radio--touched">
-  <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--touched kol-input-radio__input" id="id" type="radio">
+<label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--error kol-input-radio--touched">
+  <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched kol-input-radio__input" disabled="" id="id" type="radio">
 </label>
 `;
 

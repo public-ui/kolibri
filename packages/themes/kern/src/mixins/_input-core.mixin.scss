@@ -25,7 +25,7 @@
 			color: var(--color-black-70);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			color: var(--kern-color-action-disabled-text);
 
 			&::placeholder {
@@ -79,9 +79,12 @@
 		}
 
 		/* Placed after `--error`, so a disabled field shows the disabled colors in every state. */
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--kol-input-border-color: var(--kern-color-action-disabled-border);
 			background: var(--kern-color-action-disabled-background);
+		}
+
+		&--disabled {
 			cursor: not-allowed;
 
 			/* The focus ring keeps the color of an enabled field. */
@@ -99,7 +102,7 @@
 
 			/* `.kol-button` is a wrapper; the focus sits on the button inside it. `:focus-within` keeps
 			   the focus rule on the wrapper, i.e. on the box that carries the border-left. */
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				color: var(--kern-color-action-disabled-text);
 			}
 

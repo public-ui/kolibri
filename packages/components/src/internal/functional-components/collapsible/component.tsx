@@ -3,6 +3,7 @@ import { h } from '@stencil/core';
 
 import KolHeadingFc from '../../../functional-components/Heading/Heading';
 import clsx from '../../../utils/clsx';
+import { preventFocus } from '../../../utils/element-interaction';
 import { getBlockBem } from '../bem-root-node/block-bem';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
@@ -26,7 +27,22 @@ import type { CollapsibleApi, CollapsibleVariant } from './api';
  * renders what it is told.
  */
 export const CollapsibleFC: FC<FunctionalComponentProps<CollapsibleApi> & CollapsibleVariant> = (
-	{ block, contentClass, controlId, detailsOpen, disabled, expanded, handleToggle, headingId, icons, label, level, refHeadingButton, transitionMs },
+	{
+		block,
+		contentClass,
+		controlId,
+		detailsOpen,
+		disabled,
+		disabledBehavior,
+		expanded,
+		handleToggle,
+		headingId,
+		icons,
+		label,
+		level,
+		refHeadingButton,
+		transitionMs,
+	},
 	children,
 ) => {
 	const blockBem = getBlockBem(block);
@@ -37,6 +53,7 @@ export const CollapsibleFC: FC<FunctionalComponentProps<CollapsibleApi> & Collap
 			block={block}
 			modifiers={{
 				disabled: disabled === true,
+				'disabled-native': disabled === true && disabledBehavior !== 'focusable',
 				open: expanded === true,
 			}}
 			open={detailsOpen === true}
@@ -48,7 +65,11 @@ export const CollapsibleFC: FC<FunctionalComponentProps<CollapsibleApi> & Collap
 				class={blockBem('heading')}
 				id={headingId}
 				onClick={handleToggle}
+				// The native model takes the summary out of the tab order: a `<summary>` has no native
+				// `disabled` attribute, so the pre-focusable disabled shape refuses the keyboard here.
+				onMouseDown={disabled === true && disabledBehavior !== 'focusable' ? preventFocus : undefined}
 				ref={refHeadingButton}
+				tabIndex={disabled === true && disabledBehavior !== 'focusable' ? -1 : undefined}
 			>
 				<KolHeadingFc level={level ?? 0}>
 					<SpanFC icons={icons} label={label} />

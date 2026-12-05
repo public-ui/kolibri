@@ -624,6 +624,7 @@ export class KolInputText extends BaseTextInputWebComponent<InputTextApi> implem
 			<Host>
 				<FormFieldFC {...this.getTextFormFieldProps(clsx(textBem(), type))}>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={this.getRenderProp('disabled')}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

@@ -64,7 +64,7 @@
 
 		/* After all variants, so it overrides their colors. The focus ring stays, in a color that
 		   contrasts with the disabled background. */
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--text-background-color: var(--color-disabled-background);
 			--text-border-color: var(--color-disabled-border);
 			--text-color: var(--color-disabled-text);

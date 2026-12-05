@@ -23,6 +23,7 @@ import type {
 	LinkTargetPropType,
 } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -62,6 +63,8 @@ export class KolCard extends BaseWebComponent<CardApi> implements ClickableEleme
 	private closeButtonProps!: ResolvedButtonProps;
 
 	protected readonly propsConfig: PropsConfigShape = cardPropsConfig;
+
+	private disabledBehaviorCache?: DisabledBehavior;
 
 	/**
 	 * Defines whether the element can be closed.
@@ -208,12 +211,23 @@ export class KolCard extends BaseWebComponent<CardApi> implements ClickableEleme
 		}
 	};
 
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
 				<CardFC
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					closeButtonProps={this.closeButtonProps}
+					disabledBehavior={this.disabledBehavior}
 					handleBlur={this.handleBlur}
 					handleClose={this.handleClose}
 					handleFocus={this.handleFocus}

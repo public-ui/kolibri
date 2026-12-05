@@ -662,6 +662,7 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 			hideLabel,
 			label,
 			disabled,
+			disabledBehavior: this.disabledBehavior,
 			name: this.getRenderProp('name') || undefined,
 			...(accessKey ? { accessKey } : {}),
 			value: this.getRenderProp('value'),
@@ -756,6 +757,7 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={isDisabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}
@@ -790,6 +792,7 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 							)}
 							<ComboboxToggleFC
 								disabled={isDisabled}
+								disabledBehavior={this.disabledBehavior}
 								expanded={this.isOpen}
 								handleClick={this.toggleListbox}
 								label={this.translateShowSuggestions}

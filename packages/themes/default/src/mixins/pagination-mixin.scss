@@ -53,7 +53,7 @@
 				transition-property: background-color, color, border-color;
 			}
 
-			&--disabled .kol-button__text {
+			&--disabled:not([class*='--disabled-native']) .kol-button__text {
 				color: var(--color-disabled-text);
 				background-color: var(--color-disabled-background);
 				border-color: var(--color-disabled-border);

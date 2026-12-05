@@ -58,6 +58,15 @@
 	}
 
 	/*
+	 * The native disabled model dims with opacity, like before the focusable model; the
+	 * `--disabled-native` block markers exist only in the native model and keep the dimming off
+	 * the focusable model, which marks by color.
+	 */
+	[class*='--disabled-native'] {
+		opacity: var(--action-state-opacity-disabled, 0.4);
+	}
+
+	/*
 	 * The abbreviation with its tooltip is a plain tab stop: it draws the same ring as the
 	 * interactive elements of this theme.
 	 */

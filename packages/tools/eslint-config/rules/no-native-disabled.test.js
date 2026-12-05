@@ -29,6 +29,14 @@ ruleTester.run('no-native-disabled', rule, {
 		{ code: `const props = { 'aria-disabled': 'true', readOnly: true }; <input {...props} />` },
 		{ code: `const base = { 'aria-disabled': 'true' }; const props = { ...base, id: 'a' }; <select {...props} />` },
 		{ code: `<textarea {...{ 'aria-disabled': undefined }} />` },
+		{ code: `<button disabled={disabledBehavior !== 'focusable' ? true : undefined} aria-disabled={disabledBehavior === 'focusable' ? 'true' : undefined} />` },
+		{
+			code: `const nativeDisabled = disabled === true && disabledBehavior !== 'focusable'; <button disabled={nativeDisabled} aria-hidden="true" tabIndex={-1} />`,
+		},
+		{ code: `<button {...disabledInteractiveAttributes(disabledBehavior, disabled)} />` },
+		{
+			code: `const props = { ...(focusable ? { 'aria-disabled': 'true' } : { disabled: disabled && disabledBehavior !== 'focusable' }) }; <input {...props} />`,
+		},
 	],
 	invalid: [
 		{

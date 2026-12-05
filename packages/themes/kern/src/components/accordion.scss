@@ -68,8 +68,8 @@
 				}
 			}
 
-			.kol-accordion--disabled & .kol-span__container,
-			.kol-accordion--disabled & .kol-span__label {
+			.kol-accordion--disabled:not([class*='--disabled-native']) & .kol-span__container,
+			.kol-accordion--disabled:not([class*='--disabled-native']) & .kol-span__label {
 				color: var(--kern-color-action-disabled-text);
 			}
 		}
@@ -81,7 +81,7 @@
 
 		font-size: to-rem(24);
 
-		.kol-accordion--disabled & {
+		.kol-accordion--disabled:not([class*='--disabled-native']) & {
 			color: var(--kern-color-action-disabled-text);
 		}
 

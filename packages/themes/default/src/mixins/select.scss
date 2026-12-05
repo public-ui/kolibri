@@ -55,8 +55,8 @@
 	}
 
 	// The surface above would otherwise sit as a lighter patch inside the muted box of a disabled field.
-	.kol-input-container--disabled .kol-select,
-	.kol-input-container--disabled .kol-select__option {
+	.kol-input-container--disabled:not([class*='--disabled-native']) .kol-select,
+	.kol-input-container--disabled:not([class*='--disabled-native']) .kol-select__option {
 		background-color: var(--color-surface-raised-disabled);
 	}
 

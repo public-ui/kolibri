@@ -125,14 +125,17 @@ const renderSelectionCell = (context: RenderContext, row: TableDataRow, rowIndex
 
 	const label = selection.label(firstCellData);
 	const { refInput, refTooltip } = context.getSelectionTooltipRefs(`selection-${keyPropertyString}`, label);
+	/* The native model hands the disabled state to the browser, which blocks the input itself; the
+	   `aria-disabled` marking and the activation guard belong to the focusable model alone. */
+	const focusableDisabled = disabled && context.disabledBehavior === 'focusable';
 	const props = {
 		name: 'selection',
 		checked: selected,
 		id: String(keyProperty),
-		['aria-disabled']: disabled ? 'true' : undefined,
+		...(focusableDisabled ? { ['aria-disabled']: 'true' as const } : { disabled: disabled && context.disabledBehavior !== 'focusable' ? true : undefined }),
 		ref: refInput,
 		['aria-label']: label,
-		onClick: disabled ? blockInactive : undefined,
+		onClick: focusableDisabled ? blockInactive : undefined,
 	};
 	return (
 		<td key={`tbody-${rowIndex}-selection`} class={tableBem('cell', { selection: true })}>

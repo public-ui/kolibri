@@ -124,7 +124,7 @@
 		}
 
 		/* Placed after the variants, which set the same custom properties at equal specificity. */
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--button-text-background-color: var(--kern-color-action-disabled-background);
 			--button-text-border-color: var(--kern-color-action-disabled-border);
 			--button-text-color: var(--kern-color-action-disabled-text);

@@ -19,6 +19,7 @@ import type {
 	LabelLangSegmentsPropType,
 } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -62,6 +63,8 @@ export class KolAlert extends BaseWebComponent<AlertApi> implements WebComponent
 	private readonly closerTooltipBehavior = new TooltipBehavior(this.stateAccess);
 
 	protected readonly propsConfig: PropsConfigShape = alertPropsConfig;
+
+	private disabledBehaviorCache?: DisabledBehavior;
 
 	/**
 	 * Defines whether the screen-readers should read out the notification.
@@ -212,11 +215,22 @@ export class KolAlert extends BaseWebComponent<AlertApi> implements WebComponent
 		this.alertTimeout = setTimeout(() => this.handleAlertTimeout(), 10000);
 	}
 
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
 				<AlertFC
 					alert={this.showAlert}
+					disabledBehavior={this.disabledBehavior}
 					handleCloserClick={this.handleCloserClick}
 					closerAriaDescriptionId={this.closerAriaDescriptionId}
 					hasCloser={this.getRenderProp('hasCloser')}

@@ -493,6 +493,7 @@ export class KolInputRange
 			hideLabel: this.getRenderProp('hideLabel'),
 			label: this.getRenderProp('label'),
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			name: undefined,
 			...(accessKey ? { accessKey } : {}),
 			// Unset numbers are `null`: the first render then writes the empty value, and the
@@ -538,6 +539,7 @@ export class KolInputRange
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={disabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

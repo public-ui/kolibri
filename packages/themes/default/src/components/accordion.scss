@@ -46,7 +46,7 @@
 				cursor: pointer;
 			}
 
-			.kol-accordion--disabled & {
+			.kol-accordion--disabled:not([class*='--disabled-native']) & {
 				color: var(--color-disabled-text);
 
 				.kol-icon {

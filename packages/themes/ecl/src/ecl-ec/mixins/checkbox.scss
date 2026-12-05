@@ -27,7 +27,7 @@
 			border-radius: 2px;
 			position: relative;
 
-			&.kol-input--disabled {
+			&.kol-input--disabled:not([class*='--disabled-native']) {
 				background-color: var(--ecl-color-disabled-background);
 			}
 

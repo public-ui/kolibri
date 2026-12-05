@@ -26,10 +26,13 @@
 			}
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--kol-surface: var(--color-disabled-background);
 			color: var(--color-disabled-text);
 			background-color: var(--color-disabled-background);
+		}
+
+		&--disabled {
 			cursor: not-allowed;
 
 			.kol-input,
@@ -49,7 +52,7 @@
 
 		&:has(.kol-input--readonly),
 		&:has(.kol-textarea--readonly),
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			border-color: var(--color-mute-variant);
 			border-width: 1px;
 			border-bottom: 2px solid var(--color-subtle);

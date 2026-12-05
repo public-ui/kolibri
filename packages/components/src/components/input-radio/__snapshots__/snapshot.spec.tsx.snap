@@ -3,7 +3,7 @@
 exports[`kol-input-radio should render with _disabled=true _label="Label" _name="field" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _value="Herr" 1`] = `
 <kol-input-radio _value="Herr">
   <template shadowrootmode="open">
-    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--radio">
+    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--radio" disabled="">
       <legend class="kol-form-field__label kol-form-field__label--legend" id="input-radio-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -17,10 +17,10 @@ exports[`kol-input-radio should render with _disabled=true _label="Label" _name=
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -36,10 +36,10 @@ exports[`kol-input-radio should render with _disabled=true _label="Label" _name=
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--checked kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" checked="" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-1-nonce" name="field" type="radio" value="-1">
+            <label class="kol-input-radio kol-input-radio--checked kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" checked="" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-1-nonce" name="field" type="radio" value="-1">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-1-nonce" id="input-radio-1-label-nonce">
@@ -55,10 +55,10 @@ exports[`kol-input-radio should render with _disabled=true _label="Label" _name=
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-2-nonce" name="field" type="radio" value="-2">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-2-nonce" name="field" type="radio" value="-2">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-2-nonce" id="input-radio-2-label-nonce">
@@ -97,10 +97,10 @@ exports[`kol-input-radio should render with _hideLabel=true _label="Label" _name
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--hide-label">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--hide-label">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <div class="kol-form-field__tooltip">
@@ -280,10 +280,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _option
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--required">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--required kol-input-radio__input" id="input-radio-0-nonce" name="field" required="" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--required">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--required kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" required="" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -360,10 +360,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _option
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -543,10 +543,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -623,10 +623,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -689,7 +689,7 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
 exports[`kol-input-radio should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="Value" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _disabled=true 1`] = `
 <kol-input-radio _placeholder="Hier steht ein Platzhaltertext" _value="Value">
   <template shadowrootmode="open">
-    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--radio">
+    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--radio" disabled="">
       <legend class="kol-form-field__label kol-form-field__label--legend" id="input-radio-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -703,10 +703,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -722,10 +722,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-1-nonce" name="field" type="radio" value="-1">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-1-nonce" name="field" type="radio" value="-1">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-1-nonce" id="input-radio-1-label-nonce">
@@ -741,10 +741,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-2-nonce" name="field" type="radio" value="-2">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-2-nonce" name="field" type="radio" value="-2">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-2-nonce" id="input-radio-2-label-nonce">
@@ -783,10 +783,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--hide-label">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--hide-label">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <div class="kol-form-field__tooltip">
@@ -902,10 +902,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -985,10 +985,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1065,10 +1065,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1145,10 +1145,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1260,10 +1260,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1340,10 +1340,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--error kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--error kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--error kol-input-radio--touched">
-              <input aria-disabled="true" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--error kol-input-radio--touched">
+              <input aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1429,10 +1429,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--error kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--error kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--error kol-input-radio--touched">
-              <input aria-disabled="true" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--error kol-input-radio--touched">
+              <input aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1518,10 +1518,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1598,10 +1598,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1678,10 +1678,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1744,7 +1744,7 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
 exports[`kol-input-radio should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="Value" _options=[{"label":"Frau","value":"Frau","disabled":true},{"label":"Herr","value":"Herr"},{"label":"Divers","value":"Divers"}] _orientation="horizontal" _disabled=true 1`] = `
 <kol-input-radio _placeholder="Hier steht ein Platzhaltertext" _value="Value">
   <template shadowrootmode="open">
-    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--radio">
+    <fieldset class="kol-form-field kol-form-field--disabled kol-form-field--disabled-native kol-form-field--radio" disabled="">
       <legend class="kol-form-field__label kol-form-field__label--legend" id="input-radio-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -1758,10 +1758,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -1777,10 +1777,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-1-nonce" name="field" type="radio" value="-1">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-1-nonce" name="field" type="radio" value="-1">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-1-nonce" id="input-radio-1-label-nonce">
@@ -1796,10 +1796,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             </span>
           </label>
         </div>
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-2-nonce" name="field" type="radio" value="-2">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-2-nonce" name="field" type="radio" value="-2">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-2-nonce" id="input-radio-2-label-nonce">
@@ -1838,10 +1838,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--hide-label">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--hide-label">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input aria-label="Frau" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <div class="kol-form-field__tooltip">
@@ -1957,10 +1957,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2040,10 +2040,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2120,10 +2120,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2200,10 +2200,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2315,10 +2315,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2395,10 +2395,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--error kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--error kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--error kol-input-radio--touched">
-              <input aria-disabled="true" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--error kol-input-radio--touched">
+              <input aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2484,10 +2484,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--error kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--error kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--error kol-input-radio--touched">
-              <input aria-disabled="true" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--error kol-input-radio--touched">
+              <input aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2573,10 +2573,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2653,10 +2653,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2733,10 +2733,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2813,10 +2813,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--touched">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--touched">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2893,10 +2893,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -2973,10 +2973,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3053,10 +3053,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3133,10 +3133,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3213,10 +3213,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled kol-field-control--touched">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native kol-field-control--touched">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--touched">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--touched kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native kol-input-radio--touched">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--touched kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3293,10 +3293,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3373,10 +3373,10 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3453,10 +3453,10 @@ exports[`kol-input-radio should render with _label="Label" _options=[{"label":"F
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="input-radio-nonce" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="input-radio-nonce" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3538,10 +3538,10 @@ exports[`kol-input-radio should render with _label=[{"text":"partly english","la
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-horizontal">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">
@@ -3623,10 +3623,10 @@ exports[`kol-input-radio should render with _label=[{"text":"partly english","la
         </span>
       </legend>
       <div class="kol-form-field__input kol-form-field__input--orientation-vertical">
-        <div class="kol-field-control kol-field-control--disabled">
+        <div class="kol-field-control kol-field-control--disabled kol-field-control--disabled-native">
           <div class="kol-field-control__input">
-            <label class="kol-input-radio kol-input-radio--disabled">
-              <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input-radio__input" id="input-radio-0-nonce" name="field" type="radio" value="-0">
+            <label class="kol-input-radio kol-input-radio--disabled kol-input-radio--disabled-native">
+              <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input-radio__input" disabled="" id="input-radio-0-nonce" name="field" type="radio" value="-0">
             </label>
           </div>
           <label class="kol-field-control__label" for="input-radio-0-nonce" id="input-radio-0-label-nonce">

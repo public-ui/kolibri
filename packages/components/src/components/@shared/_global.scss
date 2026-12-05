@@ -41,9 +41,10 @@
 	}
 
 	/*
-	 * A disabled element stays focusable (`aria-disabled`, never the native `disabled`), so it keeps
-	 * its focus indicator; only the cursor tells that it cannot be activated. The disabled state is
-	 * addressed through the BEM `--disabled` modifier of each block.
+	 * The disabled state is addressed through the BEM `--disabled` modifier of each block, never
+	 * through the attribute: the modifier is rendered in both disabled models, while the native
+	 * model also renders the native `disabled` attribute and the focusable model `aria-disabled`.
+	 * Only the cursor tells that an element cannot be activated.
 	 */
 	.disabled label,
 	.disabled:focus-within label,

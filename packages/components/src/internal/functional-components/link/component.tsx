@@ -6,7 +6,7 @@ import { devHint, trimLabel } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import { classNameFromVariant } from '../../../schema/props';
 import clsx from '../../../utils/clsx';
-import { blockInactive } from '../../../utils/element-interaction';
+import { blockInactive, preventFocus } from '../../../utils/element-interaction';
 import { AriaDescriptionSpanFC } from '../aria-description-span/component';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
@@ -40,6 +40,7 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 		class: hostClass,
 		customClass,
 		disabled,
+		disabledBehavior,
 		download,
 		handleAnchorClick,
 		hideLabel,
@@ -63,10 +64,14 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 
 	const isExternal = typeof target === 'string' && target.length > 0 && target !== '_self';
 
-	// A disabled link renders no `href`: middle click and "open in new tab" would still navigate,
-	// because they bypass the click handler. `role="link"` and the tab index keep it focusable.
+	/* An anchor has no native `disabled` attribute, so the native model keeps the pre-focusable
+	   disabled shape: the element leaves the tab order, refuses the mousedown focus and its click
+	   is intercepted with `preventDefault`. The focusable model renders no `href` (middle click and
+	   "open in new tab" bypass the click handler) and keeps the element focusable as `role="link"`. */
+	const nativeModel = disabledBehavior !== 'focusable';
+	const disabledFocusable = disabled === true && !nativeModel;
 	const tagAttrs = {
-		href: disabled ? undefined : typeof href === 'string' && href.length > 0 ? href : 'javascript:void(0);',
+		href: disabledFocusable ? undefined : typeof href === 'string' && href.length > 0 ? href : 'javascript:void(0);',
 		target: typeof target === 'string' && target.length > 0 ? target : undefined,
 		rel: isExternal ? 'noopener' : undefined,
 		// `download` is a presence attribute: an explicitly empty string means "download without a
@@ -79,7 +84,7 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 	}
 
 	const trimmedAriaDescription = ariaDescription?.trim();
-	const roleValue = role || (disabled ? 'link' : undefined);
+	const roleValue = role || (disabledFocusable ? 'link' : undefined);
 	return (
 		<BemRootNodeFC
 			block="kol-link"
@@ -90,6 +95,7 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 			})}
 			modifiers={{
 				disabled: disabled === true,
+				'disabled-native': disabled === true && nativeModel,
 				'external-link': isExternal,
 				'hide-label': hideLabel === true,
 				inline: inline === true,
@@ -113,9 +119,10 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 				aria-keyshortcuts={shortKey || undefined}
 				class={linkBem('interactive-element')}
 				{...on}
-				onClick={disabled ? blockInactive : handleAnchorClick}
+				onClick={disabledFocusable ? blockInactive : handleAnchorClick}
+				onMouseDown={disabled === true && nativeModel ? preventFocus : undefined}
 				role={roleValue}
-				tabIndex={disabled ? (tabIndex ?? 0) : tabIndex}
+				tabIndex={disabled === true ? (nativeModel ? -1 : (tabIndex ?? 0)) : tabIndex}
 			>
 				<SpanFC class="kol-link__text" badgeText={accessKey || shortKey} icons={icons} hideLabel={hideLabel} label={expertSlot ? '' : label || href}>
 					{children.length > 0 ? children : <slot name="expert" slot="expert"></slot>}

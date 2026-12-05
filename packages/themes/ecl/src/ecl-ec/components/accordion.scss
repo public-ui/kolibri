@@ -23,7 +23,7 @@
 				background-color: var(--ecl-color-neutral-60);
 			}
 
-			.kol-accordion--disabled & {
+			.kol-accordion--disabled:not([class*='--disabled-native']) & {
 				color: var(--ecl-color-disabled-text);
 				background-color: var(--ecl-color-disabled-background);
 			}

@@ -23,7 +23,7 @@
 				background: var(--kern-color-action-state-indicator-tint-hover-opacity);
 			}
 
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				color: var(--kern-color-action-disabled-text);
 			}
 		}

@@ -21,6 +21,7 @@ import type {
 } from '../../schema';
 import { featureHint, objectObjectHandler, setEventTarget } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -66,6 +67,8 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 	private smartButtonProps?: ResolvedButtonProps;
 
 	protected readonly propsConfig: PropsConfigShape = badgePropsConfig;
+
+	private disabledBehaviorCache?: DisabledBehavior;
 
 	/**
 	 * Defines the backgroundColor and foregroundColor.
@@ -200,6 +203,16 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 		}
 	};
 
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
+	}
+
 	public render(): JSX.Element {
 		const smartButton = this.getRenderProp('smartButton');
 		const resolvedButton = this.smartButtonProps;
@@ -217,6 +230,7 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 									handleClick: this.handleClick,
 									handleFocus: this.handleFocus,
 									handleMouseDown: this.handleMouseDown,
+									disabledBehavior: this.disabledBehavior,
 									labelId: this.labelId,
 									refSmartButton: this.ctaRef,
 									refTooltip: this.tooltipBehavior.setTooltipElementRef,

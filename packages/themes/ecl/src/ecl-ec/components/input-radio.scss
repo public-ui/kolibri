@@ -49,7 +49,7 @@
 		--kol-radio-color: var(--ecl-color-error);
 	}
 
-	.kol-input--disabled {
+	.kol-input--disabled:not([class*='--disabled-native']) {
 		--kol-radio-color: var(--ecl-color-disabled-text);
 	}
 }

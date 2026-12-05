@@ -74,8 +74,8 @@
 // Text - Title
 @mixin title-large {
 	@include text-base;
-	padding: var(--kern-metric-baseline-title-large-padding-top, 7px) var(--kern-metric-space-none, 0)
-		var(--kern-metric-baseline-title-large-padding-bottom, 9px) var(--kern-metric-space-none, 0);
+	padding: var(--kern-metric-baseline-title-large-padding-top, 7px) var(--kern-metric-space-none, 0) var(--kern-metric-baseline-title-large-padding-bottom, 9px)
+		var(--kern-metric-space-none, 0);
 
 	font-size: var(--kern-typography-font-size-adaptive-large, 26px);
 	font-weight: var(--kern-typography-font-weight-semi-bold, 600);
@@ -94,8 +94,8 @@
 
 @mixin title-small {
 	@include text-base;
-	padding: var(--kern-metric-baseline-title-small-padding-top, 6px) var(--kern-metric-space-none, 0)
-		var(--kern-metric-baseline-title-small-padding-bottom, 2px) var(--kern-metric-space-none, 0);
+	padding: var(--kern-metric-baseline-title-small-padding-top, 6px) var(--kern-metric-space-none, 0) var(--kern-metric-baseline-title-small-padding-bottom, 2px)
+		var(--kern-metric-space-none, 0);
 
 	font-size: var(--kern-typography-font-size-static-medium, 18px);
 	font-weight: var(--kern-typography-font-weight-semi-bold, 600);
@@ -204,8 +204,8 @@
 // Text - Label
 @mixin label-large {
 	@include text-base;
-	padding: var(--kern-metric-baseline-label-large-padding-top, 1px) var(--kern-metric-space-none, 0)
-		var(--kern-metric-baseline-label-large-padding-bottom, 7px) var(--kern-metric-space-none, 0);
+	padding: var(--kern-metric-baseline-label-large-padding-top, 1px) var(--kern-metric-space-none, 0) var(--kern-metric-baseline-label-large-padding-bottom, 7px)
+		var(--kern-metric-space-none, 0);
 
 	font-size: var(--kern-typography-font-size-static-large, 21px);
 	font-weight: var(--kern-typography-font-weight-medium, 500);
@@ -224,8 +224,8 @@
 
 @mixin label-small {
 	@include text-base;
-	padding: var(--kern-metric-baseline-label-small-padding-top, 7px) var(--kern-metric-space-none, 0)
-		var(--kern-metric-baseline-label-small-padding-bottom, 1px) var(--kern-metric-space-none, 0);
+	padding: var(--kern-metric-baseline-label-small-padding-top, 7px) var(--kern-metric-space-none, 0) var(--kern-metric-baseline-label-small-padding-bottom, 1px)
+		var(--kern-metric-space-none, 0);
 
 	font-size: var(--kern-typography-font-size-static-small, 16px);
 	font-weight: var(--kern-typography-font-weight-medium, 500);

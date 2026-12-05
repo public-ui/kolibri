@@ -121,7 +121,7 @@
 			flex-direction: row-reverse;
 		}
 
-		&--disabled &__interactive-element {
+		&--disabled:not([class*='--disabled-native']) &__interactive-element {
 			color: var(--kern-color-action-disabled-text);
 
 			.kol-icon {

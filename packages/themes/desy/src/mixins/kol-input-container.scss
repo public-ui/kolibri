@@ -20,7 +20,7 @@
 			--border-color: var(--color-red-100);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--border-color: var(--color-disabled-border);
 			background-color: var(--color-disabled-background);
 		}

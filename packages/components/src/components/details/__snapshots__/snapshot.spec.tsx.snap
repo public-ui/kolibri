@@ -61,8 +61,8 @@ exports[`kol-details should render with _label="Zusammenfassung" _disabled=false
 exports[`kol-details should render with _label="Zusammenfassung" _disabled=true _open=false 1`] = `
 <kol-details>
   <template shadowrootmode="open">
-    <details class="kol-details kol-details--disabled" style="--collapsible-transition-duration: 300ms;">
-      <summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce">
+    <details class="kol-details kol-details--disabled kol-details--disabled-native" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce" tabindex="-1">
         <strong class="kol-headline kol-headline--single kol-headline--strong">
           <span class="kol-span">
             <span class="kol-span__container">
@@ -90,8 +90,8 @@ exports[`kol-details should render with _label="Zusammenfassung" _disabled=true 
 exports[`kol-details should render with _label="Zusammenfassung" _disabled=true _open=true 1`] = `
 <kol-details _open="">
   <template shadowrootmode="open">
-    <details class="kol-details kol-details--disabled kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
-      <summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce">
+    <details class="kol-details kol-details--disabled kol-details--disabled-native kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce" tabindex="-1">
         <strong class="kol-headline kol-headline--single kol-headline--strong">
           <span class="kol-span">
             <span class="kol-span__container">

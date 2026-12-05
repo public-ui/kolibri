@@ -19,7 +19,7 @@
 			border-width: 0;
 
 			/* Declared before the focus rule, so a focused disabled slider still shows the focus track. */
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				--track-border-color: var(--color-disabled-border);
 				--track-bg-color: var(--color-disabled-background);
 			}

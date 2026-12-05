@@ -51,7 +51,7 @@
 			text-decoration: underline;
 		}
 
-		.kol-button--disabled & {
+		.kol-button--disabled:not([class*='--disabled-native']) & {
 			color: var(--color-disabled-text);
 			background-color: var(--color-disabled-background);
 			border-color: var(--color-disabled-border);

@@ -120,7 +120,7 @@
 			transform: translate(1em, -50%);
 		}
 
-		&.kol-checkbox--disabled .kol-input {
+		&.kol-checkbox--disabled:not([class*='--disabled-native']) .kol-input {
 			background-color: var(--kern-color-action-disabled-background);
 			outline-color: var(--kern-color-action-disabled-border);
 

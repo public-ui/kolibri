@@ -182,6 +182,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 			options: this.getRenderProp('options'),
 			accessKey: this.getRenderProp('accessKey') || undefined,
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			name: this.getRenderProp('name') || undefined,
 			'aria-invalid': hasError ? 'true' : undefined,
 			ariaDescribedBy,
@@ -217,6 +218,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 				onClick={() => this.ctaRef.el?.focus()}
 			>
 				<InputContainerFC
+					disabledBehavior={this.disabledBehavior}
 					disabled={disabled}
 					msg={this.getRenderProp('msg')}
 					touched={this.getRenderProp('touched')}

@@ -141,7 +141,7 @@
 				@include kol-link-emphasis;
 			}
 
-			&--disabled #{$interactive-element} {
+			&--disabled:not([class*='--disabled-native']) #{$interactive-element} {
 				color: var(--color-disabled-text);
 			}
 		}

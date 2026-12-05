@@ -27,7 +27,7 @@
 				color: var(--color-visited);
 			}
 
-			.#{$block-classname}--disabled & {
+			.#{$block-classname}--disabled:not([class*='--disabled-native']) & {
 				color: var(--color-disabled-text);
 			}
 		}

@@ -81,7 +81,7 @@
 				border-bottom-color: var(--color-white-100);
 			}
 
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				color: var(--color-disabled-text);
 			}
 

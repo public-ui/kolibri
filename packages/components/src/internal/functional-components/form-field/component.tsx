@@ -14,6 +14,7 @@ import { buildBadgeTextString, classNameFromVariant, getMsgType, isMsgDefinedAnd
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { TooltipFC } from '../tooltip/component';
 import { FormFieldHintFC } from './hint';
@@ -27,6 +28,8 @@ export type FormFieldFCProps = Omit<JSXBase.HTMLAttributes<HTMLDivElement>, 'ref
 	id: string;
 	alert?: boolean;
 	disabled?: boolean;
+	/** The disabled model the web component resolved from the `disabledBehavior` theme feature flag. Absent means the native model. */
+	disabledBehavior?: DisabledBehavior;
 	msg?: Stringified<MsgPropType>;
 	hint?: string;
 	label: LabelLangSegmentsPropType;
@@ -96,6 +99,7 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 		required,
 		alert,
 		disabled,
+		disabledBehavior,
 		class: classNames,
 		msg,
 		hideMsg,
@@ -132,6 +136,7 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 			block="kol-form-field"
 			modifiers={{
 				disabled: Boolean(disabled),
+				'disabled-native': Boolean(disabled) && disabledBehavior !== 'focusable',
 				required: Boolean(required),
 				touched: Boolean(touched),
 				'hide-label': Boolean(hideLabel),
@@ -140,9 +145,11 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 				...(showMsg ? getMsgTypeModifiers(msg) : {}),
 			}}
 			class={clsx(variant && classNameFromVariant(variant, 'form-field'), classNames)}
-			// The disabled state stays on the `--disabled` modifier and the `aria-disabled` of the controls:
-			// a natively disabled `fieldset` would hard-disable its controls and take them out of the tab
-			// order, while the legend is dimmed through the theme's `--disabled` styling.
+			// The disabled state stays on the `--disabled` modifier and the disabled model of the
+			// controls. The native model disables the `fieldset` itself (the browser hard-disables its
+			// controls and the legend dims); in the focusable model only the modifier addresses the
+			// legend, because a natively disabled `fieldset` would take the controls out of the tab order.
+			disabled={isFieldset && disabled === true && disabledBehavior !== 'focusable' ? true : undefined}
 			aria-describedby={ariaDescribedBy}
 			{...other}
 		>

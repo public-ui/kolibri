@@ -30,6 +30,7 @@ import { devHint, koliBriQuerySelector } from '../../schema';
 import { KeyboardKey } from '../../schema/enums';
 import type { HasCreateButtonPropType } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 // https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-2/tabs.html
@@ -97,6 +98,8 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	public tabButtons: TabsButton[] = [];
 
 	protected readonly propsConfig: PropsConfigShape = tabsPropsConfig;
+
+	private disabledBehaviorCache?: DisabledBehavior;
 
 	/**
 	 * Defines the visual orientation of the component.
@@ -236,13 +239,16 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	// --- Selection ---
 
 	/**
-	 * Arrow keys move through all tabs, disabled ones included, so a disabled tab stays reachable and
-	 * its tooltip readable; both ends wrap around. Selecting a disabled tab is refused in
-	 * `selectNextTabEvent`.
+	 * Arrow keys of the focusable model move through all tabs, disabled ones included, so a disabled
+	 * tab stays reachable and its tooltip readable; both ends wrap around. Selecting a disabled tab
+	 * is refused in `selectNextTabEvent`. The native model skips disabled tabs like the browser
+	 * skips them in a native tablist.
 	 */
-	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number): number => (offset + 1) % tabs.length;
+	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number): number =>
+		this.disabledBehavior === 'focusable' ? (offset + 1) % tabs.length : this.selectNextNotDisabledTab(offset + 1, tabs, true);
 
-	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number): number => (offset - 1 + tabs.length) % tabs.length;
+	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number): number =>
+		this.disabledBehavior === 'focusable' ? (offset - 1 + tabs.length) % tabs.length : this.selectNextNotDisabledTab(offset - 1, tabs, false);
 
 	private selectNextNotDisabledTab = (selected: number, tabs: TabButtonProps[], upOrDown = true, initialSelected?: number): number => {
 		if (selected > tabs.length - 1) {
@@ -482,6 +488,16 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		// SSR, so the theme-scoped feature flag would silently be ignored there. Keeping it a
 		// fallback also leaves the public API unchanged.
 		variantProp.apply(value ?? getFeatureFlag('tabsVariantDefault', this.host) ?? '', (v) => this.setRenderProp('variant', v));
+	}
+
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	private get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
 	}
 
 	public render(): JSX.Element {

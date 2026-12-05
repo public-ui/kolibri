@@ -1,17 +1,25 @@
 /**
- * @fileoverview ESLint rule enforcing KoliBri's disabled model: a disabled interactive
- * element stays focusable and is marked with `aria-disabled`, it never carries the native
- * `disabled` attribute.
+ * @fileoverview ESLint rule enforcing KoliBri's disabled model: the disabled state of an
+ * interactive element is rendered through the `disabledBehavior` model, never through an
+ * ungated native `disabled` attribute.
  *
- * The native `disabled` attribute removes an element from the tab order and hides it from
- * keyboard and screen reader users, so its tooltip can never be reached by focus. KoliBri
- * therefore renders `aria-disabled="true"` and blocks activation in the event handlers.
+ * The theme feature flag `disabledBehavior` selects between two models. The native model
+ * renders the native `disabled` attribute (the element leaves the tab order); the focusable
+ * model renders `aria-disabled="true"` and blocks activation in the event handlers, so the
+ * element stays focusable and its tooltip reachable.
  *
  * The rule reports, on intrinsic elements (lowercase JSX tags without a hyphen):
- *   - a `disabled` attribute, written directly or as a key of a spread object literal;
+ *   - a `disabled` attribute whose value is not gated on `disabledBehavior`, written
+ *     directly or as a key of a spread object literal;
  *   - a missing `aria-disabled` attribute on `a`, `button`, `input`, `select`, `summary`
  *     and `textarea`. Elements without a disabled state declare `aria-disabled={undefined}`,
  *     which renders nothing but documents the decision.
+ *
+ * The disabled attribute family is rendered through the helper
+ * `disabledInteractiveAttributes(behavior, disabled)` — a JSX spread of that call satisfies
+ * both checks. A direct `disabled` attribute satisfies the gate check when its value
+ * expression references `disabledBehavior`; a conditional spread satisfies it when its
+ * condition does.
  *
  * Exceptions:
  *   - `option` and `optgroup` keep native `disabled`: they are not tab stops, and
@@ -100,7 +108,18 @@ export default {
 
 			for (const property of object.properties) {
 				if (property.type === 'SpreadElement') {
-					collectSpreadKeys(property.argument, scope, depth + 1).forEach((key) => keys.add(key));
+					const inner = unwrapExpression(property.argument);
+					if (inner?.type === 'CallExpression' && inner.callee?.type === 'Identifier' && inner.callee.name === 'disabledInteractiveAttributes') {
+						// The helper renders exactly one disabled attribute family of the active model.
+						keys.add('disabled');
+						keys.add('aria-disabled');
+					} else if (inner?.type === 'ConditionalExpression') {
+						// A model-gated pair spreads its branches: both key sets are visible to the checks.
+						collectSpreadKeys(inner.consequent, scope, depth + 1).forEach((key) => keys.add(key));
+						collectSpreadKeys(inner.alternate, scope, depth + 1).forEach((key) => keys.add(key));
+					} else {
+						collectSpreadKeys(property.argument, scope, depth + 1).forEach((key) => keys.add(key));
+					}
 				} else if (!property.computed && property.key.type === 'Identifier') {
 					keys.add(property.key.name);
 				} else if (property.key.type === 'Literal' && typeof property.key.value === 'string') {
@@ -108,6 +127,44 @@ export default {
 				}
 			}
 			return keys;
+		}
+
+		/**
+		 * Whether the expression references the `disabledBehavior` model — directly or through a
+		 * variable that is initialized from such an expression. That reference is what makes a
+		 * native `disabled` attribute a model-gated render instead of an unconditional one.
+		 */
+		function referencesDisabledBehavior(node, scope, depth = 0) {
+			if (!node || depth > MAX_SPREAD_DEPTH) {
+				return false;
+			}
+			if (node.type === 'Identifier') {
+				if (node.name === 'disabledBehavior') {
+					return true;
+				}
+				const variable = findVariable(scope, node.name);
+				const definition = variable?.defs.find((def) => def.type === 'Variable' && def.node.init);
+				return definition ? referencesDisabledBehavior(unwrapExpression(definition.node.init), scope, depth + 1) : false;
+			}
+			for (const key of Object.keys(node)) {
+				const value = node[key];
+				if (Array.isArray(value)) {
+					for (const child of value) {
+						if (child && typeof child.type === 'string' && referencesDisabledBehavior(child, scope, depth)) {
+							return true;
+						}
+					}
+				} else if (value && typeof value.type === 'string' && key !== 'parent') {
+					if (referencesDisabledBehavior(value, scope, depth)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		function isModelHelperSpread(argument) {
+			return argument?.type === 'CallExpression' && argument.callee?.type === 'Identifier' && argument.callee.name === 'disabledInteractiveAttributes';
 		}
 
 		function findAttribute(openingElement, name) {
@@ -154,17 +211,30 @@ export default {
 				for (const attribute of node.attributes) {
 					if (attribute.type === 'JSXAttribute' && attribute.name.type === 'JSXIdentifier') {
 						if (attribute.name.name === 'disabled' && !NATIVE_DISABLED_ALLOWED.has(element)) {
-							context.report({ node: attribute, messageId: 'nativeDisabled', data: { element } });
+							const gated = referencesDisabledBehavior(unwrapExpression(attribute.value), scope);
+							if (!gated) {
+								context.report({ node: attribute, messageId: 'nativeDisabled', data: { element } });
+							}
 						}
 						if (attribute.name.name === 'aria-disabled') {
 							hasAriaDisabled = true;
 						}
 					} else if (attribute.type === 'JSXSpreadAttribute') {
+						if (isModelHelperSpread(attribute.argument)) {
+							// The helper renders exactly one disabled attribute family of the active model.
+							hasAriaDisabled = true;
+							continue;
+						}
+						const condition = attribute.argument.type === 'ConditionalExpression' ? attribute.argument.test : undefined;
 						const keys = collectSpreadKeys(attribute.argument, scope);
 						if (keys.has('disabled') && !NATIVE_DISABLED_ALLOWED.has(element)) {
-							context.report({ node: attribute, messageId: 'nativeDisabledSpread', data: { element } });
+							const gated =
+								referencesDisabledBehavior(unwrapExpression(condition), scope) || referencesDisabledBehavior(unwrapExpression(attribute.argument), scope);
+							if (!gated) {
+								context.report({ node: attribute, messageId: 'nativeDisabledSpread', data: { element } });
+							}
 						}
-						if (keys.has('aria-disabled')) {
+						if (keys.has('aria-disabled') || (condition && referencesDisabledBehavior(unwrapExpression(condition), scope))) {
 							hasAriaDisabled = true;
 						}
 					}

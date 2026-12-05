@@ -11,7 +11,7 @@
 			color: var(--color-black-70);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			color: var(--color-disabled-text);
 
 			&::placeholder {

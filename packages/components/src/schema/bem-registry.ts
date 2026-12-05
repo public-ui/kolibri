@@ -38,7 +38,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'disabled' | 'open'>;
+		modifiers: Set<'disabled' | 'disabled-native' | 'open'>;
 	};
 	'kol-alert': {
 		/**
@@ -157,7 +157,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'disabled' | 'hide-label' | 'inline' | 'standalone'>;
+		modifiers: Set<'disabled' | 'disabled-native' | 'hide-label' | 'inline' | 'standalone'>;
 	};
 	'kol-breadcrumb': {
 		elements: {
@@ -239,7 +239,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'disabled' | 'open'>;
+		modifiers: Set<'disabled' | 'disabled-native' | 'open'>;
 	};
 	'kol-drawer': {
 		elements: {
@@ -371,7 +371,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'disabled' | 'external-link' | 'hide-label' | 'inline' | 'standalone'>;
+		modifiers: Set<'disabled' | 'disabled-native' | 'external-link' | 'hide-label' | 'inline' | 'standalone'>;
 	};
 	'kol-form': {
 		elements: {
@@ -417,6 +417,7 @@ export type KoliBriComponentsBemSchema = {
 		modifiers: Set<
 			| 'default'
 			| 'disabled'
+			| 'disabled-native'
 			| 'error'
 			| 'hidden-msg'
 			| 'hide-label'
@@ -435,7 +436,7 @@ export type KoliBriComponentsBemSchema = {
 		>;
 	};
 	'kol-input': {
-		modifiers: Set<'default' | 'disabled' | 'error' | 'info' | 'readonly' | 'required' | 'success' | 'touched' | 'warning'>;
+		modifiers: Set<'default' | 'disabled' | 'disabled-native' | 'error' | 'info' | 'readonly' | 'required' | 'success' | 'touched' | 'warning'>;
 	};
 	'kol-input-container': {
 		elements: {
@@ -460,7 +461,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'default' | 'disabled' | 'error' | 'info' | 'is-dragover' | 'success' | 'warning'>;
+		modifiers: Set<'default' | 'disabled' | 'disabled-native' | 'error' | 'info' | 'is-dragover' | 'success' | 'warning'>;
 	};
 	'kol-field-control': {
 		elements: {
@@ -480,6 +481,7 @@ export type KoliBriComponentsBemSchema = {
 		modifiers: Set<
 			| 'default'
 			| 'disabled'
+			| 'disabled-native'
 			| 'error'
 			| 'hide-label'
 			| 'info'
@@ -505,6 +507,7 @@ export type KoliBriComponentsBemSchema = {
 			| 'checked'
 			| 'default'
 			| 'disabled'
+			| 'disabled-native'
 			| 'error'
 			| 'indeterminate'
 			| 'info'
@@ -564,7 +567,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: null;
 			};
 		};
-		modifiers: Set<'checked' | 'default' | 'disabled' | 'error' | 'info' | 'required' | 'success' | 'touched' | 'warning'>;
+		modifiers: Set<'checked' | 'default' | 'disabled' | 'disabled-native' | 'error' | 'info' | 'required' | 'success' | 'touched' | 'warning'>;
 	};
 	'kol-select': {
 		elements: {
@@ -575,7 +578,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: Set<'disabled' | 'selected'>;
 			};
 		};
-		modifiers: Set<'default' | 'disabled' | 'error' | 'info' | 'required' | 'success' | 'touched' | 'warning'>;
+		modifiers: Set<'default' | 'disabled' | 'disabled-native' | 'error' | 'info' | 'required' | 'success' | 'touched' | 'warning'>;
 	};
 	'kol-pagination': {
 		elements: {
@@ -841,7 +844,7 @@ export type KoliBriComponentsBemSchema = {
 		modifiers: Set<'align-bottom' | 'align-left' | 'align-right' | 'align-top'>;
 	};
 	'kol-textarea': {
-		modifiers: Set<'default' | 'disabled' | 'error' | 'info' | 'readonly' | 'required' | 'success' | 'touched' | 'warning'>;
+		modifiers: Set<'default' | 'disabled' | 'disabled-native' | 'error' | 'info' | 'readonly' | 'required' | 'success' | 'touched' | 'warning'>;
 	};
 	'kol-toolbar': {
 		elements: {
@@ -1003,7 +1006,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			wrapper: { modifiers: null },
 			'wrapper-animation': { modifiers: null },
 		},
-		modifiers: new Set(['disabled', 'open']),
+		modifiers: new Set(['disabled', 'disabled-native', 'open']),
 	},
 	'kol-avatar': {
 		elements: {
@@ -1042,7 +1045,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			text: { modifiers: null },
 			tooltip: { modifiers: null },
 		},
-		modifiers: new Set(['disabled', 'hide-label', 'inline', 'standalone']),
+		modifiers: new Set(['disabled', 'disabled-native', 'hide-label', 'inline', 'standalone']),
 	},
 	'kol-breadcrumb': {
 		elements: {
@@ -1086,7 +1089,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			wrapper: { modifiers: null },
 			'wrapper-animation': { modifiers: null },
 		},
-		modifiers: new Set(['disabled', 'open']),
+		modifiers: new Set(['disabled', 'disabled-native', 'open']),
 	},
 	'kol-drawer': {
 		elements: {
@@ -1158,7 +1161,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			text: { modifiers: null },
 			tooltip: { modifiers: null },
 		},
-		modifiers: new Set(['disabled', 'external-link', 'hide-label', 'inline', 'standalone']),
+		modifiers: new Set(['disabled', 'disabled-native', 'external-link', 'hide-label', 'inline', 'standalone']),
 	},
 	'kol-form': {
 		elements: {
@@ -1182,6 +1185,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		modifiers: new Set([
 			'default',
 			'disabled',
+			'disabled-native',
 			'error',
 			'hidden-msg',
 			'hide-label',
@@ -1200,7 +1204,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		]),
 	},
 	'kol-input': {
-		modifiers: new Set(['default', 'disabled', 'error', 'info', 'readonly', 'required', 'success', 'touched', 'warning']),
+		modifiers: new Set(['default', 'disabled', 'disabled-native', 'error', 'info', 'readonly', 'required', 'success', 'touched', 'warning']),
 	},
 	'kol-input-container': {
 		elements: {
@@ -1211,7 +1215,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			icon: { modifiers: null },
 			'smart-button': { modifiers: null },
 		},
-		modifiers: new Set(['default', 'disabled', 'error', 'info', 'is-dragover', 'success', 'warning']),
+		modifiers: new Set(['default', 'disabled', 'disabled-native', 'error', 'info', 'is-dragover', 'success', 'warning']),
 	},
 	'kol-field-control': {
 		elements: {
@@ -1223,6 +1227,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		modifiers: new Set([
 			'default',
 			'disabled',
+			'disabled-native',
 			'error',
 			'hide-label',
 			'info',
@@ -1244,6 +1249,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			'checked',
 			'default',
 			'disabled',
+			'disabled-native',
 			'error',
 			'indeterminate',
 			'info',
@@ -1293,14 +1299,14 @@ const BEM: KoliBriComponentsBemSchema = {
 		elements: {
 			input: { modifiers: null },
 		},
-		modifiers: new Set(['checked', 'default', 'disabled', 'error', 'info', 'required', 'success', 'touched', 'warning']),
+		modifiers: new Set(['checked', 'default', 'disabled', 'disabled-native', 'error', 'info', 'required', 'success', 'touched', 'warning']),
 	},
 	'kol-select': {
 		elements: {
 			optgroup: { modifiers: new Set(['disabled']) },
 			option: { modifiers: new Set(['disabled', 'selected']) },
 		},
-		modifiers: new Set(['default', 'disabled', 'error', 'info', 'required', 'success', 'touched', 'warning']),
+		modifiers: new Set(['default', 'disabled', 'disabled-native', 'error', 'info', 'required', 'success', 'touched', 'warning']),
 	},
 	'kol-pagination': {
 		elements: {
@@ -1446,7 +1452,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		modifiers: new Set(['align-bottom', 'align-left', 'align-right', 'align-top']),
 	},
 	'kol-textarea': {
-		modifiers: new Set(['default', 'disabled', 'error', 'info', 'readonly', 'required', 'success', 'touched', 'warning']),
+		modifiers: new Set(['default', 'disabled', 'disabled-native', 'error', 'info', 'readonly', 'required', 'success', 'touched', 'warning']),
 	},
 	'kol-toolbar': {
 		elements: {

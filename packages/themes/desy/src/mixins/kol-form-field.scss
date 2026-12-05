@@ -19,7 +19,7 @@
 				color: var(--color-black-70);
 			}
 
-			.kol-form-field--disabled & {
+			.kol-form-field--disabled:not([class*='--disabled-native']) & {
 				color: var(--color-disabled-text);
 			}
 

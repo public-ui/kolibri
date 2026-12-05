@@ -36,7 +36,7 @@
 				@include kol-link-carrier-hover;
 			}
 
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				color: var(--color-disabled-text);
 			}
 		}

@@ -2,6 +2,7 @@ import { getFeatureFlag } from 'adopted-style-sheets';
 
 import type { AlignPropType, IconsPropType, InternalButtonProps, LabelWithExpertSlotPropType, PopoverButtonProps } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
+import { getDisabledBehavior } from '../../../utils/disabled-behavior';
 import { createCtaRef } from '../../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
@@ -215,7 +216,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 			if (popoverButtonProps) {
 				applyPopoverButtonProps(popoverButtonProps);
 			}
-			return { ...props, popoverOpen: options.getOpen(), ref: refRoot } as PopoverButtonFCProps;
+			return { ...props, disabledBehavior: getDisabledBehavior(options.getFlagHost()), popoverOpen: options.getOpen(), ref: refRoot } as PopoverButtonFCProps;
 		},
 		hide: (): void => popoverBehavior.setShow(false),
 		setDisabled: applyDisabled,

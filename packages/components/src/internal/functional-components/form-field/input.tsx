@@ -4,6 +4,7 @@ import type { JSXBase, VNode } from '@stencil/core/internal';
 import { getMsgType, isMsgDefinedAndInputTouched, type MsgPropType, type Stringified } from '../../../schema';
 import clsx from '../../../utils/clsx';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
+import { disabledInteractiveAttributes } from '../../../utils/disabled-behavior';
 import { blockInactive } from '../../../utils/element-interaction';
 import { getBlockBem } from '../bem-root-node/block-bem';
 import type { DefaultInputProps } from './default-input-props';
@@ -69,6 +70,7 @@ export const InputFC: FC<InputFCProps> = (props) => {
 		msg,
 		required,
 		disabled,
+		disabledBehavior,
 		touched,
 		readonly,
 		ariaDescribedBy,
@@ -84,11 +86,16 @@ export const InputFC: FC<InputFCProps> = (props) => {
 	const type = other.type ?? 'text';
 	const isRange = type === 'range';
 	const isTextLike = TEXT_LIKE_TYPES.has(type);
+	/* The native model hands the disabled state to the browser: the attribute removes the element
+	   from interaction, the tab order and text input, so the `readonly` fallback and the activation
+	   guards of the focusable model are not wired at all. */
+	const focusableDisabled = isDisabled && disabledBehavior === 'focusable';
 
 	const inputProps: JSXBase.InputHTMLAttributes<HTMLInputElement> & { 'aria-disabled'?: 'true' } = {
 		class: clsx(
 			getBlockBem('kol-input')({
 				disabled: Boolean(disabled),
+				'disabled-native': isDisabled && disabledBehavior !== 'focusable',
 				required: Boolean(required),
 				touched: Boolean(touched),
 				readonly: Boolean(readonly),
@@ -97,18 +104,18 @@ export const InputFC: FC<InputFCProps> = (props) => {
 			classNames,
 		),
 		required: required,
-		readonly: Boolean(readonly) || (isDisabled && isTextLike),
+		readonly: Boolean(readonly) || (focusableDisabled && isTextLike),
 		type: 'text',
 		list: suggestions && typeof other.id === 'string' ? createRelatedUniqueId(other.id, 'list') : undefined,
 		...getDefaultInputProps({ ariaDescribedBy, hideLabel, label }),
 		...(other as JSXBase.InputHTMLAttributes<HTMLInputElement>),
-		'aria-disabled': isDisabled ? 'true' : undefined,
-		onClick: isDisabled ? blockInactive : onClick,
-		onKeyDown: isDisabled ? guardKeyDown(onKeyDown, isTextLike) : onKeyDown,
+		...disabledInteractiveAttributes(disabledBehavior ?? 'native', isDisabled),
+		onClick: focusableDisabled ? blockInactive : onClick,
+		onKeyDown: focusableDisabled ? guardKeyDown(onKeyDown, isTextLike) : onKeyDown,
 		// A range slider is operated by dragging, which no click handler sees.
-		onMouseDown: isDisabled && isRange ? blockInactive : other.onMouseDown,
-		onPointerDown: isDisabled && isRange ? blockInactive : other.onPointerDown,
-		onTouchStart: isDisabled && isRange ? blockInactive : other.onTouchStart,
+		onMouseDown: focusableDisabled && isRange ? blockInactive : other.onMouseDown,
+		onPointerDown: focusableDisabled && isRange ? blockInactive : other.onPointerDown,
+		onTouchStart: focusableDisabled && isRange ? blockInactive : other.onTouchStart,
 	};
 
 	return (

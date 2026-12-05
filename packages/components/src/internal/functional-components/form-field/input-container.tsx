@@ -4,6 +4,7 @@ import type { JSXBase, VNode } from '@stencil/core/internal';
 import { getMsgType, isMsgDefinedAndInputTouched, type MsgPropType, type Stringified } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 
 const inputContainerBem = bem.forBlock('kol-input-container');
@@ -25,6 +26,8 @@ export type InputContainerFCProps = JSXBase.HTMLAttributes<HTMLDivElement> & {
 	startAdornment?: InputAdornmentType;
 	endAdornment?: InputAdornmentType;
 	disabled?: boolean;
+	/** The disabled model the web component resolved from the `disabledBehavior` theme feature flag. Absent means the native model. */
+	disabledBehavior?: DisabledBehavior;
 	msg?: Stringified<MsgPropType>;
 	touched?: boolean;
 };
@@ -39,7 +42,7 @@ function hasItems(items?: InputAdornmentType): boolean {
 
 /** Box around the native control of a field. Both adornments render as soon as one of them has content. */
 export const InputContainerFC: FC<InputContainerFCProps> = (props, children) => {
-	const { class: classNames, startAdornment, endAdornment, disabled, msg, touched, ...other } = props;
+	const { class: classNames, startAdornment, endAdornment, disabled, disabledBehavior, msg, touched, ...other } = props;
 	const withAdornments = hasItems(startAdornment) || hasItems(endAdornment);
 
 	return (
@@ -47,6 +50,7 @@ export const InputContainerFC: FC<InputContainerFCProps> = (props, children) => 
 			block="kol-input-container"
 			modifiers={{
 				disabled: Boolean(disabled),
+				'disabled-native': Boolean(disabled) && disabledBehavior !== 'focusable',
 				...(isMsgDefinedAndInputTouched(msg, touched) ? { [getMsgType(msg) as string]: true } : {}),
 			}}
 			class={classNames}

@@ -64,7 +64,11 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 
 	/** The entry links, one item per key the nav FC renders. */
 	private readonly linkItems = createItemPool<LinkItem>(
-		() => createLinkItem(() => forceUpdate(this)),
+		() =>
+			createLinkItem(
+				() => forceUpdate(this),
+				() => this.host,
+			),
 		(item) => item.syncListeners(),
 		(item) => item.destroy(),
 	);

@@ -29,7 +29,7 @@
 			font-weight: normal;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label {
 				color: var(--color-disabled-text);
 			}

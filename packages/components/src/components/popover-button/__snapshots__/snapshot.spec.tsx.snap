@@ -4,8 +4,8 @@ exports[`kol-popover-button should render with _label="Click to toggle" _disable
 <kol-popover-button>
   <template shadowrootmode="open">
     <div class="kol-popover-button">
-      <div class="kol-button kol-button--disabled kol-button--normal kol-button--standalone">
-        <button aria-controls="popover-nonce" aria-disabled="true" aria-expanded="false" class="kol-button__interactive-element" type="button">
+      <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--normal kol-button--standalone">
+        <button aria-controls="popover-nonce" aria-expanded="false" class="kol-button__interactive-element" disabled="" type="button">
           <span class="kol-button__text kol-span">
             <span class="kol-span__container">
               <span class="kol-span__label">

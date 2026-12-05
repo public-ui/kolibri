@@ -485,12 +485,18 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 		return Array.isArray(this.filteredOptions) ? this.filteredOptions.length : 0;
 	}
 
-	/* Disabled options are included, so they stay reachable and are announced; `selectFocusedOption` refuses them. */
-	protected moveFocus(delta: number): void {
+	/* In the focusable model, disabled options are included so they stay reachable and are
+	   announced; `selectFocusedOption` refuses them. The native model skips them, like the browser
+	   skips the disabled options of a native `<select>`. */
+	protected moveFocus(delta: number, searchStep = 1): void {
 		if (!this.filteredOptions) {
 			return;
 		}
-		this.moveFocusWrapping(delta);
+		if (this.disabledBehavior === 'focusable') {
+			this.moveFocusWrapping(delta);
+		} else {
+			this.moveFocusSkippingDisabled(delta, searchStep, (index) => Boolean(this.filteredOptions[index].disabled));
+		}
 	}
 
 	protected focusFirstOption(): void {
@@ -498,7 +504,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	protected focusLastOption(): void {
-		this.moveFocus(this.filteredOptions ? this.filteredOptions.length - 1 - this.focusedIndex : 0);
+		this.moveFocus(this.filteredOptions ? this.filteredOptions.length - 1 - this.focusedIndex : 0, -1);
 	}
 
 	/** Enter, NumpadEnter and Space: clear on the clear button, select the focused option, or open the listbox. */
@@ -691,6 +697,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 			hideLabel,
 			label,
 			disabled,
+			disabledBehavior: this.disabledBehavior,
 			name: this.getRenderProp('name') || undefined,
 			...(accessKey ? { accessKey } : {}),
 			value: this.inputValue,
@@ -788,6 +795,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 					})}
 				>
 					<InputContainerFC
+						disabledBehavior={this.disabledBehavior}
 						disabled={isDisabled}
 						msg={this.getRenderProp('msg')}
 						touched={this.getRenderProp('touched')}

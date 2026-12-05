@@ -1,3 +1,4 @@
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import {
 	accessKeyProp,
 	ariaControlsProp,
@@ -97,6 +98,12 @@ export type LinkApi = ApiFromConfig<
 			 * passed an empty-string label. When the label is undefined (default ''), the expert
 			 * slot stays off and the href is used as the fallback label text.
 			 */
+			/**
+			 * The disabled model the web component resolved from the `disabledBehavior` theme
+			 * feature flag. Internal: not a public prop, and every caller passes the model it
+			 * resolved.
+			 */
+			disabledBehavior: DisabledBehavior;
 			expertSlot: boolean;
 		};
 	}

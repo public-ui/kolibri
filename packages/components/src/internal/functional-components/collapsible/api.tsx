@@ -1,4 +1,5 @@
 import type { IconsPropType, KolFocusOptions } from '../../../schema';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { collapsibleCallbacksProp, disabledProp, labelLangSegmentsProp, levelProp, openProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 
@@ -51,6 +52,12 @@ export type CollapsibleApi = ApiFromConfig<
 			 * content rendered until the grid transition has finished.
 			 */
 			detailsOpen: boolean;
+			/**
+			 * The disabled model the web component resolved from the `disabledBehavior` theme
+			 * feature flag. Internal: not a public prop, and every caller passes the model it
+			 * resolved.
+			 */
+			disabledBehavior: DisabledBehavior;
 			/**
 			 * Whether the collapsible is visually expanded — drives the `--open` block modifier
 			 * and therefore the transition. Set one frame after {@link detailsOpen} when opening,

@@ -382,12 +382,19 @@ export class KolInputRadio
 	}
 
 	/**
-	 * The option that receives the focus: the selected one, even while disabled, otherwise the first
-	 * enabled option, otherwise the first option, so a fully disabled group keeps a tab stop.
+	 * The option that receives the focus. In the focusable model that is the selected one, even
+	 * while disabled, otherwise the first enabled option, otherwise the first option, so a fully
+	 * disabled group keeps a tab stop. The native model keeps the pre-focusable shape: the selected
+	 * option only when it is enabled, otherwise the first enabled option, otherwise nothing — a
+	 * natively disabled group has no focusable input.
 	 */
 	private getFocusableInput(): HTMLInputElement | undefined {
 		const options = this.getRenderProp('options');
-		const selectedIndex = options.findIndex((option) => this.isOptionSelected(option));
+		const focusableDisabled = this.disabledBehavior === 'focusable';
+		const isComponentDisabled = focusableDisabled ? false : Boolean(this.getRenderProp('disabled'));
+		const selectedIndex = options.findIndex(
+			(option) => this.isOptionSelected(option) && (focusableDisabled || !isComponentDisabled) && (focusableDisabled || !option.disabled),
+		);
 
 		if (selectedIndex !== -1) {
 			const input = this.inputRefs.get(selectedIndex);
@@ -396,13 +403,13 @@ export class KolInputRadio
 			}
 		}
 
-		const firstEnabledIndex = options.findIndex((option) => !option.disabled);
+		const firstEnabledIndex = options.findIndex((option) => !isComponentDisabled && !option.disabled);
 
 		if (firstEnabledIndex !== -1) {
 			return this.inputRefs.get(firstEnabledIndex);
 		}
 
-		return this.inputRefs.get(0);
+		return focusableDisabled ? this.inputRefs.get(0) : undefined;
 	}
 
 	private getOptionOfEvent(event: Event): RadioOption<StencilUnknown> | undefined {
@@ -481,6 +488,7 @@ export class KolInputRadio
 			label: this.getRenderProp('label'),
 			value: `-${index}`,
 			disabled: this.isOptionDisabled(option),
+			disabledBehavior: this.disabledBehavior,
 			name: this.getRenderProp('name') || this.id,
 			required: this.getRenderProp('required'),
 			touched: this.getRenderProp('touched'),
@@ -510,6 +518,7 @@ export class KolInputRadio
 
 		return (
 			<FieldControlFC
+				disabledBehavior={this.disabledBehavior}
 				key={customId}
 				id={customId}
 				label={label}

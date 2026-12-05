@@ -301,7 +301,7 @@
 					}
 				}
 
-				&--disabled {
+				&--disabled:not([class*='--disabled-native']) {
 					.kol-field-control {
 						&__input,
 						&__label {

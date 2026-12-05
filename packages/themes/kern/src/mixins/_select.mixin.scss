@@ -26,7 +26,7 @@
 			background: var(--kern-color-feedback-danger-background);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			color: var(--kern-color-action-disabled-text);
 			background: var(--kern-color-action-disabled-background);
 		}
@@ -109,7 +109,7 @@
 				font-size: var(--kern-metric-dimension-default);
 				pointer-events: none;
 
-				.kol-input-container--disabled & {
+				.kol-input-container--disabled:not([class*='--disabled-native']) & {
 					color: var(--kern-color-action-disabled-text);
 				}
 			}

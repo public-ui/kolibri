@@ -1,6 +1,7 @@
 import type { AlignPropType, InternalButtonProps, StencilUnknown } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
+import { getDisabledBehavior } from '../../../utils/disabled-behavior';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
 import type { ButtonApi } from '../button/api';
@@ -114,6 +115,7 @@ export const createTabsButtonItem = (): TabsButtonItem => {
 				buttonProps: {
 					...resolved,
 					ariaDescriptionId,
+					disabledBehavior: getDisabledBehavior(flagHost),
 					handleBlur,
 					handleClick,
 					handleFocus,

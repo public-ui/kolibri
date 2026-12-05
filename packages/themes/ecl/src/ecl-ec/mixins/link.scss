@@ -48,7 +48,7 @@
 				@include link-carrier-hover;
 			}
 
-			&--disabled {
+			&--disabled:not([class*='--disabled-native']) {
 				color: var(--ecl-color-disabled-text);
 			}
 

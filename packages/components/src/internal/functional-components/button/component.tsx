@@ -4,6 +4,7 @@ import { h } from '@stencil/core';
 import { classNameFromVariant, trimLabel } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
+import { disabledInteractiveAttributes } from '../../../utils/disabled-behavior';
 import { blockInactive } from '../../../utils/element-interaction';
 import { AriaDescriptionSpanFC } from '../aria-description-span/component';
 import { BemRootNodeFC } from '../bem-root-node/component';
@@ -38,6 +39,7 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 		class: hostClass,
 		customClass,
 		disabled,
+		disabledBehavior,
 		handleBlur,
 		handleClick,
 		handleFocus,
@@ -70,6 +72,9 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 	const badgeText = accessKey || shortKey;
 	const hasLabelText = trimLabel(label).length > 0;
 	const hasAriaDescription = ariaDescription.trim().length > 0;
+	/* The native model hands the disabled state to the browser: the attribute removes the element
+	   from interaction and the tab order, so the activation guards are not wired at all. */
+	const focusableDisabled = disabled === true && disabledBehavior === 'focusable';
 
 	return (
 		<BemRootNodeFC
@@ -85,6 +90,7 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 			)}
 			modifiers={{
 				disabled,
+				'disabled-native': disabled === true && disabledBehavior !== 'focusable',
 				'hide-label': hideLabel,
 				inline: inline === true,
 				standalone: inline === false,
@@ -96,7 +102,7 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				accessKey={accessKey || undefined}
 				aria-controls={ariaControls || undefined}
 				aria-describedby={hasAriaDescription ? ariaDescriptionId : undefined}
-				aria-disabled={disabled ? 'true' : undefined}
+				{...disabledInteractiveAttributes(disabledBehavior, disabled === true)}
 				aria-expanded={ariaExpanded || undefined}
 				aria-haspopup={ariaHasPopup || undefined}
 				aria-keyshortcuts={shortKey || undefined}
@@ -106,9 +112,9 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				id={id || undefined}
 				name={name || undefined}
 				onBlur={handleBlur}
-				onClick={disabled ? blockInactive : handleClick}
+				onClick={focusableDisabled ? blockInactive : handleClick}
 				onFocus={handleFocus}
-				onMouseDown={disabled ? undefined : handleMouseDown}
+				onMouseDown={focusableDisabled ? undefined : handleMouseDown}
 				role={role || undefined}
 				tabIndex={tabIndex}
 				type={type}

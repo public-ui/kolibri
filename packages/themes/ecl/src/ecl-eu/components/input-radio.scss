@@ -117,7 +117,7 @@
 			}
 		}
 
-		&#{&}--disabled {
+		&#{&}--disabled:not([class*='--disabled-native']) {
 			background-color: var(--color-disabled-background);
 			border-color: var(--color-disabled-text);
 		}

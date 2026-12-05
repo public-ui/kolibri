@@ -160,7 +160,7 @@ exports[`kol-combobox should render with _label="Label" _name="field" _placehold
 exports[`kol-combobox should render with _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _value="Herr" _suggestions=["Frau","Herr","Divers"] _disabled=true 1`] = `
 <kol-combobox _value="Herr">
   <template shadowrootmode="open">
-    <div class="has-value kol-combobox kol-form-field kol-form-field--disabled">
+    <div class="has-value kol-combobox kol-form-field kol-form-field--disabled kol-form-field--disabled-native">
       <label class="kol-form-field__label" for="combobox-nonce" id="combobox-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
@@ -174,12 +174,12 @@ exports[`kol-combobox should render with _label="Label" _name="field" _placehold
         </span>
       </label>
       <div class="kol-form-field__input">
-        <div class="kol-input-container kol-input-container--disabled">
+        <div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native">
           <div class="kol-input-container__container">
             <div class="kol-combobox__group">
-              <input aria-autocomplete="list" aria-controls="combobox-listbox-nonce" aria-disabled="true" aria-expanded="false" aria-labelledby="combobox-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-combobox__input kol-input kol-input--disabled" id="combobox-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" readonly="" role="combobox" type="text" value="Herr">
-              <div class="kol-button kol-button--disabled kol-button--ghost kol-button--hide-label kol-button--standalone kol-combobox__delete" hidden="">
-                <button aria-disabled="true" aria-label="kol-delete-selection" class="kol-button__interactive-element" type="button">
+              <input aria-autocomplete="list" aria-controls="combobox-listbox-nonce" aria-expanded="false" aria-labelledby="combobox-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-combobox__input kol-input kol-input--disabled kol-input--disabled-native" disabled="" id="combobox-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="Herr">
+              <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--ghost kol-button--hide-label kol-button--standalone kol-combobox__delete" hidden="">
+                <button aria-label="kol-delete-selection" class="kol-button__interactive-element" disabled="" type="button">
                   <span class="kol-button__text kol-span kol-span--hide-label">
                     <span class="kol-span__container">
                       <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-cross" role="presentation"></i>
@@ -203,6 +203,9 @@ exports[`kol-combobox should render with _label="Label" _name="field" _placehold
                   </div>
                 </div>
               </div>
+              <button aria-controls="combobox-listbox-nonce" aria-expanded="false" aria-label="kol-show-suggestions" class="kol-combobox-toggle" disabled="" hidden="" tabindex="-1" type="button">
+                <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
+              </button>
             </div>
             <ul aria-labelledby="combobox-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="combobox-listbox-nonce" role="listbox">
               <li class="kol-custom-suggestions-option" data-index="0" id="combobox-option-0-nonce" role="option" tabindex="-1">

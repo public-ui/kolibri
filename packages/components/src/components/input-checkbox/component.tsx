@@ -488,6 +488,7 @@ export class KolInputCheckbox
 			value: this.getRenderProp('value') as string,
 			accessKey: this.getRenderProp('accessKey') || undefined,
 			disabled: this.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			// An empty `_name` is rendered as `name=""`; without `_name` the attribute is missing.
 			name: this._name === undefined || this._name === null ? undefined : this.getRenderProp('name'),
 			ariaDescribedBy,
@@ -536,6 +537,7 @@ export class KolInputCheckbox
 					})}
 				>
 					<FieldControlFC
+						disabledBehavior={this.disabledBehavior}
 						class={checkboxBem('field-control', {
 							checked,
 							indeterminate,

@@ -26,6 +26,7 @@ export const RadioFC: FC<RadioFCProps> = ({ class: classNames, inputProps, ...ot
 			modifiers={{
 				checked: Boolean(inputProps.checked),
 				disabled: Boolean(inputProps.disabled),
+				'disabled-native': Boolean(inputProps.disabled) && inputProps.disabledBehavior !== 'focusable',
 				required: Boolean(inputProps.required),
 				touched: Boolean(inputProps.touched),
 				...(isMsgDefinedAndInputTouched(inputProps.msg, inputProps.touched) ? { [getMsgType(inputProps.msg) as MsgTypeModifier]: true } : {}),

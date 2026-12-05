@@ -4,6 +4,7 @@ import { propagateResetEventToForm, propagateSubmitEventToForm } from '../../../
 import type { ToolbarItemPropType } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
+import { getDisabledBehavior } from '../../../utils/disabled-behavior';
 import { createCtaRef } from '../../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
@@ -130,6 +131,7 @@ const createButtonItem = (item: Extract<ToolbarItemPropType, { type: 'button' }>
 		getFcProps: (tabIndex) => ({
 			...props,
 			ariaDescriptionId,
+			disabledBehavior: getDisabledBehavior(getFlagHost()),
 			handleBlur,
 			handleClick,
 			handleFocus,
@@ -189,6 +191,7 @@ const createLinkItem = (item: Extract<ToolbarItemPropType, { type: 'link' }>, ge
 			...props,
 			ariaCurrent: location !== '' && location === props.href ? props.ariaCurrentValue : '',
 			ariaDescriptionId,
+			disabledBehavior: getDisabledBehavior(getFlagHost()),
 			expertSlot: item._label === '',
 			handleAnchorClick,
 			refAnchor: ctaRef,

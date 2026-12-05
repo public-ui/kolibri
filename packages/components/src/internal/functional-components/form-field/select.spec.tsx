@@ -39,8 +39,8 @@ describe('SelectFC', () => {
 		];
 		const page = await renderFunctionalComponentToSpecPage(() => <SelectFC disabled={true} id="test" label="Label" options={optgroupOptions} />);
 		expect(page.root).toMatchSnapshot();
-		expect(page.root?.getAttribute('aria-disabled')).toBe('true');
-		expect(page.root?.hasAttribute('disabled')).toBe(false);
+		expect(page.root?.getAttribute('aria-disabled')).toBeNull();
+		expect(page.root?.hasAttribute('disabled')).toBe(true);
 		expect(page.root?.querySelectorAll('optgroup')[0].hasAttribute('disabled')).toBe(true);
 		expect(page.root?.querySelectorAll('optgroup')[0].classList.contains('kol-select__optgroup--disabled')).toBe(true);
 		expect(page.root?.querySelectorAll('option')[0].hasAttribute('disabled')).toBe(true);

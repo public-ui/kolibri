@@ -54,11 +54,11 @@
 			}
 
 			/* Only the thumb fill takes the disabled color; its outline is the focus indicator. */
-			&.kol-input--disabled::-webkit-slider-thumb {
+			&.kol-input--disabled:not([class*='--disabled-native'])::-webkit-slider-thumb {
 				background: var(--color-disabled-text);
 			}
 
-			&.kol-input--disabled::-moz-range-thumb {
+			&.kol-input--disabled:not([class*='--disabled-native'])::-moz-range-thumb {
 				background: var(--color-disabled-text);
 			}
 		}

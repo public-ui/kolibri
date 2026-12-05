@@ -21,6 +21,7 @@ import type {
 	OpenPropType,
 } from '../../schema';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
+import { getDisabledBehavior, type DisabledBehavior } from '../../utils/disabled-behavior';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 
 /**
@@ -83,6 +84,8 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 	});
 
 	protected readonly propsConfig: PropsConfigShape = collapsiblePropsConfig;
+
+	private disabledBehaviorCache?: DisabledBehavior;
 
 	/**
 	 * Makes the element non-interactive: it stays focusable and is announced as disabled (aria-disabled), but ignores activation and input.
@@ -182,6 +185,16 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 		this.openAnimation.dispose();
 	}
 
+	/**
+	 * The disabled model resolved from the theme feature flag, cached per instance: the flag is a
+	 * theme constant, so the lookup against the host's ancestors runs once.
+	 */
+	/** The disabled model the active theme declares; every render and handler reads it. */
+	public get disabledBehavior(): DisabledBehavior {
+		this.disabledBehaviorCache ??= getDisabledBehavior(this.host);
+		return this.disabledBehaviorCache;
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
@@ -191,6 +204,7 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 					controlId={this.controlId}
 					detailsOpen={this.detailsOpen}
 					disabled={this.getRenderProp('disabled')}
+					disabledBehavior={this.disabledBehavior}
 					expanded={this.expanded}
 					handleToggle={this.handleToggle}
 					headingId={this.headingId}

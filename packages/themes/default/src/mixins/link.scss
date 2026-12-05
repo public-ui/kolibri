@@ -28,7 +28,7 @@
 			text-decoration-thickness: 0.25em;
 		}
 
-		&--disabled .#{$block-classname}__interactive-element {
+		&--disabled:not([class*='--disabled-native']) .#{$block-classname}__interactive-element {
 			color: var(--color-disabled-text);
 		}
 

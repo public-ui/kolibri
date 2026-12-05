@@ -1,4 +1,5 @@
 import type { KoliBriTableCell, KoliBriTableDataType, KoliBriTableHeaderCell, SelectionChangeEventPayload, SortEventPayload } from '../../../schema';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import {
 	fixedColsProp,
 	hasSettingsMenuProp,
@@ -52,6 +53,12 @@ export type TableStatelessApi = ApiFromConfig<
 			 * there are any, the table renders no caption of its own.
 			 */
 			externalLabelElements: HTMLElement[];
+			/**
+			 * The disabled model the web component resolved from the `disabledBehavior` theme
+			 * feature flag. Internal: not a public prop, and every caller passes the model it
+			 * resolved.
+			 */
+			disabledBehavior: DisabledBehavior;
 			/** Whether the scroll container overflows horizontally; it then becomes a keyboard stop. */
 			hasScrollbar: boolean;
 			/**

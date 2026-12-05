@@ -4,11 +4,31 @@ import { test } from '@stencil/playwright';
 import { setContentWithRetry } from './utils/setContentWithRetry';
 
 /**
- * Library-wide contract of the disabled state: a disabled interactive element is marked with
- * `aria-disabled`, stays focusable and in the tab order, and ignores every activation. The lint
- * rules `kolibri/no-native-disabled` and `kolibri/common-disabled-bem-modifier` check the
- * source; this test checks the rendered result, including values computed at runtime.
+ * Library-wide contract of the disabled state, for both disabled models.
+ *
+ * The focusable model (`disabledBehavior: 'focusable'`) marks a disabled interactive element with
+ * `aria-disabled`, keeps it focusable and in the tab order, and ignores every activation. The
+ * native model keeps the pre-focusable shape: the native `disabled` attribute, no tab stop. The
+ * lint rules `kolibri/no-native-disabled` and `kolibri/common-disabled-bem-modifier` check the
+ * source; these tests check the rendered result, including values computed at runtime.
+ *
+ * The init script intercepts the theming store assignment, which happens during registration and
+ * therefore before the first component renders.
  */
+const requestFocusableModel = (page: { addInitScript: (script: () => void) => void }): void =>
+	page.addInitScript(() => {
+		let store: Record<string, unknown> | undefined;
+		Object.defineProperty(window, 'A11yUi', {
+			configurable: true,
+			set(value) {
+				store = value;
+				(value.FEATURES ??= {}).disabledBehavior = 'focusable';
+			},
+			get() {
+				return store;
+			},
+		});
+	});
 
 type DisabledCase = {
 	tag: string;
@@ -52,8 +72,9 @@ const ACTIVATION_EVENTS = ['change', 'click', 'input', 'select', 'toggle'];
 type RecordedWindow = Window & { __activations?: string[] };
 
 for (const { tag, attributes, selector } of CASES) {
-	test.describe(`${tag} when disabled`, () => {
+	test.describe(`${tag} when disabled in the focusable model`, () => {
 		test.beforeEach(async ({ page }) => {
+			await requestFocusableModel(page);
 			await setContentWithRetry(page, `<button id="before">before</button><${tag} ${attributes} _disabled></${tag}><button id="after">after</button>`);
 			await page.locator(tag).evaluate((element: HTMLElement & { _on?: unknown }, eventTypes: string[]) => {
 				const activations: string[] = [];
@@ -111,6 +132,57 @@ for (const { tag, attributes, selector } of CASES) {
 			await page.waitForChanges();
 
 			await expect(page.locator(`${tag} ${selector}`).first()).toBeFocused();
+		});
+
+		test('ignores clicks, keys, typing and the click() method', async ({ page }) => {
+			const readState = () =>
+				page
+					.locator(tag)
+					.evaluate((element: HTMLElement & { _value?: unknown; _checked?: unknown }) =>
+						JSON.stringify({ checked: element._checked, value: element._value, url: location.hash }),
+					);
+			const before = await readState();
+			const interactive = page.locator(`${tag} ${selector}`).first();
+
+			await interactive.click({ force: true });
+			await interactive.focus();
+			for (const key of ['Enter', 'Space', 'ArrowDown', 'ArrowUp']) {
+				await page.keyboard.press(key);
+			}
+			await page.keyboard.type('xyz');
+			await page.locator(tag).evaluate(async (element: HTMLElement) => await element.click());
+			await page.waitForChanges();
+
+			expect(await page.evaluate(() => (window as RecordedWindow).__activations)).toEqual([]);
+			expect(await readState()).toBe(before);
+		});
+	});
+
+	test.describe(`${tag} when disabled in the native model`, () => {
+		test.beforeEach(async ({ page }) => {
+			await setContentWithRetry(page, `<button id="before">before</button><${tag} ${attributes} _disabled></${tag}><button id="after">after</button>`);
+			await page.waitForChanges();
+		});
+
+		test('renders the native disabled attribute and no aria-disabled marking', async ({ page }) => {
+			const interactive = page.locator(`${tag} ${selector}`).first();
+			// A link has no native `disabled` attribute; the native model marks it with `aria-disabled`
+			// and takes it out of the tab order instead.
+			if (['kol-link', 'kol-link-button'].includes(tag)) {
+				await expect(interactive).toHaveAttribute('aria-disabled', 'true');
+				await expect(interactive).toHaveAttribute('tabindex', '-1');
+			} else {
+				await expect(interactive).toHaveAttribute('disabled');
+				await expect(interactive).not.toHaveAttribute('aria-disabled');
+			}
+		});
+
+		test('is skipped by the Tab key', async ({ page }) => {
+			await page.locator('#before').focus();
+			await page.keyboard.press('Tab');
+
+			await expect(page.locator('#after')).toBeFocused();
+			await expect(page.locator(`${tag} ${selector}`).first()).not.toBeFocused();
 		});
 
 		test('ignores clicks, keys, typing and the click() method', async ({ page }) => {

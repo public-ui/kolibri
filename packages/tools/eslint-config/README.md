@@ -226,7 +226,7 @@ public _label!: LabelPropType;
 
 ### `kolibri/no-native-disabled`
 
-Enforces KoliBri's disabled model: a disabled interactive element stays focusable and is marked with `aria-disabled`. The rule reports the native `disabled` attribute on intrinsic elements (also as a key of a spread object literal) and requires `aria-disabled` on `a`, `button`, `input`, `select`, `summary` and `textarea`. `option`/`optgroup`, `<input type="hidden">` and decorative controls (`aria-hidden="true"` with `tabIndex={-1}`) are exempt. See `rules/no-native-disabled.js` for details.
+Enforces KoliBri's disabled model: the disabled state of an interactive element is rendered through the `disabledBehavior` model, never through an ungated native `disabled` attribute. The rule reports a native `disabled` attribute on intrinsic elements (also as a key of a spread object literal) unless its value is gated on `disabledBehavior`, and requires `aria-disabled` on `a`, `button`, `input`, `select`, `summary` and `textarea`. A JSX spread of the `disabledInteractiveAttributes` helper satisfies both checks. `option`/`optgroup`, `<input type="hidden">` and decorative controls (`aria-hidden="true"` with `tabIndex={-1}`) are exempt. See `rules/no-native-disabled.js` for details.
 
 ### `kolibri/no-translate-cast-or-concat`
 

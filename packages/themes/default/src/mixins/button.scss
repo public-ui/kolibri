@@ -57,14 +57,15 @@
 			@include kol-button-ghost();
 		}
 
-		/* The modifier sits on the same wrapper as the variant and wins by source order. */
-		&--disabled {
+		/* The modifier sits on the same wrapper as the variant and wins by source order. The native
+		   model keeps the variant colors and dims with opacity, so the tokens stay focusable-only. */
+		&--disabled:not([class*='--disabled-native']) {
 			--text-background-color: var(--color-disabled-background);
 			--text-border-color: var(--color-disabled-border);
 			--text-color: var(--color-disabled-text);
 		}
 
-		&--ghost.#{$block-classname}--disabled {
+		&--ghost.#{$block-classname}--disabled:not([class*='--disabled-native']) {
 			--text-background-color: transparent;
 			--text-border-color: transparent;
 		}
@@ -137,7 +138,7 @@
 			}
 		}
 
-		&--disabled .#{$block-classname}__interactive-element:hover .#{$block-classname}__text {
+		&--disabled:not([class*='--disabled-native']) .#{$block-classname}__interactive-element:hover .#{$block-classname}__text {
 			color: var(--text-color);
 			background-color: var(--text-background-color);
 			box-shadow: none;

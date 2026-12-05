@@ -371,6 +371,7 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 			<Host>
 				<PopoverButtonFC
 					accessKey={this.getRenderProp('accessKey')}
+					disabledBehavior={this.disabledBehavior}
 					ariaDescription={this.getRenderProp('ariaDescription')}
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					ariaHasPopup={this.getRenderProp('ariaHasPopup')}

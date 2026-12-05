@@ -25,7 +25,7 @@ exports[`InputContainerFC renders an end adornment 1`] = `
 `;
 
 exports[`InputContainerFC renders disabled with a touched error 1`] = `
-<div class="kol-input-container kol-input-container--disabled kol-input-container--error">
+<div class="kol-input-container kol-input-container--disabled kol-input-container--disabled-native kol-input-container--error">
   <div class="kol-input-container__container">
     <input>
   </div>
@@ -48,7 +48,7 @@ exports[`InputFC renders a hidden label and descriptions 1`] = `
 
 exports[`InputFC renders states and a touched error 1`] = `
 <div>
-  <input aria-disabled="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--error kol-input--readonly kol-input--required kol-input--touched" id="field-nonce" readonly="" required="" type="text">
+  <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-input--disabled-native kol-input--error kol-input--readonly kol-input--required kol-input--touched" disabled="" id="field-nonce" readonly="" required="" type="text">
 </div>
 `;
 

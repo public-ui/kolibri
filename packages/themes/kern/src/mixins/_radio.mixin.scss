@@ -37,7 +37,7 @@
 	}
 
 	/* Both the form input and the table selection input carry their own disabled modifier. */
-	:is(.kol-input--disabled, .kol-table__selection-input--disabled).#{$block-classname}[type='radio'] {
+	:is(.kol-input--disabled, .kol-table__selection-input--disabled):not([class*='--disabled-native']).#{$block-classname}[type='radio'] {
 		background: var(--kern-color-action-disabled-background);
 		border-color: var(--kern-color-action-disabled-border);
 

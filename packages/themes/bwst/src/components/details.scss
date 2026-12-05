@@ -59,7 +59,7 @@
 				cursor: pointer;
 			}
 
-			.kol-details--disabled & {
+			.kol-details--disabled:not([class*='--disabled-native']) & {
 				color: var(--color-disabled-text);
 
 				.kol-icon {

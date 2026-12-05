@@ -141,13 +141,13 @@
 		}
 
 		/* The white knob needs a darker track than the disabled background. */
-		&.kol-checkbox--disabled .kol-input {
+		&.kol-checkbox--disabled:not([class*='--disabled-native']) .kol-input {
 			background-color: var(--color-disabled-border);
 		}
 	}
 
 	/* Follows the variants, so the checked state overrides them at equal specificity. */
-	.kol-checkbox--disabled {
+	.kol-checkbox--disabled:not([class*='--disabled-native']) {
 		.kol-input {
 			background-color: var(--color-disabled-background);
 			border-color: var(--color-disabled-border);

@@ -6,6 +6,7 @@ import { translate } from '../../../i18n';
 import { trimLabel } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
+import type { DisabledBehavior } from '../../../utils/disabled-behavior';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { ButtonFC } from '../button/component';
 import type { FunctionalComponentProps } from '../generic-types';
@@ -40,13 +41,17 @@ const UNSET_BUTTON_PROP = undefined as never;
  * node — internal consumers (form, form-field-msg) rely on that passthrough.
  */
 /** The consumer's callbacks stay with the web component, which invokes them in its closer handler. */
-export type AlertFCProps = Omit<FunctionalComponentProps<AlertApi>, 'on'>;
+export type AlertFCProps = Omit<FunctionalComponentProps<AlertApi>, 'on'> & {
+	/** The disabled model the web component resolved from the theme feature flag. Absent means the native model, which is exact while the alert renders no disabled control of its own. */
+	disabledBehavior?: DisabledBehavior;
+};
 
 export const AlertFC: FC<AlertFCProps> = (props, children) => {
 	const {
 		alert,
 		class: classNames,
 		closerAriaDescriptionId,
+		disabledBehavior,
 		handleCloserClick,
 		hasCloser,
 		headingId,
@@ -97,6 +102,7 @@ export const AlertFC: FC<AlertFCProps> = (props, children) => {
 					class={clsx(BEM_CLASS_ALERT__CLOSER, BEM_CLASS_CLOSE_BUTTON)}
 					customClass=""
 					disabled={false}
+					disabledBehavior={disabledBehavior ?? 'native'}
 					handleBlur={() => undefined}
 					handleClick={handleCloserClick}
 					handleFocus={() => undefined}

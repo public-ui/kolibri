@@ -48,7 +48,7 @@
 			--kol-checkbox-color: var(--ecl-color-error);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			--kol-checkbox-color: var(--ecl-color-disabled-text);
 		}
 	}

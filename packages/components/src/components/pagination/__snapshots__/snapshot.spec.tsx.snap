@@ -25,8 +25,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=2 _page=1 
       <nav aria-label="Label" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
-              <button aria-disabled="true" aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+              <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-double-left" role="presentation"></i>
@@ -52,8 +52,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=2 _page=1 
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
-              <button aria-disabled="true" aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+              <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-left" role="presentation"></i>
@@ -187,8 +187,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=0
       <nav aria-label="Label" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
-              <button aria-disabled="true" aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+              <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-double-left" role="presentation"></i>
@@ -214,8 +214,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=0
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
-              <button aria-disabled="true" aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+              <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-left" role="presentation"></i>
@@ -485,8 +485,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=1
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
-              <button aria-disabled="true" aria-label="kol-page-next" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+              <button aria-label="kol-page-next" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -512,8 +512,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=1
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
-              <button aria-disabled="true" aria-label="kol-page-last" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
+              <button aria-label="kol-page-last" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -669,8 +669,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=2
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
-              <button aria-disabled="true" aria-label="kol-page-next" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+              <button aria-label="kol-page-next" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -696,8 +696,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=10 _page=2
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
-              <button aria-disabled="true" aria-label="kol-page-last" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
+              <button aria-label="kol-page-last" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1272,8 +1272,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
       <nav aria-label="Label" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
-              <button aria-disabled="true" aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+              <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-double-left" role="presentation"></i>
@@ -1299,8 +1299,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
-              <button aria-disabled="true" aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+              <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-left" role="presentation"></i>
@@ -1491,8 +1491,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
       <nav aria-label="Label" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
-              <button aria-disabled="true" aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+              <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-double-left" role="presentation"></i>
@@ -1518,8 +1518,8 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
-              <button aria-disabled="true" aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+              <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-left" role="presentation"></i>
@@ -1932,8 +1932,8 @@ exports[`kol-pagination should render with _on={} _max=2 _page=1 1`] = `
       <nav aria-label="kol-pagination" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
-              <button aria-disabled="true" aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+              <button aria-label="kol-page-first" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-double-left" role="presentation"></i>
@@ -1959,8 +1959,8 @@ exports[`kol-pagination should render with _on={} _max=2 _page=1 1`] = `
             </div>
           </li>
           <li>
-            <div class="kol-button kol-button--disabled kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
-              <button aria-disabled="true" aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
+            <div class="kol-button kol-button--disabled kol-button--disabled-native kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+              <button aria-label="kol-page-back" class="kol-button__interactive-element" disabled="" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
                     <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-left" role="presentation"></i>

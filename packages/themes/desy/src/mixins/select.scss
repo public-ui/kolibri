@@ -21,7 +21,7 @@
 			height: to-rem(34);
 		}
 
-		&--disabled {
+		&--disabled:not([class*='--disabled-native']) {
 			color: var(--color-disabled-text);
 			background-color: var(--color-disabled-background);
 		}
@@ -83,7 +83,7 @@
 					background: var(--color-dark-blue-100-06);
 				}
 
-				.kol-input-container--disabled & {
+				.kol-input-container--disabled:not([class*='--disabled-native']) & {
 					color: var(--color-disabled-text);
 				}
 			}

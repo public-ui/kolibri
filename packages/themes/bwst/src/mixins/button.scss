@@ -64,12 +64,13 @@
 		}
 
 		/* Follows the variants, so it overrides them at equal specificity. The ghost variant keeps its
-		   transparent surface and only takes the disabled text color. */
-		&--disabled {
+		   transparent surface and only takes the disabled text color. The native model keeps the
+		   variant colors and dims with opacity, so the tokens stay focusable-only. */
+		&--disabled:not([class*='--disabled-native']) {
 			--text-color: var(--color-disabled-text);
 		}
 
-		&--disabled:not(.#{$block-classname}--ghost) {
+		&--disabled:not([class*='--disabled-native']):not(.#{$block-classname}--ghost) {
 			--text-background-color: var(--color-disabled-background);
 			--text-border-color: var(--color-disabled-border);
 		}
@@ -143,7 +144,7 @@
 			}
 		}
 
-		&--disabled .#{$block-classname}__interactive-element:hover .#{$block-classname}__text {
+		&--disabled:not([class*='--disabled-native']) .#{$block-classname}__interactive-element:hover .#{$block-classname}__text {
 			color: var(--text-color);
 			background-color: var(--text-background-color);
 			box-shadow: none;

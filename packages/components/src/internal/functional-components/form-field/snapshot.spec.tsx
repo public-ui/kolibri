@@ -26,9 +26,18 @@ describe('FormFieldFC', () => {
 		expect(page.root).toMatchSnapshot();
 	});
 
-	it('marks a disabled fieldset through the modifier only', async () => {
+	it('marks a disabled fieldset through the modifier and the native attribute in the native model', async () => {
 		const page = await renderFunctionalComponentToSpecPage(() => (
 			<FormFieldFC id="field-nonce" label="Label" refTooltip={noop} component="fieldset" disabled />
+		));
+		expect(page.root?.hasAttribute('disabled')).toBe(true);
+		expect(page.root?.className).toContain('kol-form-field--disabled');
+		expect(page.root?.className).toContain('kol-form-field--disabled-native');
+	});
+
+	it('marks a disabled fieldset through the modifier only in the focusable model', async () => {
+		const page = await renderFunctionalComponentToSpecPage(() => (
+			<FormFieldFC id="field-nonce" label="Label" refTooltip={noop} component="fieldset" disabled disabledBehavior="focusable" />
 		));
 		expect(page.root?.hasAttribute('disabled')).toBe(false);
 		expect(page.root?.className).toContain('kol-form-field--disabled');

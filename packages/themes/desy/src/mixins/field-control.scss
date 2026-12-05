@@ -21,7 +21,7 @@
 			font-size: to-rem(14.4);
 		}
 
-		&--disabled .kol-input-radio {
+		&--disabled:not([class*='--disabled-native']) .kol-input-radio {
 			&__input {
 				background-color: var(--color-disabled-background);
 				border-color: var(--color-disabled-border);

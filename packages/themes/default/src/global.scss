@@ -233,6 +233,16 @@
 	}
 
 	/*
+	 * The native disabled model dims with opacity, like before the focusable model introduced the
+	 * disabled color tokens: a natively disabled control cannot take focus, so the dimming cannot
+	 * fade a focus ring. The `--disabled-native` block markers exist only in the native model and
+	 * keep the dimming off the focusable model, which marks by color.
+	 */
+	[class*='--disabled-native'] {
+		opacity: 0.5;
+	}
+
+	/*
 	 * The icon font rules ship once in this global sheet instead of in every component sheet. The
 	 * adopter places this sheet in every shadow root as one shared `CSSStyleSheet`, so each root
 	 * receives the rules either way, while the icon CSS exists once instead of per component. No

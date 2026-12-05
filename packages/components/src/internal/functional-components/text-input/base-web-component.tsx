@@ -263,6 +263,7 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 			hideLabel: shared.getRenderProp('hideLabel'),
 			label: shared.getRenderProp('label'),
 			disabled: shared.getRenderProp('disabled'),
+			disabledBehavior: this.disabledBehavior,
 			// The name prop defaults to `''`; an unnamed field renders no `name` attribute.
 			name: shared.getRenderProp('name') || undefined,
 			...(accessKey ? { accessKey } : {}),

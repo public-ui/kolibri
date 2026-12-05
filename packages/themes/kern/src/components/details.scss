@@ -28,7 +28,7 @@
 				@include focus-outline($angularBorder: true);
 			}
 
-			.kol-details--disabled & {
+			.kol-details--disabled:not([class*='--disabled-native']) & {
 				color: var(--kern-color-action-disabled-text);
 			}
 

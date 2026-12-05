@@ -96,6 +96,11 @@ export const DEFAULT = KoliBri.createTheme(
 		'KOL-VERSION': versionCss,
 	},
 	{
+		/* The disabled model of the interactive elements: `'native'` keeps the pre-focusable
+		   behavior (the native `disabled` attribute, no tab stop), `'focusable'` keeps disabled
+		   elements reachable and blocks their activation in the handlers. An application overrides
+		   the theme value through the `features` option of `register`. */
+		disabledBehavior: 'native',
 		breadcrumbCurrentPage: 'show',
 		buttonVariantDefault: 'normal',
 		inputNumberButtons: 'show',

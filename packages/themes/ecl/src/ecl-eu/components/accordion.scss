@@ -73,13 +73,13 @@
 					font-family: 'Font Awesome 6 Free';
 					font-weight: 900;
 
-					.kol-accordion--disabled & {
+					.kol-accordion--disabled:not([class*='--disabled-native']) & {
 						color: var(--color-disabled-text);
 					}
 				}
 			}
 
-			.kol-accordion--disabled & {
+			.kol-accordion--disabled:not([class*='--disabled-native']) & {
 				color: var(--color-disabled-text);
 				background-color: var(--color-disabled-background);
 			}

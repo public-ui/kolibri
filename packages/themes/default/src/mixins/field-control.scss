@@ -14,7 +14,7 @@
 			gap: 0;
 		}
 
-		&--disabled & {
+		&--disabled:not([class*='--disabled-native']) & {
 			&__label {
 				color: var(--color-disabled-text);
 			}

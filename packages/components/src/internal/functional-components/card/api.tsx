@@ -46,8 +46,7 @@ export type CardApi = ApiFromConfig<
 			 * DOM id of the close button's visually-hidden description span, required by `ButtonFC`.
 			 * Unused while the close button carries no aria description.
 			 */
-			ariaDescriptionId: string;
-			/**
+			ariaDescriptionId: string; /**
 			 * DOM id of the heading, referenced by the `<article>`'s `aria-labelledby`. Generated
 			 * per instance, or supplied by a component that composes `CardFC` and points its own
 			 * `aria-labelledby` at the same heading — as dialog and drawer do.
