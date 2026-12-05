@@ -1,18 +1,18 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "297 changed, 182 added – 0 of 479 approved, review pending",
-	"computedAt": "2026-12-05T16:27:06.182Z",
+	"state": "failure",
+	"description": "2 route(s) failed before the screenshots could be compared",
+	"computedAt": "2026-12-05T17:20:20.836Z",
 	"pr": 11042,
-	"head": "7c0a47de6b78842c9f0ca6d2a15bf1704296f4d5",
-	"digest": "sha256:1fe23eb511c07959b9650a707d5e7692dc5a0782f453f6eee90931c51e96a257",
+	"head": "cd95a344ca3acd13f1630f1ed5cb1ef509e867fd",
+	"digest": "sha256:47faad27b4e6d0d3edca211b3aef177c879e472506ebbec4058a94b630101c84",
 	"counts": {
-		"changes": 479,
-		"open": 479,
+		"changes": 478,
+		"open": 478,
 		"approved": 0,
 		"rejected": 0,
-		"routeErrors": 0,
-		"errorItems": 0
+		"routeErrors": 2,
+		"errorItems": 11
 	},
 	"reviewers": [],
 	"items": {
@@ -1621,10 +1621,6 @@
 			"notes": []
 		},
 		"theme-kern/input-email-basic-noColumns--label-disabled": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/input-file-basic-noColumns--label-disabled": {
 			"state": "open",
 			"notes": []
 		},

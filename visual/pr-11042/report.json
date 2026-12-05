@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11042,
-	"head": "7c0a47de6b78842c9f0ca6d2a15bf1704296f4d5",
+	"head": "cd95a344ca3acd13f1630f1ed5cb1ef509e867fd",
 	"repository": "public-ui/kolibri",
-	"runId": 47539776237,
-	"generatedAt": "2026-12-05T16:27:05.226Z",
-	"digest": "sha256:1fe23eb511c07959b9650a707d5e7692dc5a0782f453f6eee90931c51e96a257",
+	"runId": 47544665242,
+	"generatedAt": "2026-12-05T17:20:19.438Z",
+	"digest": "sha256:47faad27b4e6d0d3edca211b3aef177c879e472506ebbec4058a94b630101c84",
 	"baseline": {
 		"sha": "133484729161e7f1500456b8c0222037bf7ba727",
 		"ref": "develop",
@@ -17,11 +17,11 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2868,
-		"changed": 297,
+		"unchanged": 2858,
+		"changed": 296,
 		"added": 182,
 		"removed": 0,
-		"error": 0
+		"error": 11
 	},
 	"packages": [
 		{
@@ -16050,13 +16050,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 406,
-				"changed": 47,
+				"unchanged": 396,
+				"changed": 46,
 				"added": 26,
 				"removed": 0,
-				"error": 0
+				"error": 11
 			},
-			"digest": "sha256:649306800027e215089e068facb9306cfe01c8845813b233928b16156b164f18",
+			"digest": "sha256:6f8930c6721330a99cb8251a8ba76ca39b42bee9a3d680a4852ae438b252c59d",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -17308,74 +17308,80 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--hide-label-error",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:8d174bb93f5b319c2d373e2096dc5379a3809171797a88bf01cc00bf4a37b92a"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:8d174bb93f5b319c2d373e2096dc5379a3809171797a88bf01cc00bf4a37b92a",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:2451b4055b0ff0a5073261ee2ed826143e824dfecbd86860dc11a5205a1662ac"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:2451b4055b0ff0a5073261ee2ed826143e824dfecbd86860dc11a5205a1662ac",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-black-bg",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:a6f8f860e191f5d3cd1252f05575b1cd579316b91750fef8c7602a5d2a29c374"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:a6f8f860e191f5d3cd1252f05575b1cd579316b91750fef8c7602a5d2a29c374",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:2c2bc785b7a66d4e8d5f2a8b586b81ca22fb4b5d648cf33698d5a8dcd1f6b806",
-					"diffPixels": 628,
-					"diffRatio": 0.009867,
-					"expected": "theme-kern/input-file-basic-noColumns--label-disabled.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-disabled.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-disabled.diff.png"
+					"status": "error",
+					"hash": "sha256:9db92908faddab2bc7ca472c87197ef1feb733dbabf5ab0e5838ebbf17de6375",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:95a7d326fa7d0761b5af286479a5ba59714f8990bae3c1d0de847511d9213543"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:95a7d326fa7d0761b5af286479a5ba59714f8990bae3c1d0de847511d9213543",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:7dcdc6749a44186c770a530e05d8f3d44561465a42466787af7cecdd6af0dbd5"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:7dcdc6749a44186c770a530e05d8f3d44561465a42466787af7cecdd6af0dbd5",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:d12d7c2e8f2e0442855872de32af3e5f73d43c62f0ba28e0e413bc7ed836c72c"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:d12d7c2e8f2e0442855872de32af3e5f73d43c62f0ba28e0e413bc7ed836c72c",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:8d585dd29750d15439344e6154c9e37a96a6998d763c5e5484168f8d27a3e1d8"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:8d585dd29750d15439344e6154c9e37a96a6998d763c5e5484168f8d27a3e1d8",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:e495d6b97a8ce97f6fc1748144c77ecefb87b5f02f7c211e670f5df0768e2df8"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:e495d6b97a8ce97f6fc1748144c77ecefb87b5f02f7c211e670f5df0768e2df8",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:fbaa8d2816f6c4c0c32260857ea827e1663fdd6e55f27b8a4ab9f22cabc3e980"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:fbaa8d2816f6c4c0c32260857ea827e1663fdd6e55f27b8a4ab9f22cabc3e980",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-basic-noColumns--label-short-key",
-					"route": "input-file-basic-noColumns",
-					"status": "unchanged",
-					"hash": "sha256:58b95a2011938d2b623ab3b1940f1016534aa5875605c04870b6c2db9c50adb5"
+					"route": "input-file/basic?noColumns",
+					"status": "error",
+					"hash": "sha256:58b95a2011938d2b623ab3b1940f1016534aa5875605c04870b6c2db9c50adb5",
+					"message": "Test timeout of 15000ms exceeded."
 				},
 				{
 					"name": "input-file-with-file-noColumns--long-name",
@@ -19194,7 +19200,18 @@
 					"hash": "sha256:a41b6ac77aa790b90b2ab94d1e6fc472a4d40bc962ca36c3e5411934eb59621c"
 				}
 			],
-			"errors": [],
+			"errors": [
+				{
+					"test": "snapshot for input-file/basic?noColumns",
+					"route": "input-file/basic?noColumns",
+					"message": "Test timeout of 15000ms exceeded."
+				},
+				{
+					"test": "snapshot for input-file/basic?noColumns",
+					"route": "input-file/basic?noColumns",
+					"message": "Error: page.waitForLoadState: Test timeout of 15000ms exceeded."
+				}
+			],
 			"otherFailures": []
 		},
 		{
