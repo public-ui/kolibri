@@ -1,0 +1,224 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "37 changed, 14 added – 0 of 51 approved, review pending",
+	"computedAt": "2026-12-05T07:50:53.126Z",
+	"pr": 11767,
+	"head": "7c0aaf4a5765b9cb52f7b9d375c5377a2ccde719",
+	"digest": "sha256:b5a4c92d1114035cfa8621ce030e3adb532ff44f44c67a5b0dbbf3b705184ade",
+	"counts": {
+		"changes": 51,
+		"open": 51,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/pagination-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/pagination-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-focus-elements-component-select": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--hide-label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--label-grouped": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--label-salutation-icons": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/select-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/table-with-pagination--with-pagination": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-file-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/select-basic-noColumns--label-salutation-icons": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--hide-label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--label-hint": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-accordion-components": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-focus-elements-component-combobox": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-focus-elements-component-singleSelect": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--hide-label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-boolean-values": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-disabled-options": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-hint": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-long-labels": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-no-clear-button": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
