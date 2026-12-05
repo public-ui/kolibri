@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 test.describe('kol-details', () => {
 	test.describe('Callbacks', () => {
 		test(`should call 'onClick' callback when title is clicked`, async ({ page }) => {
@@ -107,8 +109,10 @@ test.describe('kol-details', () => {
 	});
 
 	test.describe('when details is disabled', () => {
+		/* These tests pin the focusable disabled model (see the accordion spec). */
 		test.beforeEach(async ({ page }) => {
 			await page.setContent('<kol-details _label="Details" _disabled>Expandable content</kol-details>');
+			await registerFocusableDisabledModel(page, 'kol-details');
 		});
 
 		test('should not open after the title has been clicked', async ({ page }) => {
@@ -212,6 +216,7 @@ test.describe('kol-details', () => {
 			await page.setContent(
 				'<button id="before">before</button><kol-details _label="Details" _disabled>Expandable content</kol-details><button id="after">after</button>',
 			);
+			await registerFocusableDisabledModel(page, 'kol-details');
 			await page.locator('#before').focus();
 
 			await page.keyboard.press('Tab');

@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from '../../e2e/utils/register-features';
+
 test.describe('kol-link', () => {
 	test.describe('Callbacks', () => {
 		test(`should call onClick callback when internal anchor emits click`, async ({ page }) => {
@@ -100,8 +102,10 @@ test.describe('kol-link', () => {
 	});
 
 	test.describe('when the link is disabled', () => {
+		/* These tests pin the focusable disabled model (see the accordion spec). */
 		test.beforeEach(async ({ page }) => {
 			await page.setContent('<kol-link _label="Link" _href="#target" _disabled></kol-link>');
+			await registerFocusableDisabledModel(page, 'kol-link');
 		});
 
 		test('should take focus but not navigate when clicked', async ({ page }) => {
@@ -136,6 +140,7 @@ test.describe('kol-link', () => {
 			await page.setContent(
 				'<button id="before">before</button><kol-link _label="Link" _href="#target" _disabled></kol-link><button id="after">after</button>',
 			);
+			await registerFocusableDisabledModel(page, 'kol-link');
 			await page.locator('#before').focus();
 
 			await page.keyboard.press('Tab');

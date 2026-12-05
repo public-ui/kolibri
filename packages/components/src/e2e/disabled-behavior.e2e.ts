@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import type { E2EPage } from '@stencil/playwright';
 import { test } from '@stencil/playwright';
 
+import { registerFocusableDisabledModel } from './utils/register-features';
 import { setContentWithRetry } from './utils/setContentWithRetry';
 
 /**
@@ -16,19 +17,6 @@ import { setContentWithRetry } from './utils/setContentWithRetry';
  * The focusable cases register the build entry with the feature flag right after the content is
  * set: the next prop write re-renders, and the components then read the model live.
  */
-/** The module entry of the build under test, which exports `register` (see `input-behavior-contract.ts`). */
-const MODULE_ENTRY_PATH = `${(process.env.STENCIL_ENTRY_PATH ?? '/build/kolibri').replace(/\/[^/]*$/, '')}/index.esm.js`;
-
-/** Registers no theme and only the `disabledBehavior` feature flag, before the components render. */
-const registerWithFocusableModel = async (page: { evaluate: (fn: (entryPath: string) => Promise<void>, arg: string) => Promise<void> }): Promise<void> => {
-	await page.evaluate(async (entryPath: string) => {
-		const { register } = (await import(entryPath)) as {
-			register: (themes: unknown[], loaders: unknown[], options: object) => Promise<unknown>;
-		};
-		await register([], [], { features: { disabledBehavior: 'focusable' } });
-	}, MODULE_ENTRY_PATH);
-};
-
 type DisabledCase = {
 	tag: string;
 	/** Attributes besides `_disabled`. */
@@ -75,13 +63,13 @@ type RecordedWindow = Window & { __activations?: string[] };
 
 /** Records every activation of the component: DOM events that reach the host and the `_on` callbacks. */
 const wireActivationRecording = async (page: E2EPage, tag: string): Promise<void> => {
-	const originalLabel: unknown = await page.locator(tag).evaluate((element: HTMLElement & { _label?: unknown; _on?: unknown }, eventTypes: string[]) => {
+	await page.locator(tag).evaluate((element: HTMLElement & { _on?: unknown }, eventTypes: string[]) => {
 		const activations: string[] = [];
 		(window as RecordedWindow).__activations = activations;
 		eventTypes.forEach((type) =>
 			element.addEventListener(type, (event: Event) => {
 				/* `host.click()` on a component without its own `click()` method dispatches a native click on
-					   the host itself; that is no activation of the element inside. */
+				   the host itself; that is no activation of the element inside. */
 				if (event.composedPath()[0] !== element || event instanceof CustomEvent) {
 					activations.push(`event:${type}`);
 				}
@@ -94,33 +82,16 @@ const wireActivationRecording = async (page: E2EPage, tag: string): Promise<void
 			onSelect: () => activations.push('callback:select'),
 			onToggle: () => activations.push('callback:toggle'),
 		};
-		return element._label;
 	}, ACTIVATION_EVENTS);
-
-	/* The focusable cases register their feature flag after the content is set, and the components
-	   read the model live at render time. Writing the label forces the re-render that applies the
-	   model to components without an `_on` prop (e.g. kol-popover-button); the original label is
-	   restored afterwards. */
-	const probeLabel = `${typeof originalLabel === 'string' && originalLabel.length > 0 ? originalLabel : 'Label'} (disabled contract probe)`;
-	await page.locator(tag).evaluate((element: HTMLElement & { _label?: unknown }, label: string) => {
-		element._label = label;
-	}, probeLabel);
-	await page.waitForChanges();
-	await page.locator(tag).evaluate(
-		(element: HTMLElement & { _label?: unknown }, label: string) => {
-			element._label = label;
-		},
-		typeof originalLabel === 'string' && originalLabel.length > 0 ? originalLabel : 'Label',
-	);
-	await page.waitForChanges();
 };
 
 for (const { tag, attributes, selector, ariaBased } of CASES) {
 	test.describe(`${tag} when disabled in the focusable model`, () => {
 		test.beforeEach(async ({ page }) => {
 			await setContentWithRetry(page, `<button id="before">before</button><${tag} ${attributes} _disabled></${tag}><button id="after">after</button>`);
-			// The register options set the model for the renders that follow: the `_on` write below re-renders.
-			await registerWithFocusableModel(page);
+			// The register sets the model for the renders that follow; its label probe re-renders, and
+			// the components read the model live.
+			await registerFocusableDisabledModel(page, tag);
 			await wireActivationRecording(page, tag);
 		});
 
