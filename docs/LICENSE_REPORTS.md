@@ -166,7 +166,6 @@
 | @types/wcag-contrast                   | MIT           | 3.0.3        | n/a                                                            |
 | autoprefixer                           | MIT           | 10.6.1       | Andrey Sitnik                                                  |
 | color-convert                          | MIT           | 3.1.3        | Josh Junon                                                     |
-| color-rgba                             | MIT           | 2.4.0        | Dmitry Yv                                                      |
 | cross-env                              | MIT           | 10.1.0       | Kent C. Dodds                                                  |
 | cssnano                                | MIT           | 8.0.10       | Ben Briggs beneb.info@gmail.com https://beneb.info             |
 | eslint                                 | MIT           | 9.39.5       | Nicholas C. Zakas                                              |

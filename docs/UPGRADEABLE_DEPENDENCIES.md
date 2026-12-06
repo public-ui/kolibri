@@ -129,10 +129,10 @@
 - **Effort:** LOW → MEDIUM – Config review needed
 - **Roadmap:** [knip v6 Releases](https://github.com/webpro-nl/knip/releases)
 
-### 4. **@types/color-convert** | 2.0.4 → 3.0.1 + **color-rgba** | 2.4.0 → 3.0.0
+### 4. **@types/color-convert** | 2.0.4 → 3.0.1
 
 - **Location:** `/packages/components/`
-- **Breaking Changes:** Major version bump on color-rgba (internal API changes likely)
+- **Breaking Changes:** Major version bump of the type definitions
 - **Risk:** MEDIUM – Type definitions and color processing
 - **Effort:** LOW – Likely compatible
 - **Notes:** These are typically non-breaking for consumers
