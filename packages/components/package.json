@@ -51,7 +51,6 @@
 		"*.scss",
 		"./copy-assets.mjs",
 		"./dist/cjs/**",
-		"./dist/collection/**",
 		"./dist/components/index.js",
 		"./dist/esm/**",
 		"./dist/index.cjs.js",
