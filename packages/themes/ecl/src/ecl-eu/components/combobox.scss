@@ -17,13 +17,9 @@ $visible-options: 5;
 	.kol-combobox {
 		&__group {
 			color: var(--color-grey);
-			display: inline-flex;
-			width: 100%;
-			min-height: var(--a11y-min-size);
 			min-height: var(--a11y-min-size);
 			padding: to-rem(1) 0.5em;
 			order: 4;
-			align-items: center;
 			text-align: left;
 		}
 
