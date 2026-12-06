@@ -559,3 +559,21 @@ rejected by the prop validation. Applications that passed strings must pass numb
 
 `onInput`, `onChange` and `getValue()` return a `number`, or `null` while the field is empty — no
 longer the type the value was set with.
+
+## The color pair of `kol-kolibri` accepts hex colors only
+
+The `_color` property of `kol-kolibri` accepts hex colors only (3, 4, 6 or 8 digits), as `_color` of
+`kol-avatar` and `kol-badge` already did in v4. This applies to a single color and to both colors of a
+color pair. A `foregroundColor` with a color name (`white`) or a CSS color function (`rgb(…)`,
+`hsl(…)`) is rejected with a development warning, and the logo keeps its previous color. Use the hex
+value of the color instead:
+
+```tsx
+// before
+<KolKolibri _color={{ backgroundColor: '#ffffff', foregroundColor: 'white' }} />
+// after
+<KolKolibri _color={{ backgroundColor: '#ffffff', foregroundColor: '#ffffff' }} />
+```
+
+The `@public-ui/kolibri-cli` migration tool does not convert these values, because they are usually
+runtime data such as bound objects or JSON attributes.
