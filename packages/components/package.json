@@ -46,7 +46,20 @@
 	"unpkg": "dist/stencil/stencil.js",
 	"collection:main": "dist/collection/index.js",
 	"collection": "dist/collection/collection-manifest.json",
-	"sideEffects": true,
+	"sideEffects": [
+		"*.css",
+		"*.scss",
+		"./copy-assets.mjs",
+		"./dist/cjs/**",
+		"./dist/collection/**",
+		"./dist/components/index.js",
+		"./dist/esm/**",
+		"./dist/index.cjs.js",
+		"./dist/index.js",
+		"./dist/kolibri/**",
+		"./dist/loader/**",
+		"./loader/**"
+	],
 	"description": "Contains all web components that belong to KoliBri - The accessible HTML-Standard.",
 	"keywords": [
 		"accessibility",
