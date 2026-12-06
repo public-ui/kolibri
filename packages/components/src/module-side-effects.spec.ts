@@ -45,7 +45,7 @@ const isDeclaration = (statement: ts.Statement): boolean =>
 	ts.isVariableStatement(statement) ||
 	ts.isEmptyStatement(statement);
 
-/** Globals whose use in the initial value of a top-level variable changes state outside the module. */
+/** Browser globals that the initial value of a top-level variable may not use: they reach state outside the module. */
 const BROWSER_GLOBALS = new Set([
 	'addEventListener',
 	'customElements',
