@@ -2,9 +2,9 @@
 	"schema": 1,
 	"state": "success",
 	"description": "12 visual changes approved by BF150",
-	"computedAt": "2026-12-07T07:57:19.784Z",
+	"computedAt": "2026-12-07T08:10:55.575Z",
 	"pr": 11765,
-	"head": "ce98e79a0aeb68afb5ed9e581566aea45c6a9b8a",
+	"head": "90a05bd371d7da5029f5c40a8788974d16821b55",
 	"digest": "sha256:f6d2102495237d3005d4df93c5bc67a5a7c6b97776df9e32826e630b3327f379",
 	"counts": {
 		"changes": 12,
