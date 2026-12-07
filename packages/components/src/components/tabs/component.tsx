@@ -217,54 +217,42 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.createButtonItem.destroy();
 	}
 
-	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset + step;
-		return this.selectNextNotDisabledTab(nextOffset, tabs, true);
-	};
+	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset + step, tabs, 1);
 
-	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset - step;
-		return this.selectNextNotDisabledTab(nextOffset, tabs, false);
-	};
+	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset - step, tabs, -1);
 
-	private selectNextNotDisabledTab = (selected: number, tabs: TabButtonProps[], upOrDown = true, initialSelected?: number): number => {
-		if (selected > tabs.length - 1) {
-			selected = 0;
+	/**
+	 * Keyboard search: finds the next active tab, starting at `startIndex` and moving in `direction`,
+	 * skipping disabled tabs and wrapping at the list bounds. The normalized `startIndex` itself is
+	 * the first candidate — an active target is returned as is, a disabled one is passed over.
+	 * Returns `startIndex` clamped into the list when every tab is disabled.
+	 */
+	private findNextActiveTabIndex = (startIndex: number, tabs: TabButtonProps[], direction: 1 | -1): number => {
+		const total = tabs.length;
+		if (total === 0) {
+			return 0;
 		}
-		if (selected < 0) {
-			selected = tabs.length - 1;
-		}
-
-		if (Array.isArray(tabs) && tabs[selected]) {
-			if (tabs[selected]._disabled) {
-				if (upOrDown === true) {
-					if (selected < tabs.length - 1) {
-						return this.selectNextNotDisabledTab(selected + 1, tabs, true, initialSelected || selected);
-					} else {
-						selected = initialSelected || selected;
-						upOrDown = false;
-					}
-				}
-				if (upOrDown === false) {
-					if (selected > 0) {
-						return this.selectNextNotDisabledTab(selected - 1, tabs, false, initialSelected || selected);
-					} else {
-						devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
-					}
-				}
+		const start = ((startIndex % total) + total) % total;
+		for (let step = 0; step < total; step++) {
+			const index = (((start + direction * step) % total) + total) % total;
+			if (!tabs[index]._disabled) {
+				return index;
 			}
 		}
-		return selected;
+		devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
+		return start;
 	};
 
 	/**
-	 * Moves the selection off a disabled or out-of-range tab. Runs after `_selected` and after
-	 * `_tabs`, because the result depends on both.
+	 * Clamps a set `_selected` into the list without wrapping and rotates forward past a disabled
+	 * target tab — unlike the keyboard search it never moves a valid, active selection. Runs after
+	 * `_selected` and after `_tabs`, because the result depends on both.
 	 */
 	private syncSelected(): void {
 		const tabs = this.getRenderProp('tabs');
 		if (tabs.length > 0) {
-			this.setRenderProp('selected', this.selectNextNotDisabledTab(this.getRenderProp('selected'), tabs));
+			const selected = Math.min(Math.max(this.getRenderProp('selected'), 0), tabs.length - 1);
+			this.setRenderProp('selected', tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected);
 		}
 	}
 
