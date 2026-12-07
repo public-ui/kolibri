@@ -1,5 +1,7 @@
 export const ROUTES = new Map();
 
+const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
+
 /**
  * Actually we support the following options:
  *
@@ -56,6 +58,11 @@ ROUTES.set('card/basic');
 ROUTES.set('card/linked');
 ROUTES.set('card/headlines');
 ROUTES.set('combobox/basic?noColumns');
+ROUTES.set('combobox/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
+	},
+});
 ROUTES.set('details/basic');
 ROUTES.set('dialog/basic?show-dialog=true', {
 	snapshot: {
@@ -121,6 +128,16 @@ ROUTES.set('form/error-list', {
 		},
 	},
 });
+// theme-default captures the handout as one page: it is the reference for the tag name transformer
+// package (packages/test-tag-name-transformer), which renders the same page with transformed tag names
+// and compares. The other themes leave the showcase page out.
+if (themeName === 'default') {
+	ROUTES.set('handout/basic', {
+		snapshot: {
+			forceFullPage: true,
+		},
+	});
+}
 ROUTES.set('heading/basic', {
 	snapshot: {
 		viewportSize: {
@@ -451,6 +468,11 @@ ROUTES.set('single-select/basic?noColumns', {
 			width: 500,
 			height: 0,
 		},
+	},
+});
+ROUTES.set('single-select/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
 	},
 });
 ROUTES.set('split-button/basic', {

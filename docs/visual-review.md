@@ -68,9 +68,8 @@ approved screenshot untouched keeps its approval, a push that changes it again r
 one. `approveAll` binds to the digest of the whole report and therefore expires with the next change.
 
 A rejected (or approved) screenshot that a later push fixes back to the baseline turns `unchanged` and
-drops out of what the commit status checks – nothing is left to approve. The review page still lists it
-(marked `↺`, even with the `unchanged` filter off) so you can confirm it is fixed and clear the now-stale
-verdict from your draft; it otherwise keeps piling up unseen in your local review comment.
+drops out of what the commit status checks – nothing is left to approve. The review page treats it like
+any other unchanged screenshot and leaves its verdict out of the draft it shows, saves and copies.
 
 Only comments and review texts of users with write access count. Bots are ignored, and so are pending
 and dismissed reviews. A rejection wins over an approval. The GitHub verdict of a review (_Approve_,
