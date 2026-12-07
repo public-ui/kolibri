@@ -1,68 +1,82 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "12 changed – 0 of 12 approved, review pending",
-	"computedAt": "2026-12-07T07:36:03.633Z",
+	"state": "success",
+	"description": "12 visual changes approved by BF150",
+	"computedAt": "2026-12-07T07:57:19.784Z",
 	"pr": 11765,
 	"head": "ce98e79a0aeb68afb5ed9e581566aea45c6a9b8a",
 	"digest": "sha256:f6d2102495237d3005d4df93c5bc67a5a7c6b97776df9e32826e630b3327f379",
 	"counts": {
 		"changes": 12,
-		"open": 12,
-		"approved": 0,
+		"open": 0,
+		"approved": 12,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"BF150"
+	],
 	"items": {
 		"theme-desy/input-checkbox-basic-noColumns--left-checked": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-checked-disabled": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-indet-disabled": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-indeterminate": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-long-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-checked": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-checked-disabled": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-indet-disabled": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-indeterminate": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-long-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/table-stateful-with-selection--selection": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-desy/table-stateless-with-selection--selection": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		}
 	}
 }
