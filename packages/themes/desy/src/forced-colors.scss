@@ -7,16 +7,12 @@
 		.kol-checkbox {
 			&--checked &__input,
 			&--indeterminate &__input {
-				color: SelectedItem;
+				background: SelectedItem;
 
 				&.kol-input--disabled {
 					color: CanvasText;
 					background: GrayText;
 					border-color: GrayText;
-
-					&::after {
-						color: GrayText;
-					}
 				}
 			}
 		}
