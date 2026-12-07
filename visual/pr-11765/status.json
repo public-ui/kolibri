@@ -1,8 +1,8 @@
 {
 	"schema": 1,
 	"state": "success",
-	"description": "12 visual changes approved by BF150",
-	"computedAt": "2026-12-07T08:10:55.575Z",
+	"description": "12 visual changes approved by BF150, deleonio",
+	"computedAt": "2026-12-07T13:43:57.772Z",
 	"pr": 11765,
 	"head": "90a05bd371d7da5029f5c40a8788974d16821b55",
 	"digest": "sha256:f6d2102495237d3005d4df93c5bc67a5a7c6b97776df9e32826e630b3327f379",
@@ -15,68 +15,69 @@
 		"errorItems": 0
 	},
 	"reviewers": [
-		"BF150"
+		"BF150",
+		"deleonio"
 	],
 	"items": {
 		"theme-desy/input-checkbox-basic-noColumns--left-checked": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-checked-disabled": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-indet-disabled": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-indeterminate": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-long-label": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-checked": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-checked-disabled": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-indet-disabled": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-indeterminate": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--right-long-label": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/table-stateful-with-selection--selection": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		},
 		"theme-desy/table-stateless-with-selection--selection": {
 			"state": "approved",
 			"notes": [],
-			"by": "BF150"
+			"by": "deleonio"
 		}
 	}
 }
