@@ -1,5 +1,6 @@
 @use '~@public-ui/components/index' as *;
 @use '~@kern-ux/native/src/scss/core/utilities/mixins' as *;
+@use './focus-outline.mixin' as *;
 
 @mixin kol-link($block-classname: 'kol-link') {
 	.#{$block-classname} {
@@ -56,12 +57,8 @@
 			}
 
 			&:focus-visible {
-				box-shadow:
-					var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 2px var(--kern-color-action-on-default),
-					/* TODO: Variable mit Design überprüfen */ var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 4px
-						var(--kern-color-action-focus-border-inside),
-					var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) var(--kern-metric-space-none, 0) 6px var(--kern-color-action-focus-border-outside);
-				outline-color: transparent;
+				@include focus-outline;
+
 				border-radius: var(--kern-metric-border-radius-small, 0.125rem);
 				position: relative;
 				// box shadow above content

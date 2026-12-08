@@ -96,7 +96,7 @@
 				}
 			}
 
-			&--disabled &__input {
+			.kol-input--disabled {
 				border: 1px solid GrayText;
 
 				&::-webkit-slider-thumb {

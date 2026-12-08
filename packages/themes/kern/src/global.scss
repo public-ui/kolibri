@@ -5,6 +5,8 @@
 @use './mixins/badge-text-hint.mixin' as *;
 @use './mixins/focus-outline.mixin' as *;
 
+@use './forced-colors' as *;
+
 @layer kol-theme-global {
 	/* Properties */
 	:host {
