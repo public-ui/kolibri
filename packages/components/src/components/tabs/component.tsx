@@ -227,7 +227,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	 * the first candidate — an active target is returned as is, a disabled one is passed over.
 	 * Returns `startIndex` clamped into the list when every tab is disabled.
 	 */
-	private findNextActiveTabIndex = (startIndex: number, tabs: TabButtonProps[], direction: 1 | -1): number => {
+	private findNextActiveTabIndex = (startIndex: number, tabs: TabButtonProps[], direction: -1 | 1): number => {
 		const total = tabs.length;
 		if (total === 0) {
 			return 0;

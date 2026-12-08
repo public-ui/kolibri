@@ -384,7 +384,6 @@ test.describe('kol-tabs', () => {
 			await expect(lastTab).toBeFocused();
 			await expect(lastTab).toHaveAttribute('aria-selected', 'true');
 			await expect(kolTabs.getByRole('tab', { name: 'Beta' })).toHaveAttribute('aria-selected', 'false');
-			// Rotation selects the active tab Gamma, never the disabled tab Alpha.
 			await page.waitForChanges();
 			expect(await page.evaluate(() => (window as unknown as { selectCalls: number[] }).selectCalls)).toEqual([2]);
 		});
