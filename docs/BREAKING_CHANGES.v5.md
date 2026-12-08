@@ -568,4 +568,4 @@ runtime data such as bound objects or JSON attributes.
 
 ## Toaster is removed
 
-The Toaster Component and the ToasertService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).
+The Toaster Component and the ToasterService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).
