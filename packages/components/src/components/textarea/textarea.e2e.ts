@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { testInputCharacterLimit, testInputValueReflection } from '../../e2e';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -140,6 +141,7 @@ test.describe(COMPONENT_NAME, () => {
 
 	testInputCharacterLimit(COMPONENT_NAME);
 	testInputMessage<HTMLKolTextareaElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolTextareaElement>(COMPONENT_NAME);
 
 	testInputBehaviorContract<HTMLKolTextareaElement>({
 		componentName: COMPONENT_NAME,

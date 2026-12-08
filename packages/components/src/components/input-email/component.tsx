@@ -4,6 +4,7 @@ import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stenci
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { InputFC } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputEmailApi } from '../../internal/functional-components/input-email/api';
 import { inputEmailPropsConfig } from '../../internal/functional-components/input-email/api';
@@ -42,6 +43,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
@@ -417,6 +419,15 @@ export class KolInputEmail
 	@Method()
 	public getValue(): Promise<string | undefined> {
 		return Promise.resolve(this.ctaRef.el?.value);
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

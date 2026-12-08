@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-radio` (18 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-input-radio` (18 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_RADIO_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -16,6 +16,12 @@ const KOL_INPUT_RADIO_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the input of the selected option, otherwise of the first enabled option. The snapshot does not update itself; it is `undefined` before the native controls are rendered.',
 	},
 	getValue: {
 		kind: 'method',
