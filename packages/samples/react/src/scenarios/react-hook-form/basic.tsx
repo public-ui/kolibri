@@ -27,7 +27,7 @@ interface FormData {
 	lastName: string;
 	email: string;
 	password: string;
-	age: number;
+	age: number | undefined;
 	volume: number;
 	birthday: string;
 	favoriteColor: string;
@@ -45,7 +45,7 @@ const defaultValues: FormData = {
 	lastName: '',
 	email: '',
 	password: '',
-	age: 18,
+	age: undefined,
 	volume: 50,
 	birthday: '',
 	favoriteColor: '#000000',
@@ -140,7 +140,7 @@ export const RHFBasic: FC = () => {
 					<KolInputTextController name="lastName" control={control} _label="Last Name" rules={{ required: 'Last name is required' }} _required />
 					<KolInputEmailController name="email" control={control} _label="Email" rules={{ required: 'Email is required' }} _required />
 					<KolInputPasswordController name="password" control={control} _label="Password" rules={{ required: 'Password is required' }} _required />
-					<KolInputNumberController name="age" control={control} _label="Age" rules={{ required: 'Age is required', min: 0 }} _required />
+					<KolInputNumberController name="age" control={control} _label="Age" rules={{ required: 'Age is required', min: 10 }} _required />
 					<KolInputRangeController name="volume" control={control} _label="Volume (0–100)" _min={0} _max={100} />
 					<KolInputDateController name="birthday" control={control} _label="Birthday" rules={{ required: 'Birthday is required' }} />
 					<KolInputColorController name="favoriteColor" control={control} _label="Favorite Color" id="favoriteColor" />
