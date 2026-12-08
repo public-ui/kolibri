@@ -57,7 +57,7 @@ Begründung:
 
 1. Die Basis hat den Fokus auf Layout. Jede Farbentscheidung wäre eine Design-Entscheidung, die nur das Theme treffen darf.
 2. Ein Scheme in der Basis würde mit den Farben jedes Themes kollidieren und die Kontrastprüfung vom Theme zurück in die Basis verlagern.
-3. Das `unstyled`-Theme muss als scheme-neutrale Baseline unter `light` und `dark` identische Snapshots liefern. Nur so bleibt es ein verlässlicher Indikator für DOM-Umbauten (siehe `.claude/skills/zero-visual-delta-handoff/SKILL.md`, Fallstricke).
+3. Das `unstyled`-Theme muss als scheme-neutrale Baseline unter `light` und `dark` identische Snapshots liefern. Nur so bleibt es ein verlässlicher Indikator für DOM-Umbauten.
 
 Erlaubt bleibt der Kontrast-Fallback aus dem A11y-Preset: `background-color: white; color: black`. Diese Werte sind keine Farbgestaltung, sondern erzwingen ein geprüftes Kontrastverhältnis, bis ein Theme die Farben setzt. Bestehende `white`/`black`-Stellen in der Basis (z. B. `@shared/_table-stateless.mixin.scss`, `input-checkbox/style.scss`) sind Fallbacks in diesem Sinn und werden nicht in Scheme-Logik überführt.
 
