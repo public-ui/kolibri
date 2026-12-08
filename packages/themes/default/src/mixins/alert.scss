@@ -41,9 +41,9 @@
 
 	.kol-alert--variant-card {
 		--kol-focus-outline-color: var(--color-light);
-
 		// The heading row stands on the accent band, the content box below on its own surface.
 		--kol-surface: var(--alert-accent-color);
+
 		background-color: var(--alert-accent-color);
 		filter: drop-shadow(0 to-rem(2) to-rem(4) var(--color-shadow));
 		border-radius: var(--border-radius);
