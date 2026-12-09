@@ -85,7 +85,7 @@ review, and saves as a comment: a verdict from a review is superseded by a new c
 | Report per package (CI artifact) | `visual-review-<package>` – `report.json` + PNGs of changed items, 14 days                                       |
 | Baseline per base commit         | `visual-baseline-<package>` – snapshots + `meta.json`, 90 days                                                   |
 | Published review data            | `gh-pages`: `visual/pr-<n>/report.json`, `status.json`, `<package>/<name>.<kind>.png`                            |
-| Review page                      | `gh-pages`: `visual/` (built from `packages/tools/visual-tests/review-ui`)                                       |
+| Review page                      | `gh-pages`: `visual/` (built from `packages/tools/visual-review`)                                                |
 | Reporter                         | `packages/tools/visual-tests/src/visual-reporter.js`                                                             |
 | Workflow scripts                 | `scripts/visual-review/` (see `scripts/README.md`)                                                               |
 | Workflows                        | `visual-baseline.yml`, `visual-review.yml`, `visual-review-trigger.yml`, `visual-review-ui.yml`, job in `ci.yml` |
@@ -132,7 +132,8 @@ replace code review.
 ```bash
 pnpm snapshots:pull                        # fetch the current develop baseline into the snapshot folders
 pnpm --filter @public-ui/theme-default test
-pnpm --filter @public-ui/visual-tests review-ui:dev   # the review page against a local report: ?src=<folder>
+pnpm --filter "@public-ui/visual-review^..." build   # once: the components and the theme the review page is built from
+pnpm --filter @public-ui/visual-review serve          # the review page against a local report: ?src=<folder>
 ```
 
 `pnpm test:update:docker <theme>` regenerates a baseline locally in the pinned Playwright container.

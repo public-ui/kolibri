@@ -1,45 +1,20 @@
+/*
+ * Page layout only. The controls are KoliBri components styled by @public-ui/theme-default; the
+ * page colors and the color scheme come from @public-ui/theme-default/color-scheme.css.
+ */
 :root {
-	--bg: #ffffff;
-	--fg: #1f2328;
-	--muted: #59636e;
-	--line: #d0d7de;
-	--panel: #f6f8fa;
-	--accent: #0969da;
-	--success: #1a7f37;
-	--pending: #9a6700;
-	--failure: #cf222e;
-	color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #0d1117;
-		--fg: #e6edf3;
-		--muted: #9198a1;
-		--line: #3d444d;
-		--panel: #161b22;
-		--accent: #4493f8;
-		--success: #3fb950;
-		--pending: #d29922;
-		--failure: #f85149;
-	}
-}
-
-* {
-	box-sizing: border-box;
+	--line: light-dark(#d0d7de, #3d444d);
+	--muted: light-dark(#59636e, #9198a1);
+	--panel: light-dark(#f6f8fa, #1b2023);
+	--selected: light-dark(#ddf4ff, #12324a);
+	--success: light-dark(#1a7f37, #3fb950);
+	--pending: light-dark(#9a6700, #d29922);
+	--failure: light-dark(#cf222e, #f85149);
 }
 
 body {
 	margin: 0;
-	font:
-		14px/1.4 system-ui,
-		sans-serif;
-	color: var(--fg);
-	background: var(--bg);
-}
-
-a {
-	color: var(--accent);
+	font-family: Verdana, Arial, Calibri, Helvetica, sans-serif;
 }
 
 code {
@@ -47,72 +22,25 @@ code {
 	font-size: 0.95em;
 }
 
-button {
-	font: inherit;
-	color: inherit;
-	background: var(--panel);
+kbd {
+	padding: 0 0.3em;
 	border: 1px solid var(--line);
-	border-radius: 6px;
-	padding: 4px 10px;
-	cursor: pointer;
-}
-
-button:disabled {
-	opacity: 0.5;
-	cursor: default;
-}
-
-button[aria-pressed='true'] {
-	background: var(--accent);
-	color: #fff;
-	border-color: var(--accent);
-}
-
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 2px;
-}
-
-input[type='search'],
-input[type='password'],
-textarea {
-	font: inherit;
-	color: inherit;
-	background: var(--bg);
-	border: 1px solid var(--line);
-	border-radius: 6px;
-	padding: 4px 8px;
-	width: 100%;
+	border-radius: 3px;
+	font-family: inherit;
+	font-size: 0.85em;
 }
 
 .page {
 	max-width: 60rem;
 	margin: 2rem auto;
 	padding: 0 1rem;
-}
-
-.error {
-	color: var(--failure);
-}
-
-.warn {
-	color: var(--pending);
+	display: grid;
+	gap: 1rem;
 }
 
 .hint {
 	color: var(--muted);
 	font-size: 0.9em;
-}
-
-.hint kbd,
-.review-actions kbd {
-	padding: 0 0.3em;
-	border: 1px solid var(--line);
-	border-radius: 3px;
-	font-family: inherit;
-	font-size: 0.85em;
 }
 
 .is-unsaved {
@@ -121,7 +49,7 @@ textarea {
 
 .layout {
 	display: grid;
-	grid-template-columns: 22rem 1fr;
+	grid-template-columns: 24rem 1fr;
 	grid-template-rows: auto 1fr auto;
 	grid-template-areas:
 		'header header'
@@ -134,34 +62,30 @@ textarea {
 	grid-area: header;
 	padding: 0.75rem 1rem;
 	border-bottom: 1px solid var(--line);
+	display: grid;
+	gap: 0.5rem;
 }
 
-.header h1 {
-	margin: 0 0 0.25rem;
-	font-size: 1.25rem;
+.header-title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	align-items: baseline;
 }
 
-.header p {
-	margin: 0.15rem 0;
+.header-warnings {
+	margin: 0;
+	padding-left: 1.25rem;
 }
 
 .header-meta {
+	margin: 0;
 	color: var(--muted);
 }
 
-.header-status.state-success {
-	color: var(--success);
-}
-
-.header-status.state-pending {
-	color: var(--pending);
-}
-
-.header-status.state-failure {
-	color: var(--failure);
-}
-
+/* --kol-surface tells the components placed on a panel which surface their host box sits on. */
 .sidebar {
+	--kol-surface: var(--panel);
 	grid-area: sidebar;
 	border-right: 1px solid var(--line);
 	overflow: auto;
@@ -174,14 +98,22 @@ textarea {
 	padding: 0.75rem;
 	border-bottom: 1px solid var(--line);
 	display: grid;
-	gap: 0.5rem;
+	gap: 0.75rem;
 }
 
-.filter-row {
+.filter-group {
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 6px;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.25rem 0.75rem;
-	font-size: 0.9em;
+	gap: 0 1rem;
+}
+
+.filter-group legend {
+	padding: 0 0.25rem;
+	font-weight: 600;
 }
 
 .list {
@@ -196,7 +128,14 @@ textarea {
 	color: var(--muted);
 }
 
+.list-group {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
 .list-package {
+	display: block;
 	padding: 0.5rem 0.75rem 0.25rem;
 	font-weight: 600;
 	color: var(--muted);
@@ -205,33 +144,25 @@ textarea {
 }
 
 .list-item {
+	padding: 0.1rem 0.75rem;
+}
+
+.list-item.is-selected {
+	--kol-surface: var(--selected);
+	background: var(--selected);
+	box-shadow: inset 4px 0 0 var(--pending);
+}
+
+.list-row {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	width: 100%;
-	text-align: left;
-	background: none;
-	border: 0;
-	border-radius: 0;
-	padding: 0.3rem 0.75rem;
 	font-family: ui-monospace, monospace;
 	font-size: 0.85em;
 }
 
-.list-item:hover {
-	background: var(--line);
-}
-
-.list-item.is-selected {
-	background: var(--accent);
-	color: #fff;
-}
-
 .list-status {
-	display: inline-block;
-	width: 1.2em;
-	text-align: center;
-	font-weight: 700;
+	flex: none;
 }
 
 .status-changed .list-status {
@@ -247,15 +178,9 @@ textarea {
 	color: var(--failure);
 }
 
-.is-selected .list-status {
-	color: inherit;
-}
-
 .list-name {
 	flex: 1;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	min-width: 0;
 }
 
 .list-review.review-approved {
@@ -289,15 +214,9 @@ textarea {
 .toolbar {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
-	align-items: center;
-}
-
-.toolbar label {
-	margin-left: auto;
-	display: flex;
-	gap: 0.5rem;
-	align-items: center;
+	gap: 0.5rem 2rem;
+	align-items: end;
+	justify-content: space-between;
 }
 
 .viewer {
@@ -348,7 +267,7 @@ textarea {
 	top: 0;
 	bottom: 0;
 	width: 2px;
-	background: var(--accent);
+	background: var(--pending);
 	transform: translateX(-1px);
 }
 
@@ -362,15 +281,6 @@ textarea {
 	padding: 0.75rem 1rem;
 	display: grid;
 	gap: 0.75rem;
-}
-
-.review > button {
-	justify-self: start;
-}
-
-.review-title {
-	margin: 0;
-	font-size: 1rem;
 }
 
 .review-facts {
@@ -392,20 +302,28 @@ textarea {
 	margin-top: 0.25rem;
 }
 
-.review-actions {
+.review-actions,
+.review-submit-actions,
+.auth-connected {
 	display: flex;
-	gap: 0.5rem;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: center;
 }
 
 .review-note-input {
 	display: grid;
-	gap: 0.25rem;
+	gap: 0.5rem;
+	justify-items: start;
+}
+
+.review-note-input kol-textarea {
+	justify-self: stretch;
 }
 
 .review-submit {
 	display: grid;
 	gap: 0.5rem;
-	justify-items: start;
 	border-top: 1px solid var(--line);
 	padding-top: 0.75rem;
 }
@@ -414,35 +332,23 @@ textarea {
 	margin: 0;
 }
 
-.errors {
-	border: 1px solid var(--failure);
-	border-radius: 6px;
-	padding: 0.75rem 1rem;
-}
-
-.errors h2 {
-	margin: 0 0 0.5rem;
-	font-size: 1rem;
-}
-
 .auth {
+	--kol-surface: var(--panel);
 	grid-area: auth;
 	border-top: 1px solid var(--line);
 	padding: 0.75rem 1rem;
 	background: var(--panel);
 }
 
-.auth form {
+.auth-form {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem 1rem;
 	align-items: end;
 }
 
-.auth form > label:first-child {
+.auth-token {
 	flex: 1 1 24rem;
-	display: grid;
-	gap: 0.25rem;
 }
 
 @media (max-width: 900px) {
