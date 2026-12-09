@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11784,
-	"head": "b83b76040a33794b3df71a3c892f458c59b9332b",
+	"head": "ff00034aee19b944e4623196a3fca5428e897362",
 	"repository": "public-ui/kolibri",
-	"runId": 48056303373,
-	"generatedAt": "2026-12-08T12:18:52.012Z",
-	"digest": "sha256:897f547a5a825c122981542d5c18284a14021e1893c59b319fdc9ef3609a8acc",
+	"runId": 48259425152,
+	"generatedAt": "2026-12-09T08:30:00.492Z",
+	"digest": "sha256:f6d2102495237d3005d4df93c5bc67a5a7c6b97776df9e32826e630b3327f379",
 	"baseline": {
-		"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+		"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:20:15.636Z",
+					"createdAt": "2026-12-09T07:03:35.910Z",
 					"digest": "sha256:0877cbf837e7a772f3ea59e8cd4a020f6f5fbf3c9efdbb469f2ad6232691b9d0",
 					"fallback": null,
 					"distance": 0,
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:21:22.329Z",
+					"createdAt": "2026-12-09T07:03:23.259Z",
 					"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 					"fallback": null,
 					"distance": 0,
@@ -2780,12 +2780,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:20:15.636Z",
+					"createdAt": "2026-12-09T07:03:35.910Z",
 					"digest": "sha256:0877cbf837e7a772f3ea59e8cd4a020f6f5fbf3c9efdbb469f2ad6232691b9d0",
 					"fallback": null,
 					"distance": 0,
@@ -5499,13 +5499,13 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:21:19.813Z",
-					"digest": "sha256:60e51ed2e9c12653dcbfea2e5be91fb993853360ee643dad79b2e4c6aaf0511f",
+					"createdAt": "2026-12-09T07:02:46.736Z",
+					"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -5518,7 +5518,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:60e51ed2e9c12653dcbfea2e5be91fb993853360ee643dad79b2e4c6aaf0511f",
+			"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5902,13 +5902,13 @@
 					"name": "input-checkbox-basic-noColumns--left-checked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:e6c619383df32cc53ffc694c9ea263f27521e40724de4a0153822d2c7e8a8750"
+					"hash": "sha256:f6fd21627d4c356a089065eaaa861e27f0181b1998df5536e2bd7ee0627b6b1f"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-checked-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:da319bf7c4b4ba4a930d25e15f46a8b1e65199af84ac4318fc9777b82e455da1"
+					"hash": "sha256:949b69a748b00315affe48cc82924ee2085c2d34eb33c0d9644f3eda7304d653"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-disabled",
@@ -5932,13 +5932,13 @@
 					"name": "input-checkbox-basic-noColumns--left-indet-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:80f8980849ea253b584cc3b54d8223c757645cb7eb897b17b40d715269517c08"
+					"hash": "sha256:7bea43d2765dced73f0a315f5e11dc24774b0ac78d0e327c60bcc4549d59fe47"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-indeterminate",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:89933bcec7c60622334f0d6412655471902111e6083b9bf7b6d3cf900c3d1fec"
+					"hash": "sha256:ef39bcd5b35ef2ae3faa04df2fc5e70aab0c94dfe0a8dbc4eb13d8800b660e8e"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-info-popover",
@@ -5950,7 +5950,7 @@
 					"name": "input-checkbox-basic-noColumns--left-long-label",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:39840dcb658dde33cdfaefbe678ba50469dfdba41ffb8140e2a3c1a21420b6a3"
+					"hash": "sha256:f10cc1a6a8b5656d10c2e8b887188d86cf57338fc3ff0fb580389ca115643be6"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-short-key",
@@ -5974,13 +5974,13 @@
 					"name": "input-checkbox-basic-noColumns--right-checked",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:335f19d20935bf7cd56202d9bc68ba0690c25667d12f686ef09f5a5f586e70eb"
+					"hash": "sha256:e4499deab47ac1b4e26259d6d6b6524b857a05d895211af3c24d001fb4734a2e"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-checked-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:1ccf789a484a568f9afd76dc078ea6556642f27d60a91b4bb7211c6cbd4e7955"
+					"hash": "sha256:5cd60b56fded40b1418626aa444162c413fca08c3b74f870540f32bee694a8d9"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-disabled",
@@ -6004,13 +6004,13 @@
 					"name": "input-checkbox-basic-noColumns--right-indet-disabled",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:796de8e967941e65b88017721fbaa70dbd8938a16ceda1c17235bebe65345282"
+					"hash": "sha256:fe311bafbc05cf4d284c4a6ca6e77ddae5b4b3a484fccf764a3e11c867ed8b6b"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-indeterminate",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:409ef57463e347e8ce66e53207a491614be5c5a4ec71b8bb9016fedd4840b4d0"
+					"hash": "sha256:1c638d572d4a904f1cbf288aadc9ac48cd72d2b9a49990b78f2e09d51592b7ce"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-info-popover",
@@ -6022,7 +6022,7 @@
 					"name": "input-checkbox-basic-noColumns--right-long-label",
 					"route": "input-checkbox-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5cf70631cb357bee60c0a903cfe5a5dc56eaed54b7149f10011721288fc0e33d"
+					"hash": "sha256:77d635cff710c3fccab2ac886e7988b84672cbd9bed3367042d525e85eaab1b6"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-short-key",
@@ -7972,7 +7972,7 @@
 					"name": "table-stateful-with-selection--selection",
 					"route": "table-stateful-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:92a17e25be4a98b3195003f74355992b8968e4320268a691685f674590080648"
+					"hash": "sha256:9643a931cc91f84e3ccd48df87a4f60a35392c127fdcf0bed28ced8e959fdcb3"
 				},
 				{
 					"name": "table-stateful-with-single-selection--single-selection",
@@ -7984,7 +7984,7 @@
 					"name": "table-stateless-with-selection--selection",
 					"route": "table-stateless-with-selection",
 					"status": "unchanged",
-					"hash": "sha256:5f52f54fb3b8488fdb77b4a6487f8e3f461a8b4edc113474e4451f2f66e0d652"
+					"hash": "sha256:7d6e7aa8d3b69c5a5387f4d17de1657ecaeb1db4e82110b2998b7590b2c3aaca"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
@@ -8212,12 +8212,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:22:04.770Z",
+					"createdAt": "2026-12-09T07:02:23.351Z",
 					"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 					"fallback": null,
 					"distance": 0,
@@ -10925,12 +10925,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:21:37.894Z",
+					"createdAt": "2026-12-09T07:02:20.266Z",
 					"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 					"fallback": null,
 					"distance": 0,
@@ -13644,12 +13644,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "fa2c6b7bcdc2794b8cbdc26f3431c35021e58de2",
+					"sha": "4adf5afc9a105cecb21fe0def1032c192a950bd1",
 					"ref": "release/4",
-					"runId": 47671826984,
+					"runId": 48247785267,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-06T16:21:06.373Z",
+					"createdAt": "2026-12-09T07:02:35.978Z",
 					"digest": "sha256:d440a1470f93de37d132ad0bcba0fb69306d94cc934cce4d97cfedf7b648d4c1",
 					"fallback": null,
 					"distance": 0,
