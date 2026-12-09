@@ -1,0 +1,2 @@
+var e;(function(e){e.ArrowDown=`ArrowDown`,e.ArrowLeft=`ArrowLeft`,e.ArrowRight=`ArrowRight`,e.ArrowUp=`ArrowUp`,e.Enter=`Enter`,e.Space=` `})(e||={});export{e as t};
+//# sourceMappingURL=keyboard-Bwxqh25q-C6QNXCL7.js.map
