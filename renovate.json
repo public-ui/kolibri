@@ -1,8 +1,11 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "security:openssf-scorecard"],
-	"dependencyDashboard": true,
-	"dependencyDashboardTitle": "🤖 Renovate Dependency Dashboard",
+	"dependencyDashboard": {
+		"enabled": true,
+		"title": "🤖 Renovate Dependency Dashboard",
+		"osvVulnerabilitySummary": "all"
+	},
 	"semanticCommits": "enabled",
 	"semanticCommitType": "chore",
 	"semanticCommitScope": "deps",
@@ -16,7 +19,6 @@
 	"platformAutomerge": true,
 	"automergeStrategy": "merge-commit",
 	"configMigration": true,
-	"dependencyDashboardOSVVulnerabilitySummary": "all",
 	"baseBranchPatterns": ["develop", "release/4"],
 	"lockFileMaintenance": {
 		"enabled": true
