@@ -1,18 +1,18 @@
 {
 	"schema": 1,
 	"state": "failure",
-	"description": "980 route(s) failed before the screenshots could be compared",
-	"computedAt": "2026-10-21T01:08:08.366Z",
+	"description": "1008 route(s) failed before the screenshots could be compared",
+	"computedAt": "2026-12-09T09:10:28.214Z",
 	"pr": 11310,
-	"head": "381cbf5a1e83db3181fe4c3ee59470f67444122d",
-	"digest": "sha256:70fcbc6218a0e26fc4f25d27aacf97903d59157d7ab4d484d874383796b3e4ff",
+	"head": "eaca3f29eeba1b2538ee80d38b15f1fe57d675b2",
+	"digest": "sha256:8ce6e1ffa861c3b00e7a9909c53c4001fe12ff1c499b4470370e960bac4d9fea",
 	"counts": {
 		"changes": 0,
 		"open": 0,
 		"approved": 0,
 		"rejected": 0,
-		"routeErrors": 980,
-		"errorItems": 2941
+		"routeErrors": 1008,
+		"errorItems": 3165
 	},
 	"reviewers": [],
 	"items": {}
