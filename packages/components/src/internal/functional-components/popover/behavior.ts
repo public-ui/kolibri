@@ -56,8 +56,10 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 	}
 
 	public setPopoverElementRef = (element?: HTMLDivElement): void => {
+		this.popoverElement?.removeEventListener('beforetoggle', this.handleBeforeToggle);
 		this.popoverElement = element;
 		this.arrowElement = element?.querySelector('.kol-popover__arrow') as HTMLDivElement | undefined;
+		element?.addEventListener('beforetoggle', this.handleBeforeToggle);
 	};
 
 	public setTriggerElement = (element?: HTMLElement): void => {
@@ -67,10 +69,17 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 	public destroy(): void {
 		this.cleanupAutoUpdate?.();
 		this.cleanupAutoUpdate = undefined;
-		this.popoverElement = undefined;
-		this.arrowElement = undefined;
+		this.setPopoverElementRef(undefined);
 		this.triggerElement = undefined;
 	}
+
+	private readonly handleBeforeToggle = (event: Event): void => {
+		// Native focus restoration can miss slotted content. :focus-within includes assigned nodes
+		// and still matches while the popover is about to close.
+		if ((event as ToggleEvent).newState === 'closed' && this.popoverElement?.matches(':focus-within')) {
+			this.triggerElement?.focus({ preventScroll: true });
+		}
+	};
 
 	private toggleVisibility(): void {
 		if (!this.popoverElement) {
