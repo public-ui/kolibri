@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { testInputCharacterLimit, testInputValueReflection } from '../../e2e';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -110,6 +111,19 @@ test.describe(COMPONENT_NAME, () => {
 
 	testInputCharacterLimit(COMPONENT_NAME);
 	testInputMessage<HTMLKolInputEmailElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputEmailElement>(COMPONENT_NAME);
+
+	test.describe('getValidity', () => {
+		test('flags a value that is no e-mail address as typeMismatch', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="E-mail input"></${COMPONENT_NAME}>`);
+			await page.locator('input').fill('not-a-mail');
+			await page.waitForChanges();
+
+			const validity = await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputEmailElement) => element.getValidity());
+			expect(validity?.typeMismatch).toBe(true);
+			expect(validity?.valid).toBe(false);
+		});
+	});
 
 	testInputBehaviorContract<HTMLKolInputEmailElement>({
 		componentName: COMPONENT_NAME,
