@@ -20,5 +20,44 @@ $visible-options: 5;
 			margin-top: -2px;
 			margin-bottom: -2px;
 		}
+		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
+		// field at the height of every other input.
+		&__input {
+			height: to-rem(40);
+			min-height: 0;
+		}
+
+		// The picker merges the search row and the option list into one box hanging off the trigger.
+		&__picker {
+			background-color: var(--ecl-color-white);
+			border: 1px solid var(--ecl-color-grey-66, currentColor);
+		}
+
+		// The search row lies above the option list that follows in the DOM, so the focus ring of
+		// the clear button is not painted over by it.
+		&__search {
+			position: relative;
+			z-index: 1;
+			height: to-rem(40);
+			padding: 0 to-rem(12);
+			border-bottom: 1px solid var(--ecl-color-grey-66, currentColor);
+
+			&:focus-within {
+				border-bottom-color: var(--ecl-color-primary);
+			}
+		}
+
+		&__search-input {
+			padding: to-rem(8) 0;
+
+			&:focus {
+				outline: none;
+			}
+		}
+
+		&__search-clear {
+			margin-top: -2px;
+			margin-bottom: -2px;
+		}
 	}
 }
