@@ -54,7 +54,7 @@
 		"@public-ui/components": "workspace:*",
 		"@vue/test-utils": "2.6.0",
 		"happy-dom": "21.0.4",
-		"minimatch": "11.0.8",
+		"minimatch": "11.0.10",
 		"typescript": "5.9.3",
 		"unbuild": "3.6.1",
 		"vitest": "4.1.12",
