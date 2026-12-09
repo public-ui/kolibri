@@ -1,1 +1,0 @@
-import{l as e}from"./index-CyirgvEc-Rf54uS52.js";var t=class{constructor(t){e(this,t)}};export{t as test_component};
