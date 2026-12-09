@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "59 changed – 0 of 59 approved, review pending",
-	"computedAt": "2026-12-09T05:01:13.263Z",
+	"description": "62 changed – 0 of 62 approved, review pending",
+	"computedAt": "2026-12-09T05:32:30.596Z",
 	"pr": 11655,
-	"head": "a1f4d082c9eae1c6fa54955133212525a058982f",
-	"digest": "sha256:b9ef86eb685d07c7a9098ac847b12118b029e847138cbad6c07af75521ccba1d",
+	"head": "50e95098c7f742d22cd550115e768679f9bce18f",
+	"digest": "sha256:73372f1bbad1d0c7b48abed159ee59aa81c8bbd6f341949b5aeb6debb042a8eb",
 	"counts": {
-		"changes": 59,
-		"open": 59,
+		"changes": 62,
+		"open": 62,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -45,26 +45,6 @@
 			"notes": []
 		},
 		"theme-bwst/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/single-select-basic-noColumns--hide-label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/single-select-basic-noColumns--label-disabled": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/single-select-basic-noColumns--label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/single-select-basic-noColumns--label-long-labels": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/single-select-basic-noColumns--label-no-clear-button": {
 			"state": "open",
 			"notes": []
 		},
@@ -172,6 +152,10 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-kern/scenarios-focus-elements-component-singleSelect": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-kern/scenarios-same-height-of-all-form-elements-with-label": {
 			"state": "open",
 			"notes": []
@@ -184,11 +168,39 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-kern/single-select-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-basic-noColumns--label-boolean-values": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-basic-noColumns--label-disabled-options": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-kern/single-select-basic-noColumns--label-error": {
 			"state": "open",
 			"notes": []
 		},
+		"theme-kern/single-select-basic-noColumns--label-hint": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-kern/single-select-basic-noColumns--label-long-labels": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-basic-noColumns--label-no-clear-button": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/single-select-basic-noColumns--label-short-key": {
 			"state": "open",
 			"notes": []
 		},
