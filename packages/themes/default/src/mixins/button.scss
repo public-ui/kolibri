@@ -142,7 +142,6 @@
 	.kol-close-button {
 		align-self: self-start;
 
-		&:is(.#{$block-classname}--normal),
 		&.#{$block-classname}--normal,
 		.#{$block-classname}--normal {
 			@include kol-button-ghost();
