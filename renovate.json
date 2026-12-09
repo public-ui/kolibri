@@ -14,7 +14,7 @@
 	"prHourlyLimit": 5,
 	"postUpdateOptions": ["pnpmDedupe"],
 	"platformAutomerge": true,
-	"automergeStrategy": "merge",
+	"automergeStrategy": "merge-commit",
 	"configMigration": true,
 	"dependencyDashboardOSVVulnerabilitySummary": "all",
 	"baseBranchPatterns": ["develop", "release/4"],
