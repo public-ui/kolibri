@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11305,
-	"head": "fba82d2ec5649353b829a860bcc2b9a072bb9699",
+	"head": "8381827b0168b40a526f6dba7b26979d230ab6d7",
 	"repository": "public-ui/kolibri",
-	"runId": 48262172724,
-	"generatedAt": "2026-12-09T09:03:04.554Z",
+	"runId": 48350366856,
+	"generatedAt": "2026-12-09T16:55:11.197Z",
 	"digest": "sha256:b9ea3df98c7d09f7be73d7e898dc5bd6e14fb52615a1efc8eb9afdc701b2b498",
 	"baseline": {
-		"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+		"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 3163,
-		"changed": 2,
+		"unchanged": 3165,
+		"changed": 0,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:26:02.851Z",
+					"createdAt": "2026-12-09T10:56:25.964Z",
 					"digest": "sha256:6a8c8c9c5c6265d3c348ae5dc9f2b8a4b29a1e4a5d0eadf2b8c1d154f80a90f2",
 					"fallback": null,
 					"distance": 0,
@@ -2773,12 +2773,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:26:14.945Z",
+					"createdAt": "2026-12-09T10:57:07.936Z",
 					"digest": "sha256:a810d089f8e55b8556bc0b2fe228bdb1ad278361fc70fcb32c6e1a610e936874",
 					"fallback": null,
 					"distance": 0,
@@ -5516,12 +5516,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:26:02.851Z",
+					"createdAt": "2026-12-09T10:56:25.964Z",
 					"digest": "sha256:6a8c8c9c5c6265d3c348ae5dc9f2b8a4b29a1e4a5d0eadf2b8c1d154f80a90f2",
 					"fallback": null,
 					"distance": 0,
@@ -8259,21 +8259,21 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:25:09.624Z",
-					"digest": "sha256:a20d98bbf2a67cc2f78739b5280a720c464b120c1f18542579d54ae21040aa76",
+					"createdAt": "2026-12-09T10:57:31.850Z",
+					"digest": "sha256:43f7cd8ab6dde746432b0856575ce91308fad9fbb4bd024390f9c9926030ec6f",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 451,
-				"changed": 1,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
@@ -8606,14 +8606,9 @@
 				},
 				{
 					"name": "combobox-open-listbox-open-listbox-true",
-					"route": "combobox/open-listbox?open-listbox=true",
-					"status": "changed",
-					"hash": "sha256:be95122d20a03a1dc693ed0ada4726cf904dcc5169f41d32dd40f073886a06cb",
-					"diffPixels": 729,
-					"diffRatio": 0.002278,
-					"expected": "theme-desy/combobox-open-listbox-open-listbox-true.expected.png",
-					"actual": "theme-desy/combobox-open-listbox-open-listbox-true.actual.png",
-					"diff": "theme-desy/combobox-open-listbox-open-listbox-true.diff.png"
+					"route": "combobox-open-listbox-open-listbox-true",
+					"status": "unchanged",
+					"hash": "sha256:be95122d20a03a1dc693ed0ada4726cf904dcc5169f41d32dd40f073886a06cb"
 				},
 				{
 					"name": "details-basic--basic",
@@ -11007,12 +11002,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:25:25.774Z",
+					"createdAt": "2026-12-09T10:57:37.163Z",
 					"digest": "sha256:3e5014160a8e1593f6692d61aa17ef61f1e5d43b266f7b5de675ef0ddccf5170",
 					"fallback": null,
 					"distance": 0,
@@ -13750,12 +13745,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:24:58.237Z",
+					"createdAt": "2026-12-09T10:57:48.399Z",
 					"digest": "sha256:cd73751a2fd6fbef67d43601de603c2f531ca6fd4d2ac1bd95518e152d726fe5",
 					"fallback": null,
 					"distance": 0,
@@ -16499,21 +16494,21 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "f09a3d20abe3b827e3c67314f56dc8d7a9e0dd8e",
+					"sha": "35d380d56eed3452135e44c8c7e0225ac317ca03",
 					"ref": "develop",
-					"runId": 48259727770,
+					"runId": 48285327057,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-09T08:24:53.855Z",
-					"digest": "sha256:ad5721d4abf50694ebf72f63e4fad9907fa6a9792275701779db467cf533af88",
+					"createdAt": "2026-12-09T10:57:23.082Z",
+					"digest": "sha256:436d0bcdf0629943597c8b234a09db0f5a65ff9eaebc1ce8b7ac3ae4f60ff171",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 451,
-				"changed": 1,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
@@ -16846,14 +16841,9 @@
 				},
 				{
 					"name": "combobox-open-listbox-open-listbox-true",
-					"route": "combobox/open-listbox?open-listbox=true",
-					"status": "changed",
-					"hash": "sha256:957c27f7b899bd1aecc118ff49ebd139782aef9c5380235ba58d0ba9a9472bd4",
-					"diffPixels": 407,
-					"diffRatio": 0.001272,
-					"expected": "unstyled/combobox-open-listbox-open-listbox-true.expected.png",
-					"actual": "unstyled/combobox-open-listbox-open-listbox-true.actual.png",
-					"diff": "unstyled/combobox-open-listbox-open-listbox-true.diff.png"
+					"route": "combobox-open-listbox-open-listbox-true",
+					"status": "unchanged",
+					"hash": "sha256:957c27f7b899bd1aecc118ff49ebd139782aef9c5380235ba58d0ba9a9472bd4"
 				},
 				{
 					"name": "details-basic--basic",
