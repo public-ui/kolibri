@@ -10,6 +10,7 @@ import { FormFieldFC } from '../../internal/functional-components/form-field/com
 import { getFileNames } from '../../internal/functional-components/form-field/file-value';
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputFileApi } from '../../internal/functional-components/input-file/api';
 import { inputFilePropsConfig } from '../../internal/functional-components/input-file/api';
@@ -40,6 +41,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
@@ -348,6 +350,15 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 	@Method()
 	public getValue(): Promise<FileList | null | undefined> {
 		return Promise.resolve(this.ctaRef.el?.files);
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

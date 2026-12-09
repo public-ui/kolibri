@@ -8,6 +8,7 @@ import { BaseFormFieldWebComponent } from '../../internal/functional-components/
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import { TextAreaFC, type TextAreaFCProps } from '../../internal/functional-components/form-field/textarea';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { TextareaApi } from '../../internal/functional-components/textarea/api';
 import { textareaPropsConfig } from '../../internal/functional-components/textarea/api';
@@ -57,6 +58,7 @@ import type {
 	TextareaResizePropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
@@ -446,6 +448,15 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	@Method()
 	public getValue(): Promise<string | undefined> {
 		return Promise.resolve(this.ctaRef.el?.value);
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**
