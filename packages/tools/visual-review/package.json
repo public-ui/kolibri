@@ -1,0 +1,31 @@
+{
+	"name": "@public-ui/visual-review",
+	"private": true,
+	"license": "EUPL-1.2",
+	"description": "Review page of the visual regression tests, deployed to GitHub Pages under visual/.",
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"format": "prettier --check src",
+		"lint": "pnpm lint:eslint && pnpm lint:tsc",
+		"lint:eslint": "eslint src",
+		"lint:tsc": "tsc -p tsconfig.json",
+		"serve": "vite"
+	},
+	"devDependencies": {
+		"@public-ui/components": "workspace:*",
+		"@public-ui/eslint-config": "workspace:*",
+		"@public-ui/react-v19": "workspace:*",
+		"@public-ui/theme-default": "workspace:*",
+		"@types/react": "19.2.18",
+		"@types/react-dom": "19.2.5",
+		"@vitejs/plugin-react-swc": "4.3.3",
+		"eslint": "9.39.5",
+		"prettier": "3.9.10",
+		"prettier-plugin-organize-imports": "4.3.0",
+		"react": "19.2.8",
+		"react-dom": "19.2.8",
+		"typescript": "5.9.3",
+		"vite": "8.3.4"
+	}
+}

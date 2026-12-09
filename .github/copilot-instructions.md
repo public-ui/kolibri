@@ -145,6 +145,7 @@ Development and migration utilities.
 
 - `kolibri-cli/` – Migration and project management CLI
 - `visual-tests/` – Visual regression testing framework
+- `visual-review/` – Review page of the visual regression tests (built from KoliBri components)
 - `benchmark-tests/` – Performance testing tools
 
 #### Sample Applications (`packages/samples/`)

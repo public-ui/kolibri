@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+
+import { KolInputRange } from '@public-ui/react-v19';
+
+import { rangeInputCallbacks } from './range-input';
 import type { Entry } from './types';
 
 export type Mode = 'side-by-side' | 'slider' | 'onion' | 'diff' | 'blink';
@@ -92,10 +96,7 @@ export function Viewer({ entry, base, mode, zoom }: Props) {
 			return (
 				<figure>
 					<figcaption>
-						<label>
-							Actual opacity {opacity}%
-							<input type="range" min={0} max={100} value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
-						</label>
+						<KolInputRange _label="Actual opacity (%)" _min={0} _max={100} _value={opacity} _on={rangeInputCallbacks(0, 100, setOpacity)} />
 					</figcaption>
 					<div className="viewer-stack">
 						<Image src={expected} alt={`${item.name} – baseline`} zoom={zoom} />
@@ -110,10 +111,7 @@ export function Viewer({ entry, base, mode, zoom }: Props) {
 			return (
 				<figure>
 					<figcaption>
-						<label>
-							Reveal actual {position}%
-							<input type="range" min={0} max={100} value={position} onChange={(event) => setPosition(Number(event.target.value))} />
-						</label>
+						<KolInputRange _label="Reveal actual (%)" _min={0} _max={100} _value={position} _on={rangeInputCallbacks(0, 100, setPosition)} />
 					</figcaption>
 					<div className="viewer-stack">
 						<Image src={expected} alt={`${item.name} – baseline`} zoom={zoom} />
