@@ -1,0 +1,19 @@
+{
+	"schema": 1,
+	"state": "success",
+	"description": "No visual changes",
+	"computedAt": "2026-12-09T05:12:32.868Z",
+	"pr": 11793,
+	"head": "8ae4b8b6988abf4c6780dd5e5ebd2c576b97d3a2",
+	"digest": "sha256:897f547a5a825c122981542d5c18284a14021e1893c59b319fdc9ef3609a8acc",
+	"counts": {
+		"changes": 0,
+		"open": 0,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {}
+}
