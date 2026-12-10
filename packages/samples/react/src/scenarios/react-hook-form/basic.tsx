@@ -1,3 +1,4 @@
+import type { ErrorListPropType } from '@public-ui/components';
 import {
 	KolComboboxController,
 	KolInputCheckboxController,
@@ -19,7 +20,6 @@ import React, { useRef, useState, type BaseSyntheticEvent, type FC } from 'react
 import type { FieldErrors, SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 
-import type { ErrorListPropType } from '@public-ui/components';
 import { SampleDescription } from '../../components/SampleDescription';
 import { COUNTRY_SUGGESTIONS } from '../../shares/country';
 
@@ -128,7 +128,7 @@ export const RHFBasic: FC = () => {
 			if (error) {
 				sortedErrorList.push({
 					selector: `#${name}`,
-					message: error?.message ?? '',
+					message: error.message ?? '',
 				});
 			}
 		});
@@ -181,6 +181,7 @@ export const RHFBasic: FC = () => {
 						control={control}
 						_label="Age"
 						rules={{ required: 'Age is required', min: { value: 18, message: 'Minimum age is 18' } }}
+						_required
 					/>
 					<KolInputRangeController name="volume" id="volume" control={control} _label="Volume (0–100)" _min={0} _max={100} />
 					<KolInputDateController name="birthday" id="birthday" control={control} _label="Birthday" rules={{ required: 'Birthday is required' }} />
