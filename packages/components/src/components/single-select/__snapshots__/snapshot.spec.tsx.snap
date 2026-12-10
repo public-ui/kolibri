@@ -23,27 +23,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input accesskey="V" aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -72,27 +84,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -121,27 +145,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--disabled">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--disabled kol-single-select__input" disabled="" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-disabled="true" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="-1">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-custom-suggestions-toggle--disabled kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -170,27 +206,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-label="Label" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-label="Label" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
         <div class="kol-form-field__tooltip">
@@ -232,27 +280,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-describedby="single-select-hint-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-hint-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -287,27 +347,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           </div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
           <div class="kol-input-container__adornment kol-input-container__adornment--end">
             <i aria-hidden="true" class="codicon codicon-arrow-right kol-icon kol-icon__icon kol-input-container__icon" role="presentation"></i>
@@ -342,27 +414,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           </div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
           <div class="kol-input-container__adornment kol-input-container__adornment--end"></div>
         </div>
@@ -393,27 +477,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__adornment kol-input-container__adornment--start"></div>
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
           <div class="kol-input-container__adornment kol-input-container__adornment--end">
             <i aria-hidden="true" class="codicon codicon-arrow-right kol-icon kol-icon__icon kol-input-container__icon" role="presentation"></i>
@@ -480,27 +576,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -529,27 +637,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--error">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-invalid="true" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--error kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -587,27 +707,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container kol-input-container--error">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-invalid="true" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--error kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -645,27 +777,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -694,27 +838,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -746,27 +902,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-keyshortcuts="S" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-keyshortcuts="S" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -795,27 +963,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-input--touched kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -844,27 +1024,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -893,27 +1085,39 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -947,27 +1151,39 @@ exports[`kol-single-select should render with _label=[{"text":"partly english","
         <div class="kol-input-container">
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
-              <input aria-autocomplete="both" aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-labelledby="single-select-label-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-input kol-single-select__input" id="single-select-nonce" name="field" placeholder="Hier steht ein Platzhaltertext" role="combobox" type="text" value="">
+              <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span class="kol-single-select__placeholder">
+                  Hier steht ein Platzhaltertext
+                </span>
+              </div>
               <i aria-hidden="true" class="kol-custom-suggestions-toggle kol-icon kol-icon__icon kolicon-chevron-down" role="presentation"></i>
             </div>
-            <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" hidden="" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
-              <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
-                <span>
-                  Frau
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
-                <span>
-                  Herr
-                </span>
-              </li>
-              <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
-                <span>
-                  Divers
-                </span>
-              </li>
-            </ul>
-            <span class="visually-hidden" role="status"></span>
+            <div class="kol-single-select__picker" hidden="">
+              <div class="kol-single-select__search">
+                <label class="kol-single-select__search-label" for="single-select-search-nonce">
+                  kol-filter
+                </label>
+                <input aria-controls="single-select-listbox-nonce" autocapitalize="off" autocomplete="off" autocorrect="off" class="kol-single-select__search-input" id="single-select-search-nonce" type="text" value="">
+              </div>
+              <ul aria-labelledby="single-select-label-nonce" class="kol-custom-suggestions-options-group" id="single-select-listbox-nonce" role="listbox" style="--visible-options: 5;">
+                <li aria-disabled="true" class="kol-custom-suggestions-option kol-custom-suggestions-option--disabled" data-index="0" id="single-select-option-0-nonce" role="option" tabindex="-1">
+                  <span>
+                    Frau
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="1" id="single-select-option-1-nonce" role="option" tabindex="-1">
+                  <span>
+                    Herr
+                  </span>
+                </li>
+                <li class="kol-custom-suggestions-option" data-index="2" id="single-select-option-2-nonce" role="option" tabindex="-1">
+                  <span>
+                    Divers
+                  </span>
+                </li>
+              </ul>
+              <span class="visually-hidden" role="status"></span>
+            </div>
           </div>
         </div>
       </div>

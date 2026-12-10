@@ -94,6 +94,9 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 	@State()
 	public blockSuggestionMouseOver = false;
 
+	@State()
+	public focusedIndex = -1;
+
 	/**
 	 * The suggestions matching the input, derived from the parsed `suggestions` render prop — never
 	 * from the raw prop, which can be a JSON string when set as an attribute.

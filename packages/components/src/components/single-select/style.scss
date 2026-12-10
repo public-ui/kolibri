@@ -33,6 +33,26 @@
 			@include kol-button-styles('kol-button');
 		}
 
+		&__input {
+			display: flex;
+			min-width: var(--a11y-min-size);
+			// The trigger is a plain div, so its size does not come from an input element: the minimum
+			// interactive size keeps it visible and clickable even without a theme.
+			min-height: var(--a11y-min-size);
+			align-items: center;
+		}
+
+		&__value,
+		&__placeholder {
+			min-width: 0;
+			overflow: hidden;
+
+			white-space: nowrap;
+			// The selected text cuts off like a native select; the full label stays in the DOM for
+			// assistive technology.
+			text-overflow: clip;
+		}
+
 		&__no-results-message {
 			display: flex;
 			min-height: to-rem(50);
@@ -47,6 +67,41 @@
 
 		&--open .kol-custom-suggestions-toggle {
 			transform: rotate(180deg);
+		}
+
+		&__picker {
+			background-color: white;
+			display: block;
+			position: absolute;
+			// The open picker lies above the content following the field.
+			z-index: 2;
+			width: 100%;
+		}
+
+		&__picker .kol-custom-suggestions-options-group {
+			background-color: transparent;
+			position: static !important;
+			max-height: none !important;
+		}
+
+		&__search {
+			display: flex;
+			align-items: center;
+		}
+
+		&__search-input {
+			color: inherit;
+			background-color: transparent;
+			min-width: 0;
+			flex: 1 1 auto;
+
+			font-family: inherit;
+			font-size: inherit;
+			border: none;
+		}
+
+		&__search-clear {
+			flex: 0 0 auto;
 		}
 	}
 

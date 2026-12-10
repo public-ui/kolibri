@@ -5,6 +5,7 @@
 @use '../mixins/custom-suggestions-option' as *;
 @use '../mixins/custom-suggestions-options-group' as *;
 @use '../mixins/custom-suggestions-toggle' as *;
+@use '../mixins/focus-outline' as *;
 @use '../mixins/input-text.scss' as *;
 
 $option-height: to-rem(40);
@@ -25,6 +26,82 @@ $visible-options: 5;
 		}
 
 		&__delete {
+			margin-top: -2px;
+			margin-bottom: -2px;
+		}
+
+		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
+		// field at the height of every other input.
+		&__input {
+			height: to-rem(40);
+			min-height: 0;
+		}
+
+		// The picker merges the search row and the option list into one box hanging off the trigger.
+		&__picker {
+			background-color: var(--color-overlay);
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
+			border: var(--border-width) solid var(--color-subtle);
+		}
+
+		&__picker .kol-custom-suggestions-options-group {
+			// Every layer of the picker rounds the lower corners the same way, so no square background
+			// peeks out behind the rounded border.
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
+			border: none;
+		}
+
+		// The picker does not clip with an overflow, so the last option rounds its own lower corners
+		// into the rounded picker box.
+		&__picker .kol-custom-suggestions-option:last-child {
+			border-radius: 0 0 var(--border-radius) var(--border-radius);
+		}
+
+		// While the picker is open the focus lives in the filter field; the field box keeps its
+		// outline around the whole field.
+		.kol-input-container:has(.kol-single-select__search-input:focus) {
+			@include focus-outline;
+		}
+
+		&__search {
+			position: relative;
+			// The search row lies above the option list that follows in the DOM, so the focus ring of
+			// the clear button is not painted over by it.
+			z-index: 1;
+			// The same height as the trigger input; the clear button may exceed it with its focus ring.
+			height: to-rem(40);
+			padding: 0 to-rem(12);
+			border-bottom: var(--border-width) solid var(--color-subtle);
+
+			// The search field keeps the keyboard focus while the picker is open; the bottom border
+			// turning into the primary color is its focus indicator.
+			&:focus-within {
+				border-bottom-color: var(--color-primary-variant);
+			}
+		}
+
+		&__search-label {
+			color: var(--color-subtle);
+			margin-right: to-rem(8);
+		}
+
+		&__search-input {
+			padding: to-rem(8) 0;
+
+			&:focus {
+				outline: none;
+			}
+
+			&::placeholder {
+				color: var(--color-subtle);
+			}
+		}
+
+		&__placeholder {
+			color: var(--color-subtle);
+		}
+
+		&__search-clear {
 			margin-top: -2px;
 			margin-bottom: -2px;
 		}
