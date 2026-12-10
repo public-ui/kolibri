@@ -122,12 +122,18 @@ export const RHFBasic: FC = () => {
 
 		console.warn('Validation errors:', errors);
 
-		setErrorList(
-			Object.entries(errors).map(([key, value]) => ({
-				message: value.message ?? '',
-				selector: `#${key}`,
-			})),
-		);
+		const sortedErrorList: ErrorListPropType[] = [];
+		allFields.forEach((name) => {
+			const error = errors[name];
+			if (error) {
+				sortedErrorList.push({
+					selector: `#${name}`,
+					message: error?.message ?? '',
+				});
+			}
+		});
+		setErrorList(sortedErrorList);
+
 		void formRef.current?.focusErrorList();
 	};
 
