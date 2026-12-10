@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11655,
-	"head": "50e95098c7f742d22cd550115e768679f9bce18f",
+	"head": "29276b8efe4d1325b18122c6c68313372e6fcaf8",
 	"repository": "public-ui/kolibri",
-	"runId": 48234378722,
-	"generatedAt": "2026-12-09T05:32:29.753Z",
-	"digest": "sha256:73372f1bbad1d0c7b48abed159ee59aa81c8bbd6f341949b5aeb6debb042a8eb",
+	"runId": 48528461138,
+	"generatedAt": "2026-12-10T11:06:15.576Z",
+	"digest": "sha256:9b1beac25e5189db1440630b79b48f1a8c6da4ac21c57fe44e46a9330f9f2b3a",
 	"baseline": {
-		"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+		"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:21:10.076Z",
+					"createdAt": "2026-12-10T08:24:57.703Z",
 					"digest": "sha256:6a8c8c9c5c6265d3c348ae5dc9f2b8a4b29a1e4a5d0eadf2b8c1d154f80a90f2",
 					"fallback": null,
 					"distance": 0,
@@ -2828,12 +2828,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:19:50.345Z",
+					"createdAt": "2026-12-10T08:25:06.963Z",
 					"digest": "sha256:a810d089f8e55b8556bc0b2fe228bdb1ad278361fc70fcb32c6e1a610e936874",
 					"fallback": null,
 					"distance": 0,
@@ -5611,12 +5611,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:21:10.076Z",
+					"createdAt": "2026-12-10T08:24:57.703Z",
 					"digest": "sha256:6a8c8c9c5c6265d3c348ae5dc9f2b8a4b29a1e4a5d0eadf2b8c1d154f80a90f2",
 					"fallback": null,
 					"distance": 0,
@@ -8409,12 +8409,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:19:52.807Z",
+					"createdAt": "2026-12-10T08:24:48.659Z",
 					"digest": "sha256:43f7cd8ab6dde746432b0856575ce91308fad9fbb4bd024390f9c9926030ec6f",
 					"fallback": null,
 					"distance": 0,
@@ -11342,13 +11342,13 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:19:17.120Z",
-					"digest": "sha256:b4942fbc67b5c27f2018116f64b5ab84343487f3c4cacbcfb530196f05eeed0d",
+					"createdAt": "2026-12-10T08:23:56.199Z",
+					"digest": "sha256:3e5014160a8e1593f6692d61aa17ef61f1e5d43b266f7b5de675ef0ddccf5170",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -11361,7 +11361,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:7e319913567b0dbdfe1175a3459b024466140bb787adf494eecb0913d4da6954",
+			"digest": "sha256:9540b2dab8c3d7dfbe5b983ca2b7e657204dad996809d0d600b97d15355e0932",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11691,7 +11691,7 @@
 					"name": "combobox-open-listbox-open-listbox-true",
 					"route": "combobox-open-listbox-open-listbox-true",
 					"status": "unchanged",
-					"hash": "sha256:91b7d2ade377f843fbb59d4f82880328d20fdb44fe44b7303a1a7973ee925f4b"
+					"hash": "sha256:9c5756db7bb5e5fdc4fe81218c1bae9afb6e6d54e614a9ed8de86dcc2203ad91"
 				},
 				{
 					"name": "details-basic--basic",
@@ -14125,12 +14125,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:19:56.617Z",
+					"createdAt": "2026-12-10T08:24:59.761Z",
 					"digest": "sha256:cd73751a2fd6fbef67d43601de603c2f531ca6fd4d2ac1bd95518e152d726fe5",
 					"fallback": null,
 					"distance": 0,
@@ -17054,12 +17054,12 @@
 			"baseline": {
 				"files": 452,
 				"meta": {
-					"sha": "9a802a2700313a26cef148236a414e57ed04a348",
+					"sha": "f69dbb26a5f259e895059b2fa6e9fb76e4f991a0",
 					"ref": "develop",
-					"runId": 48057362651,
+					"runId": 48503334211,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-08T12:21:27.581Z",
+					"createdAt": "2026-12-10T08:23:48.589Z",
 					"digest": "sha256:436d0bcdf0629943597c8b234a09db0f5a65ff9eaebc1ce8b7ac3ae4f60ff171",
 					"fallback": null,
 					"distance": 0,
