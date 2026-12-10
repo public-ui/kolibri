@@ -100,7 +100,8 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
  *   follows only when the focus leaves the field later (WCAG 3.2.1 On Focus).
  * - **Choose**: The arrow keys, Home, End, PageUp and PageDown move the active option and skip
  *   disabled options; Enter accepts the active option, closes the picker and puts the focus on the
- *   trigger, like Escape does. Clicking an option accepts it the same way.
+ *   trigger, like Escape does. Clicking an option accepts it the same way. ArrowLeft and ArrowRight
+ *   return the visual focus from the active option to the filter field, typing does the same.
  * - **Remove**: The clear button of the trigger removes the selection: it reports `input` with
  *   `null` right away, opens the picker with the focus in the filter field, and reports the
  *   matching `change` when the focus leaves the field. The delete key does the same: on the
@@ -148,6 +149,9 @@ export class KolSingleSelect
 
 	@State()
 	public blockSuggestionMouseOver = false;
+
+	@State()
+	public focusedIndex = -1;
 
 	/** The options matching the text of the search field. */
 	@State()
@@ -621,9 +625,9 @@ export class KolSingleSelect
 	}
 
 	/**
-	 * The highlight follows the keyboard navigation while the focus stays in the search field: the
-	 * active option carries the modifier class, the search field points at it through
-	 * `aria-activedescendant` and it is scrolled into view.
+	 * The highlight follows the keyboard navigation while the focus stays in the search field and the
+	 * active option is scrolled into view. The render sets the modifier class and
+	 * `aria-activedescendant` from `focusedIndex`, so every reset to `-1` removes both again.
 	 */
 	protected focusOption(index: number): void {
 		const count = this.getOptionCount();
@@ -631,12 +635,8 @@ export class KolSingleSelect
 			return;
 		}
 		this.blockSuggestionMouseOver = true;
-		this.optionRefs[this.focusedIndex]?.classList.remove('kol-custom-suggestions-option--active');
 		this.focusedIndex = index;
-		const activeOption = this.optionRefs[index];
-		activeOption?.classList.add('kol-custom-suggestions-option--active');
-		activeOption?.scrollIntoView({ block: 'nearest' });
-		this.searchInput?.setAttribute('aria-activedescendant', this.getOptionId(index));
+		this.optionRefs[index]?.scrollIntoView({ block: 'nearest' });
 	}
 
 	/** Commits the active option. */
@@ -718,6 +718,11 @@ export class KolSingleSelect
 			case 'ArrowUp':
 				event.preventDefault();
 				this.moveFocus(-1);
+				break;
+			case 'ArrowLeft':
+			case 'ArrowRight':
+				// The visual focus returns to the search field; the default moves the text cursor.
+				this.focusedIndex = -1;
 				break;
 			case 'Home':
 				event.preventDefault();

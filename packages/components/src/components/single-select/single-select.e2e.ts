@@ -458,6 +458,23 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await isOpen(page)).toBe(true);
 		});
 
+		test('returns the active option to the filter field with ArrowLeft and when reopening the picker', async ({ page }) => {
+			const steps: [string, string | null][] = [
+				['ArrowDown', 'input'],
+				['ArrowDown', 'Alpha'],
+				['ArrowLeft', 'input'],
+				['ArrowDown', 'Alpha'],
+				['Escape', 'input'],
+				['ArrowDown', 'input'],
+			];
+			for (const [key, active] of steps) {
+				await page.keyboard.press(key);
+				await page.waitForChanges();
+				expect([key, await getActiveOptionText(page)]).toEqual([key, active]);
+			}
+			expect(await getFocused(page)).toBe('input');
+		});
+
 		test('filters to the options containing a typed character', async ({ page }) => {
 			await page.keyboard.press('ArrowDown');
 			await page.locator('.kol-single-select__search-input').press('e');

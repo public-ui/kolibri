@@ -27,8 +27,8 @@ export abstract class BaseListboxWebComponent<
 	/** Declared with `@State()` by the concrete class. */
 	public abstract id: string;
 
-	/** Index of the focused option, `-1` for none. */
-	protected focusedIndex = -1;
+	/** Index of the focused option, `-1` for none; declared with `@State()` by the concrete class, so the render owns `aria-activedescendant`. */
+	public abstract focusedIndex: number;
 	/** Whether the clear button has the focus, so Enter and Space clear the value. */
 	protected clearButtonFocused = false;
 	protected optionRefs: HTMLLIElement[] = [];
