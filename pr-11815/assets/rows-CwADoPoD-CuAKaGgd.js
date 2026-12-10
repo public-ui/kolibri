@@ -1,1 +1,0 @@
-import{P as e,f as t}from"./base-web-component-IWOiliB1-C1MD2P2n.js";var n=t(`rows`,void 0,e,e=>e>=1);export{n as t};
