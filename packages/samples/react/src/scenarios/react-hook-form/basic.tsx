@@ -113,6 +113,7 @@ export const RHFBasic: FC = () => {
 
 	const onSubmit: SubmitHandler<FormData> = (data) => {
 		alert(JSON.stringify(data, null, 2));
+		setErrorList([]);
 	};
 
 	const onError = (errors: FieldErrors<FormData>) => {
