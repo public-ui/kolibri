@@ -3,6 +3,7 @@ import type { E2EPage } from '@stencil/playwright';
 import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
@@ -168,6 +169,27 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	testInputMessage<HTMLKolInputNumberElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputNumberElement>(COMPONENT_NAME);
+
+	test.describe('getValidity', () => {
+		test('flags an empty required field as valueMissing', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Number input" _required></${COMPONENT_NAME}>`);
+			await page.waitForChanges();
+
+			const validity = await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputNumberElement) => element.getValidity());
+			expect(validity?.valueMissing).toBe(true);
+			expect(validity?.valid).toBe(false);
+		});
+
+		test('flags a value beyond the maximum as rangeOverflow', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Number input" _max="5" _value="10"></${COMPONENT_NAME}>`);
+			await page.waitForChanges();
+
+			const validity = await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputNumberElement) => element.getValidity());
+			expect(validity?.rangeOverflow).toBe(true);
+			expect(validity?.valid).toBe(false);
+		});
+	});
 
 	test.describe('type handling', () => {
 		// HTML attribute test cases - values preserve their type as passed

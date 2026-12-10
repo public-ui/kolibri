@@ -434,24 +434,12 @@ import { bootstrap } from '@public-ui/components';
 await bootstrap(DEFAULT, []);
 ```
 
-### Toaster
-
-The toaster creates its container element itself instead of rendering it through a React component.
-Define that element once before the first toast:
-
-```ts
-import { defineCustomElement as defineKolToastContainer } from '@public-ui/components/custom-elements/kol-toast-container.js';
-
-defineKolToastContainer();
-```
-
 ### Tag name transformation
 
 The registration is the one described in the chapter above: `setTagNameTransformer` from the
 adapter or `transformTagName` with `bootstrap` — one registration covers the React components and
-the tags the root entry creates (the toast container of the `ToasterService`), because the adapter
-bridge and `bootstrap` share it. Register it before the first render and before
-`defineKolToastContainer`.
+the tags the root entry creates, because the adapter
+bridge and `bootstrap` share it. Register it before the first render.
 
 ```ts
 import { bootstrap } from '@public-ui/components';
@@ -577,3 +565,7 @@ value of the color instead:
 
 The `@public-ui/kolibri-cli` migration tool does not convert these values, because they are usually
 runtime data such as bound objects or JSON attributes.
+
+## Toaster is removed
+
+The Toaster Component and the ToasterService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).
