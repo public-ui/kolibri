@@ -1,16 +1,16 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "12 changed, 2 added – 12 of 14 approved, review pending",
-	"computedAt": "2026-12-10T12:19:15.154Z",
+	"state": "failure",
+	"description": "2 of 14 visual changes rejected",
+	"computedAt": "2026-12-10T12:21:33.198Z",
 	"pr": 11815,
 	"head": "3afab5b8cdbe59d10d31397d4903f321e065d18c",
 	"digest": "sha256:f1da6a7ac26384fa0507c04c4cbcb82a07564077fff25aeb9d77d6ba61d4e7c2",
 	"counts": {
 		"changes": 14,
-		"open": 2,
+		"open": 0,
 		"approved": 12,
-		"rejected": 0,
+		"rejected": 2,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -19,12 +19,14 @@
 	],
 	"items": {
 		"test-tag-name-transformer/handout-basic": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/handout-basic": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/input-checkbox-basic-noColumns--left-checked": {
 			"state": "approved",
