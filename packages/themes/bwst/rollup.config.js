@@ -27,6 +27,7 @@ export default {
 			inject: false,
 			use: {
 				sass: {
+					outputStyle: 'compressed',
 					silenceDeprecations: ['legacy-js-api'], // may be removed when the following issue has been resolved: https://github.com/egoist/rollup-plugin-postcss/issues/463
 				},
 			},

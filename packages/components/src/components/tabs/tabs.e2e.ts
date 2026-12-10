@@ -358,4 +358,79 @@ test.describe('kol-tabs', () => {
 			await expect(kolTabs.getByRole('tab', { name: 'Second tab' })).toBeFocused();
 		});
 	});
+
+	test.describe('Disabled tabs', () => {
+		const TABS_WITH_DISABLED_FIRST = [{ _disabled: true, _label: 'Alpha' }, { _label: 'Beta' }, { _label: 'Gamma' }];
+		const TABS_WITH_DISABLED_LAST = [{ _label: 'Alpha' }, { _label: 'Beta' }, { _disabled: true, _label: 'Gamma' }];
+
+		test('ArrowLeft rotates to the last active tab when the previous tabs are disabled', async ({ page }) => {
+			await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS_WITH_DISABLED_FIRST)}' _label="Tabs" _selected="1"></kol-tabs>`);
+			const kolTabs = page.locator('kol-tabs');
+			await kolTabs.evaluate((element: HTMLKolTabsElement) => {
+				const calls: number[] = [];
+				(window as unknown as { selectCalls: number[] }).selectCalls = calls;
+				element._on = {
+					onSelect: (_event: Event, tabIndex: number) => {
+						calls.push(tabIndex);
+					},
+				};
+			});
+			await page.waitForChanges();
+
+			await kolTabs.getByRole('tab', { name: 'Beta' }).focus();
+			await page.keyboard.press('ArrowLeft');
+
+			const lastTab = kolTabs.getByRole('tab', { name: 'Gamma' });
+			await expect(lastTab).toBeFocused();
+			await expect(lastTab).toHaveAttribute('aria-selected', 'true');
+			await expect(kolTabs.getByRole('tab', { name: 'Beta' })).toHaveAttribute('aria-selected', 'false');
+			await page.waitForChanges();
+			expect(await page.evaluate(() => (window as unknown as { selectCalls: number[] }).selectCalls)).toEqual([2]);
+		});
+
+		test('ArrowRight rotates to the first active tab when the following tabs are disabled', async ({ page }) => {
+			await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS_WITH_DISABLED_LAST)}' _label="Tabs" _selected="1"></kol-tabs>`);
+			const kolTabs = page.locator('kol-tabs');
+			await page.waitForChanges();
+
+			await kolTabs.getByRole('tab', { name: 'Beta' }).focus();
+			await page.keyboard.press('ArrowRight');
+
+			const firstTab = kolTabs.getByRole('tab', { name: 'Alpha' });
+			await expect(firstTab).toBeFocused();
+			await expect(firstTab).toHaveAttribute('aria-selected', 'true');
+			await expect(kolTabs.getByRole('tab', { name: 'Beta' })).toHaveAttribute('aria-selected', 'false');
+		});
+
+		test.describe('Clamping of _selected', () => {
+			test('selects the last tab when _selected lies beyond the list', async ({ page }) => {
+				await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS)}' _label="Tabs" _selected="5"></kol-tabs>`);
+				const kolTabs = page.locator('kol-tabs');
+				await expect(kolTabs.getByRole('tab', { name: 'First tab' })).toHaveAttribute('aria-selected', 'false');
+				await expect(kolTabs.getByRole('tab', { name: 'Second Tab' })).toHaveAttribute('aria-selected', 'true');
+			});
+
+			test('selects the first tab when _selected is below zero', async ({ page }) => {
+				await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS)}' _label="Tabs" _selected="-1"></kol-tabs>`);
+				const kolTabs = page.locator('kol-tabs');
+				await expect(kolTabs.getByRole('tab', { name: 'First tab' })).toHaveAttribute('aria-selected', 'true');
+				await expect(kolTabs.getByRole('tab', { name: 'Second Tab' })).toHaveAttribute('aria-selected', 'false');
+			});
+
+			test('clamps the selection into the shortened list when _tabs shrinks', async ({ page }) => {
+				await page.setContent(
+					`<kol-tabs _tabs='${JSON.stringify([{ _label: 'First tab' }, { _label: 'Second Tab' }, { _label: 'Third tab' }, { _label: 'Fourth tab' }])}' _label="Tabs" _selected="3"></kol-tabs>`,
+				);
+				const kolTabs = page.locator('kol-tabs');
+				await expect(kolTabs.getByRole('tab', { name: 'Fourth tab' })).toHaveAttribute('aria-selected', 'true');
+
+				await kolTabs.evaluate((el: HTMLKolTabsElement) => {
+					el._tabs = JSON.stringify([{ _label: 'First tab' }, { _label: 'Second Tab' }]);
+				});
+
+				await expect(kolTabs.getByRole('tab', { name: 'Second Tab' })).toHaveAttribute('aria-selected', 'true');
+				await expect(kolTabs.getByRole('tab', { name: 'First tab' })).toHaveAttribute('aria-selected', 'false');
+			});
+		});
+	});
 });

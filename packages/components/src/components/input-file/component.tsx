@@ -481,8 +481,14 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 		}
 		this.isDragover = false;
 		if (event.dataTransfer?.files.length) {
-			const files = event.dataTransfer.files;
+			let files = event.dataTransfer.files;
+			if (!this._multiple && files.length > 1) {
+				const newDataTransfer = new DataTransfer();
+				newDataTransfer.items.add(files[0]);
+				files = newDataTransfer.files;
+			}
 			this.ctaRef.el.files = files;
+
 			this.filename = getFileNames(files) ?? this.translateFilenameText;
 			this.formAssociation.setFormAssociatedValue(files);
 			this.handleChange(event, files);
