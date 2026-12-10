@@ -70,6 +70,11 @@ describe('infoPopoverProp', () => {
 	it('ignores an empty label, because the embedded popover button renders no expert slot', () => {
 		expect(applied(infoPopoverProp, { _label: '', _content: 'Info' })).toEqual([]);
 	});
+
+	it('accepts a label with language segments', () => {
+		const value = { _label: [{ text: 'Info', lang: 'en' }], _content: 'Info' };
+		expect(applied(infoPopoverProp, value)).toEqual([value]);
+	});
 });
 
 describe('msgProp', () => {

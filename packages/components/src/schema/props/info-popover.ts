@@ -1,6 +1,6 @@
 import type { PopoverButtonProps } from '../components';
 import type { IconsPropType } from './icons';
-import type { LabelPropType } from './label';
+import type { LabelLangSegmentsPropType } from './label';
 
 /* types */
 /**
@@ -10,5 +10,5 @@ export type FormFieldLabelInfoPopoverProps = Omit<PopoverButtonProps, '_hideLabe
 	_content: string;
 	_icons: IconsPropType;
 	/** The embedded popover button renders no expert slot, so an empty label is not accepted. */
-	_label: LabelPropType;
+	_label: LabelLangSegmentsPropType;
 };
