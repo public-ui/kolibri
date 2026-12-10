@@ -14,7 +14,7 @@ const fireInput = (instance: KolSingleSelect, value: string): void => {
 };
 
 describe('kol-single-select value semantics (#11654)', () => {
-	it('commits an option right away when the typed text names it by its exact label', async () => {
+	it('does not select an option when the typed text names it by its exact label', async () => {
 		const onInput = jest.fn();
 		const onChange = jest.fn();
 		const page = await newSpecPage({
@@ -26,8 +26,8 @@ describe('kol-single-select value semantics (#11654)', () => {
 		fireInput(instance, 'alpha');
 		await page.waitForChanges();
 
-		expect(instance._value).toBe('a');
-		expect(onInput.mock.calls[0][1]).toBe('a');
+		expect(instance._value).toBeNull();
+		expect(onInput).not.toHaveBeenCalled();
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
@@ -57,7 +57,7 @@ describe('kol-single-select value semantics (#11654)', () => {
 		});
 		const instance = page.rootInstance as KolSingleSelect;
 
-		fireInput(instance, 'alpha');
+		instance['selectOption'](options[0]);
 		await page.waitForChanges();
 		instance['reportPendingChange']();
 

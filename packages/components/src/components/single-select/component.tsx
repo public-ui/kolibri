@@ -95,9 +95,8 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
  *   non-matching options from the DOM instead of hiding them behind the `:filtered` pseudo-class
  *   of the Customizable Select draft: that keeps the DOM small for large option sets and makes
  *   assistive technology read exactly the visible result set. Deliberate deviation, not an
- *   oversight. The text is never a value; typing a complete option label selects that option
- *   right away: it reports `input` with the option value at once, and the matching `change`
- *   follows only when the focus leaves the field later (WCAG 3.2.1 On Focus).
+ *   oversight. The text is never a value and never selects an option, not even a complete option
+ *   label: a selection is a deliberate action, Enter on the active option or a click.
  * - **Choose**: The arrow keys, Home, End, PageUp and PageDown move the active option and skip
  *   disabled options; Enter accepts the active option, closes the picker and puts the focus on the
  *   trigger, like Escape does. Clicking an option accepts it the same way. ArrowLeft and ArrowRight
@@ -889,16 +888,12 @@ export class KolSingleSelect
 		this.formAssociation.setFormAssociatedValue(this._value);
 	};
 
-	/** The search field of the open picker: typing filters, exact labels commit, keys navigate. */
+	/** The search field of the open picker: typing filters, keys navigate. */
 	private readonly handleSearchInput = (event: Event): void => {
 		const value = (event.target as HTMLInputElement).value;
 		this.filterQuery = value;
 		this.setFilteredOptionsByQuery(value);
 		this.focusedIndex = -1;
-		const typedOption = this.getRenderProp('options')?.find((option) => (option.label as string)?.toLowerCase() === value?.toLowerCase());
-		if (typedOption && typedOption.value !== this._value) {
-			this.selectOption(typedOption);
-		}
 	};
 
 	private readonly handleSearchClearButtonClick = (): void => {

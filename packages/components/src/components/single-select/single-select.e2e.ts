@@ -534,16 +534,14 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await readEvents(page)).toEqual([]);
 		});
 
-		test('selects the option whose label matches the typed text when the focus leaves', async ({ page }) => {
+		test('does not select the option whose label matches the typed text', async ({ page }) => {
 			await page.locator('.kol-single-select__input').click();
 			await page.locator('.kol-single-select__search-input').fill('gamma');
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([
-				['input', 'g'],
-				['change', 'g'],
-			]);
-			expect(await page.locator('.kol-single-select__input').textContent()).toBe('Gamma');
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
+			expect(await readEvents(page)).toEqual([]);
+			expect(await page.locator('.kol-single-select__input').textContent()).toBe('');
 		});
 
 		test('shows the selected label again when the focus leaves without a matching label', async ({ page }) => {
