@@ -1,1 +1,0 @@
-import{D as e,V as t,f as n}from"./base-web-component-DjER0YVF-ShqZQmds.js";function r(r){return n(`links`,[],t=>e(t),e=>e.every(e=>typeof e==`object`&&!!e&&(typeof e._href==`string`||typeof e._label==`string`)),{hints:(e,n)=>t(r,n.length)})}export{r as t};
