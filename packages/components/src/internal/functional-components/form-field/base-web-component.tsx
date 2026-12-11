@@ -150,10 +150,11 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		if (!infoPopover) {
 			return undefined;
 		}
-		const { _content, ...popoverButton } = infoPopover;
+		const { _allowMarkdown, _content, ...popoverButton } = infoPopover;
 		return {
 			popoverButton: this.infoPopover.getFcProps({ _variant: 'ghost', _popoverAlign: 'right', ...popoverButton, _hideLabel: true, _inline: true }),
 			content: _content,
+			allowMarkdown: _allowMarkdown,
 		};
 	}
 
