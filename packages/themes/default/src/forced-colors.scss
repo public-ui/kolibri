@@ -4,9 +4,14 @@
  */
 @layer kol-theme-forced-colors {
 	@media (forced-colors: active) {
-		.kol-input-container:has(.kol-select[multiple][size='1']) .kol-select,
-		.kol-input-container:not(:has(.kol-select[multiple])) .kol-select {
+		.kol-input-container .kol-select {
 			border-color: Canvas;
+			// double has a 24px inner transparent space in which the icons fit exactly. this is a hack but its just for design, as the icons are only decorativ
+			border-style: double;
+		}
+
+		kbd {
+			border: 1px solid CanvasText;
 		}
 	}
 }
