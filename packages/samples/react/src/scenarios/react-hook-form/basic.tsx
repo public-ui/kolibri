@@ -1,3 +1,4 @@
+import { KolButton, KolForm } from '@public-ui/react';
 import {
 	KolComboboxController,
 	KolInputCheckboxController,
@@ -14,7 +15,6 @@ import {
 	KolSingleSelectController,
 	KolTextareaController,
 } from '@public-ui/react-hook-form-adapter';
-import { KolButton, KolForm } from '@public-ui/react-v19';
 import React, { type BaseSyntheticEvent, type FC } from 'react';
 import type { FieldErrors, SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';

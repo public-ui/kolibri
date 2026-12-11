@@ -31,7 +31,7 @@ import {
 	KolTabs,
 	KolTextarea,
 	KolVersion,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import type { ComponentProps, FC } from 'react';
 import React from 'react';
 

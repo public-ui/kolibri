@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { KolInputRange } from '@public-ui/react-v19';
+import { KolInputRange } from '@public-ui/react';
 
 import { rangeInputCallbacks } from './range-input';
 import type { Entry } from './types';

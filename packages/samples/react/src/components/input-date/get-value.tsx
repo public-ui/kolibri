@@ -1,4 +1,4 @@
-import { KolInputDate } from '@public-ui/react-v19';
+import { KolInputDate } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { InputEventValueDemo } from '../InputEventValueDemo';

@@ -19,6 +19,7 @@ const reportTargets = [
 	{ name: 'adapter-hydrate', packageJsonPath: 'packages/adapters/hydrate/package.json' },
 	{ name: 'adapter-preact', packageJsonPath: 'packages/adapters/preact/package.json' },
 	{ name: 'adapter-react', packageJsonPath: 'packages/adapters/react/package.json' },
+	{ name: 'adapter-react-legacy', packageJsonPath: 'packages/adapters/react-legacy/package.json' },
 	{ name: 'adapter-react-standalone', packageJsonPath: 'packages/adapters/react-standalone/package.json' },
 	{ name: 'adapter-solid', packageJsonPath: 'packages/adapters/solid/package.json' },
 	{ name: 'adapter-svelte', packageJsonPath: 'packages/adapters/svelte/package.json' },

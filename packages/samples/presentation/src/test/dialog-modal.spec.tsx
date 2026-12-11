@@ -5,7 +5,7 @@
  * <dialog> inside the shadow root (HTMLDialogElement is provided by happy-dom).
  */
 
-import { KolDialog } from '@public-ui/react-v19';
+import { KolDialog } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, test, vi } from 'vitest';

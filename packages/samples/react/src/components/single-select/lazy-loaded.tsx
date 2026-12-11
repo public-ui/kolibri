@@ -1,5 +1,5 @@
 import type { Option, StencilUnknown } from '@public-ui/components';
-import { KolSingleSelect, KolSpin } from '@public-ui/react-v19';
+import { KolSingleSelect, KolSpin } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { COUNTRY_OPTIONS } from '../../shares/country';

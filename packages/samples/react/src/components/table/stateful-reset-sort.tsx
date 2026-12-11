@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React, { useRef } from 'react';
 
 import type { KoliBriTableDataType, KoliBriTableHeaders } from '@public-ui/components';
-import { KolButton, KolTableStateful } from '@public-ui/react-v19';
+import { KolButton, KolTableStateful } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 type Item = { name: string; score: number };

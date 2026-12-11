@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { KolBreadcrumb } from '@public-ui/react-v19';
+import { KolBreadcrumb } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 

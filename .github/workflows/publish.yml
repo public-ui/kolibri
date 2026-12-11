@@ -43,7 +43,7 @@ jobs:
         packages/adapters/angular/v20
         packages/adapters/angular/v21
         packages/adapters/react
-        packages/adapters/react-v19
+        packages/adapters/react-legacy
         packages/adapters/react-standalone
         packages/adapters/solid
         packages/adapters/svelte

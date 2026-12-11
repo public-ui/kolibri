@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { KolAlert, KolButton, KolHeading, KolLink, KolTextarea } from '@public-ui/react-v19';
+import { KolAlert, KolButton, KolHeading, KolLink, KolTextarea } from '@public-ui/react';
 
 import { formatReviewComment, summarize } from './review-comment';
 import type { Entry, ReviewDraft, ReviewState, StatusFile } from './types';

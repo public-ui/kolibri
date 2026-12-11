@@ -1,4 +1,4 @@
-import { KolInputText } from '@public-ui/react-v19';
+import { KolInputText } from '@public-ui/react';
 import * as React from 'react';
 import { useAlert } from '../../hooks/useAlert';
 import { SampleBlock } from '../SampleBlock';

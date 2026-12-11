@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useEffect, useRef } from 'react';
 
-import { KolButton, KolCombobox, KolDialog, KolInputNumber, KolPopoverButton } from '@public-ui/react-v19';
+import { KolButton, KolCombobox, KolDialog, KolInputNumber, KolPopoverButton } from '@public-ui/react';
 import { useSearchParams } from 'react-router';
 import { SampleDescription } from '../components/SampleDescription';
 

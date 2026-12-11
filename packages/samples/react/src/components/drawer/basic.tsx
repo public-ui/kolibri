@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react-v19';
+import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 import { DrawerRadioAlign } from './partials/align';

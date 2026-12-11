@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { KolInputCheckbox, KolNav } from '@public-ui/react-v19';
+import { KolInputCheckbox, KolNav } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 import { LINKS, LINKS_SUB_ACTIVE, LINKS_WITHOUT_SUBMENU } from './links';

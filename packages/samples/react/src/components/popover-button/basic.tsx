@@ -1,5 +1,5 @@
 import type { ToolbarItemsPropType } from '@public-ui/components';
-import { KolHeading, KolPopoverButton, KolToolbar } from '@public-ui/react-v19';
+import { KolHeading, KolPopoverButton, KolToolbar } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect } from 'react';
 import { useAlert } from '../../hooks/useAlert';

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { KolAccordion } from '@public-ui/react-v19';
+import { KolAccordion } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 import type { FC } from 'react';

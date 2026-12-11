@@ -2,7 +2,7 @@ import { KolInputEmailController, KolInputTextController, KolSelectController } 
 import React, { useEffect, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { KolButton, KolForm, KolHeading } from '@public-ui/react-v19';
+import { KolButton, KolForm, KolHeading } from '@public-ui/react';
 
 import type { FormFieldName, FormValues } from './AppointmentForm';
 import { createErrorList, focusErrorList, touchFields } from './formUtils';

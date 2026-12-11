@@ -27,7 +27,7 @@
 	},
 	"dependencies": {
 		"@public-ui/components": "workspace:*",
-		"@public-ui/react-v19": "workspace:*",
+		"@public-ui/react": "workspace:*",
 		"@public-ui/sample-react": "workspace:*",
 		"@public-ui/theme-bwst": "workspace:*",
 		"@public-ui/theme-default": "workspace:*",

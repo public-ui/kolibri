@@ -1,4 +1,4 @@
-import { KolTextarea } from '@public-ui/react-v19';
+import { KolTextarea } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { InputEventValueDemo } from '../InputEventValueDemo';

@@ -13,7 +13,7 @@ import {
 	KolInputText,
 	KolLink,
 	KolSpin,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 
 import { findOwnReview, getLogin, listComments, listReviews, saveReview } from './github';
 import { ItemList } from './ItemList';

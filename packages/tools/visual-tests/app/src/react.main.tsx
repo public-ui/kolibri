@@ -1,4 +1,4 @@
-import { setTagNameTransformer } from '@public-ui/react-v19';
+import { setTagNameTransformer } from '@public-ui/react';
 import React, { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter as Router } from 'react-router';

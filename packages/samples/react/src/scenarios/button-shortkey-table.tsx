@@ -1,5 +1,5 @@
 import type { KoliBriTableHeaders } from '@public-ui/components';
-import { createReactRenderElement, KolButton, KolTableStateful } from '@public-ui/react-v19';
+import { createReactRenderElement, KolButton, KolTableStateful } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 import { SampleBlock } from '../components/SampleBlock';

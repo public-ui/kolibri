@@ -43,20 +43,20 @@ export class GenericRenameTagNameTask extends AbstractTask {
 
 		// Legacy: React/Vue adapter imports with package restriction
 		this.componentImportRegExp = new RegExp(
-			`([\\w {,\\r\\n]+)${this.oldTagNameInCamelCase}([, ]\\s+[\\r\\n\\w },]+'@public-ui\\/(?:react(?:-v19)?|vue)')`,
+			`([\\w {,\\r\\n]+)${this.oldTagNameInCamelCase}([, ]\\s+[\\r\\n\\w },]+'@public-ui\\/(?:react(?:-legacy|-v19)?|vue)')`,
 			'g',
 		);
 
-		// ESM Named Imports: import { KolButton, ... } from '@public-ui/react-v19';
+		// ESM Named Imports: import { KolButton, ... } from '@public-ui/react';
 		this.componentNamedImportRegExp = new RegExp(`(import\\s*{[^}]*?)\\b${this.oldTagNameInCamelCase}\\b([^}]*}\\s*from\\s*['"\`][^'"\`]*['"\`])`, 'g');
 
-		// ESM Default Imports: import KolButton from '@public-ui/react-v19';
+		// ESM Default Imports: import KolButton from '@public-ui/react';
 		this.componentDefaultImportRegExp = new RegExp(`import\\s+${this.oldTagNameInCamelCase}\\s+(from\\s+['"\`][^'"\`]*['"\`])`, 'g');
 
-		// TypeScript Type Imports: import type { KolButton } from '@public-ui/react-v19';
+		// TypeScript Type Imports: import type { KolButton } from '@public-ui/react';
 		this.componentTypeImportRegExp = new RegExp(`(import\\s+type\\s*{[^}]*?)\\b${this.oldTagNameInCamelCase}\\b([^}]*}\\s*from\\s*['"\`][^'"\`]*['"\`])`, 'g');
 
-		// CommonJS Requires: const { KolButton } = require('@public-ui/react-v19');
+		// CommonJS Requires: const { KolButton } = require('@public-ui/react');
 		this.componentRequireRegExp = new RegExp(
 			`((?:const|var|let)\\s*{[^}]*?)\\b${this.oldTagNameInCamelCase}\\b([^}]*}\\s*=\\s*require\\(['"\`][^'"\`]*['"\`]\\))`,
 			'g',

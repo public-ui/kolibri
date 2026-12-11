@@ -49,6 +49,7 @@ jobs:
           - '@public-ui/preact'
           - '@public-ui/react'
           - '@public-ui/react-hook-form-adapter'
+          - '@public-ui/react-legacy'
           - '@public-ui/react-standalone'
           - '@public-ui/react-v19'
           - '@public-ui/sample-react'
@@ -76,14 +77,48 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: ${{ github.event.inputs.action }} tag "${{ github.event.inputs.tag }}" for ${{ matrix.package }}
+        # Not every package exists in every version (e.g. @public-ui/react-legacy, renamed packages, removed
+        # packages), and not every package carries every tag: such a package is skipped. An E404 means that the
+        # package itself is not published; every other npm error fails the job.
         run: |
-          if [ "${{ github.event.inputs.action }}" == "add" ]; then
-            npm dist-tag add ${{ matrix.package }}@${{ github.event.inputs.version }} ${{ env.prefix }}${{ github.event.inputs.tag }}
+          if [ "$ACTION" == "add" ]; then
+            # @public-ui/components is part of every release, so a version it lacks is a wrong input.
+            if [ -z "$(npm view "@public-ui/components@${VERSION}" version)" ]; then
+              echo "::error::@public-ui/components@${VERSION} is not published"
+              exit 1
+            fi
+            if ! PUBLISHED="$(npm view "${PACKAGE}@${VERSION}" version 2> npm.log)"; then
+              if ! grep -q E404 npm.log; then
+                cat npm.log
+                exit 1
+              fi
+              PUBLISHED=''
+            fi
+            if [ -z "$PUBLISHED" ]; then
+              echo "::notice::${PACKAGE}@${VERSION} is not published, skipping"
+              exit 0
+            fi
+            npm dist-tag add "${PACKAGE}@${VERSION}" "$TAG"
           else
-            npm dist-tag rm ${{ matrix.package }} ${{ env.prefix }}${{ github.event.inputs.tag }}
+            if ! TAGS="$(npm dist-tag ls "$PACKAGE" 2> npm.log)"; then
+              if ! grep -q E404 npm.log; then
+                cat npm.log
+                exit 1
+              fi
+              TAGS=''
+            fi
+            if ! grep -q "^${TAG}:" <<< "$TAGS"; then
+              echo "::notice::${PACKAGE} has no tag ${TAG}, skipping"
+              exit 0
+            fi
+            npm dist-tag rm "$PACKAGE" "$TAG"
           fi
         env:
+          ACTION: ${{ github.event.inputs.action }}
           NODE_AUTH_TOKEN: ${{ secrets.NPMJS_GRANULAR_TOKEN }}
+          PACKAGE: ${{ matrix.package }}
+          TAG: ${{ env.prefix }}${{ github.event.inputs.tag }}
+          VERSION: ${{ github.event.inputs.version }}
 
   summary:
     if: github.repository == 'public-ui/kolibri'

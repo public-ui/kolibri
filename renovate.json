@@ -83,7 +83,7 @@
 			"automerge": true
 		},
 		{
-			"description": "React toolchain: never bump across majors (react/react-v19/react-standalone/precept adapters pin their React major).",
+			"description": "React toolchain: never bump across majors (react/react-legacy/react-standalone/preact adapters pin their React major).",
 			"matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
 			"matchUpdateTypes": ["major"],
 			"enabled": false

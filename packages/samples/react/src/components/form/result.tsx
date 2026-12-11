@@ -1,4 +1,4 @@
-import { KolAlert, KolButton, KolDialog, KolForm, KolInputText } from '@public-ui/react-v19';
+import { KolAlert, KolButton, KolDialog, KolForm, KolInputText } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';

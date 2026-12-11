@@ -55,7 +55,7 @@
 		"unbuild": "3.6.1"
 	},
 	"peerDependencies": {
-		"@public-ui/react": "workspace:*",
+		"@public-ui/react-legacy": "workspace:*",
 		"preact": "10.x"
 	},
 	"sideEffects": false,

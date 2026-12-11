@@ -1,7 +1,7 @@
 // DrawerScrolled Class
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolButton, KolDrawer } from '@public-ui/react-v19';
+import { KolButton, KolDrawer } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 import { SampleDescription } from '../SampleDescription';

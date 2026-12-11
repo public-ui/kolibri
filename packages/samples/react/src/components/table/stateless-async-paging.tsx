@@ -1,5 +1,5 @@
 import type { KoliBriTableHeaders } from '@public-ui/components';
-import { KolPagination, KolTableStateless } from '@public-ui/react-v19';
+import { KolPagination, KolTableStateless } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect, useState } from 'react';
 import { SampleBlock } from '../SampleBlock';

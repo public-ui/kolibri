@@ -1,4 +1,4 @@
-import { KolForm, KolInputNumber, KolInputText } from '@public-ui/react-v19';
+import { KolForm, KolInputNumber, KolInputText } from '@public-ui/react';
 import React, { type BaseSyntheticEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { NumericFormat, type NumberFormatValues, type NumericFormatProps } from 'react-number-format';

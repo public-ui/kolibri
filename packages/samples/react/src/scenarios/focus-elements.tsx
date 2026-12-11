@@ -31,7 +31,7 @@ import {
 	KolToolbar,
 	KolTree,
 	KolTreeItem,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import type { FC, ForwardRefRenderFunction } from 'react';
 import React, { forwardRef, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
