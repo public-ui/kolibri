@@ -1,2 +1,0 @@
-import{L as e,f as t}from"./base-web-component-Di1iNr_r-C27HXCVI.js";import{a as n}from"./index-Duye52qU-DvwPlB8L.js";import{n as r}from"./tslib.es6-QNbPBOk5-DpzS01Oy.js";import{t as i}from"./dev.utils-44wpRHUh-BNq8b029.js";var a=t(`autoComplete`,`off`,e,e=>e.length>0),o=e=>{var{id:t,suggestions:a}=e,o=r(e,[`id`,`suggestions`]);return a?n(`datalist`,Object.assign({id:i(t,`list`)},o),a.map(e=>n(`option`,{value:e}))):null};export{a as n,o as t};
-//# sourceMappingURL=suggestions-B8YtXc6c-BobYJRSz.js.map

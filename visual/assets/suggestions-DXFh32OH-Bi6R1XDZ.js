@@ -1,0 +1,2 @@
+import{f as e,i as t}from"./base-web-component-DjER0YVF-ShqZQmds.js";import{b as n}from"./index-WXHEFxJb.js";function r(e){let t=typeof e==`string`?n(e):e;if(Array.isArray(t))return t;throw Error(`Invalid suggestions: ${typeof e}`)}var i=e(`suggestions`,[],r,e=>e.every(e=>typeof e==`string`||typeof e==`number`),{hints:(e,n)=>{n.length>0&&t(`Property suggestions: Options have accessibility issues in how browsers implemented them and should not be used for now.`)}});export{i as t};
+//# sourceMappingURL=suggestions-DXFh32OH-Bi6R1XDZ.js.map

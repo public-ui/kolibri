@@ -1,0 +1,2 @@
+import{f as e}from"./base-web-component-DjER0YVF-ShqZQmds.js";import{b as t}from"./index-WXHEFxJb.js";function n(e){let n=typeof e==`string`?t(e):e;if(typeof n==`object`&&n)return n;throw Error(`Invalid smart button: ${typeof e}`)}var r=e(`smartButton`,{_label:``},n);export{r as t};
+//# sourceMappingURL=smart-button-C-b2a3jo-Cwz2CZw3.js.map

@@ -1,2 +1,0 @@
-import{f as e,j as t}from"./base-web-component-Di1iNr_r-C27HXCVI.js";var n=e(`max`,void 0,t),r=e(`min`,void 0,t),i=e(`value`,void 0,t);export{r as n,i as r,n as t};
-//# sourceMappingURL=value-input-number-BStPeILK-C-9WFh5P.js.map
