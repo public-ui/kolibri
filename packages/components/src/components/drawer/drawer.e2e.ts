@@ -133,6 +133,56 @@ test.describe('kol-drawer', () => {
 		});
 	});
 
+	test.describe('styling fallbacks', () => {
+		test('should dim the backdrop of a modal drawer', async ({ page }) => {
+			await page.setContent('<kol-drawer _label="Details"><div class="drawer-content">Drawer content</div></kol-drawer>');
+			const kolDrawer = page.locator('kol-drawer');
+
+			await kolDrawer.evaluate((element: HTMLKolDrawerElement) => element.showModal());
+			await page.waitForChanges();
+
+			const backdropColor = await kolDrawer.evaluate((element: HTMLKolDrawerElement) => {
+				const dialog = element.shadowRoot!.querySelector('.kol-drawer__dialog')!;
+				return getComputedStyle(dialog, '::backdrop').backgroundColor;
+			});
+			await expect(backdropColor).toBe('rgba(0, 0, 0, 0.3)');
+		});
+
+		test('should give the drawer card a fallback background', async ({ page }) => {
+			await page.setContent('<kol-drawer _label="Details"><div class="drawer-content">Drawer content</div></kol-drawer>');
+			const kolDrawer = page.locator('kol-drawer');
+
+			await kolDrawer.evaluate((element: HTMLKolDrawerElement) => element.show());
+			await page.waitForChanges();
+
+			const backgroundColor = await kolDrawer.evaluate((element: HTMLKolDrawerElement) => {
+				const card = element.shadowRoot!.querySelector('.kol-card')!;
+				return getComputedStyle(card).backgroundColor;
+			});
+			await expect(backgroundColor).toBe('rgb(255, 255, 255)');
+		});
+
+		test('should keep oversized content scrollable within the drawer card', async ({ page }) => {
+			await page.setContent(
+				'<kol-drawer _label="Details" _align="left"><div class="drawer-content" style="width: 150vw; height: 200vh;">Drawer content</div></kol-drawer>',
+			);
+			const kolDrawer = page.locator('kol-drawer');
+
+			await kolDrawer.evaluate((element: HTMLKolDrawerElement) => element.showModal());
+			await page.waitForChanges();
+
+			const scrollable = await kolDrawer.evaluate((element: HTMLKolDrawerElement) => {
+				const content = element.shadowRoot!.querySelector<HTMLElement>('.kol-card__content')!;
+				return {
+					vertical: content.scrollHeight > content.clientHeight && content.clientHeight <= window.innerHeight,
+					horizontal: content.scrollWidth > content.clientWidth && content.clientWidth <= window.innerWidth,
+				};
+			});
+			await expect(scrollable.vertical).toBe(true);
+			await expect(scrollable.horizontal).toBe(true);
+		});
+	});
+
 	test.describe('DOM events', () => {
 		test(`should emit 'close' when drawer is closed`, async ({ page }) => {
 			await page.setContent('<kol-drawer _label="Details" >Drawer content</kol-drawer>');

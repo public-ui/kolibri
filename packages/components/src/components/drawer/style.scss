@@ -12,6 +12,16 @@
 			border: none;
 			/* Prevent scroll chaining from scrollable drawer content to the page. */
 			overscroll-behavior: contain;
+
+			&::backdrop {
+				/*
+				 * Only themes style the backdrop (`kol-theme-component` wins over this layer), and not
+				 * every theme does. Without a fallback the open drawer gives no visual boundary and
+				 * page content stays fully visible behind it. The translucent black is the contrast
+				 * fallback the a11y preset philosophy prescribes for a not-yet-styled element.
+				 */
+				background-color: var(--kol-drawer-backdrop-color, rgb(0 0 0 / 30%));
+			}
 		}
 
 		&__wrapper {
@@ -61,6 +71,16 @@
 		&__content {
 			position: relative;
 		}
+	}
+
+	/*
+	 * The card is the drawer's panel, but the drawer host gives it no background box, and not every
+	 * theme styles the drawer card. White on black is the contrast fallback the a11y preset
+	 * philosophy prescribes for a not-yet-styled element; themes override it in their own layer.
+	 */
+	.kol-drawer__wrapper .kol-card {
+		color: black;
+		background-color: white;
 	}
 
 	.kol-drawer__dialog .kol-card__content {
