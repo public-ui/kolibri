@@ -25,6 +25,9 @@ const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
  *     - width (Default: 800)
  *     - height (Default: 400)
  *   - waitForTimeout: number (Default: 15000)
+ *   - interact: function(page) – runs an interaction on the loaded page (e.g. selecting a table row)
+ *     after viewport and media emulation are applied, before any screenshot is captured. Only runs
+ *     for the snapshot spec, not for the axe check.
  *
  * There is no per-route option for the reflow pass: blocks that should additionally be captured at
  * 320 px viewport width opt in where they are defined, via SampleBlock's `narrow` prop.
@@ -571,6 +574,11 @@ ROUTES.set('table/stateful-with-selection', {
 			width: 800,
 			height: 509,
 		},
+		/* Selects a second row beside the sample's initial selection, so the snapshot covers the
+		   interactive selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await page.locator('kol-table-stateful label:has(input#T-02)').click();
+		},
 	},
 });
 ROUTES.set('table/stateful-with-single-selection', {
@@ -578,6 +586,11 @@ ROUTES.set('table/stateful-with-single-selection', {
 		viewportSize: {
 			width: 800,
 			height: 370,
+		},
+		/* Moves the sample's initial selection to another row, so the snapshot covers the interactive
+		   selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await page.locator('kol-table-stateful label:has(input#T-02)').click();
 		},
 	},
 });
@@ -587,6 +600,11 @@ ROUTES.set('table/stateless-with-selection', {
 			width: 800,
 			height: 495,
 		},
+		/* Selects a row beside the sample's initial selection, so the snapshot covers the interactive
+		   selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await page.locator('kol-table-stateless label:has(input#AAA1001)').click();
+		},
 	},
 });
 ROUTES.set('table/stateless-with-single-selection', {
@@ -594,6 +612,11 @@ ROUTES.set('table/stateless-with-single-selection', {
 		viewportSize: {
 			width: 800,
 			height: 370,
+		},
+		/* Selects a row, so the snapshot covers the interactive selection state instead of only the
+		   state the sample renders by itself. */
+		interact: async (page) => {
+			await page.locator('kol-table-stateless label:has(input#AAA1002)').click();
 		},
 	},
 });

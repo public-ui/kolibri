@@ -128,6 +128,9 @@ ROUTES.forEach((options, route) => {
 		if (options?.snapshot?.emulateMedia) {
 			await page.emulateMedia(options.snapshot.emulateMedia);
 		}
+		if (options?.snapshot?.interact) {
+			await options.snapshot.interact(page);
+		}
 
 		/* A readable file name, e.g. `button-basic` for `button/basic` – the reporter derives the same name from
 		   the test title to match baseline files, so both sides share the one function. */
