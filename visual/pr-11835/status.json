@@ -1,0 +1,52 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "2 changed, 6 added – 0 of 8 approved, review pending",
+	"computedAt": "2026-12-11T13:47:51.521Z",
+	"pr": 11835,
+	"head": "872b430e3fde6550e9d063093d49c84f0eae4142",
+	"digest": "sha256:1edf9185cbe5cc41db0bb4e00402259a3228f7501c16ea2aa90e0cf028f29a8a",
+	"counts": {
+		"changes": 8,
+		"open": 8,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/button-basic--icon-positions": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/button-basic--aria-label": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/button-basic--icon-positions": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
