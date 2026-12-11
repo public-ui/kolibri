@@ -11,6 +11,26 @@ test.describe('kol-button', () => {
 		await expect(kolButton).toContainText('Test Button Element');
 	});
 
+	test.describe('_ariaLabel property', () => {
+		const getAriaLabel = (page: import('@playwright/test').Page): Promise<string | null> =>
+			page.locator('kol-button button').evaluate((el) => el.getAttribute('aria-label'));
+
+		test('sets the aria-label attribute from _ariaLabel', async ({ page }) => {
+			await page.setContent('<kol-button _label="Entferne Filter" _aria-label="Entferne Filter Name"></kol-button>');
+			await expect.poll(() => getAriaLabel(page)).toBe('Entferne Filter Name');
+		});
+
+		test('falls back to the label for an icon-only button without _ariaLabel', async ({ page }) => {
+			await page.setContent('<kol-button _label="Filter entfernen" _hide-label></kol-button>');
+			await expect.poll(() => getAriaLabel(page)).toBe('Filter entfernen');
+		});
+
+		test('ignores an _ariaLabel that does not contain the visible label', async ({ page }) => {
+			await page.setContent('<kol-button _label="Filter entfernen" _hide-label _aria-label="Aktion 4"></kol-button>');
+			await expect.poll(() => getAriaLabel(page)).toBe('Filter entfernen');
+		});
+	});
+
 	test.describe('Callbacks', () => {
 		['onClick', 'onMouseDown'].forEach((callbackName) => {
 			test(`should call ${callbackName} callback when internal button emits`, async ({ page }) => {
