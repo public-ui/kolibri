@@ -9,11 +9,9 @@
 	.kol-drawer {
 		&__dialog {
 			/*
-			 * A non-modal drawer is an overlay and paints above the page content, which a bare
-			 * positioned element would not guarantee. Modal drawers live in the top layer where this
-			 * has no effect. Above the toaster (1001), which the top layer also paints modal drawers
-			 * above; below the tooltip (1007) and the skip nav (1010) so those stay on top of a drawer.
-			 * Same value as the shared dialog mixin.
+			 * Same z-index as the shared dialog mixin — see its comment for the layer reasoning.
+			 * The drawer restates the dialog element styles because it carries no dialog block
+			 * classes.
 			 */
 			z-index: 1002;
 			padding: 0;
