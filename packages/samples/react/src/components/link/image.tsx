@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React from 'react';
 
-import { KolImage, KolLink } from '@public-ui/react-v19';
+import { KolImage, KolLink } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 

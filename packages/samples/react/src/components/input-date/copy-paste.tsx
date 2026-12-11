@@ -1,4 +1,4 @@
-import { KolButton, KolInputDate, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolInputDate, KolInputText } from '@public-ui/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SampleDescription } from '../SampleDescription';
 

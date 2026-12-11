@@ -164,12 +164,12 @@ if (process.env.NODE_ENV === 'production') {
 			outputType: 'component',
 		}),
 		reactOutputTarget({
-			outDir: '../adapters/react/src',
+			outDir: '../adapters/react-legacy/src',
 			excludeComponents: EXCLUDE_TAGS,
 			transformTag: true,
 		}),
 		reactOutputTarget({
-			outDir: '../adapters/react-v19/src',
+			outDir: '../adapters/react/src',
 			excludeComponents: EXCLUDE_TAGS,
 			transformTag: true,
 		}),

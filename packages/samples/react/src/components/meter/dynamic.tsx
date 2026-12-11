@@ -1,4 +1,4 @@
-import { KolButton, KolMeter } from '@public-ui/react-v19';
+import { KolButton, KolMeter } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { SampleBlock } from '../SampleBlock';

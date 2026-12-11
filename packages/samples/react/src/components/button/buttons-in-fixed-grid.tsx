@@ -1,4 +1,4 @@
-import { KolButton, KolLinkButton } from '@public-ui/react-v19';
+import { KolButton, KolLinkButton } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { useAlert } from '../../hooks/useAlert';

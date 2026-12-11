@@ -5,7 +5,7 @@ import path from 'node:path';
  * Pins the `sideEffects` field of the package. The modules of the custom elements build
  * (`dist/components/*.js`) only export classes and `defineCustomElement` functions, so they must stay
  * free of side effects: otherwise a bundler keeps all of them as soon as one is imported, and a single
- * component imported through a framework adapter (e.g. `KolBadge` from `@public-ui/react-v19`) loads
+ * component imported through a framework adapter (e.g. `KolBadge` from `@public-ui/react`) loads
  * every component class. The Stencil collection (`dist/collection`, read by other Stencil projects through
  * `collection:main`) is free of side effects too; `module-side-effects.spec.ts` keeps its modules safe to drop.
  * Entry points that do run code on import (the lazy loader, the Stencil `dist` build,

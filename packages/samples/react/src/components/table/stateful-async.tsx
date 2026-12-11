@@ -1,5 +1,5 @@
 import type { KoliBriTableHeaders } from '@public-ui/components';
-import { KolTableStateful } from '@public-ui/react-v19';
+import { KolTableStateful } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect, useState } from 'react';
 import { SampleDescription } from '../SampleDescription';

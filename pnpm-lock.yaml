@@ -158,9 +158,9 @@ importers:
 
   packages/adapters/preact:
     dependencies:
-      '@public-ui/react':
+      '@public-ui/react-legacy':
         specifier: workspace:*
-        version: link:../react
+        version: link:../react-legacy
       preact:
         specifier: 10.x
         version: 10.29.8
@@ -182,6 +182,82 @@ importers:
         version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
 
   packages/adapters/react:
+    dependencies:
+      '@stencil/react-output-target':
+        specifier: 1.8.1
+        version: 1.8.1(@stencil/core@4.45.3)(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+    devDependencies:
+      '@lit/react':
+        specifier: 1.0.8
+        version: 1.0.8(@types/react@19.3.0)
+      '@public-ui/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      minimatch:
+        specifier: 11.0.10
+        version: 11.0.10
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      unbuild:
+        specifier: 3.6.1
+        version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
+
+  packages/adapters/react-hook-form-adapter:
+    devDependencies:
+      '@public-ui/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@public-ui/eslint-config':
+        specifier: workspace:*
+        version: link:../../tools/eslint-config
+      '@public-ui/react':
+        specifier: workspace:*
+        version: link:../react
+      '@types/react':
+        specifier: 19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      eslint:
+        specifier: 9.39.5
+        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: 3.9.10
+        version: 3.9.10
+      prettier-plugin-organize-imports:
+        specifier: 4.3.0
+        version: 4.3.0(prettier@3.9.10)(typescript@5.9.3)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      react-hook-form:
+        specifier: 7.89.0
+        version: 7.89.0(@types/react@19.3.0)(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      unbuild:
+        specifier: 3.6.1
+        version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
+
+  packages/adapters/react-legacy:
     dependencies:
       '@stencil/react-output-target':
         specifier: 1.8.1
@@ -215,48 +291,6 @@ importers:
         specifier: 3.6.1
         version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
 
-  packages/adapters/react-hook-form-adapter:
-    devDependencies:
-      '@public-ui/components':
-        specifier: workspace:*
-        version: link:../../components
-      '@public-ui/eslint-config':
-        specifier: workspace:*
-        version: link:../../tools/eslint-config
-      '@public-ui/react-v19':
-        specifier: workspace:*
-        version: link:../react-v19
-      '@types/react':
-        specifier: 19.3.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      eslint:
-        specifier: 9.39.5
-        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
-      prettier:
-        specifier: 3.9.10
-        version: 3.9.10
-      prettier-plugin-organize-imports:
-        specifier: 4.3.0
-        version: 4.3.0(prettier@3.9.10)(typescript@5.9.3)
-      react:
-        specifier: 19.3.1
-        version: 19.3.1
-      react-dom:
-        specifier: 19.3.1
-        version: 19.3.1(react@19.3.1)
-      react-hook-form:
-        specifier: 7.89.0
-        version: 7.89.0(@types/react@19.3.0)(react@19.3.1)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-      unbuild:
-        specifier: 3.6.1
-        version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
-
   packages/adapters/react-standalone:
     dependencies:
       '@public-ui/components':
@@ -269,9 +303,9 @@ importers:
         specifier: 16.x || 17.x || 18.x
         version: 18.3.1(react@18.3.1)
     devDependencies:
-      '@public-ui/react':
+      '@public-ui/react-legacy':
         specifier: workspace:*
-        version: link:../react
+        version: link:../react-legacy
       cpy-cli:
         specifier: 7.0.0
         version: 7.0.0
@@ -284,40 +318,6 @@ importers:
       webpack-cli:
         specifier: 7.2.3
         version: 7.2.3(esbuild@0.28.2)(js-yaml@5.5.0)(json5@2.2.3)(postcss@8.5.31)(webpack-dev-server@5.2.6)(webpack@5.112.0)
-
-  packages/adapters/react-v19:
-    dependencies:
-      '@stencil/react-output-target':
-        specifier: 1.8.1
-        version: 1.8.1(@stencil/core@4.45.3)(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-    devDependencies:
-      '@lit/react':
-        specifier: 1.0.8
-        version: 1.0.8(@types/react@19.3.0)
-      '@public-ui/components':
-        specifier: workspace:*
-        version: link:../../components
-      '@types/react':
-        specifier: 19.3.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.0)
-      minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-      typescript:
-        specifier: 5.9.3
-        version: 5.9.3
-      unbuild:
-        specifier: 3.6.1
-        version: 3.6.1(sass@1.105.2)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3))
 
   packages/adapters/solid:
     devDependencies:
@@ -657,9 +657,9 @@ importers:
       '@public-ui/components':
         specifier: workspace:*
         version: link:../../components
-      '@public-ui/react-v19':
+      '@public-ui/react':
         specifier: workspace:*
-        version: link:../../adapters/react-v19
+        version: link:../../adapters/react
       '@public-ui/sample-react':
         specifier: workspace:*
         version: link:../react
@@ -778,12 +778,12 @@ importers:
       '@public-ui/components':
         specifier: workspace:*
         version: link:../../components
+      '@public-ui/react':
+        specifier: workspace:*
+        version: link:../../adapters/react
       '@public-ui/react-hook-form-adapter':
         specifier: workspace:*
         version: link:../../adapters/react-hook-form-adapter
-      '@public-ui/react-v19':
-        specifier: workspace:*
-        version: link:../../adapters/react-v19
       '@stencil/core':
         specifier: 4.45.3
         version: 4.45.3
@@ -1606,9 +1606,9 @@ importers:
       '@public-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@public-ui/react-v19':
+      '@public-ui/react':
         specifier: workspace:*
-        version: link:../../adapters/react-v19
+        version: link:../../adapters/react
       '@public-ui/theme-default':
         specifier: workspace:*
         version: link:../../themes/default
@@ -1654,9 +1654,9 @@ importers:
       '@public-ui/components':
         specifier: workspace:*
         version: link:../../components
-      '@public-ui/react-v19':
+      '@public-ui/react':
         specifier: workspace:*
-        version: link:../../adapters/react-v19
+        version: link:../../adapters/react
       '@public-ui/sample-react':
         specifier: workspace:*
         version: link:../../samples/react

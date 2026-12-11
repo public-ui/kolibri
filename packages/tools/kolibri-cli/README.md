@@ -161,6 +161,11 @@ previously deactivated one for better migratability, set the corresponding flag 
   - Remove `_label` and `_variant` keys from `_msg` objects.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
+- **Version 5 tasks (`^5`)**
+  - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
+    project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
+  - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
+  - `kol-tooltip-wc`: remove the tag.
 - **Asset tasks (`^1`)**
   - Remove old `cpy-cli`/`rimraf` versions and reinstall pinned ones.
   - Add `scripts.prepare` to copy component assets into the project and remove `public/assets/codicons` before copying.

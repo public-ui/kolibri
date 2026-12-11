@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 
-const proxies = ['../../adapters/react/src/components.ts', '../../adapters/react-v19/src/components.ts'];
+const proxies = ['../../adapters/react/src/components.ts', '../../adapters/react-legacy/src/components.ts'];
 
 for (const file of proxies.map((proxy) => join(scriptDir, proxy))) {
 	const source = readFileSync(file, 'utf8');

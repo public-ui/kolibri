@@ -1,4 +1,4 @@
-import { KolCombobox, KolInputText, KolSelect, KolTextarea } from '@public-ui/react-v19';
+import { KolCombobox, KolInputText, KolSelect, KolTextarea } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import '../../@shared/demo-input-wc';

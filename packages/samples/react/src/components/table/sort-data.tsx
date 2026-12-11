@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React from 'react';
 
 import type { KoliBriTableDataType, KoliBriTableHeaders } from '@public-ui/components';
-import { KolTableStateful } from '@public-ui/react-v19';
+import { KolTableStateful } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 import type { Data } from './test-data';

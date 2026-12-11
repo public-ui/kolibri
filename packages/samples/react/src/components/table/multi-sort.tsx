@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React, { useState } from 'react';
 
 import type { KoliBriTableDataType, KoliBriTableHeaderCellWithLogic, KoliBriTableHeaders } from '@public-ui/components';
-import { KolButtonLink, KolTableStateful } from '@public-ui/react-v19';
+import { KolButtonLink, KolTableStateful } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 

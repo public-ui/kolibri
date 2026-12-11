@@ -1,5 +1,5 @@
 import type { Components } from '@public-ui/components';
-import { KolInputDate } from '@public-ui/react-v19';
+import { KolInputDate } from '@public-ui/react';
 import React from 'react';
 
 import { SampleBlock } from '../../SampleBlock';

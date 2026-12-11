@@ -1,5 +1,5 @@
 import type { ToolbarItemsPropType } from '@public-ui/components';
-import { KolToolbar } from '@public-ui/react-v19';
+import { KolToolbar } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { SampleBlock } from '../SampleBlock';

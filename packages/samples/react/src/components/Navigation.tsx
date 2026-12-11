@@ -1,4 +1,4 @@
-import { KolInputText, KolTree, KolTreeItem } from '@public-ui/react-v19';
+import { KolInputText, KolTree, KolTreeItem } from '@public-ui/react';
 import * as React from 'react';
 import { useMemo, useState } from 'react';
 import { useHref, useMatch, useResolvedPath } from 'react-router';

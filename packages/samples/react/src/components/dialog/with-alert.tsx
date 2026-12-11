@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 
-import { KolAlert, KolButton, KolDialog } from '@public-ui/react-v19';
+import { KolAlert, KolButton, KolDialog } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 /**

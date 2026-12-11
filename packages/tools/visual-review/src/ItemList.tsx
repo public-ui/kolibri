@@ -1,4 +1,4 @@
-import { KolIcon, KolLink } from '@public-ui/react-v19';
+import { KolIcon, KolLink } from '@public-ui/react';
 
 import type { Entry, ItemStatus, ReviewState } from './types';
 

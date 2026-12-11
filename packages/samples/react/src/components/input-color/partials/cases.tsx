@@ -1,5 +1,5 @@
 import type { Components } from '@public-ui/components';
-import { KolInputColor } from '@public-ui/react-v19';
+import { KolInputColor } from '@public-ui/react';
 import React, { forwardRef } from 'react';
 
 import { ERROR_MSG } from '../../../shares/constants';

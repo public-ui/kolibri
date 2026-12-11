@@ -1,5 +1,5 @@
 import type { ErrorListPropType } from '@public-ui/components';
-import { KolButton, KolForm, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolForm, KolInputText } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 import { SampleBlock } from '../SampleBlock';

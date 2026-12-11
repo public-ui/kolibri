@@ -6,6 +6,7 @@ npm unpublish @public-ui/mcp@$1
 npm unpublish @public-ui/preact@$1
 npm unpublish @public-ui/react@$1
 npm unpublish @public-ui/react-hook-form-adapter@$1
+npm unpublish @public-ui/react-legacy@$1
 npm unpublish @public-ui/react-v19@$1
 npm unpublish @public-ui/react-standalone@$1
 npm unpublish @public-ui/solid@$1

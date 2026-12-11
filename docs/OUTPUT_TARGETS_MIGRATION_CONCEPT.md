@@ -102,8 +102,8 @@ export const config: Config = {
 		{ type: 'dist' }, // Lazy-Loader weiterhin für Vue, Solid, Svelte, Vanilla
 		{ type: 'www' },
 		{ type: 'dist-custom-elements' }, // Basis für React und Angular-Standalone
+		reactOutputTarget({ outDir: '../adapters/react-legacy/src', excludeComponents: EXCLUDE_TAGS, transformTag: true }),
 		reactOutputTarget({ outDir: '../adapters/react/src', excludeComponents: EXCLUDE_TAGS, transformTag: true }),
-		reactOutputTarget({ outDir: '../adapters/react-v19/src', excludeComponents: EXCLUDE_TAGS, transformTag: true }),
 		angularOutputTarget({
 			componentCorePackage: '@public-ui/components',
 			directivesProxyFile: '../adapters/angular/v20/src/components.ts',
@@ -141,16 +141,16 @@ Zwei Punkte lassen sich mit den offiziellen Targets nicht ohne Weiteres abbilden
 
 ### 3.4 Adapter im Einzelnen
 
-| Adapter                           | Ziel                                                                                                       | Tag-Replacement                        |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| React 18 (`@public-ui/react`)     | offizielles Target + Codemod (Renderzeit-Auflösung), Umstieg auf `dist-custom-elements`                    | vollständig, wie heute                 |
-| React 19 (`@public-ui/react-v19`) | dito; perspektivisch Zusammenführung mit react, da die neue Runtime 18 und 19 abdeckt                      | vollständig                            |
-| Angular v20/v21                   | offizielles Target + eigene `angular-component-lib`-Vorlagen und Proxy-Codemod                             | vollständig, Runtime statt Postinstall |
-| Vue                               | offizielles Target, `transformTag: true`, Lazy-Pfad über Loader-Plugin                                     | vollständig (offiziell)                |
-| Solid                             | Fork vorerst weiter (kein offizielles Target); mittelfristig eigenes Target ins Repo holen oder upstreamen | **offiziell nicht unterstützt**        |
-| Svelte                            | Community-Target ohne Tag-Replacement; Upstream-Issue zu `svelte:element` prüfen                           | **offiziell nicht unterstützt**        |
-| Preact, Vaadin, react-standalone  | ohne Transformer wie heute weiter                                                                          | unverändert                            |
-| hydrate                           | bleibt Basis für ein späteres `@stencil/ssr`-Angebot                                                       | **offiziell nicht unterstützt**        |
+| Adapter                              | Ziel                                                                                                       | Tag-Replacement                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| React 18 (`@public-ui/react-legacy`) | offizielles Target + Codemod (Renderzeit-Auflösung), Umstieg auf `dist-custom-elements`                    | vollständig, wie heute                 |
+| React 19 (`@public-ui/react`)        | dito; Standard-Adapter ab v5, `@public-ui/react-legacy` entfällt mit v6                                    | vollständig                            |
+| Angular v20/v21                      | offizielles Target + eigene `angular-component-lib`-Vorlagen und Proxy-Codemod                             | vollständig, Runtime statt Postinstall |
+| Vue                                  | offizielles Target, `transformTag: true`, Lazy-Pfad über Loader-Plugin                                     | vollständig (offiziell)                |
+| Solid                                | Fork vorerst weiter (kein offizielles Target); mittelfristig eigenes Target ins Repo holen oder upstreamen | **offiziell nicht unterstützt**        |
+| Svelte                               | Community-Target ohne Tag-Replacement; Upstream-Issue zu `svelte:element` prüfen                           | **offiziell nicht unterstützt**        |
+| Preact, Vaadin, react-standalone     | ohne Transformer wie heute weiter                                                                          | unverändert                            |
+| hydrate                              | bleibt Basis für ein späteres `@stencil/ssr`-Angebot                                                       | **offiziell nicht unterstützt**        |
 
 ---
 
@@ -174,7 +174,7 @@ Jede Phase endet mit `pnpm format`, `pnpm lint`, `pnpm test` und einem grünen v
 
 ### Phase 2: React-Adapter
 
-- Offizielle Targets für `adapters/react` und `adapters/react-v19` aktivieren, Generierung prüfen (`_`-Props, Events, Ref-Verhalten unter `@lit/react`).
+- Offizielle Targets für `adapters/react` und `adapters/react-legacy` aktivieren, Generierung prüfen (`_`-Props, Events, Ref-Verhalten unter `@lit/react`).
 - Post-Gen-Codemod für Renderzeit-Auflösung umsetzen und in `build:light`-Pipeline einhängen.
 - Umstieg der Registrierung von `defineCustomElements` (Loader) auf die per-Komponente-Definition des Custom-Elements-Outputs; `kolibri-src`-Exports (`createReactRenderElement`, `setTagNameTransformer`) anpassen.
 - Samples (`packages/samples/react`), `visual-tests` und React Hook Form Adapter gegen die neuen Pakete laufen lassen; Verbraucher-Migration (`defineCustomElements(window, { transformTagName })` entfällt) im Migration-Guide festhalten.

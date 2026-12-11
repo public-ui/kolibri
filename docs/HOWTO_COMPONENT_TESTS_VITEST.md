@@ -153,7 +153,7 @@ Known limitations of `userEvent` with shadow roots:
 
 ### 5. Example: application form
 
-The examples use the React adapter `@public-ui/react-v19`. With another framework, render the
+The examples use the React adapter `@public-ui/react`. With another framework, render the
 component with its Testing Library variant; the queries and `userEvent` calls stay the same.
 
 ```tsx

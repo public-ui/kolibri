@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { KolCombobox } from '@public-ui/react-v19';
+import { KolCombobox } from '@public-ui/react';
 
 import type { Components } from '@public-ui/components';
 import { ERROR_MSG, HINT_MSG } from '../../../shares/constants';

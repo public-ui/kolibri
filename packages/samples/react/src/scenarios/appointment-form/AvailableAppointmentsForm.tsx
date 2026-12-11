@@ -2,7 +2,7 @@ import { KolInputDateController, KolInputRadioController } from '@public-ui/reac
 import React, { useEffect, useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-import { KolButton, KolForm, KolHeading, KolSpin } from '@public-ui/react-v19';
+import { KolButton, KolForm, KolHeading, KolSpin } from '@public-ui/react';
 
 import { fetchAvailableTimes } from './appointmentService';
 

@@ -1,5 +1,5 @@
 import type { ToolbarItemsPropType } from '@public-ui/components';
-import { KolHeading, KolToolbar } from '@public-ui/react-v19';
+import { KolHeading, KolToolbar } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useMemo, useState } from 'react';
 

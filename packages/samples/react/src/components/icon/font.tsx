@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { KolButton, KolIcon, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolIcon, KolInputText } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { fetchVariantData } from '../../shares/fetchVariantData';

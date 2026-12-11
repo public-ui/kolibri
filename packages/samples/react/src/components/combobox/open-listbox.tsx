@@ -1,4 +1,4 @@
-import { KolCombobox } from '@public-ui/react-v19';
+import { KolCombobox } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';

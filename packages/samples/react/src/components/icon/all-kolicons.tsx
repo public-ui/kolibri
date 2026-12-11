@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { KolAlert, KolIcon } from '@public-ui/react-v19';
+import { KolAlert, KolIcon } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { SampleDescription } from '../SampleDescription';

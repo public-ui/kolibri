@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { KolLinkButton } from '@public-ui/react-v19';
+import { KolLinkButton } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { useSearchParams } from 'react-router';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 
-import { KolHeading } from '@public-ui/react-v19';
+import { KolHeading } from '@public-ui/react';
 
 import type { FormValues } from './AppointmentForm';
 
