@@ -1,0 +1,80 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "15 changed – 0 of 15 approved, review pending",
+	"computedAt": "2026-12-11T07:47:09.302Z",
+	"pr": 11821,
+	"head": "5f7b78770751d748408abdadee539e87176a85a9",
+	"digest": "sha256:5ab12ba16470ad5bb0465941916a08ce9521008a5c408addfde904c57949ea13",
+	"counts": {
+		"changes": 15,
+		"open": 15,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/handout-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/handout-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-text-variant-noColumns--variant-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/pagination-basic--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/pagination-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-focus-elements-component-select": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-form-elements-with-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-same-height-of-all-interactive-elements": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--hide-label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--label-grouped": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/select-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/table-with-pagination--with-pagination": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
