@@ -8,6 +8,14 @@
 
 	.kol-dialog,
 	.kol-modal {
+		/*
+		 * A non-modal dialog is an overlay and paints above the page content, which a bare positioned
+		 * element would not guarantee. Modal dialogs live in the top layer where this has no effect.
+		 * Above the toaster (1001), which the top layer also paints modal dialogs above; below the
+		 * tooltip (1007) and the skip nav (1010) so those stay on top of a dialog. The drawer restates
+		 * this on its element class because it carries no dialog block classes.
+		 */
+		z-index: 1002;
 		min-height: var(--a11y-min-size);
 		padding: 0;
 		border: 0;
