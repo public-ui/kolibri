@@ -3,6 +3,7 @@
 @use './global/properties';
 @use './global/kol-tooltip';
 @use './global/hint';
+@use './forced-colors' as *;
 
 @layer kol-theme-global {
 	:host {

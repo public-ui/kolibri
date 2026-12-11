@@ -2,7 +2,7 @@
 @use '../mixins/input-text' as *;
 
 @layer kol-theme-component {
-	@include input-text;
+	@include input-text('kol-textarea');
 
 	.kol-textarea {
 		background-color: transparent;

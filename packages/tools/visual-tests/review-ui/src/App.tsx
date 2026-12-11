@@ -27,6 +27,19 @@ function storeToken(token: string, remember: boolean) {
 	}
 }
 
+/**
+ * A verdict on a snapshot that matches the baseline again binds nothing anymore: the commit status only checks
+ * differing snapshots. The page leaves such verdicts out of the draft it shows, saves and copies.
+ */
+function withoutStaleVerdicts(draft: ReviewDraft, unchanged: Set<string>): ReviewDraft {
+	if (unchanged.size === 0) return draft;
+	return {
+		...draft,
+		approvals: draft.approvals.filter((entry) => !unchanged.has(entry.item)),
+		rejects: draft.rejects.filter((entry) => !unchanged.has(entry.item)),
+	};
+}
+
 function draftKey(pr: number) {
 	return `visual-review.draft.${pr}`;
 }
@@ -127,14 +140,24 @@ export function App() {
 		if (token && repository && !login) void connect();
 	}, [repository]); // eslint-disable-line react-hooks/exhaustive-deps
 
+	const entries = useMemo<Entry[]>(() => {
+		if (!report) return [];
+		return report.packages.flatMap((pkg) => pkg.items.map((item) => ({ key: entryKey(pkg, item), pkg, item })));
+	}, [report]);
+
+	const unchanged = useMemo(() => new Set(entries.filter((entry) => entry.item.status === 'unchanged').map((entry) => entry.key)), [entries]);
+	const effectiveDraft = useMemo(() => withoutStaleVerdicts(draft, unchanged), [draft, unchanged]);
+	const effectiveSavedDraft = useMemo(() => JSON.stringify(withoutStaleVerdicts(JSON.parse(savedDraft) as ReviewDraft, unchanged)), [savedDraft, unchanged]);
+
 	const save = useCallback(async () => {
 		if (!login || !repository) return;
 		setSaving(true);
 		setAuthError(null);
 		try {
-			const body = formatReviewComment(draft, pageUrl, summarize(draft));
+			const body = formatReviewComment(effectiveDraft, pageUrl, summarize(effectiveDraft));
 			await saveReview(token, repository, pr, body, ownCommentId);
-			setSavedDraft(JSON.stringify(draft));
+			setDraft(effectiveDraft);
+			setSavedDraft(JSON.stringify(effectiveDraft));
 			const [comments, reviews] = await Promise.all([listComments(token, repository, pr), listReviews(token, repository, pr)]);
 			setOwnCommentId(findOwnReview(comments, reviews, login)?.commentId ?? null);
 		} catch (error) {
@@ -142,25 +165,16 @@ export function App() {
 		} finally {
 			setSaving(false);
 		}
-	}, [draft, login, repository, pr, token, ownCommentId, pageUrl]);
-
-	const entries = useMemo<Entry[]>(() => {
-		if (!report) return [];
-		return report.packages.flatMap((pkg) => pkg.items.map((item) => ({ key: entryKey(pkg, item), pkg, item })));
-	}, [report]);
+	}, [effectiveDraft, login, repository, pr, token, ownCommentId, pageUrl]);
 
 	const reviewStates = useMemo(() => {
-		const states: Record<string, { state: ReviewState; unsaved: boolean; resolved: boolean }> = {};
+		const states: Record<string, { state: ReviewState; unsaved: boolean }> = {};
 		const saved = JSON.parse(savedDraft) as ReviewDraft;
 		for (const entry of entries) {
 			const local = draftState(draft, entry.key, entry.item.hash, report?.digest ?? '');
 			const persisted = draftState(saved, entry.key, entry.item.hash, report?.digest ?? '');
 			const server = status?.items[entry.key]?.state ?? 'open';
-			/* Rejected or approved for an earlier hash, but the snapshot now matches the baseline again – nothing left to decide, but the reviewer still has a stale verdict to clear. */
-			const resolved =
-				entry.item.status === 'unchanged' &&
-				(draft.approvals.some((approval) => approval.item === entry.key) || draft.rejects.some((reject) => reject.item === entry.key));
-			states[entry.key] = local !== 'open' ? { state: local, unsaved: local !== persisted, resolved } : { state: server, unsaved: false, resolved };
+			states[entry.key] = local !== 'open' ? { state: local, unsaved: local !== persisted } : { state: server, unsaved: false };
 		}
 		return states;
 	}, [entries, draft, savedDraft, status, report]);
@@ -168,7 +182,7 @@ export function App() {
 	const visible = useMemo(() => {
 		const needle = search.trim().toLowerCase();
 		return entries.filter((entry) => {
-			if (!filter[entry.item.status] && !reviewStates[entry.key]?.resolved) return false;
+			if (!filter[entry.item.status]) return false;
 			if (onlyOpen && reviewStates[entry.key]?.state !== 'open') return false;
 			if (needle && !entry.key.toLowerCase().includes(needle)) return false;
 			return true;
@@ -214,11 +228,10 @@ export function App() {
 		return () => window.removeEventListener('keydown', handler);
 	}, [visible, selected, current, select]);
 
-	const dirty = JSON.stringify(draft) !== savedDraft;
+	const dirty = JSON.stringify(effectiveDraft) !== effectiveSavedDraft;
 	const openCount = entries.filter(
 		(entry) => reviewStates[entry.key]?.state === 'open' && entry.item.status !== 'unchanged' && entry.item.status !== 'error',
 	).length;
-	const resolvedCount = entries.filter((entry) => reviewStates[entry.key]?.resolved).length;
 
 	if (loadError) {
 		return (
@@ -296,12 +309,6 @@ export function App() {
 					>
 						Approve all open changes
 					</button>
-					{resolvedCount > 0 && (
-						<p className="hint">
-							{resolvedCount} previously reviewed snapshot{resolvedCount === 1 ? '' : 's'} now match{resolvedCount === 1 ? 'es' : ''} the baseline again – shown
-							below (↺) regardless of the filter, clear the stale verdict once you've confirmed it.
-						</p>
-					)}
 				</div>
 				<ItemList entries={visible} selected={selected} reviewStates={reviewStates} onSelect={select} />
 				<p className="hint">
@@ -325,11 +332,11 @@ export function App() {
 							</label>
 						</div>
 						<div className="viewer">
-							<Viewer entry={current} base={base ?? '.'} mode={mode} zoom={zoom} resolved={reviewStates[current.key]?.resolved ?? false} />
+							<Viewer entry={current} base={base ?? '.'} mode={mode} zoom={zoom} />
 						</div>
 						<ReviewPanel
 							entry={current}
-							draft={draft}
+							draft={effectiveDraft}
 							status={status}
 							onChange={setDraft}
 							pageUrl={pageUrl}
