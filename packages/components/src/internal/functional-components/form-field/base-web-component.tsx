@@ -13,6 +13,7 @@ import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
+	ariaControlsProp,
 	ariaDetailsProp,
 	disabledProp,
 	hideLabelProp,
@@ -169,6 +170,10 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	}
 
 	// --- Prop application (the concrete element's watchers delegate here) ---
+
+	protected applyAriaControls(value?: string): void {
+		this.applyProp(ariaControlsProp, value);
+	}
 
 	protected applyAriaDetails(value?: string): void {
 		this.applyProp(ariaDetailsProp, value);

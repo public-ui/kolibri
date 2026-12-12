@@ -23,6 +23,7 @@ import {
 } from '../../internal/props';
 import type {
 	AccessKeyPropType,
+	AriaControlsPropType,
 	AriaDetailsPropType,
 	CheckedPropType,
 	ClickableElement,
@@ -108,6 +109,19 @@ export class KolInputCheckbox
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * References the element the checkbox controls (e.g. a region revealed by activating the
+	 * checkbox) as an ID or ID list, rendered as `aria-controls` on the native input. The checkbox
+	 * role does not support `aria-expanded` — the target region communicates its own visibility.
+	 */
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
+
+	@Watch('_ariaControls')
+	public watchAriaControls(value?: AriaControlsPropType): void {
+		this.applyAriaControls(value);
 	}
 
 	/**
@@ -397,6 +411,7 @@ export class KolInputCheckbox
 	public componentWillLoad(): void {
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchChecked(this._checked);
 		this.watchDisabled(this._disabled);
@@ -498,6 +513,7 @@ export class KolInputCheckbox
 			label: this.getRenderProp('label'),
 			value: this.getRenderProp('value') as string,
 			accessKey: this.getRenderProp('accessKey') || undefined,
+			...(this.getRenderProp('ariaControls') ? { 'aria-controls': this.getRenderProp('ariaControls') } : {}),
 			disabled: this.getRenderProp('disabled'),
 			// An empty `_name` is rendered as `name=""`; without `_name` the attribute is missing.
 			name: this._name === undefined || this._name === null ? undefined : this.getRenderProp('name'),

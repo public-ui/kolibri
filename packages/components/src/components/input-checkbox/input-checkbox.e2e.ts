@@ -149,6 +149,11 @@ test.describe(COMPONENT_NAME, () => {
 		expect(isFocused).toBe(true);
 	});
 
+	test(`should set aria-controls on the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-controls="more-details"></kol-input-checkbox>`);
+		await expect(page.locator('input')).toHaveAttribute('aria-controls', 'more-details');
+	});
+
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
 		await page.setContent(`<button>Before</button><kol-input-checkbox _label="Checkbox"></kol-input-checkbox><button>After</button>`);
 

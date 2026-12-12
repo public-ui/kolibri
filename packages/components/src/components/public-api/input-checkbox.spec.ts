@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-checkbox` (22 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-input-checkbox` (23 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_CHECKBOX_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -34,6 +34,12 @@ const KOL_INPUT_CHECKBOX_PUBLIC_API: PublicApiContract = {
 		type: 'AccessKeyPropType',
 		required: false,
 		doc: "Defines the key combination that can be used to trigger or focus the component's interactive element.",
+	},
+	_ariaControls: {
+		kind: 'prop',
+		type: 'AriaControlsPropType',
+		required: false,
+		doc: 'References the element the checkbox controls (e.g. a region revealed by activating the checkbox) as an ID or ID list, rendered as `aria-controls` on the native input. The checkbox role does not support `aria-expanded` — the target region communicates its own visibility.',
 	},
 	_ariaDetails: {
 		kind: 'prop',
