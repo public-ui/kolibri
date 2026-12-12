@@ -30,7 +30,7 @@
 | -------- | --: | --: | --: |
 | critical |   1 |   1 |   2 |
 | high     |  35 |  35 |  62 |
-| moderate |  15 |  15 |  45 |
+| moderate |  18 |  18 |  48 |
 | low      |   2 |   2 |  11 |
 | info     |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |
@@ -99,6 +99,9 @@
 | websocket-driver       | high     | GHSA-pgmr-8h6h-x8vv | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by client continuing to send messa |
 | basic-ftp              | moderate | GHSA-5pm8-86m8-9m6r | v5, v4, v2        | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
 | basic-ftp              | moderate | GHSA-r4jh-29pc-gfqr | v5, v4, v2        | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
+| css-what               | moderate | GHSA-4x64-245j-54h4 | v5, v4, v2        | css-what accepts and re-emits raw CSS structural delimiters in selectors (scope- |
+| css-what               | moderate | GHSA-2xp8-p559-r942 | v5, v4, v2        | css-what: Deeply nested selectors overflow the parser call stack                 |
+| css-what               | moderate | GHSA-9j36-46c5-8qff | v5, v4, v2        | css-what: Serializing deeply nested selector ASTs exhausts the call stack        |
 | decode-uri-component   | moderate | GHSA-vcc3-ghjq-m6fr | v2                | decode-uri-component: Denial of service via exponential decoding of malformed pe |
 | ejs                    | moderate | GHSA-ghr5-ch3p-vcr6 | v2                | ejs lacks certain pollution protection                                           |
 | esbuild                | moderate | GHSA-67mh-4wv8-2f99 | v2                | esbuild enables any website to send any requests to the development server and r |
