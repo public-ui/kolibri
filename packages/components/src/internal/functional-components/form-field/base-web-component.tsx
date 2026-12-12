@@ -13,6 +13,7 @@ import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
+	ariaControlsProp,
 	ariaDetailsProp,
 	disabledProp,
 	hideLabelProp,
@@ -71,6 +72,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	private ariaDetailsTarget?: HTMLElement;
 	/** The element references last pushed to the target, so unchanged renders skip the DOM write. */
 	private pushedDetailsElements?: HTMLElement[];
+	private ariaControlsTarget?: HTMLElement;
+	private ariaControlsValue?: string;
+	private pushedControlsElements?: HTMLElement[];
 
 	private readonly tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 
@@ -131,6 +135,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		this.smartButton.syncListeners();
 		this.infoPopover.syncListeners();
 		this.syncAriaDetails();
+		this.syncAriaControls();
 	}
 
 	/** Call from `disconnectedCallback`. */
@@ -169,6 +174,39 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	}
 
 	// --- Prop application (the concrete element's watchers delegate here) ---
+
+	protected applyAriaControls(value?: string): void {
+		this.ariaControlsValue = value;
+		this.applyProp(ariaControlsProp, value);
+		this.syncAriaControls();
+	}
+
+	/**
+	 * Pushes the elements referenced by `_ariaControls` onto the native control via
+	 * `ariaControlsElements`: plain `aria-controls` IDREFs cannot cross the shadow boundary, and the
+	 * control — not the host — is the element assistive technology operates. Same lifecycle as
+	 * `syncAriaDetails`: every render re-resolves and writes only changes. The value is read from the
+	 * cache field — the shared store types are scoped to the base prop set, which has no
+	 * `ariaControls`.
+	 */
+	private syncAriaControls(): void {
+		const target = this.host?.shadowRoot?.querySelector<HTMLElement>('input, select, textarea');
+		if (!target || !('ariaControlsElements' in target)) {
+			return;
+		}
+		const elements = resolveTargets(this.host, this.ariaControlsValue);
+		const pushed = this.pushedControlsElements;
+		const changed =
+			target !== this.ariaControlsTarget ||
+			(pushed?.length ?? 0) !== elements.length ||
+			(pushed?.some((element, index) => element !== elements[index]) ?? false);
+		if (!changed) {
+			return;
+		}
+		this.ariaControlsTarget = target;
+		this.pushedControlsElements = elements;
+		(target as HTMLElement & { ariaControlsElements: HTMLElement[] | null }).ariaControlsElements = elements.length ? elements : null;
+	}
 
 	protected applyAriaDetails(value?: string): void {
 		this.applyProp(ariaDetailsProp, value);

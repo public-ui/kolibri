@@ -23,6 +23,7 @@ import {
 } from '../../internal/props';
 import type {
 	AccessKeyPropType,
+	AriaControlsPropType,
 	AriaDetailsPropType,
 	CheckedPropType,
 	ClickableElement,
@@ -108,6 +109,20 @@ export class KolInputCheckbox
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * References the element the checkbox controls (e.g. a region revealed by activating the
+	 * checkbox) as an ID or ID list. The reference is pushed to the native input as
+	 * `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. The checkbox
+	 * role does not support `aria-expanded` — the target region communicates its own visibility.
+	 */
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
+
+	@Watch('_ariaControls')
+	public watchAriaControls(value?: AriaControlsPropType): void {
+		this.applyAriaControls(value);
 	}
 
 	/**
@@ -397,6 +412,7 @@ export class KolInputCheckbox
 	public componentWillLoad(): void {
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchChecked(this._checked);
 		this.watchDisabled(this._disabled);

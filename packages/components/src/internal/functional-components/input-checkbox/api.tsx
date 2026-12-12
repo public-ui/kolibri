@@ -1,5 +1,6 @@
 import {
 	accessKeyProp,
+	ariaControlsProp,
 	checkboxValueProp,
 	checkedProp,
 	iconsInputCheckboxProp,
@@ -18,6 +19,7 @@ export const inputCheckboxPropsConfig = {
 	optional: [
 		...formFieldBasePropsConfig.optional,
 		accessKeyProp,
+		ariaControlsProp,
 		checkboxValueProp,
 		checkedProp,
 		iconsInputCheckboxProp,

@@ -149,6 +149,15 @@ test.describe(COMPONENT_NAME, () => {
 		expect(isFocused).toBe(true);
 	});
 
+	test(`should push the aria-controls target as an element reference onto the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-controls="more-details"></kol-input-checkbox><div id="more-details">Details</div>`);
+		await expect
+			.poll(() =>
+				page.locator('input').evaluate((el) => ((el as HTMLElement & { ariaControlsElements?: HTMLElement[] }).ariaControlsElements ?? []).map((el) => el.id)),
+			)
+			.toEqual(['more-details']);
+	});
+
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
 		await page.setContent(`<button>Before</button><kol-input-checkbox _label="Checkbox"></kol-input-checkbox><button>After</button>`);
 
