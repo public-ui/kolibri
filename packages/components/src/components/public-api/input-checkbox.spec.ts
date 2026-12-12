@@ -39,7 +39,7 @@ const KOL_INPUT_CHECKBOX_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AriaControlsPropType',
 		required: false,
-		doc: 'References the element the checkbox controls (e.g. a region revealed by activating the checkbox) as an ID or ID list, rendered as `aria-controls` on the native input. The checkbox role does not support `aria-expanded` — the target region communicates its own visibility.',
+		doc: 'References the element the checkbox controls (e.g. a region revealed by activating the checkbox) as an ID or ID list. The reference is pushed to the native input as `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. The checkbox role does not support `aria-expanded` — the target region communicates its own visibility.',
 	},
 	_ariaDetails: {
 		kind: 'prop',

@@ -113,7 +113,8 @@ export class KolInputCheckbox
 
 	/**
 	 * References the element the checkbox controls (e.g. a region revealed by activating the
-	 * checkbox) as an ID or ID list, rendered as `aria-controls` on the native input. The checkbox
+	 * checkbox) as an ID or ID list. The reference is pushed to the native input as
+	 * `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. The checkbox
 	 * role does not support `aria-expanded` — the target region communicates its own visibility.
 	 */
 	@Prop()
@@ -513,7 +514,6 @@ export class KolInputCheckbox
 			label: this.getRenderProp('label'),
 			value: this.getRenderProp('value') as string,
 			accessKey: this.getRenderProp('accessKey') || undefined,
-			...(this.getRenderProp('ariaControls') ? { 'aria-controls': this.getRenderProp('ariaControls') } : {}),
 			disabled: this.getRenderProp('disabled'),
 			// An empty `_name` is rendered as `name=""`; without `_name` the attribute is missing.
 			name: this._name === undefined || this._name === null ? undefined : this.getRenderProp('name'),
