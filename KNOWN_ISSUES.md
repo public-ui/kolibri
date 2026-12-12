@@ -12,6 +12,7 @@
 
 - **Fallback:** `_label` and `_hint` work with every screen reader.
 - **Verify with:** NVDA or JAWS on Chromium, where element references are followed.
+- **Same pattern:** the checkbox `_ariaControls` (#11840) pushes `ariaControlsElements` onto the native input the same way — the VoiceOver gap applies there as well.
 - **Reproduce:** Sample route `input-text/aria-details` stacks the control group from plain native markup over `demo-input-light`/`demo-input-shadow` (native web components, see [demo-input-wc.ts](./packages/samples/react/src/@shared/demo-input-wc.ts)) to the KoliBri fields; `table/aria-labelledby` is the equivalent for the table.
 
 [Chromium issue 41469336](https://issues.chromium.org/issues/41469336),
