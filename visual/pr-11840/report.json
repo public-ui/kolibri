@@ -1,10 +1,10 @@
 {
 	"schema": 1,
 	"pr": 11840,
-	"head": "b43d916b4fdc276207b488bebdfd8ae167265240",
+	"head": "e2d5e571dc1daeb007b84d9d7e1f745f6f6fbd5b",
 	"repository": "public-ui/kolibri",
-	"runId": 48928815137,
-	"generatedAt": "2026-12-12T04:19:11.898Z",
+	"runId": 48931468564,
+	"generatedAt": "2026-12-12T04:51:51.594Z",
 	"digest": "sha256:f1da6a7ac26384fa0507c04c4cbcb82a07564077fff25aeb9d77d6ba61d4e7c2",
 	"baseline": {
 		"sha": "47991f4935675ae63a77965cb47f678b842c2879",
@@ -2802,7 +2802,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		},
 		{
 			"package": "theme-default",
@@ -5551,7 +5562,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		},
 		{
 			"package": "theme-desy",
@@ -8294,7 +8316,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		},
 		{
 			"package": "theme-ecl",
@@ -11037,7 +11070,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		},
 		{
 			"package": "theme-kern",
@@ -13786,7 +13830,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		},
 		{
 			"package": "unstyled",
@@ -16529,7 +16584,18 @@
 				}
 			],
 			"errors": [],
-			"otherFailures": []
+			"otherFailures": [
+				{
+					"test": "snapshot for combobox/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on combobox/open-listbox?open-listbox=true: aria-required-attr"
+				},
+				{
+					"test": "snapshot for single-select/open-listbox?open-listbox=true",
+					"file": "axe-snapshots.spec.js",
+					"message": "Error: axe violations on single-select/open-listbox?open-listbox=true: aria-required-attr"
+				}
+			]
 		}
 	]
 }
