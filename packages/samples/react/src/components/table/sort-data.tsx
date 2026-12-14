@@ -26,13 +26,7 @@ const compareByDate =
 const HEADERS_HORIZONTAL: KoliBriTableHeaders = {
 	horizontal: [
 		[
-			{
-				label: 'order',
-				key: 'order',
-				textAlign: 'center',
-				width: 160,
-				compareFn: (data0: KoliBriTableDataType, data1: KoliBriTableDataType) => (data0 as Data).order - (data1 as Data).order,
-			},
+			{ label: 'order', key: 'order', textAlign: 'center', width: 160 },
 			{
 				label: 'date',
 				key: 'date',
