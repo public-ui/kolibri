@@ -42,7 +42,12 @@ export const SingleSelectCases = ({ blockIdPrefix, snapshotOnly, ...props }: Sin
 					_label="Label"
 					_placeholder="Placeholder"
 					_required
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+						_allowMarkdown: true,
+					}}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('access-key')}>
