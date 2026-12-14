@@ -27,22 +27,13 @@ export const TableStatelessAsync: FC = () => {
 		getAsyncData().then((result: Awaited<ReturnType<typeof getAsyncData>>) => {
 			setComplexData(result.COMPLEX_DATA.slice(0, 15));
 
+			// Single sort: sorting one column resets the other one.
 			if (sortKey === 'id') {
-				if (sortID === 'NOS') {
-					// Keeping the name column sorted changes a single aria-sort header only, so NVDA reads the change aloud.
-					setSortID('ASC');
-				} else {
-					setSortID('NOS');
-				}
+				setSortName('NOS');
+				setSortID(sortID === 'NOS' ? 'ASC' : 'NOS');
 			} else if (sortKey === 'common_name') {
-				if (sortName === 'NOS') {
-					// Two headers change their aria-sort at once (multi sort collapses to a single sort). NVDA stays silent about this change.
-					setSortID('NOS');
-					setSortName('ASC');
-				} else {
-					// Only the name header changes its aria-sort, so NVDA reads the change aloud.
-					setSortName('NOS');
-				}
+				setSortID('NOS');
+				setSortName(sortName === 'NOS' ? 'ASC' : 'NOS');
 			}
 
 			setLoading(false);
@@ -59,8 +50,8 @@ export const TableStatelessAsync: FC = () => {
 			<SampleDescription>
 				<p>
 					This sample shows how KolTableStateless can be used async and with KolPagination. A backend would sort and page in real life, so the app applies the
-					sort state itself after loading. Sorting the name column collapses the multi sort and demonstrates that NVDA stays silent when two headers change
-					their aria-sort at once (see <a href="https://github.com/public-ui/kolibri/issues/10636">#10636</a>).
+					sort state itself after loading and keeps a single sorted column. NVDA reads the toggle of a single sorted header aloud, but stays silent when
+					switching columns changes two headers at once (see <a href="https://github.com/public-ui/kolibri/issues/10636">#10636</a>).
 				</p>
 			</SampleDescription>
 
