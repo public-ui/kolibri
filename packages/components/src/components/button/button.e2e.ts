@@ -29,6 +29,24 @@ test.describe('kol-button', () => {
 			await page.setContent('<kol-button _label="Filter entfernen" _hide-label _aria-label="Aktion 4"></kol-button>');
 			await expect.poll(() => getAriaLabel(page)).toBe('Filter entfernen');
 		});
+
+		test('re-checks the stored _ariaLabel when the visible label changes at runtime', async ({ page }) => {
+			await page.setContent('<kol-button _label="Entferne Filter" _aria-label="Entferne Filter Name" _hide-label></kol-button>');
+			await expect.poll(() => getAriaLabel(page)).toBe('Entferne Filter Name');
+
+			const kolButton = page.locator('kol-button');
+			await kolButton.evaluate((element: HTMLKolButtonElement) => {
+				element._label = 'Aktion';
+			});
+			await page.waitForChanges();
+			await expect.poll(() => getAriaLabel(page)).toBe('Aktion');
+
+			await kolButton.evaluate((element: HTMLKolButtonElement) => {
+				element._label = 'Entferne';
+			});
+			await page.waitForChanges();
+			await expect.poll(() => getAriaLabel(page)).toBe('Entferne Filter Name');
+		});
 	});
 
 	test.describe('Callbacks', () => {
