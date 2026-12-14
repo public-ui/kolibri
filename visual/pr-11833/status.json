@@ -2,9 +2,9 @@
 	"schema": 1,
 	"state": "success",
 	"description": "No visual changes",
-	"computedAt": "2026-12-14T09:43:42.508Z",
+	"computedAt": "2026-12-14T09:46:28.522Z",
 	"pr": 11833,
-	"head": "38c31fd3314e90139061ff3f0956a82dc2035258",
+	"head": "72877458d8c337144cfce9780b2594fb9e303d43",
 	"digest": "sha256:5ab12ba16470ad5bb0465941916a08ce9521008a5c408addfde904c57949ea13",
 	"counts": {
 		"changes": 0,
