@@ -84,15 +84,17 @@ async function readBlockIds(page, selector) {
 }
 
 /**
- * Moves a block down to the next whole pixel. A fractional position alters the anti-aliasing of the
- * whole block, so without this a fractional height change of one block would alter the screenshots of
- * all blocks below it. The relative offset leaves the layout of the page untouched.
+ * Moves the page down until the block starts at a whole pixel. A fractional position alters the
+ * anti-aliasing of the whole block, so without this a fractional height change of one block would alter
+ * the screenshots of all blocks below it. Moving the block alone would push it over the block below,
+ * whose top edge would then appear in the screenshot.
  */
 const snapToWholePixel = (element) => {
-	element.style.position = 'relative';
-	element.style.top = '';
+	const page = document.documentElement;
+	page.style.position = 'relative';
+	page.style.top = '';
 	const top = element.getBoundingClientRect().top + window.scrollY;
-	element.style.top = `${Math.ceil(top) - top}px`;
+	page.style.top = `${Math.ceil(top) - top}px`;
 };
 
 /** Captures one element screenshot per block id and fails on blocks that stay invisible or zero-sized. */
