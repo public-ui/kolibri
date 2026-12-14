@@ -113,14 +113,11 @@ exports[`FormFieldFC renders a hidden message 1`] = `
         <span class="visually-hidden">
           kol-form-field-error-addon
         </span>
-        <span>
+        <span id="field-msg-nonce">
           Error
         </span>
       </div>
     </div>
-    <span class="visually-hidden" id="field-msg-nonce">
-      Error
-    </span>
   </span>
 </div>
 `;
@@ -171,14 +168,11 @@ exports[`FormFieldFC renders a touched error message 1`] = `
         <span class="visually-hidden">
           kol-form-field-error-addon
         </span>
-        <span>
+        <span id="field-msg-nonce">
           Error
         </span>
       </div>
     </div>
-    <span class="visually-hidden" id="field-msg-nonce">
-      Error
-    </span>
   </span>
 </div>
 `;

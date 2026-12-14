@@ -537,14 +537,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -587,14 +584,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1159,14 +1153,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1209,14 +1200,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1812,14 +1800,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1862,14 +1847,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -2403,14 +2385,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -2453,14 +2432,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3025,14 +3001,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3075,14 +3048,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3647,14 +3617,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3697,14 +3664,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4300,14 +4264,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4350,14 +4311,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4891,14 +4849,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4941,14 +4896,11 @@ exports[`kol-input-checkbox should render with _label="Label" _name="field" _pla
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="input-checkbox-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="input-checkbox-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>

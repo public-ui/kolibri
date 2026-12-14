@@ -211,14 +211,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -268,14 +265,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -852,14 +846,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               This is a combined error message
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          This is a combined error message
-        </span>
       </span>
     </div>
   </template>
@@ -1227,14 +1218,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1284,14 +1272,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1789,14 +1774,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -1846,14 +1828,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -2468,14 +2447,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -2525,14 +2501,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3337,14 +3310,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3394,14 +3364,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3899,14 +3866,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -3956,14 +3920,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4888,14 +4849,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -4945,14 +4903,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -5681,14 +5636,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -5738,14 +5690,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -6436,14 +6385,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -6493,14 +6439,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -7287,14 +7230,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -7346,14 +7286,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -8106,14 +8043,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
@@ -8168,14 +8102,11 @@ exports[`kol-select should render with _label="Label" _name="field" _placeholder
             <span class="visually-hidden">
               kol-form-field-error-addon
             </span>
-            <span>
+            <span id="select-msg-nonce">
               Es ist ein Fehler aufgetreten
             </span>
           </div>
         </div>
-        <span class="visually-hidden" id="select-msg-nonce">
-          Es ist ein Fehler aufgetreten
-        </span>
       </span>
     </div>
   </template>
