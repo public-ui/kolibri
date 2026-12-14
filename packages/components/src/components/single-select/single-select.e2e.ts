@@ -754,6 +754,60 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await readEvents(page)).toEqual([]);
 		});
 	});
+
+	test.describe('Keyboard navigation with disabled options at both ends', () => {
+		const EDGE_OPTIONS = [
+			{ label: 'One', value: '1', disabled: true },
+			{ label: 'Two', value: '2', disabled: true },
+			{ label: 'Three', value: '3' },
+			{ label: 'Four', value: '4' },
+			{ label: 'Five', value: '5' },
+			{ label: 'Six', value: '6' },
+			{ label: 'Seven', value: '7', disabled: true },
+			{ label: 'Eight', value: '8', disabled: true },
+			{ label: 'Nine', value: '9', disabled: true },
+		];
+		test.beforeEach(async ({ page }) => {
+			await setContentWithRetry(
+				page,
+				`<form><kol-single-select _label="Input" _options='${JSON.stringify(EDGE_OPTIONS)}'></kol-single-select><button id="after" type="button">After</button></form>`,
+			);
+			await page.locator('.kol-single-select__input').focus();
+			await page.waitForChanges();
+		});
+
+		test('wraps over the disabled options to the enabled options at the opposite end', async ({ page }) => {
+			// The first ArrowUp opens the picker; the second moves from the search field past the
+			// disabled end of the list to its last enabled option.
+			await page.keyboard.press('ArrowUp');
+			await page.waitForChanges();
+			await page.keyboard.press('ArrowUp');
+			await page.waitForChanges();
+			expect(await getActiveOptionText(page)).toBe('Six');
+
+			const steps: [string, string][] = [
+				['ArrowDown', 'Three'], // ArrowDown from the last enabled option wraps to the first
+				['ArrowUp', 'Six'], // ArrowUp from the first wraps to the last — both skip the disabled ends
+				['ArrowDown', 'Three'],
+				['ArrowDown', 'Four'], // plain step inside the enabled run
+				['ArrowUp', 'Three'], // an enabled predecessor is a plain upward step
+				['ArrowUp', 'Six'], // and from the first enabled option it wraps to the last again
+			];
+			for (const [key, active] of steps) {
+				await page.keyboard.press(key);
+				await page.waitForChanges();
+				expect([key, await getActiveOptionText(page)]).toEqual([key, active]);
+			}
+		});
+
+		test('opens the picker with ArrowDown on the first enabled option', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await getActiveOptionText(page)).toBe('Three');
+		});
+	});
 });
 
 test.describe('reopen after clear and unmatched filter', () => {

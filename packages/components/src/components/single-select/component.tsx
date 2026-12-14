@@ -716,7 +716,7 @@ export class KolSingleSelect
 				break;
 			case 'ArrowUp':
 				event.preventDefault();
-				this.moveFocus(-1);
+				this.moveFocus(-1, -1);
 				break;
 			case 'ArrowLeft':
 			case 'ArrowRight':
