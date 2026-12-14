@@ -1,10 +1,12 @@
 import type { FC } from 'react';
 import React, { useState } from 'react';
 
-import { KolButton, KolForm, KolInputCheckbox, KolInputRadio } from '@public-ui/react-v19';
+import { KolButton, KolInputCheckbox, KolInputRadio } from '@public-ui/react-v19';
 
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SampleForm } from '../SampleForm';
+import { SnapshotHide } from '../SnapshotHide';
 
 import type { OrientationPropType } from '@public-ui/components';
 export const InputRadioHorizontal: FC = () => {
@@ -32,17 +34,19 @@ export const InputRadioHorizontal: FC = () => {
 				</p>
 			</SampleDescription>
 
-			<div className="flex gap-4">
-				<KolButton _label="Click me a few times" _on={{ onClick: showClick }} />
-				<KolInputCheckbox _label="Switch orientation (horizontal/vertical)" _on={{ onChange: toggleOrientation }} _variant="switch" />
-			</div>
+			<SnapshotHide>
+				<div className="flex gap-4">
+					<KolButton _label="Click me a few times" _on={{ onClick: showClick }} />
+					<KolInputCheckbox _label="Switch orientation (horizontal/vertical)" _on={{ onChange: toggleOrientation }} _variant="switch" />
+				</div>
+			</SnapshotHide>
 			{show && (
-				<KolForm>
+				<SampleForm>
 					<SampleBlock id="orientation" className="container my-4 d-grid gap-4">
 						<KolInputRadio _label={`Test (${orientation})`} _options={options} _orientation={orientation} _required />
 						<KolInputRadio _hideLabel _label={`Test (${orientation})`} _options={options} _orientation={orientation} _required />
 					</SampleBlock>
-				</KolForm>
+				</SampleForm>
 			)}
 		</div>
 	);

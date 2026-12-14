@@ -1,9 +1,10 @@
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 
-import { KolForm, KolInputPassword } from '@public-ui/react-v19';
+import { KolInputPassword } from '@public-ui/react-v19';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SampleForm } from '../SampleForm';
 
 export const InputPasswordShowPassword: FC = () => {
 	const passwordRef = useRef<HTMLKolInputPasswordElement>(null);
@@ -17,8 +18,8 @@ export const InputPasswordShowPassword: FC = () => {
 				</p>
 			</SampleDescription>
 
-			<SampleBlock id="show-password">
-				<KolForm className="w-full">
+			<SampleForm className="w-full">
+				<SampleBlock id="show-password">
 					<KolInputPassword _placeholder="With 'Show password' button" _label="Password" ref={passwordRef} className="block" _visibilityToggle={true} />
 					<KolInputPassword
 						_placeholder="With 'Show password' button"
@@ -36,8 +37,8 @@ export const InputPasswordShowPassword: FC = () => {
 						_disabled
 						_visibilityToggle={true}
 					/>
-				</KolForm>
-			</SampleBlock>
+				</SampleBlock>
+			</SampleForm>
 		</>
 	);
 };

@@ -2,6 +2,8 @@ import { KolHeading } from '@public-ui/react-v19';
 import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import React from 'react';
 
+import { SnapshotHide } from './SnapshotHide';
+
 type SampleGroupProps = PropsWithChildren<
 	{
 		/** Optional heading rendered above the group content. */
@@ -20,8 +22,8 @@ type SampleGroupProps = PropsWithChildren<
  */
 export const SampleGroup: FC<SampleGroupProps> = ({ heading, level = 2, children, ...rest }) => (
 	<section {...rest}>
-		{/* The heading is sample chrome, not component content: it stays outside the captured blocks so heading changes never invalidate snapshots. */}
-		{heading ? <KolHeading _level={level} _label={heading} /> : null}
+		{/* The heading is sample chrome, not component content: it is hidden in snapshots like the one of `SampleBlock`. */}
+		<SnapshotHide>{heading ? <KolHeading _level={level} _label={heading} /> : null}</SnapshotHide>
 		{children}
 	</section>
 );

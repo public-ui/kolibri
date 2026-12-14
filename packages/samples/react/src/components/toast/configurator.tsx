@@ -6,6 +6,7 @@ import { ToasterService } from '@public-ui/components';
 import { KolAlert, KolButton, KolInputRadio, KolLink } from '@public-ui/react-v19';
 
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 import type { FC } from 'react';
 
@@ -69,23 +70,27 @@ export const ToastConfigurator: FC = () => {
 
 	return (
 		<>
-			<KolAlert _label="Component is DEPRECATED" _type="error" _variant="card" className="header-alert">
-				For more information, please refer&nbsp;
-				<KolLink _href="https://public-ui.github.io/en/docs/components/toaster" _target="_blank" _label="to the documentation"></KolLink>.
-			</KolAlert>
+			<SnapshotHide>
+				<KolAlert _label="Component is DEPRECATED" _type="error" _variant="card" className="header-alert">
+					For more information, please refer&nbsp;
+					<KolLink _href="https://public-ui.github.io/en/docs/components/toaster" _target="_blank" _label="to the documentation"></KolLink>.
+				</KolAlert>
+			</SnapshotHide>
 			<SampleDescription>
 				<p>
 					This sample demonstrates the toast service with all its options. Use the configuration below to choose a toast type and open a toast with the card
 					variant.
 				</p>
 			</SampleDescription>
-			<section className="grid gap-4">
-				<KolInputRadio _orientation="horizontal" _label="Toast type" _value={selectedType} _options={toastTypeOptions} _on={{ onChange: handleTypeChange }} />
-				<div className="flex flex-wrap gap-2">
-					<KolButton _label={`Open ${selectedType} toast`} _on={{ onClick: handleConfiguredToast }}></KolButton>
-					<KolButton _label="Close all toasts" _on={{ onClick: closeAll }}></KolButton>
-				</div>
-			</section>
+			<SnapshotHide>
+				<section className="grid gap-4">
+					<KolInputRadio _orientation="horizontal" _label="Toast type" _value={selectedType} _options={toastTypeOptions} _on={{ onChange: handleTypeChange }} />
+					<div className="flex flex-wrap gap-2">
+						<KolButton _label={`Open ${selectedType} toast`} _on={{ onClick: handleConfiguredToast }}></KolButton>
+						<KolButton _label="Close all toasts" _on={{ onClick: closeAll }}></KolButton>
+					</div>
+				</section>
+			</SnapshotHide>
 		</>
 	);
 };

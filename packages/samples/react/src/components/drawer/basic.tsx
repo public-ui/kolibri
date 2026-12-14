@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router';
 import type { AlignPropType } from '@public-ui/components';
 import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react-v19';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 import { DrawerRadioAlign } from './partials/align';
 export const DrawerBasic: FC = () => {
@@ -27,18 +28,20 @@ export const DrawerBasic: FC = () => {
 				<p>KolDrawer shows a dialog attached to one of the sides of the viewport, when opened. This sample illustrates the four alignments.</p>
 			</SampleDescription>
 
-			<DrawerRadioAlign value={align} onChange={(_, value) => setAlign(value as AlignPropType)} />
+			<SnapshotHide>
+				<DrawerRadioAlign value={align} onChange={(_, value) => setAlign(value as AlignPropType)} />
 
-			<KolInputCheckbox
-				_label="Drawer has closer"
-				className="mb-4"
-				_checked={hasCloser}
-				_on={{
-					onInput: (_, value) => {
-						setHasCloser((value as null | boolean) === true);
-					},
-				}}
-			/>
+				<KolInputCheckbox
+					_label="Drawer has closer"
+					className="mb-4"
+					_checked={hasCloser}
+					_on={{
+						onInput: (_, value) => {
+							setHasCloser((value as null | boolean) === true);
+						},
+					}}
+				/>
+			</SnapshotHide>
 
 			<div className="flex flex-wrap gap-4">
 				<KolDrawer
@@ -54,10 +57,14 @@ export const DrawerBasic: FC = () => {
 							Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
 							voluptua.
 						</p>
-						<KolButton _label="Close drawer" _on={{ onClick: () => drawerElement.current?.close() }} />
+						<SnapshotHide>
+							<KolButton _label="Close drawer" _on={{ onClick: () => drawerElement.current?.close() }} />
+						</SnapshotHide>
 					</div>
 				</KolDrawer>
-				<KolButton _label="Open drawer" _on={{ onClick: () => drawerElement.current?.showModal() }} />
+				<SnapshotHide>
+					<KolButton _label="Open drawer" _on={{ onClick: () => drawerElement.current?.showModal() }} />
+				</SnapshotHide>
 			</div>
 		</>
 	);

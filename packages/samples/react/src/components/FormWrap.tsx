@@ -1,10 +1,12 @@
 import React from 'react';
 
-import { KolButton, KolForm } from '@public-ui/react-v19';
+import { KolButton } from '@public-ui/react-v19';
+
+import { SampleForm } from './SampleForm';
 
 export const FormWrap = <P,>({ RefComponent: Component, showButtons = true, ...props }: { RefComponent: any; showButtons?: boolean } & Partial<P>) => {
 	return (
-		<KolForm className="w-full">
+		<SampleForm className="w-full">
 			<div className="grid gap-4">
 				<Component {...props} />
 				{showButtons && (
@@ -24,6 +26,6 @@ export const FormWrap = <P,>({ RefComponent: Component, showButtons = true, ...p
 					</div>
 				)}
 			</div>
-		</KolForm>
+		</SampleForm>
 	);
 };

@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import React from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 export const InputTextHideLabel: FC = () => (
 	<div className="grid gap-4">
@@ -24,9 +25,11 @@ export const InputTextHideLabel: FC = () => (
 		<SampleBlock id="address-group">
 			<fieldset className="grid md:grid-cols-2 gap-4">
 				<legend>Street Address</legend>
-				<KolAlert className="col-span-2" _level={0} _type="error">
-					Please complete the address
-				</KolAlert>
+				<SnapshotHide>
+					<KolAlert className="col-span-2" _level={0} _type="error">
+						Please complete the address
+					</KolAlert>
+				</SnapshotHide>
 				<KolInputText
 					_hideLabel
 					_hideMsg

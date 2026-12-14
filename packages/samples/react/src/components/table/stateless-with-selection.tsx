@@ -1,9 +1,10 @@
 import type { KoliBriTableCell, KoliBriTableSelection, KoliBriTableSelectionKeys } from '@public-ui/components';
 import { createReactRenderElement, KolButton, KolTableStateless } from '@public-ui/react-v19';
 import type { FC } from 'react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useAlert } from '../../hooks/useAlert';
 import { getRoot } from '../../shares/react-roots';
+import { SnapshotContext } from '../../shares/SnapshotContext';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
@@ -32,6 +33,7 @@ function KolButtonWrapper({ label }: { label: string }) {
 }
 
 export const TableStatelessWithSelection: FC = () => {
+	const isSnapshot = useContext(SnapshotContext);
 	const [selectedKeys, setSelectedKeys] = useState<KoliBriTableSelectionKeys>(['AAA1002', 'AAA1004']);
 
 	const selection: KoliBriTableSelection = {
@@ -81,7 +83,8 @@ export const TableStatelessWithSelection: FC = () => {
 							[
 								{ key: 'id', label: '#ID', textAlign: 'left', width: 70 },
 								{ key: 'name', label: 'Name', textAlign: 'left', width: 200 },
-								{ key: 'action', label: 'Action', textAlign: 'left', render: renderButton, width: 100 },
+								/* The column is left out of snapshots: its KolButton is not under test. */
+								...(isSnapshot ? [] : [{ key: 'action', label: 'Action', textAlign: 'left' as const, render: renderButton, width: 100 }]),
 							],
 						],
 					}}

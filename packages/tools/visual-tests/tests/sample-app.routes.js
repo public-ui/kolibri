@@ -20,7 +20,7 @@ const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
  *   - forceFullPage: boolean (Default: false) – capture the route as one full-page screenshot instead
  *     of one element screenshot per `data-visual-block` container. Required for routes without blocks:
  *     overlays that extend beyond any block (dialog, drawer, toast, open popover), focus-dependent
- *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
+ *     content (skip-nav) and deliberate composition tests (scenarios/*, handout/basic).
  *   - viewportSize:
  *     - width (Default: 800)
  *     - height (Default: 400)
@@ -409,7 +409,8 @@ ROUTES.set('link/target');
 ROUTES.set('link/link-variant');
 ROUTES.set('modal/basic?show-dialog=true', {
 	snapshot: {
-		forceFullPage: true,
+		// The deprecated route wraps the dialog sample, so its snapshot would be identical to `dialog/basic`.
+		skip: true,
 		viewportSize: {
 			width: 1920,
 			height: 600,

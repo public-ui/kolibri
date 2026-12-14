@@ -83,6 +83,18 @@ async function readBlockIds(page, selector) {
 	return page.$$eval(selector, (elements) => elements.map((element) => element.getAttribute('data-visual-block')));
 }
 
+/**
+ * Moves a block down to the next whole pixel. A fractional position alters the anti-aliasing of the
+ * whole block, so without this a fractional height change of one block would alter the screenshots of
+ * all blocks below it. The relative offset leaves the layout of the page untouched.
+ */
+const snapToWholePixel = (element) => {
+	element.style.position = 'relative';
+	element.style.top = '';
+	const top = element.getBoundingClientRect().top + window.scrollY;
+	element.style.top = `${Math.ceil(top) - top}px`;
+};
+
 /** Captures one element screenshot per block id and fails on blocks that stay invisible or zero-sized. */
 async function captureBlocks(page, route, blockIds, snapshotName, suffix, options) {
 	for (const blockId of blockIds) {
@@ -97,6 +109,7 @@ async function captureBlocks(page, route, blockIds, snapshotName, suffix, option
 				`Route "${route}": data-visual-block "${blockId}" is not visible or has zero size${suffix ? ` at ${NARROW_VIEWPORT.width}px viewport width` : ''}`,
 			);
 		}
+		await block.evaluate(snapToWholePixel);
 		await captureSnapshot(block, `${snapshotName}--${blockId}${suffix}.png`, options);
 	}
 }
@@ -107,8 +120,10 @@ ROUTES.forEach((options, route) => {
 		return;
 	}
 	test(`snapshot for ${route}`, async ({ page }) => {
-		const hideMenusParam = `${route.includes('?') ? '&' : '?'}hideMenus`;
-		await page.goto(`/#${route}${hideMenusParam}`);
+		/* `snapshot` additionally removes the components a sample needs but does not test (see SnapshotHide in
+		   @public-ui/sample-react). The axe tests leave it out, so they keep checking the complete samples. */
+		const snapshotParams = `${route.includes('?') ? '&' : '?'}hideMenus&snapshot`;
+		await page.goto(`/#${route}${snapshotParams}`);
 		await page.waitForLoadState('networkidle');
 		await page.waitForSelector('.loading', { state: 'hidden' });
 		await page.addStyleTag({

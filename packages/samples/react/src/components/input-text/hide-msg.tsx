@@ -3,6 +3,7 @@ import type { FC } from 'react';
 import React from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 export const InputTextHideMsg: FC = () => (
 	<div className="grid gap-4">
@@ -19,9 +20,11 @@ export const InputTextHideMsg: FC = () => (
 		<SampleBlock id="combined-error">
 			<fieldset className="grid md:grid-cols-2 gap-4">
 				<legend>Combined input field</legend>
-				<KolAlert className="col-span-2" _level={0} _type="error">
-					This is a combined error message
-				</KolAlert>
+				<SnapshotHide>
+					<KolAlert className="col-span-2" _level={0} _type="error">
+						This is a combined error message
+					</KolAlert>
+				</SnapshotHide>
 				<KolInputText _msg={{ _type: 'error', _description: 'This is a combined error message' }} _hideMsg _label="First input" _touched />
 				<KolInputText _msg={{ _type: 'error', _description: 'This is a combined error message' }} _hideMsg _label="Second input with error" _touched />
 			</fieldset>

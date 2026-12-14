@@ -6,6 +6,7 @@ import { HideMenusContext } from '../../shares/HideMenusContext';
 import { getRandomEmoji } from '../../shares/randomEmoji';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 export const TreeBasic: FC = () => {
 	const hideMenus = useContext(HideMenusContext);
@@ -68,12 +69,14 @@ export const TreeBasic: FC = () => {
 
 			<p>Current tree item: {subPage ?? 'none'}</p>
 
-			<div className="flex flex-wrap gap-2">
-				<KolButton _label="Change label for '1 Home'" _on={{ onClick: updateHomeLabel }}></KolButton>
-				<KolButton _label="Toggle '2.1.2.2 Pets'" _on={{ onClick: () => setShowPets(!showPets) }}></KolButton>
-				<KolButton _label="Toggle '2.2.1 Europe' (two levels at once)" _on={{ onClick: () => setShowEurope(!showEurope) }}></KolButton>
-				<KolButton _label="Toggle '3. Products'" _on={{ onClick: () => setShowProducts(!showProducts) }}></KolButton>
-			</div>
+			<SnapshotHide>
+				<div className="flex flex-wrap gap-2">
+					<KolButton _label="Change label for '1 Home'" _on={{ onClick: updateHomeLabel }}></KolButton>
+					<KolButton _label="Toggle '2.1.2.2 Pets'" _on={{ onClick: () => setShowPets(!showPets) }}></KolButton>
+					<KolButton _label="Toggle '2.2.1 Europe' (two levels at once)" _on={{ onClick: () => setShowEurope(!showEurope) }}></KolButton>
+					<KolButton _label="Toggle '3. Products'" _on={{ onClick: () => setShowProducts(!showProducts) }}></KolButton>
+				</div>
+			</SnapshotHide>
 		</>
 	);
 };

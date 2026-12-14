@@ -4,6 +4,7 @@ import React from 'react';
 import { useAlert } from '../../hooks/useAlert';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 export const ButtonShortKey: FC = () => {
 	const { dummyClickEventHandler } = useAlert();
@@ -44,18 +45,20 @@ export const ButtonShortKey: FC = () => {
 				</p>
 			</SampleDescription>
 
-			<KolAlert _label="Short keys are display-only" _type="info" _variant="card">
-				<p>
-					<code>_shortKey</code> is <strong>purely visual and assistive</strong>: it renders the badge and announces the shortcut via{' '}
-					<code>aria-keyshortcuts</code>, but it does <strong>not</strong> bind a keyboard handler. Pressing the displayed combination on its own does nothing –
-					you have to register the listener yourself (see the interactive example below).
-				</p>
-				<p>
-					If you need a native, browser-handled shortcut instead, use{' '}
-					<KolLink _label="_accessKey" _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey" _target="_blank" />. Note that
-					native access keys are triggered in a browser-specific way (e.g. <kbd>Alt</kbd> + <kbd>Shift</kbd> + key in Chrome on Windows).
-				</p>
-			</KolAlert>
+			<SnapshotHide>
+				<KolAlert _label="Short keys are display-only" _type="info" _variant="card">
+					<p>
+						<code>_shortKey</code> is <strong>purely visual and assistive</strong>: it renders the badge and announces the shortcut via{' '}
+						<code>aria-keyshortcuts</code>, but it does <strong>not</strong> bind a keyboard handler. Pressing the displayed combination on its own does nothing
+						– you have to register the listener yourself (see the interactive example below).
+					</p>
+					<p>
+						If you need a native, browser-handled shortcut instead, use{' '}
+						<KolLink _label="_accessKey" _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey" _target="_blank" />. Note that
+						native access keys are triggered in a browser-specific way (e.g. <kbd>Alt</kbd> + <kbd>Shift</kbd> + key in Chrome on Windows).
+					</p>
+				</KolAlert>
+			</SnapshotHide>
 
 			<div className="grid gap-8">
 				<SampleBlock id="short-keys" heading="Buttons with Short Keys" fitContent>

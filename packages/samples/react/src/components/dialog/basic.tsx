@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import { KolButton, KolDialog } from '@public-ui/react-v19';
 import { useSearchParams } from 'react-router';
 import { SampleDescription } from '../SampleDescription';
+import { SnapshotHide } from '../SnapshotHide';
 
 export const DialogBasic: FC = () => {
 	const [searchParams] = useSearchParams();
@@ -49,18 +50,24 @@ export const DialogBasic: FC = () => {
 
 			<div className="grid gap-8">
 				<div>
-					<KolButton _label="Open blank dialog" _on={onOpenBlankDialog} />
+					<SnapshotHide>
+						<KolButton _label="Open blank dialog" _on={onOpenBlankDialog} />
+					</SnapshotHide>
 					<KolDialog ref={blankRef} _label="Blank dialog" _variant="blank" _width="40%">
-						<div className="bg-white p-4 rounded shadow">
+						<div className="bg-white text-black p-4 rounded shadow">
 							<p className="mt-0">You must add styling and a close button yourself.</p>
-							<KolButton _label="Open card dialog" className="mr" _on={onOpenCardDialog} />
-							<KolButton _label="Close" _on={onCloseBlankDialog} />
+							<SnapshotHide>
+								<KolButton _label="Open card dialog" className="mr" _on={onOpenCardDialog} />
+								<KolButton _label="Close" _on={onCloseBlankDialog} />
+							</SnapshotHide>
 						</div>
 					</KolDialog>
 				</div>
 
 				<div>
-					<KolButton _label="Open card dialog" _on={onOpenCardDialog} />
+					<SnapshotHide>
+						<KolButton _label="Open card dialog" _on={onOpenCardDialog} />
+					</SnapshotHide>
 					<KolDialog ref={cardRef} _label="Card dialog" _variant="card" _width="30%">
 						<p className="mt-0">This variant wraps content inside a KolCard.</p>
 					</KolDialog>

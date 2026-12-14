@@ -5,6 +5,8 @@ import { NumericFormat, type NumberFormatValues, type NumericFormatProps } from 
 
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
+import { SampleForm } from '../SampleForm';
+import { SnapshotHide } from '../SnapshotHide';
 
 type KolInputTextEvents = {
 	onBlur?: (event: Event) => void;
@@ -172,8 +174,8 @@ export function InputNumberNumberFormatter() {
 				</p>
 			</SampleDescription>
 			<section className="w-full grid gap-4">
-				<SampleBlock id="whole-number">
-					<KolForm>
+				<SampleForm>
+					<SampleBlock id="whole-number">
 						<KolInputNumber
 							_label="Whole number"
 							_step={1}
@@ -192,24 +194,27 @@ export function InputNumberNumberFormatter() {
 								},
 							}}
 						/>
-					</KolForm>
-					<pre className="text-base mt-2">{JSON.stringify({ value, touched }, null, 2)}</pre>
-				</SampleBlock>
+						<pre className="text-base mt-2">{JSON.stringify({ value, touched }, null, 2)}</pre>
+					</SampleBlock>
+				</SampleForm>
 
-				<SampleBlock id="currency">
-					<KolForm _on={{ onSubmit: handleCurrencySubmit }}>
-						<KolNumericFormatController
-							control={currencyForm.control as any}
-							name="currency"
-							decimalScale={2}
-							displayType="input"
-							rules={{ required: 'Please enter a currency amount.' }}
-							_label="Currency"
-							_required
-						/>
-					</KolForm>
-					<pre className="text-base mt-2">{JSON.stringify(currencyValues, null, 2)}</pre>
-				</SampleBlock>
+				{/* Not captured: the currency example renders a KolInputText, which has snapshots of its own. */}
+				<SnapshotHide>
+					<div className="grid gap-4">
+						<KolForm _on={{ onSubmit: handleCurrencySubmit }}>
+							<KolNumericFormatController
+								control={currencyForm.control as any}
+								name="currency"
+								decimalScale={2}
+								displayType="input"
+								rules={{ required: 'Please enter a currency amount.' }}
+								_label="Currency"
+								_required
+							/>
+						</KolForm>
+						<pre className="text-base mt-2">{JSON.stringify(currencyValues, null, 2)}</pre>
+					</div>
+				</SnapshotHide>
 			</section>
 		</>
 	);

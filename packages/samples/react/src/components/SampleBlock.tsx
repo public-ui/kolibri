@@ -2,6 +2,8 @@ import { KolHeading } from '@public-ui/react-v19';
 import type { CSSProperties, FC, HTMLAttributes, PropsWithChildren } from 'react';
 import React from 'react';
 
+import { SnapshotHide } from './SnapshotHide';
+
 /**
  * Converts an arbitrary label into a kebab-case block id, e.g. `Text (hideLabel)` → `text-hide-label`.
  * Use this only for data-driven blocks; prefer hard-coded ids so label changes don't rename snapshots.
@@ -64,8 +66,8 @@ const FIT_CONTENT_STYLE: CSSProperties = { width: 'fit-content' };
  */
 export const SampleBlock: FC<SampleBlockProps> = ({ id, heading, level = 2, className, fitContent, narrow, skipSnapshot, children, ...rest }) => (
 	<section {...rest}>
-		{/* The heading is sample chrome, not component content: it stays outside the captured block so heading changes never invalidate snapshots. */}
-		{heading ? <KolHeading _level={level} _label={heading} /> : null}
+		{/* The heading is sample chrome, not component content: it stays outside the captured block and is hidden in snapshots. */}
+		<SnapshotHide>{heading ? <KolHeading _level={level} _label={heading} /> : null}</SnapshotHide>
 		<div
 			/* Excluded blocks keep their id under a different attribute: the tests only look for
 			   `data-visual-block`, while the debug outline can still find and mark them. */
