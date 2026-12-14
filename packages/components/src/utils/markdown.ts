@@ -43,7 +43,8 @@ const CLOSER_SUFFIX = `(?=$|[${DELIMITER_NEIGHBOUR}])`;
  */
 const CONTENT = '\\S(?:[\\s\\S]*\\S)?';
 
-const HARD_BREAK = /[ \t]{2,}\n/g;
+const LINE_BREAK = /\n/g;
+const LINK = /\[([\s\S]*?)\]\(([^)\s]+)\)/g;
 const STRIKETHROUGH = new RegExp(`~~(${CONTENT})~~`, 'g');
 const ASTERISK_STRONG = new RegExp(`\\*\\*(${CONTENT})\\*\\*`, 'g');
 const ASTERISK_EM = /\*([^\s*](?:[^*]*[^\s*])?)\*/g;
@@ -54,7 +55,7 @@ const TRIPLE_UNDERSCORE_STRONG_EM = new RegExp(`${OPENER_PREFIX}___(${CONTENT})_
 
 const formatInline = (str: string): string =>
 	str
-		.replace(HARD_BREAK, '<br>\n')
+		.replace(LINE_BREAK, '<br>\n')
 		.replace(TRIPLE_ASTERISK_STRONG_EM, '<em><strong>$1</strong></em>')
 		.replace(TRIPLE_UNDERSCORE_STRONG_EM, '$1<em><strong>$2</strong></em>')
 		.replace(STRIKETHROUGH, '<s>$1</s>')
@@ -64,8 +65,17 @@ const formatInline = (str: string): string =>
 		.replace(UNDERSCORE_EM, '$1<em>$2</em>');
 
 /**
+ * Renders `[text](url)` as an anchor. Only the `http` and `https` schemes link out, so a URL
+ * with another scheme — `javascript:` and `data:` among them — keeps the syntax visible as
+ * text. The text and the URL are already escaped; the text may carry the other inline elements.
+ */
+const renderLinks = (str: string): string =>
+	str.replace(LINK, (match: string, text: string, url: string) => (/^https?:\/\//i.test(url) ? `<a href="${url}">${text}</a>` : match));
+
+/**
  * Renders the Markdown subset documented on `AllowMarkdownPropType` as inline HTML: bold,
- * italic, strikethrough, inline code and hard line breaks. Block syntax stays literal text.
+ * italic, strikethrough, inline code, line breaks and links to http(s) URLs. Block syntax stays
+ * literal text.
  *
  * The whole input is escaped before the first tag is generated, so raw HTML always stays
  * visible text and the output only contains tags generated here.
@@ -81,7 +91,7 @@ export const md = (str: string): string => {
 				return `<${escapedMarkers.length - 1}>`;
 			})
 			.split(/(`[^`]+`)/)
-			.map((segment: string, index: number) => (index % 2 === 0 ? formatInline(segment) : `<code>${segment.slice(1, -1)}</code>`))
+			.map((segment: string, index: number) => (index % 2 === 0 ? renderLinks(formatInline(segment)) : `<code>${segment.slice(1, -1)}</code>`))
 			.join('')
 			.replace(/<(\d+)>/g, (_match: string, index: string) => escapedMarkers[Number.parseInt(index, 10)] ?? '')
 	);

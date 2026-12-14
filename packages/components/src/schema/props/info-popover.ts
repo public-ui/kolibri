@@ -10,7 +10,8 @@ export type FormFieldLabelInfoPopoverProps = Omit<PopoverButtonProps, '_icons' |
 	_icons: IconsPropType;
 	/**
 	 * Renders the content as the Markdown subset documented on `AllowMarkdownPropType` (bold,
-	 * italic, strikethrough, inline code, hard line breaks). Default is plain text.
+	 * italic, strikethrough, inline code, line breaks, links to http(s) URLs). Default is plain
+	 * text.
 	 */
 	_allowMarkdown?: boolean;
 };
