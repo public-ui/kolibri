@@ -1,4 +1,4 @@
-import { KolInputFile } from '@public-ui/react-v19';
+import { KolInputFile } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect, useRef } from 'react';
 

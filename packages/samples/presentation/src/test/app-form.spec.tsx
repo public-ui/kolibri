@@ -5,7 +5,7 @@
  * own output in the light DOM and the data that reaches `onSubmit`. No KoliBri component is mocked.
  */
 
-import { KolButton, KolForm, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolForm, KolInputText } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, { useState } from 'react';

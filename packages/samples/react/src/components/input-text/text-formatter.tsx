@@ -1,4 +1,4 @@
-import { KolForm, KolHeading, KolInputText } from '@public-ui/react-v19';
+import { KolForm, KolHeading, KolInputText } from '@public-ui/react';
 import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { SampleBlock } from '../SampleBlock';

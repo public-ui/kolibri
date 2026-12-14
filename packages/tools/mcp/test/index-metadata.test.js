@@ -62,7 +62,7 @@ test('extractMarkdownDescription leaves no HTML comment opener behind', () => {
 
 test('extractComponentTags collects React adapters and custom elements', () => {
 	const code = `
-		import { KolForm, KolInputDate } from '@public-ui/react-v19';
+		import { KolForm, KolInputDate } from '@public-ui/react';
 		<KolForm><KolInputDate /><kol-button-link /></KolForm>`;
 
 	assert.deepEqual(extractComponentTags(code), ['kol-button-link', 'kol-form', 'kol-input-date']);

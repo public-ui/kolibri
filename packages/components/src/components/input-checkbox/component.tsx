@@ -6,6 +6,7 @@ import { CheckboxFC } from '../../internal/functional-components/form-field/chec
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputCheckboxApi } from '../../internal/functional-components/input-checkbox/api';
 import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
@@ -46,6 +47,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
 import type { InputCheckboxVariantPropType } from '../../schema/props';
@@ -361,6 +363,15 @@ export class KolInputCheckbox
 	@Method()
 	public getValue(): Promise<StencilUnknown> {
 		return Promise.resolve(this.getModelValue());
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

@@ -255,5 +255,3 @@ Gelöscht wird, sobald der letzte Import weg ist. Veröffentlichte Schema-Typen 
 ## Grundlagen
 
 - `packages/components/src/components/_skeleton/ARC42.md`
-- Skill `.claude/skills/migrate-to-skeleton/` (inkl. `reference/patterns.md`, `reference/pitfalls.md`)
-- Skill `.claude/skills/zero-visual-delta-handoff/`

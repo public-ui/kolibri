@@ -1,4 +1,4 @@
-import { KolHeading } from '@public-ui/react-v19';
+import { KolHeading } from '@public-ui/react';
 import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import React from 'react';
 

@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -346,6 +347,30 @@ test.describe('kol-input-date', () => {
 	});
 
 	testInputMessage<HTMLKolInputDateElement>('kol-input-date');
+	testGetValidity<HTMLKolInputDateElement>('kol-input-date');
+
+	test.describe('getValidity', () => {
+		test('flags an incomplete date as badInput while the value stays empty', async ({ page }) => {
+			await page.setContent('<kol-input-date _label="Date input"></kol-input-date>');
+			const input = page.locator('input');
+			await input.focus();
+			await input.pressSequentially('09');
+			await page.waitForChanges();
+
+			await expect(input).toHaveValue('');
+			const validity = await page.locator('kol-input-date').evaluate((element: HTMLKolInputDateElement) => element.getValidity());
+			expect(validity?.badInput).toBe(true);
+			expect(validity?.valid).toBe(false);
+		});
+
+		test('reports a complete date as valid', async ({ page }) => {
+			await page.setContent('<kol-input-date _label="Date input" _value="2020-03-03"></kol-input-date>');
+
+			const validity = await page.locator('kol-input-date').evaluate((element: HTMLKolInputDateElement) => element.getValidity());
+			expect(validity?.badInput).toBe(false);
+			expect(validity?.valid).toBe(true);
+		});
+	});
 
 	test.describe('Enter in a kol-form', () => {
 		const setUpForm = async (page: Page) => {

@@ -8,6 +8,7 @@ import { FormFieldFC } from '../../internal/functional-components/form-field/com
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { IconFC } from '../../internal/functional-components/icon/component';
 import type { InputNumberApi } from '../../internal/functional-components/input-number/api';
@@ -55,6 +56,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
@@ -435,6 +437,15 @@ export class KolInputNumber
 			return Promise.resolve(null);
 		}
 		return Promise.resolve(this.getRenderProp('value'));
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

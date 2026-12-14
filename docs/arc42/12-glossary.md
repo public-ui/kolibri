@@ -304,13 +304,14 @@ Component properties are prefixed with underscore to avoid conflicts with native
 
 ## Package Scopes
 
-| Scope                    | Purpose                |
-| ------------------------ | ---------------------- |
-| `@public-ui/components`  | Core component library |
-| `@public-ui/theme-*`     | Theme packages         |
-| `@public-ui/react`       | React adapter          |
-| `@public-ui/angular-*`   | Angular adapters       |
-| `@public-ui/vue`         | Vue adapter            |
-| `@public-ui/solid`       | Solid adapter          |
-| `@public-ui/svelte`      | Svelte adapter         |
-| `@public-ui/kolibri-cli` | Migration CLI tool     |
+| Scope                     | Purpose                       |
+| ------------------------- | ----------------------------- |
+| `@public-ui/components`   | Core component library        |
+| `@public-ui/theme-*`      | Theme packages                |
+| `@public-ui/react`        | React adapter                 |
+| `@public-ui/react-legacy` | React 18 adapter (deprecated) |
+| `@public-ui/angular-*`    | Angular adapters              |
+| `@public-ui/vue`          | Vue adapter                   |
+| `@public-ui/solid`        | Solid adapter                 |
+| `@public-ui/svelte`       | Svelte adapter                |
+| `@public-ui/kolibri-cli`  | Migration CLI tool            |

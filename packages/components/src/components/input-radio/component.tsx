@@ -8,6 +8,7 @@ import { FieldControlFC, isFieldControlLabelShownAsTooltip } from '../../interna
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
 import { fillKeyOptionMap, normalizeOptionValues } from '../../internal/functional-components/form-field/options';
 import { RadioFC } from '../../internal/functional-components/form-field/radio';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputRadioApi } from '../../internal/functional-components/input-radio/api';
 import { inputRadioPropsConfig } from '../../internal/functional-components/input-radio/api';
@@ -36,6 +37,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import type { OrientationPropType } from '../../schema/props';
@@ -314,6 +316,16 @@ export class KolInputRadio
 	@Method()
 	public getValue(): Promise<StencilUnknown> {
 		return Promise.resolve(this._value);
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the input of the selected option,
+	 * otherwise of the first enabled option. The snapshot does not update itself; it is
+	 * `undefined` before the native controls are rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.getFocusableInput()));
 	}
 
 	/**

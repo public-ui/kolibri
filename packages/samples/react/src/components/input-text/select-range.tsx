@@ -1,4 +1,4 @@
-import { KolButtonLink, KolInputText } from '@public-ui/react-v19';
+import { KolButtonLink, KolInputText } from '@public-ui/react';
 import * as React from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';

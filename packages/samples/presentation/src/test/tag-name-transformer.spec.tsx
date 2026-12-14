@@ -8,7 +8,7 @@
  */
 
 import { bootstrap } from '@public-ui/components';
-import { KolButton, setTagNameTransformer } from '@public-ui/react-v19';
+import { KolButton, setTagNameTransformer } from '@public-ui/react';
 import { cleanup, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';

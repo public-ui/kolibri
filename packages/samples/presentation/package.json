@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/presentation",
-	"version": "5.0.0-beta.4",
+	"version": "5.0.0-beta.7",
 	"description": "This package contains presentation samples for the KoliBri/Public UI",
 	"license": "EUPL-1.2",
 	"repository": {
@@ -27,7 +27,7 @@
 	},
 	"dependencies": {
 		"@public-ui/components": "workspace:*",
-		"@public-ui/react-v19": "workspace:*",
+		"@public-ui/react": "workspace:*",
 		"@public-ui/sample-react": "workspace:*",
 		"@public-ui/theme-bwst": "workspace:*",
 		"@public-ui/theme-default": "workspace:*",

@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-number` (27 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-input-number` (27 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -16,6 +16,12 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. The snapshot does not update itself; it is `undefined` before the native control is rendered.',
 	},
 	getValue: {
 		kind: 'method',

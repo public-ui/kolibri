@@ -1,5 +1,5 @@
 import type { KoliBriTableHeaders, TabButtonProps } from '@public-ui/components';
-import { KolNav, KolTableStateful, KolTabs } from '@public-ui/react-v19';
+import { KolNav, KolTableStateful, KolTabs } from '@public-ui/react';
 import * as React from 'react';
 import { SampleDescription } from '../../components/SampleDescription';
 import { LINKS } from '../../components/nav/links';

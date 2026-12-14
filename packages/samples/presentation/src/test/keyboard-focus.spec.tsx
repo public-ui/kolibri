@@ -6,7 +6,7 @@
  * To focus a KoliBri component, call its `focus()` method or `user.click()` the inner element.
  */
 
-import { KolButton, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolInputText } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';

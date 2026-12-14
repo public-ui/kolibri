@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React from 'react';
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolHeading, KolTabs } from '@public-ui/react-v19';
+import { KolHeading, KolTabs } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 const tabs = [

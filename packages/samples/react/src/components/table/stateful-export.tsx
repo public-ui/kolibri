@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useCallback, useState } from 'react';
 
-import { KolButton, KolInputText, KolTableStateful } from '@public-ui/react-v19';
+import { KolButton, KolInputText, KolTableStateful } from '@public-ui/react';
 import Papa from 'papaparse';
 
 import { SampleDescription } from '../SampleDescription';

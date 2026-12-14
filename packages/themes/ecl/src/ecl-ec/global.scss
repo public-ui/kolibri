@@ -1,6 +1,7 @@
 @use 'mixins/icon' as *;
 @use '../../assets/ecl-icons/style.css';
 @use '../mixins/to-rem' as *;
+@use './forced-colors' as *;
 
 @layer kol-theme-global {
 	.kol-tooltip {

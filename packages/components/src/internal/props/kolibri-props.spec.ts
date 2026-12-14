@@ -32,7 +32,15 @@ describe('kolibriColorProp', () => {
 		},
 	);
 
-	it.each(['red', '#12', '', 3, '{"backgroundColor":"#ff0000"}', { backgroundColor: '#ff0000', foregroundColor: 'nonsense' }])('ignores %j', (value) => {
+	it.each([
+		'red',
+		'#12',
+		'',
+		3,
+		'{"backgroundColor":"#ff0000"}',
+		{ backgroundColor: '#ff0000', foregroundColor: 'nonsense' },
+		{ backgroundColor: '#ff0000', foregroundColor: 'white' },
+	])('ignores %j', (value) => {
 		expect(applied(kolibriColorProp, value)).toEqual([]);
 	});
 

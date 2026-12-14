@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import { KolButton, KolProgress } from '@public-ui/react-v19';
+import { KolButton, KolProgress } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { SampleBlock } from '../SampleBlock';

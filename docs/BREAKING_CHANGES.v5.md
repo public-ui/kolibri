@@ -406,7 +406,7 @@ Solid adapter is untested.
 
 ## React adapters register through the custom elements build
 
-`@public-ui/react` and `@public-ui/react-v19` are generated with the official
+`@public-ui/react` and `@public-ui/react-legacy` are generated with the official
 [`@stencil/react-output-target`](https://www.npmjs.com/package/@stencil/react-output-target) instead
 of the `@public-ui/stencil-react-output-target` fork. Each React component defines its custom element
 from `@public-ui/components/custom-elements` on its first render. The lazy loader is no longer part
@@ -434,28 +434,16 @@ import { bootstrap } from '@public-ui/components';
 await bootstrap(DEFAULT, []);
 ```
 
-### Toaster
-
-The toaster creates its container element itself instead of rendering it through a React component.
-Define that element once before the first toast:
-
-```ts
-import { defineCustomElement as defineKolToastContainer } from '@public-ui/components/custom-elements/kol-toast-container.js';
-
-defineKolToastContainer();
-```
-
 ### Tag name transformation
 
 The registration is the one described in the chapter above: `setTagNameTransformer` from the
 adapter or `transformTagName` with `bootstrap` — one registration covers the React components and
-the tags the root entry creates (the toast container of the `ToasterService`), because the adapter
-bridge and `bootstrap` share it. Register it before the first render and before
-`defineKolToastContainer`.
+the tags the root entry creates, because the adapter
+bridge and `bootstrap` share it. Register it before the first render.
 
 ```ts
 import { bootstrap } from '@public-ui/components';
-import { setTagNameTransformer } from '@public-ui/react-v19';
+import { setTagNameTransformer } from '@public-ui/react';
 
 const transformTagName = (tagName: string) => `${tagName}-app`;
 
@@ -465,10 +453,100 @@ await bootstrap(DEFAULT, []);
 
 ### Supported React versions and types
 
-- `@public-ui/react` supports React 18 only (peer range `18.x`), because the Stencil React runtime
-  requires React 18 or 19. React 19 applications use `@public-ui/react-v19`.
-- The `StyleReactProps` type export of `@public-ui/react-v19` is removed. The props of the React
-  components accept `class` and CSS custom properties in `style`.
+- `@public-ui/react` supports React 19 only (peer range `19.x`), `@public-ui/react-legacy` supports
+  React 18 only (peer range `18.x`), because the Stencil React runtime requires React 18 or 19. See
+  [React 19 is the default React version](#react-19-is-the-default-react-version).
+- The `StyleReactProps` type export of the React 19 adapter (`@public-ui/react-v19` in v4) is removed.
+  The props of the React components accept `class` and CSS custom properties in `style`.
+
+## React 19 is the default React version
+
+`@public-ui/react` is the adapter for React 19 (peer range `19.x`). The React 19 adapter
+`@public-ui/react-v19` of version 4 is published as `@public-ui/react` and is no longer published
+under its old name. The React 18 adapter, which was `@public-ui/react` in version 4, continues as
+`@public-ui/react-legacy`.
+
+`@public-ui/react-legacy` is **deprecated** and will be **removed in version 6**. Both adapters
+provide the same components with the same props, so only the package name changes. React 18
+applications upgrade to React 19 and switch to `@public-ui/react` before version 6.
+`@public-ui/preact` and `@public-ui/react-standalone` build on `@public-ui/react-legacy`. Preact
+applications replace their peer dependency `@public-ui/react` with `@public-ui/react-legacy`.
+
+| React version of the application | Adapter in v4          | Adapter in v5                          |
+| -------------------------------- | ---------------------- | -------------------------------------- |
+| React 19                         | `@public-ui/react-v19` | `@public-ui/react`                     |
+| React 18                         | `@public-ui/react`     | `@public-ui/react-legacy` (deprecated) |
+
+The `@public-ui/kolibri-cli` migration tool renames the packages in the `package.json` and in the
+imports of the source folder automatically (`npx @public-ui/kolibri-cli migrate src`). It renames
+`@public-ui/react` to `@public-ui/react-legacy` unless the React version installed in `node_modules`
+is 19 or newer (without an installed React, the range declared in the `package.json` decides), and
+then `@public-ui/react-v19` to `@public-ui/react`. A project whose installed `@public-ui/react` is
+already the React 19 adapter keeps it, so later migrations within version 5 leave it unchanged.
+Upgrade React before running the migration if the application switches to React 19 together with
+KoliBri 5. The tool migrates script and Vue files (`.cjs`, `.cts`, `.js`, `.jsx`, `.mjs`, `.mts`,
+`.ts`, `.tsx`, `.vue`) in the source folder. Imports in other files, such as MDX documents, and
+outside the source folder, such as in `vite.config.ts`, are not migrated.
+
+### React 19 applications
+
+**Before (v4):**
+
+```jsonc
+{
+	"dependencies": {
+		"@public-ui/react-v19": "^4.0.0",
+	},
+}
+```
+
+```tsx
+import { KolButton } from '@public-ui/react-v19';
+```
+
+**After (v5):**
+
+```jsonc
+{
+	"dependencies": {
+		"@public-ui/react": "^5.0.0",
+	},
+}
+```
+
+```tsx
+import { KolButton } from '@public-ui/react';
+```
+
+### React 18 applications
+
+**Before (v4):**
+
+```jsonc
+{
+	"dependencies": {
+		"@public-ui/react": "^4.0.0",
+	},
+}
+```
+
+```tsx
+import { KolButton } from '@public-ui/react';
+```
+
+**After (v5):**
+
+```jsonc
+{
+	"dependencies": {
+		"@public-ui/react-legacy": "^5.0.0",
+	},
+}
+```
+
+```tsx
+import { KolButton } from '@public-ui/react-legacy';
+```
 
 ## Angular adapters are generated with the official Stencil output target
 
@@ -559,3 +637,25 @@ rejected by the prop validation. Applications that passed strings must pass numb
 
 `onInput`, `onChange` and `getValue()` return a `number`, or `null` while the field is empty — no
 longer the type the value was set with.
+
+## The color pair of `kol-kolibri` accepts hex colors only
+
+The `_color` property of `kol-kolibri` accepts hex colors only (3, 4, 6 or 8 digits), as `_color` of
+`kol-avatar` and `kol-badge` already did in v4. This applies to a single color and to both colors of a
+color pair. A `foregroundColor` with a color name (`white`) or a CSS color function (`rgb(…)`,
+`hsl(…)`) is rejected with a development warning, and the logo keeps its previous color. Use the hex
+value of the color instead:
+
+```tsx
+// before
+<KolKolibri _color={{ backgroundColor: '#ffffff', foregroundColor: 'white' }} />
+// after
+<KolKolibri _color={{ backgroundColor: '#ffffff', foregroundColor: '#ffffff' }} />
+```
+
+The `@public-ui/kolibri-cli` migration tool does not convert these values, because they are usually
+runtime data such as bound objects or JSON attributes.
+
+## Toaster is removed
+
+The Toaster Component and the ToasterService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).

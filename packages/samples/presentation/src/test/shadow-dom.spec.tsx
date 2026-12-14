@@ -6,7 +6,7 @@
 import { defineCustomElement as defineKolButton } from '@public-ui/components/custom-elements/kol-button.js';
 import { defineCustomElement as defineKolDialog } from '@public-ui/components/custom-elements/kol-dialog.js';
 import { defineCustomElement as defineKolInputText } from '@public-ui/components/custom-elements/kol-input-text.js';
-import { KolButton } from '@public-ui/react-v19';
+import { KolButton } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import React from 'react';
 import { screen } from 'shadow-dom-testing-library';

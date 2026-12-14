@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { testInputCharacterLimit, testInputValueReflection } from '../../e2e';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 
@@ -114,6 +115,7 @@ test.describe('kol-input-password', () => {
 
 	testInputCharacterLimit(COMPONENT_NAME);
 	testInputMessage<HTMLKolInputPasswordElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputPasswordElement>(COMPONENT_NAME);
 
 	test.describe('Password Visibility Toggle', () => {
 		test('should toggle the password visibility when button is clicked', async ({ page }) => {

@@ -1,5 +1,5 @@
 import type { KolFocusOptions, SelectOption } from '@public-ui/components';
-import { KolButton, KolSelect } from '@public-ui/react-v19';
+import { KolButton, KolSelect } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useCallback, useRef, useState } from 'react';
 import { SampleBlock } from '../SampleBlock';

@@ -9,6 +9,7 @@ import { getDateValueType, remapDateValue } from '../../internal/functional-comp
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputDateApi } from '../../internal/functional-components/input-date/api';
 import { inputDatePropsConfig } from '../../internal/functional-components/input-date/api';
@@ -57,6 +58,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { deprecatedHint } from '../../schema';
@@ -437,6 +439,16 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 	@Method()
 	public getValue(): Promise<string | Date | undefined | null> {
 		return Promise.resolve(this.ctaRef.el && remapDateValue(this.ctaRef.el.value, this.valueType));
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. It is `undefined` before
+	 * the native control is rendered. While a date is incomplete, the value stays empty and
+	 * `badInput` is `true`, so the application can distinguish both states and set its own message.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

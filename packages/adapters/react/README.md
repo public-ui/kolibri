@@ -1,6 +1,6 @@
 # KoliBri - React-Adapter
 
-[![npm](https://img.shields.io/npm/v/@public-ui/react)](https://www.npmjs.com/package/@public-ui/components)
+[![npm](https://img.shields.io/npm/v/@public-ui/react)](https://www.npmjs.com/package/@public-ui/react)
 [![license](https://img.shields.io/npm/l/@public-ui/react)](https://github.com/public-ui/kolibri/blob/develop/LICENSE)
 [![downloads](https://img.shields.io/npm/dt/@public-ui/react)](https://www.npmjs.com/package/@public-ui/react)
 [![issues](https://img.shields.io/github/issues/public-ui/kolibri)](https://github.com/public-ui/kolibri/issues)
@@ -10,7 +10,9 @@
 
 ## Motivation
 
-Provide an adapter for [React](https://reactjs.org) to use the KoliBri components.
+Provide an adapter for [React](https://reactjs.org) to use the KoliBri components. The adapter requires React 19 (peer range `19.x`).
+
+React 18 applications use the deprecated [`@public-ui/react-legacy`](../react-legacy/README.md) adapter until they upgrade to React 19.
 
 ## Installation
 
@@ -24,34 +26,32 @@ yarn add @public-ui/react
 
 ## Usage
 
-First, initialize KoliBri with a [theme](https://github.com/public-ui/kolibri/tree/develop/packages/themes) and create a React root:
+First, initialize KoliBri with a [theme](https://github.com/public-ui/kolibri/tree/develop/packages/themes) and create a React root. The components define their custom elements on their first render, so `bootstrap` registers the theme without a loader:
 
-```ts
-import { defineCustomElements } from '@public-ui/components/loader';
-import { register } from '@public-ui/components';
+```tsx
+import { bootstrap } from '@public-ui/components';
 import { DEFAULT } from '@public-ui/theme-default';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 
-register(DEFAULT, defineCustomElements)
-  .then(() => {
-    ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-      <React.StrictMode>
-        <App />
-      </React.StrictMode>
-    );
-  })
-  .catch((error) => {
-    /* Handle errors */
-  });
+import { App } from './App';
+
+await bootstrap(DEFAULT, []);
+
+createRoot(document.getElementById('root') as HTMLElement).render(
+	<React.StrictMode>
+		<App />
+	</React.StrictMode>,
+);
 ```
 
 Then, you can import any component from `@public-ui/react` and render it within React components:
 
 ```tsx
-import React from 'react';
-import type { FC } from 'react';
 import { KolButton } from '@public-ui/react';
+import type { FC } from 'react';
 
-export default (): FC => <KolButton _label="Hello World" />;
+export const App: FC = () => <KolButton _label="Hello World" />;
 ```
 
 For available design tokens see the [default theme README](../../themes/default/README.md).

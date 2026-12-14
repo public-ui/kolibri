@@ -8,7 +8,7 @@
 [![size](https://img.shields.io/bundlephobia/min/@public-ui/preact)](https://bundlephobia.com/result?p=@public-ui/preact)
 ![contributors](https://img.shields.io/github/contributors/public-ui/kolibri)
 
-The [Preact](https://github.com/preactjs/preact) adapter is a wrapper around the React adapter. Please refer to the [React adapter documentation](../react/README.md) for more information.
+The [Preact](https://github.com/preactjs/preact) adapter is a wrapper around the React 18 adapter `@public-ui/react-legacy`. Please refer to the [React adapter documentation](../react-legacy/README.md) for more information.
 
 ⚠️ Preact support is currently considered experimental.
 

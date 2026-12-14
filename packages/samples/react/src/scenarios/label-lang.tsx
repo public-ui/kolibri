@@ -24,7 +24,7 @@ import {
 	KolToolbar,
 	KolTree,
 	KolTreeItem,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import { SampleBlock } from '../components/SampleBlock';
 import { SampleDescription } from '../components/SampleDescription';
 

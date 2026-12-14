@@ -1,6 +1,7 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { SelectApi } from '../../internal/functional-components/select/api';
 import { selectPropsConfig } from '../../internal/functional-components/select/api';
@@ -31,6 +32,7 @@ import type {
 	TabIndexPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
@@ -332,6 +334,15 @@ export class KolSelect extends BaseSelectWebComponent implements FocusableElemen
 	@Method()
 	public getValue(): Promise<StencilUnknown[] | StencilUnknown | undefined> {
 		return Promise.resolve(this.getModelValue());
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

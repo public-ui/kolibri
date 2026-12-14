@@ -1,7 +1,8 @@
 import type { RGB } from 'color-convert';
-import rgba from 'color-rgba';
 import rgbaConvert from 'rgba-convert';
 import { hex } from 'wcag-contrast';
+
+import { parseHexColor } from './hex-color';
 
 type RGBA = [number, number, number, number];
 
@@ -87,12 +88,12 @@ export const createContrastColorPair = (color: string | ColorPair<string>, contr
 	let baseColor: RGBA = [0, 0, 0, 1];
 	let contrastColor: RGBA = [255, 255, 255, 1];
 	if (typeof color === 'string') {
-		baseColor = rgba(color);
+		baseColor = parseHexColor(color) as RGBA;
 		contrastColor = baseColor;
 	} else if (typeof color === 'object' && color !== null && typeof color.background === 'string' && typeof color.foreground === 'string') {
-		baseColor = rgba(color.background);
+		baseColor = parseHexColor(color.background) as RGBA;
 		if (typeof color.foreground === 'string') {
-			contrastColor = rgba(color.foreground);
+			contrastColor = parseHexColor(color.foreground) as RGBA;
 		} else {
 			contrastColor = baseColor;
 		}

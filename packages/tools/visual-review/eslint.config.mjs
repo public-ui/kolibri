@@ -1,0 +1,5 @@
+import { reactConfig } from '@public-ui/eslint-config';
+
+export default reactConfig({
+	tsconfigRootDir: import.meta.dirname,
+});

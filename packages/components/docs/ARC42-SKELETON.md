@@ -257,9 +257,8 @@ public API:
 | internal DOM structure (added, removed or moved nodes) and the BEM classes the structure needs (renamed, added, removed or moved classes) | **theming breaking change** | at least minor |
 
 A theming breaking change is not treated as a hard breaking change, because a theme can be adapted
-to it largely automatically: the theme's own visual snapshots show every affected selector, and the
-[`zero-visual-delta-handoff`](../../../../../.claude/skills/zero-visual-delta-handoff/SKILL.md) skill
-together with `pnpm check:skeleton-selectors` drives the theme back to zero pixel differences.
+to it largely automatically: the theme's own visual snapshots show every affected selector, and
+`pnpm check:skeleton-selectors` drives the theme back to zero pixel differences.
 
 Rules for such a change:
 

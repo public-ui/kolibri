@@ -304,13 +304,14 @@ Komponenten-Properties sind mit Unterstrich präfixiert, um Konflikte mit native
 
 ## Paket-Scopes
 
-| Scope                    | Zweck                       |
-| ------------------------ | --------------------------- |
-| `@public-ui/components`  | Kern-Komponenten-Bibliothek |
-| `@public-ui/theme-*`     | Theme-Pakete                |
-| `@public-ui/react`       | React-Adapter               |
-| `@public-ui/angular-*`   | Angular-Adapter             |
-| `@public-ui/vue`         | Vue-Adapter                 |
-| `@public-ui/solid`       | Solid-Adapter               |
-| `@public-ui/svelte`      | Svelte-Adapter              |
-| `@public-ui/kolibri-cli` | Migrations-CLI-Tool         |
+| Scope                     | Zweck                       |
+| ------------------------- | --------------------------- |
+| `@public-ui/components`   | Kern-Komponenten-Bibliothek |
+| `@public-ui/theme-*`      | Theme-Pakete                |
+| `@public-ui/react`        | React-Adapter               |
+| `@public-ui/react-legacy` | React-18-Adapter (veraltet) |
+| `@public-ui/angular-*`    | Angular-Adapter             |
+| `@public-ui/vue`          | Vue-Adapter                 |
+| `@public-ui/solid`        | Solid-Adapter               |
+| `@public-ui/svelte`       | Svelte-Adapter              |
+| `@public-ui/kolibri-cli`  | Migrations-CLI-Tool         |

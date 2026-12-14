@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 import { fetchVariantData } from '../../shares/fetchVariantData';
 import { getTheme } from '../../shares/store';
 import { SampleBlock } from '../SampleBlock';

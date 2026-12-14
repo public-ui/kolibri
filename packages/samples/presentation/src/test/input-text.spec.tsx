@@ -5,7 +5,7 @@
  * root; `onChange` follows when the input loses focus. The callbacks receive `(event, value)`.
  */
 
-import { KolInputText } from '@public-ui/react-v19';
+import { KolInputText } from '@public-ui/react';
 import { fireEvent, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';

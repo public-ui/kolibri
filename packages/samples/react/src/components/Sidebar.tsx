@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useEffect, useMemo, useRef } from 'react';
 
-import { KolButton, KolDrawer, KolHeading, KolSelect, KolVersion } from '@public-ui/react-v19';
+import { KolButton, KolDrawer, KolHeading, KolSelect, KolVersion } from '@public-ui/react';
 import { useMobile } from '../hooks/useMobile';
 
 import type { SelectOption } from '@public-ui/components';

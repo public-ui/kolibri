@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React from 'react';
 
-import { KolAlert, KolLink } from '@public-ui/react-v19';
+import { KolAlert, KolLink } from '@public-ui/react';
 
 import { DialogBasic } from '../dialog/basic';
 

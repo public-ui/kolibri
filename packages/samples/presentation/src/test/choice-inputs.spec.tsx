@@ -5,7 +5,7 @@
  * <select> holds internal option indices, so its `value` property is no meaningful assertion target.
  */
 
-import { KolInputCheckbox, KolSelect, KolSingleSelect, KolTextarea } from '@public-ui/react-v19';
+import { KolInputCheckbox, KolSelect, KolSingleSelect, KolTextarea } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';

@@ -3,6 +3,7 @@ import { test } from '@stencil/playwright';
 
 import { testInputCharacterLimit, testInputValueReflection } from '../../e2e';
 import { getAriaDetailsRefIds } from '../../e2e/aria-details';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 
@@ -218,6 +219,18 @@ test.describe('kol-input-text', () => {
 
 	testInputCharacterLimit(COMPONENT_NAME);
 	testInputMessage<HTMLKolInputTextElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputTextElement>(COMPONENT_NAME);
+
+	test.describe('getValidity', () => {
+		test('flags a value that does not match the pattern as patternMismatch', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Text input" _pattern="[0-9]{5}" _value="abc"></${COMPONENT_NAME}>`);
+			await page.waitForChanges();
+
+			const validity = await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputTextElement) => element.getValidity());
+			expect(validity?.patternMismatch).toBe(true);
+			expect(validity?.valid).toBe(false);
+		});
+	});
 
 	test.describe('click() method', () => {
 		test('should dispatch click on inner input when click() method is called', async ({ page }) => {

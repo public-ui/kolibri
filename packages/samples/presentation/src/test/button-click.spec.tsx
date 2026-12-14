@@ -5,7 +5,7 @@
  * does not reach the `_on.onClick` callback.
  */
 
-import { KolButton } from '@public-ui/react-v19';
+import { KolButton } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';

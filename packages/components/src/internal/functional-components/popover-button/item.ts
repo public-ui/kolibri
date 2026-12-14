@@ -1,6 +1,6 @@
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import type { AlignPropType, IconsPropType, InternalButtonProps, LabelWithExpertSlotPropType, PopoverButtonProps } from '../../../schema';
+import type { AlignPropType, IconsPropType, InternalButtonProps, LabelPropType, PopoverButtonProps } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
@@ -9,7 +9,7 @@ import {
 	disabledProp,
 	hideLabelProp,
 	inlineProp,
-	labelWithExpertSlotProp,
+	labelProp,
 	popoverAlignProp,
 	spanIconsProp,
 	tooltipAlignProp,
@@ -73,7 +73,7 @@ export type PopoverButtonItemOptions = {
 	/** Icon classnames of the toggle button. */
 	icons?: IconsPropType;
 	/** Visible or semantic label of the toggle button. */
-	label?: LabelWithExpertSlotPropType;
+	label?: LabelPropType;
 	/** Where to show the popover preferably. */
 	popoverAlign?: AlignPropType;
 	/** Writes the embedding component's reactive open state. */
@@ -118,7 +118,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 	buttonTypeProp.apply('button', (v) => {
 		props.type = v;
 	});
-	labelWithExpertSlotProp.apply(options.label, (v) => {
+	labelProp.apply(options.label, (v) => {
 		props.label = v;
 	});
 	// An invalid `popoverAlign` is ignored, so the behavior loads with the default then.
