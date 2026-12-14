@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11714,
-	"head": "d82a9102a09df23e27c1d18b5b5a7e7274b749a7",
+	"head": "a6399e1a3a5b6a5a172ee58d267110666bc91c5d",
 	"repository": "public-ui/kolibri",
-	"runId": 49307954178,
-	"generatedAt": "2026-12-14T14:42:03.498Z",
-	"digest": "sha256:e3fbfd74ed9674cb39f45272ffa2e2f6aab5ed8cfc990d40867236461eff7093",
+	"runId": 49320290664,
+	"generatedAt": "2026-12-14T15:48:02.923Z",
+	"digest": "sha256:5ab12ba16470ad5bb0465941916a08ce9521008a5c408addfde904c57949ea13",
 	"baseline": {
-		"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+		"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2480,
-		"changed": 205,
+		"unchanged": 2685,
+		"changed": 0,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:40.524Z",
+					"createdAt": "2026-12-14T14:33:53.740Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:50.563Z",
+					"createdAt": "2026-12-14T14:33:45.661Z",
 					"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 					"fallback": null,
 					"distance": 0,
@@ -80,13 +80,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 433,
-				"changed": 14,
+				"unchanged": 447,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:5ecb300b23d1cb1f436a4ab4f5840c9c0489fc0958021e70516fe917b6bbb677",
+			"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -366,24 +366,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--hide-label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:7e603f99e63118b67184a5b1c1381b105a721d38e0d1150b2d0b6f47adc6a630",
-					"diffPixels": 3248,
-					"diffRatio": 0.060417,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							70
-						],
-						"actual": [
-							768,
-							68
-						]
-					},
-					"expected": "theme-bwst/combobox-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/combobox-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/combobox-basic-noColumns--hide-label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f7ff351a0cbc5111464e1e2066b03dd9d2c003e6d57e6f339d7cffdfa0d2f466"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-access-key",
@@ -909,24 +894,9 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--hide-label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:38c484f6dfb8d65ce16b273cc78bacd6b30c96259841e6d9a73eec84c77a1f79",
-					"diffPixels": 2653,
-					"diffRatio": 0.080983,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-bwst/input-color-basic-noColumns--hide-label-suggestions-error.expected.png",
-					"actual": "theme-bwst/input-color-basic-noColumns--hide-label-suggestions-error.actual.png",
-					"diff": "theme-bwst/input-color-basic-noColumns--hide-label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:61909012335bbdd04c693647b369652ebeb7df08a64d40b10251adb352461927"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-access-key",
@@ -996,24 +966,9 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--hide-label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:f6c2a5836fc6a910b2380eb18b389aa4d43926c042328b5ce71fe02370a53a07",
-					"diffPixels": 2391,
-					"diffRatio": 0.054351,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							94
-						],
-						"actual": [
-							468,
-							92
-						]
-					},
-					"expected": "theme-bwst/input-date-basic-noColumns--hide-label-datetime-seconds.expected.png",
-					"actual": "theme-bwst/input-date-basic-noColumns--hide-label-datetime-seconds.actual.png",
-					"diff": "theme-bwst/input-date-basic-noColumns--hide-label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:16b88fbc61114e7df7f87d7ffd4ac3782cb8da06e1d3cd466feeb943aa059288"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-access-key",
@@ -1167,24 +1122,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--hide-label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:35ef103494780edfe486ba4d916607441d69cef9d64d7c1436f91a54246f6dd8",
-					"diffPixels": 2496,
-					"diffRatio": 0.056738,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							94
-						],
-						"actual": [
-							468,
-							92
-						]
-					},
-					"expected": "theme-bwst/input-email-basic-noColumns--hide-label-suggestions.expected.png",
-					"actual": "theme-bwst/input-email-basic-noColumns--hide-label-suggestions.actual.png",
-					"diff": "theme-bwst/input-email-basic-noColumns--hide-label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:bfc46bf1f0dbcbbc1ea86cdaf0368684610592e2ac9c399f68ae68ed6bbb4568"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-access-key",
@@ -1260,24 +1200,9 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--hide-label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:10f8295050b57bbfeac29532b414bf9235d098944b43ab36ab3af6e2ebbfe61a",
-					"diffPixels": 2723,
-					"diffRatio": 0.062563,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							93
-						],
-						"actual": [
-							468,
-							91
-						]
-					},
-					"expected": "theme-bwst/input-file-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/input-file-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/input-file-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:efd22c71c250cd0a1d98fbd61ff0f9f55d053d38d1a46bc59c9f4404fd4ce5a7"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
@@ -1341,24 +1266,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:679cdb4fe7434a5ecddb67bd5e6ba9d56380e91086ee7295659a26d441fd1eb8",
-					"diffPixels": 1996,
-					"diffRatio": 0.060928,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-bwst/input-number-basic-noColumns--hide-label-msg-error.expected.png",
-					"actual": "theme-bwst/input-number-basic-noColumns--hide-label-msg-error.actual.png",
-					"diff": "theme-bwst/input-number-basic-noColumns--hide-label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:754a367593cdd925a1661e85e086e543906b15ab64ec3a65b4d4e96e9d41f30c"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-access-key",
@@ -1446,24 +1356,9 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:3c236ffc8723ebb3b829230e0466d169b3ca1bd1ff5647c8a973a1e06a841fb8",
-					"diffPixels": 2184,
-					"diffRatio": 0.049645,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							94
-						],
-						"actual": [
-							468,
-							92
-						]
-					},
-					"expected": "theme-bwst/input-password-basic-noColumns--hide-label-icons-error.expected.png",
-					"actual": "theme-bwst/input-password-basic-noColumns--hide-label-icons-error.actual.png",
-					"diff": "theme-bwst/input-password-basic-noColumns--hide-label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:63bc0588c0c7036e29d20e74a5a4410bbbf76b08636aaf62fc3e298df22f0c35"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-access-key",
@@ -1599,24 +1494,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--hide-label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:81cf07bee9d67976467f1ac3eb9d728fb24b007aeb94812f78e9951e5654c3c2",
-					"diffPixels": 2424,
-					"diffRatio": 0.055101,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							94
-						],
-						"actual": [
-							468,
-							92
-						]
-					},
-					"expected": "theme-bwst/input-range-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/input-range-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/input-range-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:19c4cd8ea48b757ce6c96a037ced9ccff983189722a718c2df4d7c82377ceb6c"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-access-key",
@@ -1824,45 +1704,15 @@
 				},
 				{
 					"name": "input-text-hide-label-noColumns--address-group",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:efbba96ace5b92b1390975704f4669a38de198f62d98ed9aaef51cb57daf27da",
-					"diffPixels": 4584,
-					"diffRatio": 0.04775,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							121
-						],
-						"actual": [
-							768,
-							125
-						]
-					},
-					"expected": "theme-bwst/input-text-hide-label-noColumns--address-group.expected.png",
-					"actual": "theme-bwst/input-text-hide-label-noColumns--address-group.actual.png",
-					"diff": "theme-bwst/input-text-hide-label-noColumns--address-group.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:41979a99e8d1a86156f30e3207602e0de56919bd5201b41b725136defbe020b2"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--error",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:2f57171e3134055f4eb3daf5d1546ab83c5c75520e4383e54090cbefdb1e3c17",
-					"diffPixels": 3207,
-					"diffRatio": 0.060519,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							69
-						],
-						"actual": [
-							768,
-							67
-						]
-					},
-					"expected": "theme-bwst/input-text-hide-label-noColumns--error.expected.png",
-					"actual": "theme-bwst/input-text-hide-label-noColumns--error.actual.png",
-					"diff": "theme-bwst/input-text-hide-label-noColumns--error.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:dd24fe0b9a8db9588df28a9269474c22c6b4c97a651d7ffdbeef634bc231681e"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--search",
@@ -1872,24 +1722,9 @@
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--combined-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:30f439fa7dc90bb5efb2dd8aac7338d91543c025bf4fec3e6b7146046a7aad8c",
-					"diffPixels": 5015,
-					"diffRatio": 0.043533,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							146
-						],
-						"actual": [
-							768,
-							150
-						]
-					},
-					"expected": "theme-bwst/input-text-hide-msg-noColumns--combined-error.expected.png",
-					"actual": "theme-bwst/input-text-hide-msg-noColumns--combined-error.actual.png",
-					"diff": "theme-bwst/input-text-hide-msg-noColumns--combined-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c6427de9c657bb7a1004e423eee0e82729779026693d118905e6dbd959907a1a"
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--single-error",
@@ -2493,24 +2328,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:7306f0514a2c51295a7577be751583ef2ba8a7bf560d409305d49a6234ddc3ab",
-					"diffPixels": 2090,
-					"diffRatio": 0.063797,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-bwst/select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/select-basic-noColumns--hide-label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8de53664d57df14fd9a4b69e9aa40c3e863a750e96428c7a459e3375cab392a3"
 				},
 				{
 					"name": "select-basic-noColumns--label-access-key",
@@ -2568,24 +2388,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:36966e3c855914ac8b900ace08dec6779e3f5df10eccff68bc18133dce762fa1",
-					"diffPixels": 2048,
-					"diffRatio": 0.062515,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-bwst/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8ef70e65a4a5e9f5b8363e4232292d31843096e8b156bd9ec4d269828666e5a7"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -2817,24 +2622,9 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--hide-label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:58717c8b0d37b38c030502dc1de6fcaf6e650dca75c7af99edbf8c586df382d5",
-					"diffPixels": 2252,
-					"diffRatio": 0.051191,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							94
-						],
-						"actual": [
-							468,
-							92
-						]
-					},
-					"expected": "theme-bwst/textarea-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-bwst/textarea-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-bwst/textarea-basic-noColumns--hide-label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9c87ab708f3b1ce01e9a32320621a5671c8c63a87ac265cd91c2c061ff77d985"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -2990,12 +2780,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:40.524Z",
+					"createdAt": "2026-12-14T14:33:53.740Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -3003,13 +2793,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 429,
-				"changed": 19,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:c62d72fc317fbb17ca0d815de2bfa42f88c0495a8346565fd87b59ca2ebc220b",
+			"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -3289,24 +3079,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--hide-label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:90ceaa00ea9d3b4ace071b48955aaab0da2ef3d8cd01ccacf5232379ae6b6fb4",
-					"diffPixels": 6214,
-					"diffRatio": 0.115588,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							70
-						],
-						"actual": [
-							768,
-							68
-						]
-					},
-					"expected": "theme-default/combobox-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/combobox-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/combobox-basic-noColumns--hide-label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:98188cc140325fe4880639a884d409917e66bb3d3fe28c878ae465eaf3af4d3b"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-access-key",
@@ -3838,24 +3613,9 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--hide-label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:64d288b9bc1841399a650454c82ab3aa0fbdf7136214b097ae9ce27483503932",
-					"diffPixels": 4401,
-					"diffRatio": 0.134341,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-default/input-color-basic-noColumns--hide-label-suggestions-error.expected.png",
-					"actual": "theme-default/input-color-basic-noColumns--hide-label-suggestions-error.actual.png",
-					"diff": "theme-default/input-color-basic-noColumns--hide-label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8fcc316dcd2d77f55795dc77c2e9e9860c3d81f6d7eb4512ed0770cd982c8339"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-access-key",
@@ -3925,24 +3685,9 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--hide-label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:0e0d02b54d29e2c0774622cd7445c8b63883de76b81640c2908d1b8c5ea00c54",
-					"diffPixels": 4111,
-					"diffRatio": 0.09548,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							90
-						]
-					},
-					"expected": "theme-default/input-date-basic-noColumns--hide-label-datetime-seconds.expected.png",
-					"actual": "theme-default/input-date-basic-noColumns--hide-label-datetime-seconds.actual.png",
-					"diff": "theme-default/input-date-basic-noColumns--hide-label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:d76301620e941a31517903c47b3cbf017c0d300ec02dc5dc0b4d1cbdc88a2854"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-access-key",
@@ -4096,24 +3841,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--hide-label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:bba986a21926b51135a3a0342ea23593025857c60d76a44c8edca7cf19e63f5e",
-					"diffPixels": 4240,
-					"diffRatio": 0.098476,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							90
-						]
-					},
-					"expected": "theme-default/input-email-basic-noColumns--hide-label-suggestions.expected.png",
-					"actual": "theme-default/input-email-basic-noColumns--hide-label-suggestions.actual.png",
-					"diff": "theme-default/input-email-basic-noColumns--hide-label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:829b71cafa2eb40905410121b1f2c3e30237cec13d503ac8fef4c9e2369aabe8"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-access-key",
@@ -4189,24 +3919,9 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--hide-label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:8dbdd54bf0444f17b35ff396aa5d00365d50361dfc5df5ee3c8b704f7135ddd2",
-					"diffPixels": 4527,
-					"diffRatio": 0.106298,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							91
-						],
-						"actual": [
-							468,
-							89
-						]
-					},
-					"expected": "theme-default/input-file-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/input-file-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/input-file-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:34e7a97016155bbfdb1b998382d113a7abc207830e3583990ae57f5bab3d9479"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
@@ -4270,24 +3985,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:e41161cd151e8685b1b67e2616b12465d36d8499ebd3cde1770dfb01ad04a479",
-					"diffPixels": 3754,
-					"diffRatio": 0.114591,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-default/input-number-basic-noColumns--hide-label-msg-error.expected.png",
-					"actual": "theme-default/input-number-basic-noColumns--hide-label-msg-error.actual.png",
-					"diff": "theme-default/input-number-basic-noColumns--hide-label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8fe7e20c23427c7daec0754bab229e12b79e188047ad562c32af6985d64b0892"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-access-key",
@@ -4375,24 +4075,9 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c85730e24257315dae0c6881f9d4b13020c36605af7e258a437cdedab03381e1",
-					"diffPixels": 3934,
-					"diffRatio": 0.091369,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							90
-						]
-					},
-					"expected": "theme-default/input-password-basic-noColumns--hide-label-icons-error.expected.png",
-					"actual": "theme-default/input-password-basic-noColumns--hide-label-icons-error.actual.png",
-					"diff": "theme-default/input-password-basic-noColumns--hide-label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ebf9807354f7a42cc59e9e4d53e349cb79c7855c4a1b4512aa2351153b048f1d"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-access-key",
@@ -4468,14 +4153,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--hide-label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:37dbe0a257c1f2a301940e7c0612813066dcbfcb702cb36cd5f450eeda13e552",
-					"diffPixels": 2378,
-					"diffRatio": 0.026885,
-					"expected": "theme-default/input-radio-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/input-radio-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/input-radio-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3895bfcc31521d45a2998d729a1505182ef70a4dceaf44e7bb471ba63c2f7c3e"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-black-bg",
@@ -4491,14 +4171,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:9fb215b397dbf46490acc428ebf06ece347561465502fe7e5398fd436e70af9c",
-					"diffPixels": 3665,
-					"diffRatio": 0.041655,
-					"expected": "theme-default/input-radio-basic-noColumns--label-error.expected.png",
-					"actual": "theme-default/input-radio-basic-noColumns--label-error.actual.png",
-					"diff": "theme-default/input-radio-basic-noColumns--label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:92ddabb52f83587f08868a88ca9f66d50ed6416dbb44a1cd22b90bb5b5b104d6"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal",
@@ -4508,25 +4183,15 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-disabled",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:88e4de9fd488250bbdfa38b4798f3ecf5389c10064e5a8651f7973892352693b",
-					"diffPixels": 3944,
-					"diffRatio": 0.088709,
-					"expected": "theme-default/input-radio-basic-noColumns--label-horizontal-disabled.expected.png",
-					"actual": "theme-default/input-radio-basic-noColumns--label-horizontal-disabled.actual.png",
-					"diff": "theme-default/input-radio-basic-noColumns--label-horizontal-disabled.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:440b5386ca958338f0d210903891068111502e8bc2bae0f8622f4ac62fe6fb57"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-hints",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:af00756218fa57a33079a2682113c516242af6eebf28186fe76cb3814712c5cd",
-					"diffPixels": 7819,
-					"diffRatio": 0.083121,
-					"expected": "theme-default/input-radio-basic-noColumns--label-horizontal-hints.expected.png",
-					"actual": "theme-default/input-radio-basic-noColumns--label-horizontal-hints.actual.png",
-					"diff": "theme-default/input-radio-basic-noColumns--label-horizontal-hints.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5e1274e62ecdff5f54ff00292fea888dd7bc24c50058c05111b26f5e965abca3"
 				},
 				{
 					"name": "input-radio-horizontal-noColumns--orientation",
@@ -4548,24 +4213,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--hide-label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:4f066f3bb05180f1fb2aadb2e7d1b6b88422f5269968824d243b499188119b8b",
-					"diffPixels": 5494,
-					"diffRatio": 0.127601,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							90
-						]
-					},
-					"expected": "theme-default/input-range-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/input-range-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/input-range-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:71eb01dca4a65a5b637e199c4e72c74b446e0df49140b853b3524257686951db"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-access-key",
@@ -4773,45 +4423,15 @@
 				},
 				{
 					"name": "input-text-hide-label-noColumns--address-group",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:86b10ab0f9969a1d6f4d9a6f190479214229d2c8637bf1a6f169baa303de33db",
-					"diffPixels": 7364,
-					"diffRatio": 0.078595,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							118
-						],
-						"actual": [
-							768,
-							122
-						]
-					},
-					"expected": "theme-default/input-text-hide-label-noColumns--address-group.expected.png",
-					"actual": "theme-default/input-text-hide-label-noColumns--address-group.actual.png",
-					"diff": "theme-default/input-text-hide-label-noColumns--address-group.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b069b18f94a413e7fe232492fb6e6b9b2f2c1c637e5b8c949ba752d23d728b36"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--error",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:6a47371fb5de059e756888d88beabc5c41a9e39b35a1389918c3657176364f77",
-					"diffPixels": 6168,
-					"diffRatio": 0.116395,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							69
-						],
-						"actual": [
-							768,
-							67
-						]
-					},
-					"expected": "theme-default/input-text-hide-label-noColumns--error.expected.png",
-					"actual": "theme-default/input-text-hide-label-noColumns--error.actual.png",
-					"diff": "theme-default/input-text-hide-label-noColumns--error.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a0de961a6d32a4fa6d2d296221d86ff82815600ff858e20013b8f7f09c3643d1"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--search",
@@ -4821,24 +4441,9 @@
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--combined-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:fd57223d27287dffe8f641c527f036062c0aeff3f9966906ed73ef8bf372e9ff",
-					"diffPixels": 7601,
-					"diffRatio": 0.067327,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							143
-						],
-						"actual": [
-							768,
-							147
-						]
-					},
-					"expected": "theme-default/input-text-hide-msg-noColumns--combined-error.expected.png",
-					"actual": "theme-default/input-text-hide-msg-noColumns--combined-error.actual.png",
-					"diff": "theme-default/input-text-hide-msg-noColumns--combined-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:19c99cea01537b749a73defb50d76c04faa4f7f573cec993762d7abdbff2d74d"
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--single-error",
@@ -4944,14 +4549,9 @@
 				},
 				{
 					"name": "input-text-variant-noColumns--variant-left",
-					"route": "input-text/variant?noColumns",
-					"status": "changed",
-					"hash": "sha256:559ede63ee0a734ef97464bc0bc7f8572f35a512f19f6377999e55bf59c76bcf",
-					"diffPixels": 700,
-					"diffRatio": 0.001031,
-					"expected": "theme-default/input-text-variant-noColumns--variant-left.expected.png",
-					"actual": "theme-default/input-text-variant-noColumns--variant-left.actual.png",
-					"diff": "theme-default/input-text-variant-noColumns--variant-left.diff.png"
+					"route": "input-text-variant-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c8cfb27a9ccbcbdc28dc8a0b91ffe341049a4a4534ce2e3ded320cdb73cb495a"
 				},
 				{
 					"name": "link-basic--basic",
@@ -5447,24 +5047,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1808cb3d7d983ea4b47018534bcf8794a32331e9052c9e8f4fb51a2ae77821fa",
-					"diffPixels": 3860,
-					"diffRatio": 0.117827,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-default/select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/select-basic-noColumns--hide-label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ea34d38564c21eafbbda15ae700f462da91ce42aea7ea7f34f2e18fbb852f980"
 				},
 				{
 					"name": "select-basic-noColumns--label-access-key",
@@ -5522,24 +5107,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:538fbc3fd9193788b3a95eae3b7667831e592656176ba0f9496dbf639d41c2a2",
-					"diffPixels": 3814,
-					"diffRatio": 0.116422,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							70
-						],
-						"actual": [
-							468,
-							68
-						]
-					},
-					"expected": "theme-default/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4c5b09dedf87d44abb6341d2819a5abdce4c53efab3202e1de78a663254b720a"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -5771,24 +5341,9 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--hide-label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1fe578164d72b0c378edf42bb7616a416e642369638a760b4b44b346f30bf41b",
-					"diffPixels": 4011,
-					"diffRatio": 0.093158,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							92
-						],
-						"actual": [
-							468,
-							90
-						]
-					},
-					"expected": "theme-default/textarea-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-default/textarea-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-default/textarea-basic-noColumns--hide-label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c4bc13726f983b9c4aedd6aafe1f1fd4bb55d29b6bad705e8ffc806047cb126c"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -5944,12 +5499,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:54:24.574Z",
+					"createdAt": "2026-12-14T14:34:02.593Z",
 					"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 					"fallback": null,
 					"distance": 0,
@@ -8657,12 +8212,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T14:04:36.273Z",
+					"createdAt": "2026-12-14T14:36:21.068Z",
 					"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 					"fallback": null,
 					"distance": 0,
@@ -8670,13 +8225,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 361,
-				"changed": 86,
+				"unchanged": 447,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:cebc0e708926d9d634f780539bbfe23b2ec0ffabf8437386785459214ab3d157",
+			"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8956,14 +8511,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--hide-label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:329087cb582f641cc80e4f2d7b215081c6e9cfb04694a0abfb9228f8bdffe824",
-					"diffPixels": 4327,
-					"diffRatio": 0.07718,
-					"expected": "theme-ecl/combobox-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/combobox-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/combobox-basic-noColumns--hide-label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5b3c1a9dfdd113c70de3e71d90b2930b111fb78a1010671fe466ab6d4fe346a2"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-access-key",
@@ -8979,14 +8529,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:aaeab2d2b11e1ce6852bbd293624a2a9fff6c86a56eda3e181fc827329bf46af",
-					"diffPixels": 4756,
-					"diffRatio": 0.058422,
-					"expected": "theme-ecl/combobox-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/combobox-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/combobox-basic-noColumns--label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9c1620bd9a3baf7a1a969ded0cd86b7284844e8434426ac4cbe952c2df52e661"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-hint",
@@ -9044,14 +8589,9 @@
 				},
 				{
 					"name": "form-error-list--error-list",
-					"route": "form/error-list",
-					"status": "changed",
-					"hash": "sha256:cb40117bb9a140dfcd4c9535c01f7c3128a7e7c7354e89b00540e4974f6c3d72",
-					"diffPixels": 8079,
-					"diffRatio": 0.027143,
-					"expected": "theme-ecl/form-error-list--error-list.expected.png",
-					"actual": "theme-ecl/form-error-list--error-list.actual.png",
-					"diff": "theme-ecl/form-error-list--error-list.diff.png"
+					"route": "form-error-list",
+					"status": "unchanged",
+					"hash": "sha256:0a2ec93f34837fe21cbe6a1085310a829be21a5460d473ceb698bcff9888a063"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -9091,25 +8631,15 @@
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a577eb16175e8c9f2eade577c5e26fcabffa2489f4a8004aaa9a511503f69f75",
-					"diffPixels": 1502,
-					"diffRatio": 0.03647,
-					"expected": "theme-ecl/input-checkbox-basic-noColumns--left-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-basic-noColumns--left-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-basic-noColumns--left-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:eab7715267ba83d37646cc83e6e5ec078a2e990ed4f250cad52f4e74c5a81d41"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-hide-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b142abd1645c99b292ae6cc2183f6a3d818200ce547c7db04b13346041b09426",
-					"diffPixels": 1142,
-					"diffRatio": 0.027729,
-					"expected": "theme-ecl/input-checkbox-basic-noColumns--left-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-basic-noColumns--left-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-basic-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6bccc70103924c9255daa91a1a8d014728b2f20d498a05e7c76a6fc9daa59e0d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-indet-disabled",
@@ -9173,25 +8703,15 @@
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:31230f4560839a08498e12229d3c2dfe171d704a34bc52f7624b0d2bd7a1f58a",
-					"diffPixels": 1438,
-					"diffRatio": 0.034916,
-					"expected": "theme-ecl/input-checkbox-basic-noColumns--right-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-basic-noColumns--right-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-basic-noColumns--right-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8935c4694d989affeac3e8f532e6ac7b96ee0a5528c31d52712a1fe69413e9b7"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-hide-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b142abd1645c99b292ae6cc2183f6a3d818200ce547c7db04b13346041b09426",
-					"diffPixels": 1142,
-					"diffRatio": 0.027729,
-					"expected": "theme-ecl/input-checkbox-basic-noColumns--right-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-basic-noColumns--right-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-basic-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6bccc70103924c9255daa91a1a8d014728b2f20d498a05e7c76a6fc9daa59e0d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-indet-disabled",
@@ -9255,25 +8775,15 @@
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:5b980d5d64f63457f1ff6e1981ad2107908e0504597b603880cee6683db65a38",
-					"diffPixels": 1322,
-					"diffRatio": 0.0321,
-					"expected": "theme-ecl/input-checkbox-button-noColumns--left-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-button-noColumns--left-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-button-noColumns--left-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8a542319c5f7867e1a3d2d0fdd8a9f7f2846717be91b247403a4e94a153e9b76"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-hide-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:ab30ab68a2ea699935841b9dc0e634d15026f29ac13ca933435ef255eef0fa1d",
-					"diffPixels": 1021,
-					"diffRatio": 0.024791,
-					"expected": "theme-ecl/input-checkbox-button-noColumns--left-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-button-noColumns--left-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-button-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:66c9e1f24134bc60460fa4c75d78389600cd068ed3d8fe663dc82ceca4f5dde6"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-indet-disabled",
@@ -9337,25 +8847,15 @@
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:3cd46ec36af1fd636762a2a73a59f3741f86a0d454b9b15fc7604875e70f2bcf",
-					"diffPixels": 1317,
-					"diffRatio": 0.031978,
-					"expected": "theme-ecl/input-checkbox-button-noColumns--right-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-button-noColumns--right-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-button-noColumns--right-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:60c4b82a625d888aef85499e47df0b9ee25d06e32ecc4e0c432d76b0395bf746"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-hide-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:ab30ab68a2ea699935841b9dc0e634d15026f29ac13ca933435ef255eef0fa1d",
-					"diffPixels": 1021,
-					"diffRatio": 0.024791,
-					"expected": "theme-ecl/input-checkbox-button-noColumns--right-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-button-noColumns--right-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-button-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:66c9e1f24134bc60460fa4c75d78389600cd068ed3d8fe663dc82ceca4f5dde6"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-indet-disabled",
@@ -9419,25 +8919,15 @@
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:c117aa5a1f5606a4502754def1b43045bc9b1cc995606a2effd786fd15cdbdef",
-					"diffPixels": 1718,
-					"diffRatio": 0.041715,
-					"expected": "theme-ecl/input-checkbox-switch-noColumns--left-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-switch-noColumns--left-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-switch-noColumns--left-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:85cd9971d93b3f10effb275ad60f3ae1a4525eb4563ae77976aa94255d34c016"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-hide-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:6107aceec410d8fe349616c6788025373c57dde8641bebbd2862ceb173da9f6d",
-					"diffPixels": 1340,
-					"diffRatio": 0.032537,
-					"expected": "theme-ecl/input-checkbox-switch-noColumns--left-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-switch-noColumns--left-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-switch-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5db3884e341d4e24d58f913fe8ad259ff6903157e78d0591557f09aede9572f2"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-indet-disabled",
@@ -9501,25 +8991,15 @@
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:b14abedd76c841a68bf849a90f2e9a0bc87c6107f9da34975f252e7c09a60d3b",
-					"diffPixels": 1636,
-					"diffRatio": 0.039724,
-					"expected": "theme-ecl/input-checkbox-switch-noColumns--right-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-switch-noColumns--right-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-switch-noColumns--right-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e8d0f918baf9d573b9faf93968c894f4a42df4224d343840d5373a0a1d44e390"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-hide-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:6107aceec410d8fe349616c6788025373c57dde8641bebbd2862ceb173da9f6d",
-					"diffPixels": 1340,
-					"diffRatio": 0.032537,
-					"expected": "theme-ecl/input-checkbox-switch-noColumns--right-hide-error.expected.png",
-					"actual": "theme-ecl/input-checkbox-switch-noColumns--right-hide-error.actual.png",
-					"diff": "theme-ecl/input-checkbox-switch-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5db3884e341d4e24d58f913fe8ad259ff6903157e78d0591557f09aede9572f2"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-indet-disabled",
@@ -9559,14 +9039,9 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--hide-label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:97cdd9709b3bf881ae8b086c53dd3610d56aac0d771fdf832b1d0342cbed83cf",
-					"diffPixels": 24606,
-					"diffRatio": 0.720232,
-					"expected": "theme-ecl/input-color-basic-noColumns--hide-label-suggestions-error.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--hide-label-suggestions-error.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--hide-label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4bb49ed8354c5a05998520c42a737c23b06e45782767215478944d1b3b57ce48"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-access-key",
@@ -9600,47 +9075,27 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-default",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:47f218f3f0ffe23355cb29ddb9facc49778dd81f3b3b28b3235b4422bd90b152",
-					"diffPixels": 25259,
-					"diffRatio": 0.518964,
-					"expected": "theme-ecl/input-color-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:10a09ff62b7e63c991ae48e215d2b5e58a12e999a5795dc594dc845b33832a6a"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-info",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:8441fd279a053107c939fe80ebc4e45f889b7e9d945185d5583620acc877e688",
-					"diffPixels": 25352,
-					"diffRatio": 0.520874,
-					"expected": "theme-ecl/input-color-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2fae181603a0af04ad9b505adde455b5ff8af117dc001227a790347e92cedcf5"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-success",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:2d286dc94d6eae0240d0630d90fb2cdb594a6390333045731fc03f8ae90445ae",
-					"diffPixels": 25195,
-					"diffRatio": 0.517649,
-					"expected": "theme-ecl/input-color-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c622c640cccde55505c7bae7e3478cc216de6428090108876d62b6be430bf6dd"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-warning",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ea84c88d4ccf1e043ed739006ad05752aa4c8e037a88a9744ba3ef44faad2e9f",
-					"diffPixels": 25115,
-					"diffRatio": 0.516005,
-					"expected": "theme-ecl/input-color-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9b39661e095694f4a1a7ed0f67ad6e3a3791d2cdc9102c94a1aebbbdfc0d7577"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-short-key",
@@ -9650,25 +9105,15 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b619444a475ae8cf546c6d069f0e041895aeb922a505284a3a06f2b0669e71a4",
-					"diffPixels": 25472,
-					"diffRatio": 0.52334,
-					"expected": "theme-ecl/input-color-basic-noColumns--label-suggestions-error.expected.png",
-					"actual": "theme-ecl/input-color-basic-noColumns--label-suggestions-error.actual.png",
-					"diff": "theme-ecl/input-color-basic-noColumns--label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:38b5f63c07b137e4b8cb55946af25ae40eb6c58d0bdd8e61b12ff04e38ac7945"
 				},
 				{
 					"name": "input-date-basic-noColumns--hide-label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:943d6463237a79b3b5b33399bfc77f77c76373acf2b87708488c77dadadad777",
-					"diffPixels": 3585,
-					"diffRatio": 0.084179,
-					"expected": "theme-ecl/input-date-basic-noColumns--hide-label-datetime-seconds.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--hide-label-datetime-seconds.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--hide-label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:0e75910a9d8fb1d5e1af6e940c32b1e601ab56cdad32d2c74eadab0bd73d2246"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-access-key",
@@ -9690,14 +9135,9 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:5cc1e1942c7d17f2b4ac3e9c755f0caaaf469a71b011dd96a56d8c32ea952082",
-					"diffPixels": 4758,
-					"diffRatio": 0.081989,
-					"expected": "theme-ecl/input-date-basic-noColumns--label-datetime-seconds.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--label-datetime-seconds.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:188acbd54118d5eb3b61300e8c5c94fee9ce716f77fb566166f4e97a19202e6a"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-disabled",
@@ -9713,47 +9153,27 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-default",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:693b735dcf0d3d494cfdc9d3ae4accb31307bf76dbe33a0e40829d9f77a2f60c",
-					"diffPixels": 3444,
-					"diffRatio": 0.070085,
-					"expected": "theme-ecl/input-date-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:1e45e9f8c835aca707593879d360ff719817e58b74841cba6976ccac0c0c7813"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-info",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:442011e7ab4569b65f8316644a79f8592b18e537123d85d0321d1fbe5f8f4a50",
-					"diffPixels": 3164,
-					"diffRatio": 0.064387,
-					"expected": "theme-ecl/input-date-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:da5bf3255a7ed2e49ba632102ea08e542e112d92fc4d222d669b845b1d0fb296"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-success",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b10f8fba6d4aba4dd4b780d7b7e0a34c198268be286287a5c65f41f6f2268c2a",
-					"diffPixels": 3268,
-					"diffRatio": 0.066504,
-					"expected": "theme-ecl/input-date-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:235e24f74c97adb748eca2d21b76b1c3eb8191cf835ba4f5e67fff4c83f78814"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-warning",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:848472890e3d7f19869825fbd6e598b7a63aaf61b110fd02cfce17c1c4271100",
-					"diffPixels": 3074,
-					"diffRatio": 0.062556,
-					"expected": "theme-ecl/input-date-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-date-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-date-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:472bed489242416d82318f06236cbde00c65eefc81c8c8bacade0c01070a1e5d"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-readonly",
@@ -9847,14 +9267,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--hide-label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:fe404d18a71df4f9c04c2d63201713af2bcc361d7ce42489777b6d4386ce26e0",
-					"diffPixels": 3673,
-					"diffRatio": 0.086245,
-					"expected": "theme-ecl/input-email-basic-noColumns--hide-label-suggestions.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--hide-label-suggestions.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--hide-label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:28a2d7d6bbd708022864b25153b178512807cd9892c7e53fa73945179503688f"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-access-key",
@@ -9882,47 +9297,27 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-default",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1573a37f2bb217b19e6fb3cf6685d4b4fd88e889a6f16d1c41d4955e9c6e2d58",
-					"diffPixels": 3051,
-					"diffRatio": 0.062088,
-					"expected": "theme-ecl/input-email-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8ce222579a7577f6f29ae84665c019430a7af82b3f699049deb51c36d3b5f7ee"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-info",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1b876cc8bc0f970afc6ade5323d6603ad277328653344890a181259b0c099b0a",
-					"diffPixels": 2834,
-					"diffRatio": 0.057672,
-					"expected": "theme-ecl/input-email-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:96250ccc0202330ec494e28a1618d5c9b0d523f22be7c89e5fce286db3ef9ec4"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-success",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6c309157c4e4f89e3e5d4a6b30271243a794c69f4f9dcfb7fa72554f64c6af34",
-					"diffPixels": 2913,
-					"diffRatio": 0.05928,
-					"expected": "theme-ecl/input-email-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:414a302c59ac1b16f5d21b26381caba9c66300aedce042de718a85c05d679d4e"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-warning",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b51450f28c43ca8204f71fcccc161b6f37b44387fb3cd85bd039aa16f3ed4b65",
-					"diffPixels": 2720,
-					"diffRatio": 0.055352,
-					"expected": "theme-ecl/input-email-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:98727953be64d512628f614b529f0697119a0a52b27e8b9d5eb9fe301909d551"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-readonly",
@@ -9938,14 +9333,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ed282b559ec2bd4df39797758087b777c5d108ebb4f04bbb9cc237150f2c5fb3",
-					"diffPixels": 4128,
-					"diffRatio": 0.072299,
-					"expected": "theme-ecl/input-email-basic-noColumns--label-suggestions.expected.png",
-					"actual": "theme-ecl/input-email-basic-noColumns--label-suggestions.actual.png",
-					"diff": "theme-ecl/input-email-basic-noColumns--label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:65addd640de36f0e532b66badb6951bd9ca5a16fd88cf50fd82ca24422c2cc69"
 				},
 				{
 					"name": "input-email-counter-noColumns--counter",
@@ -9955,14 +9345,9 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--hide-label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:84dfbf2d0681dd8053887ce64f44df0ff213cb1f035c3970fbad184524b20f68",
-					"diffPixels": 7903,
-					"diffRatio": 0.183552,
-					"expected": "theme-ecl/input-file-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ebba03a12f25e26bd751cd07ea96c72b5df7f10d7f5538d2a46df01b3b26361f"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
@@ -9984,58 +9369,33 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ee9c0a0c8aba7e36f2710c26168882d0b014df5709fd0ee3e9b4457bf8d56983",
-					"diffPixels": 8917,
-					"diffRatio": 0.153657,
-					"expected": "theme-ecl/input-file-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:eb9b7cadccf1e05722deae3ec1aa183d383e6b6c839de9ee20aa6b814d4ff105"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:f7deac98f38449945ba34f15057383ec553dcdc5081da784eeb67083253627d3",
-					"diffPixels": 7742,
-					"diffRatio": 0.156064,
-					"expected": "theme-ecl/input-file-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5373a8d077aed176bd54d095c1726a35f0e1f1bd73d8b7e5e6e6e7d7d827d47c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c58b24ef5dfb319c8dcc5bade1c0efe4506971b81ace378efe9747a8c3e36d95",
-					"diffPixels": 7512,
-					"diffRatio": 0.151427,
-					"expected": "theme-ecl/input-file-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3499f7e838e36c6ed0bbac2545bf6ffc30e20dbc9e7d8393067b2a2424cc6816"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:3b295f96fa7e1641d2e1656bc6b287ffb5f7ce3671b2e8444cc178ac2b9d078b",
-					"diffPixels": 7592,
-					"diffRatio": 0.15304,
-					"expected": "theme-ecl/input-file-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:76dbe1dec965788619b563d7c0a31f11fea7ba15b108dfe359cc99c810a4a4fe"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1ec232a6e30abaafaf3b0c50e24a1c58269469fc2f2f0afa3320fcc97c237113",
-					"diffPixels": 7408,
-					"diffRatio": 0.149331,
-					"expected": "theme-ecl/input-file-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-file-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-file-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:11c652c95412f4668fe3b79863e4c41296ae63f789a975f380b52bab47fcf8a7"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
@@ -10051,14 +9411,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:314afb44465fe08479d15a88f8024736db737e58c115d497913329023c433da4",
-					"diffPixels": 2936,
-					"diffRatio": 0.085938,
-					"expected": "theme-ecl/input-number-basic-noColumns--hide-label-msg-error.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--hide-label-msg-error.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--hide-label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9595f3e697fc8cdc2c7e17f8f3c6a9af715032203379c6db47b87d70af807461"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-access-key",
@@ -10086,14 +9441,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--label-icons-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:07a00dda3f65d6aafecf8d15266b12f134e5e2019632259bf64c9468b64e49b2",
-					"diffPixels": 3921,
-					"diffRatio": 0.07904,
-					"expected": "theme-ecl/input-number-basic-noColumns--label-icons-error.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--label-icons-error.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--label-icons-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2bee76f407dd9bd40346a0da8a4f745d70e440faf78cc99f44d422b5c869b281"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-min-max-step",
@@ -10103,47 +9453,27 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:31a51b82ad4f86a1290f7b360bc332ca509a8d1369e123b2db517929354c24f6",
-					"diffPixels": 3416,
-					"diffRatio": 0.069516,
-					"expected": "theme-ecl/input-number-basic-noColumns--label-msg-error.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--label-msg-error.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:d8def56d19ce49af0b25f6dffa7e873553abc50f9b537905e1d035c4a10ca417"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-info",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:23912d36ab06391cfab51b79d116b87f387c50140ada355045b6eee49933da3d",
-					"diffPixels": 3545,
-					"diffRatio": 0.072141,
-					"expected": "theme-ecl/input-number-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e55ee21617c8f8feb6c421108c9ea4b749af46ee1bb9f8dddee3d165164264b5"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-success",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1cd338720b16c1f8b569fb859f60c8f91be7e60de947456fd37eb042d2d18871",
-					"diffPixels": 3443,
-					"diffRatio": 0.070065,
-					"expected": "theme-ecl/input-number-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:7c4c0efff28986e5625ec33308cb41366708252ab7346977aec37bd44c9d4657"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-warning",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:eabf3be1b4fb544e364dba998132edd0db8b4b53d107102a91778d0fe557feaa",
-					"diffPixels": 3300,
-					"diffRatio": 0.067155,
-					"expected": "theme-ecl/input-number-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-number-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-number-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6b7ae78ed8c35ce1e7153bcb5e9c13ba4514af3a084f02624565906f7b144daf"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-readonly",
@@ -10171,14 +9501,9 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d90b3294dd5a9860a29b43e55e6e3046884c0a51ee06e62b48cff785bbdb8574",
-					"diffPixels": 3363,
-					"diffRatio": 0.078966,
-					"expected": "theme-ecl/input-password-basic-noColumns--hide-label-icons-error.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--hide-label-icons-error.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--hide-label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:26cef82988a52490b541e83c3a8e435112e80bf665c1e039223c4eeeed5456cd"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-access-key",
@@ -10194,69 +9519,39 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--label-disabled",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a557f1ff25ee136607cd9c2785432ea8e2f21141034ae0e775f36721775b4b4e",
-					"diffPixels": 3385,
-					"diffRatio": 0.068885,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-disabled.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-disabled.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-disabled.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4f2064498af8b16dd40cd22dc6568c5e4d20bb9b4d2d96607b0e4b8236284f79"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:fe15741d545034c68cc6f883700c408988912d8a128461201e131025f9d5c4b7",
-					"diffPixels": 3938,
-					"diffRatio": 0.067859,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-icons-error.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-icons-error.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f93c43caed1c72adb5b8dcb8fe0db273e69869af017ddee0e2937a3e1e2dae78"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-default",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:4bdc6c4c09e6b9c0cca43894e83268b64fdceeb2847e972fafc8c13a8298609f",
-					"diffPixels": 3098,
-					"diffRatio": 0.063044,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:78c13d1d64bfafacdb9b7dcea2ba8566a7fe88c5fcd64427517f299994905048"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-info",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:48a47bbe09e457cbc1484c6c798cfee9e54619c50a36f6f314ad9a1a1d026a0e",
-					"diffPixels": 2849,
-					"diffRatio": 0.057977,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cca80bebf1d726dd18c97d092df661c9d8bdfdc0c2561756564a8be1cf560805"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-success",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ba22d98dbaceaa267b621babd1a57389487737c317993dae788ac7200a2ce84c",
-					"diffPixels": 2976,
-					"diffRatio": 0.060562,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ee9d90286ded2443f258151e138039bc43b126cbce5b12cc6ea97ac9c8741dcc"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-warning",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d2806a867e3ef07a2ef8bbc915c46ec4da5e6dbbfe4e6916b362ba5e5adf0d37",
-					"diffPixels": 2778,
-					"diffRatio": 0.056532,
-					"expected": "theme-ecl/input-password-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-password-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-password-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f92ac8b479a23a58d285cfcd3e16464bb6112294e547f7624c5dd5403909ea35"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-readonly",
@@ -10284,14 +9579,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--hide-label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a1992ba96917f064e3f8f37e2c08452178175251db7b89ae35d80fc64448b913",
-					"diffPixels": 1137,
-					"diffRatio": 0.012087,
-					"expected": "theme-ecl/input-radio-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/input-radio-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/input-radio-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ba0c5512227ecfd3b6adb2aae58e50f74c7c8028f5185977bafb94b0b8818c6f"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-black-bg",
@@ -10307,14 +9597,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d0422ab14e6a04d803608bca6f61707138a787c0fd2d13fe31b8f33510321f46",
-					"diffPixels": 2038,
-					"diffRatio": 0.021774,
-					"expected": "theme-ecl/input-radio-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/input-radio-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/input-radio-basic-noColumns--label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:07e82eb0fd00a18af4802d1fcf693a0f5301ed2a55a7f33c7cc39d868e015801"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal",
@@ -10324,25 +9609,15 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-disabled",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c4d2263363e384c463480da492a52dec3e6d2ad39c3db18b27e99baef661f7fc",
-					"diffPixels": 2007,
-					"diffRatio": 0.044211,
-					"expected": "theme-ecl/input-radio-basic-noColumns--label-horizontal-disabled.expected.png",
-					"actual": "theme-ecl/input-radio-basic-noColumns--label-horizontal-disabled.actual.png",
-					"diff": "theme-ecl/input-radio-basic-noColumns--label-horizontal-disabled.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cea6368024a5588b9c52853d35c2edd455811cf8025e582825b6a46f7c6575d7"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-hints",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:22e4b0730dc8da08c39ad854dbb3836cd7e276d08fd5a3847dc3abc84031c639",
-					"diffPixels": 4873,
-					"diffRatio": 0.043566,
-					"expected": "theme-ecl/input-radio-basic-noColumns--label-horizontal-hints.expected.png",
-					"actual": "theme-ecl/input-radio-basic-noColumns--label-horizontal-hints.actual.png",
-					"diff": "theme-ecl/input-radio-basic-noColumns--label-horizontal-hints.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:d71b391f4a14d9c48340796269f31a93a4cabbbd878d3ba5b49afd0dcab58477"
 				},
 				{
 					"name": "input-radio-horizontal-noColumns--orientation",
@@ -10364,14 +9639,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--hide-label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:94594fff88aff6fbe55888d06ba9f56c709cfb8e54217fe5c25b805396fdf01f",
-					"diffPixels": 5178,
-					"diffRatio": 0.108472,
-					"expected": "theme-ecl/input-range-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c8043bc66e6e5c5c11a6dba691414bde035887b5fb8d8bad23f867e40d282f46"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-access-key",
@@ -10381,14 +9651,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--label-black-bg",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:258ce2820bc681c122ebfa4ed2610c57dc6b12340d4dd3a906d9a4f0881446a9",
-					"diffPixels": 5232,
-					"diffRatio": 0.08534,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-black-bg.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-black-bg.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-black-bg.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:43c23f92b767d299a2315d3908079a9817d8429deb759edd9803b6db9aeef274"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-disabled",
@@ -10398,58 +9663,33 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c229f269f11372228a1334fecac350031941ab0b86a6ddf4733a53e636a9e6cb",
-					"diffPixels": 5895,
-					"diffRatio": 0.093305,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3929be9ddc70f0a425e6471d7bc9d6ec85778c947b7f762da61719041898399b"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-default",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:5aaf0debb28973a8f004b27a141a3716ddf25510ec72ef103feff774da062b7c",
-					"diffPixels": 5046,
-					"diffRatio": 0.092949,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2480ebb63c1f8110ff44acf1b4a6229a902dade04b0fb0741a4cf7c7eaf1fc38"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-info",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:587975d760cfc6f10efb9799957b4de87143ec3b4a4d42bd50512d897b30c63f",
-					"diffPixels": 4814,
-					"diffRatio": 0.088675,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:51e99f569ff425222c51d26555c9942b44dabea5c975b69f8b590e85a0014cfb"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-success",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d36de7fc773b24b32ff4fa4621a595beb4e3c6b7ca4986c54c8c100dcf8fe8b8",
-					"diffPixels": 4968,
-					"diffRatio": 0.091512,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ef2e3693e8e4e5d808a134b8394bc4b35f713722f34c3ba3e580f9b5e2492294"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-warning",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:df2eabc70f383ccaca43659f177062290cf5810ad50ac67fb3ce5e49d98607b0",
-					"diffPixels": 4831,
-					"diffRatio": 0.088988,
-					"expected": "theme-ecl/input-range-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/input-range-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/input-range-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e307654bdd66dca97889f63d8caec2bd408526740c348e17c5af2eb7a8edd24c"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-short-key",
@@ -10507,14 +9747,9 @@
 				},
 				{
 					"name": "input-text-basic-noColumns--error",
-					"route": "input-text/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6271adde052eef987daced6cc26a761468371aa8ab6bce5573377ceaec7b1ce3",
-					"diffPixels": 4177,
-					"diffRatio": 0.052296,
-					"expected": "theme-ecl/input-text-basic-noColumns--error.expected.png",
-					"actual": "theme-ecl/input-text-basic-noColumns--error.actual.png",
-					"diff": "theme-ecl/input-text-basic-noColumns--error.diff.png"
+					"route": "input-text-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3f10fdb553c84f019865a6e85fa63546e836f9a3f082cbad7e6b5929dadb7160"
 				},
 				{
 					"name": "input-text-basic-noColumns--events",
@@ -10596,14 +9831,9 @@
 				},
 				{
 					"name": "input-text-disabled-noColumns--error",
-					"route": "input-text/disabled?noColumns",
-					"status": "changed",
-					"hash": "sha256:8091b24eb51bfcfcec8b46abf8b096e741ab4c659da837fd147cf341e6b2c1b6",
-					"diffPixels": 3824,
-					"diffRatio": 0.078567,
-					"expected": "theme-ecl/input-text-disabled-noColumns--error.expected.png",
-					"actual": "theme-ecl/input-text-disabled-noColumns--error.actual.png",
-					"diff": "theme-ecl/input-text-disabled-noColumns--error.diff.png"
+					"route": "input-text-disabled-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b7910650558bb91e12db22e47f440861b012c8fc08aae9b7a3c7a449a28af848"
 				},
 				{
 					"name": "input-text-disabled-noColumns--placeholder",
@@ -10619,35 +9849,15 @@
 				},
 				{
 					"name": "input-text-hide-label-noColumns--address-group",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:694f34bc271d727943da84367777bf94471658e1a689c7d926d1be29042902a8",
-					"diffPixels": 4952,
-					"diffRatio": 0.050771,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							119
-						],
-						"actual": [
-							768,
-							127
-						]
-					},
-					"expected": "theme-ecl/input-text-hide-label-noColumns--address-group.expected.png",
-					"actual": "theme-ecl/input-text-hide-label-noColumns--address-group.actual.png",
-					"diff": "theme-ecl/input-text-hide-label-noColumns--address-group.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e3cf16e6b6e7add48b26f566fe8a5f60503aa7c4208d12e7c4efae86b2a0b48f"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--error",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:8ac93ae56d6311d98267679ae90d3af7655fba5d7c77c28a5004b0b783c7e738",
-					"diffPixels": 4339,
-					"diffRatio": 0.078469,
-					"expected": "theme-ecl/input-text-hide-label-noColumns--error.expected.png",
-					"actual": "theme-ecl/input-text-hide-label-noColumns--error.actual.png",
-					"diff": "theme-ecl/input-text-hide-label-noColumns--error.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9c4cdf181b0f893abdbac862778991a10a43d9941b0dfff42807bd885e6aa368"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--search",
@@ -10657,90 +9867,45 @@
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--combined-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:6314d97419d6b7bb1e2bf1ccafbb677d53d9627aef7452eb9333f13afc05b449",
-					"diffPixels": 5298,
-					"diffRatio": 0.043386,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							151
-						],
-						"actual": [
-							768,
-							159
-						]
-					},
-					"expected": "theme-ecl/input-text-hide-msg-noColumns--combined-error.expected.png",
-					"actual": "theme-ecl/input-text-hide-msg-noColumns--combined-error.actual.png",
-					"diff": "theme-ecl/input-text-hide-msg-noColumns--combined-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cfd05de7078f9c9796aad8a8889723ce5bc471a6c2bb2902ca6d82ab63a500c7"
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--single-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:bed689c62b9c2e3ba9374abcc576a5124d93fe0ca89898cca2c18765e84686cd",
-					"diffPixels": 4275,
-					"diffRatio": 0.053523,
-					"expected": "theme-ecl/input-text-hide-msg-noColumns--single-error.expected.png",
-					"actual": "theme-ecl/input-text-hide-msg-noColumns--single-error.actual.png",
-					"diff": "theme-ecl/input-text-hide-msg-noColumns--single-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e0510b0a624c4438e063253d5f7863f5479a192bc7762d34239705d593963b89"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-default",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:039500840c76c2dc4e4561dc57e04e29d186039860bf51ecd9358510eba7877f",
-					"diffPixels": 3948,
-					"diffRatio": 0.081114,
-					"expected": "theme-ecl/input-text-message-types-noColumns--msg-default.expected.png",
-					"actual": "theme-ecl/input-text-message-types-noColumns--msg-default.actual.png",
-					"diff": "theme-ecl/input-text-message-types-noColumns--msg-default.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:177fbe5c4cf5701085bd4ef474664d9e6cc409071e866ec180b5195748455f11"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-error",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:4817c03deb79e0c08c473b56a050bfd197f82c318f788dd146e5a846e827e7f5",
-					"diffPixels": 3700,
-					"diffRatio": 0.076019,
-					"expected": "theme-ecl/input-text-message-types-noColumns--msg-error.expected.png",
-					"actual": "theme-ecl/input-text-message-types-noColumns--msg-error.actual.png",
-					"diff": "theme-ecl/input-text-message-types-noColumns--msg-error.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:79e7b60c2f123985d3979a05f22bfc12dbe7007f233100b5bed58de844ddba67"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-info",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:4caee6e30296e4eda90923e8bcc6b4c3981fb2cdc8e30fee13b2f7275072d016",
-					"diffPixels": 4003,
-					"diffRatio": 0.082244,
-					"expected": "theme-ecl/input-text-message-types-noColumns--msg-info.expected.png",
-					"actual": "theme-ecl/input-text-message-types-noColumns--msg-info.actual.png",
-					"diff": "theme-ecl/input-text-message-types-noColumns--msg-info.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:22c5939b012172305933e5b446d7cb4ca1c06fd0ab4acd6efd8e764ada794e24"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-success",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:cff391f396578a1198fe1ac28a9f1e513f12ea53a2795a8bc30651a5869cf945",
-					"diffPixels": 3811,
-					"diffRatio": 0.0783,
-					"expected": "theme-ecl/input-text-message-types-noColumns--msg-success.expected.png",
-					"actual": "theme-ecl/input-text-message-types-noColumns--msg-success.actual.png",
-					"diff": "theme-ecl/input-text-message-types-noColumns--msg-success.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:57396e90c93e1339dfaa1e2bdc68a85a9c4f1b1aa29d96f3c25a7bc1498b2700"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-warning",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:2337a4e3047418d349bb1084c3eb12ffb915d8031fbc7f1f4fba815c6eb08b58",
-					"diffPixels": 3765,
-					"diffRatio": 0.077355,
-					"expected": "theme-ecl/input-text-message-types-noColumns--msg-warning.expected.png",
-					"actual": "theme-ecl/input-text-message-types-noColumns--msg-warning.actual.png",
-					"diff": "theme-ecl/input-text-message-types-noColumns--msg-warning.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f201f8c30be41babd18d05c932b1786e9e1f2235d15721b0d481588e02693ecc"
 				},
 				{
 					"name": "input-text-placeholder-noColumns--email",
@@ -10780,14 +9945,9 @@
 				},
 				{
 					"name": "input-text-readonly-noColumns--info",
-					"route": "input-text/readonly?noColumns",
-					"status": "changed",
-					"hash": "sha256:8086faa69780c3af54bd3b5f35a3b8e90021e8b99dcadb3e4b63d6d246f811ba",
-					"diffPixels": 4439,
-					"diffRatio": 0.091202,
-					"expected": "theme-ecl/input-text-readonly-noColumns--info.expected.png",
-					"actual": "theme-ecl/input-text-readonly-noColumns--info.actual.png",
-					"diff": "theme-ecl/input-text-readonly-noColumns--info.diff.png"
+					"route": "input-text-readonly-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:092d1583ea9aab23d4812eda5d43912f06710520b1674c1fc01888d9d8567ec1"
 				},
 				{
 					"name": "input-text-readonly-noColumns--placeholder",
@@ -11313,14 +10473,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:765f4936bb1df82079b2c516094993d06318b927d384d56a9323f834de93a3ee",
-					"diffPixels": 3234,
-					"diffRatio": 0.094661,
-					"expected": "theme-ecl/select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/select-basic-noColumns--hide-label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:518f551f285a524a529b21f91b95ba58efbd1034b8a35c81f0eb10a04a44a7b1"
 				},
 				{
 					"name": "select-basic-noColumns--label-access-key",
@@ -11336,14 +10491,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:94825e973b9a393e03a7b2c47beb605a3151ed6e8236c199c55fbb0e760d14b5",
-					"diffPixels": 3872,
-					"diffRatio": 0.079553,
-					"expected": "theme-ecl/select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/select-basic-noColumns--label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3283ea068a87f7de52435accb97e8872cebe963ec4bde121073ba61aa6628923"
 				},
 				{
 					"name": "select-basic-noColumns--label-grouped",
@@ -11365,14 +10515,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--label-multiple-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a60a1e02960f41fb51bb109e0999b212a41a7830799acaf63f2a88508304e24e",
-					"diffPixels": 5372,
-					"diffRatio": 0.043979,
-					"expected": "theme-ecl/select-basic-noColumns--label-multiple-error.expected.png",
-					"actual": "theme-ecl/select-basic-noColumns--label-multiple-error.actual.png",
-					"diff": "theme-ecl/select-basic-noColumns--label-multiple-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:96819bb025b85ab67217cca5e2e35c113a3c49f645df4c0baa130d73d778ca2b"
 				},
 				{
 					"name": "select-basic-noColumns--label-salutation-icons",
@@ -11388,14 +10533,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:5628acd56a74a3a3a5380bef0e0209b048d0563968eaeed90daa45253bd325e7",
-					"diffPixels": 3033,
-					"diffRatio": 0.08641,
-					"expected": "theme-ecl/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:53e099f1f5793a87130881c61ddd4b494f36d6be6aecf1aaf3ab23bc03e72f54"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -11423,14 +10563,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b05730f98ef3b7e10763bdf5ed923577f33e2399d9ed22cc072b2e83bc2464c3",
-					"diffPixels": 3462,
-					"diffRatio": 0.068495,
-					"expected": "theme-ecl/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:55b79b35a2ce7d1b41825b85ede859c75fc4750a35e92ff6597d61882ed044db"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
@@ -11632,14 +10767,9 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--hide-label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:fe3c3a07ff2809a0615865d67be1f79ab5c269b41e1b91e8926ce4caf1e7bd83",
-					"diffPixels": 3360,
-					"diffRatio": 0.078038,
-					"expected": "theme-ecl/textarea-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--hide-label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:506aef26e92a5db8402ea5e6649eaa80b81df1f1f6ba6f2ad2d5227f4b643ac8"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -11667,58 +10797,33 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c5c86733f0b106445aeaf5d40112d029bdce259fbc270dce1c965669df482a6d",
-					"diffPixels": 3660,
-					"diffRatio": 0.062564,
-					"expected": "theme-ecl/textarea-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cc5af17cd889efc105e6ff61585e9ffe269ae5e62d669252bb6e59e5bef19ebc"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:3ae0360df3f9318ee969b124aafd56c58dea107e20d6af341b6409bade508d29",
-					"diffPixels": 3328,
-					"diffRatio": 0.067086,
-					"expected": "theme-ecl/textarea-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--label-msg-default.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:bc43af4fca6cb5559d8748d0a799cc0ca06a12dc3542d86709490be2ed3afed9"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:436a639f1fde8117a3ffbf6222c3e9c9d0ad777512356200650413e00d9c9018",
-					"diffPixels": 3044,
-					"diffRatio": 0.061945,
-					"expected": "theme-ecl/textarea-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--label-msg-info.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5e8dc9065da98ad99514e1949db20cb2d561788a588df7b75b30c579d8dead40"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:f62708bc78b3c083bfa754d0f572555747e391fb935d1a801bde2d74879c2751",
-					"diffPixels": 3141,
-					"diffRatio": 0.063919,
-					"expected": "theme-ecl/textarea-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--label-msg-success.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:aaa620809f71b3ba69ba2e5676ef7fa5797e8de9416dafea7fc0e3afb2684a44"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:27ac681b7213c2107e4bbaa04af6105bf6c266d9ce44360cc3f764329f98c4f6",
-					"diffPixels": 2956,
-					"diffRatio": 0.059587,
-					"expected": "theme-ecl/textarea-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-ecl/textarea-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-ecl/textarea-basic-noColumns--label-msg-warning.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b5a2065ad60af3522ed519ac32cb26d039981f510eaf32a4e3ebc0e5ee57c44f"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -11820,12 +10925,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:52:53.426Z",
+					"createdAt": "2026-12-14T14:33:50.381Z",
 					"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 					"fallback": null,
 					"distance": 0,
@@ -11833,13 +10938,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 362,
-				"changed": 86,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0fd0143f6cb41a4bc45a8df38cf759481140b11d6ab7fe6b7028b0ffdf302325",
+			"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -12119,14 +11224,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--hide-label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6273118a124c3f67b80e906a4e41fc53fc5609ae8705d51621c94249b0dda1e7",
-					"diffPixels": 4250,
-					"diffRatio": 0.065104,
-					"expected": "theme-kern/combobox-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/combobox-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/combobox-basic-noColumns--hide-label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3ccc327354ddf784aff67399442e17981839a68fb85976fc35a11d9e33ebb36b"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-access-key",
@@ -12142,14 +11242,9 @@
 				},
 				{
 					"name": "combobox-basic-noColumns--label-error",
-					"route": "combobox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1ef768d0fa9e98f4a02e02e50e8a14c98ae4ede771f6f1d362624cec701416a6",
-					"diffPixels": 5008,
-					"diffRatio": 0.049777,
-					"expected": "theme-kern/combobox-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/combobox-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/combobox-basic-noColumns--label-error.diff.png"
+					"route": "combobox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b570a1bf4b6587dbcb3f695cd50285486b0c50c12f4a801ab4e94717f4bc8f4c"
 				},
 				{
 					"name": "combobox-basic-noColumns--label-hint",
@@ -12207,14 +11302,9 @@
 				},
 				{
 					"name": "form-error-list--error-list",
-					"route": "form/error-list",
-					"status": "changed",
-					"hash": "sha256:d83acb82d1e79434850181aa4046c03f599780df86fd48835bdaa1e86b38dc0d",
-					"diffPixels": 7928,
-					"diffRatio": 0.02183,
-					"expected": "theme-kern/form-error-list--error-list.expected.png",
-					"actual": "theme-kern/form-error-list--error-list.actual.png",
-					"diff": "theme-kern/form-error-list--error-list.diff.png"
+					"route": "form-error-list",
+					"status": "unchanged",
+					"hash": "sha256:a80dbe1d572f62c41fa583f493f211fc660aa0b8d11fd377b2437979d819dfc6"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -12254,25 +11344,15 @@
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d8bc900e0445027a7d3ccd2de5184dbe1767dd6e677451be258323c4621563a8",
-					"diffPixels": 2206,
-					"diffRatio": 0.039946,
-					"expected": "theme-kern/input-checkbox-basic-noColumns--left-error.expected.png",
-					"actual": "theme-kern/input-checkbox-basic-noColumns--left-error.actual.png",
-					"diff": "theme-kern/input-checkbox-basic-noColumns--left-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5fc2bf9053cf42c4abdf0e2914626b9a7d514dfb9b6b610b1353f04391b44e98"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-hide-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:01cfb88378c88b0f8c4adcc9ccc242c3636af3dba9702340a09f8f85e07aa967",
-					"diffPixels": 1567,
-					"diffRatio": 0.028375,
-					"expected": "theme-kern/input-checkbox-basic-noColumns--left-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-basic-noColumns--left-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-basic-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c1b73a5005d795ca590963b81af728292088a9b78c662af2e71b5f454c73281d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--left-indet-disabled",
@@ -12336,25 +11416,15 @@
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:e450a616f8cff93bd91ae83d7403c76489499d3c243db5981f217430db8eab81",
-					"diffPixels": 2089,
-					"diffRatio": 0.037828,
-					"expected": "theme-kern/input-checkbox-basic-noColumns--right-error.expected.png",
-					"actual": "theme-kern/input-checkbox-basic-noColumns--right-error.actual.png",
-					"diff": "theme-kern/input-checkbox-basic-noColumns--right-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:977b1bb76957052a526dabbc6eb492ed904e570960d6c81e6e692607c756859d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-hide-error",
-					"route": "input-checkbox/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:01cfb88378c88b0f8c4adcc9ccc242c3636af3dba9702340a09f8f85e07aa967",
-					"diffPixels": 1567,
-					"diffRatio": 0.028375,
-					"expected": "theme-kern/input-checkbox-basic-noColumns--right-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-basic-noColumns--right-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-basic-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c1b73a5005d795ca590963b81af728292088a9b78c662af2e71b5f454c73281d"
 				},
 				{
 					"name": "input-checkbox-basic-noColumns--right-indet-disabled",
@@ -12418,25 +11488,15 @@
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:db12086cd40284e54bfe9269be9abf4141b96b1f69d54385742c4a8d4aba81a2",
-					"diffPixels": 1750,
-					"diffRatio": 0.031689,
-					"expected": "theme-kern/input-checkbox-button-noColumns--left-error.expected.png",
-					"actual": "theme-kern/input-checkbox-button-noColumns--left-error.actual.png",
-					"diff": "theme-kern/input-checkbox-button-noColumns--left-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:32856cb3a47175c114e623edacf38a87da5fecbee2d7e593242bb413c1396465"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-hide-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:93bf63f5a4222155943a95ef380567f774c9bc98ff50bd0128199ce6b46c66d2",
-					"diffPixels": 1234,
-					"diffRatio": 0.022345,
-					"expected": "theme-kern/input-checkbox-button-noColumns--left-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-button-noColumns--left-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-button-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2df3e840882d544fff46aec2ba23a0fa8ae9651be9f4ab1586ff107200c8f559"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--left-indet-disabled",
@@ -12500,25 +11560,15 @@
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:5724ba7c2bcb426a0eada84b3ea4a34355dc7fbfcaaa1826ae5f60daf21c3432",
-					"diffPixels": 1756,
-					"diffRatio": 0.031798,
-					"expected": "theme-kern/input-checkbox-button-noColumns--right-error.expected.png",
-					"actual": "theme-kern/input-checkbox-button-noColumns--right-error.actual.png",
-					"diff": "theme-kern/input-checkbox-button-noColumns--right-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:aea34cee541f36e5960a20a5e68eea83faa1f61e0b1fa98acf8f746cf709dfcc"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-hide-error",
-					"route": "input-checkbox/button?noColumns",
-					"status": "changed",
-					"hash": "sha256:93bf63f5a4222155943a95ef380567f774c9bc98ff50bd0128199ce6b46c66d2",
-					"diffPixels": 1234,
-					"diffRatio": 0.022345,
-					"expected": "theme-kern/input-checkbox-button-noColumns--right-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-button-noColumns--right-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-button-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-button-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2df3e840882d544fff46aec2ba23a0fa8ae9651be9f4ab1586ff107200c8f559"
 				},
 				{
 					"name": "input-checkbox-button-noColumns--right-indet-disabled",
@@ -12582,25 +11632,15 @@
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:97f1b62e37d33d57652f6df1a3d8ed0a3876aacd182cc7ed148bb7b44e64300b",
-					"diffPixels": 1880,
-					"diffRatio": 0.034043,
-					"expected": "theme-kern/input-checkbox-switch-noColumns--left-error.expected.png",
-					"actual": "theme-kern/input-checkbox-switch-noColumns--left-error.actual.png",
-					"diff": "theme-kern/input-checkbox-switch-noColumns--left-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2cbe47d9c92f7c959f80b4ece345a800ed65ba3e817ab1388158ce70afb56bd1"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-hide-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:fe25d9021e39e48d388253a2f01cd2b4e0c264367a3a1c9ba638ea0787d71865",
-					"diffPixels": 1344,
-					"diffRatio": 0.024337,
-					"expected": "theme-kern/input-checkbox-switch-noColumns--left-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-switch-noColumns--left-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-switch-noColumns--left-hide-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4f55c63a5785e76e1c5f2a33fa41a0f8987fcafbcb5cfa1a8b1d1800b3cd9006"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--left-indet-disabled",
@@ -12664,25 +11704,15 @@
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:ec7a97a32df215da6192c368b4da635f3e97049000648780a0c2cd0674c3c27d",
-					"diffPixels": 1857,
-					"diffRatio": 0.033627,
-					"expected": "theme-kern/input-checkbox-switch-noColumns--right-error.expected.png",
-					"actual": "theme-kern/input-checkbox-switch-noColumns--right-error.actual.png",
-					"diff": "theme-kern/input-checkbox-switch-noColumns--right-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b48ffb6d37f02f2a377156bba53c0250aea3ada599ff027a8645a75b45d2f008"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-hide-error",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:fe25d9021e39e48d388253a2f01cd2b4e0c264367a3a1c9ba638ea0787d71865",
-					"diffPixels": 1344,
-					"diffRatio": 0.024337,
-					"expected": "theme-kern/input-checkbox-switch-noColumns--right-hide-error.expected.png",
-					"actual": "theme-kern/input-checkbox-switch-noColumns--right-hide-error.actual.png",
-					"diff": "theme-kern/input-checkbox-switch-noColumns--right-hide-error.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4f55c63a5785e76e1c5f2a33fa41a0f8987fcafbcb5cfa1a8b1d1800b3cd9006"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-indet-disabled",
@@ -12722,14 +11752,9 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--hide-label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:e6217ae07a893bea7b875350218995391d64bb177fd10c0c26fa26fb6ed54cac",
-					"diffPixels": 26990,
-					"diffRatio": 0.678482,
-					"expected": "theme-kern/input-color-basic-noColumns--hide-label-suggestions-error.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--hide-label-suggestions-error.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--hide-label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:2b8d3ed48f721027f916fbd3f557a000c708f8846464ebf973319d78c74d975e"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-access-key",
@@ -12763,47 +11788,27 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-default",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:8f548cafb933db4f7866a8f41bce50fd8afc90fb9a7af5d91e9fa3d800c6b534",
-					"diffPixels": 28365,
-					"diffRatio": 0.488782,
-					"expected": "theme-kern/input-color-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c1d9d409baccaccb88366627837ab42829a882801cd868f70cc38d800e9c4583"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-info",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:39f3c09bad18487c3c8c9af1efe90a3a550bb92e561ba750157381f740a13419",
-					"diffPixels": 28536,
-					"diffRatio": 0.491729,
-					"expected": "theme-kern/input-color-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8f77d0a4f604998715e83faa0d7c103c1f3ee416a1f0e3cfe5c1bba7a2665314"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-success",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6e8b494ae4565647bf4b3e833051f1f0fa75b091fd1a077f7496a7c3273591b3",
-					"diffPixels": 28509,
-					"diffRatio": 0.491263,
-					"expected": "theme-kern/input-color-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:0699696b77feb3b72864f3a2817484f69e481c58b080fb0455650b8e4f24ac47"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-msg-warning",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b5268e6d49b8ccbb8dac5cff5a7ed6751a27968e80c608640092f6f65d16bbe9",
-					"diffPixels": 28427,
-					"diffRatio": 0.48985,
-					"expected": "theme-kern/input-color-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ca802d4fb5eec383d472b0a1267375a87932c07b273968e80d74c14afc6f7ca4"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-short-key",
@@ -12813,25 +11818,15 @@
 				},
 				{
 					"name": "input-color-basic-noColumns--label-suggestions-error",
-					"route": "input-color/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:4cf2b4e7dc2ce709b9d0ff92cf0b7c467dc0db217bdfd160bfc7b3e9e9aec45b",
-					"diffPixels": 27142,
-					"diffRatio": 0.467707,
-					"expected": "theme-kern/input-color-basic-noColumns--label-suggestions-error.expected.png",
-					"actual": "theme-kern/input-color-basic-noColumns--label-suggestions-error.actual.png",
-					"diff": "theme-kern/input-color-basic-noColumns--label-suggestions-error.diff.png"
+					"route": "input-color-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:14a1b8ef7bca21f8f456169d025a46904e9b1cecc4db407e696bf89eddae1f6a"
 				},
 				{
 					"name": "input-date-basic-noColumns--hide-label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:9c33693e2f99836282aff5dbda5fa6b67500488ffbc1b2d3d40da647d69d4099",
-					"diffPixels": 3553,
-					"diffRatio": 0.060735,
-					"expected": "theme-kern/input-date-basic-noColumns--hide-label-datetime-seconds.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--hide-label-datetime-seconds.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--hide-label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:398604f2be40f5c327938547859fc8008a926989946f8aae8bf85a15598e41e8"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-access-key",
@@ -12853,14 +11848,9 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--label-datetime-seconds",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:fb920a96876a0977e93b2267359427bc620e116b20ebde3b6d6bf4d9e77a4a8b",
-					"diffPixels": 5420,
-					"diffRatio": 0.067726,
-					"expected": "theme-kern/input-date-basic-noColumns--label-datetime-seconds.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--label-datetime-seconds.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--label-datetime-seconds.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:9f261914c82799c7b8795fbc5b42018034c96b8c1116969a3b2640246177542c"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-disabled",
@@ -12876,47 +11866,27 @@
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-default",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:75febbaf68da259865b00ab4517a445825880603ec87f85d934aedc704816fc9",
-					"diffPixels": 3463,
-					"diffRatio": 0.059197,
-					"expected": "theme-kern/input-date-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f0a5ec2f6652591b4b1790f3087f058abc07ccd6e423d4343b6cec64e8683f62"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-info",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d6309b99cad0cbd2446f201ae5a15e37884e5f6154604408f34d0c578f3b4cf5",
-					"diffPixels": 3235,
-					"diffRatio": 0.055299,
-					"expected": "theme-kern/input-date-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:08037ee9482cc133c60e1877271d45e28b1f76d8fbed6fbad2630c1a984052f6"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-success",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:cf9fdb616a9264a1158d6eea3a88c997ee18a69e3d847e0d938ebf756180e126",
-					"diffPixels": 3382,
-					"diffRatio": 0.057812,
-					"expected": "theme-kern/input-date-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8a4021ab50d4a2d43d06d380425a9e9b743c5dfe0d35dff9caceb882bada3013"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-msg-warning",
-					"route": "input-date/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a98743d0ac79a33d44ca3d59ec515d3c2142d8ee90cee0cef647b83a20359b97",
-					"diffPixels": 3244,
-					"diffRatio": 0.055453,
-					"expected": "theme-kern/input-date-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-date-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-date-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-date-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f0ad6c2bfddd40668a0ca54bbc3f52f03504d9a6713d747cdd9cfd544131d19a"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-readonly",
@@ -13010,14 +11980,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--hide-label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1187f63621a951ac929c2c4f94cdb7ae4335899cf9af4f6b50bbb55c3a853e97",
-					"diffPixels": 3694,
-					"diffRatio": 0.063145,
-					"expected": "theme-kern/input-email-basic-noColumns--hide-label-suggestions.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--hide-label-suggestions.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--hide-label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:936781edeb561d3f5bb52fdc7b516a4af9efc2f65af39ad6aa2aee360d8c8155"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-access-key",
@@ -13045,47 +12010,27 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-default",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:34b1a8100e3667cf18bf4b4524711df34d3547e4a9701041f3859698ace9b908",
-					"diffPixels": 3156,
-					"diffRatio": 0.053949,
-					"expected": "theme-kern/input-email-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:d7de51ca218b53d7def4654e9a1a4af9d40d9d6496d3985fa38bfbbf03da1e3b"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-info",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:94498ff14e4bb0ac4b373e1d58bff3431e410b2e7f2b9a120b99bb84fb32a5e0",
-					"diffPixels": 2929,
-					"diffRatio": 0.050068,
-					"expected": "theme-kern/input-email-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:570573114dfcb098afea2ff2f8873df04cc9c98707f66eba33c2a6f00393cec6"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-success",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:73c6b7f8d8c10a49aad0db4fd7f2b02e7889ddd5398c999108d30eb4e91aaffc",
-					"diffPixels": 3055,
-					"diffRatio": 0.052222,
-					"expected": "theme-kern/input-email-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:1a9d7d99f2c3631f0fbfd28c03ff0c2f5c98506358e14ff0257823384725ec1f"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-msg-warning",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1e76503a15152e3bb3e5185484c634ddbb466fc19063a8a7f74b5f5eeea31d62",
-					"diffPixels": 2910,
-					"diffRatio": 0.049744,
-					"expected": "theme-kern/input-email-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cc5e2c2ba4b1e44859db9c219e6fa97b9e4e277aa12c231d3fd4f9ababa12b5c"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-readonly",
@@ -13101,14 +12046,9 @@
 				},
 				{
 					"name": "input-email-basic-noColumns--label-suggestions",
-					"route": "input-email/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:9b2ff54506cd97bd514977c30f53ea2f8d6c9b0c3c6e310be18574515868486d",
-					"diffPixels": 4974,
-					"diffRatio": 0.064806,
-					"expected": "theme-kern/input-email-basic-noColumns--label-suggestions.expected.png",
-					"actual": "theme-kern/input-email-basic-noColumns--label-suggestions.actual.png",
-					"diff": "theme-kern/input-email-basic-noColumns--label-suggestions.diff.png"
+					"route": "input-email-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:caff0d91ee75cff858f9c66096a82b57fa63d62d8e9c0105aaf034e8bc6e6e76"
 				},
 				{
 					"name": "input-email-counter-noColumns--counter",
@@ -13118,14 +12058,9 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--hide-label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:28b1ef0a583e00d5b4cb9c7f52f8d0628fb91a9febf6164dc7bed8e58c31cb40",
-					"diffPixels": 3676,
-					"diffRatio": 0.046204,
-					"expected": "theme-kern/input-file-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:898d496e68b3c6117114533c9645636f33a43bee4cf7e158fec7e475ba7ea959"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-access-key",
@@ -13147,58 +12082,33 @@
 				},
 				{
 					"name": "input-file-basic-noColumns--label-error",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:cc7ece91b939092164c38dfd6573e5b7a371e0e1fa3a31a9198e6033ede704e5",
-					"diffPixels": 5299,
-					"diffRatio": 0.052663,
-					"expected": "theme-kern/input-file-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-error.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:bba0b2f96805e84085f44c2fd1497c259ffef31316ac9bf7fb6e69b3f8523934"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-default",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:0ada33d4f89a705427a8970b63c33ce6daf3cde8180883cdfa64120d71cc4626",
-					"diffPixels": 3313,
-					"diffRatio": 0.041642,
-					"expected": "theme-kern/input-file-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:7ab23a377de95b516070ed7a108fb95f49c63419feefe02929166b158ec2b223"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-info",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:915991c1c41b2fddc8d407d42c53f8a9f887a48a61b24e4a3da302ff68af5539",
-					"diffPixels": 3136,
-					"diffRatio": 0.039417,
-					"expected": "theme-kern/input-file-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:fde56d44d0ce521cd6d9b15b99a057e030635a2520d417d0a292952cd178da67"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-success",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:352abfbb57d5c7a51b7de4ccfd535c200ed497cf306f0b63dcf3faeee9ade11d",
-					"diffPixels": 3289,
-					"diffRatio": 0.04134,
-					"expected": "theme-kern/input-file-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ac15debb61b02fa61ec2736561eb60de25fed14ceaee6d4c784c65af662bba2e"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-msg-warning",
-					"route": "input-file/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6664982591e0e9a1b541087a867771649e8800222232e1eaa7729db49bb73059",
-					"diffPixels": 3104,
-					"diffRatio": 0.039015,
-					"expected": "theme-kern/input-file-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-file-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-file-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-file-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:06d4754d73a6791352bcb3eca94038197623d0d1e035944908aeed76f1b8cd2c"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-multiple",
@@ -13214,14 +12124,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--hide-label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:86e187dd37153b5a501c23cd4893350a072a6ccac44b1a5f3ca514359f359fb9",
-					"diffPixels": 2784,
-					"diffRatio": 0.069985,
-					"expected": "theme-kern/input-number-basic-noColumns--hide-label-msg-error.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--hide-label-msg-error.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--hide-label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:dbc13b73511da3c0f4dd7c0408e3696259f9e641007e086137c1d5bddb132bdc"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-access-key",
@@ -13249,14 +12154,9 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--label-icons-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:261c2064e706f9d89e88694bfa08c44d620282d4b5dd3a880242c02c2fd3c1f8",
-					"diffPixels": 4311,
-					"diffRatio": 0.070317,
-					"expected": "theme-kern/input-number-basic-noColumns--label-icons-error.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--label-icons-error.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--label-icons-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8b80cb4f9ea3a1c1434366f78d1d6ab5311f151e01ac06a23172cbc456cff050"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-min-max-step",
@@ -13266,47 +12166,27 @@
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-error",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c1fbeacca172cb552b4a5c94aff89f058e05658ab33d9e1f028582b9d1dd6a0c",
-					"diffPixels": 3508,
-					"diffRatio": 0.059966,
-					"expected": "theme-kern/input-number-basic-noColumns--label-msg-error.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--label-msg-error.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--label-msg-error.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8420f130342f6f1f8bf74dbba6e3529b13d4e2d180e9eb5ca8874041e89bf384"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-info",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c1ad83761634199d74ff597bb7356dafcb3669032e51d4b16ddef28eb6f3489e",
-					"diffPixels": 3694,
-					"diffRatio": 0.063145,
-					"expected": "theme-kern/input-number-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:fdd647c5070badb2f12c25ebf20ab8cc6f76668c44eb7d5d34184650feda3cc9"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-success",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d365af00f0a8bd3d0ae5fe2ad1721b40c2ac1fd9193320b3e45de57a7abc4765",
-					"diffPixels": 3663,
-					"diffRatio": 0.062615,
-					"expected": "theme-kern/input-number-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ef72a75a2de9608a801eb64ca649cb12c1d6fb6e29906db31ac23f8486ad1498"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-msg-warning",
-					"route": "input-number/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:087fcb0c0d317696ec5f6985be02e56622717404c2f6e07774de25bfc56efbd3",
-					"diffPixels": 3508,
-					"diffRatio": 0.059966,
-					"expected": "theme-kern/input-number-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-number-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-number-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-number-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:998548d2710d845a19fcb1c95f6ced6ce6298d71f416dc747dbe125eb99e3920"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-readonly",
@@ -13334,14 +12214,9 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ff8bc52660388e41838ac45a5890fb5538770d72c45a535a0888d540a42477e0",
-					"diffPixels": 3304,
-					"diffRatio": 0.056479,
-					"expected": "theme-kern/input-password-basic-noColumns--hide-label-icons-error.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--hide-label-icons-error.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--hide-label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:41710cfabea3fc2be5c6f0c0b0b6673a6c6fad2399261ad01cd7aa3e0980b97b"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-access-key",
@@ -13357,69 +12232,39 @@
 				},
 				{
 					"name": "input-password-basic-noColumns--label-disabled",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1c505e7b49068559277701b7f8217ebea01f15b3657bb07663659c1ca5f5ce80",
-					"diffPixels": 3478,
-					"diffRatio": 0.059453,
-					"expected": "theme-kern/input-password-basic-noColumns--label-disabled.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-disabled.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-disabled.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:39acc5307d19df010eaf29dccad6b20deabf5664daf367b5018d5750e901dbe9"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-icons-error",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:368f21d1bf5d69a803617508dbc35d6be85b9608bab5353d6b51ad86398a0d0f",
-					"diffPixels": 4972,
-					"diffRatio": 0.062128,
-					"expected": "theme-kern/input-password-basic-noColumns--label-icons-error.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-icons-error.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-icons-error.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:66f51f6227daaeff74ddb4c606664e5dedae45440ed064ee5c2e524ae8a6854a"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-default",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:afd21e15848956417103e83cf4792b1d7c52811a62f25fc2ad90d3baef04c4ee",
-					"diffPixels": 3233,
-					"diffRatio": 0.055265,
-					"expected": "theme-kern/input-password-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:52d46601682a3d653666bcd910797d1f2aa387e8bc9c06c19c9f7b37b818bce2"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-info",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:4d90585f1156fd6595404fae7bcfc707a277b7080e6fbec634abddb2af83ec70",
-					"diffPixels": 3008,
-					"diffRatio": 0.051419,
-					"expected": "theme-kern/input-password-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b5aa6fd3c4b669ff27d5659ce1b1992d7169e8d3f976d21f1c8c014da9951580"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-success",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:c95cce896a197001eb5436285764c49376a3da8e7bb4ff334035c8c60187916f",
-					"diffPixels": 3152,
-					"diffRatio": 0.05388,
-					"expected": "theme-kern/input-password-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:35d7e637553a0f97ad9d4c364e2a5045abe55091e9d52d76388858ab0e8e6927"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-msg-warning",
-					"route": "input-password/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:bf3485bde81b7c52f3d94e3b122fcddc7b6e87175b061ddfea2ad74b7a1f7de1",
-					"diffPixels": 2989,
-					"diffRatio": 0.051094,
-					"expected": "theme-kern/input-password-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-password-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-password-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-password-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:b9a3f84d58c3717adc05d60e38b55db2c1159e1d7c3414306bb1684ffa6298d7"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-readonly",
@@ -13447,14 +12292,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--hide-label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:edb20ef6f9dad319ee5ac3badb6e9db398dbe815a606f3def9f1aecc73150ca4",
-					"diffPixels": 2577,
-					"diffRatio": 0.022652,
-					"expected": "theme-kern/input-radio-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/input-radio-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/input-radio-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e149283c7c1461f7271442087eb792f731b80a6fe426045d7203cbbea37be1a2"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-black-bg",
@@ -13470,14 +12310,9 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-error",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ebb37ff7da9e9efec0a7441566c6803389d4159f20de0cfa3a293039d7bed764",
-					"diffPixels": 3880,
-					"diffRatio": 0.034249,
-					"expected": "theme-kern/input-radio-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/input-radio-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/input-radio-basic-noColumns--label-error.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:121eb7fead5eccd7ee9fe044b5442505ae472df76f673124c21089c321541fba"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal",
@@ -13487,25 +12322,15 @@
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-disabled",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:834727bd5b73da253072b5f0ce9c03a055384f87fc6409e60b22372d7f00f08a",
-					"diffPixels": 4081,
-					"diffRatio": 0.072046,
-					"expected": "theme-kern/input-radio-basic-noColumns--label-horizontal-disabled.expected.png",
-					"actual": "theme-kern/input-radio-basic-noColumns--label-horizontal-disabled.actual.png",
-					"diff": "theme-kern/input-radio-basic-noColumns--label-horizontal-disabled.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a8d52ee1bf40992bcffac48f858651b85a9a07b8b6b6a5cc7b94c9e22234e86a"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-horizontal-hints",
-					"route": "input-radio/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:f8448b217051a0e9b9abaf6dc651aa9a987e6379a860738d330206f8d0bb5095",
-					"diffPixels": 7584,
-					"diffRatio": 0.062975,
-					"expected": "theme-kern/input-radio-basic-noColumns--label-horizontal-hints.expected.png",
-					"actual": "theme-kern/input-radio-basic-noColumns--label-horizontal-hints.actual.png",
-					"diff": "theme-kern/input-radio-basic-noColumns--label-horizontal-hints.diff.png"
+					"route": "input-radio-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:7c5c2efef1e3433b841a3c33243c6ce8edb8e17e89afb67f180247ce61899d34"
 				},
 				{
 					"name": "input-radio-horizontal-noColumns--orientation",
@@ -13527,14 +12352,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--hide-label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a4d161b0b46bc375514d40ced380e56158501f237fa5b5609d8d12769a4764a4",
-					"diffPixels": 3429,
-					"diffRatio": 0.059568,
-					"expected": "theme-kern/input-range-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--hide-label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c1cf3ebe464161ad37ab5683ab97344468cfcc59497d3bfedd2247283fbea366"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-access-key",
@@ -13544,14 +12364,9 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--label-black-bg",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:700f66b29427aeff61ab82c3e513b415abfa958e352d66007c0995a87a637583",
-					"diffPixels": 4155,
-					"diffRatio": 0.064335,
-					"expected": "theme-kern/input-range-basic-noColumns--label-black-bg.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-black-bg.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-black-bg.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:cbb9b55fec4eb25f679e5b4e113e88719cb52cb899229ca8455e88ebf3fd8cbf"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-disabled",
@@ -13561,58 +12376,33 @@
 				},
 				{
 					"name": "input-range-basic-noColumns--label-error",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:135cea79de638fefa86e0145a36674447f53a4b07d79f064b95814c2b0d5f2bf",
-					"diffPixels": 5291,
-					"diffRatio": 0.066897,
-					"expected": "theme-kern/input-range-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-error.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8729d244b4959ce1d432cb94d38fef5a4dab39c0c786f2f2a0f407f7593eeef1"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-default",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:3a7adc68984468cc4020023c1dde3989c6bc48a435a7de8cee0abfdc631e771e",
-					"diffPixels": 3449,
-					"diffRatio": 0.059916,
-					"expected": "theme-kern/input-range-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-msg-default.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:42354ef096751c7fe15763581b9a521a2ffa312dbbe778d9ed9660d9e7aa35ec"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-info",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a13f55078e20d7d9490214030d00dd623a221e005584312064dad0b30b19821d",
-					"diffPixels": 3229,
-					"diffRatio": 0.056094,
-					"expected": "theme-kern/input-range-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-msg-info.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ee5f5165350a131c728e08122ae06e5edeea051275f5ba515e71e7e5514806c4"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-success",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:9f66c73ecbf065316c263125d32c0e5bfdec94eb39b1f40da6a9c20d1308cd68",
-					"diffPixels": 3347,
-					"diffRatio": 0.058144,
-					"expected": "theme-kern/input-range-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-msg-success.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e4a7c78897aa73781ba51d6674285e8dae4c005cefb3379586741ee3d5ee17d9"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-msg-warning",
-					"route": "input-range/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:6d872b8f1bdb3e049b3922dfeb0ecc2ca74b92cd6b1dac89a643b2eeff02f8ab",
-					"diffPixels": 3208,
-					"diffRatio": 0.055729,
-					"expected": "theme-kern/input-range-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/input-range-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/input-range-basic-noColumns--label-msg-warning.diff.png"
+					"route": "input-range-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5983c0848f937b09f3462ef45e27755036f5df4485c3f9c72411f210803f1509"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-short-key",
@@ -13670,14 +12460,9 @@
 				},
 				{
 					"name": "input-text-basic-noColumns--error",
-					"route": "input-text/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:768120c0a21e53f4e947da130d00725eebd67e9f5fb9743747deae9160e183f5",
-					"diffPixels": 4215,
-					"diffRatio": 0.04426,
-					"expected": "theme-kern/input-text-basic-noColumns--error.expected.png",
-					"actual": "theme-kern/input-text-basic-noColumns--error.actual.png",
-					"diff": "theme-kern/input-text-basic-noColumns--error.diff.png"
+					"route": "input-text-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4a94336606f4d4858f885c77b8d6c65c1073e59856727957be396c3a0914ecec"
 				},
 				{
 					"name": "input-text-basic-noColumns--events",
@@ -13759,14 +12544,9 @@
 				},
 				{
 					"name": "input-text-disabled-noColumns--error",
-					"route": "input-text/disabled?noColumns",
-					"status": "changed",
-					"hash": "sha256:06da03f3125deb9b0bb4760020da2c1bef58c23a4a0d91507cc9e47ebccf7bda",
-					"diffPixels": 3604,
-					"diffRatio": 0.062104,
-					"expected": "theme-kern/input-text-disabled-noColumns--error.expected.png",
-					"actual": "theme-kern/input-text-disabled-noColumns--error.actual.png",
-					"diff": "theme-kern/input-text-disabled-noColumns--error.diff.png"
+					"route": "input-text-disabled-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:80e6e7ffb293f4bccffb86e3f6c02cd257451a854878ac87d397525344472b58"
 				},
 				{
 					"name": "input-text-disabled-noColumns--placeholder",
@@ -13782,35 +12562,15 @@
 				},
 				{
 					"name": "input-text-hide-label-noColumns--address-group",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:30d30376eed4dd4e67ed9d4aa6a36042436edf4b4157698c46ea0559ef3a5710",
-					"diffPixels": 4810,
-					"diffRatio": 0.047447,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							124
-						],
-						"actual": [
-							768,
-							132
-						]
-					},
-					"expected": "theme-kern/input-text-hide-label-noColumns--address-group.expected.png",
-					"actual": "theme-kern/input-text-hide-label-noColumns--address-group.actual.png",
-					"diff": "theme-kern/input-text-hide-label-noColumns--address-group.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:54e2ceebca562d8bdb5ae9b0ab50c69e94a2da64ad0d7181e0090a384f775b83"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--error",
-					"route": "input-text/hide-label?noColumns",
-					"status": "changed",
-					"hash": "sha256:27df9042cfe6dbdf07ffcd851ced9fc646ee16e3b68e53e857d1d31308a03e33",
-					"diffPixels": 4186,
-					"diffRatio": 0.064887,
-					"expected": "theme-kern/input-text-hide-label-noColumns--error.expected.png",
-					"actual": "theme-kern/input-text-hide-label-noColumns--error.actual.png",
-					"diff": "theme-kern/input-text-hide-label-noColumns--error.diff.png"
+					"route": "input-text-hide-label-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:38173f6cea22efc41f56bead4bfb4befe3246c3abc68c54da36388a346c0188d"
 				},
 				{
 					"name": "input-text-hide-label-noColumns--search",
@@ -13820,90 +12580,45 @@
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--combined-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:344368492e6eea65beb2a1c12ab06154c2f7279a779397b62c42337b033667ac",
-					"diffPixels": 5532,
-					"diffRatio": 0.041879,
-					"sizeMismatch": {
-						"expected": [
-							768,
-							164
-						],
-						"actual": [
-							768,
-							172
-						]
-					},
-					"expected": "theme-kern/input-text-hide-msg-noColumns--combined-error.expected.png",
-					"actual": "theme-kern/input-text-hide-msg-noColumns--combined-error.actual.png",
-					"diff": "theme-kern/input-text-hide-msg-noColumns--combined-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:7ed28e40152ee616fed8a1f0188f7886a24d7c601069df66a90585b6d4b4a750"
 				},
 				{
 					"name": "input-text-hide-msg-noColumns--single-error",
-					"route": "input-text/hide-msg?noColumns",
-					"status": "changed",
-					"hash": "sha256:2371d3b604fab56271abdd06952d29cb44f2e8ef72a3eeaa46c895a178aa66be",
-					"diffPixels": 4329,
-					"diffRatio": 0.045457,
-					"expected": "theme-kern/input-text-hide-msg-noColumns--single-error.expected.png",
-					"actual": "theme-kern/input-text-hide-msg-noColumns--single-error.actual.png",
-					"diff": "theme-kern/input-text-hide-msg-noColumns--single-error.diff.png"
+					"route": "input-text-hide-msg-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6860186f1ef1701256c81d4739afebb0fe3f1e005e72dbafb2a76d2acdf0cb93"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-default",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:9d3879d2c3780e85f6c5ae1db8921e9fda5b1bc27fd7da2879d2b288165456b1",
-					"diffPixels": 4134,
-					"diffRatio": 0.071237,
-					"expected": "theme-kern/input-text-message-types-noColumns--msg-default.expected.png",
-					"actual": "theme-kern/input-text-message-types-noColumns--msg-default.actual.png",
-					"diff": "theme-kern/input-text-message-types-noColumns--msg-default.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:caa67bced63b2e90b5527bd4836521bd736a812a4dec954a5ab12300126a373e"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-error",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:42f82a3e965046aa4bee9bc29907d7aed56de9fb9aba3645083e8cfe103b3d08",
-					"diffPixels": 3772,
-					"diffRatio": 0.064999,
-					"expected": "theme-kern/input-text-message-types-noColumns--msg-error.expected.png",
-					"actual": "theme-kern/input-text-message-types-noColumns--msg-error.actual.png",
-					"diff": "theme-kern/input-text-message-types-noColumns--msg-error.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ab8baba825eca792cc8a967a74bc3c3f0d0db2fbf304a0cec5a1782cf6c5c518"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-info",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:33b9071be300d39c63be1f4a2458f37ffaa554f5b6213b3ce50d671c750defe7",
-					"diffPixels": 4061,
-					"diffRatio": 0.069979,
-					"expected": "theme-kern/input-text-message-types-noColumns--msg-info.expected.png",
-					"actual": "theme-kern/input-text-message-types-noColumns--msg-info.actual.png",
-					"diff": "theme-kern/input-text-message-types-noColumns--msg-info.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f8aaf451cc634f1eaf4e1156d9387857135fa3d8e5ecbf8b4160295a1810485e"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-success",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:75923f44c37ca5c935f5f5f03cdf06c6031064a928c6d84d3af56ea2876c0d2a",
-					"diffPixels": 4017,
-					"diffRatio": 0.06922,
-					"expected": "theme-kern/input-text-message-types-noColumns--msg-success.expected.png",
-					"actual": "theme-kern/input-text-message-types-noColumns--msg-success.actual.png",
-					"diff": "theme-kern/input-text-message-types-noColumns--msg-success.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c99ffc9b2a1879c4609e4e2bffde94b7096e6aa6d811fa95749366e540362eb8"
 				},
 				{
 					"name": "input-text-message-types-noColumns--msg-warning",
-					"route": "input-text/message-types?noColumns",
-					"status": "changed",
-					"hash": "sha256:7479cc58b4763d8e17e111ec7a6f1f91e2d17282254e9a304ccba0ca0107b42f",
-					"diffPixels": 4035,
-					"diffRatio": 0.069531,
-					"expected": "theme-kern/input-text-message-types-noColumns--msg-warning.expected.png",
-					"actual": "theme-kern/input-text-message-types-noColumns--msg-warning.actual.png",
-					"diff": "theme-kern/input-text-message-types-noColumns--msg-warning.diff.png"
+					"route": "input-text-message-types-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ab3d15748ab89b5e03b8cba36c2ee40b1944bcb2f90ffe60868af363242450a5"
 				},
 				{
 					"name": "input-text-placeholder-noColumns--email",
@@ -13943,14 +12658,9 @@
 				},
 				{
 					"name": "input-text-readonly-noColumns--info",
-					"route": "input-text/readonly?noColumns",
-					"status": "changed",
-					"hash": "sha256:f6c2c980b19f4ea10237a1d9a05b2ec347c83526cba4a812f9175013c4152322",
-					"diffPixels": 3733,
-					"diffRatio": 0.06485,
-					"expected": "theme-kern/input-text-readonly-noColumns--info.expected.png",
-					"actual": "theme-kern/input-text-readonly-noColumns--info.actual.png",
-					"diff": "theme-kern/input-text-readonly-noColumns--info.diff.png"
+					"route": "input-text-readonly-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:0ca882ca44bff3a0a38822b3ffa348d7717b27d321d80fcf5032f12fbc51671f"
 				},
 				{
 					"name": "input-text-readonly-noColumns--placeholder",
@@ -14476,14 +13186,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--hide-label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b5d74b4e32d6e4c250f3b45812669f99cac6b162e6459d19d57dbab435c37e17",
-					"diffPixels": 3113,
-					"diffRatio": 0.077345,
-					"expected": "theme-kern/select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/select-basic-noColumns--hide-label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:f92bd634cd9ca723ba4e638237b09b6a7bac303e35805e64324e7c6ff62c008b"
 				},
 				{
 					"name": "select-basic-noColumns--label-access-key",
@@ -14499,14 +13204,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--label-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:401e9a210474f3f1876fb7627d6885fe67d129e60f75536583bb32138803dcc4",
-					"diffPixels": 4041,
-					"diffRatio": 0.068529,
-					"expected": "theme-kern/select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/select-basic-noColumns--label-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:d2a29c47c728dbd686dd5fb28fb0041d53b8f8cf7123c3ab23dbe74227b45cf6"
 				},
 				{
 					"name": "select-basic-noColumns--label-grouped",
@@ -14528,14 +13228,9 @@
 				},
 				{
 					"name": "select-basic-noColumns--label-multiple-error",
-					"route": "select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:dd73e2d06a83d67083f305d8108362f6a5eda4aa18cb4694bf1f9c856209bcb6",
-					"diffPixels": 6246,
-					"diffRatio": 0.043473,
-					"expected": "theme-kern/select-basic-noColumns--label-multiple-error.expected.png",
-					"actual": "theme-kern/select-basic-noColumns--label-multiple-error.actual.png",
-					"diff": "theme-kern/select-basic-noColumns--label-multiple-error.diff.png"
+					"route": "select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6bc22cf317d5cceb3fd34fd570b86ca531213c612d573205444e54e9f8681276"
 				},
 				{
 					"name": "select-basic-noColumns--label-salutation-icons",
@@ -14551,14 +13246,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ffc73a22658aa03496742036e468a69a40487ab1a008b4e5f363dcd43bb6fc4e",
-					"diffPixels": 3050,
-					"diffRatio": 0.076672,
-					"expected": "theme-kern/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c2acaf4feeca6912dfb43a1781206d5bcc37ce7025833f3b3e411abb22a50217"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -14586,14 +13276,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:a06efc4a28746e1adc8813db43d544ff17deb34ea673ecc4cbdef032ca4bf368",
-					"diffPixels": 3808,
-					"diffRatio": 0.062113,
-					"expected": "theme-kern/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5366f6d343a531c2fc5a18758fed83ce1008694fcc4b434afed3a223b69148c9"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
@@ -14801,14 +13486,9 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--hide-label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:691fc165a574f18128767029a9dc6e30bd286a507ca31b88483320266993be94",
-					"diffPixels": 3439,
-					"diffRatio": 0.059742,
-					"expected": "theme-kern/textarea-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--hide-label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:4737dd4bc243cf5dd713fa355702ea9231147f0cfedf72312441d3c61897e957"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -14836,58 +13516,33 @@
 				},
 				{
 					"name": "textarea-basic-noColumns--label-error",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:abb37b70bf659748ad535ea116607f44c63f4bf6d9607e4818459c5007389b89",
-					"diffPixels": 4097,
-					"diffRatio": 0.0518,
-					"expected": "theme-kern/textarea-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--label-error.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a10907ad42f78c9f5a4025c5cc94d83df796ccaa30dfa7d891c7827665169d02"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:1f8822388b266fa1cfaf14b273f65ba5937fc267720fad8cdeb8c7b570140227",
-					"diffPixels": 3368,
-					"diffRatio": 0.058509,
-					"expected": "theme-kern/textarea-basic-noColumns--label-msg-default.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--label-msg-default.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--label-msg-default.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:94fd1de0dba543cdd1785c2ed8549631f26d564118978aaf0fbccfb9c9d7861b"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:0f70bc7b524c2b95d77607160c9a7af341a3ace82ca196cc70872e0951c73404",
-					"diffPixels": 3138,
-					"diffRatio": 0.054513,
-					"expected": "theme-kern/textarea-basic-noColumns--label-msg-info.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--label-msg-info.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--label-msg-info.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:8fb4d83519502ca9a999f184bc8fd379e38acb1f718e3acf6e99bc1e5a889683"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:13070a2ce43c79767ec670dd19b48c364960dc41dce991d7ba3b126aea0bb34d",
-					"diffPixels": 3289,
-					"diffRatio": 0.057136,
-					"expected": "theme-kern/textarea-basic-noColumns--label-msg-success.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--label-msg-success.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--label-msg-success.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:3f1a9e7fe2db867a6d618cb0671ce4c7480b1fb9942b3cda3be21f5a8796b46e"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
-					"route": "textarea/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:ddc2269870262b2a02ce165ce44c2bab7ea15252adf2c31c370ca7f9cd27095c",
-					"diffPixels": 3139,
-					"diffRatio": 0.054531,
-					"expected": "theme-kern/textarea-basic-noColumns--label-msg-warning.expected.png",
-					"actual": "theme-kern/textarea-basic-noColumns--label-msg-warning.actual.png",
-					"diff": "theme-kern/textarea-basic-noColumns--label-msg-warning.diff.png"
+					"route": "textarea-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:89be91c8167839acef5a6779e2630e0d3ee1aee6cce7e014a6603c5a444810a4"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -14989,12 +13644,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:54:04.972Z",
+					"createdAt": "2026-12-14T14:32:31.953Z",
 					"digest": "sha256:d440a1470f93de37d132ad0bcba0fb69306d94cc934cce4d97cfedf7b648d4c1",
 					"fallback": null,
 					"distance": 0,
