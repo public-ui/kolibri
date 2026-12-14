@@ -5,14 +5,12 @@ import React, { useEffect, useState } from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
-// The sort payload types are not exported from the package entry, so the schema type module of the built components is imported directly.
-import type { KoliBriSortDirection, SortEventPayload } from '../../../../../components/dist/types/schema';
 import type { ComplexData } from './test-complex-data';
 import { COMPLEX_DATA } from './test-complex-data';
 
 export const TableStatelessAsync: FC = () => {
-	const [sortID, setSortID] = useState<KoliBriSortDirection>('NOS');
-	const [sortName, setSortName] = useState<KoliBriSortDirection>('NOS');
+	const [sortID, setSortID] = useState<'NOS' | 'ASC'>('NOS');
+	const [sortName, setSortName] = useState<'NOS' | 'ASC'>('NOS');
 
 	const HEADERS_HORIZONTAL: KoliBriTableHeaders = {
 		horizontal: [
@@ -24,19 +22,19 @@ export const TableStatelessAsync: FC = () => {
 	};
 
 	const getAsyncData = () => new Promise<{ COMPLEX_DATA: ComplexData[] }>((resolve) => setTimeout(() => resolve({ COMPLEX_DATA }), 500));
-	const loadData = (event?: MouseEvent, sortEvent?: SortEventPayload) => {
+	const loadData = (sortKey?: string) => {
 		setLoading(true);
 		getAsyncData().then((result: Awaited<ReturnType<typeof getAsyncData>>) => {
 			setComplexData(result.COMPLEX_DATA.slice(0, 15));
 
-			if (sortEvent?.key === 'id') {
+			if (sortKey === 'id') {
 				if (sortID === 'NOS') {
 					// Keeping the name column sorted changes a single aria-sort header only, so NVDA reads the change aloud.
 					setSortID('ASC');
 				} else {
 					setSortID('NOS');
 				}
-			} else if (sortEvent?.key === 'common_name') {
+			} else if (sortKey === 'common_name') {
 				if (sortName === 'NOS') {
 					// Two headers change their aria-sort at once (multi sort collapses to a single sort). NVDA stays silent about this change.
 					setSortID('NOS');
@@ -73,7 +71,7 @@ export const TableStatelessAsync: FC = () => {
 					_headers={HEADERS_HORIZONTAL}
 					_data={complexData}
 					_on={{
-						onSort: (event: MouseEvent, sortEvent: SortEventPayload) => loadData(event, sortEvent),
+						onSort: (_event, payload) => loadData(payload.key),
 					}}
 				/>
 				<KolPagination
