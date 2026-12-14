@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "62 changed – 0 of 62 approved, review pending",
-	"computedAt": "2026-12-11T14:09:20.488Z",
+	"description": "57 changed – 0 of 57 approved, review pending",
+	"computedAt": "2026-12-14T11:42:31.568Z",
 	"pr": 11655,
-	"head": "29276b8efe4d1325b18122c6c68313372e6fcaf8",
-	"digest": "sha256:9b1beac25e5189db1440630b79b48f1a8c6da4ac21c57fe44e46a9330f9f2b3a",
+	"head": "1dff313e4004e927a43db04074f488e80f7482f6",
+	"digest": "sha256:32c707a575d3c72707eba028cef7c792c8dd4fb9c32994f8bbfb0d5b4910866b",
 	"counts": {
-		"changes": 62,
-		"open": 62,
+		"changes": 57,
+		"open": 57,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -16,26 +16,6 @@
 	},
 	"reviewers": [],
 	"items": {
-		"test-tag-name-transformer/input-text-variant-noColumns--variant-left": {
-			"state": "open",
-			"notes": []
-		},
-		"test-tag-name-transformer/scenarios-focus-elements-component-singleSelect": {
-			"state": "open",
-			"notes": []
-		},
-		"test-tag-name-transformer/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
-		},
-		"test-tag-name-transformer/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
-		},
-		"test-tag-name-transformer/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-bwst/scenarios-focus-elements-component-singleSelect": {
 			"state": "open",
 			"notes": []
