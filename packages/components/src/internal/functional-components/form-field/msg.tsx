@@ -39,11 +39,8 @@ export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, label,
 				{...other}
 			>
 				<span class="visually-hidden">{msgAddon}</span>
-				<span> {message?._description || undefined}</span>
+				<span id={createRelatedUniqueId(id, 'msg')}>{message?._description || undefined}</span>
 			</AlertFC>
-			<span class="visually-hidden" id={createRelatedUniqueId(id, 'msg')}>
-				{message?._description}
-			</span>
 		</span>
 	);
 };
