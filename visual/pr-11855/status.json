@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "1097 changed, 37 added, 20 removed – 0 of 1154 approved, review pending",
-	"computedAt": "2026-12-14T14:59:42.260Z",
+	"description": "1096 changed, 37 added, 20 removed – 0 of 1153 approved, review pending",
+	"computedAt": "2026-12-14T15:58:02.795Z",
 	"pr": 11855,
-	"head": "5e2ef7c9469551047cd24e3047123770120a847f",
-	"digest": "sha256:ccf521ce105d8e0d43451deef67d65fdc8e994cab69f00fba659565065152df2",
+	"head": "e23ba1cb535792b1142baac1e2e9322143aa1a7e",
+	"digest": "sha256:d9a67bb92099a73415115dac159410b025e48190975027e45932a3f2ddb721ea",
 	"counts": {
-		"changes": 1154,
-		"open": 1154,
+		"changes": 1153,
+		"open": 1153,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -1625,10 +1625,6 @@
 			"notes": []
 		},
 		"theme-desy/input-checkbox-switch-noColumns--right-indeterminate": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/input-checkbox-switch-noColumns--right-info-popover": {
 			"state": "open",
 			"notes": []
 		},

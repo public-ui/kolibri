@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11855,
-	"head": "5e2ef7c9469551047cd24e3047123770120a847f",
+	"head": "e23ba1cb535792b1142baac1e2e9322143aa1a7e",
 	"repository": "public-ui/kolibri",
-	"runId": 49307324918,
-	"generatedAt": "2026-12-14T14:59:41.303Z",
-	"digest": "sha256:ccf521ce105d8e0d43451deef67d65fdc8e994cab69f00fba659565065152df2",
+	"runId": 49319047317,
+	"generatedAt": "2026-12-14T15:58:01.629Z",
+	"digest": "sha256:d9a67bb92099a73415115dac159410b025e48190975027e45932a3f2ddb721ea",
 	"baseline": {
-		"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+		"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 1569,
-		"changed": 1097,
+		"unchanged": 1570,
+		"changed": 1096,
 		"added": 37,
 		"removed": 20,
 		"error": 0
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:40.524Z",
+					"createdAt": "2026-12-14T14:33:53.740Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -74,12 +74,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:50.563Z",
+					"createdAt": "2026-12-14T14:33:45.661Z",
 					"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 					"fallback": null,
 					"distance": 0,
@@ -4756,12 +4756,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:53:40.524Z",
+					"createdAt": "2026-12-14T14:33:53.740Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -9574,12 +9574,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:54:24.574Z",
+					"createdAt": "2026-12-14T14:34:02.593Z",
 					"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 					"fallback": null,
 					"distance": 0,
@@ -9587,13 +9587,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 165,
-				"changed": 279,
+				"unchanged": 166,
+				"changed": 278,
 				"added": 4,
 				"removed": 3,
 				"error": 0
 			},
-			"digest": "sha256:f306390c23e8f0462b4c6550fde1d851e90281e99424fbe8733cee5f09a178f6",
+			"digest": "sha256:f31f70325881715daadcdd888c30b4772adb9748e0ccefd16721ffad41b28b66",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11705,14 +11705,9 @@
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-info-popover",
-					"route": "input-checkbox/switch?noColumns",
-					"status": "changed",
-					"hash": "sha256:f956aceb2164f2e87c3bc9657137939fc86baf3262010806e95f7c3cbe4c4dd6",
-					"diffPixels": 10,
-					"diffRatio": 0.000855,
-					"expected": "theme-desy/input-checkbox-switch-noColumns--right-info-popover.expected.png",
-					"actual": "theme-desy/input-checkbox-switch-noColumns--right-info-popover.actual.png",
-					"diff": "theme-desy/input-checkbox-switch-noColumns--right-info-popover.diff.png"
+					"route": "input-checkbox-switch-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c09511740d824d670770453360bb508d220f0bf41290d676fe3e5fb43d7b6229"
 				},
 				{
 					"name": "input-checkbox-switch-noColumns--right-long-label",
@@ -16129,12 +16124,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T14:04:36.273Z",
+					"createdAt": "2026-12-14T14:36:21.068Z",
 					"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 					"fallback": null,
 					"distance": 0,
@@ -20367,12 +20362,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:52:53.426Z",
+					"createdAt": "2026-12-14T14:33:50.381Z",
 					"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 					"fallback": null,
 					"distance": 0,
@@ -25006,12 +25001,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "75a286a4b2cfb70413e0b6d83fbcae4820df068d",
+					"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 					"ref": "release/4",
-					"runId": 49300918355,
+					"runId": 49308964407,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-14T13:54:04.972Z",
+					"createdAt": "2026-12-14T14:32:31.953Z",
 					"digest": "sha256:d440a1470f93de37d132ad0bcba0fb69306d94cc934cce4d97cfedf7b648d4c1",
 					"fallback": null,
 					"distance": 0,
