@@ -1,0 +1,1 @@
+import{N as e,T as t,f as n}from"./base-web-component-CqLWpeLS-CiY3pt7T.js";import{t as r}from"./label-hints-C5Y_c8yi-rzjc3v4I.js";var i=n(`label`,void 0,e,t,{hints:r});export{i as t};
