@@ -1,4 +1,5 @@
 import { h, type JSX } from '@stencil/core';
+
 import type {
 	IconsHorizontalPropType,
 	MultiplePropType,
@@ -36,10 +37,11 @@ import { assertSelectValueMatchesMultiplicity, normalizeSelectValue } from '../f
 import type { SelectApi } from './api';
 
 /**
- * Shared orchestrator implementation of `kol-select` and its transitional tag `kol-select-wc`: the
- * option map, the value list and its normalization, the native select events and the render.
+ * Shared orchestrator implementation of `kol-select` and the page size select of the pagination
+ * (`PageSizeSelect`): the option map, the value list and its normalization, the native select
+ * events and the render.
  *
- * The concrete elements keep what Stencil has to see in the component class itself (DD16).
+ * `kol-select` keeps what Stencil has to see in the component class itself (DD16).
  */
 export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<SelectApi> {
 	/** Read for the multiplicity check and the first option preselection, like the raw prop. */
@@ -61,12 +63,12 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 	// --- Prop application (the concrete element's watchers delegate here) ---
 
 	protected applyAccessKey(value?: string): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
+		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this.getShortKeyProp());
 	}
 
 	protected applyShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
+		this.applyProp(shortKeyProp, value);
 		validateAccessAndShortKey(this.getAccessKeyProp(), value);
 	}
 
@@ -74,12 +76,12 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 	protected abstract getShortKeyProp(): ShortKeyPropType | undefined;
 
 	protected applyIcons(value?: IconsHorizontalPropType): void {
-		horizontalIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
+		this.applyProp(horizontalIconsProp, value);
 	}
 
 	protected applyMultiple(value?: MultiplePropType): void {
 		assertSelectValueMatchesMultiplicity(this._value, value === true, 'current');
-		multipleProp.apply(value, (v) => {
+		this.applyProp(multipleProp, value, (v) => {
 			this.setRenderProp('multiple', v);
 			this.setRenderProp('value', normalizeSelectValue(this.getRenderProp('value'), this.getRenderProp('options'), this._multiple));
 		});
@@ -87,7 +89,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 
 	/** The option map keeps its entries while the list is empty. */
 	protected applyOptions(value?: OptionsWithOptgroupPropType): void {
-		optionsWithOptgroupProp.apply(value, (v) => {
+		this.applyProp(optionsWithOptgroupProp, value, (v) => {
 			this.setRenderProp('options', v);
 			if (v.length > 0) {
 				this.keyOptionMap.clear();
@@ -98,15 +100,15 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 	}
 
 	protected applyRequired(value?: boolean): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
+		this.applyProp(requiredProp, value);
 	}
 
 	protected applyRows(value?: number): void {
-		rowsProp.apply(value, (v) => this.setRenderProp('rows', v));
+		this.applyProp(rowsProp, value);
 	}
 
 	protected applyTabIndex(value?: number): void {
-		tabIndexProp.apply(value, (v) => this.setRenderProp('tabIndex', v));
+		this.applyProp(tabIndexProp, value);
 	}
 
 	/**
@@ -123,12 +125,12 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 		if (value === null) {
 			setValue([null]);
 		} else {
-			selectValueProp.apply(value, setValue);
+			this.applyProp(selectValueProp, value, setValue);
 		}
 	}
 
 	protected applyVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	// --- Value ---
@@ -201,7 +203,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 
 	protected renderSelectField(): JSX.Element {
 		const disabled = this.getRenderProp('disabled');
-		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons'), disabled });
+		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons') });
 
 		return (
 			<FormFieldFC

@@ -1,8 +1,4 @@
-import type { Generic } from 'adopted-style-sheets';
-
-import type { WatchStringOptions } from '../utils';
-import { watchValidator } from '../utils';
-import { a11yHint, uiUxHint } from '../utils/a11y.tipps';
+import type { ComponentPropsRequired } from '../../internal/functional-components/generic-types';
 
 /**
  * This is a regular expression that matches all readable characters.
@@ -19,7 +15,7 @@ const ONLY_NUMBERS = /^\d+$/;
 /**
  * This function counts the number of readable characters in a string.
  * @param str The string to count.
- * @returns The number of readable characters in the string.
+ * @returns The number of readable characters.
  */
 function countReadableChars(str: string): number {
 	return typeof str === 'string' ? str.match(READABLE_CHARS)?.length || 0 : 0;
@@ -45,14 +41,58 @@ export function containsOnlyNumbers(str: string): boolean {
 }
 
 /**
+ * Trims a label value and returns it as a single string.
+ *
+ * - If `label` is a string, leading and trailing whitespace is removed.
+ * - If `label` is an array of label segments,  all segments are concatenated
+ * and leading and trailing whitespace is removed.
+ * - `undefined` becomes the empty string, so call sites with an optional label
+ * do not need a guard.
+ *
+ * @param label The label value as a LabelPropType (string or an array of label segments).
+ * @returns The normalized label as a trimmed string.
+ */
+export function trimLabel(label: LabelLangSegmentsPropType | undefined): string {
+	if (typeof label === 'string') {
+		return label.trim();
+	}
+	if (Array.isArray(label)) {
+		return label
+			.map((item) => item.text)
+			.join('')
+			.trim();
+	}
+	return '';
+}
+
+/**
+ * Defines segments of a label with language attributes
+ */
+export type LabelSegment = {
+	text: string;
+	lang?: string;
+};
+
+/**
  * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
  */
 export type LabelPropType = string;
 
 /**
- * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `false` to enable the expert slot.
+ * Defines the visible or semantic label with segments in different languages (so screenreader know how to pronounce every segment) of the component (e.g. aria-label, label, headline, caption, summary, etc.).
  */
-export type LabelWithExpertSlotPropType = LabelPropType | '';
+export type LabelLangSegmentsPropType = LabelPropType | LabelSegment[];
+
+/**
+ * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
+ * Segments in different languages let screen readers pronounce every language run. Set to `''` to enable the expert slot.
+ */
+export type LabelWithExpertSlotPropType = LabelLangSegmentsPropType | '';
+
+/**
+ * Defines the semantic label of an icon. Set to `''` to mark the icon as decorative: it is then hidden from assistive technology.
+ */
+export type LabelDecorativePropType = LabelPropType | '';
 
 /**
  * The label property is used to label different elements:
@@ -65,47 +105,67 @@ export type LabelWithExpertSlotPropType = LabelPropType | '';
  * - version -> version text
  * - etc.
  *
- * The label is often a mandatory attribute. If the value of the label is false,
- * the expert-slot will be used. Otherwise, the value of the label must be a string
- * and the expert-slot will be ignored.
+ * The label is often a mandatory attribute. If the value of the label is the empty
+ * string, the expert-slot will be used. Otherwise, the value of the label must be a
+ * valid label string or a list of label segments and the expert-slot will be ignored.
  */
 export type PropLabel = {
 	label: LabelPropType;
+};
+export type PropLabelLangSegments = {
+	label: LabelLangSegmentsPropType;
 };
 export type PropLabelWithExpertSlot = {
 	label: LabelWithExpertSlotPropType;
 };
 
-export type LabelProp = Generic.Element.Members<PropLabel, unknown>;
-// type LabelWithExpertSlotProp = Generic.Element.Members<PropLabelWithExpertSlot, unknown>;
+export type LabelProp = ComponentPropsRequired<PropLabel>;
+export type LabelLangSegmentsProp = ComponentPropsRequired<PropLabelLangSegments>;
 
-function getValidationOptions(options: WatchStringOptions): WatchStringOptions {
-	return {
-		...options,
-		hooks: {
-			afterPatch: (value, state, component, key) => {
-				if (typeof options.hooks?.afterPatch === 'function') {
-					options.hooks?.afterPatch(value, state, component, key);
-				}
-				if (typeof value === 'string' && hasEnoughReadableChars(value, 3) === false && containsOnlyNumbers(value) === false) {
-					a11yHint(`The heading or label ("${value}") is inaccessible. A label should consist of at least three readable characters.`);
-				}
-				if (typeof value === 'string' && value.length > 80) {
-					uiUxHint(`A heading or label should not be longer than 80 characters.`);
-				}
-			},
-			beforePatch: options.hooks?.beforePatch,
-		},
-	};
+export function isLabelSegment(value: unknown): value is LabelSegment {
+	if (typeof value !== 'object' || value === null) {
+		return false;
+	}
+
+	const v = value as Record<string, unknown>;
+	const keys = Object.keys(v);
+
+	// only text & lang are allowed
+	if (!keys.every((k) => k === 'text' || k === 'lang')) {
+		return false;
+	}
+
+	// text is mandatory
+	if (typeof v.text !== 'string') {
+		return false;
+	}
+
+	//lang is optional
+	if (v.lang !== undefined && typeof v.lang !== 'string') {
+		return false;
+	}
+
+	return true;
 }
 
-const LABEL_VALUES = new Set(['string']);
-export const validateLabel = (component: Generic.Element.Component, value?: LabelPropType, options: WatchStringOptions = {}): void => {
-	watchValidator(component, '_label', (value) => typeof value === 'string', LABEL_VALUES, value, getValidationOptions(options));
-};
+/**
+ * A label string is at least two characters long. Numbers-only labels are exempt from the minimum
+ * length — generated labels like page numbers are valid label texts. This is the single predicate
+ * behind every label validator, here and in the internal prop definitions.
+ */
+export const isValidLabelString = (value: string): boolean => value.length >= 2 || containsOnlyNumbers(value);
 
 /**
- * This method name helps to differentiate between the label
- * and the label with expert slot usage.
+ * A label value is valid when it is a valid label string or a well-formed segment list: every entry
+ * is a label segment and the joined text passes the label string predicate — the minimum length
+ * applies to the label as a whole, not to each language run.
  */
-export const validateLabelWithExpertSlot = validateLabel;
+export function isValidLabelSegments(value: unknown): boolean {
+	if (typeof value === 'string') {
+		return isValidLabelString(value);
+	}
+	if (Array.isArray(value)) {
+		return value.length > 0 && value.every(isLabelSegment) && isValidLabelString(trimLabel(value));
+	}
+	return false;
+}

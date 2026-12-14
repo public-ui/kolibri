@@ -1,11 +1,7 @@
 @use '../mixins/to-rem' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
-
 	.kol-tree-item {
-		$root: &;
 		--indentation: #{to-rem(16)};
 
 		&__link {
@@ -29,14 +25,9 @@
 				background-color: var(--color-primary-variant);
 				border: 1px solid var(--color-primary);
 
-				.kol-link {
-					color: var(--color-light);
-					outline-offset: 0;
-				}
-
 				.kol-link__interactive-element {
 					color: var(--color-light);
-					outline-offset: 0;
+					outline: 0;
 				}
 			}
 

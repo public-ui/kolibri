@@ -1,6 +1,6 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core/internal';
-import { propagateSubmitEventToForm } from '../../../components/form/controller';
+
 import type {
 	AccessKeyPropType,
 	AutoCompletePropType,
@@ -35,6 +35,7 @@ import { BaseFormFieldWebComponent } from '../form-field/base-web-component';
 import type { FormFieldFCProps } from '../form-field/component';
 import type { InputFCProps } from '../form-field/input';
 import { SuggestionsFC } from '../form-field/suggestions';
+import { submitFormOnEnter } from '../form/controller';
 import type { TextInputBaseApi } from './api';
 
 type TextInputFieldProps = {
@@ -63,6 +64,8 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 
 	protected readonly counter = new CounterBehavior(BaseWebComponent.stateLess);
 
+	protected needsImmediateCounterUpdate = false;
+
 	/**
 	 * Whether the field has a value, rendered as the root class `has-value`. It is a plain field, not
 	 * state: changing it does not re-render, the class follows with the next render (#11053).
@@ -81,8 +84,19 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 
 	/** Call from `componentDidLoad`: fills the counter spans once they exist. */
 	protected didLoadTextInput(): void {
+		this.needsImmediateCounterUpdate = false;
 		if (this.counter.hasCounter() || this.counter.hasSoftLimit()) {
 			this.counter.updateImmediate(this._value?.length ?? 0);
+		}
+	}
+
+	/** Call from `componentDidUpdate`: fills the counter spans once they exist after a runtime toggle. */
+	protected didUpdateTextInput(): void {
+		if (this.needsImmediateCounterUpdate) {
+			this.needsImmediateCounterUpdate = false;
+			if (this.counter.hasCounter() || this.counter.hasSoftLimit()) {
+				this.counter.updateImmediate(this._value?.length ?? 0);
+			}
 		}
 	}
 
@@ -95,36 +109,36 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 	// --- Prop application ---
 
 	protected applyAccessKey(value?: AccessKeyPropType): void {
-		accessKeyProp.apply(value, (v) => this.textShared.setRenderProp('accessKey', v));
+		this.applyProp(accessKeyProp, value, (v) => this.textShared.setRenderProp('accessKey', v));
 		validateAccessAndShortKey(value, this._shortKey);
 	}
 
 	protected applyAutoComplete(value?: AutoCompletePropType): void {
-		autoCompleteProp.apply(value, (v) => this.textShared.setRenderProp('autoComplete', v));
+		this.applyProp(autoCompleteProp, value, (v) => this.textShared.setRenderProp('autoComplete', v));
 	}
 
 	protected applyIcons(value?: IconsHorizontalPropType): void {
-		horizontalIconsProp.apply(value, (v) => this.textShared.setRenderProp('icons', v));
+		this.applyProp(horizontalIconsProp, value, (v) => this.textShared.setRenderProp('icons', v));
 	}
 
 	protected applyPattern(value?: string): void {
-		patternProp.apply(value, (v) => this.textShared.setRenderProp('pattern', v));
+		this.applyProp(patternProp, value, (v) => this.textShared.setRenderProp('pattern', v));
 	}
 
 	protected applyPlaceholder(value?: string): void {
-		placeholderProp.apply(value, (v) => this.textShared.setRenderProp('placeholder', v));
+		this.applyProp(placeholderProp, value, (v) => this.textShared.setRenderProp('placeholder', v));
 	}
 
 	protected applyReadOnly(value?: boolean): void {
-		readOnlyProp.apply(value, (v) => this.textShared.setRenderProp('readOnly', v));
+		this.applyProp(readOnlyProp, value, (v) => this.textShared.setRenderProp('readOnly', v));
 	}
 
 	protected applyRequired(value?: boolean): void {
-		requiredProp.apply(value, (v) => this.textShared.setRenderProp('required', v));
+		this.applyProp(requiredProp, value, (v) => this.textShared.setRenderProp('required', v));
 	}
 
 	protected applyShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.textShared.setRenderProp('shortKey', v));
+		this.applyProp(shortKeyProp, value, (v) => this.textShared.setRenderProp('shortKey', v));
 		validateAccessAndShortKey(this._accessKey, value);
 	}
 
@@ -133,18 +147,19 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 		if (value === undefined || value === null) {
 			this.textShared.unsetRenderProp('smartButton');
 		} else {
-			smartButtonProp.apply(value, (v) => this.textShared.setRenderProp('smartButton', v));
+			this.applyProp(smartButtonProp, value, (v) => this.textShared.setRenderProp('smartButton', v));
 		}
 	}
 
 	protected applyValue(value?: string): void {
 		this.initValue(value);
+		this.hasValue = Boolean(this.textShared.getRenderProp('value'));
 		this.counter.update(value?.length ?? 0);
 	}
 
 	/** Applies the value on load, without a counter update: `didLoadTextInput` fills the counter once its spans exist. */
 	protected initValue(value?: string): void {
-		stringValueProp.apply(value, (v) => this.textShared.setRenderProp('value', v));
+		this.applyProp(stringValueProp, value, (v) => this.textShared.setRenderProp('value', v));
 		this.formAssociation.setFormAssociatedValue(this.textShared.getRenderProp('value'));
 	}
 
@@ -154,11 +169,12 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 	}
 
 	protected applyVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.textShared.setRenderProp('variant', v));
+		this.applyProp(variantProp, value, (v) => this.textShared.setRenderProp('variant', v));
 	}
 
 	protected applyHasCounter(value?: boolean): void {
 		this.counter.watchHasCounter(value);
+		this.needsImmediateCounterUpdate = true;
 	}
 
 	protected applyMaxLength(value?: number): void {
@@ -168,6 +184,7 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 
 	protected applyMaxLengthBehavior(value?: MaxLengthBehaviorPropType): void {
 		this.counter.watchMaxLengthBehavior(value);
+		this.needsImmediateCounterUpdate = true;
 	}
 
 	// --- Event handling ---
@@ -180,7 +197,6 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 
 	protected readonly handleTextChange = (event: Event, value?: unknown): void => {
 		this.handleChange(event, value);
-		this.hasValue = Boolean(value ?? (event.target as HTMLInputElement).value);
 	};
 
 	protected readonly handleTextFocus = (event: FocusEvent): void => {
@@ -192,12 +208,7 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 	protected readonly handleTextKeyDown = (event: KeyboardEvent): void => {
 		this.handleKeyDown(event);
 		this.counter.handleKeyDown(event, this.ctaRef.el?.value.length ?? 0);
-		if (event.code === 'Enter' || event.code === 'NumpadEnter') {
-			propagateSubmitEventToForm({
-				form: this.host,
-				ref: this.ctaRef.el,
-			});
-		}
+		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 	};
 
 	// --- Render ---
@@ -224,16 +235,17 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 	protected getTextInputAdornments(endAdornment?: VNode | null): { startAdornment: VNode[]; endAdornment: VNode[] } {
 		return getInputAdornments({
 			icons: this.textShared.getRenderProp('icons'),
-			smartButton: this.textShared.getRenderProp('smartButton') as InternalButtonProps | undefined,
-			disabled: this.textShared.getRenderProp('disabled'),
+			smartButton: this.getSmartButtonFcProps(
+				this.textShared.getRenderProp('smartButton') as InternalButtonProps | undefined,
+				this.textShared.getRenderProp('disabled'),
+			),
 			endAdornment,
 		});
 	}
 
 	/**
-	 * Props of the native `<input>`. The keys follow the order of the legacy state wrapper, and props
-	 * the legacy state only held once set are only passed when set: the rendered attributes keep their
-	 * order in the hydrate snapshot.
+	 * Props of the native `<input>`. The key order and the props passed only when set are fixed:
+	 * they determine the order of the rendered attributes in the hydrate snapshot.
 	 */
 	protected getTextInputProps({ type, spellcheck, multiple, suggestions }: TextInputFieldProps, overrides: Partial<InputFCProps> = {}): InputFCProps {
 		const shared = this.textShared;

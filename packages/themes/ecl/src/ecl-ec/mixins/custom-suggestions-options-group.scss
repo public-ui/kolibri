@@ -4,7 +4,6 @@
 	.kol-custom-suggestions-options-group {
 		border-color: var(--ecl-color-primary);
 		border-style: solid;
-		width: 100%;
 		max-height: calc($option-height * $visible-options + to-rem(2));
 		border-width: 1px;
 	}

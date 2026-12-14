@@ -1,31 +1,5 @@
 import type { JSX, VNode } from '@stencil/core';
-import { Component, Element, forceUpdate, h, Host, Method, Prop, State, Watch } from '@stencil/core';
-import type {
-	AriaDetailsPropType,
-	AutoCompletePropType,
-	ClickableElement,
-	FocusableElement,
-	FormFieldLabelInfoPopoverProps,
-	IconsHorizontalPropType,
-	InputDateProps,
-	InputDateTypePropType,
-	InputTypeOnDefault,
-	InternalButtonProps,
-	Iso8601,
-	KolFocusOptions,
-	LabelWithExpertSlotPropType,
-	MsgPropType,
-	NamePropType,
-	NumberString,
-	ShortKeyPropType,
-	Stringified,
-	SuggestionsPropType,
-	SyncValueBySelectorPropType,
-	TooltipAlignPropType,
-	VariantClassNamePropType,
-} from '../../schema';
-import { deprecatedHint } from '../../schema';
-import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
+import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
 import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
 import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
@@ -35,7 +9,8 @@ import { getDateValueType, remapDateValue } from '../../internal/functional-comp
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputDateApi } from '../../internal/functional-components/input-date/api';
 import { inputDatePropsConfig } from '../../internal/functional-components/input-date/api';
 import {
@@ -54,11 +29,46 @@ import {
 	suggestionsProp,
 	variantProp,
 } from '../../internal/props';
-import type { InputDateDeps } from '../../internal/props/helpers/iso-date';
+import type {
+	AccessKeyPropType,
+	AriaDetailsPropType,
+	AutoCompletePropType,
+	ClickableElement,
+	DisabledPropType,
+	FocusableElement,
+	FormFieldLabelInfoPopoverProps,
+	HideLabelPropType,
+	HideMsgPropType,
+	HintPropType,
+	IconsHorizontalPropType,
+	InputDateDeps,
+	InputDateTypePropType,
+	InputTypeOnDefault,
+	InternalButtonProps,
+	Iso8601,
+	KolFocusOptions,
+	LabelWithExpertSlotPropType,
+	MsgPropType,
+	NamePropType,
+	NumberString,
+	ReadOnlyPropType,
+	RequiredPropType,
+	ShortKeyPropType,
+	Stringified,
+	SuggestionsPropType,
+	SyncValueBySelectorPropType,
+	TooltipAlignPropType,
+	TouchedPropType,
+	VariantClassNamePropType,
+} from '../../schema';
+import { deprecatedHint } from '../../schema';
+import { bem } from '../../schema/bem-registry';
+import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
-import { propagateSubmitEventToForm } from '../form/controller';
+
+const dateBem = bem.forBlock('kol-input-date');
 
 /**
  * The **Date** input type creates an input field for date values. These can be specific dates as well as weeks, months, or time values.
@@ -73,26 +83,34 @@ import { propagateSubmitEventToForm } from '../form/controller';
 	},
 	shadow: true,
 })
-export class KolInputDate
-	extends BaseFormFieldWebComponent<InputDateApi>
-	implements ClickableElement, FocusableElement, InputDateProps, WebComponentInterface<InputDateApi>
-{
-	@Element() protected readonly host?: HTMLKolInputDateElement;
+export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implements ClickableElement, FocusableElement, WebComponentInterface<InputDateApi> {
+	@Element()
+	protected readonly host?: HTMLKolInputDateElement;
+
+	@State()
+	public id = createUniqueId('input-date');
+
+	/** Whether the info popover of the label is open. */
+	@State()
+	public infoPopoverOpen = false;
+
+	@State()
+	public inputHasFocus = false;
+
+	/**
+	 * Whether the field has a value, rendered as the root class `has-value`. It follows the initial
+	 * value and every `change`, and as state the class follows every change and `reset()` directly
+	 * (#11053).
+	 */
+	@State()
+	public hasValue = false;
+
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
-
-	@State() public id = createUniqueId('input-date');
-
-	@State() public inputHasFocus = false;
 
 	/** Type in which `_value` was set; `getValue()` and the events return the value in this type. */
 	private valueType: DateValueType = null;
 
-	/**
-	 * Whether the field has a value, rendered as the root class `has-value`. It is a plain field, not
-	 * state: it follows the initial value and every `change`, and the class follows with the next
-	 * render (#11053).
-	 */
-	private hasValue = false;
+	protected readonly propsConfig: PropsConfigShape = inputDatePropsConfig;
 
 	public constructor() {
 		super();
@@ -100,12 +118,326 @@ export class KolInputDate
 	}
 
 	/**
+	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
+	 */
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
+
+	@Watch('_accessKey')
+	public watchAccessKey(value?: AccessKeyPropType): void {
+		this.applyProp(accessKeyProp, value);
+		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * References an external element by ID that provides accessible details for this input.
+	 *
+	 * Behavior and screen reader support: see `AriaDetailsPropType` and KNOWN_ISSUES.md.
+	 */
+	@Prop()
+	public _ariaDetails?: AriaDetailsPropType = undefined;
+
+	@Watch('_ariaDetails')
+	public watchAriaDetails(value?: AriaDetailsPropType): void {
+		this.applyAriaDetails(value);
+	}
+
+	/**
+	 * Defines whether the input can be auto-completed.
+	 */
+	@Prop()
+	public _autoComplete?: AutoCompletePropType = 'off';
+
+	@Watch('_autoComplete')
+	public watchAutoComplete(value?: AutoCompletePropType): void {
+		this.applyProp(autoCompleteProp, value);
+	}
+
+	/**
+	 * Makes the element not focusable and ignore all events.
+	 */
+	@Prop()
+	public _disabled?: DisabledPropType = false;
+
+	@Watch('_disabled')
+	public watchDisabled(value?: DisabledPropType): void {
+		this.applyDisabled(value);
+	}
+
+	/**
+	 * Hides the caption by default and displays the caption text with a tooltip when the
+	 * interactive element is focused or the mouse is over it.
+	 */
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
+
+	@Watch('_hideLabel')
+	public watchHideLabel(value?: HideLabelPropType): void {
+		this.applyHideLabel(value);
+	}
+
+	/**
+	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
+	 */
+	@Prop()
+	public _hideMsg?: HideMsgPropType = false;
+
+	@Watch('_hideMsg')
+	public watchHideMsg(value?: HideMsgPropType): void {
+		this.applyHideMsg(value);
+	}
+
+	/**
+	 * Defines the hint text.
+	 */
+	@Prop()
+	public _hint?: HintPropType = '';
+
+	@Watch('_hint')
+	public watchHint(value?: HintPropType): void {
+		this.applyHint(value);
+	}
+
+	/**
+	 * Defines the icon classnames.
+	 */
+	@Prop()
+	public _icons?: IconsHorizontalPropType = undefined;
+
+	@Watch('_icons')
+	public watchIcons(value?: IconsHorizontalPropType): void {
+		this.applyProp(horizontalIconsProp, value);
+	}
+
+	/**
+	 * Defines the informational popover after the label.
+	 */
+	@Prop()
+	public _infoPopover?: FormFieldLabelInfoPopoverProps = undefined;
+
+	@Watch('_infoPopover')
+	public watchInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
+		this.applyInfoPopover(value);
+	}
+
+	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
+	 */
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelWithExpertSlotPropType): void {
+		this.applyLabel(value);
+	}
+
+	/**
+	 * Defines the maximum value of the element.
+	 */
+	@Prop()
+	public _max?: Iso8601 | Date = undefined;
+
+	@Watch('_max')
+	public watchMax(value?: Iso8601 | Date): void {
+		inputDateMaxProp.apply(value, (v) => this.setRenderProp('max', v), this.dateDeps);
+	}
+
+	/**
+	 * Defines the smallest possible input value.
+	 */
+	@Prop()
+	public _min?: Iso8601 | Date = undefined;
+
+	@Watch('_min')
+	public watchMin(value?: Iso8601 | Date): void {
+		inputDateMinProp.apply(value, (v) => this.setRenderProp('min', v), this.dateDeps);
+	}
+
+	/**
+	 * Defines the properties for a message rendered as Alert component.
+	 */
+	@Prop()
+	public _msg?: Stringified<MsgPropType> = undefined;
+
+	@Watch('_msg')
+	public watchMsg(value?: Stringified<MsgPropType>): void {
+		this.applyMsg(value);
+	}
+
+	/**
+	 * Defines the technical name of an input field.
+	 */
+	@Prop()
+	public _name?: NamePropType = undefined;
+
+	@Watch('_name')
+	public watchName(value?: NamePropType): void {
+		this.applyName(value);
+	}
+
+	/**
+	 * Defines the callback functions for input events.
+	 */
+	@Prop()
+	public _on?: InputTypeOnDefault = undefined;
+
+	@Watch('_on')
+	public watchOn(value?: InputTypeOnDefault): void {
+		this.applyOn(value);
+	}
+
+	/**
+	 * Makes the input element read only.
+	 */
+	@Prop()
+	public _readOnly?: ReadOnlyPropType = false;
+
+	@Watch('_readOnly')
+	public watchReadOnly(value?: ReadOnlyPropType): void {
+		this.applyProp(readOnlyProp, value);
+	}
+
+	/**
+	 * Makes the input element required.
+	 */
+	@Prop()
+	public _required?: RequiredPropType = false;
+
+	@Watch('_required')
+	public watchRequired(value?: RequiredPropType): void {
+		this.applyProp(requiredProp, value);
+	}
+
+	/**
+	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
+	 */
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
+
+	@Watch('_shortKey')
+	public watchShortKey(value?: ShortKeyPropType): void {
+		this.applyProp(shortKeyProp, value);
+		validateAccessAndShortKey(this._accessKey, value);
+	}
+
+	/**
+	 * Allows to add a button with an arbitrary action within the element (_hide-label only).
+	 */
+	@Prop()
+	public _smartButton?: Stringified<InternalButtonProps> = undefined;
+
+	@Watch('_smartButton')
+	public watchSmartButton(value?: Stringified<InternalButtonProps>): void {
+		if (value === undefined || value === null) {
+			this.unsetRenderProp('smartButton');
+		} else {
+			this.applyProp(smartButtonProp, value);
+		}
+	}
+
+	/**
+	 * Defines the step size for value changes.
+	 */
+	@Prop()
+	public _step?: number | NumberString = undefined;
+
+	@Watch('_step')
+	public watchStep(value?: number | NumberString): void {
+		this.applyProp(stepProp, value);
+	}
+
+	/**
+	 * Suggestions to provide for the input.
+	 */
+	@Prop()
+	public _suggestions?: SuggestionsPropType = undefined;
+
+	@Watch('_suggestions')
+	public watchSuggestions(value?: SuggestionsPropType): void {
+		this.applyProp(suggestionsProp, value);
+	}
+
+	/**
+	 * Selector for synchronizing the value with another input element.
+	 * @internal
+	 */
+	@Prop()
+	public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
+
+	@Watch('_syncValueBySelector')
+	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
+		this.applySyncValueBySelector(value);
+	}
+
+	/**
+	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
+	 */
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'top';
+
+	@Watch('_tooltipAlign')
+	public watchTooltipAlign(value?: TooltipAlignPropType): void {
+		this.applyTooltipAlign(value);
+	}
+
+	/**
+	 * Shows if the input was touched by a user.
+	 */
+	@Prop({ mutable: true, reflect: true })
+	public _touched?: TouchedPropType = false;
+
+	@Watch('_touched')
+	public watchTouched(value?: TouchedPropType): void {
+		this.applyTouched(value);
+	}
+
+	/**
+	 * Defines either the type of the component or of the components interactive element.
+	 */
+	@Prop()
+	public _type: InputDateTypePropType = 'date';
+
+	@Watch('_type')
+	public watchType(value?: InputDateTypePropType): void {
+		this.applyProp(inputDateTypeProp, value);
+	}
+
+	/**
+	 * Defines the value of the element.
+	 */
+	@Prop({ mutable: true, reflect: true })
+	public _value?: Iso8601 | Date | null = undefined;
+
+	/** A value reset to `null` keeps the remembered type. */
+	@Watch('_value')
+	public watchValue(value?: Iso8601 | Date | null): void {
+		if (value instanceof Date) {
+			deprecatedHint('Date type will be removed in v3. Use `Iso8601` instead.');
+		}
+		inputDateValueProp.apply(value, (v) => this.setRenderProp('value', v), this.dateDeps);
+		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
+		if (value !== undefined && value !== null) {
+			this.valueType = getDateValueType(value);
+		}
+	}
+
+	/**
+	 * Defines which variant should be used for presentation.
+	 */
+	@Prop()
+	public _variant?: VariantClassNamePropType = undefined;
+
+	@Watch('_variant')
+	public watchVariant(value?: VariantClassNamePropType): void {
+		this.applyProp(variantProp, value);
+	}
+
+	/**
 	 * Returns the current value.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async getValue(): Promise<string | Date | undefined | null> {
-		return this.ctaRef.el && remapDateValue(this.ctaRef.el.value, this.valueType);
+	public getValue(): Promise<string | Date | undefined | null> {
+		return Promise.resolve(this.ctaRef.el && remapDateValue(this.ctaRef.el.value, this.valueType));
 	}
 
 	/**
@@ -113,26 +445,30 @@ export class KolInputDate
 	 */
 	@Method()
 	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
 
 	/**
 	 * Clicks the primary interactive element inside this component.
 	 */
 	@Method()
 	@delegateClick('ctaRef')
-	public async click(): Promise<void> {}
+	public async click(): Promise<void> {
+		return Promise.resolve();
+	}
 
 	/**
 	 * Resets the component's value.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async reset() {
+	public reset(): Promise<void> {
 		// `_value` keeps its value; only the rendered and the form value are cleared.
 		this.setRenderProp('value', undefined as unknown as string);
-		forceUpdate(this);
+		// The state change renders again, so the class follows the cleared field immediately, not at the next change event.
+		this.hasValue = false;
 		this.formAssociation.setFormAssociatedValue('');
 
 		// Setting the render value might not change the native element if the previous value is already an empty string,
@@ -140,12 +476,10 @@ export class KolInputDate
 		if (this.ctaRef.el) {
 			this.ctaRef.el.value = '';
 		}
+		return Promise.resolve();
 	}
 
-	// --- Lifecycle ---
-
 	public componentWillLoad(): void {
-		this.initRenderProps(inputDatePropsConfig);
 		// Without `_smartButton` no button is rendered, so the seeded default must not survive.
 		this.unsetRenderProp('smartButton');
 
@@ -153,44 +487,46 @@ export class KolInputDate
 			this.valueType = getDateValueType(this._value);
 		}
 		this._touched = this._touched === true;
-		this.watchAriaDetails(this._ariaDetails);
-		this.watchName(this._name);
-		this.watchSyncValueBySelector(this._syncValueBySelector);
-		this.watchTouched(this._touched);
 		this.watchAccessKey(this._accessKey);
-		this.watchMsg(this._msg);
+		this.watchAriaDetails(this._ariaDetails);
+		this.watchAutoComplete(this._autoComplete);
 		this.watchDisabled(this._disabled);
-		this.watchHideMsg(this._hideMsg);
 		this.watchHideLabel(this._hideLabel);
+		this.watchHideMsg(this._hideMsg);
 		this.watchHint(this._hint);
+		this.watchIcons(this._icons);
 		this.watchInfoPopover(this._infoPopover);
 		this.watchLabel(this._label);
-		this.watchShortKey(this._shortKey);
-		this.watchSmartButton(this._smartButton);
-		this.watchOn(this._on);
-		this.watchTooltipAlign(this._tooltipAlign);
-		this.watchVariant(this._variant);
-		this.watchIcons(this._icons);
-		this.watchAutoComplete(this._autoComplete);
 		this.watchMax(this._max);
 		this.watchMin(this._min);
-		this.watchSuggestions(this._suggestions);
+		this.watchMsg(this._msg);
+		this.watchName(this._name);
+		this.watchOn(this._on);
 		this.watchReadOnly(this._readOnly);
 		this.watchRequired(this._required);
+		this.watchShortKey(this._shortKey);
+		this.watchSmartButton(this._smartButton);
 		this.watchStep(this._step);
+		this.watchSuggestions(this._suggestions);
+		this.watchSyncValueBySelector(this._syncValueBySelector);
+		this.watchTooltipAlign(this._tooltipAlign);
+		this.watchTouched(this._touched);
 		this.watchType(this._type);
 		this.watchValue(this._value);
+		this.watchVariant(this._variant);
 
 		this.hasValue = Boolean(this.getRenderProp('value'));
+	}
+
+	public componentDidRender(): void {
+		this.syncFormField();
 	}
 
 	public disconnectedCallback(): void {
 		this.destroyFormField();
 	}
 
-	// --- Value ---
-
-	/** The date props depend on the raw `_type` and `_step`, like the legacy validation. */
+	/** The date props are validated against the raw `_type` and `_step`, not their normalized values. */
 	private get dateDeps(): InputDateDeps {
 		return { type: this._type, step: this._step };
 	}
@@ -198,8 +534,6 @@ export class KolInputDate
 	private readValue(event: Event): Date | Iso8601 | null {
 		return remapDateValue((event.target as HTMLInputElement).value, this.valueType);
 	}
-
-	// --- Event handling ---
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */
 	private readonly handleDateInput = (event: Event): void => {
@@ -223,34 +557,20 @@ export class KolInputDate
 		}
 	};
 
-	private isNativeCalendarIconFocused(): boolean {
-		if (!this.ctaRef.el || typeof window === 'undefined' || typeof window.getComputedStyle !== 'function') {
-			return false;
-		}
-		return window.getComputedStyle(this.ctaRef.el).content.includes('native-icon-focused');
-	}
-
-	/** Enter submits the surrounding `kol-form`, unless it opens the native calendar; Space does not open it while read-only. */
+	/** Enter submits the surrounding `kol-form`, unless it opens the native calendar (see `submitFormOnEnter`); Space does not open it while read-only. */
 	private readonly handleDateKeyDown = (event: KeyboardEvent): void => {
 		this.handleKeyDown(event);
-		if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !this.isNativeCalendarIconFocused()) {
-			propagateSubmitEventToForm({
-				form: this.host,
-				ref: this.ctaRef.el,
-			});
-		}
+		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 		if (this.getRenderProp('readOnly') && event.code === 'Space') {
 			event.preventDefault();
 		}
 	};
 
-	// --- Render ---
-
 	/**
-	 * Props of the native `<input>`. The keys follow the order of the legacy state wrapper, and props
-	 * the legacy state only held once set are only passed when set: the rendered attributes keep their
-	 * order in the hydrate snapshot. Like in the legacy state, an unset step is `null`, and a value or
-	 * bound is `null` only when it is set to `null`: the first render then writes the empty value.
+	 * Props of the native `<input>` in a fixed key order; optional props are only passed when set. The
+	 * rendered attributes keep their order and presence, which the hydrate snapshot pins. An unset step is
+	 * `null`, and a value or bound is `null` only when it is set to `null`: the first render then writes the
+	 * empty value.
 	 */
 	private getInputProps(): InputFCProps {
 		const id = this.id;
@@ -295,15 +615,14 @@ export class KolInputDate
 		const disabled = this.getRenderProp('disabled');
 		const { startAdornment, endAdornment } = getInputAdornments({
 			icons: this.getRenderProp('icons'),
-			smartButton: this.getRenderProp('smartButton') as InternalButtonProps | undefined,
-			disabled,
+			smartButton: this.getSmartButtonFcProps(this.getRenderProp('smartButton') as InternalButtonProps | undefined, disabled),
 		});
 
 		return (
 			<Host>
 				<FormFieldFC
 					{...this.getFormFieldProps({
-						class: clsx('kol-input-date', this.getRenderProp('type'), {
+						class: clsx(dateBem(), this.getRenderProp('type'), {
 							'has-value': this.hasValue,
 						}),
 						accessKey: this.getRenderProp('accessKey') || undefined,
@@ -325,304 +644,5 @@ export class KolInputDate
 				</FormFieldFC>
 			</Host>
 		);
-	}
-
-	// --- Props ---
-
-	/**
-	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
-	 */
-	@Prop() public _accessKey?: string;
-
-	/**
-	 * References an external element by ID that provides accessible details for this input.
-	 * Uses ElementInternals.ariaDetailsElements to cross the Shadow DOM boundary.
-	 * Supported by desktop screen readers (NVDA, JAWS with Chrome/Firefox).
-	 * Not yet supported by mobile screen readers (TalkBack, VoiceOver iOS).
-	 */
-	@Prop() public _ariaDetails?: AriaDetailsPropType;
-
-	/**
-	 * Defines whether the input can be auto-completed.
-	 */
-	@Prop() public _autoComplete?: AutoCompletePropType = 'off';
-
-	/**
-	 * Makes the element not focusable and ignore all events.
-	 * @TODO: Change type back to `DisabledPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _disabled?: boolean = false;
-
-	/**
-	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
-	 * @TODO: Change type back to `HideMsgPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _hideMsg?: boolean = false;
-
-	/**
-	 * Hides the caption by default and displays the caption text with a tooltip when the
-	 * interactive element is focused or the mouse is over it.
-	 * @TODO: Change type back to `HideLabelPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _hideLabel?: boolean = false;
-
-	/**
-	 * Defines the hint text.
-	 */
-	@Prop() public _hint?: string = '';
-
-	/**
-	 * Defines the icon classnames.
-	 */
-	@Prop() public _icons?: IconsHorizontalPropType;
-
-	/**
-	 * Defines the informational popover after the label.
-	 */
-	@Prop() public _infoPopover?: FormFieldLabelInfoPopoverProps;
-
-	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `false` to enable the expert slot.
-	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
-
-	/**
-	 * Defines the maximum value of the element.
-	 */
-	@Prop() public _max?: Iso8601 | Date;
-
-	/**
-	 * Defines the smallest possible input value.
-	 */
-	@Prop() public _min?: Iso8601 | Date;
-
-	/**
-	 * Defines the properties for a message rendered as Alert component.
-	 */
-	@Prop() public _msg?: Stringified<MsgPropType>;
-
-	/**
-	 * Defines the technical name of an input field.
-	 */
-	@Prop() public _name?: NamePropType;
-
-	/**
-	 * Gibt die EventCallback-Funktionen für das Input-Event an.
-	 */
-	@Prop() public _on?: InputTypeOnDefault;
-
-	/**
-	 * Makes the input element read only.
-	 * @TODO: Change type back to `ReadOnlyPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _readOnly?: boolean = false;
-
-	/**
-	 * Makes the input element required.
-	 * @TODO: Change type back to `RequiredPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _required?: boolean = false;
-
-	/**
-	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
-	 */
-	@Prop() public _shortKey?: ShortKeyPropType;
-
-	/**
-	 * Allows to add a button with an arbitrary action within the element (_hide-label only).
-	 */
-	@Prop() public _smartButton?: Stringified<InternalButtonProps>;
-
-	/**
-	 * Suggestions to provide for the input.
-	 */
-	@Prop() public _suggestions?: SuggestionsPropType;
-
-	/**
-	 * Selector for synchronizing the value with another input element.
-	 * @internal
-	 */
-	@Prop() public _syncValueBySelector?: SyncValueBySelectorPropType;
-
-	/**
-	 * Defines the step size for value changes.
-	 */
-	@Prop() public _step?: number | NumberString;
-
-	/**
-	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
-	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'top';
-
-	/**
-	 * Shows if the input was touched by a user.
-	 * @TODO: Change type back to `TouchedPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop({ mutable: true, reflect: true }) public _touched?: boolean = false;
-
-	/**
-	 * Defines either the type of the component or of the components interactive element.
-	 */
-	@Prop() public _type: InputDateTypePropType = 'date';
-
-	/**
-	 * Defines the value of the element.
-	 */
-	@Prop({ mutable: true, reflect: true }) public _value?: Iso8601 | Date | null;
-
-	/**
-	 * Defines which variant should be used for presentation.
-	 */
-	@Prop() public _variant?: VariantClassNamePropType;
-
-	// --- Watchers ---
-
-	@Watch('_accessKey')
-	public watchAccessKey(value?: string): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
-		validateAccessAndShortKey(value, this._shortKey);
-	}
-
-	@Watch('_ariaDetails')
-	public watchAriaDetails(value?: AriaDetailsPropType): void {
-		this.applyAriaDetails(value);
-	}
-
-	@Watch('_autoComplete')
-	public watchAutoComplete(value?: AutoCompletePropType): void {
-		autoCompleteProp.apply(value, (v) => this.setRenderProp('autoComplete', v));
-	}
-
-	@Watch('_disabled')
-	public watchDisabled(value?: boolean): void {
-		this.applyDisabled(value);
-	}
-
-	@Watch('_hideMsg')
-	public watchHideMsg(value?: boolean): void {
-		this.applyHideMsg(value);
-	}
-
-	@Watch('_hideLabel')
-	public watchHideLabel(value?: boolean): void {
-		this.applyHideLabel(value);
-	}
-
-	@Watch('_hint')
-	public watchHint(value?: string): void {
-		this.applyHint(value);
-	}
-
-	@Watch('_icons')
-	public watchIcons(value?: IconsHorizontalPropType): void {
-		horizontalIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
-	}
-
-	@Watch('_infoPopover')
-	public watchInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
-		this.applyInfoPopover(value);
-	}
-
-	@Watch('_label')
-	public watchLabel(value?: LabelWithExpertSlotPropType): void {
-		this.applyLabel(value);
-	}
-
-	@Watch('_max')
-	public watchMax(value?: Iso8601 | Date): void {
-		inputDateMaxProp.apply(value, (v) => this.setRenderProp('max', v), this.dateDeps);
-	}
-
-	@Watch('_min')
-	public watchMin(value?: Iso8601 | Date): void {
-		inputDateMinProp.apply(value, (v) => this.setRenderProp('min', v), this.dateDeps);
-	}
-
-	@Watch('_msg')
-	public watchMsg(value?: Stringified<MsgPropType>): void {
-		this.applyMsg(value);
-	}
-
-	@Watch('_name')
-	public watchName(value?: NamePropType): void {
-		this.applyName(value);
-	}
-
-	@Watch('_on')
-	public watchOn(value?: InputTypeOnDefault): void {
-		this.applyOn(value);
-	}
-
-	@Watch('_readOnly')
-	public watchReadOnly(value?: boolean): void {
-		readOnlyProp.apply(value, (v) => this.setRenderProp('readOnly', v));
-	}
-
-	@Watch('_required')
-	public watchRequired(value?: boolean): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
-	}
-
-	@Watch('_shortKey')
-	public watchShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
-		validateAccessAndShortKey(this._accessKey, value);
-	}
-
-	@Watch('_smartButton')
-	public watchSmartButton(value?: Stringified<InternalButtonProps>): void {
-		if (value === undefined || value === null) {
-			this.unsetRenderProp('smartButton');
-		} else {
-			smartButtonProp.apply(value, (v) => this.setRenderProp('smartButton', v));
-		}
-	}
-
-	@Watch('_step')
-	public watchStep(value?: number | NumberString): void {
-		stepProp.apply(value, (v) => this.setRenderProp('step', v));
-	}
-
-	@Watch('_suggestions')
-	public watchSuggestions(value?: SuggestionsPropType): void {
-		suggestionsProp.apply(value, (v) => this.setRenderProp('suggestions', v));
-	}
-
-	@Watch('_syncValueBySelector')
-	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
-		this.applySyncValueBySelector(value);
-	}
-
-	@Watch('_tooltipAlign')
-	public watchTooltipAlign(value?: TooltipAlignPropType): void {
-		this.applyTooltipAlign(value);
-	}
-
-	@Watch('_touched')
-	public watchTouched(value?: boolean): void {
-		this.applyTouched(value);
-	}
-
-	@Watch('_type')
-	public watchType(value?: InputDateTypePropType): void {
-		inputDateTypeProp.apply(value, (v) => this.setRenderProp('type', v));
-	}
-
-	/** A value reset to `null` keeps the remembered type. */
-	@Watch('_value')
-	public watchValue(value?: Iso8601 | Date | null): void {
-		if (value instanceof Date) {
-			deprecatedHint('Date type will be removed in v3. Use `Iso8601` instead.');
-		}
-		inputDateValueProp.apply(value, (v) => this.setRenderProp('value', v), this.dateDeps);
-		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
-		if (value !== undefined && value !== null) {
-			this.valueType = getDateValueType(value);
-		}
-	}
-
-	@Watch('_variant')
-	public watchVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
 	}
 }

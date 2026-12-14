@@ -1,12 +1,10 @@
 @use '../../mixins/to-rem' as *;
 @use './alert' as *;
 @use './form-field' as *;
-@use './icon' as *;
 
 @mixin input-container {
 	@include alert;
 	@include form-field;
-	@include icon();
 
 	.kol-input-container {
 		background-color: var(--ecl-color-white);
@@ -27,9 +25,6 @@
 		}
 
 		&__smart-button {
-			position: relative;
-			z-index: 2;
-
 			/* The class carrier is a wrapper — focus lands on the button inside it. */
 			.kol-button__interactive-element {
 				&:focus {

@@ -12,7 +12,7 @@
 	 * base layer, so nothing moves there, and the dark branch matches the field the popup belongs to.
 	 */
 	.kol-select {
-		background-color: light-dark(transparent, var(--color-light));
+		background-color: var(--color-surface-raised);
 		border: none;
 
 		&:focus {
@@ -25,7 +25,7 @@
 
 		&__option {
 			// Same again for the options themselves, which Firefox paints independently of the popup.
-			background-color: light-dark(transparent, var(--color-light));
+			background-color: var(--color-surface-raised);
 			border-radius: var(--border-radius);
 			margin: to-rem(1) 0;
 
@@ -57,11 +57,14 @@
 	// The surface above would otherwise sit as a lighter patch inside the muted box of a disabled field.
 	.kol-input-container--disabled .kol-select,
 	.kol-input-container--disabled .kol-select__option {
-		background-color: light-dark(transparent, var(--color-mute));
+		background-color: var(--color-surface-raised-disabled);
 	}
 
 	.kol-input-container:has(.kol-select[multiple][size='1']),
 	.kol-input-container:not(:has(.kol-select[multiple])) {
+		// We have to use border to push the select inwards instead of the normal padding
+		padding: 0;
+
 		gap: 0;
 		grid-template-columns: auto max-content min-content;
 
@@ -93,21 +96,17 @@
 			border-right: to-rem(10) solid transparent;
 		}
 
+		// clicking on the icons should open the select. so we have to put them below the click area of the select
 		&:has(.kol-input-container__adornment--start:not(:empty)) .kol-select {
-			border-left-width: to-rem(38);
+			border-left-width: to-rem(46);
 		}
 
 		&:has(.kol-input-container__adornment--end:not(:empty)) .kol-select {
-			border-right-width: to-rem(38);
+			border-right-width: to-rem(46);
 		}
 
 		&:has(.kol-input-container__adornment--end .kol-input-container__smart-button + .kol-input-container__icon) .kol-select {
-			border-right-width: to-rem(76);
-		}
-
-		.kol-input-container__container {
-			position: relative;
-			z-index: 1;
+			border-right-width: to-rem(84);
 		}
 	}
 }

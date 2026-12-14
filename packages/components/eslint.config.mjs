@@ -23,6 +23,8 @@ delete stencilRecommendedRules['react/jsx-no-bind'];
 
 const jsxA11yRecommendedRules = jsxA11yPlugin.flatConfigs?.recommended?.rules ?? {};
 
+const isDev = globalThis.process?.env?.NODE_ENV === 'development';
+
 export default [
 	// Global ignores (replaces .eslintignore)
 	{
@@ -70,6 +72,11 @@ export default [
 			 */
 			'kolibri/no-translate-cast-or-concat': 'error',
 
+			/**
+			 * Every decorator stands on a line of its own, above the code it decorates.
+			 */
+			'kolibri/decorator-on-own-line': 'error',
+
 			// Disable rules that TypeScript already handles
 			'no-undef': 'off',
 
@@ -77,6 +84,14 @@ export default [
 			 * Import types with `import type` instead of `import`.
 			 */
 			'@typescript-eslint/consistent-type-imports': 'warn',
+
+			/**
+			 * The TypeScript-aware variant replaces the base `no-redeclare`: it accepts function
+			 * overload declarations (the typed default contract of the prop-definition factories)
+			 * which the base rule rejects.
+			 */
+			'@typescript-eslint/no-redeclare': 'error',
+			'no-redeclare': 'off',
 
 			/**
 			 * This rule is disabled because it is not possible to use the
@@ -135,14 +150,22 @@ export default [
 			 * Keep `implements` / `extends` heritage clauses sorted alphabetically.
 			 */
 			'perfectionist/sort-heritage-clauses': ['error', { type: 'alphabetical', order: 'asc' }],
-			'no-console': 'error',
+			'no-console': isDev ? 'warn' : 'error',
 			'no-mixed-spaces-and-tabs': 'off',
+		},
+	},
+
+	// The Log utility is the centralized console wrapper: writing to the console is its purpose.
+	{
+		files: ['src/schema/utils/dev.utils.ts'],
+		rules: {
+			'no-console': 'off',
 		},
 	},
 
 	// Skeleton blueprint import rules
 	{
-		files: ['src/components/_skeleton/web-components/**/*.{ts,tsx}', 'src/internal/functional-components/{click-button,skeleton}/**/*.{ts,tsx}'],
+		files: ['src/components/**/*.{ts,tsx}', 'src/internal/**/*.{ts,tsx}'],
 		plugins: {
 			boundaries: boundariesPlugin,
 		},
@@ -153,23 +176,29 @@ export default [
 				},
 			},
 			'boundaries/elements': [
-				{ type: 'skeleton-web-components', pattern: 'src/components/_skeleton/web-components', mode: 'folder' },
-				{
-					type: 'skeleton-functional-components',
-					pattern: ['src/internal/functional-components/click-button', 'src/internal/functional-components/skeleton'],
-					mode: 'folder',
-				},
+				/*
+				 * Most specific pattern first: the plugin types a file with its first
+				 * matching element, so the specific entries must precede the generic ones.
+				 */
 				{ type: 'focus-decorator-utils', pattern: ['src/utils/element-interaction.ts', 'src/utils/element-focus.ts'], mode: 'file' },
+				{ type: 'testing-utils', pattern: 'src/utils/testing', mode: 'folder' },
+				{ type: 'web-components', pattern: 'src/components', mode: 'folder' },
+				{ type: 'core', pattern: 'src/core', mode: 'folder' },
+				{ type: 'i18n', pattern: 'src/i18n.ts', mode: 'file' },
+				{ type: 'utils', pattern: 'src/utils', mode: 'folder' },
+				{ type: 'e2e-helpers', pattern: 'src/e2e', mode: 'folder' },
+				/* Pre-migration heritage: only deprecated components (kol-toast-container) import from here. */
+				{ type: 'legacy-functional-components', pattern: 'src/functional-components', mode: 'folder' },
 				{ type: 'internal-functional-components', pattern: 'src/internal/functional-components', mode: 'folder' },
 				{ type: 'internal-props', pattern: 'src/internal/props', mode: 'folder' },
 				{ type: 'schema', pattern: 'src/schema', mode: 'folder' },
-				{ type: 'testing-utils', pattern: 'src/utils/testing', mode: 'folder' },
 			],
 		},
 		rules: {
 			/**
 			 * Skeleton blueprint layers may only import files from their explicitly
-			 * allowed target directories.
+			 * allowed target directories. The shared internals never depend on the
+			 * web components that use them.
 			 */
 			'boundaries/dependencies': [
 				'error',
@@ -178,25 +207,42 @@ export default [
 					checkUnknownLocals: true,
 					rules: [
 						{
-							from: { type: 'skeleton-web-components' },
+							from: { type: 'web-components' },
 							allow: {
 								to: {
 									type: [
-										'skeleton-web-components',
-										'skeleton-functional-components',
+										'web-components',
 										'internal-functional-components',
 										'internal-props',
 										'focus-decorator-utils',
 										'schema',
 										'testing-utils',
+										'core',
+										'i18n',
+										'utils',
+										'e2e-helpers',
+										'legacy-functional-components',
 									],
 								},
 							},
 						},
 						{
-							from: { type: 'skeleton-functional-components' },
+							from: { type: ['internal-functional-components', 'internal-props'] },
 							allow: {
-								to: { type: ['skeleton-functional-components', 'internal-functional-components', 'internal-props', 'schema', 'focus-decorator-utils'] },
+								to: {
+									type: [
+										'internal-functional-components',
+										'internal-props',
+										'focus-decorator-utils',
+										'schema',
+										'testing-utils',
+										'core',
+										'i18n',
+										'utils',
+										'e2e-helpers',
+										'legacy-functional-components',
+									],
+								},
 							},
 						},
 					],
@@ -205,9 +251,10 @@ export default [
 		},
 	},
 
-	// Barrel import rule – keep the existing non-Skeleton scope separate from the Skeleton boundary rules.
+	// Barrel import rule: the web components and the shared internals import props only through the two
+	// prop barrels. The prop definitions in internal/props bind their schema type module by module.
 	{
-		files: ['src/internals/**/*.{ts,tsx}', 'src/components/avatar/*.tsx'],
+		files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/**/*.{ts,tsx}'],
 		plugins: {
 			kolibri: kolibriPlugin,
 		},
@@ -218,9 +265,23 @@ export default [
 			'kolibri/require-barrel-import': [
 				'error',
 				{
-					directories: ['schema/props'],
+					directories: ['internal/props', 'schema/props'],
 				},
 			],
+		},
+	},
+
+	// Requiredness must be threaded into apply — scoped to the web component layer. Appliers
+	// outside a component config (items, behaviors, resolve-props) deliberately omit it.
+	{
+		files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/form-field/base-web-component.tsx'],
+		plugins: {
+			kolibri: kolibriPlugin,
+		},
+		rules: {
+			'kolibri/apply-passes-required': 'error',
+			'kolibri/prop-required-no-initializer': 'error',
+			'kolibri/prop-optional-requires-initializer': 'error',
 		},
 	},
 

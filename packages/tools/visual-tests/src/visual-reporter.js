@@ -22,12 +22,19 @@
  * `toHaveScreenshot` leaves no trace (no attachment, no error) – without that signal "unchanged" and
  * "removed" would be indistinguishable. A test in test/visual-reporter.test.mjs guards that convention.
  *
+ * A run judges the routes it schedules: a baseline file of a registered route that a file or grep filter
+ * kept out of the run is neither confirmed nor removed. Files of routes that are no longer registered
+ * count as removed, whatever the run scheduled. The tag name transformer package relies on that – it
+ * compares the handout only.
+ *
  * With `--update-snapshots` (baseline generation) the reporter writes a manifest of the generated files
  * instead; its digest is what the baseline artifact carries as identity.
  */
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+
+import { ROUTES } from '../tests/sample-app.routes.js';
 
 const SCHEMA_VERSION = 1;
 export const SNAPSHOT_ANNOTATION = 'visual-snapshot';
@@ -122,6 +129,9 @@ export default class VisualReporter {
 		this.projects = projects;
 		this.fileSuffixSource = `-${escapeRegExp(projects[0])}-${escapeRegExp(this.platform)}\\.png`;
 		this.fileSuffix = new RegExp(`${this.fileSuffixSource}$`);
+		// A run judges the routes it schedules (see buildReport).
+		this.scheduledRoutes = scheduledSnapshotRoutes(suite);
+		this.registeredRoutes = registeredSnapshotRoutes();
 		// The baseline must be listed before any test runs: Playwright writes missing snapshots into the
 		// very same folder, and those must not masquerade as baseline files.
 		this.baseline = this.scanBaseline();
@@ -206,7 +216,7 @@ export default class VisualReporter {
 
 		for (const { test, result } of this.results.values()) {
 			if (result.status === 'skipped') continue;
-			const route = test.title.match(TEST_TITLE)?.[1] ?? test.title;
+			const route = routeOfTest(test);
 			const snapshotName = routeToSnapshotName(route);
 
 			const announced = [];
@@ -252,11 +262,13 @@ export default class VisualReporter {
 			}
 		}
 
+		// What was not captured counts as removed for a scheduled route and for a route that is no longer
+		// registered. A registered route that a filter kept out of the run was not looked at.
 		for (const [name, file] of this.baseline) {
 			if (items.has(name)) continue;
 			if (seen.has(name)) {
 				items.set(name, { name, route: routeOf(name), status: 'unchanged', hash: hashFile(file) });
-			} else {
+			} else if (this.scheduledRoutes.has(routeOf(name)) || !this.registeredRoutes.has(routeOf(name))) {
 				items.set(name, { name, route: routeOf(name), status: 'removed', hash: hashFile(file), expected: this.copyImage(file, name, 'expected') });
 			}
 		}
@@ -332,6 +344,25 @@ function runningProjects(config, suite) {
 
 function isSnapshotTest(test) {
 	return path.basename(test.location?.file ?? '') === SPEC_FILE;
+}
+
+/** The route a test captures: the spec titles its tests `snapshot for <route>`. */
+function routeOfTest(test) {
+	return test.title.match(TEST_TITLE)?.[1] ?? test.title;
+}
+
+/**
+ * The snapshot routes a run schedules. Playwright applies its file and grep filters before the suite
+ * starts, so allTests() holds exactly the scheduled tests.
+ */
+function scheduledSnapshotRoutes(suite) {
+	const snapshotTests = suite.allTests().filter(isSnapshotTest);
+	return new Set(snapshotTests.map((test) => routeToSnapshotName(routeOfTest(test))));
+}
+
+/** The snapshot routes a complete run of the theme under test captures. */
+function registeredSnapshotRoutes() {
+	return new Set([...ROUTES].filter(([, options]) => options?.snapshot?.skip !== true).map(([route]) => routeToSnapshotName(route)));
 }
 
 function groupAttachments(attachments) {

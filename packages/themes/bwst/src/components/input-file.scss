@@ -2,10 +2,8 @@
 @use '../mixins/input-text.scss' as *;
 @use '../mixins/to-rem' as *;
 @use '../mixins/button' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
 	@include kol-input-text('kol-input-container__container');
 	@include kol-button('kol-button');
 
@@ -22,10 +20,10 @@
 			border-color: var(--color-primary);
 		}
 
-		&__button .kol-button {
-			/* The 40px override must shrink BOTH elements: the wrapper (pinned to the 44px a11y
-			   minimum by the shared wc-box mixin) and the interactive element (pinned directly
-			   by the a11y layer). In the legacy DOM this single rule shrank the real button. */
+		&__button.kol-button {
+			/* The 40px override must shrink BOTH elements: the root (pinned to the 44px a11y
+			   minimum by the button styles) and the interactive element (pinned directly by the
+			   a11y layer). */
 			min-height: to-rem(40);
 
 			.kol-button__interactive-element {

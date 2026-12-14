@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
 import { testInputValueReflection } from '../../e2e';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -184,6 +185,37 @@ test.describe(COMPONENT_NAME, () => {
 		await expect(listbox).toBeVisible();
 	});
 
+	test('names the toggle button and reflects the state of the listbox on it', async ({ page }) => {
+		await page.setContent(`<kol-combobox _label="Input" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
+		const toggle = page.locator('button.kol-combobox-toggle');
+		const listboxId = await page.locator('.kol-custom-suggestions-options-group').getAttribute('id');
+		await expect(toggle).toHaveAccessibleName(/\S/);
+		await expect(toggle).toHaveAttribute('aria-controls', listboxId!);
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await toggle.click();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await toggle.click();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	test('announces list autocompletion only', async ({ page }) => {
+		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
+		const input = page.locator('input.kol-combobox__input');
+		await input.focus();
+		await page.keyboard.press('ArrowDown');
+
+		await expect(input).toHaveAttribute('aria-autocomplete', 'list');
+	});
+
+	test('names the listbox by the label of the field', async ({ page }) => {
+		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
+		const input = page.locator('input.kol-combobox__input');
+		await input.focus();
+		await page.keyboard.press('ArrowDown');
+
+		await expect(page.getByRole('listbox')).toHaveAccessibleName('Direction');
+	});
+
 	test('should close listbox when pressing Escape', async ({ page }) => {
 		await page.setContent(`<kol-combobox _label="Input" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
 		const input = page.locator('input.kol-combobox__input');
@@ -303,7 +335,7 @@ test.describe(COMPONENT_NAME, () => {
 		await page.setContent(`<kol-combobox _label="Input" _suggestions=${JSON.stringify(OPTIONS)} _value="North"></kol-combobox>`);
 		const component = page.locator('kol-combobox');
 		const input = page.locator('input.kol-combobox__input');
-		const clearButton = page.locator('[data-testid="combobox-delete"]');
+		const clearButton = page.locator('.kol-combobox__delete button');
 
 		let blurCallbackFired = false;
 		let blurEventFired = false;
@@ -450,7 +482,8 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await getFocused(page)).toBe('South');
 		});
 
-		test('closes with Escape and reopens with ArrowUp one option above the last focused one', async ({ page }) => {
+		test('closes with Escape and reopens with ArrowUp at the last option', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
 			await page.keyboard.press('ArrowDown');
 			await page.keyboard.press('Escape');
 			await page.waitForChanges();
@@ -458,6 +491,25 @@ test.describe(COMPONENT_NAME, () => {
 			await page.keyboard.press('ArrowUp');
 			await page.waitForChanges();
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'Southeast']);
+		});
+
+		test('moves the caret with Home and End while the list is closed', async ({ page }) => {
+			const input = page.locator('input.kol-combobox__input');
+			await input.fill('xyz');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(false);
+			await page.keyboard.press('Home');
+			expect(await input.evaluate((element: HTMLInputElement) => element.selectionStart)).toBe(0);
+			await page.keyboard.press('End');
+			expect(await input.evaluate((element: HTMLInputElement) => element.selectionStart)).toBe(3);
+		});
+
+		test('gives each option an ID that is unique per field', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			const ids = await page.locator('li.kol-custom-suggestions-option').evaluateAll((elements) => elements.map((element) => element.id));
+			expect(new Set(ids).size).toBe(KEYBOARD_OPTIONS.length);
+			expect(ids.every((id) => /^combobox-option-\d+-/.test(id))).toBe(true);
 		});
 
 		test('selects with Space and Enter without submitting the form, and reopens with Enter', async ({ page }) => {
@@ -480,8 +532,7 @@ test.describe(COMPONENT_NAME, () => {
 			]);
 			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'input']);
 			expect(await component.evaluate((element: HTMLKolComboboxElement) => element.getValue())).toBe('West');
-			// The selection does not write the `_value` prop.
-			expect(await component.evaluate((element: HTMLKolComboboxElement) => element._value)).toBeUndefined();
+			expect(await component.evaluate((element: HTMLKolComboboxElement) => element._value)).toBe('West');
 
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
@@ -502,7 +553,7 @@ test.describe(COMPONENT_NAME, () => {
 		test('clears the value with the clear button, keeps the focus on the input and closes the list', async ({ page }) => {
 			await page.locator('input.kol-combobox__input').fill('North');
 			await readEvents(page);
-			await page.locator('[data-testid="combobox-delete"] button').click();
+			await page.locator('.kol-combobox__delete button').click();
 			await page.waitForChanges();
 			// The click commits the typed text first (native `change` of the input), then clears it.
 			expect(await readEvents(page)).toEqual([
@@ -512,6 +563,25 @@ test.describe(COMPONENT_NAME, () => {
 			]);
 			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'input']);
 			expect(await page.locator('input.kol-combobox__input').inputValue()).toBe('');
+		});
+	});
+
+	test.describe('Suggestions set as a JSON attribute after load', () => {
+		test('renders the options immediately, before any filtering', async ({ page }) => {
+			await page.setContent('<kol-combobox _label="Input"></kol-combobox>');
+			const component = page.locator('kol-combobox');
+
+			await component.evaluate((element: HTMLKolComboboxElement, options: string[]) => {
+				element.setAttribute('_suggestions', JSON.stringify(options));
+			}, OPTIONS);
+			await page.waitForChanges();
+
+			const input = page.locator('input.kol-combobox__input');
+			await input.focus();
+			await input.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(true);
+			expect(await getOptionTexts(page)).toEqual(OPTIONS);
 		});
 	});
 });

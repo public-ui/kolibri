@@ -2,11 +2,12 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { Fragment, h } from '@stencil/core';
 import { isString } from 'lodash-es';
 
-import type { IconOrIconClass, KoliBriAllIcons, KoliBriCustomIcon, KoliBriIconsProp } from '../../../schema';
+import type { IconOrIconClass, KoliBriAllIcons, KoliBriCustomIcon, KoliBriIconsProp, LabelLangSegmentsPropType } from '../../../schema';
 import { showExpertSlot } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
 import { md } from '../../../utils/markdown';
+import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
 import { IconFC } from '../icon/component';
 import type { SpanApi } from './api';
@@ -58,17 +59,40 @@ function renderUnderlinedBadgeText(label: string, badgeText: string) {
 	);
 }
 
-function renderLabel(label: string, hideLabel: boolean, allowMarkdown: boolean | undefined, badgeText: string | undefined) {
-	if (hideLabel || !isString(label)) {
+export function renderLabelWithLang(label: LabelLangSegmentsPropType | undefined) {
+	return Array.isArray(label) ? (
+		<span>
+			{label.map((labelSegment) => {
+				return <span lang={labelSegment.lang}>{labelSegment.text}</span>;
+			})}
+		</span>
+	) : (
+		<>{label}</>
+	);
+}
+
+function renderLabel(label: LabelLangSegmentsPropType, hideLabel: boolean, allowMarkdown: boolean | undefined, badgeText: string | undefined) {
+	if (hideLabel) {
 		return null;
 	}
-	if (allowMarkdown) {
-		return <span class={clsx(spanBem('label'), 'md')} innerHTML={md(label)} />;
+
+	if (Array.isArray(label)) {
+		return (
+			<span class={spanBem('label')}>
+				{label.map((labelSegment) => {
+					return <span lang={labelSegment.lang}>{labelSegment.text}</span>;
+				})}
+			</span>
+		);
+	} else {
+		if (allowMarkdown) {
+			return <span class={clsx(spanBem('label'), 'md')} innerHTML={md(label)} />;
+		}
+		if (badgeText) {
+			return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label, badgeText)}</span>;
+		}
+		return <span class={spanBem('label')}>{label}</span>;
 	}
-	if (badgeText) {
-		return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label, badgeText)}</span>;
-	}
-	return <span class={spanBem('label')}>{label}</span>;
 }
 
 export const SpanFC: FC<
@@ -108,15 +132,15 @@ export const SpanFC: FC<
 	const hideExpertSlot = !showExpertSlot(label);
 
 	return (
-		<span
+		<BemRootNodeFC
+			component="span"
 			{...htmlAttributes}
-			class={clsx(
-				spanBem({
-					'has-badge': !!badgeText,
-					'hide-label': !!hideLabel,
-				}),
-				classNames,
-			)}
+			block="kol-span"
+			modifiers={{
+				'has-badge': !!badgeText,
+				'hide-label': !!hideLabel,
+			}}
+			class={classNames}
 		>
 			{renderIcon(top, 'top')}
 			<span class={spanBem('container')}>
@@ -133,6 +157,6 @@ export const SpanFC: FC<
 				{renderIcon(right, 'right')}
 			</span>
 			{renderIcon(bottom, 'bottom')}
-		</span>
+		</BemRootNodeFC>
 	);
 };

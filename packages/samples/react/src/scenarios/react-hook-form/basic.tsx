@@ -1,3 +1,4 @@
+import type { ErrorListPropType } from '@public-ui/components';
 import {
 	KolComboboxController,
 	KolInputCheckboxController,
@@ -15,7 +16,7 @@ import {
 	KolTextareaController,
 } from '@public-ui/react-hook-form-adapter';
 import { KolButton, KolForm } from '@public-ui/react-v19';
-import React, { type BaseSyntheticEvent, type FC } from 'react';
+import React, { useRef, useState, type BaseSyntheticEvent, type FC } from 'react';
 import type { FieldErrors, SubmitHandler } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 
@@ -98,8 +99,11 @@ export const RHFBasic: FC = () => {
 	const { control, handleSubmit, setValue, getValues, trigger } = useForm<FormData>({
 		defaultValues,
 		mode: 'onTouched',
-		shouldFocusError: true,
+		shouldFocusError: false,
 	});
+
+	const formRef = useRef<HTMLKolFormElement | null>(null);
+	const [errorList, setErrorList] = useState<ErrorListPropType[]>(() => []);
 
 	const touchAndValidateAll = () => {
 		allFields.forEach((name) => {
@@ -109,13 +113,28 @@ export const RHFBasic: FC = () => {
 
 	const onSubmit: SubmitHandler<FormData> = (data) => {
 		alert(JSON.stringify(data, null, 2));
+		setErrorList([]);
 	};
 
 	const onError = (errors: FieldErrors<FormData>) => {
 		touchAndValidateAll();
-		void trigger(undefined, { shouldFocus: true });
+		void trigger(undefined, {});
 
 		console.warn('Validation errors:', errors);
+
+		const sortedErrorList: ErrorListPropType[] = [];
+		allFields.forEach((name) => {
+			const error = errors[name];
+			if (error) {
+				sortedErrorList.push({
+					selector: `#${name}`,
+					message: error.message ?? '',
+				});
+			}
+		});
+		setErrorList(sortedErrorList);
+
+		void formRef.current?.focusErrorList();
 	};
 
 	return (
@@ -134,22 +153,46 @@ export const RHFBasic: FC = () => {
 						void handleSubmit(onSubmit, onError)(event as unknown as BaseSyntheticEvent);
 					},
 				}}
+				_errorList={errorList}
+				ref={formRef}
 			>
 				<div className="grid gap-4">
-					<KolInputTextController name="firstName" control={control} _label="First Name" rules={{ required: 'First name is required' }} _required />
-					<KolInputTextController name="lastName" control={control} _label="Last Name" rules={{ required: 'Last name is required' }} _required />
-					<KolInputEmailController name="email" control={control} _label="Email" rules={{ required: 'Email is required' }} _required />
-					<KolInputPasswordController name="password" control={control} _label="Password" rules={{ required: 'Password is required' }} _required />
-					<KolInputNumberController name="age" control={control} _label="Age" rules={{ required: 'Age is required', min: 0 }} _required />
-					<KolInputRangeController name="volume" control={control} _label="Volume (0–100)" _min={0} _max={100} />
-					<KolInputDateController name="birthday" control={control} _label="Birthday" rules={{ required: 'Birthday is required' }} />
+					<KolInputTextController
+						name="firstName"
+						id="firstName"
+						control={control}
+						_label="First Name"
+						rules={{ required: 'First name is required' }}
+						_required
+					/>
+					<KolInputTextController name="lastName" id="lastName" control={control} _label="Last Name" rules={{ required: 'Last name is required' }} _required />
+					<KolInputEmailController name="email" id="email" control={control} _label="Email" rules={{ required: 'Email is required' }} _required />
+					<KolInputPasswordController
+						name="password"
+						id="password"
+						control={control}
+						_label="Password"
+						rules={{ required: 'Password is required' }}
+						_required
+					/>
+					<KolInputNumberController
+						name="age"
+						id="age"
+						control={control}
+						_label="Age"
+						rules={{ required: 'Age is required', min: { value: 18, message: 'Minimum age is 18' } }}
+						_required
+					/>
+					<KolInputRangeController name="volume" id="volume" control={control} _label="Volume (0–100)" _min={0} _max={100} />
+					<KolInputDateController name="birthday" id="birthday" control={control} _label="Birthday" rules={{ required: 'Birthday is required' }} />
 					<KolInputColorController name="favoriteColor" control={control} _label="Favorite Color" id="favoriteColor" />
-					<KolInputFileController name="cv" control={control} _label="Upload CV" rules={{ required: 'Please upload your CV' }} _required />
-					<KolTextareaController name="bio" control={control} _label="Bio" rules={{ required: 'Please provide a short bio' }} _required />
+					<KolInputFileController name="cv" id="cv" control={control} _label="Upload CV" rules={{ required: 'Please upload your CV' }} _required />
+					<KolTextareaController name="bio" id="bio" control={control} _label="Bio" rules={{ required: 'Please provide a short bio' }} _required />
 					<KolComboboxController
 						control={control}
 						rules={{ required: 'Please select a country' }}
 						name="country"
+						id="country"
 						_label="Country"
 						_suggestions={COUNTRY_SUGGESTIONS}
 						_required
@@ -158,6 +201,7 @@ export const RHFBasic: FC = () => {
 						control={control}
 						rules={{ required: 'Please select a language' }}
 						name="language"
+						id="language"
 						_label="Preferred Language"
 						_options={languageOptions}
 						_required
@@ -166,6 +210,7 @@ export const RHFBasic: FC = () => {
 						rules={{ required: 'Please select a framework' }}
 						control={control}
 						name="framework"
+						id="framework"
 						_label="Favorite Framework"
 						_options={frameworkOptions}
 						_required
@@ -174,12 +219,14 @@ export const RHFBasic: FC = () => {
 						control={control}
 						rules={{ required: 'Please select your gender' }}
 						name="gender"
+						id="gender"
 						_label="Gender"
 						_options={genderOptions}
 						_required
 					/>
 					<KolInputCheckboxController
 						name="termsAccepted"
+						id="termsAccepted"
 						control={control}
 						_label="I accept the terms and conditions"
 						rules={{ required: 'You must accept the terms' }}

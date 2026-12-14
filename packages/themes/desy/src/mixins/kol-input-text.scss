@@ -1,9 +1,6 @@
 @use '../functions/to-rem' as *;
-@use '../mixins/icon' as *;
 
 @mixin kol-input-text {
-	@include icon;
-
 	.kol-input {
 		background-color: transparent;
 		height: to-rem(36);
@@ -62,11 +59,6 @@
 		&__adornment--end &__smart-button + &__icon {
 			padding-left: to-rem(7);
 			border-left: 1px solid var(--border-color);
-		}
-
-		&__container {
-			position: relative;
-			z-index: 1;
 		}
 	}
 }

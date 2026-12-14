@@ -1,11 +1,46 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
-import { KolButtonWcTag } from '../../core/component-names';
+
 import { translate } from '../../i18n';
+import { ButtonFC } from '../../internal/functional-components/button/component';
+import { createButtonItem } from '../../internal/functional-components/button/item';
+import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
+import { FormFieldFC } from '../../internal/functional-components/form-field/component';
+import { CustomSuggestionsOptionFC, CustomSuggestionsOptionsGroupFC } from '../../internal/functional-components/form-field/custom-suggestions';
+import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
+import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
+import { BaseListboxWebComponent } from '../../internal/functional-components/listbox/base-web-component';
+import { ListboxGroupFC } from '../../internal/functional-components/listbox/group';
+import type { SingleSelectApi } from '../../internal/functional-components/single-select/api';
+import { singleSelectPropsConfig } from '../../internal/functional-components/single-select/api';
+import {
+	BEM_CLASS_SINGLE_SELECT__DELETE,
+	SingleSelectNoResultsFC,
+	SingleSelectNoResultsStatusFC,
+	SingleSelectToggleFC,
+} from '../../internal/functional-components/single-select/component';
+import {
+	accessKeyProp,
+	hasClearButtonProp,
+	horizontalIconsProp,
+	placeholderProp,
+	requiredProp,
+	rowsProp,
+	shortKeyProp,
+	singleSelectOptionsProp,
+	variantProp,
+} from '../../internal/props';
 import type {
+	AccessKeyPropType,
 	AriaDetailsPropType,
+	DisabledPropType,
 	FocusableElement,
 	FormFieldLabelInfoPopoverProps,
+	HasClearButtonPropType,
+	HideLabelPropType,
+	HideMsgPropType,
+	HintPropType,
 	IconsHorizontalPropType,
 	InputTypeOnDefault,
 	KolFocusOptions,
@@ -14,42 +49,24 @@ import type {
 	NamePropType,
 	Option,
 	OptionsPropType,
+	PlaceholderPropType,
+	RequiredPropType,
 	RowsPropType,
 	ShortKeyPropType,
-	SingleSelectProps,
 	StencilUnknown,
 	Stringified,
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
+	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
 import type { EventDetail } from '../../schema/interfaces/EventDetail';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
+import { containsDeepActiveElement } from '../../utils/element-focus';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { createEventWithTarget, KolEvent } from '../../utils/events';
-
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { CustomSuggestionsOptionFC, CustomSuggestionsOptionsGroupFC } from '../../internal/functional-components/form-field/custom-suggestions';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { IconFC } from '../../internal/functional-components/icon/component';
-import { BaseListboxWebComponent } from '../../internal/functional-components/listbox/base-web-component';
-import type { SingleSelectApi } from '../../internal/functional-components/single-select/api';
-import { singleSelectPropsConfig } from '../../internal/functional-components/single-select/api';
-import {
-	accessKeyProp,
-	hasClearButtonProp,
-	horizontalIconsProp,
-	placeholderProp,
-	requiredProp,
-	shortKeyProp,
-	singleSelectOptionsProp,
-	variantProp,
-} from '../../internal/props';
 
 /**
  * The **SingleSelect** component creates a dropdown list from which exactly one predefined option can be selected.
@@ -63,30 +80,44 @@ import {
 	},
 	shadow: true,
 })
-export class KolSingleSelect
-	extends BaseListboxWebComponent<SingleSelectApi>
-	implements FocusableElement, SingleSelectProps, WebComponentInterface<SingleSelectApi>
-{
-	@Element() protected readonly host?: HTMLKolSingleSelectElement;
+export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> implements FocusableElement, WebComponentInterface<SingleSelectApi> {
+	@Element()
+	protected readonly host?: HTMLKolSingleSelectElement;
+
+	@State()
+	public id = createUniqueId('single-select');
+
+	/** Whether the info popover of the label is open. */
+	@State()
+	public infoPopoverOpen = false;
+
+	/** Whether the focus is inside the field. */
+	@State()
+	public inputHasFocus = false;
+
+	@State()
+	public isOpen = false;
+
+	@State()
+	public blockSuggestionMouseOver = false;
+
+	/** The options matching the text of the input. */
+	@State()
+	public filteredOptions: Option<StencilUnknown>[] = [];
+
+	/** The text of the input: the label of the selected option or the text typed to filter the options. */
+	@State()
+	public inputValue = '';
+
+	private readonly clearButton = createButtonItem(() => this.host);
+
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
 	private readonly translateDeleteSelection = translate('kol-delete-selection');
+
 	private readonly translateNoResultsMessage = translate('kol-no-results-message');
 
-	@State() public id = createUniqueId('single-select');
-
-	/** Whether the focus is inside the field. */
-	@State() public inputHasFocus = false;
-
-	@State() public isOpen = false;
-
-	@State() public blockSuggestionMouseOver = false;
-
-	/** The options matching the text of the input. */
-	@State() public filteredOptions: Option<StencilUnknown>[] = [];
-
-	/** The text of the input: the label of the selected option or the text typed to filter the options. */
-	@State() public inputValue = '';
+	protected readonly propsConfig: PropsConfigShape = singleSelectPropsConfig;
 
 	public constructor() {
 		super();
@@ -94,12 +125,277 @@ export class KolSingleSelect
 	}
 
 	/**
+	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
+	 */
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
+
+	@Watch('_accessKey')
+	public watchAccessKey(value?: AccessKeyPropType): void {
+		this.applyProp(accessKeyProp, value);
+		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * References an external element by ID that provides accessible details for this input.
+	 *
+	 * Behavior and screen reader support: see `AriaDetailsPropType` and KNOWN_ISSUES.md.
+	 */
+	@Prop()
+	public _ariaDetails?: AriaDetailsPropType = undefined;
+
+	@Watch('_ariaDetails')
+	public watchAriaDetails(value?: AriaDetailsPropType): void {
+		this.applyAriaDetails(value);
+	}
+
+	/**
+	 * Makes the element not focusable and ignore all events.
+	 */
+	@Prop()
+	public _disabled?: DisabledPropType = false;
+
+	@Watch('_disabled')
+	public watchDisabled(value?: DisabledPropType): void {
+		this.applyDisabled(value);
+	}
+
+	/**
+	 * Shows the clear button if enabled.
+	 */
+	@Prop()
+	public _hasClearButton?: HasClearButtonPropType = true;
+
+	@Watch('_hasClearButton')
+	public watchHasClearButton(value?: HasClearButtonPropType): void {
+		this.applyProp(hasClearButtonProp, value);
+	}
+
+	/**
+	 * Hides the caption by default and displays the caption text with a tooltip when the
+	 * interactive element is focused or the mouse is over it.
+	 */
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
+
+	@Watch('_hideLabel')
+	public watchHideLabel(value?: HideLabelPropType): void {
+		this.applyHideLabel(value);
+	}
+
+	/**
+	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
+	 */
+	@Prop()
+	public _hideMsg?: HideMsgPropType = false;
+
+	@Watch('_hideMsg')
+	public watchHideMsg(value?: HideMsgPropType): void {
+		this.applyHideMsg(value);
+	}
+
+	/**
+	 * Defines the hint text.
+	 */
+	@Prop()
+	public _hint?: HintPropType = '';
+
+	@Watch('_hint')
+	public watchHint(value?: HintPropType): void {
+		this.applyHint(value);
+	}
+
+	/**
+	 * Defines the icon classnames (e.g. `icons="fa-solid fa-user"`).
+	 */
+	@Prop()
+	public _icons?: IconsHorizontalPropType = undefined;
+
+	@Watch('_icons')
+	public watchIcons(value?: IconsHorizontalPropType): void {
+		this.applyProp(horizontalIconsProp, value);
+	}
+
+	/**
+	 * Defines the informational popover after the label.
+	 */
+	@Prop()
+	public _infoPopover?: FormFieldLabelInfoPopoverProps = undefined;
+
+	@Watch('_infoPopover')
+	public watchInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
+		this.applyInfoPopover(value);
+	}
+
+	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
+	 */
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelWithExpertSlotPropType): void {
+		this.applyLabel(value);
+	}
+
+	/**
+	 * Defines the properties for a message rendered as Alert component.
+	 */
+	@Prop()
+	public _msg?: Stringified<MsgPropType> = undefined;
+
+	@Watch('_msg')
+	public watchMsg(value?: Stringified<MsgPropType>): void {
+		this.applyMsg(value);
+	}
+
+	/**
+	 * Defines the technical name of an input field.
+	 */
+	@Prop()
+	public _name?: NamePropType = undefined;
+
+	@Watch('_name')
+	public watchName(value?: NamePropType): void {
+		this.applyName(value);
+	}
+
+	/**
+	 * Defines the callback functions for input events.
+	 */
+	@Prop()
+	public _on?: InputTypeOnDefault = undefined;
+
+	@Watch('_on')
+	public watchOn(value?: InputTypeOnDefault): void {
+		this.applyOn(value);
+	}
+
+	/**
+	 * Options the user can choose from.
+	 */
+	@Prop()
+	public _options!: OptionsPropType;
+
+	/** Shows all options again; an open listbox keeps the filter of the input, a closed one shows the label of the value. */
+	@Watch('_options')
+	public watchOptions(value?: OptionsPropType): void {
+		this.applyOptions(value);
+		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+		if (this.isOpen) {
+			this.setFilteredOptionsByQuery(this.inputValue);
+		} else {
+			this.updateInputValue(this._value);
+		}
+	}
+
+	/**
+	 * Defines the placeholder for input field. To be shown when there's no value.
+	 */
+	@Prop()
+	public _placeholder?: PlaceholderPropType = undefined;
+
+	@Watch('_placeholder')
+	public watchPlaceholder(value?: PlaceholderPropType): void {
+		this.applyProp(placeholderProp, value);
+	}
+
+	/**
+	 * Makes the input element required.
+	 */
+	@Prop()
+	public _required?: RequiredPropType = false;
+
+	@Watch('_required')
+	public watchRequired(value?: RequiredPropType): void {
+		this.applyProp(requiredProp, value);
+	}
+
+	/**
+	 * Maximum number of visible rows of the element.
+	 */
+	@Prop()
+	public _rows?: RowsPropType = undefined;
+
+	@Watch('_rows')
+	public watchRows(value?: RowsPropType): void {
+		this.applyProp(rowsProp, value);
+	}
+
+	/**
+	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
+	 */
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
+
+	@Watch('_shortKey')
+	public watchShortKey(value?: ShortKeyPropType): void {
+		this.applyProp(shortKeyProp, value);
+		validateAccessAndShortKey(this._accessKey, value);
+	}
+
+	/**
+	 * Selector for synchronizing the value with another input element.
+	 * @internal
+	 */
+	@Prop()
+	public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
+
+	@Watch('_syncValueBySelector')
+	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
+		this.applySyncValueBySelector(value);
+	}
+
+	/**
+	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
+	 */
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'top';
+
+	@Watch('_tooltipAlign')
+	public watchTooltipAlign(value?: TooltipAlignPropType): void {
+		this.applyTooltipAlign(value);
+	}
+
+	/**
+	 * Shows if the input was touched by a user.
+	 */
+	@Prop({ mutable: true, reflect: true })
+	public _touched?: TouchedPropType = false;
+
+	@Watch('_touched')
+	public watchTouched(value?: TouchedPropType): void {
+		this.applyTouched(value);
+	}
+
+	/**
+	 * Defines the value of the element.
+	 */
+	@Prop({ mutable: true })
+	public _value: StencilUnknown = null;
+
+	@Watch('_value')
+	public watchValue(value: StencilUnknown): void {
+		this.updateInputValue(value);
+	}
+
+	/**
+	 * Defines which variant should be used for presentation.
+	 */
+	@Prop()
+	public _variant?: VariantClassNamePropType = undefined;
+
+	@Watch('_variant')
+	public watchVariant(value?: VariantClassNamePropType): void {
+		this.applyProp(variantProp, value);
+	}
+
+	/**
 	 * Returns the current value.
 	 */
 	@Method()
-	// eslint-disable-next-line @typescript-eslint/require-await
-	public async getValue(): Promise<StencilUnknown> {
-		return this._value;
+	public getValue(): Promise<StencilUnknown> {
+		return Promise.resolve(this._value);
 	}
 
 	/**
@@ -107,48 +403,83 @@ export class KolSingleSelect
 	 */
 	@Method()
 	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
-
-	// --- Lifecycle ---
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(singleSelectPropsConfig);
-
 		this.optionRefs = [];
 		this._touched = this._touched === true;
-		this.watchAriaDetails(this._ariaDetails);
-		this.watchName(this._name);
-		this.watchSyncValueBySelector(this._syncValueBySelector);
-		this.watchTouched(this._touched);
 		this.watchAccessKey(this._accessKey);
-		this.watchMsg(this._msg);
+		this.watchAriaDetails(this._ariaDetails);
 		this.watchDisabled(this._disabled);
-		this.watchHideMsg(this._hideMsg);
 		this.watchHideLabel(this._hideLabel);
+		this.watchHideMsg(this._hideMsg);
 		this.watchHint(this._hint);
+		this.watchIcons(this._icons);
 		this.watchInfoPopover(this._infoPopover);
 		this.watchLabel(this._label);
-		this.watchShortKey(this._shortKey);
+		this.watchMsg(this._msg);
+		this.watchName(this._name);
 		this.watchOn(this._on);
+		this.watchShortKey(this._shortKey);
+		this.watchSyncValueBySelector(this._syncValueBySelector);
 		this.watchTooltipAlign(this._tooltipAlign);
+		this.watchTouched(this._touched);
 		this.watchVariant(this._variant);
-		this.watchIcons(this._icons);
 		this.applyOptions(this._options);
-		this.watchRequired(this._required);
-		this.watchPlaceholder(this._placeholder);
 		this.watchHasClearButton(this._hasClearButton);
+		this.watchPlaceholder(this._placeholder);
+		this.watchRequired(this._required);
+		this.watchRows(this._rows);
 
 		this.filteredOptions = this.getRenderProp('options');
-		this.updateInputValue(this._value);
+		this.watchValue(this._value);
+	}
+
+	public componentDidRender(): void {
+		this.syncFormField();
+		this.clearButton.syncListeners();
 	}
 
 	public disconnectedCallback(): void {
+		this.clearButton.destroy();
 		this.destroyFormField();
 	}
 
-	// --- Listbox ---
+	@Listen('keydown')
+	public handleHostKeyDown(event: KeyboardEvent): void {
+		this.handleListboxKeyDown(event);
+	}
+
+	@Listen('mousemove')
+	public handleMouseEvent(): void {
+		this.handleListboxMouseMove();
+	}
+
+	/** Waits for the focus to settle, so a move between the elements of the field is no focus of the field. */
+	@Listen('focusin')
+	public handleFocusIn(event: FocusEvent): void {
+		setTimeout(() => {
+			if (containsDeepActiveElement(this.host) && !this.inputHasFocus) {
+				this.handleFocus(event);
+			}
+		});
+	}
+
+	/** Waits for the focus to settle, so a move between the elements of the field is no blur of the field. */
+	@Listen('focusout')
+	public handleFocusOut(event: FocusEvent): void {
+		this.selectOptionByInputValue();
+		setTimeout(() => {
+			if (this.inputHasFocus && !containsDeepActiveElement(this.host)) {
+				this.handleBlur(event);
+				this.isOpen = false;
+			}
+		});
+	}
 
 	protected getOptionCount(): number {
 		return Array.isArray(this.filteredOptions) ? this.filteredOptions.length : 0;
@@ -264,8 +595,8 @@ export class KolSingleSelect
 	}
 
 	/**
-	 * Sends the payload `{ value: null }` (#10841) as value of the `input` and `change` events and as
-	 * form value, then opens the listbox.
+	 * Sends `null` (#10841) as value of the `input` and `change` events and as form value, like
+	 * `selectOption` sends the option value, then opens the listbox.
 	 */
 	private clearSelection(): void {
 		if (this.getRenderProp('disabled') === true) {
@@ -279,8 +610,8 @@ export class KolSingleSelect
 		this.filteredOptions = [...this.getRenderProp('options')];
 
 		const detail = { name: this.getRenderProp('name'), value: emptyValue };
-		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), { value: emptyValue });
-		this.handleChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), { value: emptyValue });
+		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), emptyValue);
+		this.handleChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), emptyValue);
 
 		this.ctaRef.el?.focus();
 		this.isOpen = true;
@@ -301,8 +632,6 @@ export class KolSingleSelect
 			this.filteredOptions = [...(options ?? [])];
 		}
 	}
-
-	// --- Event handling ---
 
 	/** Typing filters the options and opens the listbox; it sends no event and changes no value. */
 	private readonly handleSingleSelectInput = (event: Event): void => {
@@ -346,40 +675,6 @@ export class KolSingleSelect
 		this.clearButtonFocused = false;
 	};
 
-	@Listen('keydown')
-	public handleHostKeyDown(event: KeyboardEvent): void {
-		this.handleListboxKeyDown(event);
-	}
-
-	@Listen('mousemove')
-	public handleMouseEvent(): void {
-		this.handleListboxMouseMove();
-	}
-
-	/** Waits for the focus to settle, so a move between the elements of the field is no focus of the field. */
-	@Listen('focusin')
-	public handleFocusIn(event: FocusEvent): void {
-		setTimeout(() => {
-			if (this.host?.contains(document.activeElement) && !this.inputHasFocus) {
-				this.handleFocus(event);
-			}
-		});
-	}
-
-	/** Waits for the focus to settle, so a move between the elements of the field is no blur of the field. */
-	@Listen('focusout')
-	public handleFocusOut(event: FocusEvent): void {
-		this.selectOptionByInputValue();
-		setTimeout(() => {
-			if (this.inputHasFocus && !this.host?.contains(document.activeElement)) {
-				this.handleBlur(event);
-				this.isOpen = false;
-			}
-		});
-	}
-
-	// --- Render ---
-
 	private getInputProps(): InputFCProps {
 		const { ariaDescribedBy, hasError } = this.getAria();
 		const id = this.id;
@@ -403,7 +698,7 @@ export class KolSingleSelect
 			touched: this.getRenderProp('touched'),
 			msg: this.getRenderProp('msg'),
 			...(shortKey ? { 'aria-keyshortcuts': shortKey } : {}),
-			'aria-activedescendant': this.isOpen && this.focusedIndex >= 0 ? `option-${this.focusedIndex}` : undefined,
+			'aria-activedescendant': this.getActiveDescendant(),
 			'aria-autocomplete': 'both',
 			'aria-controls': createRelatedUniqueId(id, 'listbox'),
 			'aria-describedby': ariaDescribedBy.length > 0 ? ariaDescribedBy.join(' ') : undefined,
@@ -428,18 +723,18 @@ export class KolSingleSelect
 		} as InputFCProps;
 	}
 
+	private hasNoResults(): boolean {
+		return !Array.isArray(this.filteredOptions) || this.filteredOptions.length === 0;
+	}
+
 	private renderOptions(): JSX.Element | JSX.Element[] {
-		if (!Array.isArray(this.filteredOptions) || this.filteredOptions.length === 0) {
-			// role=alert lets the screen reader announce the message.
-			return (
-				<li class="kol-single-select__no-results-message" role="alert">
-					{this.translateNoResultsMessage}{' '}
-				</li>
-			);
+		if (this.hasNoResults()) {
+			return [];
 		}
 
 		return this.filteredOptions.map((option, index) => (
 			<CustomSuggestionsOptionFC
+				id={this.getOptionId(index)}
 				index={index}
 				option={option.label}
 				searchTerm={this.inputValue}
@@ -471,9 +766,14 @@ export class KolSingleSelect
 		));
 	}
 
+	private applyOptions(value?: OptionsPropType): void {
+		this.applyProp(singleSelectOptionsProp, value);
+	}
+
 	public render(): JSX.Element {
 		const isDisabled = this.getRenderProp('disabled') === true;
-		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons'), disabled: isDisabled });
+		const showNoResults = this.isOpen && !isDisabled && this.hasNoResults();
+		const { startAdornment, endAdornment } = getInputAdornments({ icons: this.getRenderProp('icons') });
 
 		return (
 			<Host>
@@ -493,297 +793,44 @@ export class KolSingleSelect
 						startAdornment={startAdornment}
 						endAdornment={endAdornment}
 					>
-						<div class="kol-single-select__group">
+						<ListboxGroupFC block="kol-single-select">
 							<InputFC {...this.getInputProps()} />
 							{this.inputValue && this.getRenderProp('hasClearButton') && (
-								<KolButtonWcTag
-									_icons="kolicon-cross"
-									_label={this.translateDeleteSelection}
-									_hideLabel
-									_variant="ghost"
-									_disabled={isDisabled}
-									data-testid="single-select-delete"
-									class="kol-single-select__delete"
-									hidden={isDisabled}
-									_on={{
-										onClick: this.handleClearButtonClick,
-										onFocus: this.handleClearButtonFocus,
-										onBlur: this.handleClearButtonBlur,
-									}}
+								<ButtonFC
+									{...this.clearButton.getFcProps(
+										{
+											_icons: 'kolicon-cross',
+											_label: this.translateDeleteSelection,
+											_hideLabel: true,
+											_variant: 'ghost',
+											_disabled: isDisabled,
+											_on: {
+												onClick: this.handleClearButtonClick,
+												onFocus: this.handleClearButtonFocus,
+												onBlur: this.handleClearButtonBlur,
+											},
+										},
+										{ class: BEM_CLASS_SINGLE_SELECT__DELETE, hidden: isDisabled },
+									)}
 								/>
 							)}
-							<IconFC
-								icons="kolicon-chevron-down"
-								label=""
-								class={clsx('kol-custom-suggestions-toggle', {
-									'kol-custom-suggestions-toggle--disabled': isDisabled,
-								})}
-								onClick={this.toggleListbox}
-							/>
-						</div>
+							<SingleSelectToggleFC disabled={isDisabled} handleClick={this.toggleListbox} />
+						</ListboxGroupFC>
 						<CustomSuggestionsOptionsGroupFC
 							blockSuggestionMouseOver={this.blockSuggestionMouseOver}
 							onKeyDown={this.handleDropdownKeyDown}
-							style={{ '--visible-options': `${this._rows ?? 5}` }}
+							style={{ '--visible-options': `${this.getRenderProp('rows') ?? 5}` }}
 							hidden={!this.isOpen || isDisabled}
 							id={createRelatedUniqueId(this.id, 'listbox')}
+							aria-labelledby={createRelatedUniqueId(this.id, 'label')}
 						>
 							{this.renderOptions()}
 						</CustomSuggestionsOptionsGroupFC>
+						{showNoResults && <SingleSelectNoResultsFC message={this.translateNoResultsMessage} />}
+						<SingleSelectNoResultsStatusFC message={showNoResults ? this.translateNoResultsMessage : ''} />
 					</InputContainerFC>
 				</FormFieldFC>
 			</Host>
 		);
-	}
-
-	// --- Props ---
-
-	/**
-	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
-	 */
-	@Prop() public _accessKey?: string;
-
-	/**
-	 * References an external element by ID that provides accessible details for this input.
-	 * Uses ElementInternals.ariaDetailsElements to cross the Shadow DOM boundary.
-	 * Supported by desktop screen readers (NVDA, JAWS with Chrome/Firefox).
-	 * Not yet supported by mobile screen readers (TalkBack, VoiceOver iOS).
-	 */
-	@Prop() public _ariaDetails?: AriaDetailsPropType;
-
-	/**
-	 * Defines the placeholder for input field. To be shown when there's no value.
-	 */
-	@Prop() public _placeholder?: string;
-
-	/**
-	 * Makes the element not focusable and ignore all events.
-	 */
-	@Prop() public _disabled?: boolean = false;
-
-	/**
-	 * Hides the error message but leaves it in the DOM for the input's aria-describedby.
-	 * @TODO: Change type back to `HideMsgPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _hideMsg?: boolean = false;
-
-	/**
-	 * Hides the caption by default and displays the caption text with a tooltip when the
-	 * interactive element is focused or the mouse is over it.
-	 * @TODO: Change type back to `HideLabelPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _hideLabel?: boolean = false;
-
-	/**
-	 * Defines the hint text.
-	 */
-	@Prop() public _hint?: string = '';
-
-	/**
-	 * Defines the icon classnames (e.g. `icons="fa-solid fa-user"`).
-	 */
-	@Prop() public _icons?: IconsHorizontalPropType;
-
-	/**
-	 * Defines the informational popover after the label.
-	 */
-	@Prop() public _infoPopover?: FormFieldLabelInfoPopoverProps;
-
-	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `false` to enable the expert slot.
-	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
-
-	/**
-	 * Defines the properties for a message rendered as Alert component.
-	 */
-	@Prop() public _msg?: Stringified<MsgPropType>;
-
-	/**
-	 * Defines the technical name of an input field.
-	 */
-	@Prop() public _name?: NamePropType;
-
-	/**
-	 * Gibt die EventCallback-Funktionen für das Input-Event an.
-	 */
-	@Prop() public _on?: InputTypeOnDefault;
-
-	/**
-	 * Options the user can choose from.
-	 */
-	@Prop() public _options!: OptionsPropType;
-
-	/**
-	 * Makes the input element required.
-	 * @TODO: Change type back to `RequiredPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop() public _required?: boolean = false;
-
-	/**
-	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
-	 */
-	@Prop() public _shortKey?: ShortKeyPropType;
-
-	/**
-	 * Selector for synchronizing the value with another input element.
-	 * @internal
-	 */
-	@Prop() public _syncValueBySelector?: SyncValueBySelectorPropType;
-
-	/**
-	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
-	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'top';
-
-	/**
-	 * Shows if the input was touched by a user.
-	 * @TODO: Change type back to `TouchedPropType` after Stencil#4663 has been resolved.
-	 */
-	@Prop({ mutable: true, reflect: true }) public _touched?: boolean = false;
-
-	/**
-	 * Defines the value of the element.
-	 */
-	@Prop({ mutable: true }) public _value: StencilUnknown = null;
-
-	/**
-	 * Shows the clear button if enabled.
-	 */
-	@Prop() public _hasClearButton?: boolean = true;
-
-	/**
-	 * Maximum number of visible rows of the element.
-	 */
-	@Prop() public _rows?: RowsPropType;
-
-	/**
-	 * Defines which variant should be used for presentation.
-	 */
-	@Prop() public _variant?: VariantClassNamePropType;
-
-	// --- Watchers ---
-
-	@Watch('_accessKey')
-	public watchAccessKey(value?: string): void {
-		accessKeyProp.apply(value, (v) => this.setRenderProp('accessKey', v));
-		validateAccessAndShortKey(value, this._shortKey);
-	}
-
-	@Watch('_ariaDetails')
-	public watchAriaDetails(value?: AriaDetailsPropType): void {
-		this.applyAriaDetails(value);
-	}
-
-	@Watch('_disabled')
-	public watchDisabled(value?: boolean): void {
-		this.applyDisabled(value);
-	}
-
-	@Watch('_hasClearButton')
-	public watchHasClearButton(value?: boolean): void {
-		hasClearButtonProp.apply(value, (v) => this.setRenderProp('hasClearButton', v));
-	}
-
-	@Watch('_hideMsg')
-	public watchHideMsg(value?: boolean): void {
-		this.applyHideMsg(value);
-	}
-
-	@Watch('_hideLabel')
-	public watchHideLabel(value?: boolean): void {
-		this.applyHideLabel(value);
-	}
-
-	@Watch('_hint')
-	public watchHint(value?: string): void {
-		this.applyHint(value);
-	}
-
-	@Watch('_icons')
-	public watchIcons(value?: IconsHorizontalPropType): void {
-		horizontalIconsProp.apply(value, (v) => this.setRenderProp('icons', v));
-	}
-
-	@Watch('_infoPopover')
-	public watchInfoPopover(value?: FormFieldLabelInfoPopoverProps): void {
-		this.applyInfoPopover(value);
-	}
-
-	@Watch('_label')
-	public watchLabel(value?: LabelWithExpertSlotPropType): void {
-		this.applyLabel(value);
-	}
-
-	@Watch('_msg')
-	public watchMsg(value?: Stringified<MsgPropType>): void {
-		this.applyMsg(value);
-	}
-
-	@Watch('_name')
-	public watchName(value?: NamePropType): void {
-		this.applyName(value);
-	}
-
-	@Watch('_on')
-	public watchOn(value?: InputTypeOnDefault): void {
-		this.applyOn(value);
-	}
-
-	private applyOptions(value?: OptionsPropType): void {
-		singleSelectOptionsProp.apply(value, (v) => this.setRenderProp('options', v));
-	}
-
-	/** Shows all options again; an open listbox keeps the filter of the input, a closed one shows the label of the value. */
-	@Watch('_options')
-	public watchOptions(value?: OptionsPropType): void {
-		this.applyOptions(value);
-		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
-		if (this.isOpen) {
-			this.setFilteredOptionsByQuery(this.inputValue);
-		} else {
-			this.updateInputValue(this._value);
-		}
-	}
-
-	@Watch('_placeholder')
-	public watchPlaceholder(value?: string): void {
-		placeholderProp.apply(value, (v) => this.setRenderProp('placeholder', v));
-	}
-
-	@Watch('_required')
-	public watchRequired(value?: boolean): void {
-		requiredProp.apply(value, (v) => this.setRenderProp('required', v));
-	}
-
-	@Watch('_shortKey')
-	public watchShortKey(value?: ShortKeyPropType): void {
-		shortKeyProp.apply(value, (v) => this.setRenderProp('shortKey', v));
-		validateAccessAndShortKey(this._accessKey, value);
-	}
-
-	@Watch('_syncValueBySelector')
-	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
-		this.applySyncValueBySelector(value);
-	}
-
-	@Watch('_tooltipAlign')
-	public watchTooltipAlign(value?: TooltipAlignPropType): void {
-		this.applyTooltipAlign(value);
-	}
-
-	@Watch('_touched')
-	public watchTouched(value?: boolean): void {
-		this.applyTouched(value);
-	}
-
-	@Watch('_value')
-	public watchValue(value: StencilUnknown): void {
-		this.updateInputValue(value);
-	}
-
-	@Watch('_variant')
-	public watchVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
 	}
 }

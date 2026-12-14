@@ -1,10 +1,11 @@
 import { describe, expect, it } from '@jest/globals';
+
 import type { NumberValueType } from './number-value';
 import { clampRangeValue, getNumberValueType, parseInputNumberValue, remapNumberValue } from './number-value';
 
 /**
- * Pins the value handling of the legacy `kol-input-number` and `kol-input-range` (G3a.1 of
- * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`), including the quirks the migration keeps.
+ * Pins the value handling of `kol-input-number` and `kol-input-range`, quirks included (G3a.1 of
+ * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 describe('getNumberValueType', () => {
 	it.each([
@@ -16,7 +17,8 @@ describe('getNumberValueType', () => {
 		[NaN, 'null'],
 		[null, 'null'],
 		[undefined, 'null'],
-		['-5', 'null'],
+		['-5', 'NumberString'],
+		['abc', 'null'],
 	])('classifies %p as %p', (value, type) => {
 		expect(getNumberValueType(value)).toBe(type);
 	});

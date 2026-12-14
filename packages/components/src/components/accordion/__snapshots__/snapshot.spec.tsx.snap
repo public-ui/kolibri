@@ -1,0 +1,209 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`kol-accordion should render with _label="Überschrift" _level=3 1`] = `
+<kol-accordion>
+  <template shadowrootmode="open">
+    <details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+        <h3 class="kol-headline kol-headline--h3 kol-headline--single">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </h3>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label="Überschrift" _open=false _disabled=false 1`] = `
+<kol-accordion>
+  <template shadowrootmode="open">
+    <details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label="Überschrift" _open=false _disabled=true 1`] = `
+<kol-accordion>
+  <template shadowrootmode="open">
+    <details class="kol-accordion kol-accordion--disabled" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" aria-disabled="true" class="kol-accordion__heading" id="accordion-heading-nonce" tabindex="-1">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label="Überschrift" _open=true _disabled=false 1`] = `
+<kol-accordion _open="">
+  <template shadowrootmode="open">
+    <details class="kol-accordion kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-down" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label="Überschrift" _open=true _disabled=true 1`] = `
+<kol-accordion _open="">
+  <template shadowrootmode="open">
+    <details class="kol-accordion kol-accordion--disabled kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" aria-disabled="true" class="kol-accordion__heading" id="accordion-heading-nonce" tabindex="-1">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-down" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label="Überschrift" 1`] = `
+<kol-accordion>
+  <template shadowrootmode="open">
+    <details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+              <span class="kol-span__label">
+                Überschrift
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;
+
+exports[`kol-accordion should render with _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] 1`] = `
+<kol-accordion>
+  <template shadowrootmode="open">
+    <details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+      <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+        <strong class="kol-headline kol-headline--single kol-headline--strong">
+          <span class="kol-span">
+            <span class="kol-span__container">
+              <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+              <span class="kol-span__label">
+                <span lang="en">
+                  partly english
+                </span>
+                <span>
+                  Label
+                </span>
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+            </span>
+          </span>
+        </strong>
+      </summary>
+      <div class="kol-accordion__wrapper">
+        <div class="kol-accordion__wrapper-animation">
+          <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+</kol-accordion>
+`;

@@ -1,11 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { SpinApi } from '../../internal/functional-components/spin/api';
 import { spinPropsConfig } from '../../internal/functional-components/spin/api';
 import { SpinFC } from '../../internal/functional-components/spin/component';
 import { labelProp, showProp, variantSpinProp, type SpinVariantType } from '../../internal/props';
+import type { LabelPropType, ShowPropType } from '../../schema';
 
 @Component({
 	tag: 'kol-spin',
@@ -15,49 +17,45 @@ import { labelProp, showProp, variantSpinProp, type SpinVariantType } from '../.
 	shadow: true,
 })
 export class KolSpin extends BaseWebComponent<SpinApi> implements WebComponentInterface<SpinApi> {
-	/**
-	 * Makes the element show up.
-	 */
-	@Prop()
-	public _show?: boolean;
-
-	@Watch('_show')
-	public watchShow(value?: boolean): void {
-		this.applyShow(value);
-	}
+	protected readonly propsConfig: PropsConfigShape = spinPropsConfig;
 
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
 	@Prop()
-	public _label?: string;
+	public _label?: LabelPropType = undefined;
 
 	@Watch('_label')
-	public watchLabel(value?: string): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v));
+	public watchLabel(value?: LabelPropType): void {
+		this.applyProp(labelProp, value);
+	}
+
+	/**
+	 * Makes the element show up.
+	 */
+	@Prop()
+	public _show?: ShowPropType = undefined;
+
+	@Watch('_show')
+	public watchShow(value?: ShowPropType): void {
+		this.applyProp(showProp, value);
 	}
 
 	/**
 	 * Defines which variant should be used for presentation.
 	 */
 	@Prop()
-	public _variant?: SpinVariantType;
+	public _variant?: SpinVariantType = undefined;
 
 	@Watch('_variant')
 	public watchVariant(value?: SpinVariantType): void {
-		variantSpinProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantSpinProp, value);
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(spinPropsConfig);
-
-		this.applyShow(this._show);
-		labelProp.apply(this._label, (v) => this.setRenderProp('label', v));
-		variantSpinProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
-	}
-
-	private applyShow(value?: boolean): void {
-		showProp.apply(value, (v) => this.setRenderProp('show', v));
+		this.watchLabel(this._label);
+		this.watchShow(this._show);
+		this.watchVariant(this._variant);
 	}
 
 	public render(): JSX.Element {

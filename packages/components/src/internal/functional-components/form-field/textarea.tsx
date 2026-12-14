@@ -1,5 +1,6 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import { getMsgType, isMsgDefinedAndInputTouched, type MsgPropType, type Stringified } from '../../../schema';
 import clsx from '../../../utils/clsx';
 import { getBlockBem } from '../bem-root-node/block-bem';
@@ -10,6 +11,7 @@ export type TextAreaFCProps = DefaultInputProps<JSXBase.TextareaHTMLAttributes<H
 	value?: string;
 	touched?: boolean;
 	msg?: Stringified<MsgPropType>;
+	spellcheck?: boolean;
 } & {
 	[key: `aria-${string}`]: unknown;
 	[key: `data-${string}`]: unknown;

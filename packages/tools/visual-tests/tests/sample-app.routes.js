@@ -1,5 +1,7 @@
 export const ROUTES = new Map();
 
+const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
+
 /**
  * Actually we support the following options:
  *
@@ -21,7 +23,7 @@ export const ROUTES = new Map();
  *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
  *   - viewportSize:
  *     - width (Default: 800)
- *     - height (Default: 100)
+ *     - height (Default: 400)
  *   - waitForTimeout: number (Default: 15000)
  *
  * There is no per-route option for the reflow pass: blocks that should additionally be captured at
@@ -49,15 +51,16 @@ ROUTES.set('breadcrumb/basic', {
 });
 ROUTES.set('button-link/basic');
 ROUTES.set('button-link/icons');
-ROUTES.set('button/variants');
+ROUTES.set('button/basic');
 ROUTES.set('button/icons');
 ROUTES.set('button/short-key');
 ROUTES.set('card/basic');
 ROUTES.set('card/linked');
 ROUTES.set('card/headlines');
-ROUTES.set('combobox/basic?noColumns', {
-	axe: {
-		skipFailures: true,
+ROUTES.set('combobox/basic?noColumns');
+ROUTES.set('combobox/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
 	},
 });
 ROUTES.set('details/basic');
@@ -125,6 +128,16 @@ ROUTES.set('form/error-list', {
 		},
 	},
 });
+// theme-default captures the handout as one page: it is the reference for the tag name transformer
+// package (packages/test-tag-name-transformer), which renders the same page with transformed tag names
+// and compares. The other themes leave the showcase page out.
+if (themeName === 'default') {
+	ROUTES.set('handout/basic', {
+		snapshot: {
+			forceFullPage: true,
+		},
+	});
+}
 ROUTES.set('heading/basic', {
 	snapshot: {
 		viewportSize: {
@@ -150,9 +163,6 @@ ROUTES.set('image/basic', {
 	},
 });
 ROUTES.set('input-checkbox/basic?noColumns', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -161,9 +171,6 @@ ROUTES.set('input-checkbox/basic?noColumns', {
 	},
 });
 ROUTES.set('input-checkbox/button?noColumns', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -172,9 +179,6 @@ ROUTES.set('input-checkbox/button?noColumns', {
 	},
 });
 ROUTES.set('input-checkbox/switch?noColumns', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -263,9 +267,6 @@ ROUTES.set('input-password/show-password?noColumns', {
 	},
 });
 ROUTES.set('input-radio/basic?noColumns', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -346,22 +347,8 @@ ROUTES.set('input-text/access-short-key?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-text/hide-label?noColumns', {
-	snapshot: {
-		viewportSize: {
-			width: 800,
-			height: 0,
-		},
-	},
-});
-ROUTES.set('input-text/hide-msg?noColumns', {
-	snapshot: {
-		viewportSize: {
-			width: 800,
-			height: 0,
-		},
-	},
-});
+ROUTES.set('input-text/hide-label?noColumns');
+ROUTES.set('input-text/hide-msg?noColumns');
 ROUTES.set('input-text/text-formatter?noColumns', {
 	snapshot: {
 		skip: true,
@@ -394,9 +381,6 @@ ROUTES.set('input-text/background?noColumns', {
 	},
 });
 ROUTES.set('input-text/variant?noColumns', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		viewportSize: {
 			width: 1000,
@@ -484,6 +468,11 @@ ROUTES.set('single-select/basic?noColumns', {
 			width: 500,
 			height: 0,
 		},
+	},
+});
+ROUTES.set('single-select/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
 	},
 });
 ROUTES.set('split-button/basic', {
@@ -637,7 +626,7 @@ ROUTES.set('table/variant', {
 	snapshot: {
 		viewportSize: {
 			width: 1000,
-			height: 0,
+			height: 500,
 		},
 	},
 });
@@ -669,11 +658,7 @@ ROUTES.set('table/stateless-async', {
 	},
 });
 ROUTES.set('tabs/basic');
-ROUTES.set('tabs/create-button', {
-	axe: {
-		skipFailures: true,
-	},
-});
+ROUTES.set('tabs/create-button');
 ROUTES.set('tabs/icons-only', {
 	snapshot: {
 		viewportSize: {
@@ -756,9 +741,6 @@ ROUTES.set('version/context', {
 	},
 });
 ROUTES.set('scenarios/accordion-components', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 		viewportSize: {
@@ -768,45 +750,24 @@ ROUTES.set('scenarios/accordion-components', {
 	},
 });
 ROUTES.set('scenarios/static-form', {
-	axe: {
-		skipFailures: true,
-	},
-	snapshot: {
-		forceFullPage: true,
-		skip: true,
-	},
-});
-ROUTES.set('scenarios/sample-form-with-validation', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('scenarios/disabled-interactive-scenario', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('scenarios/same-height-of-all-interactive-elements', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 	},
 });
 
 ROUTES.set('scenarios/same-height-of-all-form-elements-with-label', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 	},
@@ -859,9 +820,6 @@ ROUTES.set('scenarios/focus-elements?component=card', {
 	},
 });
 ROUTES.set('scenarios/focus-elements?component=combobox', {
-	axe: {
-		skipFailures: true,
-	},
 	snapshot: {
 		forceFullPage: true,
 		viewportSize: {
@@ -1085,4 +1043,7 @@ ROUTES.set('scenarios/focus-elements?component=tree', {
 			height: 0,
 		},
 	},
+});
+ROUTES.set('scenarios/label-lang', {
+	snapshot: {},
 });

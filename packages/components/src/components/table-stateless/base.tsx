@@ -1,15 +1,27 @@
 import type { JSX } from '@stencil/core';
-import { h } from '@stencil/core';
+import { forceUpdate, h } from '@stencil/core';
 
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
+import type { ButtonItem, ButtonItemFcProps, ButtonItemRootAttributes } from '../../internal/functional-components/button/item';
+import { createButtonItem } from '../../internal/functional-components/button/item';
+import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
+import { createItemPool } from '../../internal/functional-components/item-pool';
+import type { LinkFCProps } from '../../internal/functional-components/link/component';
+import type { LinkItem } from '../../internal/functional-components/link/item';
+import { createLinkItem } from '../../internal/functional-components/link/item';
+import type { EmbeddedLinkProps } from '../../internal/functional-components/link/resolve-props';
 import type { TableStatelessApi } from '../../internal/functional-components/table-stateless/api';
 import { tableStatelessPropsConfig } from '../../internal/functional-components/table-stateless/api';
-import { TableStatelessFC } from '../../internal/functional-components/table-stateless/component';
+import { TABLE_CAPTION_ID, TableStatelessFC } from '../../internal/functional-components/table-stateless/component';
+import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
+import { createTableStatelessSelectionTooltipItem } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
+import { createTableSettings } from '../../internal/functional-components/table-stateless/settings';
 import { getNumberOfCols, getPrimaryHeaders } from '../../internal/functional-components/table-stateless/table-model';
+import type { TableHeaders } from '../../internal/props';
 import {
 	fixedColsProp,
 	hasSettingsMenuProp,
-	labelWithExpertSlotProp,
+	labelLangSegmentsProp,
 	tableCallbacksProp,
 	tableDataFootProp,
 	tableDataProp,
@@ -18,19 +30,21 @@ import {
 	tableSelectionProp,
 	variantProp,
 } from '../../internal/props';
-import type { TableHeaders } from '../../internal/props/table-headers';
 import type {
 	FixedColsPropType,
 	HasSettingsMenuPropType,
+	InternalButtonProps,
 	KoliBriTableCell,
 	KoliBriTableDataType,
 	KoliBriTableHeaderCell,
+	LabelLangSegmentsPropType,
 	SelectionChangeEventPayload,
 	SortEventPayload,
 	TableCallbacksPropType,
 	TableDataFootPropType,
 	TableDataPropType,
 	TableHeaderCellsPropType,
+	TableLoadingPropType,
 	TableSelectionPropType,
 	VariantClassNamePropType,
 } from '../../schema';
@@ -65,9 +79,9 @@ const createRowKeys = (rows: KoliBriTableDataType[], previous: Map<KoliBriTableD
 	new Map(rows.map((row) => [row, previous.get(row) ?? nonce()]));
 
 /**
- * Orchestrator shared by `kol-table-stateless` and the transitional `kol-table-stateless-wc`. Both
- * render the same `TableStatelessFC`; the concrete element only declares the Stencil members and
- * delegates from its watchers, listeners and lifecycle hooks.
+ * Orchestrator shared by `kol-table-stateless` and `kol-table-stateful`. Both render the same
+ * `TableStatelessFC`; the concrete element only declares the Stencil members and delegates from its
+ * watchers, listeners and lifecycle hooks.
  *
  * Besides the render props it owns what has a lifecycle: the scroll container's measurements
  * (scrollbar, sticky columns), the row keys, the deferred custom cell rendering and the events.
@@ -77,15 +91,42 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	private scrollContainerElement?: HTMLDivElement;
 	private tableElement?: HTMLTableElement;
+	/** Whether `syncTableLabel` assigned external label elements — the IDL value alone cannot tell, because a written `aria-labelledby` content attribute reflects back into it. */
+	private hasExternalTableLabelRefs = false;
 	private resizeObserver?: ResizeObserver;
 	private resizeDebounceTimeout?: ReturnType<typeof setTimeout>;
 	private readonly cellRenderTimeouts = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
 
-	// --- Lifecycle ---
+	/** The sort buttons and the action buttons, one item per key the table FC renders. */
+	private readonly buttonItems = createItemPool<ButtonItem>(
+		() => createButtonItem(() => this.host),
+		(item) => item.syncListeners(),
+		(item) => item.destroy(),
+	);
 
-	protected initTableRenderProps(): void {
-		this.initRenderProps(tableStatelessPropsConfig);
-	}
+	/** The settings menu with its state, its buttons and its dialog. */
+	private readonly settings = createTableSettings(
+		() => this.host,
+		() => forceUpdate(this),
+	);
+
+	/** The action links, one item per key the table FC renders. */
+	private readonly linkItems = createItemPool<LinkItem>(
+		() => createLinkItem(() => forceUpdate(this)),
+		(item) => item.syncListeners(),
+		(item) => item.destroy(),
+	);
+
+	/** The tooltips of the selection inputs, one item per key the table FC renders. */
+	private readonly selectionTooltipItems = createItemPool<SelectionTooltipItem>(
+		() => createTableStatelessSelectionTooltipItem(),
+		(item) => item.syncListeners(),
+		(item) => item.destroy(),
+	);
+
+	protected readonly propsConfig: PropsConfigShape = tableStatelessPropsConfig;
+
+	// --- Lifecycle ---
 
 	protected observeScrollContainer(): void {
 		if (this.scrollContainerElement && ResizeObserver) {
@@ -98,66 +139,88 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 	protected teardownTable(): void {
 		this.resizeObserver?.disconnect();
 		clearTimeout(this.resizeDebounceTimeout);
+		this.cellRenderTimeouts.forEach((timeout) => clearTimeout(timeout));
+		this.cellRenderTimeouts.clear();
+		this.buttonItems.destroy();
+		this.linkItems.destroy();
+		this.selectionTooltipItems.destroy();
+		this.settings.destroy();
+	}
+
+	/** Call from `componentDidRender`: syncs the embedded buttons and links of the last render pass. */
+	protected syncTableItems(): void {
+		this.buttonItems.endRender();
+		this.linkItems.endRender();
+		this.selectionTooltipItems.endRender();
+		this.settings.sync();
 	}
 
 	// --- Prop application ---
 
 	protected applyData(value?: TableDataPropType): void {
-		tableDataProp.apply(value, (rows) => {
+		this.applyProp(tableDataProp, value, (rows) => {
 			this.setRenderProp('data', rows);
 			this.setState('rowKeys', createRowKeys(rows, this.getState('rowKeys')));
 		});
 	}
 
 	protected applyDataFoot(value?: TableDataFootPropType): void {
-		tableDataFootProp.apply(value, (v) => this.setRenderProp('dataFoot', v));
+		this.applyProp(tableDataFootProp, value);
 	}
 
 	protected applyFixedCols(value?: FixedColsPropType): void {
-		fixedColsProp.apply(value, (v) => this.setRenderProp('fixedCols', v));
+		this.applyProp(fixedColsProp, value);
 		this.updateStickyColsDisabled();
 	}
 
 	protected applyHasSettingsMenu(value?: HasSettingsMenuPropType): void {
-		hasSettingsMenuProp.apply(value, (v) => this.setRenderProp('hasSettingsMenu', v));
+		this.applyProp(hasSettingsMenuProp, value);
 	}
 
 	protected applyHeaders(value?: TableHeaderCellsPropType): void {
-		tableHeadersProp.apply(value, (headers) => this.setRenderProp('headers', withHeaderCellSettings(headers)));
+		this.applyProp(tableHeadersProp, value, (headers) => this.setRenderProp('headers', withHeaderCellSettings(headers)));
 	}
 
-	protected applyLabel(value?: string): void {
-		labelWithExpertSlotProp.apply(value, (v) => this.setRenderProp('label', v));
+	protected applyLabel(value?: LabelLangSegmentsPropType): void {
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
-	protected applyLoading(value?: boolean): void {
-		tableLoadingProp.apply(value, (v) => this.setRenderProp('loading', v));
+	protected applyLoading(value?: TableLoadingPropType): void {
+		this.applyProp(tableLoadingProp, value);
 	}
 
 	protected applyOn(value?: TableCallbacksPropType): void {
-		tableCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
+		this.applyProp(tableCallbacksProp, value);
 	}
 
 	protected applySelection(value?: TableSelectionPropType): void {
-		tableSelectionProp.apply(value, (v) => this.setRenderProp('selection', v));
+		this.applyProp(tableSelectionProp, value);
 		this.updateStickyColsDisabled();
 	}
 
 	protected applyVariant(value?: VariantClassNamePropType): void {
-		variantProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantProp, value);
 	}
 
 	/**
 	 * Labels the `<table>` by elements outside the shadow root. Plain `aria-labelledby` IDREFs cannot
-	 * cross that boundary; element references can.
+	 * cross that boundary; element references can. Explicitly set references override the content
+	 * attribute, so releasing them (`null`) must restore the attribute for the internal caption
+	 * fallback: Chromium drops the coupled attribute on `null`, and a re-render would not rewrite an
+	 * unchanged attribute value.
 	 */
 	protected syncTableLabel(elements?: HTMLElement[]): void {
 		if (!this.tableElement) return;
 		if ('ariaLabelledByElements' in this.tableElement) {
 			if (elements?.length) {
 				this.tableElement.ariaLabelledByElements = elements;
+				this.hasExternalTableLabelRefs = true;
+				Log.debug([this.tableElement, elements, this.tableElement.ariaLabelledByElements]);
+			} else if (this.hasExternalTableLabelRefs) {
+				this.hasExternalTableLabelRefs = false;
+				this.tableElement.ariaLabelledByElements = null;
+				this.tableElement.setAttribute('aria-labelledby', TABLE_CAPTION_ID);
 			}
-			Log.debug([this.tableElement, !!elements?.length, elements, this.tableElement.ariaLabelledByElements]);
 		}
 	}
 
@@ -254,7 +317,8 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	// --- Callbacks ---
 
-	private readonly handleSelectionChange = (event: Event, payload: SelectionChangeEventPayload): void => {
+	/** Reports a changed selection through `onSelectionChange` and the `selectionchange` event. */
+	protected emitSelectionChange(event: Event, payload: SelectionChangeEventPayload): void {
 		const onSelectionChange = this.getRenderProp('on')[Callback.onSelectionChange];
 		if (typeof onSelectionChange === 'function') {
 			onSelectionChange(event, payload);
@@ -262,9 +326,10 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		if (this.host) {
 			dispatchDomEvent(this.host, KolEvent.selectionChange, payload);
 		}
-	};
+	}
 
-	private readonly handleSort = (event: MouseEvent, payload: SortEventPayload): void => {
+	/** Reports a clicked sort button through `onSort` and the `sort` event. */
+	protected emitSort(event: MouseEvent, payload: SortEventPayload): void {
 		const onSort = this.getRenderProp('on')[Callback.onSort];
 		if (typeof onSort === 'function' && payload.key) {
 			onSort(event, payload);
@@ -272,6 +337,14 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		if (this.host) {
 			dispatchDomEvent(this.host, KolEvent.sort, payload);
 		}
+	}
+
+	private readonly handleSelectionChange = (event: Event, payload: SelectionChangeEventPayload): void => {
+		this.emitSelectionChange(event, payload);
+	};
+
+	private readonly handleSort = (event: MouseEvent, payload: SortEventPayload): void => {
+		this.emitSort(event, payload);
 	};
 
 	/**
@@ -286,6 +359,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		this.cellRenderTimeouts.set(
 			element,
 			setTimeout(() => {
+				this.cellRenderTimeouts.delete(element);
 				if (typeof cell.render === 'function') {
 					const renderContent = cell.render(element, cell, cell.data, this.getRenderProp('data'));
 					if (typeof renderContent === 'string') {
@@ -309,13 +383,30 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	// --- Render ---
 
+	private readonly getButtonFcProps = (key: string, props: InternalButtonProps, rootAttributes?: ButtonItemRootAttributes): ButtonItemFcProps =>
+		this.buttonItems.get(key).getFcProps(props, rootAttributes);
+
+	private readonly renderSettings = (horizontalHeaderCells: KoliBriTableHeaderCell[][]): JSX.Element => this.settings.render(horizontalHeaderCells);
+
+	private readonly getLinkFcProps = (key: string, props: EmbeddedLinkProps): LinkFCProps => this.linkItems.get(key).getFcProps(props);
+
+	private readonly getSelectionTooltipRefs = (key: string, label: string): SelectionTooltipRefs => this.selectionTooltipItems.get(key).getRefs(label);
+
 	protected renderTableStatelessFC(): JSX.Element {
+		this.buttonItems.beginRender();
+		this.linkItems.beginRender();
+		this.selectionTooltipItems.beginRender();
+		this.settings.beginRender();
 		return (
 			<TableStatelessFC
 				data={this.getRenderProp('data')}
 				dataFoot={this.getRenderProp('dataFoot')}
 				externalLabelElements={this.getState('externalLabelElements')}
 				fixedCols={this.getRenderProp('fixedCols')}
+				getButtonFcProps={this.getButtonFcProps}
+				getLinkFcProps={this.getLinkFcProps}
+				getSelectionTooltipRefs={this.getSelectionTooltipRefs}
+				renderSettings={this.renderSettings}
 				handleRenderCell={this.handleRenderCell}
 				handleSelectionChange={this.handleSelectionChange}
 				handleSort={this.handleSort}

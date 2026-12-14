@@ -71,17 +71,6 @@ export function directFocus(refPropName: string): MethodDecorator_ {
 }
 
 /**
- * Method decorator for `click()` on WC (non-shadow) components.
- * @param refPropName - Class property holding the clickable CtaRef
- */
-export function directClick(refPropName: string): MethodDecorator_ {
-	return makeMethodDecorator((self) => {
-		const element = (self[refPropName] as CtaRef).el;
-		return element ? setClick(element) : Promise.resolve();
-	});
-}
-
-/**
  * Method decorator for `focus()` on shadow components.
  * Waits for theming before delegating focus to the ref element.
  * @param refPropName - Class property holding the focusable CtaRef
@@ -94,18 +83,6 @@ export function delegateFocus(refPropName: string): MethodDecorator_ {
 			const element = (self[refPropName] as CtaRef | undefined)?.el;
 			return element ? setFocus(element, options) : Promise.resolve();
 		});
-	});
-}
-
-/**
- * Method decorator for `focus()` that delegates to a controller's `focus` method.
- * Use this for components that own a controller with its own focus implementation.
- * @param ctrlPropName - Class property holding the controller
- */
-export function ctrlFocus(ctrlPropName: string): MethodDecorator_ {
-	return makeFocusDecorator(async (self, options) => {
-		const ctrl = self[ctrlPropName] as { focus?: (options?: KolFocusOptions) => Promise<void> } | undefined;
-		await ctrl?.focus?.(options);
 	});
 }
 

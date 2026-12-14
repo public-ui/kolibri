@@ -1,5 +1,6 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import type { W3CInputValue } from '../../../schema';
 import { getBlockBem } from '../bem-root-node/block-bem';
 
@@ -7,12 +8,16 @@ const optionsGroupBem = getBlockBem('kol-custom-suggestions-options-group');
 const optionBem = getBlockBem('kol-custom-suggestions-option');
 
 export type CustomSuggestionsOptionsGroupFCProps = JSXBase.HTMLAttributes<HTMLUListElement> & {
+	/** Id of the field label, which names the listbox. */
+	'aria-labelledby': string;
 	/** Hides the mouse cursor while the keyboard moves through the options. */
 	blockSuggestionMouseOver: boolean;
 };
 
 export type CustomSuggestionsOptionFCProps = JSXBase.HTMLAttributes<HTMLLIElement> & {
 	disabled: boolean;
+	/** Unique per field, because the input references the focused option with `aria-activedescendant`. */
+	id: string;
 	index: number;
 	option: W3CInputValue;
 	selected: boolean;
@@ -23,10 +28,11 @@ export type CustomSuggestionsOptionFCProps = JSXBase.HTMLAttributes<HTMLLIElemen
 
 /** Listbox of the custom suggestions of `kol-combobox` and `kol-single-select`; `hidden` closes it. */
 export const CustomSuggestionsOptionsGroupFC: FC<CustomSuggestionsOptionsGroupFCProps> = (
-	{ blockSuggestionMouseOver, onKeyDown, style, hidden, id },
+	{ 'aria-labelledby': ariaLabelledBy, blockSuggestionMouseOver, onKeyDown, style, hidden, id },
 	children,
 ) => (
 	<ul
+		aria-labelledby={ariaLabelledBy}
 		id={id}
 		role="listbox"
 		style={style}
@@ -49,10 +55,11 @@ const highlightSearchTerm = (text: string, searchTerm: string) => {
 
 /**
  * One option of the custom suggestions. It is focusable (`tabIndex=-1`), so the keyboard moves the
- * real focus into the list. Its ID `option-<index>` is not unique per field (#11124).
+ * real focus into the list.
  */
 export const CustomSuggestionsOptionFC: FC<CustomSuggestionsOptionFCProps> = ({
 	disabled,
+	id,
 	index,
 	ref,
 	selected,
@@ -64,7 +71,7 @@ export const CustomSuggestionsOptionFC: FC<CustomSuggestionsOptionFCProps> = ({
 	searchTerm,
 }) => (
 	<li
-		id={`option-${index}`}
+		id={id}
 		key={`-${index}`}
 		ref={ref}
 		data-index={index}

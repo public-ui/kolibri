@@ -23,11 +23,11 @@ export PATH="/tmp/node-v22.13.0-linux-x64/bin:$PATH"
 node --version  # Should show v22.x.x
 ```
 
-### 2. Enable pnpm
+### 2. Install pnpm
 
 ```bash
-corepack enable pnpm
-pnpm --version  # Should show 10.x.x
+npm install -g pnpm@12
+pnpm --version  # Should show 12.x.x
 ```
 
 ### 3. Install Dependencies
@@ -487,6 +487,7 @@ The repository uses GitHub Actions with these key workflows:
 - `ci.yml` – Main CI pipeline (build, lint, test, visual comparison per theme)
 - `visual-baseline.yml` – Publishes the visual baseline of every base-branch commit as an artifact
 - `visual-review.yml` – Publishes the visual differences of a pull request and sets the status "Visual Review"
+- `visual-review-trigger.yml` – Permissionless relay: tells `visual-review.yml` that the text of a pull-request review changed
 - `update-snapshots.yml` – Regenerates the text snapshots of the unit tests
 
 ### Visual Snapshots

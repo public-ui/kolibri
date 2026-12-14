@@ -6,6 +6,42 @@
 
 - `aria-description` was introduced with [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/#aria-description), but many assistive technologies have not yet adopted it and continue to rely solely on `aria-describedby` when presenting supplementary text. Components that accept `_ariaDescription` therefore keep rendering hidden fallback markup and set both attributes so older screen readers still expose the description.
 
+### VoiceOver does not announce ARIA element references (`_ariaLabelledby`, `_ariaDetails`)
+
+`kol-table-stateful`/`kol-table-stateless` (`_ariaLabelledby`) and the form fields (`_ariaDetails`) connect external elements across the Shadow DOM boundary via ARIA element reflection (`ariaLabelledByElements`/`ariaDetailsElements`), because plain IDREFs cannot cross that boundary. VoiceOver on macOS does not announce these references — and a native control experiment shows the gap is platform-side, not in KoliBri: a vanilla web component whose inner native `<input>` carries the external references via `ariaDetailsElements` stays as silent as the KoliBri fields. The DOM API itself exists in WebKit since Safari 16.4, but the announcement does not reach the user.
+
+- **Fallback:** `_label` and `_hint` work with every screen reader.
+- **Verify with:** NVDA or JAWS on Chromium, where element references are followed.
+- **Reproduce:** Sample route `input-text/aria-details` stacks the control group from plain native markup over `demo-input-light`/`demo-input-shadow` (native web components, see [demo-input-wc.ts](./packages/samples/react/src/@shared/demo-input-wc.ts)) to the KoliBri fields; `table/aria-labelledby` is the equivalent for the table.
+
+[Chromium issue 41469336](https://issues.chromium.org/issues/41469336),
+[WebKit bug #179723](https://bugs.webkit.org/show_bug.cgi?id=179723),
+[WebKit bug #233594](https://bugs.webkit.org/show_bug.cgi?format=multiple&id=233594),
+[Mozilla bug #1769586](https://bugzilla.mozilla.org/show_bug.cgi?id=1769586),
+[MDN: `ariaLabelledByElements`](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaLabelledByElements),
+[Reference Target proposal (WICG)](https://github.com/WICG/webcomponents/issues/1111)
+
+### Screen reader support for `aria-details` is heavily fragmented (`_ariaDetails`)
+
+Independent of the element reflection gap above, the `aria-details` attribute itself is barely usable with today's screen readers. A complete implementation must master three steps: announce the presence of details, read their content, and signal the end of the details region. No common browser/screen reader combination does this flawlessly (data from [a11ysupport.io](https://a11ysupport.io/tech/aria/aria-details_attribute), as of October 2026):
+
+| Screen reader + browser          | Presence | Content | End | Verdict                                                                           |
+| -------------------------------- | -------- | ------- | --- | --------------------------------------------------------------------------------- |
+| NVDA + Chrome / Edge / Firefox   | ✅       | ✅      | ❌  | Partially usable — reads the content, but never signals where the details end     |
+| JAWS + Chrome / Edge / Firefox   | ✅       | ❌      | ✅  | Poor — announces "details available" but often does not read the content directly |
+| Orca + Firefox                   | ✅       | ✅      | ✅  | Complete — the only combination that fulfils all three steps stably               |
+| VoiceOver + Safari (macOS / iOS) | ❌       | ❌      | ❌  | Ignored completely                                                                |
+| TalkBack + Chrome (Android)      | ❌       | ❌      | ❌  | Ignored completely                                                                |
+| Narrator + Edge (Windows)        | ❌       | ❌      | ❌  | Ignored completely                                                                |
+
+The browsers mostly feed the attribute into the accessibility tree correctly; the gap is on the screen reader side. Unlike `aria-describedby`, `aria-details` references rich, navigable structures rather than a flat text string, and many screen readers cannot navigate that acoustically.
+
+**Recommendation:** never rely on `aria-details` alone. If the details flatten to a text string without loss of information, prefer `_hint` or `aria-describedby` instead. Otherwise, keep the details visible on the page — for example as a `<details>` disclosure or a keyboard-reachable link to the additional information.
+
+[a11ysupport.io: aria-details](https://a11ysupport.io/tech/aria/aria-details_attribute),
+[Scott O'Hara: aria-details](https://www.scottohara.me/blog/2018/11/08/aria-details.html),
+[MDN: aria-details](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-details)
+
 ## select
 
 ### All text inputs
@@ -98,6 +134,21 @@ Notably, this issue does not occur with Windows Narrator, which handles empty da
 There is a bug report for this issue:
 
 [VoiceOver reads negative percent values for month, day, and year steppers in `<input type="date">`](https://issuetracker.google.com/issues/361250561?pli=1)
+
+#### Firefox: month/year selection in the date picker leaves an incomplete date
+
+The date picker is the native one of the browser. In Firefox, choosing a month or a year in the picker of an empty field fills only that segment, without a day being clicked. The field then shows an incomplete date, in a German locale for example `TT.MM.2024` or `TT.09.JJJJ`, and the user can leave the field without a message. The date picker of Chrome does not fill single segments and always sets a complete date.
+
+As long as the date is incomplete, the native element reports an empty value and marks the input as invalid (`validity.badInput`). KolInputDate passes the empty value on: `_on.onInput`/`onChange`, `getValue()` and the form value deliver `null` or an empty value. No wrong date is taken over, but the application cannot distinguish an incomplete date from an empty field.
+
+- **Validation:** KoliBri does not surface native validity messages; messages are set by the application via `_msg` (see [🐞 GitHub issue #10271](https://github.com/public-ui/kolibri/issues/10271)).
+- **Required fields:** with `_required`, the application validation detects the missing value.
+- **Optional fields:** an incomplete date is treated as empty. Tell users the expected format and the requirement in `_label` or `_hint`. Exposing the native validity state to the application is tracked in [🐞 GitHub issue #11664](https://github.com/public-ui/kolibri/issues/11664).
+
+[🐞 GitHub issue #11664](https://github.com/public-ui/kolibri/issues/11664),
+[🐞 GitHub issue #10271](https://github.com/public-ui/kolibri/issues/10271),
+[🐞 GitHub issue #10542](https://github.com/public-ui/kolibri/issues/10542),
+[MDN: `ValidityState.badInput`](https://developer.mozilla.org/en-US/docs/Web/API/ValidityState/badInput)
 
 ### kol-input-text
 

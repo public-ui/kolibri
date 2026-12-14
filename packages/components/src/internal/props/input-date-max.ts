@@ -1,7 +1,8 @@
 import type { Iso8601 } from '../../schema';
+import type { InputDateDeps } from '../../schema/props/type-input-date';
 import type { Prop } from './helpers/factory';
 import { createDependentPropDefinition } from './helpers/factory';
-import { type InputDateDeps, isValidInputDate, normalizeInputDate } from './helpers/iso-date';
+import { isValidInputDate, normalizeInputDate } from './helpers/iso-date';
 
 /**
  * Max prop for the date input
@@ -14,9 +15,4 @@ import { type InputDateDeps, isValidInputDate, normalizeInputDate } from './help
  */
 export type InputDateMaxProp = Prop<'max', Iso8601 | Date, string>;
 // The default is `undefined`: without a bound the attribute is not rendered.
-export const inputDateMaxProp = createDependentPropDefinition<InputDateMaxProp, InputDateDeps>(
-	'max',
-	undefined as unknown as string,
-	normalizeInputDate,
-	isValidInputDate,
-);
+export const inputDateMaxProp = createDependentPropDefinition<InputDateMaxProp, InputDateDeps>('max', undefined, normalizeInputDate, isValidInputDate);

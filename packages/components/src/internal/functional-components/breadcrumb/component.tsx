@@ -1,15 +1,17 @@
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { Fragment, h } from '@stencil/core';
 
+import { trimLabel } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
+import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
 import { IconFC } from '../icon/component';
 import { LinkFC } from '../link/component';
+import { renderLabelWithLang } from '../span/component';
 import type { BreadcrumbApi } from './api';
 import type { BreadcrumbLinkItem } from './link-item';
 
 const breadcrumbBem = bem.forBlock('kol-breadcrumb');
-const BEM_CLASS_BREADCRUMB = breadcrumbBem();
 const BEM_CLASS_BREADCRUMB__ICON = breadcrumbBem('icon');
 const BEM_CLASS_BREADCRUMB__LINK = breadcrumbBem('link');
 const BEM_CLASS_BREADCRUMB__LIST = breadcrumbBem('list');
@@ -18,8 +20,8 @@ const BEM_CLASS_BREADCRUMB__LIST_ELEMENT_SPAN = breadcrumbBem('list-element-span
 const BEM_CLASS_BREADCRUMB__SEPARATOR = breadcrumbBem('separator');
 
 /**
- * Historic literal from the predecessor's empty-state icon. Deliberately not a BEM element
- * class (single underscore) — kept byte-identical so descendant selectors keep matching.
+ * Class of the empty-state icon. Deliberately not a BEM element class (single underscore): the
+ * literal stays unchanged so existing descendant selectors keep matching.
  */
 const CLASS_BREADCRUMB_EMPTY_STATE_ICON = 'kol-breadcrumb_icon';
 
@@ -42,9 +44,13 @@ const renderLink = (item: BreadcrumbLinkItem, index: number, lastIndex: number, 
 			{index === lastIndex ? (
 				<span class={BEM_CLASS_BREADCRUMB__LIST_ELEMENT_SPAN} aria-current="page">
 					{link._hideLabel ? (
-						<IconFC class={BEM_CLASS_BREADCRUMB__ICON} icons={typeof link._icons === 'string' ? link._icons : 'kolicon-link'} label={link._label} />
+						<IconFC
+							class={BEM_CLASS_BREADCRUMB__ICON}
+							icons={typeof link._icons === 'string' ? link._icons : 'kolicon-link'}
+							label={link._label ? trimLabel(link._label) : link._href} // logic like KolLink
+						/>
 					) : (
-						<>{link._label}</>
+						<>{renderLabelWithLang(link._label)}</>
 					)}
 				</span>
 			) : (
@@ -61,7 +67,7 @@ export const BreadcrumbFC: FC<FunctionalComponentProps<BreadcrumbApi>> = ({ labe
 	const lastIndex = linkItems.length - 1;
 
 	return (
-		<nav class={BEM_CLASS_BREADCRUMB} aria-label={label}>
+		<BemRootNodeFC component="nav" block="kol-breadcrumb" aria-label={label}>
 			<ul class={BEM_CLASS_BREADCRUMB__LIST}>
 				{linkItems.length === 0 && (
 					<li>
@@ -70,6 +76,6 @@ export const BreadcrumbFC: FC<FunctionalComponentProps<BreadcrumbApi>> = ({ labe
 				)}
 				{linkItems.map((item, index) => renderLink(item, index, lastIndex, showCurrentPage))}
 			</ul>
-		</nav>
+		</BemRootNodeFC>
 	);
 };

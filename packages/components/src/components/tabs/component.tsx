@@ -1,14 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, Watch } from '@stencil/core';
 
+import { translate } from '../../i18n';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { TabsApi } from '../../internal/functional-components/tabs/api';
 import { tabsPropsConfig } from '../../internal/functional-components/tabs/api';
 import type { TabsButton, TabsButtonItem } from '../../internal/functional-components/tabs/button-item';
 import { createTabsButtonItem } from '../../internal/functional-components/tabs/button-item';
 import { TabsFC } from '../../internal/functional-components/tabs/component';
-import { alignProp, hasCreateButtonProp, labelWithExpertSlotProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../internal/props';
+import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../internal/props';
 import type {
 	AlignPropType,
 	ButtonCallbacksPropType,
@@ -17,17 +18,15 @@ import type {
 	KolFocusOptions,
 	KoliBriTabsCallbacks,
 	LabelPropType,
+	SelectedPropType,
 	StencilUnknown,
 	Stringified,
 	TabBehaviorPropType,
 	TabButtonProps,
-	TabsProps,
 } from '../../schema';
 import { devHint, koliBriQuerySelector } from '../../schema';
-
-import { translate } from '../../i18n';
 import { KeyboardKey } from '../../schema/enums';
-import type { HasCreateButtonPropType } from '../../schema/props/has-create-button';
+import type { HasCreateButtonPropType } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
@@ -43,12 +42,16 @@ import { dispatchDomEvent, KolEvent } from '../../utils/events';
 	},
 	shadow: true,
 })
-export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableElement, FocusableElement, TabsProps, WebComponentInterface<TabsApi> {
-	@Element() protected readonly host?: HTMLKolTabsElement;
+export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableElement, FocusableElement, WebComponentInterface<TabsApi> {
+	@Element()
+	protected readonly host?: HTMLKolTabsElement;
 
 	private rootElement?: HTMLDivElement;
+
 	private tabPanelHost?: HTMLDivElement;
+
 	private readonly onCreateLabel = `${translate('kol-new')} …`;
+
 	private currentFocusIndex: number | undefined;
 
 	/** Points at the button of the selected tab; `focus()` and `click()` delegate to it. */
@@ -64,19 +67,138 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	/** One orchestrated button per tab, rebuilt whenever `_tabs` changes. */
 	private tabButtonItems: TabsButtonItem[] = [];
+
 	private readonly createButtonItem = createTabsButtonItem();
 
-	// --- Lifecycle ---
+	private readonly onClickSelect = (event: MouseEvent, index: number): void => {
+		this.selectNextTabEvent(event, index);
+	};
+
+	private readonly onMouseDown = (event: Event): void => {
+		event.preventDefault();
+	};
+
+	private readonly tabButtonCallbacks: ButtonCallbacksPropType<number> = {
+		onClick: this.onClickSelect,
+		onMouseDown: this.onMouseDown,
+	};
+
+	/**
+	 * Deliberately not `@State`: `createButton` and `tabButtons` are derived from props in
+	 * `componentWillRender` (`resolveButtons`), so a prop change already schedules the render that
+	 * refreshes them.
+	 */
+	public createButton!: TabsButton;
+
+	public tabButtons: TabsButton[] = [];
+
+	protected readonly propsConfig: PropsConfigShape = tabsPropsConfig;
+
+	/**
+	 * Defines the visual orientation of the component.
+	 */
+	@Prop()
+	public _align?: AlignPropType = 'top';
+
+	@Watch('_align')
+	public watchAlign(value?: AlignPropType): void {
+		this.applyProp(alignProp, value);
+	}
+
+	/**
+	 * Defines which behavior is active.
+	 */
+	@Prop()
+	public _behavior?: TabBehaviorPropType = undefined;
+
+	@Watch('_behavior')
+	public watchBehavior(value?: TabBehaviorPropType): void {
+		this.applyProp(tabBehaviorProp, value);
+	}
+
+	/**
+	 * Defines whether the element has a create button.
+	 */
+	@Prop()
+	public _hasCreateButton?: HasCreateButtonPropType = false;
+
+	@Watch('_hasCreateButton')
+	public watchHasCreateButton(value?: HasCreateButtonPropType): void {
+		this.applyProp(hasCreateButtonProp, value);
+	}
+
+	/**
+	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
+	 */
+	@Prop()
+	public _label!: LabelPropType;
+
+	@Watch('_label')
+	public watchLabel(value?: LabelPropType): void {
+		this.applyProp(labelProp, value);
+	}
+
+	/**
+	 * Defines the callback functions for tabs events.
+	 */
+	@Prop()
+	public _on?: KoliBriTabsCallbacks = undefined;
+
+	@Watch('_on')
+	public watchOn(value?: KoliBriTabsCallbacks): void {
+		this.applyProp(tabsCallbacksProp, value);
+	}
+
+	/**
+	 * Defines which tab is active.
+	 */
+	@Prop({ mutable: true, reflect: true })
+	public _selected?: SelectedPropType = 0;
+
+	@Watch('_selected')
+	public watchSelected(value?: SelectedPropType): void {
+		this.applySelected(value);
+	}
+
+	/**
+	 * Defines the tab captions.
+	 */
+	@Prop()
+	public _tabs!: Stringified<TabButtonProps[]>;
+
+	@Watch('_tabs')
+	public watchTabs(value?: Stringified<TabButtonProps[]>): void {
+		this.applyTabs(value);
+	}
+
+	/**
+	 * Sets focus on the current tab button.
+	 */
+	@Method()
+	@delegateFocus('ctaRef')
+	public focus(options?: KolFocusOptions): Promise<void> {
+		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
+		void options;
+		return Promise.resolve();
+	}
+
+	/**
+	 * Triggers a click on the currently selected tab.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(tabsPropsConfig);
-		alignProp.apply(this._align, (v) => this.setRenderProp('align', v));
-		tabBehaviorProp.apply(this._behavior, (v) => this.setRenderProp('behavior', v));
-		hasCreateButtonProp.apply(this._hasCreateButton, (v) => this.setRenderProp('hasCreateButton', v));
-		labelWithExpertSlotProp.apply(this._label, (v) => this.setRenderProp('label', v));
-		tabsCallbacksProp.apply(this._on, (v) => this.setRenderProp('on', v));
-		this.applySelected(this._selected);
-		this.applyTabs(this._tabs);
+		this.watchAlign(this._align);
+		this.watchBehavior(this._behavior);
+		this.watchHasCreateButton(this._hasCreateButton);
+		this.watchLabel(this._label);
+		this.watchOn(this._on);
+		this.watchSelected(this._selected);
+		this.watchTabs(this._tabs);
 	}
 
 	public componentWillRender(): void {
@@ -95,93 +217,44 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.createButtonItem.destroy();
 	}
 
-	// --- Public methods ---
+	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset + step, tabs, 1);
+
+	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset - step, tabs, -1);
 
 	/**
-	 * Sets focus on the current tab button.
+	 * Keyboard search: finds the next active tab, starting at `startIndex` and moving in `direction`,
+	 * skipping disabled tabs and wrapping at the list bounds. The normalized `startIndex` itself is
+	 * the first candidate — an active target is returned as is, a disabled one is passed over.
+	 * Returns `startIndex` clamped into the list when every tab is disabled.
 	 */
-	@Method()
-	@delegateFocus('ctaRef')
-	// @ts-expect-error: options parameter will be implemented by the decorator.
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	public async focus(options?: KolFocusOptions): Promise<void> {}
-
-	/**
-	 * Triggers a click on the currently selected tab.
-	 */
-	@Method()
-	@delegateClick('ctaRef')
-	public async click(): Promise<void> {}
-
-	// --- Selection ---
-
-	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset + step;
-
-		if (nextOffset < tabs.length) {
-			if (tabs[nextOffset]._disabled) {
-				return this.nextPossibleTabIndex(tabs, offset, step + 1);
-			}
-			return nextOffset;
+	private findNextActiveTabIndex = (startIndex: number, tabs: TabButtonProps[], direction: -1 | 1): number => {
+		const total = tabs.length;
+		if (total === 0) {
+			return 0;
 		}
-
-		return offset;
-	};
-
-	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset - step;
-
-		if (nextOffset >= 0) {
-			if (tabs[nextOffset]._disabled) {
-				return this.prevPossibleTabIndex(tabs, offset, step + 1);
-			}
-			return nextOffset;
-		}
-
-		return offset;
-	};
-
-	private selectNextNotDisabledTab = (selected: number, tabs: TabButtonProps[], upOrDown = true, initialSelected?: number): number => {
-		if (selected > tabs.length - 1) {
-			selected = tabs.length - 1;
-		}
-		if (selected < 0) {
-			selected = 0;
-		}
-		if (Array.isArray(tabs) && tabs[selected]) {
-			if (tabs[selected]._disabled) {
-				if (upOrDown === true) {
-					if (selected < tabs.length - 1) {
-						return this.selectNextNotDisabledTab(selected + 1, tabs, true, initialSelected || selected);
-					} else {
-						selected = initialSelected || selected;
-						upOrDown = false;
-					}
-				}
-				if (upOrDown === false) {
-					if (selected > 0) {
-						return this.selectNextNotDisabledTab(selected - 1, tabs, false, initialSelected || selected);
-					} else {
-						devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
-					}
-				}
+		const start = ((startIndex % total) + total) % total;
+		for (let step = 0; step < total; step++) {
+			const index = (((start + direction * step) % total) + total) % total;
+			if (!tabs[index]._disabled) {
+				return index;
 			}
 		}
-		return selected;
+		devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
+		return start;
 	};
 
 	/**
-	 * Moves the selection off a disabled or out-of-range tab. Runs after `_selected` and after
-	 * `_tabs`, because the result depends on both.
+	 * Clamps a set `_selected` into the list without wrapping and rotates forward past a disabled
+	 * target tab — unlike the keyboard search it never moves a valid, active selection. Runs after
+	 * `_selected` and after `_tabs`, because the result depends on both.
 	 */
 	private syncSelected(): void {
 		const tabs = this.getRenderProp('tabs');
 		if (tabs.length > 0) {
-			this.setRenderProp('selected', this.selectNextNotDisabledTab(this.getRenderProp('selected'), tabs));
+			const selected = Math.min(Math.max(this.getRenderProp('selected'), 0), tabs.length - 1);
+			this.setRenderProp('selected', tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected);
 		}
 	}
-
-	// --- Event handling ---
 
 	private readonly handleKeyDown = (event: KeyboardEvent): void => {
 		switch (event.key as KeyboardKey) {
@@ -190,10 +263,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 				break;
 			case KeyboardKey.ArrowLeft:
 				this.goToPreviousTab(event);
-				break;
-			case KeyboardKey.Space:
-			case KeyboardKey.Enter:
-				this.activateFocusedTab(event);
 				break;
 		}
 	};
@@ -228,16 +297,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.selectNextTabEvent(event, nextFocusIndex, this.getKeyboardTabChangeMode());
 	}
 
-	private activateFocusedTab(event: KeyboardEvent) {
-		if (typeof this.currentFocusIndex === 'number') {
-			this.onSelect(event, this.currentFocusIndex);
-		}
-	}
-
-	private readonly onClickSelect = (event: MouseEvent, index: number): void => {
-		this.selectNextTabEvent(event, index);
-	};
-
 	private selectNextTabEvent(
 		event: KeyboardEvent | MouseEvent,
 		nextTabIndex: number,
@@ -256,15 +315,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 			this.onSelect(event, nextTabIndex);
 		}
 	}
-
-	private readonly onMouseDown = (event: Event): void => {
-		event.preventDefault();
-	};
-
-	private readonly tabButtonCallbacks: ButtonCallbacksPropType<number> = {
-		onClick: this.onClickSelect,
-		onMouseDown: this.onMouseDown,
-	};
 
 	private focusTabById(index: number): void {
 		if (this.rootElement /* SSR instanceof HTMLElement */) {
@@ -289,8 +339,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 			dispatchDomEvent(this.host, KolEvent.create);
 		}
 	};
-
-	// --- Tab panels ---
 
 	private readonly setRootRef = (element?: HTMLDivElement): void => {
 		this.rootElement = element;
@@ -341,11 +389,9 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		});
 	}
 
-	// --- Render ---
-
 	/**
-	 * Resolves the embedded buttons against the current selection. The props are the ones the
-	 * predecessor handed its `kol-button-wc` elements.
+	 * Resolves the embedded buttons against the current selection. The props below define the rendered
+	 * tab buttons; the tabs snapshots pin them.
 	 */
 	private resolveButtons(): void {
 		const selected = this.getRenderProp('selected');
@@ -385,6 +431,22 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		);
 	}
 
+	private applySelected(value?: SelectedPropType): void {
+		this.applyProp(selectedProp, value, (v) => {
+			this.setRenderProp('selected', v);
+			this.syncSelected();
+		});
+	}
+
+	private applyTabs(value?: Stringified<TabButtonProps[]>): void {
+		this.applyProp(tabsProp, value, (tabs) => {
+			this.setRenderProp('tabs', tabs);
+			this.tabButtonItems.forEach((item) => item.destroy());
+			this.tabButtonItems = tabs.map(() => createTabsButtonItem());
+			this.syncSelected();
+		});
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
@@ -405,95 +467,5 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 				/>
 			</Host>
 		);
-	}
-
-	// --- Resolved per render pass (see `resolveButtons`) ---
-
-	/**
-	 * Deliberately not `@State`: both are derived from props in `componentWillRender`, so a prop
-	 * change already schedules the render that refreshes them.
-	 */
-	public createButton!: TabsButton;
-	public tabButtons: TabsButton[] = [];
-
-	// --- Props + Watchers ---
-
-	/**
-	 * Defines the visual orientation of the component.
-	 */
-	@Prop() public _align?: AlignPropType = 'top';
-	@Watch('_align')
-	public watchAlign(value?: AlignPropType): void {
-		alignProp.apply(value, (v) => this.setRenderProp('align', v));
-	}
-
-	/**
-	 * Defines which behavior is active.
-	 */
-	@Prop() public _behavior?: TabBehaviorPropType;
-	@Watch('_behavior')
-	public watchBehavior(value?: TabBehaviorPropType): void {
-		tabBehaviorProp.apply(value, (v) => this.setRenderProp('behavior', v));
-	}
-
-	/**
-	 * Defines whether the element has a create button.
-	 */
-	@Prop() public _hasCreateButton?: HasCreateButtonPropType = false;
-	@Watch('_hasCreateButton')
-	public watchHasCreateButton(value?: HasCreateButtonPropType): void {
-		hasCreateButtonProp.apply(value, (v) => this.setRenderProp('hasCreateButton', v));
-	}
-
-	/**
-	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
-	 */
-	@Prop() public _label!: LabelPropType;
-	@Watch('_label')
-	public watchLabel(value?: LabelPropType): void {
-		labelWithExpertSlotProp.apply(value, (v) => this.setRenderProp('label', v));
-	}
-
-	/**
-	 * Defines the callback functions for tabs events.
-	 */
-	@Prop() public _on?: KoliBriTabsCallbacks;
-	@Watch('_on')
-	public watchOn(value?: KoliBriTabsCallbacks): void {
-		tabsCallbacksProp.apply(value, (v) => this.setRenderProp('on', v));
-	}
-
-	/**
-	 * Defines which tab is active.
-	 */
-	@Prop({ mutable: true, reflect: true }) public _selected?: number = 0;
-	@Watch('_selected')
-	public watchSelected(value?: number): void {
-		this.applySelected(value);
-	}
-
-	/**
-	 * Defines the tab captions.
-	 */
-	@Prop() public _tabs!: Stringified<TabButtonProps[]>;
-	@Watch('_tabs')
-	public watchTabs(value?: Stringified<TabButtonProps[]>): void {
-		this.applyTabs(value);
-	}
-
-	private applySelected(value?: number): void {
-		selectedProp.apply(value, (v) => {
-			this.setRenderProp('selected', v);
-			this.syncSelected();
-		});
-	}
-
-	private applyTabs(value?: Stringified<TabButtonProps[]>): void {
-		tabsProp.apply(value, (tabs) => {
-			this.setRenderProp('tabs', tabs);
-			this.tabButtonItems.forEach((item) => item.destroy());
-			this.tabButtonItems = tabs.map(() => createTabsButtonItem());
-			this.syncSelected();
-		});
 	}
 }

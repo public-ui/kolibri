@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+
 import { getFormFieldAria } from './aria';
 
 const error = { _type: 'error' as const, _description: 'Error' };
@@ -29,12 +30,15 @@ describe('getFormFieldAria', () => {
 		});
 	});
 
-	// Quirks pinned by the snapshots of all form fields (#11035).
-	it('references the message although it is only rendered once touched', () => {
-		expect(getFormFieldAria({ id: 'field-nonce', msg: error }).ariaDescribedBy).toEqual(['field-msg-nonce']);
+	it('does not reference the message before touched', () => {
+		expect(getFormFieldAria({ id: 'field-nonce', msg: error }).ariaDescribedBy).toEqual([]);
 	});
 
-	it('stays invalid with hideMsg, without referencing the message', () => {
-		expect(getFormFieldAria({ id: 'field-nonce', msg: error, hideMsg: true, touched: true })).toEqual({ hasError: true, hasHint: false, ariaDescribedBy: [] });
+	it('references the message when touched', () => {
+		expect(getFormFieldAria({ id: 'field-nonce', msg: error, touched: true })).toEqual({
+			hasError: true,
+			hasHint: false,
+			ariaDescribedBy: ['field-msg-nonce'],
+		});
 	});
 });

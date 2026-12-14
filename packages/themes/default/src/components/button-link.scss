@@ -1,14 +1,10 @@
 @use '../mixins/link' as *;
 @use '../mixins/to-rem' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include kol-icon-theme;
 	@include kol-link('kol-button');
 
 	.kol-button {
-		$root: &;
-
 		color: var(--color-primary);
 
 		font-weight: 400;
@@ -26,13 +22,13 @@
 		}
 
 		&__text {
-			@at-root #{$root}__interactive-element:focus & {
+			.kol-button__interactive-element:focus & {
 				outline: var(--text-outline);
 				border-radius: var(--text-border-radius);
 			}
 
 			.kol-span__label {
-				@at-root #{$root}__interactive-element:is(:focus, :hover):not([aria-disabled], [disabled]) & {
+				.kol-button__interactive-element:is(:focus, :hover):not([aria-disabled], [disabled]) & {
 					text-decoration-thickness: 0.25em;
 				}
 			}

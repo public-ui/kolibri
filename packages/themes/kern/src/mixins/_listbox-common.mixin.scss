@@ -2,12 +2,6 @@
 @mixin listbox-common {
 	.kol-single-select,
 	.kol-combobox {
-		&__group {
-			display: inline-flex;
-			width: 100%;
-			align-items: center;
-		}
-
 		&__input {
 			position: relative;
 			padding: 0;
@@ -15,7 +9,7 @@
 			border: none;
 		}
 
-		&__delete .kol-button {
+		&__delete.kol-button {
 			color: var(--kern-color-action-default);
 			display: flex;
 			width: var(--a11y-min-size);

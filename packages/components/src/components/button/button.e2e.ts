@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
 import { EXPERIMENTAL_MODE_HEAD, insertAfterStartup, readFormData, registerWithReflectInputValues } from '../../e2e/input-behavior-contract';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
@@ -50,9 +51,8 @@ test.describe('kol-button', () => {
 	});
 
 	/*
-	 * Pins the form participation of the button ahead of the form field skeleton migration, which moves it from
-	 * `AssociatedInputController` into a shared behavior (G1.2 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
-	 * The button creates no hidden form element, because its name is unknown when the controller is constructed (#11036).
+	 * Pins the form participation of the button through `FormAssociationBehavior`.
+	 * The button creates no hidden form element, because a button contributes nothing to the form data.
 	 */
 	test.describe('Form association', () => {
 		const button = '<kol-button _label="Button" _name="action" _value="button-value"></kol-button>';

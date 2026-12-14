@@ -1,14 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
+import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { MeterApi } from '../../internal/functional-components/meter/api';
 import { meterPropsConfig } from '../../internal/functional-components/meter/api';
 import { MeterFC } from '../../internal/functional-components/meter/component';
 import {
 	clampedNumberValueProp,
 	highProp,
-	labelProp,
+	labelLangSegmentsProp,
 	lowProp,
 	maxProp,
 	minProp,
@@ -17,12 +18,16 @@ import {
 	unitProp,
 	type OrientationPropType,
 } from '../../internal/props';
-
-type MeterData = {
-	high: number | undefined;
-	low: number | undefined;
-	optimum: number | undefined;
-};
+import type {
+	ClampedNumberValuePropType,
+	HighPropType,
+	LabelLangSegmentsPropType,
+	LowPropType,
+	MaxPropType,
+	MinPropType,
+	OptimumPropType,
+	UnitPropType,
+} from '../../schema';
 
 @Component({
 	tag: 'kol-meter',
@@ -32,22 +37,20 @@ type MeterData = {
 	shadow: true,
 })
 export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponentInterface<MeterApi> {
-	private meterData: MeterData = { high: undefined, low: undefined, optimum: undefined };
+	protected readonly propsConfig: PropsConfigShape = meterPropsConfig;
 
 	/**
 	 * From this value to the max value is the high range of the meter. Below this value is the middle range.
 	 */
 	@Prop()
-	public _high?: number;
+	public _high?: HighPropType = undefined;
 
 	@Watch('_high')
-	public watchHigh(value?: number): void {
+	public watchHigh(value?: HighPropType): void {
 		if (value === undefined) {
-			this.meterData.high = undefined;
+			this.unsetRenderProp('high');
 		} else {
-			highProp.apply(value, (v) => {
-				this.meterData.high = v;
-			});
+			this.applyProp(highProp, value);
 		}
 	}
 
@@ -55,27 +58,25 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
 	@Prop()
-	public _label!: string;
+	public _label!: LabelLangSegmentsPropType;
 
 	@Watch('_label')
-	public watchLabel(value?: string): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v));
+	public watchLabel(value?: LabelLangSegmentsPropType): void {
+		this.applyProp(labelLangSegmentsProp, value);
 	}
 
 	/**
 	 * From this value to the min value is the low range of the meter. Above this value is the middle range.
 	 */
 	@Prop()
-	public _low?: number;
+	public _low?: LowPropType = undefined;
 
 	@Watch('_low')
-	public watchLow(value?: number): void {
+	public watchLow(value?: LowPropType): void {
 		if (value === undefined) {
-			this.meterData.low = undefined;
+			this.unsetRenderProp('low');
 		} else {
-			lowProp.apply(value, (v) => {
-				this.meterData.low = v;
-			});
+			this.applyProp(lowProp, value);
 		}
 	}
 
@@ -84,11 +85,11 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 	 * Default like native component.
 	 */
 	@Prop()
-	public _max: number = 1;
+	public _max: MaxPropType = 1;
 
 	@Watch('_max')
-	public watchMax(value?: number): void {
-		maxProp.apply(value, (v) => {
+	public watchMax(value?: MaxPropType): void {
+		this.applyProp(maxProp, value, (v) => {
 			this.setRenderProp('max', v);
 			this.watchValue(this.getRawProp('value'));
 		});
@@ -99,11 +100,11 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 	 * Default like native component.
 	 */
 	@Prop()
-	public _min: number = 0;
+	public _min: MinPropType = 0;
 
 	@Watch('_min')
-	public watchMin(value?: number): void {
-		minProp.apply(value, (v) => {
+	public watchMin(value?: MinPropType): void {
+		this.applyProp(minProp, value, (v) => {
 			this.setRenderProp('min', v);
 			this.watchValue(this.getRawProp('value'));
 		});
@@ -116,16 +117,14 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 	 * If this lies in the middle range, both low and high range will be suboptimum and nothing will be critical.
 	 */
 	@Prop()
-	public _optimum?: number;
+	public _optimum?: OptimumPropType = undefined;
 
 	@Watch('_optimum')
-	public watchOptimum(value?: number): void {
+	public watchOptimum(value?: OptimumPropType): void {
 		if (value === undefined) {
-			this.meterData.optimum = undefined;
+			this.unsetRenderProp('optimum');
 		} else {
-			optimumProp.apply(value, (v) => {
-				this.meterData.optimum = v;
-			});
+			this.applyProp(optimumProp, value);
 		}
 	}
 
@@ -137,28 +136,28 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 
 	@Watch('_orientation')
 	public watchOrientation(value?: OrientationPropType): void {
-		orientationProp.apply(value, (v) => this.setRenderProp('orientation', v));
+		this.applyProp(orientationProp, value);
 	}
 
 	/**
 	 * Defines the unit of the value.
 	 */
 	@Prop()
-	public _unit: string = '%';
+	public _unit: UnitPropType = '%';
 
 	@Watch('_unit')
-	public watchUnit(value?: string): void {
-		unitProp.apply(value, (v) => this.setRenderProp('unit', v));
+	public watchUnit(value?: UnitPropType): void {
+		this.applyProp(unitProp, value);
 	}
 
 	/**
 	 * Defines the value of the element. Is capped between min and max.
 	 */
 	@Prop()
-	public _value!: number;
+	public _value!: ClampedNumberValuePropType;
 
 	@Watch('_value')
-	public watchValue(value?: number): void {
+	public watchValue(value?: ClampedNumberValuePropType): void {
 		this.setRawProp('value', value);
 		clampedNumberValueProp.apply(
 			value,
@@ -170,36 +169,27 @@ export class KolMeter extends BaseWebComponent<MeterApi> implements WebComponent
 	}
 
 	public componentWillLoad(): void {
-		this.initRenderProps(meterPropsConfig);
-
 		this.watchHigh(this._high);
-		labelProp.apply(this._label, (v) => this.setRenderProp('label', v));
+		this.watchLabel(this._label);
 		this.watchLow(this._low);
-		maxProp.apply(this._max, (v) => {
-			this.setRenderProp('max', v);
-			this.watchValue(this.getRawProp('value'));
-		});
-		minProp.apply(this._min, (v) => {
-			this.setRenderProp('min', v);
-			this.watchValue(this.getRawProp('value'));
-		});
+		this.watchMax(this._max);
+		this.watchMin(this._min);
 		this.watchOptimum(this._optimum);
-		orientationProp.apply(this._orientation, (v) => this.setRenderProp('orientation', v));
-		unitProp.apply(this._unit, (v) => this.setRenderProp('unit', v));
+		this.watchOrientation(this._orientation);
+		this.watchUnit(this._unit);
 		this.watchValue(this._value);
 	}
 
 	public render(): JSX.Element {
-		const { high, low, optimum } = this.meterData;
 		return (
 			<Host>
 				<MeterFC
-					high={high}
+					high={this.getRenderProp('high')}
 					label={this.getRenderProp('label')}
-					low={low}
+					low={this.getRenderProp('low')}
 					max={this.getRenderProp('max')}
 					min={this.getRenderProp('min')}
-					optimum={optimum}
+					optimum={this.getRenderProp('optimum')}
 					orientation={this.getRenderProp('orientation')}
 					unit={this.getRenderProp('unit')}
 					value={this.getRenderProp('value')}

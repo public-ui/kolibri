@@ -1,10 +1,8 @@
 import { KolTreeItemTag } from '../../core/component-names';
-import type { TreeItemProps } from '../../schema';
 import { executeSnapshotTests } from '../../utils/testing';
-
 import { KolTreeItem } from './component';
 
-executeSnapshotTests<TreeItemProps>(
+executeSnapshotTests(
 	KolTreeItemTag,
 	[KolTreeItem],
 	[
@@ -13,5 +11,6 @@ executeSnapshotTests<TreeItemProps>(
 		{ _label: 'Label', _href: 'https://example.com', _open: true },
 		{ _label: 'Label', _href: 'https://example.com', _active: false },
 		{ _label: 'Label', _href: 'https://example.com', _active: true },
+		{ _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }], _href: 'https://example.com' },
 	],
 );

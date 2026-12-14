@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { type E2EPage, test } from '@stencil/playwright';
+
 import { setContentWithRetry } from './utils/setContentWithRetry';
 
 /**
@@ -248,4 +249,3 @@ const testInputBehaviorContract = <ElementType extends { _touched?: boolean; _va
 };
 
 export { callback, EXPERIMENTAL_MODE_HEAD, insertAfterStartup, kolEvent, nativeEvent, readFormData, registerWithReflectInputValues, testInputBehaviorContract };
-export type { BehaviorContract, ContractEntry };

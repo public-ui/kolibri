@@ -11,8 +11,6 @@
 	@include kol-icon-styles();
 
 	.kol-table {
-		$root: &;
-
 		--kol-table-selection-col-width: var(--a11y-min-size);
 
 		display: block;
@@ -20,7 +18,7 @@
 		max-width: 100%;
 
 		&__scroll-container {
-			@at-root #{$root}:has(#{$root}__focus-element:focus) & {
+			.kol-table:has(.kol-table__focus-element:focus) & {
 				/* @see https://remysharp.com/til/css/focus-ring-default-styles */
 				outline: 5px auto Highlight;
 				outline: 5px auto -webkit-focus-ring-color;
@@ -40,15 +38,12 @@
 		}
 
 		// table without caption but settings needs space above for the settings button
-		kol-table-settings-wc:not(:has(~ &__scroll-container &__caption)) {
-			display: block;
+		&__settings:not(:has(~ &__scroll-container &__caption)) {
 			min-height: var(--a11y-min-size);
 		}
 
-		&__sort-button {
-			.kol-button {
-				color: inherit;
-			}
+		&__sort-button.kol-button {
+			color: inherit;
 		}
 
 		&__sort {
@@ -117,7 +112,8 @@
 
 				position: sticky !important;
 				left: 0;
-				z-index: 2;
+				// sticky cols must lay over components in cols (inputs, selects, ...)
+				z-index: 7;
 				width: var(--kol-table-selection-col-width, auto);
 				min-width: var(--a11y-min-size);
 				min-height: var(--a11y-min-size);
@@ -136,14 +132,15 @@
 			&--sticky-right {
 				background-color: white;
 				position: sticky !important;
-				z-index: 1;
+				// sticky cols must lay over components in cols (inputs, ...)
+				z-index: 7;
 			}
 
 			&--sticky-left:nth-last-child(1 of .kol-table__cell--sticky-left) {
 				border-right: 2px solid black;
 			}
 
-			&--sticky-right:nth-child(1 of .kol-table__cell--sticky-left) {
+			&--sticky-right:nth-child(1 of .kol-table__cell--sticky-right) {
 				border-left: 2px solid black;
 			}
 		}
@@ -193,6 +190,7 @@
 				display: block;
 				position: absolute;
 				inset: auto;
+				// checkbox icon above background
 				z-index: 1;
 			}
 
@@ -260,7 +258,8 @@
 			right: 0;
 			bottom: 0;
 			left: 0;
-			z-index: 1;
+			// the loader covers the cells and the sticky columns; a sticky head of a theme stays above it
+			z-index: 8;
 			align-items: center;
 			justify-content: center;
 		}

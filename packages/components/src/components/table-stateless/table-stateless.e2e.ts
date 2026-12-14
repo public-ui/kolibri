@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
 import type { KoliBriTableSelection, KoliBriTableSelectionKeys, SortEventPayload, TableHeaderCellsPropType } from '../../schema';
 
 const DATA = [{ id: '1001' }, { id: '1002' }, { id: '1003' }, { id: '1004' }];
@@ -128,6 +129,16 @@ test.describe('kol-table-stateless', () => {
 			await expect(callbackPromise).resolves.toEqual([DATA[2].id, DATA[0].id]);
 		});
 
+		test('it shows the name of a selection input as tooltip on focus', async ({ page }) => {
+			const kolTableStateless = page.locator('kol-table-stateless');
+			const cell = kolTableStateless.locator('td.kol-table__cell--selection').first();
+
+			await cell.getByLabel(`Selection for ${DATA[0].id}`).focus();
+
+			await expect.poll(() => cell.locator('.kol-tooltip__floating').evaluate((element) => element.classList.contains('show'))).toBe(true);
+			await expect(cell.locator('.kol-tooltip__floating')).toContainText(`Selection for ${DATA[0].id}`);
+		});
+
 		test('it prevents selecting disabled rows', async ({ page }) => {
 			const kolTableStateless = page.locator('kol-table-stateless');
 			const disabledCheckbox = kolTableStateless.getByLabel(`Selection for ${DATA[1].id}`);
@@ -247,6 +258,43 @@ test.describe('kol-table-stateless', () => {
 		// No external element found — fall back to internal caption.
 		await expect(table).toHaveAttribute('aria-labelledby', 'caption');
 		await expect(table.locator('caption')).toHaveText('Internal');
+	});
+
+	test('releases the external label references when _ariaLabelledby is emptied or set to a missing ID', async ({ page }) => {
+		await page.locator('body').evaluate((body: HTMLBodyElement) => {
+			const external = document.createElement('span');
+			external.id = 'external-caption';
+			external.textContent = 'External Caption';
+			body.prepend(external);
+		});
+		const kolTableStateless = page.locator('kol-table-stateless');
+		const table = kolTableStateless.locator('table');
+		const setAriaLabelledby = (value: string) =>
+			kolTableStateless.evaluate((el: HTMLKolTableStatelessElement, nextValue: string) => {
+				(el as unknown as { _ariaLabelledby: string })._ariaLabelledby = nextValue;
+			}, value);
+		const externalStillReferenced = () =>
+			table.evaluate((element) => {
+				const refs = (element as unknown as { ariaLabelledByElements?: (Element | null)[] | null }).ariaLabelledByElements;
+				return refs?.some((ref) => ref instanceof HTMLElement && ref.id === 'external-caption') ?? false;
+			});
+		await kolTableStateless.evaluate((el: HTMLKolTableStatelessElement) => {
+			el._label = 'Internal Fallback';
+		});
+		await setAriaLabelledby('external-caption');
+		await page.waitForChanges();
+		await expect(table).not.toHaveAttribute('aria-labelledby', 'caption');
+
+		// Explicit element references win over the aria-labelledby content attribute: pointing
+		// _ariaLabelledby at an ID without an element or emptying it must release them, so the
+		// caption fallback names the table again.
+		for (const value of ['does-not-exist', '']) {
+			await setAriaLabelledby(value);
+			await page.waitForChanges();
+			await expect(table).toHaveAttribute('aria-labelledby', 'caption');
+			await expect(table.locator('caption')).toHaveText('Internal Fallback');
+			expect(await externalStillReferenced()).toBe(false);
+		}
 	});
 
 	test.describe('Keyboard access to the scroll container', () => {

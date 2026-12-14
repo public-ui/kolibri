@@ -1,14 +1,9 @@
 @use '../functions/to-rem' as *;
 @use '../breakpoints' as *;
 @use '../mixins/focus-outline' as *;
-@use '../mixins/icon' as *;
 
 @layer kol-theme-component {
-	@include icon;
-
 	.kol-accordion {
-		$root: &;
-
 		background: var(--color-white-100);
 		border-radius: 6px;
 
@@ -116,7 +111,7 @@
 				color: var(--color-black-60);
 			}
 
-			#{$root}__content {
+			.kol-accordion__content {
 				color: var(--color-black-70);
 			}
 		}

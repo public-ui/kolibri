@@ -1,10 +1,8 @@
 @use '../../mixins/to-rem' as *;
-@use './icon' as *;
 @use './input-text' as *;
 
 @mixin select {
 	@include input-text;
-	@include icon;
 
 	.kol-select {
 		border: none;
@@ -84,11 +82,6 @@
 
 		&:has(.kol-input-container__adornment--end .kol-input-container__smart-button + .kol-input-container__icon) .kol-select {
 			border-right-width: to-rem(76);
-		}
-
-		.kol-input-container__container {
-			position: relative;
-			z-index: 1;
 		}
 	}
 }
