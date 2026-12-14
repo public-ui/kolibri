@@ -44,7 +44,9 @@ describe('the inline markdown rendering of a label', () => {
 		expect(md('This is ~~strikethrough~~ text')).toBe('This is <s>strikethrough</s> text');
 		expect(md('Source code like `y = mx + n` is possible')).toBe('Source code like <code>y = mx + n</code> is possible');
 		expect(md('First line\nsecond line')).toBe('First line<br>\nsecond line');
-		expect(md('Details on [our website](https://public-ui.github.io)')).toBe('Details on <a href="https://public-ui.github.io">our website</a>');
+		expect(md('Details on [our website](https://public-ui.github.io)')).toBe(
+			'Details on <kol-link _href="https://public-ui.github.io" _label="our website"></kol-link>',
+		);
 	});
 
 	it('combines the inline elements with each other', () => {
@@ -95,12 +97,17 @@ describe('the inline markdown rendering of a label', () => {
 	});
 
 	it('renders a link to an http and to an https URL', () => {
-		expect(md('[Link](https://example.com)')).toBe('<a href="https://example.com">Link</a>');
-		expect(md('[Link](http://example.com)')).toBe('<a href="http://example.com">Link</a>');
+		expect(md('[Link](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Link"></kol-link>');
+		expect(md('[Link](http://example.com)')).toBe('<kol-link _href="http://example.com" _label="Link"></kol-link>');
 	});
 
-	it('renders a link with the other inline elements in its text', () => {
-		expect(md('[**Bold** link](https://example.com)')).toBe('<a href="https://example.com"><strong>Bold</strong> link</a>');
+	it('renders a link and keeps the label plain text without the inline tags', () => {
+		expect(md('[**Bold** link](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Bold link"></kol-link>');
+		expect(md('[Line one\nLine two](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Line one Line two"></kol-link>');
+	});
+
+	it('keeps a link with an empty text literal', () => {
+		expect(md('[](https://example.com)')).toBe('[](https://example.com)');
 	});
 
 	it('keeps links with another scheme and images literal', () => {
