@@ -108,6 +108,7 @@ export const SingleSelectCases = ({ blockIdPrefix, snapshotOnly, ...props }: Sin
 							{
 								value: 'hh',
 								label: 'Hamburg',
+								disabled: true,
 							},
 							{
 								value: 'he',
@@ -146,6 +147,7 @@ export const SingleSelectCases = ({ blockIdPrefix, snapshotOnly, ...props }: Sin
 							{
 								value: 'sh',
 								label: 'Schleswig-Holstein',
+								disabled: true,
 							},
 							{
 								value: 'th',
