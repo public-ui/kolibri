@@ -66,12 +66,12 @@
 		"import": "./dist/index.js"
 	},
 	"devDependencies": {
-		"@angular/common": "21.2.25",
-		"@angular/compiler": "21.2.25",
-		"@angular/compiler-cli": "21.2.25",
-		"@angular/core": "21.2.25",
-		"@angular/platform-browser": "21.2.25",
-		"@angular/platform-browser-dynamic": "21.2.25",
+		"@angular/common": "21.2.27",
+		"@angular/compiler": "21.2.27",
+		"@angular/compiler-cli": "21.2.27",
+		"@angular/core": "21.2.27",
+		"@angular/platform-browser": "21.2.27",
+		"@angular/platform-browser-dynamic": "21.2.27",
 		"@public-ui/components": "workspace:*",
 		"@swc/core": "1.16.22",
 		"happy-dom": "21.0.4",
@@ -82,7 +82,7 @@
 		"typescript": "5.9.3",
 		"unplugin-swc": "2.0.0",
 		"vitest": "4.1.12",
-		"zone.js": "0.16.3"
+		"zone.js": "0.16.4"
 	},
 	"peerDependencies": {
 		"@angular/core": "21.x",
