@@ -679,22 +679,20 @@ exports[`kol-input-file should render with _label="Label" _name="field" _placeho
           </div>
         </div>
       </div>
-      <span>
-        <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
+        <span class="visually-hidden">
+          kol-error
+        </span>
+        <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
+        <div class="kol-alert__content">
           <span class="visually-hidden">
-            kol-error
+            kol-form-field-error-addon
           </span>
-          <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
-          <div class="kol-alert__content">
-            <span class="visually-hidden">
-              kol-form-field-error-addon
-            </span>
-            <span id="input-file-msg-nonce">
-              Es ist ein Fehler aufgetreten
-            </span>
-          </div>
+          <span id="input-file-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
-      </span>
+      </div>
     </div>
   </template>
 </kol-input-file>
@@ -740,22 +738,20 @@ exports[`kol-input-file should render with _label="Label" _name="field" _placeho
           </div>
         </div>
       </div>
-      <span>
-        <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
+        <span class="visually-hidden">
+          kol-error
+        </span>
+        <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
+        <div class="kol-alert__content">
           <span class="visually-hidden">
-            kol-error
+            kol-form-field-error-addon
           </span>
-          <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
-          <div class="kol-alert__content">
-            <span class="visually-hidden">
-              kol-form-field-error-addon
-            </span>
-            <span id="input-file-msg-nonce">
-              Es ist ein Fehler aufgetreten
-            </span>
-          </div>
+          <span id="input-file-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
-      </span>
+      </div>
     </div>
   </template>
 </kol-input-file>
