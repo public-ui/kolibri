@@ -1,6 +1,5 @@
 import {
 	boundaryCountProp,
-	customClassProp,
 	labelProp,
 	pageProp,
 	pageSizeOptionsProp,
@@ -26,7 +25,7 @@ import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
  */
 export const paginationPropsConfig = {
 	required: [labelProp, pageProp, paginationCallbacksProp, paginationMaxProp],
-	optional: [boundaryCountProp, customClassProp, pageSizeOptionsProp, pageSizeProp, paginationHasButtonsProp, siblingCountProp, tooltipAlignProp],
+	optional: [boundaryCountProp, pageSizeOptionsProp, pageSizeProp, paginationHasButtonsProp, siblingCountProp, tooltipAlignProp],
 } as const satisfies PropsConfigShape;
 
 export type PaginationApi = ApiFromConfig<

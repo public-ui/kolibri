@@ -10,7 +10,6 @@ import type { PaginationRenderProps } from '../../internal/functional-components
 import { createPaginationItem } from '../../internal/functional-components/pagination/item';
 import type {
 	BoundaryCountPropType,
-	CustomClassPropType,
 	KoliBriPaginationButtonCallbacks,
 	LabelPropType,
 	MaxPropType,
@@ -59,18 +58,6 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@Watch('_boundaryCount')
 	public watchBoundaryCount(value?: BoundaryCountPropType): void {
 		this.item.applyBoundaryCount(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 * @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.item.applyCustomClass(value);
 	}
 
 	/**
@@ -177,7 +164,6 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 		this.item.load(
 			{
 				boundaryCount: this._boundaryCount,
-				customClass: this._customClass,
 				hasButtons: this._hasButtons,
 				label: this._label,
 				max: this._max,

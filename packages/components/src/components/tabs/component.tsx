@@ -420,7 +420,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 				{
 					_ariaControls: `${this.tabsId}-panel-${index}`,
 					_ariaSelected: isSelected,
-					_customClass: isSelected ? 'selected' : '',
 					_disabled: tab._disabled,
 					_hideLabel: tab._hideLabel,
 					_icons: tab._icons,
@@ -431,7 +430,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 					_tabIndex: isSelected ? 0 : -1,
 					_tooltipAlign: tab._tooltipAlign,
 					_value: index,
-					_variant: isSelected ? 'custom' : undefined,
+					_variant: isSelected ? 'selected' : undefined,
 				},
 				this.host,
 			);

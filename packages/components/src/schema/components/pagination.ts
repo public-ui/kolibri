@@ -1,5 +1,5 @@
 import type { Callback } from '../enums';
-import type { PropCustomClass, PropLabel, PropMax, PropTooltipAlign } from '../props';
+import type { PropLabel, PropMax, PropTooltipAlign } from '../props';
 import type { EventValueOrEventCallback, Stringified } from '../types';
 
 export type KoliBriPaginationButtonCallbacks = {
@@ -42,7 +42,6 @@ type OptionalProps = {
 	pageSize: number;
 	pageSizeOptions: Stringified<number[]>;
 	siblingCount: number;
-} & PropCustomClass &
-	PropTooltipAlign;
+} & PropTooltipAlign;
 
 export type KoliBriPaginationProps = RequiredProps & OptionalProps;

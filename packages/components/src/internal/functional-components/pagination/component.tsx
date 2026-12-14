@@ -45,7 +45,6 @@ export type PaginationFCProps = FunctionalComponentProps<PaginationApi> & {
 export const PaginationContentFC: FC<PaginationFCProps> = (props) => {
 	const {
 		boundaryCount,
-		customClass,
 		getButtonFcProps,
 		handlePageClick,
 		hasButtons,
@@ -67,7 +66,6 @@ export const PaginationContentFC: FC<PaginationFCProps> = (props) => {
 				{...getButtonFcProps(
 					`navigation-${position}`,
 					{
-						_customClass: customClass,
 						_disabled: disabled,
 						_icons: icons,
 						_hideLabel: true,
@@ -89,7 +87,7 @@ export const PaginationContentFC: FC<PaginationFCProps> = (props) => {
 					<ButtonFC
 						{...getButtonFcProps(
 							`page-${item}`,
-							{ _ariaDescription: ariaDescription, _customClass: customClass, _label: pageText },
+							{ _ariaDescription: ariaDescription, _label: pageText },
 							{ 'aria-current': 'page', class: `${paginationBem('button', { selected: true })} selected` },
 						)}
 					/>
@@ -99,7 +97,6 @@ export const PaginationContentFC: FC<PaginationFCProps> = (props) => {
 							`page-${item}`,
 							{
 								_ariaDescription: ariaDescription,
-								_customClass: customClass,
 								_label: pageText,
 								_on: { onClick: (event: Event) => handlePageClick(event, item) },
 							},

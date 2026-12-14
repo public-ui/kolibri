@@ -38,7 +38,6 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 		ariaExpanded,
 		ariaOwns,
 		class: hostClass,
-		customClass,
 		disabled,
 		download,
 		handleAnchorClick,
@@ -83,7 +82,6 @@ export const LinkFC: FC<LinkFCProps> = (props, children) => {
 			block="kol-link"
 			ref={ref}
 			class={clsx(hostClass, {
-				[customClass]: variant.includes('custom') && customClass.length > 0,
 				[classNameFromVariant(variant, 'link')]: variant.length > 0,
 			})}
 			modifiers={{

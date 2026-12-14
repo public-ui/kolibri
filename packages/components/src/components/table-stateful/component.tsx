@@ -502,7 +502,6 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		const positionLabel = position === 'top' ? translate('kol-pagination-position-top') : translate('kol-pagination-position-bottom');
 		return {
 			boundaryCount: this.pagination._boundaryCount,
-			customClass: this.pagination._customClass,
 			hasButtons: this.pagination._hasButtons,
 			on: this.handlePagination,
 			page: this.pagination._page,
