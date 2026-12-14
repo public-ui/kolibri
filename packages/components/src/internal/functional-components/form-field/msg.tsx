@@ -22,25 +22,23 @@ export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, label,
 	const msgAddon = translate('kol-form-field-error-addon', { placeholders: { label: trimLabel(label) } });
 
 	return (
-		<span>
-			<AlertFC
-				alert={hideMsg ? false : (message?._alert ?? alert === true)}
-				class={clsx('kol-form-field__msg', hideMsg && 'visually-hidden', classNames)}
-				closerAriaDescriptionId={createRelatedUniqueId(id, 'msg-closer-description')}
-				handleCloserClick={() => undefined}
-				hasCloser={false}
-				headingId={createRelatedUniqueId(id, 'msg-heading')}
-				label=""
-				level={0}
-				refCloserButton={() => undefined}
-				refCloserTooltip={() => undefined}
-				type={message?._type ?? 'error'}
-				variant="msg"
-				{...other}
-			>
-				<span class="visually-hidden">{msgAddon}</span>
-				<span id={createRelatedUniqueId(id, 'msg')}>{message?._description || undefined}</span>
-			</AlertFC>
-		</span>
+		<AlertFC
+			alert={hideMsg ? false : (message?._alert ?? alert === true)}
+			class={clsx('kol-form-field__msg', hideMsg && 'visually-hidden', classNames)}
+			closerAriaDescriptionId={createRelatedUniqueId(id, 'msg-closer-description')}
+			handleCloserClick={() => undefined}
+			hasCloser={false}
+			headingId={createRelatedUniqueId(id, 'msg-heading')}
+			label=""
+			level={0}
+			refCloserButton={() => undefined}
+			refCloserTooltip={() => undefined}
+			type={message?._type ?? 'error'}
+			variant="msg"
+			{...other}
+		>
+			<span class="visually-hidden">{msgAddon}</span>
+			<span id={createRelatedUniqueId(id, 'msg')}>{message?._description || undefined}</span>
+		</AlertFC>
 	);
 };
