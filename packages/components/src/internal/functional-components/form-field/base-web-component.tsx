@@ -194,6 +194,14 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		if (!target || !('ariaControlsElements' in target)) {
 			return;
 		}
+		// Writing a null reference would clear the control's whole `aria-controls` attribute — an
+		// external absence must not undo an attribution the control carries of its own (e.g. the
+		// combobox input references its listbox; the attribute is required for the role). The sync
+		// therefore only writes while an external value exists or while it still owns pushed
+		// references to clear.
+		if (!this.ariaControlsValue && !this.pushedControlsElements?.length) {
+			return;
+		}
 		const elements = resolveTargets(this.host, this.ariaControlsValue);
 		const pushed = this.pushedControlsElements;
 		const changed =
