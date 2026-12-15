@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "32 changed – 0 of 32 approved, review pending",
-	"computedAt": "2026-12-14T15:22:50.509Z",
+	"description": "6 changed – 0 of 6 approved, review pending",
+	"computedAt": "2026-12-15T09:29:26.419Z",
 	"pr": 11856,
-	"head": "76361581adf1aaceeae79c993fb97903e535c45c",
-	"digest": "sha256:95f014527c822702f261416b5cd69470916a305a0c1ee8d92749204881c867cf",
+	"head": "39d25e0912176b9a7f35bb4345ee811faefc46c6",
+	"digest": "sha256:61613d6ebfb0e5c6512ef636e619b16773243a2edb76e624a46f8eb4bfc2b2bc",
 	"counts": {
-		"changes": 32,
-		"open": 32,
+		"changes": 6,
+		"open": 6,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -16,107 +16,11 @@
 	},
 	"reviewers": [],
 	"items": {
-		"test-tag-name-transformer/handout-basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-bwst/tabs-create-button--create-button": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-bwst/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/handout-basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-default/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-adjust-height--adjust-height": {
 			"state": "open",
 			"notes": []
 		},
@@ -128,19 +32,11 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-kern/tabs-basic--regular": {
 			"state": "open",
 			"notes": []
 		},
 		"theme-kern/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/tabs-icons-only--icons-only": {
 			"state": "open",
 			"notes": []
 		}

@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11856,
-	"head": "76361581adf1aaceeae79c993fb97903e535c45c",
+	"head": "39d25e0912176b9a7f35bb4345ee811faefc46c6",
 	"repository": "public-ui/kolibri",
-	"runId": 49316472342,
-	"generatedAt": "2026-12-14T15:22:47.787Z",
-	"digest": "sha256:95f014527c822702f261416b5cd69470916a305a0c1ee8d92749204881c867cf",
+	"runId": 49505034441,
+	"generatedAt": "2026-12-15T09:29:25.684Z",
+	"digest": "sha256:61613d6ebfb0e5c6512ef636e619b16773243a2edb76e624a46f8eb4bfc2b2bc",
 	"baseline": {
 		"sha": "2a23b02d2d6066d187e9caf11d4fdcb171476005",
 		"ref": "develop",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2683,
-		"changed": 32,
+		"unchanged": 2709,
+		"changed": 6,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -43,24 +43,19 @@
 				}
 			},
 			"summary": {
-				"unchanged": 0,
-				"changed": 1,
+				"unchanged": 1,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:af72a478adb67d1d8a386764b14cbb9b8173e98c4ca2a6c336dbbe3b65266dcb",
+			"digest": "sha256:1b3f787b201d5886dc638af3fc96a68d4de6de23bd6db4684d8cf432a1c83f56",
 			"items": [
 				{
 					"name": "handout-basic",
-					"route": "handout/basic",
-					"status": "changed",
-					"hash": "sha256:6d258b0e977f8e82bed70bd7c59b298f9af6f82b93e6b46aefa670a03705e3a2",
-					"diffPixels": 395,
-					"diffRatio": 0.000076,
-					"expected": "test-tag-name-transformer/handout-basic.expected.png",
-					"actual": "test-tag-name-transformer/handout-basic.actual.png",
-					"diff": "test-tag-name-transformer/handout-basic.diff.png"
+					"route": "handout-basic",
+					"status": "unchanged",
+					"hash": "sha256:f855d0066f3aa4e11dba040b77c3db12af399ff27d72f2120559a13dcde61d1f"
 				}
 			],
 			"errors": [],
@@ -85,13 +80,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 6,
+				"unchanged": 451,
+				"changed": 1,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:f1bce01bb96e81bd29ce7d383df5417662318c0f5b841529b7267bef5be570de",
+			"digest": "sha256:0d79b0b36f1ba33c12206bdb1e91b75d1fe265f56be2aa7ec3a8cefa03334154",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2207,14 +2202,9 @@
 				},
 				{
 					"name": "scenarios-focus-elements-component-tabs",
-					"route": "scenarios/focus-elements?component=tabs",
-					"status": "changed",
-					"hash": "sha256:693653fe3eb105dd24dff1a35a8ce99d0472ff3479aa5683f8a69518c450b20f",
-					"diffPixels": 592,
-					"diffRatio": 0.023216,
-					"expected": "theme-bwst/scenarios-focus-elements-component-tabs.expected.png",
-					"actual": "theme-bwst/scenarios-focus-elements-component-tabs.actual.png",
-					"diff": "theme-bwst/scenarios-focus-elements-component-tabs.diff.png"
+					"route": "scenarios-focus-elements-component-tabs",
+					"status": "unchanged",
+					"hash": "sha256:013dda2642d4a13f9705811dd65fdcfe5dc44392117dd7e34c800ffad1a817ec"
 				},
 				{
 					"name": "scenarios-focus-elements-component-textarea",
@@ -2350,14 +2340,9 @@
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
-					"route": "scenarios/label-lang",
-					"status": "changed",
-					"hash": "sha256:e914e162c7eb29b637fec7f9ced384f4dd668567dc45b8c01e7bb0895aea0728",
-					"diffPixels": 5182,
-					"diffRatio": 0.124952,
-					"expected": "theme-bwst/scenarios-label-lang--label-lang-tabs.expected.png",
-					"actual": "theme-bwst/scenarios-label-lang--label-lang-tabs.actual.png",
-					"diff": "theme-bwst/scenarios-label-lang--label-lang-tabs.diff.png"
+					"route": "scenarios-label-lang",
+					"status": "unchanged",
+					"hash": "sha256:b0f33fb793548ed9111a40be1bc6803017a93bc5f87d222da1323843b3953d8e"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
@@ -2643,47 +2628,32 @@
 				},
 				{
 					"name": "tabs-basic--icons",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:ee2793338efdf19f5368a78e124acb1fcb63d03709a70c2a0a12dc1db6518276",
-					"diffPixels": 810,
-					"diffRatio": 0.008575,
-					"expected": "theme-bwst/tabs-basic--icons.expected.png",
-					"actual": "theme-bwst/tabs-basic--icons.actual.png",
-					"diff": "theme-bwst/tabs-basic--icons.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:ea5a504a504a57b2e4f122416917ae77508129565068fb60c918b3f4275d9736"
 				},
 				{
 					"name": "tabs-basic--regular",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:53368831aee77d46377e0fa0e9bc9a6684cf7d3beb671785cf70c046f030a5aa",
-					"diffPixels": 629,
-					"diffRatio": 0.007654,
-					"expected": "theme-bwst/tabs-basic--regular.expected.png",
-					"actual": "theme-bwst/tabs-basic--regular.actual.png",
-					"diff": "theme-bwst/tabs-basic--regular.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:2146dac9b7f4dd55e02f692835efa74298fb98ca92fae3738332417f7c292039"
 				},
 				{
 					"name": "tabs-create-button--create-button",
 					"route": "tabs/create-button",
 					"status": "changed",
-					"hash": "sha256:786883bec69e48176927168ddc5f58e61a6acf444a0fc425e9c7b3b66007e874",
-					"diffPixels": 629,
-					"diffRatio": 0.006659,
+					"hash": "sha256:6f671dcbb7297020d65288839b4ff0a6761a029b9ca8bdb387cd5f8b890f9b65",
+					"diffPixels": 161,
+					"diffRatio": 0.001704,
 					"expected": "theme-bwst/tabs-create-button--create-button.expected.png",
 					"actual": "theme-bwst/tabs-create-button--create-button.actual.png",
 					"diff": "theme-bwst/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
-					"route": "tabs/icons-only",
-					"status": "changed",
-					"hash": "sha256:2da99b65c26023086c0620b5167ee7fc8764cb070da00fc2d8761d0aaf162721",
-					"diffPixels": 308,
-					"diffRatio": 0.010978,
-					"expected": "theme-bwst/tabs-icons-only--icons-only.expected.png",
-					"actual": "theme-bwst/tabs-icons-only--icons-only.actual.png",
-					"diff": "theme-bwst/tabs-icons-only--icons-only.diff.png"
+					"route": "tabs-icons-only",
+					"status": "unchanged",
+					"hash": "sha256:7c2a22cf28f8eccbf98d03f308153421c8d64f8ff6d171b54faec1b38c09674c"
 				},
 				{
 					"name": "textarea-adjust-height--adjust-height",
@@ -2858,13 +2828,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 7,
+				"unchanged": 452,
+				"changed": 1,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:42a34bbb372150c35edc5d84f054d86724c903e80d900a8aa1e071c072de64a1",
+			"digest": "sha256:4dd147407acfe293f094ca083e3e1c24d9aff9932d0a3ece6a688b78f4b48fbb",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -3246,14 +3216,9 @@
 				},
 				{
 					"name": "handout-basic",
-					"route": "handout/basic",
-					"status": "changed",
-					"hash": "sha256:6d258b0e977f8e82bed70bd7c59b298f9af6f82b93e6b46aefa670a03705e3a2",
-					"diffPixels": 395,
-					"diffRatio": 0.000076,
-					"expected": "theme-default/handout-basic.expected.png",
-					"actual": "theme-default/handout-basic.actual.png",
-					"diff": "theme-default/handout-basic.diff.png"
+					"route": "handout-basic",
+					"status": "unchanged",
+					"hash": "sha256:f855d0066f3aa4e11dba040b77c3db12af399ff27d72f2120559a13dcde61d1f"
 				},
 				{
 					"name": "heading-basic--basic",
@@ -4991,14 +4956,9 @@
 				},
 				{
 					"name": "scenarios-focus-elements-component-tabs",
-					"route": "scenarios/focus-elements?component=tabs",
-					"status": "changed",
-					"hash": "sha256:853bef472432822b216e369ca77f3339e56cc4e80d150097aa4366d466a02f2c",
-					"diffPixels": 356,
-					"diffRatio": 0.006899,
-					"expected": "theme-default/scenarios-focus-elements-component-tabs.expected.png",
-					"actual": "theme-default/scenarios-focus-elements-component-tabs.actual.png",
-					"diff": "theme-default/scenarios-focus-elements-component-tabs.diff.png"
+					"route": "scenarios-focus-elements-component-tabs",
+					"status": "unchanged",
+					"hash": "sha256:a693ffc85d904c20df38e1ff6a46c759db913027b82d2388fa4d22f3bac75274"
 				},
 				{
 					"name": "scenarios-focus-elements-component-textarea",
@@ -5134,14 +5094,9 @@
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
-					"route": "scenarios/label-lang",
-					"status": "changed",
-					"hash": "sha256:d370aa82a1d3c5770b120a93691f553a6bfefb424c9ccee620aed3ef4943ca4a",
-					"diffPixels": 4381,
-					"diffRatio": 0.04422,
-					"expected": "theme-default/scenarios-label-lang--label-lang-tabs.expected.png",
-					"actual": "theme-default/scenarios-label-lang--label-lang-tabs.actual.png",
-					"diff": "theme-default/scenarios-label-lang--label-lang-tabs.diff.png"
+					"route": "scenarios-label-lang",
+					"status": "unchanged",
+					"hash": "sha256:7ebfb4fc5f973003e459201b309d3a81a40f68917798e0c5796ad99437efc019"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
@@ -5427,47 +5382,32 @@
 				},
 				{
 					"name": "tabs-basic--icons",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:d0556a390cfee976a85f3a36e73c23824b1b51d351b85e76ec642f7c762e0f2c",
-					"diffPixels": 692,
-					"diffRatio": 0.007572,
-					"expected": "theme-default/tabs-basic--icons.expected.png",
-					"actual": "theme-default/tabs-basic--icons.actual.png",
-					"diff": "theme-default/tabs-basic--icons.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:0f9a3ba249fcd2764536ed2638debbd4ce1f9e3527e3af38c61e051278955c40"
 				},
 				{
 					"name": "tabs-basic--regular",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:410f1759d6f94b8f6ee4275850a26b87728906296f1b0c12c3be8e2bd4ad3d8a",
-					"diffPixels": 501,
-					"diffRatio": 0.006333,
-					"expected": "theme-default/tabs-basic--regular.expected.png",
-					"actual": "theme-default/tabs-basic--regular.actual.png",
-					"diff": "theme-default/tabs-basic--regular.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:a5ea1bd21b84b6418fb5f014b0e3375289299480e1c31b8b46071225003d9795"
 				},
 				{
 					"name": "tabs-create-button--create-button",
 					"route": "tabs/create-button",
 					"status": "changed",
-					"hash": "sha256:5d7e6f404b892356bba4a500e6be3f4a85d19f6bef96cdd3d4219009701fb224",
-					"diffPixels": 501,
-					"diffRatio": 0.005482,
+					"hash": "sha256:8cc5a42bb9f3926dcb4e6d7def9217614e766973283e837aeb6b3f3ea279301b",
+					"diffPixels": 234,
+					"diffRatio": 0.00256,
 					"expected": "theme-default/tabs-create-button--create-button.expected.png",
 					"actual": "theme-default/tabs-create-button--create-button.actual.png",
 					"diff": "theme-default/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
-					"route": "tabs/icons-only",
-					"status": "changed",
-					"hash": "sha256:748ad17299cf002b3987554cde7931e7e0919e4ba7e4da8b96037ff295c78cd5",
-					"diffPixels": 88,
-					"diffRatio": 0.002229,
-					"expected": "theme-default/tabs-icons-only--icons-only.expected.png",
-					"actual": "theme-default/tabs-icons-only--icons-only.actual.png",
-					"diff": "theme-default/tabs-icons-only--icons-only.diff.png"
+					"route": "tabs-icons-only",
+					"status": "unchanged",
+					"hash": "sha256:0eb09d4ff9a2b8b3eb738ebd86b1dd5534c97a704402b450586e1a3c2ff8d4e4"
 				},
 				{
 					"name": "textarea-adjust-height--adjust-height",
@@ -5642,13 +5582,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 5,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:2493ce4f79b2817c79b1d183a0d1bfec966ade376989d3fd040afe5e5c492b32",
+			"digest": "sha256:9d4c6e022e6b663aea4cffcc8bbdbdaa19fc44e22c16d97ebb29654406714c4c",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -7902,14 +7842,9 @@
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
-					"route": "scenarios/label-lang",
-					"status": "changed",
-					"hash": "sha256:447ddf76920d76048739130e07937dd1add0c4c650419032d82c1b33984a6ac6",
-					"diffPixels": 1710,
-					"diffRatio": 0.027488,
-					"expected": "theme-desy/scenarios-label-lang--label-lang-tabs.expected.png",
-					"actual": "theme-desy/scenarios-label-lang--label-lang-tabs.actual.png",
-					"diff": "theme-desy/scenarios-label-lang--label-lang-tabs.diff.png"
+					"route": "scenarios-label-lang",
+					"status": "unchanged",
+					"hash": "sha256:e015fae0d545e6053e4d34edfe8838352ab9201fd23aab17c47eb10d06622b04"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
@@ -8195,47 +8130,27 @@
 				},
 				{
 					"name": "tabs-basic--icons",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:602dde4f61d53ecb042b42f8b6256ae859b6f2e2f3610cbd8c817fb53c9367fc",
-					"diffPixels": 252,
-					"diffRatio": 0.002202,
-					"expected": "theme-desy/tabs-basic--icons.expected.png",
-					"actual": "theme-desy/tabs-basic--icons.actual.png",
-					"diff": "theme-desy/tabs-basic--icons.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:08125703161426c26642c62af284f4fb5e4b62600356d07a25c3f2925080c5c2"
 				},
 				{
 					"name": "tabs-basic--regular",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:644bfedb374556287f826506a8cf7bfef32da20478a48cfab4cb2a66ee40b3ca",
-					"diffPixels": 180,
-					"diffRatio": 0.001762,
-					"expected": "theme-desy/tabs-basic--regular.expected.png",
-					"actual": "theme-desy/tabs-basic--regular.actual.png",
-					"diff": "theme-desy/tabs-basic--regular.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:823b83fd26f10ea8d34563eeb7b9b687031227663f099cdda082f67e749c130e"
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs/create-button",
-					"status": "changed",
-					"hash": "sha256:52537340c963e7cbb47ae3287f3f0cdb8e2763bb346c232a385ce407d8c2cbde",
-					"diffPixels": 180,
-					"diffRatio": 0.001573,
-					"expected": "theme-desy/tabs-create-button--create-button.expected.png",
-					"actual": "theme-desy/tabs-create-button--create-button.actual.png",
-					"diff": "theme-desy/tabs-create-button--create-button.diff.png"
+					"route": "tabs-create-button",
+					"status": "unchanged",
+					"hash": "sha256:aaff789c03bad06bfdee8be5339ea308f76cd6b8c6ffc06a11d39d9c160153ca"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
-					"route": "tabs/icons-only",
-					"status": "changed",
-					"hash": "sha256:386c4d9c3c0a644cb6aaa75c5a405dc7d85106d864617faff11a82d4895c6b13",
-					"diffPixels": 120,
-					"diffRatio": 0.003701,
-					"expected": "theme-desy/tabs-icons-only--icons-only.expected.png",
-					"actual": "theme-desy/tabs-icons-only--icons-only.actual.png",
-					"diff": "theme-desy/tabs-icons-only--icons-only.diff.png"
+					"route": "tabs-icons-only",
+					"status": "unchanged",
+					"hash": "sha256:e5623864b9dfb7148cd28b141ab96ca519c50d27210726dcf709b04909aba52b"
 				},
 				{
 					"name": "textarea-adjust-height--adjust-height",
@@ -8410,13 +8325,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 445,
-				"changed": 7,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:e5929423a2c7ddbb8cc5717a4baff80d8786b22337c024c0affbf442560089bf",
+			"digest": "sha256:3e5014160a8e1593f6692d61aa17ef61f1e5d43b266f7b5de675ef0ddccf5170",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10532,14 +10447,9 @@
 				},
 				{
 					"name": "scenarios-focus-elements-component-tabs",
-					"route": "scenarios/focus-elements?component=tabs",
-					"status": "changed",
-					"hash": "sha256:0fe7ba272044a7e5de7e331d8656136e6c9a1dcb3ca0d22affe3d0c5a0afbf2c",
-					"diffPixels": 461,
-					"diffRatio": 0.020219,
-					"expected": "theme-ecl/scenarios-focus-elements-component-tabs.expected.png",
-					"actual": "theme-ecl/scenarios-focus-elements-component-tabs.actual.png",
-					"diff": "theme-ecl/scenarios-focus-elements-component-tabs.diff.png"
+					"route": "scenarios-focus-elements-component-tabs",
+					"status": "unchanged",
+					"hash": "sha256:fecfc0f83f34d7e5601daa76e9f20144611c0031b847ce8c890a9150bd90412e"
 				},
 				{
 					"name": "scenarios-focus-elements-component-textarea",
@@ -10675,14 +10585,9 @@
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-tabs",
-					"route": "scenarios/label-lang",
-					"status": "changed",
-					"hash": "sha256:0f295203769c75f0bcb1a0228fbce10fec1ece7466f311d9aeb2af9b42e9d181",
-					"diffPixels": 3878,
-					"diffRatio": 0.114761,
-					"expected": "theme-ecl/scenarios-label-lang--label-lang-tabs.expected.png",
-					"actual": "theme-ecl/scenarios-label-lang--label-lang-tabs.actual.png",
-					"diff": "theme-ecl/scenarios-label-lang--label-lang-tabs.diff.png"
+					"route": "scenarios-label-lang",
+					"status": "unchanged",
+					"hash": "sha256:fcbc8655370aa847b6bad48139086314646714404bf699a28c571d54910e4f15"
 				},
 				{
 					"name": "scenarios-label-lang--label-lang-toolbar",
@@ -10968,58 +10873,33 @@
 				},
 				{
 					"name": "tabs-basic--icons",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:38d665771aac97ae569d3cfc70f1aaef17eacae13d2671027e99705a66581f43",
-					"diffPixels": 1466,
-					"diffRatio": 0.016456,
-					"expected": "theme-ecl/tabs-basic--icons.expected.png",
-					"actual": "theme-ecl/tabs-basic--icons.actual.png",
-					"diff": "theme-ecl/tabs-basic--icons.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:1cdb91d939335693aa8ce37450c4b97326a2930e6118249ee04920f76caa1c4e"
 				},
 				{
 					"name": "tabs-basic--regular",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:140d0b5bf06648cd908fc5e620bf99fffd2b4a0b345c0363f2dc8f5bc06c3e6b",
-					"diffPixels": 1089,
-					"diffRatio": 0.01418,
-					"expected": "theme-ecl/tabs-basic--regular.expected.png",
-					"actual": "theme-ecl/tabs-basic--regular.actual.png",
-					"diff": "theme-ecl/tabs-basic--regular.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:559047e72fca1c141a20c3b8885bd8f8d59712557cfe04dc5b4b86f819563b99"
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs/create-button",
-					"status": "changed",
-					"hash": "sha256:700dd2a7f5ceb31d772e3f81d7babb6d70dc41e404656b9976de20760aca4ec4",
-					"diffPixels": 816,
-					"diffRatio": 0.009159,
-					"expected": "theme-ecl/tabs-create-button--create-button.expected.png",
-					"actual": "theme-ecl/tabs-create-button--create-button.actual.png",
-					"diff": "theme-ecl/tabs-create-button--create-button.diff.png"
+					"route": "tabs-create-button",
+					"status": "unchanged",
+					"hash": "sha256:d862d2fc19d93a98674a3bac269129af6c9075b2431d51f112e018e7d905861e"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
-					"route": "tabs/icons-only",
-					"status": "changed",
-					"hash": "sha256:b50d9c8fdbe0929de5a233b88d1d897164048faa7d0ef7f469bbab51b3f55a32",
-					"diffPixels": 97,
-					"diffRatio": 0.004066,
-					"expected": "theme-ecl/tabs-icons-only--icons-only.expected.png",
-					"actual": "theme-ecl/tabs-icons-only--icons-only.actual.png",
-					"diff": "theme-ecl/tabs-icons-only--icons-only.diff.png"
+					"route": "tabs-icons-only",
+					"status": "unchanged",
+					"hash": "sha256:18ff62fb9d4577dff08bfbe8de89e99c40043226da660e638d150ce62a3be492"
 				},
 				{
 					"name": "textarea-adjust-height--adjust-height",
-					"route": "textarea/adjust-height",
-					"status": "changed",
-					"hash": "sha256:1af2f1ea781c849828bdd58b122c77d2b869a75aff401767a580174c8b533f12",
-					"diffPixels": 516,
-					"diffRatio": 0.002909,
-					"expected": "theme-ecl/textarea-adjust-height--adjust-height.expected.png",
-					"actual": "theme-ecl/textarea-adjust-height--adjust-height.actual.png",
-					"diff": "theme-ecl/textarea-adjust-height--adjust-height.diff.png"
+					"route": "textarea-adjust-height",
+					"status": "unchanged",
+					"hash": "sha256:d3073587bb5a8935ea0c063b4a198a06d05ed3da854554a7c5a251f14999eccd"
 				},
 				{
 					"name": "textarea-basic-noColumns--hide-label-error",
@@ -11188,13 +11068,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 6,
+				"unchanged": 449,
+				"changed": 4,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:f5b6e595e02e3b5541a4bf0d364ce806309058d952eec569a2ff0362fbb4c6dc",
+			"digest": "sha256:970894b649ac1332f925cdd1ba14c9977966c0ef3bdb154bd3e530daf598d072",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13312,9 +13192,9 @@
 					"name": "scenarios-focus-elements-component-tabs",
 					"route": "scenarios/focus-elements?component=tabs",
 					"status": "changed",
-					"hash": "sha256:5732dfd1b9d5056d33b9c511f73b212dfbc52cab0621e0e7e97697613d4f81d8",
-					"diffPixels": 270,
-					"diffRatio": 0.008333,
+					"hash": "sha256:2f72b5159df518c62ae79118ca053cb0a9cf3c4726792937081910f44cc0c47d",
+					"diffPixels": 42,
+					"diffRatio": 0.001296,
 					"expected": "theme-kern/scenarios-focus-elements-component-tabs.expected.png",
 					"actual": "theme-kern/scenarios-focus-elements-component-tabs.actual.png",
 					"diff": "theme-kern/scenarios-focus-elements-component-tabs.diff.png"
@@ -13455,9 +13335,9 @@
 					"name": "scenarios-label-lang--label-lang-tabs",
 					"route": "scenarios/label-lang",
 					"status": "changed",
-					"hash": "sha256:7c484d19a8f9f099b83f875e23546d5c59fd4f98954bb82d91710cacfc231603",
-					"diffPixels": 2631,
-					"diffRatio": 0.02519,
+					"hash": "sha256:0e64a0d2a3ef5be436a142756dd51c69ecfbc4126376909ffe75e8f3867f0a5c",
+					"diffPixels": 609,
+					"diffRatio": 0.005831,
 					"expected": "theme-kern/scenarios-label-lang--label-lang-tabs.expected.png",
 					"actual": "theme-kern/scenarios-label-lang--label-lang-tabs.actual.png",
 					"diff": "theme-kern/scenarios-label-lang--label-lang-tabs.diff.png"
@@ -13752,22 +13632,17 @@
 				},
 				{
 					"name": "tabs-basic--icons",
-					"route": "tabs/basic",
-					"status": "changed",
-					"hash": "sha256:b91f06223381fbef6718afe554889c6b942f7c635135fb57ca9d746cf0cd5967",
-					"diffPixels": 399,
-					"diffRatio": 0.003633,
-					"expected": "theme-kern/tabs-basic--icons.expected.png",
-					"actual": "theme-kern/tabs-basic--icons.actual.png",
-					"diff": "theme-kern/tabs-basic--icons.diff.png"
+					"route": "tabs-basic",
+					"status": "unchanged",
+					"hash": "sha256:4d7c4410547ab717dc9b0ff497fe9e7653c2f67a55f02510142384230ac72c86"
 				},
 				{
 					"name": "tabs-basic--regular",
 					"route": "tabs/basic",
 					"status": "changed",
-					"hash": "sha256:3c45e135f8f482595cd5edbda3f32aea65a56ebc94eb471ceacb40c416b31c1c",
-					"diffPixels": 370,
-					"diffRatio": 0.003793,
+					"hash": "sha256:d6683b5f1f93ae6f0db64e981bfd8a92c9bc01f982aaf72dd3b8775969dbfb50",
+					"diffPixels": 67,
+					"diffRatio": 0.000687,
 					"expected": "theme-kern/tabs-basic--regular.expected.png",
 					"actual": "theme-kern/tabs-basic--regular.actual.png",
 					"diff": "theme-kern/tabs-basic--regular.diff.png"
@@ -13776,23 +13651,18 @@
 					"name": "tabs-create-button--create-button",
 					"route": "tabs/create-button",
 					"status": "changed",
-					"hash": "sha256:9361b37fd7683816ea5b4ae000dbb9d04f65c620bf36fc421d7d68c6003aa6ca",
-					"diffPixels": 370,
-					"diffRatio": 0.003369,
+					"hash": "sha256:19634379e299d570ed4ee78bd8f711bd780e457d4f5f9758c9c152fca8cea4cf",
+					"diffPixels": 67,
+					"diffRatio": 0.00061,
 					"expected": "theme-kern/tabs-create-button--create-button.expected.png",
 					"actual": "theme-kern/tabs-create-button--create-button.actual.png",
 					"diff": "theme-kern/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
-					"route": "tabs/icons-only",
-					"status": "changed",
-					"hash": "sha256:d18e923b35ba6b2689d1949e35ef2b60a53d69b70f1fdc20a342a6deeeeb15c0",
-					"diffPixels": 144,
-					"diffRatio": 0.004608,
-					"expected": "theme-kern/tabs-icons-only--icons-only.expected.png",
-					"actual": "theme-kern/tabs-icons-only--icons-only.actual.png",
-					"diff": "theme-kern/tabs-icons-only--icons-only.diff.png"
+					"route": "tabs-icons-only",
+					"status": "unchanged",
+					"hash": "sha256:1425f163cac7d4d330a40a5c35960d0685f3bb794d7b05e53b690404b318a170"
 				},
 				{
 					"name": "textarea-adjust-height--adjust-height",
