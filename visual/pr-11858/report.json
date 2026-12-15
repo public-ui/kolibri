@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11858,
-	"head": "44fa91b3e45946260f089b1a3afdf325ea4d54ab",
+	"head": "70c0d9bfcbd1f85489189e1de1992c0735536310",
 	"repository": "public-ui/kolibri",
-	"runId": 49448843682,
-	"generatedAt": "2026-12-15T02:57:38.966Z",
-	"digest": "sha256:aeb7b520b0744e8eda9c822823fa49a318176e2f2cd9b262445127ec452f38e8",
+	"runId": 49455079772,
+	"generatedAt": "2026-12-15T03:42:38.276Z",
+	"digest": "sha256:f0d0177fb553fc146e06f191c32147bcdbdbc7778b4a6452db9e1761cdd8993a",
 	"baseline": {
 		"sha": "2a23b02d2d6066d187e9caf11d4fdcb171476005",
 		"ref": "develop",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2690,
-		"changed": 25,
+		"unchanged": 2698,
+		"changed": 17,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -80,13 +80,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 451,
-				"changed": 1,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:86a4f9fcd37c254f5c548cc5cb9fbc6923ca9f2f5cab5fcb4d4f2a0b473d8097",
+			"digest": "sha256:a810d089f8e55b8556bc0b2fe228bdb1ad278361fc70fcb32c6e1a610e936874",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2574,24 +2574,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:b4ab093c5c0be9d80bf45a7d42787f9449adb802af2f820aaa131db670dfe0de",
-					"diffPixels": 2592,
-					"diffRatio": 0.015805,
-					"sizeMismatch": {
-						"expected": [
-							1000,
-							32
-						],
-						"actual": [
-							1000,
-							164
-						]
-					},
-					"expected": "theme-bwst/table-stateful-async.expected.png",
-					"actual": "theme-bwst/table-stateful-async.actual.png",
-					"diff": "theme-bwst/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:90c6dda84531d7cfd322a1c8e3919b3a51e0ba28f34111e6ffe6500950f53e8a"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
@@ -2838,13 +2823,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 452,
-				"changed": 1,
+				"unchanged": 453,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:fc2717d2b9b2e6ea4c5ef3f0a5295f039d45db2ce3e6f4e0f11d1421d41a79fb",
+			"digest": "sha256:1865e65220e1a11d014aef51f0dcd21092e72ddea1723c5b24de3aa75f0088c1",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5338,24 +5323,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:48709a4e90759ccea15d184726b83bcf8c94f109f13398ca916524a8d59d7e26",
-					"diffPixels": 49280,
-					"diffRatio": 0.300488,
-					"sizeMismatch": {
-						"expected": [
-							1000,
-							32
-						],
-						"actual": [
-							1000,
-							164
-						]
-					},
-					"expected": "theme-default/table-stateful-async.expected.png",
-					"actual": "theme-default/table-stateful-async.actual.png",
-					"diff": "theme-default/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:90c6dda84531d7cfd322a1c8e3919b3a51e0ba28f34111e6ffe6500950f53e8a"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
@@ -5602,13 +5572,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 451,
-				"changed": 1,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:f966cc933c00603483bd3fbcb87c9956df0a82039b92bf7f19b83477509dd985",
+			"digest": "sha256:9d4c6e022e6b663aea4cffcc8bbdbdaa19fc44e22c16d97ebb29654406714c4c",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8096,14 +8066,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:189fc4be2ee59847db929a2b5dbbec3ffcf5fe804efc2cfa8891ba0c7d51fd3a",
-					"diffPixels": 2539,
-					"diffRatio": 0.011386,
-					"expected": "theme-desy/table-stateful-async.expected.png",
-					"actual": "theme-desy/table-stateful-async.actual.png",
-					"diff": "theme-desy/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:b82bb036fa1a21c4c6c13551037077c089f03e927674d0eb801f7579df817042"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
@@ -8350,13 +8315,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 449,
-				"changed": 3,
+				"unchanged": 452,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:4fba094f18f5c5a952a5220179a51f9172ec2a4cb58e6557a97b771d654ea223",
+			"digest": "sha256:3e5014160a8e1593f6692d61aa17ef61f1e5d43b266f7b5de675ef0ddccf5170",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10802,25 +10767,15 @@
 				},
 				{
 					"name": "table-column-alignment--column-alignment",
-					"route": "table/column-alignment",
-					"status": "changed",
-					"hash": "sha256:9afc161f2e2580249070294af2d84fe51f8fb19ab9f1cb59d79e34d4a2fa5531",
-					"diffPixels": 158,
-					"diffRatio": 0.00034,
-					"expected": "theme-ecl/table-column-alignment--column-alignment.expected.png",
-					"actual": "theme-ecl/table-column-alignment--column-alignment.actual.png",
-					"diff": "theme-ecl/table-column-alignment--column-alignment.diff.png"
+					"route": "table-column-alignment",
+					"status": "unchanged",
+					"hash": "sha256:52b7fea6046aab866d4b2482a614dbb9cd0f05d56dea65d25b432024e12667ac"
 				},
 				{
 					"name": "table-complex-headers--complex-headers",
-					"route": "table/complex-headers",
-					"status": "changed",
-					"hash": "sha256:047a8214e548825d856729836107e95e9b5df0a3ffbf556b72d0def495212ac5",
-					"diffPixels": 1,
-					"diffRatio": 0.000004,
-					"expected": "theme-ecl/table-complex-headers--complex-headers.expected.png",
-					"actual": "theme-ecl/table-complex-headers--complex-headers.actual.png",
-					"diff": "theme-ecl/table-complex-headers--complex-headers.diff.png"
+					"route": "table-complex-headers",
+					"status": "unchanged",
+					"hash": "sha256:da5a8a966289f20e6a240ef4d2a2ce66aaaaf8c174516f490863074abcb7bfb8"
 				},
 				{
 					"name": "table-empty",
@@ -10854,14 +10809,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:bd529f9832b82777dab2cf330ba2ce69cbb092b2a18bf5917c291fa2e18da846",
-					"diffPixels": 76618,
-					"diffRatio": 0.379297,
-					"expected": "theme-ecl/table-stateful-async.expected.png",
-					"actual": "theme-ecl/table-stateful-async.actual.png",
-					"diff": "theme-ecl/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:9080ad44ef3b7edae30478c11b520ac217b85f35d9fd49c2c688fc2739d144ab"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
@@ -11108,13 +11058,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 452,
-				"changed": 1,
+				"unchanged": 453,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:092de46d311b338c416c9489d6daf200d328af44e1d57f1a48e43f39b4857fff",
+			"digest": "sha256:cd73751a2fd6fbef67d43601de603c2f531ca6fd4d2ac1bd95518e152d726fe5",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13602,14 +13552,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:bd6a3ccb1a0a2153d3afec3c570e94646062dfea61cb8ffda1c1f8e6c51c92bf",
-					"diffPixels": 5304,
-					"diffRatio": 0.027061,
-					"expected": "theme-kern/table-stateful-async.expected.png",
-					"actual": "theme-kern/table-stateful-async.actual.png",
-					"diff": "theme-kern/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:6cd045205834f96d06196b0c4634640ae00fcdb0925b33b8831a9b435703b263"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
@@ -13862,13 +13807,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 434,
-				"changed": 18,
+				"unchanged": 435,
+				"changed": 17,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:3d18d8cb3a09d4a6d9266a51b4b8d4d48fbd3db2050426c8a934bcffa9cfd7ba",
+			"digest": "sha256:52da7bbc82d8ed226351248bc57e1100994a3051b8ecea936e6b6741a86d8edd",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16506,24 +16451,9 @@
 				},
 				{
 					"name": "table-stateful-async",
-					"route": "table/stateful-async",
-					"status": "changed",
-					"hash": "sha256:338ceeda1143a4a75bc2ea92ea57290e38954e38d1b817f23f8f1ff3e0751a41",
-					"diffPixels": 2435,
-					"diffRatio": 0.014408,
-					"sizeMismatch": {
-						"expected": [
-							1000,
-							135
-						],
-						"actual": [
-							1000,
-							169
-						]
-					},
-					"expected": "unstyled/table-stateful-async.expected.png",
-					"actual": "unstyled/table-stateful-async.actual.png",
-					"diff": "unstyled/table-stateful-async.diff.png"
+					"route": "table-stateful-async",
+					"status": "unchanged",
+					"hash": "sha256:71edd5825c4c31d7db3bd1b907e77c0fba23d71fd6ff91622b236089e14119c6"
 				},
 				{
 					"name": "table-stateful-with-selection--selection",
