@@ -552,6 +552,15 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 			 * When an external label is active the caption is not rendered — the scroll container becomes the keyboard stop instead.
 			 */}
 			<div ref={refScrollContainer} class={BEM_CLASS_TABLE__SCROLL_CONTAINER} tabindex={hasScrollbar ? (showInternalCaption ? '-1' : '0') : undefined}>
+				{/* The loader is a sibling of the table: a <div> in <tbody> is invalid HTML and the HTML parser of a
+				    server-side rendering moves it in front of the table anyway. */}
+				<div class={tableBem('loader', { shown: loading })}>
+					<SpinFC
+						label={(loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label))}
+						show={loading}
+						variant="cycle"
+					/>
+				</div>
 				<table
 					ref={refTable}
 					aria-labelledby={showInternalCaption ? TABLE_CAPTION_ID : undefined}
@@ -590,16 +599,7 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 							renderSpacer(context, 'head', headers.horizontal),
 						]}
 					</thead>
-					<tbody class={BEM_CLASS_TABLE__BODY}>
-						<div class={tableBem('loader', { shown: loading })}>
-							<SpinFC
-								label={(loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label))}
-								show={loading}
-								variant="cycle"
-							/>
-						</div>
-						{dataField.map((row, rowIndex) => renderTableRow(context, row, rowIndex, true))}
-					</tbody>
+					<tbody class={BEM_CLASS_TABLE__BODY}>{dataField.map((row, rowIndex) => renderTableRow(context, row, rowIndex, true))}</tbody>
 					{renderFoot(context)}
 				</table>
 			</div>

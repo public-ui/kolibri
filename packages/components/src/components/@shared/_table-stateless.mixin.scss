@@ -64,12 +64,13 @@
 			.kol-button__text {
 				justify-items: start;
 			}
+		}
 
-			&:has(.kol-table__loader--shown) {
-				position: relative;
-				// der body braucht etwas höhe für die darstellung der lade animation
-				min-height: calc(var(--a11y-min-size) * 3);
-			}
+		// the loader is a sibling of the table in the scroll container (a <div> in <tbody> is invalid HTML)
+		&__scroll-container:has(.kol-table__loader--shown) {
+			position: relative;
+			// der container braucht etwas höhe für die darstellung der lade animation
+			min-height: calc(var(--a11y-min-size) * 3);
 		}
 
 		&__cell {

@@ -140,4 +140,17 @@ describe('kol-table-stateful', () => {
 			errorSpy.mockRestore();
 		}
 	});
+
+	// Server-side rendering (hydrate) does not wait for timeouts: the first render must already show the data rows.
+	it('should render the data rows in the first render, without waiting for a timeout', async () => {
+		const page = await newSpecPage({
+			components: [KolTableStateful],
+			template: () => h('kol-table-stateful', { _label: 'Table', _headers: headers({ id: 'ASC' }), _data: FEW_ROWS }),
+		});
+
+		const root = page.root?.shadowRoot ?? page.root;
+		const rows = [...(root?.querySelectorAll('tbody.kol-table__body > tr') ?? [])];
+		expect(rows.map((row) => row.querySelector('td, th')?.textContent?.trim())).toEqual(['20', '21', '22', '23']);
+		expect(root?.querySelector('tbody.kol-table__body .kol-table__loader')).toBeNull();
+	});
 });
