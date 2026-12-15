@@ -27,6 +27,11 @@ $visible-options: 5;
 			min-height: 0;
 		}
 
+		&__placeholder {
+			// The muted blue-gray of the base branch rendering, so the hint color stays unchanged.
+			color: rgb(153, 170, 204);
+		}
+
 		// The picker merges the search row and the option list into one box hanging off the trigger.
 		&__picker {
 			background-color: var(--ecl-color-white);

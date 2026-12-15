@@ -36,9 +36,9 @@
 		&__input {
 			display: flex;
 			min-width: var(--a11y-min-size);
-			// The trigger is a plain div, so its size does not come from an input element: the minimum
-			// interactive size keeps it visible and clickable even without a theme.
-			min-height: var(--a11y-min-size);
+			// The trigger is a plain div, so its size does not come from an input element: the height
+			// of a native text input keeps it visible and clickable even without a theme.
+			min-height: to-rem(26);
 			align-items: center;
 		}
 

@@ -90,7 +90,8 @@ $visible-options: 5;
 		}
 
 		&__placeholder {
-			color: var(--color-text);
+			// The muted blue-gray of the base branch rendering, so the hint color stays unchanged.
+			color: rgb(134, 145, 155);
 		}
 
 		&__search-clear {
