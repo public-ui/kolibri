@@ -81,6 +81,10 @@
 			.kol-button__interactive-element {
 				border-radius: var(--border-radius);
 				border: none;
+
+				.kol-span__container {
+					padding-bottom: 0.25em;
+				}
 			}
 
 			@include kol-enabled-wrapper {
@@ -94,12 +98,7 @@
 
 				.kol-span__container {
 					border-bottom: 0.25em solid;
-				}
-			}
-
-			&__interactive-element[aria-selected='false'] {
-				.kol-span__container {
-					padding-bottom: 0.25em;
+					padding-bottom: 0;
 				}
 			}
 

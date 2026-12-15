@@ -80,12 +80,6 @@
 				}
 			}
 
-			&__interactive-element[aria-selected='false'] {
-				.kol-span__container {
-					padding-bottom: 0.25em;
-				}
-			}
-
 			&__interactive-element[aria-selected='true'] {
 				color: var(--color-primary);
 
