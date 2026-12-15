@@ -21,7 +21,7 @@ export const SingleSelectOpenListbox: FC = () => {
 		let tries = 0;
 		const fire = (): void => {
 			const root = ref.current?.shadowRoot;
-			const toggle = root?.querySelector('.kol-custom-suggestions-toggle');
+			const toggle = root?.querySelector<HTMLElement>('.kol-custom-suggestions-toggle');
 			const listbox = root?.querySelector('.kol-custom-suggestions-options-group');
 			if (!toggle || !listbox || !listbox.checkVisibility()) {
 				toggle?.click();
