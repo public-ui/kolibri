@@ -471,8 +471,8 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.9
+        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
       autoprefixer:
         specifier: 10.6.1
         version: 10.6.1(postcss@8.5.31)
@@ -610,8 +610,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.9
+        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -734,8 +734,8 @@ importers:
         specifier: 0.0.46-24
         version: 0.0.46-24
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.9
+        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -831,8 +831,8 @@ importers:
         specifier: 19.2.5
         version: 19.2.5(@types/react@19.2.18)
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.9
+        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1670,8 +1670,8 @@ importers:
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.4(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.0(supports-color@10.2.2))(sass-embedded@1.105.2)(sass@1.105.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.9
+        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
       axe-html-reporter:
         specifier: 2.2.11
         version: 2.2.11(axe-core@4.14.1)
@@ -6496,8 +6496,16 @@ packages:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
-  adopted-style-sheets@1.2.0-rc.3:
-    resolution: {integrity: sha512-KgJAqhLusbB6E7qql4WAiHknJ/SyRnA88GcHWPiBdxT2G0+C+iJmrMlBlVSWWN1dGxoCCvUWt+uyz+yLeIJP5g==}
+  adopted-style-sheets@1.2.0-rc.9:
+    resolution: {integrity: sha512-rFTOhD0Js4rsiYkwkPtNwzI/k10btcNyYC8gV2UcjIVDv3Se0W4MWYmZx4z2Kfxtycvw23ctnExW07nvbQs0SA==}
+    peerDependencies:
+      lightningcss: '>=1.30.0'
+      postcss: '>=8.4.0'
+    peerDependenciesMeta:
+      lightningcss:
+        optional: true
+      postcss:
+        optional: true
 
   agent-base@6.0.2:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
@@ -19154,9 +19162,12 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  adopted-style-sheets@1.2.0-rc.3:
+  adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31):
     dependencies:
       loglevel: 1.9.2
+    optionalDependencies:
+      lightningcss: 1.33.0
+      postcss: 8.5.31
 
   agent-base@6.0.2(supports-color@8.1.1):
     dependencies:

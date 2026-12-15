@@ -142,7 +142,7 @@
 		"@types/lodash-es": "4.17.12",
 		"@types/node": "26.4.0",
 		"@types/wcag-contrast": "3.0.3",
-		"adopted-style-sheets": "1.2.0-rc.3",
+		"adopted-style-sheets": "1.2.0-rc.9",
 		"autoprefixer": "10.6.1",
 		"cross-env": "10.1.0",
 		"cssnano": "8.0.10",
@@ -162,7 +162,7 @@
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
-		"adopted-style-sheets": "1.2.0-rc.3"
+		"adopted-style-sheets": "1.2.0-rc.9"
 	},
 	"files": [
 		"assets",
