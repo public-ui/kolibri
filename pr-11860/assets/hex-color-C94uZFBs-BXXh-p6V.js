@@ -1,1 +1,0 @@
-var e=/^#((\d|[a-f]){8}|(\d|[a-f]){6}|(\d|[a-f]){3,4})$/i,t=t=>{if(!e.test(t))return[];let n=t.slice(1);n.length<=4&&(n=[...n].map(e=>e+e).join(``));let r=e=>parseInt(n.slice(e,e+2),16);return[r(0),r(2),r(4),n.length===8?r(6)/255:1]};export{t};
