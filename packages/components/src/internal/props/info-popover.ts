@@ -13,6 +13,10 @@ export type InfoPopoverProp = SimpleProp<'infoPopover', FormFieldLabelInfoPopove
 
 function normalizeInfoPopover(value: unknown): FormFieldLabelInfoPopoverProps | never {
 	if (typeof value === 'object' && value !== null) {
+		const { _allowMarkdown } = value as FormFieldLabelInfoPopoverProps;
+		if (_allowMarkdown !== undefined && typeof _allowMarkdown !== 'boolean') {
+			throw new Error(`Invalid allow markdown: ${typeof _allowMarkdown}`);
+		}
 		return value as FormFieldLabelInfoPopoverProps;
 	}
 	throw new Error(`Invalid info popover: ${typeof value}`);
