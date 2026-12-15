@@ -1,32 +1,22 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 
 import { setCurrentLocation } from '@public-ui/components';
-import {
-	KolAlert,
-	KolButton,
-	KolForm,
-	KolHeading,
-	KolInputCheckbox,
-	KolInputPassword,
-	KolInputRadio,
-	KolInputRange,
-	KolInputText,
-	KolLink,
-	KolSpin,
-} from '@public-ui/react';
+import { KolAlert, KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox, KolInputPassword, KolInputText, KolLink, KolSpin } from '@public-ui/react';
 
+import { isChecked } from './checkbox';
+import { decide, draftState, needsDecision } from './decision';
 import { findOwnReview, getLogin, listComments, listReviews, saveReview } from './github';
 import { ItemList } from './ItemList';
-import { rangeInputCallbacks } from './range-input';
 import { emptyDraft, formatReviewComment, summarize } from './review-comment';
-import { draftState, ReviewPanel } from './ReviewPanel';
+import { ReviewBar } from './ReviewBar';
+import { ReviewNotes } from './ReviewNotes';
+import { ReviewSubmit } from './ReviewSubmit';
 import { entryKey, type Entry, type ItemStatus, type Report, type ReviewDraft, type ReviewState, type StatusFile } from './types';
-import { MODES, Viewer, type Mode } from './Viewer';
+import { Viewer, type Mode } from './Viewer';
 
 const TOKEN_KEY = 'visual-review.token';
 const DEFAULT_FILTER: Record<ItemStatus, boolean> = { changed: true, added: true, removed: true, error: true, unchanged: false };
 const STATUS_ALERT_TYPE = { failure: 'error', pending: 'info', success: 'success' } as const;
-const MODE_OPTIONS = MODES.map((candidate) => ({ label: candidate.label, value: candidate.id }));
 
 function readToken(): string {
 	try {
@@ -111,9 +101,20 @@ function belongsToControl(event: KeyboardEvent): boolean {
 	return event.key.startsWith('Arrow') && elements.some((element) => element.matches(ARROW_CONTROL));
 }
 
-/** `KolInputCheckbox` reports its `_value` (`true` by default) when checked and `null` when unchecked. */
-function isChecked(value: unknown): boolean {
-	return value !== null && value !== undefined && value !== false;
+/**
+ * Scrolls the snapshot list – and only the list, never the page – so that the selected snapshot and
+ * its scroll margins are in view.
+ */
+function revealSelected() {
+	const item = document.querySelector<HTMLElement>('.list-item.is-selected');
+	const list = item?.closest<HTMLElement>('.list');
+	if (!item || !list) return;
+	const style = getComputedStyle(item);
+	const offset = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+	const top = offset - parseFloat(style.scrollMarginTop);
+	const bottom = offset + item.offsetHeight + parseFloat(style.scrollMarginBottom);
+	if (top < list.scrollTop) list.scrollTop = top;
+	else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
 }
 
 export function App() {
@@ -131,6 +132,7 @@ export function App() {
 	const [selected, setSelected] = useState<string | null>(readHash);
 	const [mode, setMode] = useState<Mode>('side-by-side');
 	const [zoom, setZoom] = useState(1);
+	const [fit, setFit] = useState(true);
 	const [draft, setDraft] = useState<ReviewDraft>(() => readStoredDraft(pr));
 	const [savedDraft, setSavedDraft] = useState<string>(JSON.stringify(emptyDraft()));
 	const [token, setToken] = useState(readToken);
@@ -244,6 +246,7 @@ export function App() {
 	}, [entries, filter, onlyOpen, search, reviewStates]);
 
 	const current = entries.find((entry) => entry.key === selected) ?? null;
+	const position = visible.findIndex((entry) => entry.key === selected);
 
 	const select = useCallback((key: string | null) => {
 		setSelected(key);
@@ -262,43 +265,51 @@ export function App() {
 		setCurrentLocation(selected ? `#${selected}` : '');
 	}, [selected]);
 
+	/*
+	 * The list scrolls on its own; the selected snapshot stays in its view, also when the keys or the
+	 * buttons step through it. The links render after the list is mounted and change the height of the
+	 * rows, so the selected row is scrolled to again once all of them have rendered.
+	 */
+	const listed = report !== null;
+	useEffect(() => {
+		if (!listed) return undefined;
+		let active = true;
+		const reveal = () => {
+			if (active) revealSelected();
+		};
+		reveal();
+		const links = [...document.querySelectorAll<HTMLElement & { componentOnReady?: () => Promise<unknown> }>('.list kol-link')];
+		void Promise.all(links.map((link) => link.componentOnReady?.())).then(reveal);
+		return () => {
+			active = false;
+		};
+	}, [selected, listed]);
+
+	const selectPrevious = useCallback(() => select(visible[Math.max(position - 1, 0)]?.key ?? null), [visible, position, select]);
+	const selectNext = useCallback(() => select(visible[Math.min(position + 1, visible.length - 1)]?.key ?? null), [visible, position, select]);
+
 	useEffect(() => {
 		/* The input components also dispatch a `keydown` CustomEvent on their host; only the native KeyboardEvent counts. */
 		const handler = (event: Event) => {
 			if (!(event instanceof KeyboardEvent) || event.altKey || event.ctrlKey || event.metaKey || belongsToControl(event)) return;
-			const index = visible.findIndex((entry) => entry.key === selected);
-			const selectNext = () => select(visible[Math.min(index + 1, visible.length - 1)]?.key ?? null);
-			const needsDecision = current !== null && current.item.status !== 'unchanged' && current.item.status !== 'error';
+			const decidable = current !== null && needsDecision(current);
 			if (event.key === 'j' || event.key === 'ArrowDown') {
 				event.preventDefault();
 				selectNext();
 			} else if (event.key === 'k' || event.key === 'ArrowUp') {
 				event.preventDefault();
-				select(visible[Math.max(index - 1, 0)]?.key ?? null);
-			} else if (event.key === 'a' && needsDecision) {
-				setDraft((value) => ({
-					...value,
-					approvals: [...value.approvals.filter((entry) => entry.item !== current.key), { item: current.key, hash: current.item.hash }],
-					rejects: value.rejects.filter((entry) => entry.item !== current.key),
-				}));
-				selectNext();
-			} else if (event.key === 'r' && needsDecision) {
-				setDraft((value) => ({
-					...value,
-					approvals: value.approvals.filter((entry) => entry.item !== current.key),
-					rejects: [...value.rejects.filter((entry) => entry.item !== current.key), { item: current.key, hash: current.item.hash }],
-				}));
+				selectPrevious();
+			} else if ((event.key === 'a' || event.key === 'r') && decidable) {
+				setDraft((value) => decide(value, current, event.key === 'a' ? 'approved' : 'rejected'));
 				selectNext();
 			}
 		};
 		window.addEventListener('keydown', handler);
 		return () => window.removeEventListener('keydown', handler);
-	}, [visible, selected, current, select]);
+	}, [current, selectNext, selectPrevious]);
 
 	const dirty = JSON.stringify(effectiveDraft) !== effectiveSavedDraft;
-	const openCount = entries.filter(
-		(entry) => reviewStates[entry.key]?.state === 'open' && entry.item.status !== 'unchanged' && entry.item.status !== 'error',
-	).length;
+	const openCount = entries.filter((entry) => reviewStates[entry.key]?.state === 'open' && needsDecision(entry)).length;
 
 	const pageError = base === null ? 'Add ?pr=<number> to the address to open the review of a pull request (or ?src=<folder> for a local report).' : loadError;
 	if (pageError) {
@@ -330,34 +341,38 @@ export function App() {
 	return (
 		<div className="layout">
 			<header className="header">
-				<div className="header-title">
-					<KolHeading _level={1} _label={`Visual Review #${report.pr}`} />
-					{prUrl && <KolLink _href={prUrl} _target="_blank" _label="Open the pull request" />}
+				<div className="header-text">
+					<div className="header-title">
+						<KolHeading _level={1} _label={`Visual Review #${report.pr}`} />
+						{prUrl && <KolLink _href={prUrl} _target="_blank" _label="Open the pull request" />}
+					</div>
+					<p className="header-meta">
+						Commit <code>{report.head.slice(0, 10)}</code>
+						{report.baseline?.sha && (
+							<>
+								{' '}
+								· baseline <code>{report.baseline.sha.slice(0, 10)}</code> ({report.baseline.ref})
+							</>
+						)}
+						{' · '}
+						{report.summary.changed} changed, {report.summary.added} added, {report.summary.removed} removed, {report.summary.error} error,{' '}
+						{report.summary.unchanged} unchanged
+					</p>
 				</div>
-				<p className="header-meta">
-					Commit <code>{report.head.slice(0, 10)}</code>
-					{report.baseline?.sha && (
-						<>
-							{' '}
-							· baseline <code>{report.baseline.sha.slice(0, 10)}</code> ({report.baseline.ref})
-						</>
-					)}
-					{' · '}
-					{report.summary.changed} changed, {report.summary.added} added, {report.summary.removed} removed, {report.summary.error} error,{' '}
-					{report.summary.unchanged} unchanged
-				</p>
-				<KolAlert _type={status ? STATUS_ALERT_TYPE[status.state] : 'default'} _variant="msg">
-					{status ? `${status.state}: ${status.description}` : 'Status not computed yet'}
-				</KolAlert>
-				{warnings.length > 0 && (
-					<KolAlert _type="warning" _variant="msg">
-						<ul className="header-warnings">
-							{warnings.map((warning) => (
-								<li key={warning}>{warning}</li>
-							))}
-						</ul>
+				<div className="header-status">
+					<KolAlert _type={status ? STATUS_ALERT_TYPE[status.state] : 'default'} _variant="msg">
+						{status ? `${status.state}: ${status.description}` : 'Status not computed yet'}
 					</KolAlert>
-				)}
+					{warnings.length > 0 && (
+						<KolAlert _type="warning" _variant="msg">
+							<ul className="header-warnings">
+								{warnings.map((warning) => (
+									<li key={warning}>{warning}</li>
+								))}
+							</ul>
+						</KolAlert>
+					)}
+				</div>
 			</header>
 
 			<aside className="sidebar">
@@ -393,29 +408,19 @@ export function App() {
 			<main className="main">
 				{current ? (
 					<>
-						<div className="toolbar">
-							<KolInputRadio
-								_label="View"
-								_orientation="horizontal"
-								_options={MODE_OPTIONS}
-								_value={mode}
-								_on={{ onInput: (_event, value) => setMode(value as Mode) }}
-							/>
-							<KolInputRange _label="Zoom (factor)" _min={0.25} _max={4} _step={0.25} _value={zoom} _on={rangeInputCallbacks(0.25, 4, setZoom)} />
-						</div>
-						<div className="viewer">
-							<Viewer entry={current} base={base ?? '.'} mode={mode} zoom={zoom} />
-						</div>
-						<ReviewPanel
+						<ReviewBar
 							entry={current}
 							draft={effectiveDraft}
 							digest={report.digest}
 							status={status}
 							onChange={setDraft}
-							pageUrl={pageUrl}
-							prUrl={prUrl}
-							auth={{ login, saving, error: saveError, dirty, onSave: () => void save() }}
+							position={position === -1 ? null : position + 1}
+							total={visible.length}
+							onPrevious={selectPrevious}
+							onNext={selectNext}
 						/>
+						<Viewer entry={current} base={base ?? '.'} mode={mode} zoom={zoom} fit={fit} onModeChange={setMode} onZoomChange={setZoom} onFitChange={setFit} />
+						<ReviewNotes entry={current} draft={effectiveDraft} status={status} onChange={setDraft} />
 					</>
 				) : (
 					<p className="viewer-note">Select a snapshot from the list.</p>
@@ -435,7 +440,8 @@ export function App() {
 				)}
 			</main>
 
-			<footer className="auth">
+			<footer className="footer">
+				<ReviewSubmit draft={effectiveDraft} pageUrl={pageUrl} prUrl={prUrl} auth={{ login, saving, error: saveError, dirty, onSave: () => void save() }} />
 				{login ? (
 					<div className="auth-connected">
 						<span>
@@ -454,26 +460,28 @@ export function App() {
 						/>
 					</div>
 				) : (
-					<KolForm _requiredText={false} _on={{ onSubmit: () => void connect(repository) }}>
-						<div className="auth-form">
-							<KolInputPassword
-								className="auth-token"
-								_label="GitHub token"
-								_hint="Fine-grained, with Pull requests: read and write on this repository – saves your review directly."
-								_autoComplete="off"
-								_msg={connectError ? { _type: 'error', _description: connectError } : undefined}
-								_touched={connectError !== null}
-								_value={token}
-								_on={{ onInput: (_event, value) => setToken(String(value ?? '')) }}
-							/>
-							<KolInputCheckbox _label="remember in this browser" _checked={remember} _on={{ onInput: (_event, value) => setRemember(isChecked(value)) }} />
-							<KolButton _type="submit" _label="Connect" _variant="primary" _disabled={!token || !repository} />
-						</div>
-						<p className="hint">
-							Without a token, copy the generated comment and post it on the pull request yourself – as a comment or as the text of a review. Only your newest
-							one counts.
-						</p>
-					</KolForm>
+					<KolDetails className="auth" _label="Save directly with a GitHub token" _open={connectError !== null}>
+						<KolForm _requiredText={false} _on={{ onSubmit: () => void connect(repository) }}>
+							<div className="auth-form">
+								<KolInputPassword
+									className="auth-token"
+									_label="GitHub token"
+									_hint="Fine-grained, with Pull requests: read and write on this repository – saves your review directly."
+									_autoComplete="off"
+									_msg={connectError ? { _type: 'error', _description: connectError } : undefined}
+									_touched={connectError !== null}
+									_value={token}
+									_on={{ onInput: (_event, value) => setToken(String(value ?? '')) }}
+								/>
+								<KolInputCheckbox _label="remember in this browser" _checked={remember} _on={{ onInput: (_event, value) => setRemember(isChecked(value)) }} />
+								<KolButton _type="submit" _label="Connect" _variant="primary" _disabled={!token || !repository} />
+							</div>
+							<p className="hint">
+								Without a token, copy the generated comment and post it on the pull request yourself – as a comment or as the text of a review. Only your newest
+								one counts.
+							</p>
+						</KolForm>
+					</KolDetails>
 				)}
 			</footer>
 		</div>
