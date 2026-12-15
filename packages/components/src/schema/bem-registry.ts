@@ -799,6 +799,9 @@ export type KoliBriComponentsBemSchema = {
 			loader: {
 				modifiers: Set<'shown'>;
 			};
+			'loader-cell': {
+				modifiers: null;
+			};
 			row: {
 				modifiers: Set<'body' | 'footer'>;
 			};
@@ -1428,6 +1431,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			head: { modifiers: null },
 			'head-row': { modifiers: null },
 			loader: { modifiers: new Set(['shown']) },
+			'loader-cell': { modifiers: null },
 			row: { modifiers: new Set(['body', 'footer']) },
 			'scroll-container': { modifiers: null },
 			selection: { modifiers: new Set(['checked', 'indeterminate']) },
