@@ -21,7 +21,7 @@
 				}
 
 				&.kol-button--normal,
-				&.selected {
+				&__interactive-element[aria-selected='true'] {
 					text-decoration: none;
 
 					.kol-button__interactive-element {
@@ -33,7 +33,7 @@
 					@include focus-outline($angularBorder: true);
 				}
 
-				&.selected .kol-button__interactive-element {
+				&__interactive-element[aria-selected='true'] {
 					border-bottom-color: var(--kern-color-action-default);
 				}
 			}

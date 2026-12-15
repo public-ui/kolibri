@@ -89,20 +89,17 @@
 				}
 			}
 
-			&.primary,
-			&.selected {
+			&__interactive-element[aria-selected='true'] {
 				color: var(--color-primary);
-			}
 
-			&:not(&.selected) {
 				.kol-span__container {
-					padding-bottom: 0.25em;
+					border-bottom: 0.25em solid;
 				}
 			}
 
-			&.selected {
+			&__interactive-element[aria-selected='false'] {
 				.kol-span__container {
-					border-bottom: 0.25em solid;
+					padding-bottom: 0.25em;
 				}
 			}
 

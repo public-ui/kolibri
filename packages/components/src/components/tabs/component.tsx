@@ -430,7 +430,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 					_tabIndex: isSelected ? 0 : -1,
 					_tooltipAlign: tab._tooltipAlign,
 					_value: index,
-					_variant: isSelected ? 'selected' : undefined,
 				},
 				this.host,
 			);
