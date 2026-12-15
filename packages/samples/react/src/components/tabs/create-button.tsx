@@ -14,6 +14,8 @@ export const CreateButton: FC = () => {
 		},
 	]);
 
+	const [selected, setSelected] = useState(0);
+
 	const addTab = () => {
 		setTabs([
 			...tabs,
@@ -21,6 +23,7 @@ export const CreateButton: FC = () => {
 				_label: `Tab #${tabs.length + 1}`,
 			},
 		]);
+		setTimeout(() => setSelected(tabs.length + 1), 50);
 	};
 
 	return (
@@ -30,7 +33,7 @@ export const CreateButton: FC = () => {
 			</SampleDescription>
 
 			<SampleBlock id="create-button">
-				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }}>
+				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }} _selected={selected}>
 					{tabs.map((tab, index) => (
 						<p key={`tab-${index}`} slot={`tab-${index}`}>
 							Contents of {tab._label}
