@@ -2966,10 +2966,32 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
             </div>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
-                17
+                13
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Name 19
+                Name 1
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Hamburg
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                12
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 8
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Bonn
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                11
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 15
               </td>
               <td class="kol-table__cell kol-table__cell--body">
                 Berlin
@@ -2977,10 +2999,76 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
             </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
-                16
+                10
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Name 3
+                Name 22
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Hamburg
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                9
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 6
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Bonn
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                8
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 13
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Berlin
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                7
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 20
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Hamburg
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                6
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 4
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Bonn
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                5
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 11
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Berlin
+              </td>
+            </tr>
+            <tr class="kol-table__row kol-table__row--body">
+              <td class="kol-table__cell kol-table__cell--body">
+                4
+              </td>
+              <td class="kol-table__cell kol-table__cell--body">
+                Name 18
               </td>
               <td class="kol-table__cell kol-table__cell--body">
                 Hamburg
