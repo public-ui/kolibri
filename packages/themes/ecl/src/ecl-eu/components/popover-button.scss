@@ -3,4 +3,12 @@
 
 @layer kol-theme-component {
 	@include kol-button('kol-button');
+
+	.kol-popover-button {
+		&__popover--styled {
+			background-color: var(--color-white);
+			padding: var(--spacing-xs);
+			border: 1px solid var(--color-black);
+		}
+	}
 }
