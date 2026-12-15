@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11655,
-	"head": "e2e3b30ddd93e093614192516f16da512c7a3d26",
+	"head": "203c7b1e80285b398cbc85f1c9a6740bb5bc261b",
 	"repository": "public-ui/kolibri",
-	"runId": 49597192208,
-	"generatedAt": "2026-12-15T17:20:19.177Z",
-	"digest": "sha256:d7997ec82e3bcb65a35b7912c02cfcf06d8cdc4d8e33bfb3fb6750665da538e4",
+	"runId": 49607317341,
+	"generatedAt": "2026-12-15T18:07:44.414Z",
+	"digest": "sha256:4510f1056da24d3defd0ed95da729e17a3c6bfd64c55fa9771dc676ec2604fa6",
 	"baseline": {
 		"sha": "2487fcc5e4f36af5113181c9c216340a87115007",
 		"ref": "develop",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2675,
-		"changed": 40,
+		"unchanged": 2684,
+		"changed": 31,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -86,7 +86,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:f9b3ceae0448cab55176db3aa2bac47c208d0f2cc3f6bb299d1250c9c49ebab2",
+			"digest": "sha256:fa1da8345d5b51d84c887dab739f1b661c831cce42833c35fffa0fb2917f3410",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2502,9 +2502,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:e82760839a58596030ca1a1625bbe9a4328910c4ea7855c6f8249c2564a7d799",
-					"diffPixels": 6489,
-					"diffRatio": 0.020278,
+					"hash": "sha256:b111432ce51625104a53af2ea8ccf71ff346b57ea750aa9192d3011853b655c0",
+					"diffPixels": 11506,
+					"diffRatio": 0.035956,
 					"expected": "theme-bwst/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-bwst/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-bwst/single-select-open-listbox-open-listbox-true.diff.png"
@@ -2844,7 +2844,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:72848e556e89e9a39770846b6774da1d96d8bb144a4bf33395dfa29fc2aa6777",
+			"digest": "sha256:161664d36ecf11185f8139720795ea54db27055ab65162fc8e764834bb44e5e4",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5266,9 +5266,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:d9b86b3445f25118a83f633fcfd24287f9116812e4f82f6d633513bce1c519e8",
-					"diffPixels": 7222,
-					"diffRatio": 0.022569,
+					"hash": "sha256:4b598cbd821f8f44f1f1ef96c4c61fe7f3e6945ba425c3f7ef21fa39a4aad955",
+					"diffPixels": 12980,
+					"diffRatio": 0.040563,
 					"expected": "theme-default/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-default/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-default/single-select-open-listbox-open-listbox-true.diff.png"
@@ -5602,13 +5602,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 445,
-				"changed": 7,
+				"unchanged": 448,
+				"changed": 4,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:cd5958c51a821bbbe14b2d7ae8f2f4deccee54486aaded93b8b8acb105890ddc",
+			"digest": "sha256:ddd0f2af4d6cf6b1ac779d74272a4853137e2ade98a5c70dfcbfa83113b5e45c",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -7972,14 +7972,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:8762611ca5dff98d44ce0785b4d5efbd4570da75cdbd17a0e867bca214fd16de",
-					"diffPixels": 154,
-					"diffRatio": 0.005223,
-					"expected": "theme-desy/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-desy/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-desy/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:6b11ede5f189624971c83ee7a08107a9ee53ed538878345386b925bc5a200ef1"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -8012,14 +8007,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:d4f1c648a3ff56402ce6fe73351857d15ce85bbb38599df85e144e3ea0545366",
-					"diffPixels": 154,
-					"diffRatio": 0.003782,
-					"expected": "theme-desy/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-desy/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-desy/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:ab55ea1e3b7ef9a45fda6043a584490235c1efea9c30211afa91ec0db5a00c5b"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
@@ -8029,14 +8019,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-long-labels",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:8eb4ccb620d9330c4e385e338d4c952e268d0f77028a3458ab037d11a976144a",
-					"diffPixels": 154,
-					"diffRatio": 0.005223,
-					"expected": "theme-desy/single-select-basic-noColumns--label-long-labels.expected.png",
-					"actual": "theme-desy/single-select-basic-noColumns--label-long-labels.actual.png",
-					"diff": "theme-desy/single-select-basic-noColumns--label-long-labels.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:a4270e26d303ac0edfb8651d0f4176c7eeb86fbdf0592a33b65a8ae2b4a3e9f4"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-no-clear-button",
@@ -8054,9 +8039,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:218090768cf2fb8a37b4743b807f3886ff5240caf668eb2942f4bfdd922563a3",
-					"diffPixels": 6680,
-					"diffRatio": 0.020875,
+					"hash": "sha256:3faceccad98349eb62186f2c039b954e775045c00220602bc27232c193fe2533",
+					"diffPixels": 13984,
+					"diffRatio": 0.0437,
 					"expected": "theme-desy/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-desy/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-desy/single-select-open-listbox-open-listbox-true.diff.png"
@@ -8390,13 +8375,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 6,
+				"unchanged": 449,
+				"changed": 3,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:9540b2dab8c3d7dfbe5b983ca2b7e657204dad996809d0d600b97d15355e0932",
+			"digest": "sha256:dbb4276908d45feef5727ac1113c438c62ab0279ea7a392baecd699cb0942e85",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10760,14 +10745,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:39ad0eca97c4b1220d2b3d695c089b7f93310995ce445c1f9968f7359808baed",
-					"diffPixels": 165,
-					"diffRatio": 0.004701,
-					"expected": "theme-ecl/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-ecl/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-ecl/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:53e099f1f5793a87130881c61ddd4b494f36d6be6aecf1aaf3ab23bc03e72f54"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -10795,14 +10775,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:2b979bf29b161cf94a419e6b63215002256ce375d6aa2c8a28a27c2e748dd292",
-					"diffPixels": 165,
-					"diffRatio": 0.003264,
-					"expected": "theme-ecl/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-ecl/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-ecl/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:55b79b35a2ce7d1b41825b85ede859c75fc4750a35e92ff6597d61882ed044db"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
@@ -10812,14 +10787,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-long-labels",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:39b5b259960ecfe9f4f874e8fad20f01aaa73ae19b795ef8a9cfea508a5244d9",
-					"diffPixels": 165,
-					"diffRatio": 0.004463,
-					"expected": "theme-ecl/single-select-basic-noColumns--label-long-labels.expected.png",
-					"actual": "theme-ecl/single-select-basic-noColumns--label-long-labels.actual.png",
-					"diff": "theme-ecl/single-select-basic-noColumns--label-long-labels.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:e79db50b0bd36be64a3eb905be21cb44318682616f636bebf66fd6bf82035bdc"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-no-clear-button",
@@ -10837,9 +10807,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:cfe001161d42f57477501c0be7b23bd87ae49763482d3e572f8904e214c6996b",
-					"diffPixels": 6851,
-					"diffRatio": 0.021409,
+					"hash": "sha256:40ba683205801bd449e08e1712c2d990178efffa2b2be904bf8c220685aea103",
+					"diffPixels": 13997,
+					"diffRatio": 0.043741,
 					"expected": "theme-ecl/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-ecl/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-ecl/single-select-open-listbox-open-listbox-true.diff.png"
@@ -11173,13 +11143,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 446,
-				"changed": 7,
+				"unchanged": 449,
+				"changed": 4,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:fd014d543e791265305f775fa81936f6e8ef4b41a0e887d9d9fd842adb15f539",
+			"digest": "sha256:a3d35ab59616fc65a32d3a7c76b51c9aa1b2a6d4eb70660b07505d5909efd5c7",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13538,14 +13508,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--hide-label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:658c056e9983e044e7ce7c62e4899af44a6876a3d67b4999de90a65697cbabee",
-					"diffPixels": 118,
-					"diffRatio": 0.002966,
-					"expected": "theme-kern/single-select-basic-noColumns--hide-label-error.expected.png",
-					"actual": "theme-kern/single-select-basic-noColumns--hide-label-error.actual.png",
-					"diff": "theme-kern/single-select-basic-noColumns--hide-label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:c2acaf4feeca6912dfb43a1781206d5bcc37ce7025833f3b3e411abb22a50217"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-access-key",
@@ -13573,14 +13538,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-error",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:b9ab29b557b86da263ff9c13ca7ef6a820aa2daaa00a6068232616544da856e8",
-					"diffPixels": 118,
-					"diffRatio": 0.001925,
-					"expected": "theme-kern/single-select-basic-noColumns--label-error.expected.png",
-					"actual": "theme-kern/single-select-basic-noColumns--label-error.actual.png",
-					"diff": "theme-kern/single-select-basic-noColumns--label-error.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:5366f6d343a531c2fc5a18758fed83ce1008694fcc4b434afed3a223b69148c9"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-hint",
@@ -13590,14 +13550,9 @@
 				},
 				{
 					"name": "single-select-basic-noColumns--label-long-labels",
-					"route": "single-select/basic?noColumns",
-					"status": "changed",
-					"hash": "sha256:73964959c08b34e499700855d7ca93e9ab8caf0e430e1389c725816e9a198244",
-					"diffPixels": 128,
-					"diffRatio": 0.003006,
-					"expected": "theme-kern/single-select-basic-noColumns--label-long-labels.expected.png",
-					"actual": "theme-kern/single-select-basic-noColumns--label-long-labels.actual.png",
-					"diff": "theme-kern/single-select-basic-noColumns--label-long-labels.diff.png"
+					"route": "single-select-basic-noColumns",
+					"status": "unchanged",
+					"hash": "sha256:0d2ea6caf78a15da3fe8ac4a5f5abdb9859a5d27dd402ae2b8dce10aed26643f"
 				},
 				{
 					"name": "single-select-basic-noColumns--label-no-clear-button",
@@ -13615,9 +13570,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:094d871e93379e95ec5d45cad25654e1e796db679ac0537bf1286ceb507c6cc9",
-					"diffPixels": 6550,
-					"diffRatio": 0.020469,
+					"hash": "sha256:2002e8c4a3c86443df71818e9eed1428627a97e1d3afa9ff13a6fb40be167f09",
+					"diffPixels": 13519,
+					"diffRatio": 0.042247,
 					"expected": "theme-kern/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-kern/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-kern/single-select-open-listbox-open-listbox-true.diff.png"
@@ -13963,7 +13918,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:44b6063548db914bd7c0e70eaac8d844a89ad5c94627957e99b18b0069fac04e",
+			"digest": "sha256:56f7b184e7f4b93c8167549752099307b485c05fb5e57b2ed1480a5b057fe0d1",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16063,9 +16018,9 @@
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios/focus-elements?component=singleSelect",
 					"status": "changed",
-					"hash": "sha256:c587ad38ce460df97d3cf78f329b55cb181e756eff11f5bca127489b8a081d2c",
-					"diffPixels": 2830,
-					"diffRatio": 0.097251,
+					"hash": "sha256:8a0de76bb097998897097d2d211dec9c1d7ed833f6fa97ca8f54d17c2d735c6e",
+					"diffPixels": 1206,
+					"diffRatio": 0.041443,
 					"expected": "unstyled/scenarios-focus-elements-component-singleSelect.expected.png",
 					"actual": "unstyled/scenarios-focus-elements-component-singleSelect.actual.png",
 					"diff": "unstyled/scenarios-focus-elements-component-singleSelect.diff.png"
@@ -16434,9 +16389,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:7a4671362098587c8cf9529d452647f6b1c9a08c04f75af19ff4996de7405a47",
-					"diffPixels": 5565,
-					"diffRatio": 0.017391,
+					"hash": "sha256:85f69addde125e1d4fbf2d0d8ec7161ce9d3408c3359e6c9bb42fadbdb6bca71",
+					"diffPixels": 11096,
+					"diffRatio": 0.034675,
 					"expected": "unstyled/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "unstyled/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "unstyled/single-select-open-listbox-open-listbox-true.diff.png"
