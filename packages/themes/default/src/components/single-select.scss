@@ -20,7 +20,9 @@ $visible-options: 5;
 
 	.kol-single-select {
 		&__group {
-			display: inline-flex;
+			// Block-level: as an inline-flex row inside the form field grid it would add the line-box
+			// descent to the field height, so the field grows past its input-text height.
+			display: flex;
 			width: 100%;
 			align-items: center;
 		}

@@ -23,9 +23,9 @@ $visible-options: 5;
 			margin-right: to-rem(8);
 		}
 		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
-		// field at the height of every other input.
+		// field at the height of every other desy input (the container border adds the last pixels).
 		&__input {
-			height: to-rem(40);
+			height: to-rem(36);
 			min-height: 0;
 		}
 

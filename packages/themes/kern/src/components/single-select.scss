@@ -20,9 +20,9 @@
 
 	.kol-single-select {
 		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
-		// field at the height of every other input.
+		// field at the height of every other kern input (the container border adds the last pixels).
 		&__input {
-			height: to-rem(40);
+			height: to-rem(48);
 			min-height: 0;
 		}
 
