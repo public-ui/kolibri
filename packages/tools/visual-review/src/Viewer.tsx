@@ -115,8 +115,11 @@ export function Viewer({ entry, base, mode, zoom, fit, onModeChange, onZoomChang
 	const both = expected !== null && actual !== null;
 	const shown = !both ? [expected ?? actual] : mode === 'diff' ? [diff] : [expected, actual];
 	const widest = Math.max(0, ...shown.map((src) => (src ? (sizes[src]?.width ?? 0) : 0)));
-	/* Side by side, fitted images always fit next to each other; zoomed in further, the actual one wraps below the baseline. */
-	const room = both && mode === 'side-by-side' ? (width - COLUMN_GAP) / 2 : width;
+	/*
+	 * Side by side, one image gets half the view, rounded down to whole pixels so that two fitted
+	 * images never exceed the row; zoomed in further, the actual one wraps below the baseline.
+	 */
+	const room = both && mode === 'side-by-side' ? Math.floor((width - COLUMN_GAP) / 2) : width;
 	const scale = (fit && widest > 0 && room > 0 ? Math.min(1, room / widest) : 1) * zoom;
 	const image = (src: string, label: string) => <Snapshot src={src} alt={`${item.name} – ${label}`} size={sizes[src]} scale={scale} />;
 
@@ -129,14 +132,17 @@ export function Viewer({ entry, base, mode, zoom, fit, onModeChange, onZoomChang
 				The route of this snapshot failed before it could be captured: <code>{item.message}</code>
 			</p>
 		);
-	} else if (!expected || !actual) {
-		const only = (expected ?? actual)!;
-		content = (
-			<figure>
-				<figcaption>{caption(expected ? 'Baseline (removed in this pull request)' : 'New snapshot (no baseline yet)', sizes[only])}</figcaption>
-				{image(only, expected ? 'baseline' : 'actual')}
-			</figure>
-		);
+	} else if (!both) {
+		const only = expected ?? actual;
+		content =
+			only === null ? (
+				<p className="viewer-note">The report holds no image of this snapshot.</p>
+			) : (
+				<figure>
+					<figcaption>{caption(expected ? 'Baseline (removed in this pull request)' : 'New snapshot (no baseline yet)', sizes[only])}</figcaption>
+					{image(only, expected ? 'baseline' : 'actual')}
+				</figure>
+			);
 	} else if (mode === 'side-by-side') {
 		content = (
 			<div className="viewer-columns" style={{ gap: COLUMN_GAP }}>

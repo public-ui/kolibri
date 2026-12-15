@@ -15,19 +15,21 @@ interface Props {
 /** The published notes on the snapshot and the reviewer's own one. */
 export function ReviewNotes({ entry, draft, status, onChange }: Props) {
 	const { key } = entry;
-	const [noteText, setNoteText] = useState('');
+	/* The edited text, `null` while the field shows the saved note unchanged. */
+	const [noteText, setNoteText] = useState<string | null>(null);
 	/* The section stays mounted across snapshots, so the focused button keeps its focus; its per-snapshot state resets here. */
 	const [shownKey, setShownKey] = useState(key);
 	if (shownKey !== key) {
 		setShownKey(key);
-		setNoteText('');
+		setNoteText(null);
 	}
 	const note = draft.notes.find((candidate) => candidate.item === key);
 	const published = status?.items[key]?.notes ?? [];
+	const text = noteText ?? note?.text ?? '';
 
 	const saveNote = () => {
-		onChange(annotate(draft, entry, noteText));
-		setNoteText('');
+		onChange(annotate(draft, entry, text));
+		setNoteText(null);
 	};
 
 	return (
@@ -46,10 +48,10 @@ export function ReviewNotes({ entry, draft, status, onChange }: Props) {
 					_label="Note for this snapshot"
 					_rows={1}
 					_adjustHeight
-					_value={noteText || note?.text || ''}
+					_value={text}
 					_on={{ onInput: (_event, value) => setNoteText(String(value ?? '')) }}
 				/>
-				<KolButton _label={note ? 'Update note' : 'Add note'} _variant="secondary" _on={{ onClick: saveNote }} />
+				<KolButton _label={!note ? 'Add note' : text.trim() ? 'Update note' : 'Remove note'} _variant="secondary" _on={{ onClick: saveNote }} />
 			</div>
 		</section>
 	);

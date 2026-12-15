@@ -102,19 +102,23 @@ function belongsToControl(event: KeyboardEvent): boolean {
 }
 
 /**
- * Scrolls the snapshot list – and only the list, never the page – so that the selected snapshot and
- * its scroll margins are in view.
+ * Scrolls the snapshot list – and the sidebar around it, which scrolls on a low viewport – so that
+ * the selected snapshot and its scroll margins are in view. The page itself never scrolls for it.
  */
 function revealSelected() {
 	const item = document.querySelector<HTMLElement>('.list-item.is-selected');
-	const list = item?.closest<HTMLElement>('.list');
-	if (!item || !list) return;
+	if (!item) return;
 	const style = getComputedStyle(item);
-	const offset = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
-	const top = offset - parseFloat(style.scrollMarginTop);
-	const bottom = offset + item.offsetHeight + parseFloat(style.scrollMarginBottom);
-	if (top < list.scrollTop) list.scrollTop = top;
-	else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+	const marginTop = parseFloat(style.scrollMarginTop);
+	const marginBottom = parseFloat(style.scrollMarginBottom);
+	for (const container of [item.closest<HTMLElement>('.list'), item.closest<HTMLElement>('.sidebar')]) {
+		if (!container || !['auto', 'scroll'].includes(getComputedStyle(container).overflowY)) continue;
+		const offset = item.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+		const top = offset - marginTop;
+		const bottom = offset + item.offsetHeight + marginBottom;
+		if (top < container.scrollTop) container.scrollTop = top;
+		else if (bottom > container.scrollTop + container.clientHeight) container.scrollTop = bottom - container.clientHeight;
+	}
 }
 
 export function App() {
@@ -285,8 +289,13 @@ export function App() {
 		};
 	}, [selected, listed]);
 
-	const selectPrevious = useCallback(() => select(visible[Math.max(position - 1, 0)]?.key ?? null), [visible, position, select]);
-	const selectNext = useCallback(() => select(visible[Math.min(position + 1, visible.length - 1)]?.key ?? null), [visible, position, select]);
+	/* Stepping through an empty list keeps the open snapshot; from a snapshot the filter hides, both steps go to the first one listed. */
+	const selectPrevious = useCallback(() => {
+		if (visible.length > 0) select(visible[Math.max(position - 1, 0)].key);
+	}, [visible, position, select]);
+	const selectNext = useCallback(() => {
+		if (visible.length > 0) select(visible[Math.min(position + 1, visible.length - 1)].key);
+	}, [visible, position, select]);
 
 	useEffect(() => {
 		/* The input components also dispatch a `keydown` CustomEvent on their host; only the native KeyboardEvent counts. */

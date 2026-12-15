@@ -241,17 +241,24 @@ kbd {
  * Decision bar, view options, images and notes from top to bottom. The images take the height that
  * is left, at least 16rem; on a lower viewport the review scrolls as a whole.
  */
+/* The top padding sits in the sticky decision bar, so that nothing scrolls past above it. */
 .main {
 	grid-area: main;
 	min-height: 0;
-	padding: 0.75rem 1rem;
+	padding: 0 1rem 0.75rem;
 	overflow: auto;
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
 }
 
+/* The decision bar sticks to the top whenever the review scrolls, so the decision stays next to the images. */
 .review {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 0.75rem 0 0.5rem;
+	background: var(--page);
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem 1.5rem;
@@ -341,8 +348,9 @@ kbd {
 	align-items: end;
 }
 
+/* As high as the 44 px controls beside it, so that its text centers on them. */
 .toolbar-scale {
-	min-height: var(--a11y-min-size, 2.75rem);
+	min-height: 2.75rem;
 	display: flex;
 	align-items: center;
 	color: var(--muted);
@@ -384,6 +392,11 @@ kbd {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
+}
+
+/* A figure side by side is as wide as its image; the caption wraps instead of widening it. */
+.viewer-columns figure {
+	width: min-content;
 }
 
 .viewer-stack {
@@ -502,14 +515,6 @@ kbd {
 
 	.main {
 		overflow: visible;
-	}
-
-	.review {
-		position: sticky;
-		top: 0;
-		z-index: 2;
-		padding: 0.5rem 0;
-		background: var(--page);
 	}
 
 	.viewer {

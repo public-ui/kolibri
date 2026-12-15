@@ -77,7 +77,13 @@ export function ReviewBar({ entry, draft, digest, status, onChange, position, to
 							_variant={decision === 'rejected' ? 'danger' : 'secondary'}
 							_on={{ onClick: () => onChange(decide(draft, entry, 'rejected')) }}
 						/>
-						<KolButton _label="Clear" _variant="tertiary" _disabled={decision === 'open'} _on={{ onClick: () => onChange(decide(draft, entry, 'open')) }} />
+						{/* An approval by "Approve all open changes" holds for every snapshot and has nothing to clear on one of them. */}
+						<KolButton
+							_label="Clear"
+							_variant="tertiary"
+							_disabled={decision === 'open' || approvedByAll}
+							_on={{ onClick: () => onChange(decide(draft, entry, 'open')) }}
+						/>
 					</div>
 				)}
 				<div className="review-navigation" role="group" aria-label="Snapshots">
