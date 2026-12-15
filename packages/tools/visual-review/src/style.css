@@ -308,8 +308,6 @@ kbd {
 }
 
 .review-actions,
-.review-decision,
-.review-navigation,
 .submit,
 .submit-actions,
 .auth-connected {
@@ -317,14 +315,6 @@ kbd {
 	flex-wrap: wrap;
 	gap: 0.5rem 1rem;
 	align-items: center;
-}
-
-.review-actions {
-	gap: 0.5rem 2rem;
-}
-
-.review-navigation {
-	gap: 0.25rem;
 }
 
 .review-position {

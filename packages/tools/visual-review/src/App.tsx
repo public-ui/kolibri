@@ -298,9 +298,12 @@ export function App() {
 	}, [visible, position, select]);
 
 	useEffect(() => {
-		/* The input components also dispatch a `keydown` CustomEvent on their host; only the native KeyboardEvent counts. */
+		/*
+		 * The input components also dispatch a `keydown` CustomEvent on their host; only the native KeyboardEvent counts.
+		 * A key a component has handled already – the arrow keys in the toolbar of the review bar – is not handled again.
+		 */
 		const handler = (event: Event) => {
-			if (!(event instanceof KeyboardEvent) || event.altKey || event.ctrlKey || event.metaKey || belongsToControl(event)) return;
+			if (!(event instanceof KeyboardEvent) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || belongsToControl(event)) return;
 			const decidable = current !== null && needsDecision(current);
 			if (event.key === 'j' || event.key === 'ArrowDown') {
 				event.preventDefault();

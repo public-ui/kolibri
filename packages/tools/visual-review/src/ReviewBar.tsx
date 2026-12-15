@@ -1,4 +1,5 @@
-import { KolButton, KolHeading } from '@public-ui/react';
+import type { ToolbarItemsPropType } from '@public-ui/components';
+import { KolHeading, KolToolbar } from '@public-ui/react';
 
 import { decide, draftState, needsDecision } from './decision';
 import type { Entry, ReviewDraft, ReviewState, StatusFile } from './types';
@@ -29,6 +30,60 @@ export function ReviewBar({ entry, draft, digest, status, onChange, position, to
 	const decidable = needsDecision(entry);
 	const decision = draftState(draft, key, item.hash, digest);
 	const approvedByAll = decision === 'approved' && draftState(draft, key, item.hash, '') === 'open';
+
+	/* One toolbar, one tab stop: the arrow keys move between the decision and the navigation buttons. */
+	const items: ToolbarItemsPropType = [];
+	if (decidable) {
+		items.push(
+			{
+				type: 'button',
+				_label: 'Approve',
+				_icons: 'kolicon-check',
+				_shortKey: 'a',
+				_variant: decision === 'approved' ? 'primary' : 'secondary',
+				_on: { onClick: () => onChange(decide(draft, entry, 'approved')) },
+			},
+			{
+				type: 'button',
+				_label: 'Reject',
+				_icons: 'kolicon-cross',
+				_shortKey: 'r',
+				_variant: decision === 'rejected' ? 'danger' : 'secondary',
+				_on: { onClick: () => onChange(decide(draft, entry, 'rejected')) },
+			},
+			/* An approval by "Approve all open changes" holds for every snapshot and has nothing to clear on one of them. */
+			{
+				type: 'button',
+				_label: 'Clear',
+				_variant: 'tertiary',
+				_disabled: decision === 'open' || approvedByAll,
+				_on: { onClick: () => onChange(decide(draft, entry, 'open')) },
+			},
+			{ type: 'hr' },
+		);
+	}
+	items.push(
+		{
+			type: 'button',
+			_label: 'Previous snapshot',
+			_hideLabel: true,
+			_icons: 'kolicon-chevron-left',
+			_shortKey: 'k',
+			_variant: 'tertiary',
+			_disabled: position === 1 || total === 0,
+			_on: { onClick: onPrevious },
+		},
+		{
+			type: 'button',
+			_label: 'Next snapshot',
+			_hideLabel: true,
+			_icons: 'kolicon-chevron-right',
+			_shortKey: 'j',
+			_variant: 'tertiary',
+			_disabled: position === total || total === 0,
+			_on: { onClick: onNext },
+		},
+	);
 
 	return (
 		<section className="review" aria-label="Review">
@@ -61,52 +116,8 @@ export function ReviewBar({ entry, draft, digest, status, onChange, position, to
 				)}
 			</dl>
 			<div className="review-actions">
-				{decidable && (
-					<div className="review-decision" role="group" aria-label="Decision">
-						<KolButton
-							_label="Approve"
-							_icons="kolicon-check"
-							_shortKey="a"
-							_variant={decision === 'approved' ? 'primary' : 'secondary'}
-							_on={{ onClick: () => onChange(decide(draft, entry, 'approved')) }}
-						/>
-						<KolButton
-							_label="Reject"
-							_icons="kolicon-cross"
-							_shortKey="r"
-							_variant={decision === 'rejected' ? 'danger' : 'secondary'}
-							_on={{ onClick: () => onChange(decide(draft, entry, 'rejected')) }}
-						/>
-						{/* An approval by "Approve all open changes" holds for every snapshot and has nothing to clear on one of them. */}
-						<KolButton
-							_label="Clear"
-							_variant="tertiary"
-							_disabled={decision === 'open' || approvedByAll}
-							_on={{ onClick: () => onChange(decide(draft, entry, 'open')) }}
-						/>
-					</div>
-				)}
-				<div className="review-navigation" role="group" aria-label="Snapshots">
-					<KolButton
-						_label="Previous snapshot"
-						_hideLabel
-						_icons="kolicon-chevron-left"
-						_shortKey="k"
-						_variant="tertiary"
-						_disabled={position === 1 || total === 0}
-						_on={{ onClick: onPrevious }}
-					/>
-					<span className="review-position">{position === null ? `– / ${total}` : `${position} / ${total}`}</span>
-					<KolButton
-						_label="Next snapshot"
-						_hideLabel
-						_icons="kolicon-chevron-right"
-						_shortKey="j"
-						_variant="tertiary"
-						_disabled={position === total || total === 0}
-						_on={{ onClick: onNext }}
-					/>
-				</div>
+				<KolToolbar _label="Review actions" _items={items} />
+				<span className="review-position">{position === null ? `– / ${total}` : `${position} / ${total}`}</span>
 			</div>
 		</section>
 	);
