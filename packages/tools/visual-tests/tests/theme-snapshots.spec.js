@@ -122,10 +122,8 @@ ROUTES.forEach((options, route) => {
 		return;
 	}
 	test(`snapshot for ${route}`, async ({ page }) => {
-		/* `snapshot` additionally removes the components a sample needs but does not test (see SnapshotHide in
-		   @public-ui/sample-react). The axe tests leave it out, so they keep checking the complete samples. */
-		const snapshotParams = `${route.includes('?') ? '&' : '?'}hideMenus&snapshot`;
-		await page.goto(`/#${route}${snapshotParams}`);
+		const hideMenusParam = `${route.includes('?') ? '&' : '?'}hideMenus`;
+		await page.goto(`/#${route}${hideMenusParam}`);
 		await page.waitForLoadState('networkidle');
 		await page.waitForSelector('.loading', { state: 'hidden' });
 		await page.addStyleTag({

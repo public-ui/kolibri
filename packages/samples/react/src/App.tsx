@@ -12,7 +12,6 @@ import { useVisualBlockOutline } from './hooks/useVisualBlockOutline';
 import { HideMenusContext } from './shares/HideMenusContext';
 import { ROUTES } from './shares/routes';
 import { sampleAppDataService } from './shares/sampleAppDataService';
-import { SnapshotContext } from './shares/SnapshotContext';
 import { getTheme, getThemeName, setRegisteredThemes, setStorage, setTheme } from './shares/store';
 import { DARK_CAPABLE_THEMES, PUBLIC_THEMES, UNSTYLED_THEME } from './shares/theme';
 
@@ -32,7 +31,6 @@ export const App: FC<Props> = ({ customThemes }) => {
 	const routerLocation = useLocation();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const hideMenus = searchParams.has('hideMenus');
-	const isSnapshot = searchParams.has('snapshot');
 
 	const themes = useMemo<Theme[]>(() => {
 		const allThemes = [UNSTYLED_THEME, ...(customThemes && customThemes.length > 0 ? customThemes : PUBLIC_THEMES)];
@@ -195,13 +193,11 @@ export const App: FC<Props> = ({ customThemes }) => {
 				)}
 
 				<main className="flex flex-col items-stretch p-4" id="route-container">
-					<SnapshotContext.Provider value={isSnapshot}>
-						<Routes>
-							{ROUTE_TREE}
-							<Route path="*" element={<Navigate to={ROUTE_LIST[0]} replace />} />
-							<Route path="back-page" element={<BackPage />} />
-						</Routes>
-					</SnapshotContext.Provider>
+					<Routes>
+						{ROUTE_TREE}
+						<Route path="*" element={<Navigate to={ROUTE_LIST[0]} replace />} />
+						<Route path="back-page" element={<BackPage />} />
+					</Routes>
 				</main>
 			</div>
 		</HideMenusContext.Provider>

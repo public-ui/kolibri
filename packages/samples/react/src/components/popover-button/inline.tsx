@@ -3,7 +3,6 @@ import type { FC } from 'react';
 import React from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 
 export const PopoverButtonInline: FC = () => {
 	return (
@@ -20,9 +19,7 @@ export const PopoverButtonInline: FC = () => {
 					Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur aut dolore dolores itaque praesentium.
 					<KolPopoverButton _inline={true} _label="Help" _icons="kolicon-alert-info" _popoverAlign="right" _tooltipAlign="bottom" _hideLabel>
 						<div className="w-sm p-2 border border-solid border-gray">
-							<SnapshotHide>
-								<KolHeading _label="Help Information" _level={0}></KolHeading>
-							</SnapshotHide>
+							<KolHeading _label="Help Information" _level={0}></KolHeading>
 							<p>
 								<u>Lorem ipsum dolor sit amet</u>, consectetur adipisicing elit. Aspernatur aut dolore dolores itaque praesentium reprehenderit sed voluptatum!
 								Exercitationem ipsa magni maiores modi, placeat quas quos reprehenderit rerum sit veniam vitae.

@@ -5,7 +5,6 @@ import { KolHeading, KolSpin } from '@public-ui/react-v19';
 import type { FC } from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 import './custom.css';
 
 export const SpinBasic: FC = () => (
@@ -35,16 +34,12 @@ export const SpinBasic: FC = () => (
 			</SampleBlock>
 
 			<div>
-				<SnapshotHide>
-					<KolHeading _level={2} _label="With label (screen reader only)" />
-				</SnapshotHide>
+				<KolHeading _level={2} _label="With label (screen reader only)" />
 				<KolSpin _show _label="Loading data..." />
 			</div>
 
 			<div>
-				<SnapshotHide>
-					<KolHeading _level={2} _label="Custom color and size (CSS properties)" />
-				</SnapshotHide>
+				<KolHeading _level={2} _label="Custom color and size (CSS properties)" />
 				<KolSpin _show style={{ '--kol-spin-color': 'green', '--kol-spin-size': '80' }} />
 			</div>
 		</div>

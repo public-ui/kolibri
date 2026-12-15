@@ -5,7 +5,6 @@ import { KolHeading, KolInputCheckbox, KolTableStateful } from '@public-ui/react
 
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 import { DATE_FORMATTER } from './formatter';
 import type { Data } from './test-data';
 import { DATA as tableData } from './test-data';
@@ -80,20 +79,18 @@ export const TableHorizontalScrollbar: FC = () => {
 				</SampleBlock>
 			</div>
 
-			<SnapshotHide>
-				<KolInputCheckbox
-					_checked={hasWidthRestriction}
-					_label="Toggle width restriction"
-					_variant="switch"
-					_on={{
-						onChange: (_event, value) => {
-							setHasWidthRestriction(Boolean(value));
-						},
-					}}
-				></KolInputCheckbox>
+			<KolInputCheckbox
+				_checked={hasWidthRestriction}
+				_label="Toggle width restriction"
+				_variant="switch"
+				_on={{
+					onChange: (_event, value) => {
+						setHasWidthRestriction(Boolean(value));
+					},
+				}}
+			></KolInputCheckbox>
 
-				<KolHeading _label="Same table without scrollbar" _level={2} className="block mt-4" />
-			</SnapshotHide>
+			<KolHeading _label="Same table without scrollbar" _level={2} className="block mt-4" />
 			<p className="mt-0">
 				<i>Scrollbar appears on very small viewport sizes</i>
 			</p>

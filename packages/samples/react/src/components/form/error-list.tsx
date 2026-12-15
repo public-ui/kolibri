@@ -3,7 +3,6 @@ import type { FC } from 'react';
 import React, { useEffect, useRef } from 'react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 
 export const FormErrorList: FC = () => {
 	const formRef = useRef<HTMLKolFormElement | null>(null);
@@ -48,38 +47,36 @@ export const FormErrorList: FC = () => {
 						},
 					]}
 				>
-					<SnapshotHide>
-						<div className="flex flex-col gap-2">
-							<KolInputText id="input1" _label="Input 1" />
-							<KolInputText
-								id="input2"
-								_label="Input 2"
-								_touched
-								_msg={{
-									_description: 'Input error',
-									_type: 'error',
-								}}
-							/>
-							<KolInputText
-								id="input3"
-								_label="Input 3"
-								_touched
-								_msg={{
-									_description: 'Input error',
-									_type: 'error',
-								}}
-							/>
-							<KolInputText
-								id="input4"
-								_label="Input 4"
-								_touched
-								_msg={{
-									_description: 'Input error',
-									_type: 'error',
-								}}
-							/>
-						</div>
-					</SnapshotHide>
+					<div className="flex flex-col gap-2">
+						<KolInputText id="input1" _label="Input 1" />
+						<KolInputText
+							id="input2"
+							_label="Input 2"
+							_touched
+							_msg={{
+								_description: 'Input error',
+								_type: 'error',
+							}}
+						/>
+						<KolInputText
+							id="input3"
+							_label="Input 3"
+							_touched
+							_msg={{
+								_description: 'Input error',
+								_type: 'error',
+							}}
+						/>
+						<KolInputText
+							id="input4"
+							_label="Input 4"
+							_touched
+							_msg={{
+								_description: 'Input error',
+								_type: 'error',
+							}}
+						/>
+					</div>
 				</KolForm>
 			</SampleBlock>
 		</>

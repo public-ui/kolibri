@@ -1,11 +1,10 @@
 import type { FC } from 'react';
 import React from 'react';
 
-import { KolInputRadio } from '@public-ui/react-v19';
+import { KolForm, KolInputRadio } from '@public-ui/react-v19';
 
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SampleForm } from '../SampleForm';
 
 export const InputRadioObjectValue: FC = () => {
 	const options = [
@@ -19,7 +18,7 @@ export const InputRadioObjectValue: FC = () => {
 				This sample shows KolInputRadio with <code>object</code> and <code>undefined</code> values.
 			</SampleDescription>
 
-			<SampleForm>
+			<KolForm>
 				<p>
 					In this example for <code>KolInputRadio</code>, the values of the options are defined as objects.
 				</p>
@@ -33,7 +32,7 @@ export const InputRadioObjectValue: FC = () => {
 				<SampleBlock id="no-value" className="container my-4 d-grid gap-4">
 					<KolInputRadio _options={options} _label="Test (without value)" />
 				</SampleBlock>
-			</SampleForm>
+			</KolForm>
 		</div>
 	);
 };

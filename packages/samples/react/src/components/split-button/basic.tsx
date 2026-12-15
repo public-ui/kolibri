@@ -4,7 +4,6 @@ import type { ToolbarItemsPropType } from '@public-ui/components';
 import { KolSplitButton, KolToolbar } from '@public-ui/react-v19';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 
 import type { FC } from 'react';
 import { useAlert } from '../../hooks/useAlert';
@@ -47,9 +46,7 @@ export const SplitButtonBasic: FC = () => {
 
 			<SampleBlock id="basic" className="flex flex-col gap-4">
 				<KolSplitButton _label="Edit" _on={dummyEventHandler}>
-					<SnapshotHide>
-						<KolToolbar _label="Action toolbar" _items={TOOLBAR_ITEMS} _orientation="vertical" />
-					</SnapshotHide>
+					<KolToolbar _label="Action toolbar" _items={TOOLBAR_ITEMS} _orientation="vertical" />
 				</KolSplitButton>
 			</SampleBlock>
 		</>

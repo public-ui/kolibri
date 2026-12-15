@@ -4,7 +4,6 @@ import React from 'react';
 import { useAlert } from '../../hooks/useAlert';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
-import { SnapshotHide } from '../SnapshotHide';
 
 export const ButtonLinkBasic: FC = () => {
 	const { dummyClickEventHandler } = useAlert();
@@ -20,9 +19,7 @@ export const ButtonLinkBasic: FC = () => {
 					display-properties such as <code>block</code>, <code>inline-block</code> and <code>inline</code>. It also demonstrates the disabled-state.
 				</p>
 			</SampleDescription>
-			<SnapshotHide>
-				<KolHeading _level={2} _label="Button-Link with _inline" />
-			</SnapshotHide>
+			<KolHeading _level={2} _label="Button-Link with _inline" />
 
 			<p>
 				In this paragraph, a link is inserted that contains no additional attributes. <KolButtonLink _label="Simple Link" /> It is rendered by default as an{' '}
@@ -39,9 +36,7 @@ export const ButtonLinkBasic: FC = () => {
 				Therefore, I go over the entire width of the parent element to create a line break.
 			</p>
 
-			<SnapshotHide>
-				<KolHeading _level={2} _label="Button-Link with _inline={false}" />
-			</SnapshotHide>
+			<KolHeading _level={2} _label="Button-Link with _inline={false}" />
 
 			<p>Use the boolean _inline property to render the link inline (default) or standalone.</p>
 

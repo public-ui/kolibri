@@ -17,7 +17,7 @@ This package contains the React based sample application showcasing the KoliBri 
 
 ## Samples in the visual tests
 
-The visual tests capture the samples registered in `packages/tools/visual-tests/tests/sample-app.routes.js`. Such a sample wraps every case in a `SampleBlock` and shows no KoliBri component other than the one under test: wrap triggers, toggles, headings and slotted components in `SnapshotHide`, and use `SampleForm` instead of `KolForm` around fields under test. See [Only the component under test](../../tools/visual-tests/README.md#only-the-component-under-test-snapshothide).
+The visual tests capture the samples registered in `packages/tools/visual-tests/tests/sample-app.routes.js`. Such a sample wraps every case in a `SampleBlock` that contains no KoliBri component other than the one under test. Triggers, toggles, notes and wrapping components such as `KolForm` stand outside the block; headings belong in the `heading` prop of `SampleBlock`. See [Only the component under test](../../tools/visual-tests/README.md#only-the-component-under-test).
 
 This package has no dev server of its own. It is mounted by the presentation app: run `pnpm dev` in `packages/samples/presentation`.
 
