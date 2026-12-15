@@ -18,10 +18,13 @@
 
 				.kol-button__interactive-element {
 					border-bottom: transparent solid 3px;
-				}
+					text-decoration-line: none;
 
-				&.kol-button--normal,
-				&.selected {
+					&[aria-selected='true'] {
+						border-bottom-color: var(--kern-color-action-default);
+					}
+				}
+				&:has(.kol-button__interactive-element[aria-selected='true']) {
 					text-decoration: none;
 
 					.kol-button__interactive-element {
@@ -31,10 +34,6 @@
 
 				.kol-button__interactive-element:focus-visible {
 					@include focus-outline($angularBorder: true);
-				}
-
-				&.selected .kol-button__interactive-element {
-					border-bottom-color: var(--kern-color-action-default);
 				}
 			}
 		}

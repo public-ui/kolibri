@@ -9,7 +9,6 @@ import {
 	ariaSelectedProp,
 	buttonCallbacksProp,
 	buttonTypeProp,
-	customClassProp,
 	disabledProp,
 	hideLabelProp,
 	idProp,
@@ -78,7 +77,6 @@ export function resolveButtonProps(props: InternalButtonProps, host?: HTMLElemen
 	ariaSelectedProp.apply(props._ariaSelected, set('ariaSelected'));
 	buttonCallbacksProp.apply(props._on, set('on'));
 	buttonTypeProp.apply(props._type ?? BUTTON_ELEMENT_DEFAULTS.type, set('type'));
-	customClassProp.apply(props._customClass, set('customClass'));
 	disabledProp.apply(props._disabled ?? BUTTON_ELEMENT_DEFAULTS.disabled, set('disabled'));
 	hideLabelProp.apply(props._hideLabel ?? BUTTON_ELEMENT_DEFAULTS.hideLabel, set('hideLabel'));
 	idProp.apply(props._id, set('id'));

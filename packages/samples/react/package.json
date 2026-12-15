@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/sample-react",
-	"version": "5.0.0-beta.7",
+	"version": "5.0.0-beta.8",
 	"description": "This app contains samples for the KoliBri/Public UI",
 	"type": "module",
 	"license": "EUPL-1.2",
@@ -34,7 +34,7 @@
 	"devDependencies": {
 		"@types/react": "19.2.18",
 		"@types/react-dom": "19.2.5",
-		"adopted-style-sheets": "1.2.0-rc.3",
+		"adopted-style-sheets": "1.2.0-rc.9",
 		"eslint": "9.39.5",
 		"knip": "6.42.1",
 		"prettier": "3.9.10",

@@ -42,12 +42,10 @@
 				outline-offset: -2px;
 			}
 
-			&.selected {
-				font-weight: var(--ecl-font-weight-bold);
+			&__interactive-element[aria-selected='true'] {
+				border-bottom-color: var(--ecl-color-primary);
 
-				.kol-button__interactive-element {
-					border-bottom-color: var(--ecl-color-primary);
-				}
+				font-weight: var(--ecl-font-weight-bold);
 			}
 		}
 	}

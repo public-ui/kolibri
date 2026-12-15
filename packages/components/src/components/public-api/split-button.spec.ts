@@ -60,12 +60,6 @@ const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: 'Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)',
 	},
-	_customClass: {
-		kind: 'prop',
-		type: 'CustomClassPropType',
-		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set. @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.',
-	},
 	_disabled: {
 		kind: 'prop',
 		type: 'DisabledPropType',

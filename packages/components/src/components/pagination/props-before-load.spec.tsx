@@ -34,7 +34,6 @@ describe('kol-pagination props assigned before load and across remount (#11744)'
 		expect(() => instance.watchPageSizeOptions([10, 25, 50])).not.toThrow();
 		expect(() => {
 			instance.watchBoundaryCount(2);
-			instance.watchCustomClass('custom');
 			instance.watchHasButtons({ first: false, last: true, next: true, previous: false });
 			instance.watchLabel('Entries');
 			instance.watchMax(50);
@@ -53,7 +52,6 @@ describe('kol-pagination props assigned before load and across remount (#11744)'
 		expect(errorSpy).not.toHaveBeenCalled();
 
 		instance._boundaryCount = 2;
-		instance._customClass = 'custom';
 		instance._hasButtons = { first: false, last: true, next: true, previous: false };
 		instance._label = 'Entries';
 		instance._max = 50;
@@ -67,7 +65,6 @@ describe('kol-pagination props assigned before load and across remount (#11744)'
 		instance.componentWillLoad();
 
 		expect(instance.getRenderProp('boundaryCount')).toBe(2);
-		expect(instance.getRenderProp('customClass')).toBe('custom');
 		expect(instance.getRenderProp('hasButtons')).toEqual({ first: false, last: true, next: true, previous: false });
 		expect(instance.getRenderProp('label')).toBe('Entries');
 		expect(instance.getRenderProp('max')).toBe(50);

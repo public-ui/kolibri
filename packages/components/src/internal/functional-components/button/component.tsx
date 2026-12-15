@@ -35,7 +35,6 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 		ariaHasPopup,
 		ariaSelected,
 		class: hostClass,
-		customClass,
 		disabled,
 		handleBlur,
 		handleClick,
@@ -79,7 +78,6 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				hostClass,
 				{
 					[classNameFromVariant(variant, 'button')]: variant.length > 0,
-					[customClass]: customClass.length > 0,
 				},
 			)}
 			modifiers={{
