@@ -1,32 +1,37 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "3 changed – 0 of 3 approved, review pending",
-	"computedAt": "2026-12-14T09:19:34.828Z",
+	"state": "success",
+	"description": "3 visual changes approved by BF150",
+	"computedAt": "2026-12-15T11:57:32.205Z",
 	"pr": 11830,
 	"head": "4e187b37d0efbc30f02ffedeb3157ae3c624c585",
 	"digest": "sha256:dbd0e23cebf4f3a73cc205290393889d514ad94a53144b07a0fc07ed25770f16",
 	"counts": {
 		"changes": 3,
-		"open": 3,
-		"approved": 0,
+		"open": 0,
+		"approved": 3,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"BF150"
+	],
 	"items": {
 		"unstyled/drawer-basic-align-left": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"unstyled/drawer-basic-align-left-closer-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"unstyled/drawer-basic-align-top": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		}
 	}
 }
