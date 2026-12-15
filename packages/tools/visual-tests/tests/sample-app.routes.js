@@ -236,10 +236,8 @@ ROUTES.set('input-number/basic?noColumns', {
 });
 ROUTES.set('input-number/number-formatter', {
 	snapshot: {
-		viewportSize: {
-			width: 500,
-			height: 0,
-		},
+		// The sample shows input filtering, which a still image cannot capture; input-number/basic covers the appearance.
+		skip: true,
 	},
 });
 ROUTES.set('input-password/basic?noColumns', {
