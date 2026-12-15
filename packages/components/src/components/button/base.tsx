@@ -18,7 +18,6 @@ import {
 	ariaSelectedProp,
 	buttonCallbacksProp,
 	buttonTypeProp,
-	customClassProp,
 	disabledProp,
 	hideLabelProp,
 	idProp,
@@ -39,7 +38,6 @@ import type {
 	AriaDescriptionPropType,
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
-	CustomClassPropType,
 	DisabledPropType,
 	HideLabelPropType,
 	IconsPropType,
@@ -224,10 +222,6 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 		this.applyProp(ariaSelectedProp, value);
 	}
 
-	protected applyCustomClass(value?: CustomClassPropType): void {
-		this.applyProp(customClassProp, value);
-	}
-
 	protected applyDisabled(value?: DisabledPropType): void {
 		this.applyProp(disabledProp, value);
 	}
@@ -330,7 +324,6 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 			ariaExpanded: this.getRenderProp('ariaExpanded'),
 			ariaHasPopup: this.getRenderProp('ariaHasPopup'),
 			ariaSelected: this.getRenderProp('ariaSelected'),
-			customClass: this.getRenderProp('customClass'),
 			disabled: this.getRenderProp('disabled'),
 			handleBlur: this.handleBlur,
 			handleClick: this.handleClick,

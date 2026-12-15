@@ -1,4 +1,4 @@
-import type { AriaOwnsPropType, CustomClassPropType, LinkProps, VariantClassNamePropType } from '../../../schema';
+import type { AriaOwnsPropType, LinkProps, VariantClassNamePropType } from '../../../schema';
 import { validateAccessAndShortKey } from '../../../schema/validators/access-and-short-key';
 import {
 	accessKeyProp,
@@ -7,7 +7,6 @@ import {
 	ariaDescriptionProp,
 	ariaExpandedProp,
 	ariaOwnsProp,
-	customClassProp,
 	disabledProp,
 	downloadProp,
 	hideLabelProp,
@@ -38,7 +37,6 @@ export type ResolvedLinkProps = StrictFields<ResolvedProps<LinkApi>>;
 export type EmbeddedLinkProps = LinkProps & {
 	_ariaExpanded?: boolean;
 	_ariaOwns?: AriaOwnsPropType;
-	_customClass?: CustomClassPropType;
 	_variant?: VariantClassNamePropType;
 };
 
@@ -78,7 +76,6 @@ export function resolveLinkProps(props: EmbeddedLinkProps): ResolvedLinkProps {
 	ariaDescriptionProp.apply(props._ariaDescription, set('ariaDescription'));
 	ariaExpandedProp.apply(props._ariaExpanded, set('ariaExpanded'));
 	ariaOwnsProp.apply(props._ariaOwns, set('ariaOwns'));
-	customClassProp.apply(props._customClass, set('customClass'));
 	disabledProp.apply(props._disabled ?? LINK_ELEMENT_DEFAULTS.disabled, set('disabled'));
 	downloadProp.apply(props._download, set('download'));
 	hideLabelProp.apply(props._hideLabel ?? LINK_ELEMENT_DEFAULTS.hideLabel, set('hideLabel'));

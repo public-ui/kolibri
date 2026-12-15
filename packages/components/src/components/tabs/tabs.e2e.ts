@@ -151,7 +151,7 @@ test.describe('kol-tabs', () => {
 			</kol-tabs>`);
 		const kolTabs = page.locator('kol-tabs');
 		await kolTabs.getByRole('tab', { name: 'Second Tab' }).click();
-		await expect(page.locator('.kol-tabs .selected')).toHaveCount(1);
+		await expect(page.locator('.kol-tabs [aria-selected="true"]')).toHaveCount(1);
 	});
 
 	test.describe('click() method', () => {
@@ -228,7 +228,7 @@ test.describe('kol-tabs', () => {
 			const tabId = await secondTab.evaluate((el) => el.id);
 			expect(tabId).toMatch(/^tabs-(nonce|[0-9a-f]+)-tab-\d+$/);
 			await expect(secondTab).toBeFocused();
-			await expect(page.locator('.kol-tabs .selected')).toHaveCount(1);
+			await expect(page.locator('.kol-tabs [aria-selected="true"]')).toHaveCount(1);
 		});
 
 		test('generates unique tab ids for multiple instances with the same label', async ({ page }) => {

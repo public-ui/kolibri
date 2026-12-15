@@ -154,7 +154,7 @@
 			}
 		}
 
-		.kol-tabs__button-group .kol-button.selected {
+		.kol-tabs__button-group .kol-button__interactive-element[aria-selected='true'] {
 			outline: 3px solid Highlight;
 			outline-offset: -3px;
 

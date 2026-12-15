@@ -1697,7 +1697,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
 </kol-pagination>
 `;
 
-exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=50 _customClass="custom" _tooltipAlign="bottom" 1`] = `
+exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=50 _tooltipAlign="bottom" 1`] = `
 <kol-pagination>
   <template shadowrootmode="open">
     <div class="kol-pagination">
@@ -1707,7 +1707,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
       <nav aria-label="Label" class="kol-pagination__navigation">
         <ul class="kol-pagination__navigation-list">
           <li>
-            <div class="custom kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
+            <div class="kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--first">
               <button aria-label="kol-page-first" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
@@ -1734,7 +1734,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div class="custom kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
+            <div class="kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--previous">
               <button aria-label="kol-page-back" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
@@ -1761,7 +1761,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div class="custom kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
+            <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
               <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">
@@ -1783,7 +1783,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             <span aria-hidden="true" class="kol-pagination__separator"></span>
           </li>
           <li>
-            <div class="custom kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
+            <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
               <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">
@@ -1802,7 +1802,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div aria-current="page" class="custom kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+            <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
               <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">
@@ -1821,7 +1821,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div class="custom kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
+            <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
               <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">
@@ -1843,7 +1843,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             <span aria-hidden="true" class="kol-pagination__separator"></span>
           </li>
           <li>
-            <div class="custom kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
+            <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--numbers">
               <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">
@@ -1862,7 +1862,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div class="custom kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
+            <div class="kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--next">
               <button aria-label="kol-page-next" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">
@@ -1889,7 +1889,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=100 _page=
             </div>
           </li>
           <li>
-            <div class="custom kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
+            <div class="kol-button kol-button--hide-label kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--last">
               <button aria-label="kol-page-last" class="kol-button__interactive-element" type="button">
                 <span class="kol-button__text kol-span kol-span--hide-label">
                   <span class="kol-span__container">

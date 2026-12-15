@@ -188,7 +188,6 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		);
 		props.accessKey = resolved.accessKey;
 		props.ariaDescription = resolved.ariaDescription;
-		props.customClass = resolved.customClass;
 		props.disabled = resolved.disabled;
 		props.hideLabel = resolved.hideLabel;
 		props.icons = resolved.icons;
