@@ -142,6 +142,7 @@ A block contains the component under test and no other KoliBri component. Otherw
 ```
 
 - Components that the component under test renders itself (the closer of KolCard, the buttons of KolToolbar) belong to it and stay.
+- The samples of KolForm (`form/basic`, `form/error-list`) are an exception: a form is shown with the fields it encloses, so they stay in the block.
 - Composition tests (`scenarios/*`, `handout/basic`) combine components on purpose and are exempt. `input-text/variant` shows the variants of all form fields, with one block per component.
 - Blocks are independent of each other: the tests move the page until a block starts at a whole pixel before the capture, so a fractional height change of one block or of the content between the blocks does not alter the anti-aliasing of the blocks below it.
 

@@ -3,7 +3,6 @@ import React, { type BaseSyntheticEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { NumericFormat, type NumberFormatValues, type NumericFormatProps } from 'react-number-format';
 
-import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
 type KolInputTextEvents = {
@@ -172,8 +171,8 @@ export function InputNumberNumberFormatter() {
 				</p>
 			</SampleDescription>
 			<section className="w-full grid gap-4">
-				<KolForm>
-					<SampleBlock id="whole-number">
+				<div className="grid gap-4">
+					<KolForm>
 						<KolInputNumber
 							_label="Whole number"
 							_step={1}
@@ -192,11 +191,10 @@ export function InputNumberNumberFormatter() {
 								},
 							}}
 						/>
-						<pre className="text-base mt-2">{JSON.stringify({ value, touched }, null, 2)}</pre>
-					</SampleBlock>
-				</KolForm>
+					</KolForm>
+					<pre className="text-base mt-2">{JSON.stringify({ value, touched }, null, 2)}</pre>
+				</div>
 
-				{/* Not captured: the currency example renders a KolInputText, which has snapshots of its own. */}
 				<div className="grid gap-4">
 					<KolForm _on={{ onSubmit: handleCurrencySubmit }}>
 						<KolNumericFormatController
