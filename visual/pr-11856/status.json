@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "6 changed – 0 of 6 approved, review pending",
-	"computedAt": "2026-12-15T09:53:43.411Z",
+	"description": "7 changed – 0 of 7 approved, review pending",
+	"computedAt": "2026-12-15T10:43:27.465Z",
 	"pr": 11856,
-	"head": "8b42ee0e22762e807560c7a6bdb8bd66720e069f",
-	"digest": "sha256:61613d6ebfb0e5c6512ef636e619b16773243a2edb76e624a46f8eb4bfc2b2bc",
+	"head": "7ac868be246b5523afb5c902db80ae4d4bcbcde5",
+	"digest": "sha256:88ead682b8351985d407d7ee7091167c7d8ddbc5fd1e942cfed696c4e09b5f2c",
 	"counts": {
-		"changes": 6,
-		"open": 6,
+		"changes": 7,
+		"open": 7,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -16,27 +16,31 @@
 	},
 	"reviewers": [],
 	"items": {
+		"theme-bwst/scenarios-focus-elements-component-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/tabs-basic--icons": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/tabs-basic--regular": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-bwst/tabs-create-button--create-button": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/tabs-create-button--create-button": {
+		"theme-bwst/tabs-icons-only--icons-only": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/tabs-create-button--create-button": {
+		"unstyled/combobox-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		}
