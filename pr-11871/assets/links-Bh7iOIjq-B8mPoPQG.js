@@ -1,1 +1,0 @@
-import{nt as e}from"./index-j3atvltj-BvhXO5ra.js";import{l as t,y as n}from"./props-from-config-DPqfX6lO-0CH8Jw3a.js";function r(r){return t(`links`,[],e=>n(e),e=>e.every(e=>typeof e==`object`&&!!e&&(typeof e._href==`string`||typeof e._label==`string`)),{hints:(t,n)=>e(r,n.length)})}export{r as t};
