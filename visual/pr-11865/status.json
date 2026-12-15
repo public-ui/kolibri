@@ -1,0 +1,28 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "2 changed – 0 of 2 approved, review pending",
+	"computedAt": "2026-12-15T07:39:55.310Z",
+	"pr": 11865,
+	"head": "15089f52839ac4e29e5460bf6c4e94acbd5999ec",
+	"digest": "sha256:f4c6e2e2b0648cdf977d6ff77b0463e8306865a0351c2b06f0fb7fb8e3aef4dd",
+	"counts": {
+		"changes": 2,
+		"open": 2,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"test-tag-name-transformer/handout-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/handout-basic": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
