@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11855,
-	"head": "76812309f7411eb696e09e85ddf8323653bf2177",
+	"head": "2bd201224c74cb7a7f8ee3716d830862a378f6aa",
 	"repository": "public-ui/kolibri",
-	"runId": 49492034548,
-	"generatedAt": "2026-12-15T08:15:23.089Z",
-	"digest": "sha256:9b7d886de25b23a06954e4dc4fedb511f9bb5f061fb429c943bdf4a028a9e613",
+	"runId": 49501202334,
+	"generatedAt": "2026-12-15T09:11:37.153Z",
+	"digest": "sha256:b51ae6f0431798520ea7c80e604f2ee441f4aedfc10fdd361f419a7159202a89",
 	"baseline": {
 		"sha": "73dca207ce92f5b5b27cbb5d16be969458b1fd45",
 		"ref": "release/4",
@@ -17,10 +17,10 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 1619,
-		"changed": 1047,
-		"added": 37,
-		"removed": 20,
+		"unchanged": 1589,
+		"changed": 1041,
+		"added": 73,
+		"removed": 59,
 		"error": 0
 	},
 	"packages": [
@@ -46,16 +46,37 @@
 				"unchanged": 1,
 				"changed": 0,
 				"added": 0,
-				"removed": 1,
+				"removed": 4,
 				"error": 0
 			},
-			"digest": "sha256:020e6cc376e5f44b2bc062dca08643d9c1d12b0f4f4503de3bb5afc19b02f670",
+			"digest": "sha256:0753313a38046381a3845dfd45644c1cd52a6bae2c4ea859f91a072686cc052b",
 			"items": [
+				{
+					"name": "dialog-basic-show-dialog-true",
+					"route": "dialog-basic-show-dialog-true",
+					"status": "removed",
+					"hash": "sha256:0ca19242468b38f52ed58729cf0ad58729bea89546596500dd45569187922546",
+					"expected": "test-tag-name-transformer/dialog-basic-show-dialog-true.expected.png"
+				},
 				{
 					"name": "handout-basic",
 					"route": "handout-basic",
 					"status": "unchanged",
 					"hash": "sha256:6c643bc254e97dc5f2819c73d2f4ebf90bdbccabea2538200ed6fe2ba02c81bf"
+				},
+				{
+					"name": "input-number-number-formatter--currency",
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:de8c0ea25c379b6b075c6f43a60ae3ad0c2060337e29fe93e0bf820995f86966",
+					"expected": "test-tag-name-transformer/input-number-number-formatter--currency.expected.png"
+				},
+				{
+					"name": "input-number-number-formatter--whole-number",
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:1cb5006c0fedc760cafd591cc7d27a74e0dce913cbeafc5ce300cd718d204d8f",
+					"expected": "test-tag-name-transformer/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "modal-basic-show-dialog-true",
@@ -87,13 +108,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 316,
-				"changed": 128,
-				"added": 4,
-				"removed": 3,
+				"unchanged": 311,
+				"changed": 127,
+				"added": 10,
+				"removed": 9,
 				"error": 0
 			},
-			"digest": "sha256:0d631a0827bd52bb3484f877dda880f5c125d178b734d48dcfcecf180de44e96",
+			"digest": "sha256:e043923083c334dcdf3223b4b20f097e5fafdb38fe2c53966a4224a7b4866638",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -485,28 +506,67 @@
 					"hash": "sha256:df24aa137140db99b388be6108d9736171ad7559a69626c306945a82f9a46ab3"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:a3673cdfbaf6624e4b7f2a2b96253e07b2a48be0202d43556e1f1f20ded8a502",
+					"actual": "theme-bwst/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:205501e8b6d2400265b5d8a35865f056b6bbb8f65a64bae5fb0b342ecec00081",
+					"actual": "theme-bwst/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:e892ecdbda7b546708b31e94f633ba675d08df2c18b44aa4f47772e0726ec795"
+					"status": "removed",
+					"hash": "sha256:e892ecdbda7b546708b31e94f633ba675d08df2c18b44aa4f47772e0726ec795",
+					"expected": "theme-bwst/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:48d3e5c782a9ffaaeb4d2998d8e53d3577632938ba33c9d36c4c95e735ce393c"
+					"status": "removed",
+					"hash": "sha256:48d3e5c782a9ffaaeb4d2998d8e53d3577632938ba33c9d36c4c95e735ce393c",
+					"expected": "theme-bwst/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:009af3eec6fda09fe2aea829f213767c6e29ff4f2b64a8a9d82222749cf156ac",
+					"actual": "theme-bwst/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:b750372865e820b2524d255b3fb3ac08a52e64f7bc42795d039004c7a879c472"
+					"status": "removed",
+					"hash": "sha256:b750372865e820b2524d255b3fb3ac08a52e64f7bc42795d039004c7a879c472",
+					"expected": "theme-bwst/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:b459fd46dd0614486a7a99dc079a7e9ec39cf1e32559965f231c02acd0203567",
+					"actual": "theme-bwst/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:752757e50d9879fbab4e4138396e0af7e4ebc3e1002a44a33d9cd68cb0ab872a"
+					"status": "removed",
+					"hash": "sha256:752757e50d9879fbab4e4138396e0af7e4ebc3e1002a44a33d9cd68cb0ab872a",
+					"expected": "theme-bwst/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:0abf70c2bfb63fcf22189b3387ac5ceb9a01409935d9233f99d8a5e22494fe7a",
+					"actual": "theme-bwst/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -2083,24 +2143,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:4bfb28c43166a377e2d776bd219ebf43a7cc19a00cd3f67fdbd0c903bc4e66d6",
-					"diffPixels": 3684,
-					"diffRatio": 0.030393,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							259
-						],
-						"actual": [
-							468,
-							205
-						]
-					},
-					"expected": "theme-bwst/input-number-number-formatter--whole-number.expected.png",
-					"actual": "theme-bwst/input-number-number-formatter--whole-number.actual.png",
-					"diff": "theme-bwst/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:b6d87105bd31866c27b4f949ddfe08426b89929796f9c9289050f573f43e1595",
+					"expected": "theme-bwst/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -3086,8 +3132,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:66f3525d2d26ff531aef744f80ea1451103fc920c301bdb41fd2cc51cb42b0f4"
+					"status": "removed",
+					"hash": "sha256:66f3525d2d26ff531aef744f80ea1451103fc920c301bdb41fd2cc51cb42b0f4",
+					"expected": "theme-bwst/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:4096361f2695967aafbf2905d53f807f04b7c8e9aa4820ee409549bfc6e6d01b",
+					"actual": "theme-bwst/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -4709,13 +4763,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 314,
-				"changed": 130,
-				"added": 17,
-				"removed": 4,
+				"unchanged": 309,
+				"changed": 129,
+				"added": 23,
+				"removed": 10,
 				"error": 0
 			},
-			"digest": "sha256:5ae0528dc6f6bb8c10584b5e6baf7645a8d237515faaadc86c91e44b989229ce",
+			"digest": "sha256:40503303e206cb650a851ac1f7c627da5a6b589de6321ea2a2c26ba569315e37",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5147,28 +5201,67 @@
 					"hash": "sha256:9e5bc7e9fb9457fbb17cd79a4fc9c197616de56d6bf392a9fa98e2a655e4a641"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:44d75b1178a878a188c0c9c1eb75446d29f3cbc546e1280993ee5bf54767ca55",
+					"actual": "theme-default/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:2367bcd3b7a3e864e06a90c9f3d685303fb5d797ad9f2c6d898c68425facf235",
+					"actual": "theme-default/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:0ca19242468b38f52ed58729cf0ad58729bea89546596500dd45569187922546"
+					"status": "removed",
+					"hash": "sha256:0ca19242468b38f52ed58729cf0ad58729bea89546596500dd45569187922546",
+					"expected": "theme-default/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:8f7b6b4bea681a84cb415aa2b3b28955c86b26e7485cfad90292aa18d64c43f0"
+					"status": "removed",
+					"hash": "sha256:8f7b6b4bea681a84cb415aa2b3b28955c86b26e7485cfad90292aa18d64c43f0",
+					"expected": "theme-default/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:51e61aec30b79c4d0d22efd78c38eaf92987cd03b7caa6a5a107287dec531d52",
+					"actual": "theme-default/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:ca1c235de655f1c2b25d17b50b20f0858863c613ed1e49dccb6d41f462df2035"
+					"status": "removed",
+					"hash": "sha256:ca1c235de655f1c2b25d17b50b20f0858863c613ed1e49dccb6d41f462df2035",
+					"expected": "theme-default/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:79092430d4e80e6920f74710d77deb0b73e6065b9841a4cb37450ee7f0cda538",
+					"actual": "theme-default/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:b0c9dfd80da3a78e1271b57ca5126e327e4ec3ef5d65a30324f12ff43fd0968e"
+					"status": "removed",
+					"hash": "sha256:b0c9dfd80da3a78e1271b57ca5126e327e4ec3ef5d65a30324f12ff43fd0968e",
+					"expected": "theme-default/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:2441575a4048e86652a8fce3ade97f37c7610b3807f30daac2fab536378804d9",
+					"actual": "theme-default/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -6751,24 +6844,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:6ed9a842a56fe98b511f237f6fbf702bb7ad82e97a9558b28138bb1d232f7d76",
-					"diffPixels": 5617,
-					"diffRatio": 0.046883,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							256
-						],
-						"actual": [
-							468,
-							205
-						]
-					},
-					"expected": "theme-default/input-number-number-formatter--whole-number.expected.png",
-					"actual": "theme-default/input-number-number-formatter--whole-number.actual.png",
-					"diff": "theme-default/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:1cb5006c0fedc760cafd591cc7d27a74e0dce913cbeafc5ce300cd718d204d8f",
+					"expected": "theme-default/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -7846,8 +7925,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:5afa3d4d04a3efe36774bc55ecc144c8883f4cb86ed941ab31867e56455a51d7"
+					"status": "removed",
+					"hash": "sha256:5afa3d4d04a3efe36774bc55ecc144c8883f4cb86ed941ab31867e56455a51d7",
+					"expected": "theme-default/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:d4131d9f288aaa9aae8edf59ee8dfba20aba4862afba51dcad55d217ebd44d12",
+					"actual": "theme-default/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -9467,13 +9554,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 174,
-				"changed": 270,
-				"added": 4,
-				"removed": 3,
+				"unchanged": 169,
+				"changed": 269,
+				"added": 10,
+				"removed": 9,
 				"error": 0
 			},
-			"digest": "sha256:85b5e263906c74a6974800658ecd2b596709005fd974301820fe0b6165d16500",
+			"digest": "sha256:9b5d0675068212522d4e530a238841a038b8b6d8987d92540048aec108ea8cba",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10207,28 +10294,67 @@
 					"hash": "sha256:96025a5e2daa4ddc149fe3921fb3c2287cba8ceddfeed62b648f53bc010b1b34"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:faf3b2e60af9beba74e33e1405ebb4391e9e0bc5206fe0efdea20612824cda0b",
+					"actual": "theme-desy/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:f778320fca45adbc9f6d11fdccc5b556675d4bfd733f6fb9a2099ff158ad2449",
+					"actual": "theme-desy/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:8116978cba3ad16dd354efad6e5bc57b7af2d73bf63a6f11dc8fa6ddd561f4b2"
+					"status": "removed",
+					"hash": "sha256:8116978cba3ad16dd354efad6e5bc57b7af2d73bf63a6f11dc8fa6ddd561f4b2",
+					"expected": "theme-desy/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:e38a27f2cf7cc18b3dc9f758c85ff88b439bc822704b86283a9f9ed514c18744"
+					"status": "removed",
+					"hash": "sha256:e38a27f2cf7cc18b3dc9f758c85ff88b439bc822704b86283a9f9ed514c18744",
+					"expected": "theme-desy/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:4fb050a763c0155db8cb337c25900c25f1a5891bd4d33e0fb233bc13ed83660d",
+					"actual": "theme-desy/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:ae98d8f9a60e35be3fb2f7ac93ce4ce324cface2d199ab04e3624f0fac836212"
+					"status": "removed",
+					"hash": "sha256:ae98d8f9a60e35be3fb2f7ac93ce4ce324cface2d199ab04e3624f0fac836212",
+					"expected": "theme-desy/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:d7773e194c8236dbab38e2972ebe405022c5b56017901aa7ef9a210d716323d6",
+					"actual": "theme-desy/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:6c5ce4331502fb65f8f87eef2cd5dda95af702bd7b762146187d2880c2063920"
+					"status": "removed",
+					"hash": "sha256:6c5ce4331502fb65f8f87eef2cd5dda95af702bd7b762146187d2880c2063920",
+					"expected": "theme-desy/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:5df298e0dfccc86c03812db96c490bb2919a64366f2b4577deb5b53a61e20250",
+					"actual": "theme-desy/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -13052,24 +13178,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:d7e9dfdca3999fe03fdd1dc2a77ff35c0a4bf67ae4f151c38305d1b786bfcd92",
-					"diffPixels": 3918,
-					"diffRatio": 0.033354,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							251
-						],
-						"actual": [
-							468,
-							198
-						]
-					},
-					"expected": "theme-desy/input-number-number-formatter--whole-number.expected.png",
-					"actual": "theme-desy/input-number-number-formatter--whole-number.actual.png",
-					"diff": "theme-desy/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:c3097aa92dad39eae1a30a9ae46d82f9252bfb27f28291ca8184ce3e94fb7a02",
+					"expected": "theme-desy/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -14233,8 +14345,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:664a4b066175c77a66fbcc7163114c232e791623d9157dfdcdcde251c3779065"
+					"status": "removed",
+					"hash": "sha256:664a4b066175c77a66fbcc7163114c232e791623d9157dfdcdcde251c3779065",
+					"expected": "theme-desy/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:9323c3aa87c1ea9f724121e0d99721f9b3fb6ec8bd9ea8082c942ab6d44f51ce",
+					"actual": "theme-desy/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -15957,13 +16077,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 337,
-				"changed": 107,
-				"added": 4,
-				"removed": 3,
+				"unchanged": 332,
+				"changed": 106,
+				"added": 10,
+				"removed": 9,
 				"error": 0
 			},
-			"digest": "sha256:2987ad01fdda73236bf687132591a26962a03aa93ede448f8d31e61e33e8222a",
+			"digest": "sha256:83e521d5a178fe6ffc7ddf633e41578906f67d11f1c0850d4b5e007e441deacd",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16392,28 +16512,67 @@
 					"hash": "sha256:c5ea3bfc7c226833813fd70d891cb912b62f35f39382c68d8e7e1b2e344a3de3"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:a9b27214a7b78a63d08d0a81d6a0aed92b78e0ead3aaa44310686e7e39e40372",
+					"actual": "theme-ecl/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:bc85e296975e9022867ed5adb06615da68f4d904b94b48dae9a1e73175d7ba9d",
+					"actual": "theme-ecl/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:56721705f3cb04757b944713056bb19e8eabea9cffcc9a56b4df8fe5cf85f43f"
+					"status": "removed",
+					"hash": "sha256:56721705f3cb04757b944713056bb19e8eabea9cffcc9a56b4df8fe5cf85f43f",
+					"expected": "theme-ecl/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:428e2f86be0d7bbe74af034ceb1ec345e435e05df146e0b774e538d5eb9d3b23"
+					"status": "removed",
+					"hash": "sha256:428e2f86be0d7bbe74af034ceb1ec345e435e05df146e0b774e538d5eb9d3b23",
+					"expected": "theme-ecl/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:f47251b881f70563f71447c24a0a554f1b89f9fd2a204492abce045878feda80",
+					"actual": "theme-ecl/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:4dd5e0dd8c2ed02a73809b42fc63a976acc04f3eff13b33efb5d0c282438ff83"
+					"status": "removed",
+					"hash": "sha256:4dd5e0dd8c2ed02a73809b42fc63a976acc04f3eff13b33efb5d0c282438ff83",
+					"expected": "theme-ecl/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:a4fa5615755f6b30e814a6fd9d66ad63bc30f7d7ce36aa8a8ba36c04d360c1ff",
+					"actual": "theme-ecl/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:e55c3a3017187fdf4382ddfc0cfeaedbf01e37c6c0a19d639907df9049cc0e63"
+					"status": "removed",
+					"hash": "sha256:e55c3a3017187fdf4382ddfc0cfeaedbf01e37c6c0a19d639907df9049cc0e63",
+					"expected": "theme-ecl/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:b3bcec1ef4d9738d839c68e0c05595e0c0e4bc44050505da99ad32afd6431ce1",
+					"actual": "theme-ecl/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -17902,24 +18061,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:f3f55f1a38e0ba0c4fe4124f8de0fb8e9ec71050fc6d679f83b66d8229344f1a",
-					"diffPixels": 3723,
-					"diffRatio": 0.029683,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							268
-						],
-						"actual": [
-							468,
-							212
-						]
-					},
-					"expected": "theme-ecl/input-number-number-formatter--whole-number.expected.png",
-					"actual": "theme-ecl/input-number-number-formatter--whole-number.actual.png",
-					"diff": "theme-ecl/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:cfde79f9bdd755a31a4addd005f6f3638f60f38b3dd151e0cf261b85d6e3b8cb",
+					"expected": "theme-ecl/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -18895,8 +19040,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:4e7941a799fd2df63933c16b3df69407a3924eebf81231dd96cf918124704f08"
+					"status": "removed",
+					"hash": "sha256:4e7941a799fd2df63933c16b3df69407a3924eebf81231dd96cf918124704f08",
+					"expected": "theme-ecl/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:524ba69e4c462e19122f92ad200e84256bc0adb33530eef2e3b428075a0a914c",
+					"actual": "theme-ecl/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -20130,13 +20283,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 318,
-				"changed": 127,
-				"added": 4,
-				"removed": 3,
+				"unchanged": 313,
+				"changed": 126,
+				"added": 10,
+				"removed": 9,
 				"error": 0
 			},
-			"digest": "sha256:bc2ed52c356829700aa7de22df4fbaa93dc747b494f02a12945a4158e531b985",
+			"digest": "sha256:6e3432893fa8dcfd076cc6bcbde6efa9ea5ee04a7e20dfb94ad9b801e6c7afb9",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -20553,28 +20706,67 @@
 					"hash": "sha256:4d1a0c3db23101261f6f917641f1e7534145245c46204721e0121746a780f20b"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:35b8d0e752c27b8698ee9d08d89903a5f5299b4b2feb41f95c588d12bdf5e68c",
+					"actual": "theme-kern/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:20d8c18f57b9296f1aa96738d15619d1770072274e9bb426904c261f17834c08",
+					"actual": "theme-kern/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:59baa2cf9dd1d10a9e030306ce35bf37888e599e6f3721c68473bbe16b96464d"
+					"status": "removed",
+					"hash": "sha256:59baa2cf9dd1d10a9e030306ce35bf37888e599e6f3721c68473bbe16b96464d",
+					"expected": "theme-kern/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:21ef929fc08617ae73c9e98b22610dfca939f2c8d1d2f8a5da36d2735162c209"
+					"status": "removed",
+					"hash": "sha256:21ef929fc08617ae73c9e98b22610dfca939f2c8d1d2f8a5da36d2735162c209",
+					"expected": "theme-kern/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:ffefa832905f850029198273868935cb1d0dd9c7e999055ff96060f993a5af4b",
+					"actual": "theme-kern/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:5141c3ec60b999f973757f6b303179fbc825573e8b871d80e3822949d3357900"
+					"status": "removed",
+					"hash": "sha256:5141c3ec60b999f973757f6b303179fbc825573e8b871d80e3822949d3357900",
+					"expected": "theme-kern/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:2896bc33aa92e98f2ba5949172e1a77aa6ea54ccf415675c7c423e112dd6bed5",
+					"actual": "theme-kern/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:2465a5b6c28842e6cc4b7f2037aba8d8b8a9b92225fbda9528d15f5ce1006325"
+					"status": "removed",
+					"hash": "sha256:2465a5b6c28842e6cc4b7f2037aba8d8b8a9b92225fbda9528d15f5ce1006325",
+					"expected": "theme-kern/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:aec21bfb533d0e50b2aac9230a8c87e2eef9eec8b18fb738afa4f496bc062dba",
+					"actual": "theme-kern/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -22151,24 +22343,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:da990b1093a614683dbf6ff4ac0d067229ad9d80f933d04502b853673ac12e59",
-					"diffPixels": 4043,
-					"diffRatio": 0.031187,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							277
-						],
-						"actual": [
-							468,
-							226
-						]
-					},
-					"expected": "theme-kern/input-number-number-formatter--whole-number.expected.png",
-					"actual": "theme-kern/input-number-number-formatter--whole-number.actual.png",
-					"diff": "theme-kern/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:394653d0814b785be2d54104410a039dda11302e1272ea02a3b8a35d9cde533b",
+					"expected": "theme-kern/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -23154,8 +23332,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:aee355acc887fc6f73449368abd96f61e524c6748666ca6cb441694214a3328f"
+					"status": "removed",
+					"hash": "sha256:aee355acc887fc6f73449368abd96f61e524c6748666ca6cb441694214a3328f",
+					"expected": "theme-kern/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:7bd4ee1eeb13952a441d1faeeee2fd1479f2d1b6a4bc3ee4a6324c682082e517",
+					"actual": "theme-kern/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",
@@ -24709,13 +24895,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 159,
-				"changed": 285,
-				"added": 4,
-				"removed": 3,
+				"unchanged": 154,
+				"changed": 284,
+				"added": 10,
+				"removed": 9,
 				"error": 0
 			},
-			"digest": "sha256:3f4c8743d82c6222dd606359ebb6163581a91e1abdf413c17591e4a30bb497f2",
+			"digest": "sha256:2fad007e29ee8d58256e0edeb062c8678fe93ef5fd7c12bc73db7631fe6c08f2",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -25497,28 +25683,67 @@
 					"hash": "sha256:d9fca0009b7bfd2cc016b42c76fccc4f45722a26a8a7e1b4a00bdc4c2da82f72"
 				},
 				{
+					"name": "dialog-basic-show-dialog-blank--blank",
+					"route": "dialog/basic?show-dialog=blank",
+					"status": "added",
+					"hash": "sha256:2f5a26e8c5e72547e42f705f52020f0e39a84d4f320f528ee8a8b546e5a216ae",
+					"actual": "unstyled/dialog-basic-show-dialog-blank--blank.actual.png"
+				},
+				{
+					"name": "dialog-basic-show-dialog-card--card",
+					"route": "dialog/basic?show-dialog=card",
+					"status": "added",
+					"hash": "sha256:86787efde2f254439f15ebb0208064968d5007f27945063f2f732d71ce8a2228",
+					"actual": "unstyled/dialog-basic-show-dialog-card--card.actual.png"
+				},
+				{
 					"name": "dialog-basic-show-dialog-true",
 					"route": "dialog-basic-show-dialog-true",
-					"status": "unchanged",
-					"hash": "sha256:5092c94e6c05ef6d9d797f258ab870389f17dc177977ccf9e6d01e69e53afcf3"
+					"status": "removed",
+					"hash": "sha256:5092c94e6c05ef6d9d797f258ab870389f17dc177977ccf9e6d01e69e53afcf3",
+					"expected": "unstyled/dialog-basic-show-dialog-true.expected.png"
 				},
 				{
 					"name": "drawer-basic-align-left",
 					"route": "drawer-basic-align-left",
-					"status": "unchanged",
-					"hash": "sha256:a2f698d4e982dbbcb37c7d88f0b2dbc8a8891809d95e14343b78f27264c40749"
+					"status": "removed",
+					"hash": "sha256:a2f698d4e982dbbcb37c7d88f0b2dbc8a8891809d95e14343b78f27264c40749",
+					"expected": "unstyled/drawer-basic-align-left.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left--drawer",
+					"route": "drawer/basic?align=left",
+					"status": "added",
+					"hash": "sha256:e504d847c4b389f05007c0ac4acfa96cba62d3e57f5d6114cb54be2cfeb9a799",
+					"actual": "unstyled/drawer-basic-align-left--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true",
 					"route": "drawer-basic-align-left-closer-true",
-					"status": "unchanged",
-					"hash": "sha256:04dee018caedda7b8685897e4e495817d71bdd52cb1244eecccc85312a8531b7"
+					"status": "removed",
+					"hash": "sha256:04dee018caedda7b8685897e4e495817d71bdd52cb1244eecccc85312a8531b7",
+					"expected": "unstyled/drawer-basic-align-left-closer-true.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-left-closer-true--drawer",
+					"route": "drawer/basic?align=left&closer=true",
+					"status": "added",
+					"hash": "sha256:8192bddc98a9d1cc2178288c57026c5f0df168bf1a25ca38cdb13a19c1357824",
+					"actual": "unstyled/drawer-basic-align-left-closer-true--drawer.actual.png"
 				},
 				{
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
-					"status": "unchanged",
-					"hash": "sha256:33be72b460ea4acfd4d254aa87d2923d530dff598a839f770ff4dca7b3f5c70f"
+					"status": "removed",
+					"hash": "sha256:33be72b460ea4acfd4d254aa87d2923d530dff598a839f770ff4dca7b3f5c70f",
+					"expected": "unstyled/drawer-basic-align-top.expected.png"
+				},
+				{
+					"name": "drawer-basic-align-top--drawer",
+					"route": "drawer/basic?align=top",
+					"status": "added",
+					"hash": "sha256:130711e998eedf8e512c44914feb1f76ec081beff538eb7dc82afd267cf7d3eb",
+					"actual": "unstyled/drawer-basic-align-top--drawer.actual.png"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -28535,24 +28760,10 @@
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
-					"route": "input-number/number-formatter",
-					"status": "changed",
-					"hash": "sha256:5e9da0d877005391577f8464ae7207f00488880be3ea0b55250b6e0af5d555c3",
-					"diffPixels": 4789,
-					"diffRatio": 0.040287,
-					"sizeMismatch": {
-						"expected": [
-							468,
-							254
-						],
-						"actual": [
-							468,
-							201
-						]
-					},
-					"expected": "unstyled/input-number-number-formatter--whole-number.expected.png",
-					"actual": "unstyled/input-number-number-formatter--whole-number.actual.png",
-					"diff": "unstyled/input-number-number-formatter--whole-number.diff.png"
+					"route": "input-number-number-formatter",
+					"status": "removed",
+					"hash": "sha256:380ccdee93c729f181ec7d514d1a7ada981e145aab2d55a2dff0d4a1df2489b0",
+					"expected": "unstyled/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--hide-label-icons-error",
@@ -29715,8 +29926,16 @@
 				{
 					"name": "popover-button-basic",
 					"route": "popover-button-basic",
-					"status": "unchanged",
-					"hash": "sha256:721f961bee79c5e451a277e9b3c6e0a998e2455ae4ef7a8d2475a07925fae7bd"
+					"status": "removed",
+					"hash": "sha256:721f961bee79c5e451a277e9b3c6e0a998e2455ae4ef7a8d2475a07925fae7bd",
+					"expected": "unstyled/popover-button-basic.expected.png"
+				},
+				{
+					"name": "popover-button-basic--actions",
+					"route": "popover-button/basic",
+					"status": "added",
+					"hash": "sha256:274d9a7b51b0bfc1cca47a7cc272bfd789f48d75e8bdf335f10bb90504a435b9",
+					"actual": "unstyled/popover-button-basic--actions.actual.png"
 				},
 				{
 					"name": "popover-button-inline--inline",

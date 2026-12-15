@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "1047 changed, 37 added, 20 removed – 0 of 1104 approved, review pending",
-	"computedAt": "2026-12-15T08:15:23.771Z",
+	"description": "1041 changed, 73 added, 59 removed – 0 of 1173 approved, review pending",
+	"computedAt": "2026-12-15T09:11:39.072Z",
 	"pr": 11855,
-	"head": "76812309f7411eb696e09e85ddf8323653bf2177",
-	"digest": "sha256:9b7d886de25b23a06954e4dc4fedb511f9bb5f061fb429c943bdf4a028a9e613",
+	"head": "2bd201224c74cb7a7f8ee3716d830862a378f6aa",
+	"digest": "sha256:b51ae6f0431798520ea7c80e604f2ee441f4aedfc10fdd361f419a7159202a89",
 	"counts": {
-		"changes": 1104,
-		"open": 1104,
+		"changes": 1173,
+		"open": 1173,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -16,6 +16,18 @@
 	},
 	"reviewers": [],
 	"items": {
+		"test-tag-name-transformer/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/input-number-number-formatter--currency": {
+			"state": "open",
+			"notes": []
+		},
+		"test-tag-name-transformer/input-number-number-formatter--whole-number": {
+			"state": "open",
+			"notes": []
+		},
 		"test-tag-name-transformer/modal-basic-show-dialog-true": {
 			"state": "open",
 			"notes": []
@@ -37,6 +49,42 @@
 			"notes": []
 		},
 		"theme-bwst/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -332,6 +380,14 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-bwst/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/popover-button-basic--actions": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-bwst/scenarios-label-lang--label-lang-alert": {
 			"state": "open",
 			"notes": []
@@ -585,6 +641,42 @@
 			"notes": []
 		},
 		"theme-default/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -936,6 +1028,14 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-default/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/popover-button-basic--actions": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-default/scenarios-label-lang--label-lang-alert": {
 			"state": "open",
 			"notes": []
@@ -1277,6 +1377,42 @@
 			"notes": []
 		},
 		"theme-desy/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -2008,6 +2144,14 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-desy/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/popover-button-basic--actions": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-desy/progress-basic--custom-units": {
 			"state": "open",
 			"notes": []
@@ -2301,6 +2445,42 @@
 			"notes": []
 		},
 		"theme-ecl/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -2604,6 +2784,14 @@
 			"state": "open",
 			"notes": []
 		},
+		"theme-ecl/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/popover-button-basic--actions": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-ecl/select-basic-noColumns--hide-label-error": {
 			"state": "open",
 			"notes": []
@@ -2749,6 +2937,42 @@
 			"notes": []
 		},
 		"theme-kern/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -3041,6 +3265,14 @@
 			"notes": []
 		},
 		"theme-kern/modal-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/popover-button-basic--actions": {
 			"state": "open",
 			"notes": []
 		},
@@ -3401,6 +3633,42 @@
 			"notes": []
 		},
 		"unstyled/combobox-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/dialog-basic-show-dialog-blank--blank": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/dialog-basic-show-dialog-true": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-left": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-left--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-left-closer-true": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-left-closer-true--drawer": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-top": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/drawer-basic-align-top--drawer": {
 			"state": "open",
 			"notes": []
 		},
@@ -4161,6 +4429,14 @@
 			"notes": []
 		},
 		"unstyled/nav-basic--navigation-submenu-active": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/popover-button-basic": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/popover-button-basic--actions": {
 			"state": "open",
 			"notes": []
 		},
