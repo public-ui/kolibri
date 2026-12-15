@@ -510,7 +510,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 				this.ctaRef.el?.focus();
 				this.handleListboxEvent(event, false);
 			}
-		} else {
+		} else if (this.ctaRef.el?.matches(':focus')) {
 			this.toggleListbox(event);
 		}
 	}
