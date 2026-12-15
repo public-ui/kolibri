@@ -107,32 +107,60 @@ const snapToWholePixel = (element) => {
 
 /**
  * Returns the viewport region of the open overlays in the block, searched through open shadow roots, or
- * `null` while none is open. A modal dialog covers the page, so its region is the dialog alone; a
- * popover's region includes the block that anchors it.
+ * `null` while none is open. The region spans every visible element of an overlay, because an overlay's
+ * content can lie outside its own box (the fixed wrapper of the drawer, the tooltip of a focused button).
+ * A modal dialog covers the page, so its region is the dialog alone; a popover's region includes the
+ * block that anchors it.
  */
 const findOverlayRegion = (block) => {
-	const overlays = [];
-	const visit = (root) => {
+	const descendants = (root) => {
+		const elements = [];
 		for (const element of root.querySelectorAll('*')) {
-			if ((element.localName === 'dialog' && element.open) || (element.hasAttribute('popover') && element.matches(':popover-open'))) {
-				overlays.push(element);
-			}
+			elements.push(element);
 			if (element.shadowRoot) {
-				visit(element.shadowRoot);
+				elements.push(...descendants(element.shadowRoot));
 			}
 		}
+		return elements;
 	};
-	visit(block);
+	const overlays = descendants(block).filter(
+		(element) => (element.localName === 'dialog' && element.open) || (element.hasAttribute('popover') && element.matches(':popover-open')),
+	);
 	if (overlays.length === 0) {
 		return null;
 	}
 	const modal = overlays.find((element) => element.matches(':modal'));
-	const rects = (modal ? [modal] : [block, ...overlays]).map((element) => element.getBoundingClientRect());
-	const left = Math.min(...rects.map((rect) => rect.left));
-	const top = Math.min(...rects.map((rect) => rect.top));
-	const right = Math.max(...rects.map((rect) => rect.right));
-	const bottom = Math.max(...rects.map((rect) => rect.bottom));
-	return { left, top, right, bottom };
+	const parts = modal ? [modal, ...descendants(modal)] : [block, ...overlays.flatMap((overlay) => [overlay, ...descendants(overlay)])];
+	const rects = parts
+		.filter((element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+		.map((element) => element.getBoundingClientRect())
+		.filter((rect) => rect.width > 0 && rect.height > 0);
+	if (rects.length === 0) {
+		return null;
+	}
+	return {
+		left: Math.min(...rects.map((rect) => rect.left)),
+		top: Math.min(...rects.map((rect) => rect.top)),
+		right: Math.max(...rects.map((rect) => rect.right)),
+		bottom: Math.max(...rects.map((rect) => rect.bottom)),
+	};
+};
+
+/**
+ * Hides everything outside the block with `visibility: hidden`, which keeps the layout: the margin around
+ * an overlay may reach the trigger next to the block. Returns a function that restores the page.
+ */
+const hideOutsideBlock = (block) => {
+	const hidden = [];
+	for (let element = block; element.parentElement; element = element.parentElement) {
+		for (const sibling of element.parentElement.children) {
+			if (sibling !== element) {
+				hidden.push([sibling, sibling.style.visibility]);
+				sibling.style.visibility = 'hidden';
+			}
+		}
+	}
+	window.__restoreOutsideBlock = () => hidden.forEach(([element, visibility]) => (element.style.visibility = visibility));
 };
 
 /** Captures the region of the block's open overlay, widened by the margin and kept inside the viewport. */
@@ -148,7 +176,12 @@ async function captureOverlay(page, block, route, blockId, fileName, options) {
 	const top = Math.max(0, Math.floor(region.top - OVERLAY_MARGIN));
 	const right = Math.min(viewport.width, Math.ceil(region.right + OVERLAY_MARGIN));
 	const bottom = Math.min(viewport.height, Math.ceil(region.bottom + OVERLAY_MARGIN));
-	await captureSnapshot(page, fileName, { ...options, clip: { x: left, y: top, width: right - left, height: bottom - top } });
+	await block.evaluate(hideOutsideBlock);
+	try {
+		await captureSnapshot(page, fileName, { ...options, clip: { x: left, y: top, width: right - left, height: bottom - top } });
+	} finally {
+		await page.evaluate(() => window.__restoreOutsideBlock());
+	}
 }
 
 /** Captures one element screenshot per block id and fails on blocks that stay invisible or zero-sized. */
