@@ -1,64 +1,82 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "57 changed – 0 of 57 approved, review pending",
-	"computedAt": "2026-12-15T12:06:52.428Z",
+	"state": "failure",
+	"description": "9 of 57 visual changes rejected",
+	"computedAt": "2026-12-15T12:23:09.905Z",
 	"pr": 11655,
 	"head": "5ef68f66e1a0af8c0285ada092e2abdc8d6e39a3",
 	"digest": "sha256:32c707a575d3c72707eba028cef7c792c8dd4fb9c32994f8bbfb0d5b4910866b",
 	"counts": {
 		"changes": 57,
-		"open": 57,
-		"approved": 0,
-		"rejected": 0,
+		"open": 46,
+		"approved": 2,
+		"rejected": 9,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"laske185"
+	],
 	"items": {
 		"theme-bwst/scenarios-focus-elements-component-singleSelect": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [
+				{
+					"by": "laske185",
+					"text": "Wird höher"
+				}
+			],
+			"by": "laske185"
 		},
 		"theme-bwst/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-bwst/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/input-text-variant-noColumns--variant-left": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/scenarios-focus-elements-component-singleSelect": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/scenarios-same-height-of-all-interactive-elements": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/single-select-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/scenarios-focus-elements-component-singleSelect": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/scenarios-same-height-of-all-form-elements-with-label": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/scenarios-same-height-of-all-interactive-elements": {
 			"state": "open",
