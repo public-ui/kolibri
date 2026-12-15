@@ -40,14 +40,18 @@ Nothing has to be committed: the baseline is regenerated from `develop` after th
 ## What a reviewer does
 
 1. Open the review page from the bot comment (or the status link).
-2. Walk through the changed, added and removed snapshots (`j`/`k` or the list). Compare with
-   _side by side_, _slider_, _onion skin_, _diff_ or _blink_; zoom in for subpixel changes.
-3. Approve (`a`), reject (`r`) or annotate each one – or **Approve all open changes** for an intentional
-   sweep such as a browser upgrade. `a` and `r` move on to the next snapshot.
+2. Walk through the changed, added and removed snapshots (`j`/`k`, the arrow buttons or the list, which
+   scrolls on its own). Compare with _side by side_, _slider_, _onion skin_, _diff_ or _blink_. A
+   snapshot is shown at its actual size; _Shrink to fit_ scales a wider one down to the view, and the
+   zoom factor enlarges either for subpixel changes.
+3. Approve (`a`) or reject (`r`) each one in the bar above the images and add a note below them – or
+   **Approve all open changes** for an intentional sweep such as a browser upgrade. `a` and `r` move
+   on to the next snapshot.
 4. Save the review:
-   - **with a token**: enter a fine-grained personal access token with _Pull requests: read and write_
-     for `public-ui/kolibri` at the bottom of the page. The page posts (and later edits) one comment
-     in your name. The token stays in this browser session unless you tick "remember".
+   - **with a token**: open _Save directly with a GitHub token_ at the bottom of the page and enter a
+     fine-grained personal access token with _Pull requests: read and write_ for `public-ui/kolibri`.
+     The page posts (and later edits) one comment in your name. The token stays in this browser
+     session unless you tick "remember".
    - **without a token**: click _Copy comment for the pull request_ and paste it on the pull request –
      as a comment or as the text of a review (_Comment_, _Approve_ or _Request changes_; inline
      comments on the diff are not read). To change your verdict later, edit it or post a new one – only

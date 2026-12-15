@@ -3,6 +3,8 @@
  * page colors and the color scheme come from @public-ui/theme-default/color-scheme.css.
  */
 :root {
+	/* The page background of @public-ui/theme-default/color-scheme.css, for bars that stick above scrolled content. */
+	--page: light-dark(#ffffff, #14181a);
 	--line: light-dark(#d0d7de, #3d444d);
 	--muted: light-dark(#59636e, #9198a1);
 	--panel: light-dark(#f6f8fa, #1b2023);
@@ -47,23 +49,36 @@ kbd {
 	color: var(--pending);
 }
 
+/*
+ * The page fills the viewport and never scrolls as a whole: the list and the review scroll on their
+ * own, so the selected snapshot, its images and the decision on it stay in view together.
+ */
 .layout {
 	display: grid;
-	grid-template-columns: 24rem 1fr;
-	grid-template-rows: auto 1fr auto;
+	grid-template-columns: 24rem minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr) auto;
 	grid-template-areas:
 		'header header'
 		'sidebar main'
-		'auth auth';
-	min-height: 100vh;
+		'footer footer';
+	height: 100vh;
+	height: 100dvh;
 }
 
 .header {
 	grid-area: header;
-	padding: 0.75rem 1rem;
+	padding: 0.5rem 1rem;
 	border-bottom: 1px solid var(--line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.header-text {
 	display: grid;
-	gap: 0.5rem;
+	gap: 0.25rem;
 }
 
 .header-title {
@@ -71,6 +86,11 @@ kbd {
 	flex-wrap: wrap;
 	gap: 0.5rem 1.5rem;
 	align-items: baseline;
+}
+
+.header-status {
+	display: grid;
+	gap: 0.25rem;
 }
 
 .header-warnings {
@@ -87,6 +107,7 @@ kbd {
 .sidebar {
 	--kol-surface: var(--panel);
 	grid-area: sidebar;
+	min-height: 0;
 	border-right: 1px solid var(--line);
 	overflow: auto;
 	background: var(--panel);
@@ -95,6 +116,7 @@ kbd {
 }
 
 .filters {
+	flex: none;
 	padding: 0.75rem;
 	border-bottom: 1px solid var(--line);
 	display: grid;
@@ -116,11 +138,15 @@ kbd {
 	font-weight: 600;
 }
 
+/* The scroll container of the snapshots; the sidebar itself only scrolls when the viewport is too low for both. */
 .list {
 	list-style: none;
 	margin: 0;
-	padding: 0.25rem 0;
-	flex: 1;
+	padding: 0 0 0.25rem;
+	flex: 1 0 12rem;
+	min-height: 12rem;
+	overflow: auto;
+	overscroll-behavior: contain;
 }
 
 .list-empty {
@@ -135,16 +161,23 @@ kbd {
 }
 
 .list-package {
+	position: sticky;
+	top: 0;
+	z-index: 1;
 	display: block;
 	padding: 0.5rem 0.75rem 0.25rem;
+	background: var(--panel);
 	font-weight: 600;
 	color: var(--muted);
 	font-size: 0.85em;
 	text-transform: uppercase;
 }
 
+/* A snapshot scrolled into view keeps clear of the sticky package name and shows its neighbours. */
 .list-item {
 	padding: 0.1rem 0.75rem;
+	scroll-margin-top: 4.5rem;
+	scroll-margin-bottom: 3rem;
 }
 
 .list-item.is-selected {
@@ -178,9 +211,11 @@ kbd {
 	color: var(--failure);
 }
 
+/* Snapshot names break at their own hyphens, not inside a word. */
 .list-name {
 	flex: 1;
 	min-width: 0;
+	hyphens: manual;
 }
 
 .list-review.review-approved {
@@ -196,19 +231,96 @@ kbd {
 }
 
 .sidebar .hint {
+	flex: none;
 	padding: 0.5rem 0.75rem;
 	margin: 0;
 	border-top: 1px solid var(--line);
 }
 
+/*
+ * Decision bar, view options, images and notes from top to bottom. The images take the height that
+ * is left, at least 16rem; on a lower viewport the review scrolls as a whole.
+ */
+/* The top padding sits in the sticky decision bar, so that nothing scrolls past above it. */
 .main {
 	grid-area: main;
-	padding: 1rem;
+	min-height: 0;
+	padding: 0 1rem 0.75rem;
 	overflow: auto;
-	display: grid;
-	grid-template-rows: auto 1fr auto;
-	gap: 1rem;
-	align-content: start;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+/* The decision bar sticks to the top whenever the review scrolls, so the decision stays next to the images. */
+.review {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 0.75rem 0 0.5rem;
+	background: var(--page);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.review-title {
+	flex: 1 1 100%;
+	font-family: ui-monospace, monospace;
+}
+
+.review-facts {
+	flex: 1 1 24rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.review-facts div {
+	display: flex;
+	gap: 0.35rem;
+}
+
+.review-facts dt {
+	color: var(--muted);
+}
+
+.review-facts dt::after {
+	content: ':';
+}
+
+.review-facts dd {
+	margin: 0;
+}
+
+.decision-approved {
+	color: var(--success);
+	font-weight: 600;
+}
+
+.decision-rejected {
+	color: var(--failure);
+	font-weight: 600;
+}
+
+.review-actions,
+.submit,
+.submit-actions,
+.auth-connected {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: center;
+}
+
+.review-position {
+	min-width: 6ch;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
 }
 
 .toolbar {
@@ -216,11 +328,31 @@ kbd {
 	flex-wrap: wrap;
 	gap: 0.5rem 2rem;
 	align-items: end;
-	justify-content: space-between;
 }
 
+.toolbar-zoom {
+	margin-left: auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	align-items: end;
+}
+
+/* As high as the 44 px controls beside it, so that its text centers on them. */
+.toolbar-scale {
+	min-height: 2.75rem;
+	display: flex;
+	align-items: center;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* The stable gutter keeps the width the images are fitted to from changing when a scrollbar appears. */
 .viewer {
+	flex: 1 1 16rem;
+	min-height: 16rem;
 	overflow: auto;
+	scrollbar-gutter: stable;
 	border: 1px solid var(--line);
 	border-radius: 6px;
 	padding: 0.75rem;
@@ -247,9 +379,14 @@ kbd {
 }
 
 .viewer-columns {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+/* A figure side by side is as wide as its image; the caption wraps instead of widening it. */
+.viewer-columns figure {
+	width: min-content;
 }
 
 .viewer-stack {
@@ -275,69 +412,56 @@ kbd {
 	color: var(--muted);
 }
 
-.review {
-	border: 1px solid var(--line);
-	border-radius: 6px;
-	padding: 0.75rem 1rem;
+.notes {
 	display: grid;
-	gap: 0.75rem;
+	gap: 0.5rem;
 }
 
-.review-facts {
-	display: grid;
-	grid-template-columns: max-content 1fr;
-	gap: 0.25rem 1rem;
+.notes-published {
 	margin: 0;
+	padding-left: 1.25rem;
 }
 
-.review-facts dt {
-	color: var(--muted);
-}
-
-.review-facts dd {
-	margin: 0;
-}
-
-.review-note {
-	margin-top: 0.25rem;
-}
-
-.review-actions,
-.review-submit-actions,
-.auth-connected {
+.notes-input {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem 1rem;
-	align-items: center;
+	align-items: end;
 }
 
-.review-note-input {
-	display: grid;
-	gap: 0.5rem;
-	justify-items: start;
+.notes-input kol-textarea {
+	flex: 1 1 24rem;
 }
 
-.review-note-input kol-textarea {
-	justify-self: stretch;
-}
-
-.review-submit {
-	display: grid;
-	gap: 0.5rem;
+.footer {
+	--kol-surface: var(--panel);
+	grid-area: footer;
+	max-height: 50vh;
+	overflow: auto;
 	border-top: 1px solid var(--line);
-	padding-top: 0.75rem;
+	padding: 0.5rem 1rem;
+	background: var(--panel);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	align-items: center;
+	justify-content: space-between;
 }
 
-.review-submit p {
+.submit-summary {
 	margin: 0;
 }
 
+.submit-error {
+	flex-basis: 100%;
+}
+
 .auth {
-	--kol-surface: var(--panel);
-	grid-area: auth;
-	border-top: 1px solid var(--line);
-	padding: 0.75rem 1rem;
-	background: var(--panel);
+	flex: 0 1 auto;
+}
+
+.auth[_open] {
+	flex: 1 1 100%;
 }
 
 .auth-form {
@@ -351,23 +475,44 @@ kbd {
 	flex: 1 1 24rem;
 }
 
+.auth .hint {
+	margin-bottom: 0;
+}
+
+/* Narrow viewports stack everything and scroll the page; the decision bar sticks to the top. */
 @media (max-width: 900px) {
 	.layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
 		grid-template-areas:
 			'header'
 			'sidebar'
 			'main'
-			'auth';
+			'footer';
+		height: auto;
 	}
 
 	.sidebar {
-		max-height: 40vh;
+		overflow: visible;
 		border-right: 0;
 		border-bottom: 1px solid var(--line);
 	}
 
-	.viewer-columns {
-		grid-template-columns: 1fr;
+	.list {
+		flex-basis: auto;
+		max-height: 40vh;
+	}
+
+	.main {
+		overflow: visible;
+	}
+
+	.viewer {
+		flex-basis: auto;
+		max-height: 80vh;
+	}
+
+	.footer {
+		max-height: none;
 	}
 }
