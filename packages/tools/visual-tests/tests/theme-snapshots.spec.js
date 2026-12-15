@@ -63,12 +63,17 @@ const NARROW_VIEWPORT = { width: 320, height: 256 };
 const BLOCK_VISIBLE_TIMEOUT = 10000;
 
 /**
+ * Every snapshot covers its block plus this margin on each side, so a shadow or focus outline that
+ * reaches beyond the block stays in the image. Everything outside the block is hidden during the
+ * capture, so a neighbouring block or trigger never appears in the margin.
+ */
+const BLOCK_MARGIN = 16;
+
+/**
  * Blocks that set SampleBlock's `overlay` prop are captured as the region of their open overlay: a
- * modal dialog or a popover lies in the top layer, outside the block's box. The margin keeps the
- * overlay's shadow in the snapshot.
+ * modal dialog or a popover lies in the top layer, outside the block's box.
  */
 const OVERLAY_ATTRIBUTE = 'data-visual-overlay';
-const OVERLAY_MARGIN = 16;
 
 /**
  * Captures one screenshot and announces it to the visual reporter. Every screenshot of this spec must go
@@ -148,7 +153,7 @@ const findOverlayRegion = (block) => {
 
 /**
  * Hides everything outside the block with `visibility: hidden`, which keeps the layout: the margin around
- * an overlay may reach the trigger next to the block. Returns a function that restores the page.
+ * a block may reach a neighbouring block or a trigger. `window.__restoreOutsideBlock` restores the page.
  */
 const hideOutsideBlock = (block) => {
 	const hidden = [];
@@ -172,10 +177,10 @@ async function captureOverlay(page, block, route, blockId, fileName, options) {
 		throw new Error(`Route "${route}": data-visual-block "${blockId}" is marked as overlay, but no dialog or popover in it is open`);
 	}
 	const viewport = page.viewportSize();
-	const left = Math.max(0, Math.floor(region.left - OVERLAY_MARGIN));
-	const top = Math.max(0, Math.floor(region.top - OVERLAY_MARGIN));
-	const right = Math.min(viewport.width, Math.ceil(region.right + OVERLAY_MARGIN));
-	const bottom = Math.min(viewport.height, Math.ceil(region.bottom + OVERLAY_MARGIN));
+	const left = Math.max(0, Math.floor(region.left - BLOCK_MARGIN));
+	const top = Math.max(0, Math.floor(region.top - BLOCK_MARGIN));
+	const right = Math.min(viewport.width, Math.ceil(region.right + BLOCK_MARGIN));
+	const bottom = Math.min(viewport.height, Math.ceil(region.bottom + BLOCK_MARGIN));
 	await block.evaluate(hideOutsideBlock);
 	try {
 		await captureSnapshot(page, fileName, { ...options, clip: { x: left, y: top, width: right - left, height: bottom - top } });
@@ -184,7 +189,38 @@ async function captureOverlay(page, block, route, blockId, fileName, options) {
 	}
 }
 
-/** Captures one element screenshot per block id and fails on blocks that stay invisible or zero-sized. */
+/** Returns the block's box in page coordinates, which a full-page screenshot clips. */
+const findBlockRegion = (block) => {
+	const rect = block.getBoundingClientRect();
+	return {
+		left: rect.left + window.scrollX,
+		top: rect.top + window.scrollY,
+		right: rect.right + window.scrollX,
+		bottom: rect.bottom + window.scrollY,
+		pageWidth: document.documentElement.scrollWidth,
+		pageHeight: document.documentElement.scrollHeight,
+	};
+};
+
+/**
+ * Captures the block widened by the margin and kept inside the page. A full-page screenshot also covers
+ * blocks taller than the viewport.
+ */
+async function captureBlock(page, block, fileName, options) {
+	const region = await block.evaluate(findBlockRegion);
+	const left = Math.max(0, Math.floor(region.left - BLOCK_MARGIN));
+	const top = Math.max(0, Math.floor(region.top - BLOCK_MARGIN));
+	const right = Math.min(region.pageWidth, Math.ceil(region.right + BLOCK_MARGIN));
+	const bottom = Math.min(region.pageHeight, Math.ceil(region.bottom + BLOCK_MARGIN));
+	await block.evaluate(hideOutsideBlock);
+	try {
+		await captureSnapshot(page, fileName, { ...options, fullPage: true, clip: { x: left, y: top, width: right - left, height: bottom - top } });
+	} finally {
+		await page.evaluate(() => window.__restoreOutsideBlock());
+	}
+}
+
+/** Captures one screenshot per block id and fails on blocks that stay invisible or zero-sized. */
 async function captureBlocks(page, route, blockIds, snapshotName, suffix, options) {
 	for (const blockId of blockIds) {
 		const block = page.locator(`[data-visual-block="${blockId}"]`);
@@ -203,7 +239,7 @@ async function captureBlocks(page, route, blockIds, snapshotName, suffix, option
 			);
 		}
 		await block.evaluate(snapToWholePixel);
-		await captureSnapshot(block, `${snapshotName}--${blockId}${suffix}.png`, options);
+		await captureBlock(page, block, `${snapshotName}--${blockId}${suffix}.png`, options);
 	}
 }
 
