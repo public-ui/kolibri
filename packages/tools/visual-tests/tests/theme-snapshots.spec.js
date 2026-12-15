@@ -27,7 +27,7 @@ const DEFAULT_SNAPSHOT_OPTIONS = {
  * Sample views mark their variant blocks with a `data-visual-block` attribute (see SampleBlock in
  * @public-ui/sample-react). Each block is captured as an individual element screenshot instead of one
  * full-page screenshot per route: a change only affects the block's own snapshot instead of cascading
- * through the whole page. Routes that should deliberately be captured as a whole page (overlays,
+ * through the whole page. Routes that should deliberately be captured as a whole page (toast,
  * composition tests) set `snapshot.forceFullPage` in sample-app.routes.js. A route without blocks and
  * without `forceFullPage` fails the test – every new sample must declare its blocks explicitly.
  */
@@ -61,6 +61,14 @@ const NARROW_SELECTOR = '[data-visual-block][data-visual-narrow]';
  */
 const NARROW_VIEWPORT = { width: 320, height: 256 };
 const BLOCK_VISIBLE_TIMEOUT = 10000;
+
+/**
+ * Blocks that set SampleBlock's `overlay` prop are captured as the region of their open overlay: a
+ * modal dialog or a popover lies in the top layer, outside the block's box. The margin keeps the
+ * overlay's shadow in the snapshot.
+ */
+const OVERLAY_ATTRIBUTE = 'data-visual-overlay';
+const OVERLAY_MARGIN = 16;
 
 /**
  * Captures one screenshot and announces it to the visual reporter. Every screenshot of this spec must go
@@ -97,10 +105,60 @@ const snapToWholePixel = (element) => {
 	page.style.top = `${Math.ceil(top) - top}px`;
 };
 
+/**
+ * Returns the viewport region of the open overlays in the block, searched through open shadow roots, or
+ * `null` while none is open. A modal dialog covers the page, so its region is the dialog alone; a
+ * popover's region includes the block that anchors it.
+ */
+const findOverlayRegion = (block) => {
+	const overlays = [];
+	const visit = (root) => {
+		for (const element of root.querySelectorAll('*')) {
+			if ((element.localName === 'dialog' && element.open) || (element.hasAttribute('popover') && element.matches(':popover-open'))) {
+				overlays.push(element);
+			}
+			if (element.shadowRoot) {
+				visit(element.shadowRoot);
+			}
+		}
+	};
+	visit(block);
+	if (overlays.length === 0) {
+		return null;
+	}
+	const modal = overlays.find((element) => element.matches(':modal'));
+	const rects = (modal ? [modal] : [block, ...overlays]).map((element) => element.getBoundingClientRect());
+	const left = Math.min(...rects.map((rect) => rect.left));
+	const top = Math.min(...rects.map((rect) => rect.top));
+	const right = Math.max(...rects.map((rect) => rect.right));
+	const bottom = Math.max(...rects.map((rect) => rect.bottom));
+	return { left, top, right, bottom };
+};
+
+/** Captures the region of the block's open overlay, widened by the margin and kept inside the viewport. */
+async function captureOverlay(page, block, route, blockId, fileName, options) {
+	let region = null;
+	try {
+		await expect.poll(async () => (region = await block.evaluate(findOverlayRegion)), { timeout: BLOCK_VISIBLE_TIMEOUT }).not.toBeNull();
+	} catch {
+		throw new Error(`Route "${route}": data-visual-block "${blockId}" is marked as overlay, but no dialog or popover in it is open`);
+	}
+	const viewport = page.viewportSize();
+	const left = Math.max(0, Math.floor(region.left - OVERLAY_MARGIN));
+	const top = Math.max(0, Math.floor(region.top - OVERLAY_MARGIN));
+	const right = Math.min(viewport.width, Math.ceil(region.right + OVERLAY_MARGIN));
+	const bottom = Math.min(viewport.height, Math.ceil(region.bottom + OVERLAY_MARGIN));
+	await captureSnapshot(page, fileName, { ...options, clip: { x: left, y: top, width: right - left, height: bottom - top } });
+}
+
 /** Captures one element screenshot per block id and fails on blocks that stay invisible or zero-sized. */
 async function captureBlocks(page, route, blockIds, snapshotName, suffix, options) {
 	for (const blockId of blockIds) {
 		const block = page.locator(`[data-visual-block="${blockId}"]`);
+		if ((await block.getAttribute(OVERLAY_ATTRIBUTE)) !== null) {
+			await captureOverlay(page, block, route, blockId, `${snapshotName}--${blockId}${suffix}.png`, options);
+			continue;
+		}
 		try {
 			/* Playwright's `visible` requires a non-empty bounding box, so this covers zero-size blocks
 			   as well. Waiting instead of measuring once matters after a viewport change: components can

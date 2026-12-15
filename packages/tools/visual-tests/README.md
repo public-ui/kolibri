@@ -144,6 +144,7 @@ A block contains the component under test and no other KoliBri component. Otherw
 - Components that the component under test renders itself (the closer of KolCard, the buttons of KolToolbar) belong to it and stay.
 - The samples of KolForm (`form/basic`, `form/error-list`) are an exception: a form is shown with the fields it encloses, so they stay in the block.
 - Composition tests (`scenarios/*`, `handout/basic`) combine components on purpose and are exempt. `input-text/variant` shows the variants of all form fields, with one block per component.
+- Dialogs, drawers and open popovers lie in the top layer, outside the box of any block. Wrap such a component in a block with the `overlay` prop: the tests capture the open `<dialog>` or popover in it instead of the block, so the trigger next to the block stays out of the snapshot. A modal dialog is captured alone, a popover together with the block that anchors it, each with a 16 px margin for the shadow. Content inside the overlay (the buttons in the blank dialog, the closer in the drawer) is part of the snapshot.
 - Blocks are independent of each other: the tests move the page until a block starts at a whole pixel before the capture, so a fractional height change of one block or of the content between the blocks does not alter the anti-aliasing of the blocks below it.
 
 ### Reflow (320 px) snapshots
@@ -192,9 +193,9 @@ Rules for block ids:
 - Hard-code ids instead of deriving them from visible labels, so text changes don't rename snapshot files.
 - Cases that are rendered more than once per route are prefixed via `blockIdPrefix` – the prefix counts towards the 30 character limit.
 - Blocks must be visible in `?hideMenus` mode and must not have zero size.
-- Overlay content (tooltips, toasts, popovers) that extends beyond the block's bounding box is clipped — such routes should use full-page screenshots instead.
+- Overlay content that extends beyond the block's bounding box is clipped. Use the `overlay` prop for dialogs, drawers and open popovers; overlays that no block can enclose (toasts) need a full-page screenshot.
 
-Every route must either contain at least one `data-visual-block` container or set `snapshot.forceFullPage: true` in `tests/sample-app.routes.js` — a route with neither fails the test. `forceFullPage` is meant for deliberate whole-page captures: overlays that extend beyond any block (dialogs, drawers, toasts, open popovers), focus-dependent content (skip-nav) and composition tests (`scenarios/*`, `handout/basic`).
+Every route must either contain at least one `data-visual-block` container or set `snapshot.forceFullPage: true` in `tests/sample-app.routes.js` — a route with neither fails the test. `forceFullPage` is meant for deliberate whole-page captures: overlays that no block can enclose (toasts), focus-dependent content (skip-nav) and composition tests (`scenarios/*`, `handout/basic`).
 
 Snapshot files are named after the route: `button/basic` → `button-basic--<block-id>.png` (element screenshots) or `button-basic.png` (full page).
 
