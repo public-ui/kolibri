@@ -1,44 +1,52 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "6 changed – 0 of 6 approved, review pending",
-	"computedAt": "2026-12-15T11:16:58.552Z",
+	"state": "success",
+	"description": "6 visual changes approved by BF150",
+	"computedAt": "2026-12-15T11:50:22.660Z",
 	"pr": 11856,
 	"head": "62925745e5a18cf2c257e35e285a84478a1e67b1",
 	"digest": "sha256:fc05054d6ad56c6d19d854bebda6ead7791dec5cdacbe251bda677cc0ca659a9",
 	"counts": {
 		"changes": 6,
-		"open": 6,
-		"approved": 0,
+		"open": 0,
+		"approved": 6,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"BF150"
+	],
 	"items": {
 		"theme-bwst/scenarios-focus-elements-component-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-bwst/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-bwst/tabs-basic--icons": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-bwst/tabs-basic--regular": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-bwst/tabs-create-button--create-button": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		},
 		"theme-bwst/tabs-icons-only--icons-only": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "BF150"
 		}
 	}
 }
