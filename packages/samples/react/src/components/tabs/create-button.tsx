@@ -36,7 +36,7 @@ export const CreateButton: FC = () => {
 	]);
 
 	const addTab2 = () => {
-		setTabs([
+		setTabs2([
 			...tabs,
 			{
 				_label: `Tab #${tabs.length + 1}`,
