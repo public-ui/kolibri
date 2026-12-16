@@ -26,6 +26,24 @@ export const CreateButton: FC = () => {
 		setTimeout(() => setSelected(tabs.length + 1), 50);
 	};
 
+	const [tabs2, setTabs2] = useState([
+		{
+			_label: 'First tab',
+		},
+		{
+			_label: 'Second Tab',
+		},
+	]);
+
+	const addTab2 = () => {
+		setTabs([
+			...tabs,
+			{
+				_label: `Tab #${tabs.length + 1}`,
+			},
+		]);
+	};
+
 	return (
 		<>
 			<SampleDescription>
@@ -45,8 +63,8 @@ export const CreateButton: FC = () => {
 			</SampleBlock>
 
 			<SampleBlock id="create-button">
-				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }}>
-					{tabs.map((tab, index) => (
+				<KolTabs _tabs={tabs2} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab2 }}>
+					{tabs2.map((tab, index) => (
 						<p key={`tab-${index}`} slot={`tab-${index}`}>
 							Contents of {tab._label}
 						</p>
