@@ -1,19 +1,24 @@
 {
 	"schema": 1,
-	"state": "success",
-	"description": "No visual changes",
-	"computedAt": "2026-12-16T14:28:42.814Z",
+	"state": "pending",
+	"description": "1 changed – 0 of 1 approved, review pending",
+	"computedAt": "2026-12-16T14:38:48.075Z",
 	"pr": 11840,
-	"head": "818c9228f2a78646448a47b87176e79ea912c453",
-	"digest": "sha256:f1da6a7ac26384fa0507c04c4cbcb82a07564077fff25aeb9d77d6ba61d4e7c2",
+	"head": "f100e005eada386b72d25e7c0df2579e7f38ecfb",
+	"digest": "sha256:88ead682b8351985d407d7ee7091167c7d8ddbc5fd1e942cfed696c4e09b5f2c",
 	"counts": {
-		"changes": 0,
-		"open": 0,
+		"changes": 1,
+		"open": 1,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
 	"reviewers": [],
-	"items": {}
+	"items": {
+		"theme-kern/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		}
+	}
 }
