@@ -20,7 +20,8 @@ export const DrawerNonModal: FC = () => {
 				<KolButton _label="Open non-modal drawer" _on={{ onClick: () => drawerElement.current?.show() }} />
 			</div>
 
-			<KolDrawer ref={drawerElement} _label="Non-modal drawer">
+			{/* The drawer opens from the right edge so that its panel overlaps the positioned box below. */}
+			<KolDrawer ref={drawerElement} _label="Non-modal drawer" _align="right">
 				<p className="mt-0">The page behind me stays interactive — but I stay on top of the positioned page content.</p>
 				<KolButton _label="Close drawer" _on={{ onClick: () => drawerElement.current?.close() }} />
 			</KolDrawer>
