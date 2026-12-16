@@ -32,7 +32,7 @@ Observe the following coding rules when making changes to this project.
 
 ### Styling boundary
 
-The `style.scss` of a component is base styling: layout and structure only (display, flex/grid, position, dimensions). It contains no colors except the black/white contrast fallback, no spacing and **no dark/light color scheme** (`prefers-color-scheme`, `color-scheme`, `light-dark()` are prohibited). Colors, borders, shadows, spacing and color schemes are implemented in the theme packages. See [`docs/BASE_STYLING_VS_THEMING_CONCEPT.md`](../../docs/BASE_STYLING_VS_THEMING_CONCEPT.md).
+The `style.scss` of a component is base styling: layout and structure only (display, flex/grid, position, dimensions). It contains no colors except the black/white contrast fallback and `color-mix(in srgb, currentColor …, transparent)` where a custom element reproduces the user agent rendering of a native one, no spacing and **no dark/light color scheme** (`prefers-color-scheme`, `color-scheme`, `light-dark()` are prohibited). Colors, borders, shadows, spacing and color schemes are implemented in the theme packages. See [`docs/BASE_STYLING_VS_THEMING_CONCEPT.md`](../../docs/BASE_STYLING_VS_THEMING_CONCEPT.md).
 
 ### Conditional Rendering Rule
 

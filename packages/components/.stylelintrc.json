@@ -22,6 +22,7 @@
 				"unset",
 				"transparent",
 				"/^var(.*)/",
+				"/^color-mix\\(in srgb, currentColor/",
 				"selectedItem",
 				"CanvasText",
 				"Canvas",

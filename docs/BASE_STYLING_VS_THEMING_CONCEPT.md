@@ -61,6 +61,8 @@ Begründung:
 
 Erlaubt bleibt der Kontrast-Fallback aus dem A11y-Preset: `background-color: white; color: black`. Diese Werte sind keine Farbgestaltung, sondern erzwingen ein geprüftes Kontrastverhältnis, bis ein Theme die Farben setzt. Bestehende `white`/`black`-Stellen in der Basis (z. B. `@shared/_table-stateless.mixin.scss`, `input-checkbox/style.scss`) sind Fallbacks in diesem Sinn und werden nicht in Scheme-Logik überführt.
 
+Ebenso erlaubt ist `color-mix(in srgb, currentColor …, transparent)`, wo ein selbst gebautes Element die Darstellung des Browsers für ein natives Element nachbildet (z. B. der gedimmte Placeholder in `single-select/style.scss`). Der Wert leitet sich aus der geerbten Textfarbe ab, setzt also keine eigene Farbe und verhält sich in jedem Scheme gleich. Stylelint lässt in der Basis nur diese Form von `color-mix()` zu.
+
 ### 4.2 Theme-Pakete (`packages/themes/*`)
 
 Dark/Light wird vollständig im Theme umgesetzt. Empfohlenes Muster:
