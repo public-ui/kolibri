@@ -38,6 +38,11 @@ $visible-options: 5;
 			border: 1px solid var(--ecl-color-grey-66, currentColor);
 		}
 
+		// The picker draws the border of the box; the option list inside does not draw its own.
+		&__picker .kol-custom-suggestions-options-group {
+			border: none;
+		}
+
 		&__search {
 			position: relative;
 

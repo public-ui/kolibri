@@ -10,6 +10,9 @@
 
 $option-height: to-rem(40);
 $visible-options: 5;
+// Left padding and border of the field box (`kol-input-container`) in front of the inner field container.
+$field-border: 1px;
+$field-inset-start: calc(#{to-rem(7)} + #{$field-border});
 
 @layer kol-theme-component {
 	@include alert;
@@ -33,6 +36,10 @@ $visible-options: 5;
 		&__picker {
 			background-color: var(--color-white-100);
 			border-radius: 0 0 var(--radius-m) var(--radius-m);
+			// The picker hangs off the inner field container, which sits behind the left padding and
+			// border of the field box; it moves out to the edge of the field box and is at least as wide.
+			left: calc(-1 * #{$field-inset-start});
+			min-width: calc(100% + #{$field-inset-start} + #{$field-border});
 			border: var(--border-width-m) solid var(--color-text);
 		}
 
