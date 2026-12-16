@@ -53,12 +53,6 @@
 			text-overflow: clip;
 		}
 
-		&__placeholder {
-			// The trigger is a plain div and does not get the dimmed placeholder color of a native input.
-			// Themes set their own placeholder color in a higher layer.
-			color: color-mix(in srgb, currentColor 54%, transparent);
-		}
-
 		&__no-results-message {
 			display: flex;
 			min-height: to-rem(50);

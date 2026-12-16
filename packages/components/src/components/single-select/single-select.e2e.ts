@@ -249,12 +249,6 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(page.locator('.kol-single-select__no-results-message')).toBeVisible();
 		});
 
-		test('dims the placeholder like the placeholder of a native input without a theme', async ({ page }) => {
-			await setContentWithRetry(page, `<kol-single-select _label="Direction" _placeholder="Choose" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
-
-			await expect(page.locator('.kol-single-select__placeholder')).toHaveCSS('color', 'color(srgb 0 0 0 / 0.54)');
-		});
-
 		test('names the listbox by the label of the field', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Direction" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
 			await page.locator('.kol-single-select__input').click();
