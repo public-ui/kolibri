@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11872,
-	"head": "8b0f26cb2e28c631397c1c4f5aec66f3d9a26c32",
+	"head": "3fb2a8429e0895e06334610aead333547e4e14af",
 	"repository": "public-ui/kolibri",
-	"runId": 49573985245,
-	"generatedAt": "2026-12-15T15:29:57.493Z",
-	"digest": "sha256:dbd0e23cebf4f3a73cc205290393889d514ad94a53144b07a0fc07ed25770f16",
+	"runId": 49753332992,
+	"generatedAt": "2026-12-16T08:43:45.556Z",
+	"digest": "sha256:eb4f3e2203d96a6c373a8b3b101125c3869ba3f1429c9470c0f9a4a781d0bf5b",
 	"baseline": {
-		"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+		"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -19,7 +19,7 @@
 	"summary": {
 		"unchanged": 2685,
 		"changed": 0,
-		"added": 0,
+		"added": 6,
 		"removed": 0,
 		"error": 0
 	},
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:42:03.994Z",
+					"createdAt": "2026-12-15T15:30:07.418Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:42:00.873Z",
+					"createdAt": "2026-12-15T15:29:34.211Z",
 					"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 					"fallback": null,
 					"distance": 0,
@@ -82,11 +82,11 @@
 			"summary": {
 				"unchanged": 447,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
+			"digest": "sha256:5d831ee2343cb2d5122f0b1650cef4e03d9514fb577826db2b2cf1cab1f2d6b1",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2609,6 +2609,13 @@
 					"hash": "sha256:c176d21a84cdc62a8839402ba21d7026082dd7be6b81eb40aa4152eac058bcce"
 				},
 				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:c176d21a84cdc62a8839402ba21d7026082dd7be6b81eb40aa4152eac058bcce",
+					"actual": "theme-bwst/tabs-create-button--create-button-with-select.actual.png"
+				},
+				{
 					"name": "tabs-icons-only--icons-only",
 					"route": "tabs-icons-only",
 					"status": "unchanged",
@@ -2780,12 +2787,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:42:03.994Z",
+					"createdAt": "2026-12-15T15:30:07.418Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -2795,11 +2802,11 @@
 			"summary": {
 				"unchanged": 448,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
+			"digest": "sha256:ac9895a12345a841d4c835821fc5822d3f4bea14145f0630e8263b5d77b3a8c0",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5328,6 +5335,13 @@
 					"hash": "sha256:4d708cca660fd4bbbce9b1233c5115ec5e5aef8f36652c0bb85237c7d8dabe66"
 				},
 				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:4d708cca660fd4bbbce9b1233c5115ec5e5aef8f36652c0bb85237c7d8dabe66",
+					"actual": "theme-default/tabs-create-button--create-button-with-select.actual.png"
+				},
+				{
 					"name": "tabs-icons-only--icons-only",
 					"route": "tabs-icons-only",
 					"status": "unchanged",
@@ -5499,12 +5513,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:41:06.413Z",
+					"createdAt": "2026-12-15T15:29:41.018Z",
 					"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 					"fallback": null,
 					"distance": 0,
@@ -5514,11 +5528,11 @@
 			"summary": {
 				"unchanged": 447,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
+			"digest": "sha256:b2f0da991f8d586a5d8ea52dae46ff5334934e1d0793cf898ba5b4c6a69f7a85",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8041,6 +8055,13 @@
 					"hash": "sha256:aaff789c03bad06bfdee8be5339ea308f76cd6b8c6ffc06a11d39d9c160153ca"
 				},
 				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:aaff789c03bad06bfdee8be5339ea308f76cd6b8c6ffc06a11d39d9c160153ca",
+					"actual": "theme-desy/tabs-create-button--create-button-with-select.actual.png"
+				},
+				{
 					"name": "tabs-icons-only--icons-only",
 					"route": "tabs-icons-only",
 					"status": "unchanged",
@@ -8212,12 +8233,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:41:21.527Z",
+					"createdAt": "2026-12-15T15:29:04.907Z",
 					"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 					"fallback": null,
 					"distance": 0,
@@ -8227,11 +8248,11 @@
 			"summary": {
 				"unchanged": 447,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
+			"digest": "sha256:82c091b4fe9fa52ffd5bf4d807374fc51b2e702f2822ab3017413b4459ca89f6",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10754,6 +10775,13 @@
 					"hash": "sha256:d862d2fc19d93a98674a3bac269129af6c9075b2431d51f112e018e7d905861e"
 				},
 				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:d862d2fc19d93a98674a3bac269129af6c9075b2431d51f112e018e7d905861e",
+					"actual": "theme-ecl/tabs-create-button--create-button-with-select.actual.png"
+				},
+				{
 					"name": "tabs-icons-only--icons-only",
 					"route": "tabs-icons-only",
 					"status": "unchanged",
@@ -10925,12 +10953,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:41:59.971Z",
+					"createdAt": "2026-12-15T15:29:23.946Z",
 					"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 					"fallback": null,
 					"distance": 0,
@@ -10940,11 +10968,11 @@
 			"summary": {
 				"unchanged": 448,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
+			"digest": "sha256:29d263782f0fd453c271bb8c57333056940a7e6e2937746398db88fd2186ceb0",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13473,6 +13501,13 @@
 					"hash": "sha256:c6b2a20f02c118ae0aa961bd43e062262409feaae12647119883a1f694b6e47c"
 				},
 				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:c6b2a20f02c118ae0aa961bd43e062262409feaae12647119883a1f694b6e47c",
+					"actual": "theme-kern/tabs-create-button--create-button-with-select.actual.png"
+				},
+				{
 					"name": "tabs-icons-only--icons-only",
 					"route": "tabs-icons-only",
 					"status": "unchanged",
@@ -13644,12 +13679,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "0766ec212d1824bb28b37ed025ce45edeb47623d",
+					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
 					"ref": "release/4",
-					"runId": 49564664665,
+					"runId": 49575168427,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T14:41:34.775Z",
+					"createdAt": "2026-12-15T15:29:51.119Z",
 					"digest": "sha256:5e8becccb7c4ede4802fb04986cf3cf00d668c5b273b88864592db4af5574dff",
 					"fallback": null,
 					"distance": 0,
@@ -13659,11 +13694,11 @@
 			"summary": {
 				"unchanged": 447,
 				"changed": 0,
-				"added": 0,
+				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:5e8becccb7c4ede4802fb04986cf3cf00d668c5b273b88864592db4af5574dff",
+			"digest": "sha256:fbbef15e2ef18eea7df0cc6d712415602f0178552cfd3525f8e1c92f5c523c78",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16184,6 +16219,13 @@
 					"route": "tabs-create-button",
 					"status": "unchanged",
 					"hash": "sha256:2099d2b6a7325823a75c10d2368a9a2955bb5cb9bdbe445079f9f2ae606995e9"
+				},
+				{
+					"name": "tabs-create-button--create-button-with-select",
+					"route": "tabs/create-button",
+					"status": "added",
+					"hash": "sha256:2099d2b6a7325823a75c10d2368a9a2955bb5cb9bdbe445079f9f2ae606995e9",
+					"actual": "unstyled/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
 					"name": "tabs-icons-only--icons-only",
