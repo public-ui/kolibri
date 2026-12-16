@@ -8,9 +8,9 @@
 
 | Severity |  v5 |  v4 |  v2 |
 | -------- | --: | --: | --: |
-| critical |   0 |   0 |   0 |
+| critical |   1 |   1 |   1 |
 | high     |   0 |   0 |   0 |
-| moderate |   2 |   2 |   0 |
+| moderate |   3 |   3 |   1 |
 | low      |   0 |   0 |   0 |
 | info     |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |
@@ -19,8 +19,10 @@
 
 | Package   | Severity | CVE                 | Affected Versions | Description                                                                      |
 | --------- | -------- | ------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| vite      | critical | GHSA-p4f5-76q4-ffq7 | v5, v4, v2        | Vite: Network-exposed development server permits remote code execution           |
 | minimatch | moderate | GHSA-g3hv-75wg-m249 | v5, v4            | minimatch has potential denial of service via globparts amplification            |
 | minimatch | moderate | GHSA-c859-jr93-m5j4 | v5, v4            | minimatch: minimatch.escape() output matches more or less than the literal input |
+| semver    | moderate | GHSA-rfgr-cjwv-66j6 | v5, v4, v2        | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
 
 ## 2. All Dependencies
 
@@ -28,9 +30,9 @@
 
 | Severity |  v5 |  v4 |  v2 |
 | -------- | --: | --: | --: |
-| critical |   1 |   1 |   2 |
+| critical |   2 |   2 |   4 |
 | high     |  35 |  35 |  62 |
-| moderate |  15 |  15 |  45 |
+| moderate |  19 |  19 |  49 |
 | low      |   2 |   2 |  11 |
 | info     |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |
@@ -40,6 +42,7 @@
 | Package                | Severity | CVE                 | Affected Versions | Description                                                                      |
 | ---------------------- | -------- | ------------------- | ----------------- | -------------------------------------------------------------------------------- |
 | locutus                | critical | GHSA-vh9h-29pq-r5m8 | v2                | Locutus vulnerable to RCE via unsanitized input in create_function()             |
+| vite                   | critical | GHSA-p4f5-76q4-ffq7 | v5, v4, v2        | Vite: Network-exposed development server permits remote code execution           |
 | websocket-driver       | critical | GHSA-v36f-rjg3-3v46 | v5, v4, v2        | websocket-driver: Message corruption and denial of service triggered by crafted  |
 | basic-ftp              | high     | GHSA-c475-qrg2-pj4r | v5, v4, v2        | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
 | braces                 | high     | GHSA-grv7-fg5c-xmjg | v2                | Uncontrolled resource consumption in braces                                      |
@@ -99,6 +102,9 @@
 | websocket-driver       | high     | GHSA-pgmr-8h6h-x8vv | v5, v4, v2        | websocket-driver: Memory exhaustion triggered by client continuing to send messa |
 | basic-ftp              | moderate | GHSA-5pm8-86m8-9m6r | v5, v4, v2        | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
 | basic-ftp              | moderate | GHSA-r4jh-29pc-gfqr | v5, v4, v2        | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
+| css-what               | moderate | GHSA-4x64-245j-54h4 | v5, v4, v2        | css-what accepts and re-emits raw CSS structural delimiters in selectors (scope- |
+| css-what               | moderate | GHSA-2xp8-p559-r942 | v5, v4, v2        | css-what: Deeply nested selectors overflow the parser call stack                 |
+| css-what               | moderate | GHSA-9j36-46c5-8qff | v5, v4, v2        | css-what: Serializing deeply nested selector ASTs exhausts the call stack        |
 | decode-uri-component   | moderate | GHSA-vcc3-ghjq-m6fr | v2                | decode-uri-component: Denial of service via exponential decoding of malformed pe |
 | ejs                    | moderate | GHSA-ghr5-ch3p-vcr6 | v2                | ejs lacks certain pollution protection                                           |
 | esbuild                | moderate | GHSA-67mh-4wv8-2f99 | v2                | esbuild enables any website to send any requests to the development server and r |
@@ -116,6 +122,7 @@
 | minimatch              | moderate | GHSA-c859-jr93-m5j4 | v5, v4, v2        | minimatch: minimatch.escape() output matches more or less than the literal input |
 | postcss                | moderate | GHSA-qx2v-qp2m-jg93 | v5, v4, v2        | PostCSS has XSS via Unescaped </style> in its CSS Stringify Output               |
 | postcss                | moderate | GHSA-fxqj-rqcc-2cmp | v5, v4, v2        | PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappi |
+| semver                 | moderate | GHSA-rfgr-cjwv-66j6 | v5, v4, v2        | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
 | serialize-javascript   | moderate | GHSA-qj8w-gfj5-8c6v | v5, v4, v2        | Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like |
 | serialize-javascript   | moderate | GHSA-76p7-773f-r4q5 | v2                | Cross-site Scripting (XSS) in serialize-javascript                               |
 | tar                    | moderate | GHSA-p96f-8xj2-g85p | v5, v4, v2        | node-tar: ReadEntry pending PAX size reapplication permits metadata-body file sm |
