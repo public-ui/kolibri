@@ -1,5 +1,5 @@
 import type { Routes } from '../../shares/types';
-import { InputCheckboxAriaControls } from './aria-controls';
+import { InputCheckboxAriaControlsExpanded } from './aria-controls-expanded';
 import { InputCheckboxBasic } from './basic';
 import { InputCheckboxButton } from './button';
 import { InputCheckboxFocusEvents } from './focus-events';
@@ -13,6 +13,6 @@ export const INPUT_CHECKBOX_ROUTES: Routes = {
 		'focus-events': InputCheckboxFocusEvents,
 		switch: InputCheckboxSwitch,
 		button: InputCheckboxButton,
-		'aria-controls': InputCheckboxAriaControls,
+		'aria-controls-expanded': InputCheckboxAriaControlsExpanded,
 	},
 };
