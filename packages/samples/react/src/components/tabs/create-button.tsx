@@ -37,7 +37,7 @@ export const CreateButton: FC = () => {
 
 	const addTab2 = () => {
 		setTabs2([
-			...tabs,
+			...tabs2,
 			{
 				_label: `Tab #${tabs.length + 1}`,
 			},
@@ -51,7 +51,7 @@ export const CreateButton: FC = () => {
 			</SampleDescription>
 
 			<SampleBlock id="create-button-with-select">
-				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }} _selected={selected}>
+				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button and selection" _hasCreateButton _on={{ onCreate: addTab }} _selected={selected}>
 					{tabs.map((tab, index) => (
 						<p key={`tab-${index}`} slot={`tab-${index}`}>
 							Contents of {tab._label}
