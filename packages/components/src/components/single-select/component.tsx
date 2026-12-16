@@ -947,8 +947,15 @@ export class KolSingleSelect
 
 	private renderTrigger(): JSX.Element {
 		const placeholder = this.getRenderProp('placeholder');
+		const sizerLabels = [...(this.getRenderProp('options') ?? []).map((option) => String(option.label)), ...(placeholder ? [placeholder] : [])];
 		return (
 			<div {...this.getTriggerAttributes()} ref={this.ctaRef}>
+				{/* Sizes the trigger by its widest option like a native select, so the field keeps its width when the selection changes. */}
+				<span class="kol-single-select__sizer" aria-hidden="true">
+					{sizerLabels.map((label) => (
+						<span class="kol-single-select__sizer-label" data-label={label}></span>
+					))}
+				</span>
 				{this.inputValue ? (
 					<span class="kol-single-select__value" id={createRelatedUniqueId(this.id, 'value')}>
 						{this.inputValue}

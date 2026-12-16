@@ -703,6 +703,12 @@ export type KoliBriComponentsBemSchema = {
 			'search-label': {
 				modifiers: null;
 			};
+			sizer: {
+				modifiers: null;
+			};
+			'sizer-label': {
+				modifiers: null;
+			};
 			value: {
 				modifiers: null;
 			};
@@ -1389,6 +1395,8 @@ const BEM: KoliBriComponentsBemSchema = {
 			'search-clear': { modifiers: null },
 			'search-input': { modifiers: null },
 			'search-label': { modifiers: null },
+			sizer: { modifiers: null },
+			'sizer-label': { modifiers: null },
 			value: { modifiers: null },
 		},
 		modifiers: new Set(['open']),

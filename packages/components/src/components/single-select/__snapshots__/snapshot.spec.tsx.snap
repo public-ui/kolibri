@@ -24,6 +24,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -85,6 +91,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -146,6 +158,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-disabled="true" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="-1">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -207,6 +225,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-label="Label" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -281,6 +305,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-hint-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -348,6 +378,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -415,6 +451,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -478,6 +520,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -577,6 +625,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -638,6 +692,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -708,6 +768,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-describedby="single-select-msg-nonce" aria-expanded="false" aria-haspopup="listbox" aria-invalid="true" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -778,6 +844,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -839,6 +911,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -903,6 +981,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-keyshortcuts="S" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -964,6 +1048,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -1025,6 +1115,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -1086,6 +1182,12 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>
@@ -1152,6 +1254,12 @@ exports[`kol-single-select should render with _label=[{"text":"partly english","
           <div class="kol-input-container__container">
             <div class="kol-single-select__group">
               <div aria-controls="single-select-listbox-nonce" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="single-select-label-nonce" class="kol-input kol-single-select__input" id="single-select-nonce" role="combobox" tabindex="0">
+                <span aria-hidden="true" class="kol-single-select__sizer">
+                  <span class="kol-single-select__sizer-label" data-label="Frau"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Herr"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Divers"></span>
+                  <span class="kol-single-select__sizer-label" data-label="Hier steht ein Platzhaltertext"></span>
+                </span>
                 <span class="kol-single-select__placeholder">
                   Hier steht ein Platzhaltertext
                 </span>

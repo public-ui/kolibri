@@ -249,6 +249,38 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(page.locator('.kol-single-select__no-results-message')).toBeVisible();
 		});
 
+		test('keeps the field width when the selection changes and stays within a narrow column', async ({ page }) => {
+			const options = [
+				{ label: 'Short', value: 's' },
+				{ label: 'A considerably longer option label than the others', value: 'l' },
+			];
+			await setContentWithRetry(
+				page,
+				`<div style="display: inline-block"><kol-single-select id="auto" _label="Auto" _options='${JSON.stringify(options)}'></kol-single-select></div>
+				<div style="width: 120px"><kol-single-select id="narrow" _label="Narrow" _options='${JSON.stringify(options)}'></kol-single-select></div>`,
+			);
+			const select = async (id: string, value: string) => {
+				await page.evaluate(
+					([elementId, newValue]) => {
+						(document.getElementById(elementId) as HTMLElement & { _value: string })._value = newValue;
+					},
+					[id, value],
+				);
+				await expect(page.locator(`#${id} .kol-single-select__value`)).toBeVisible();
+			};
+			const triggerWidth = async (id: string) => (await page.locator(`#${id} .kol-single-select__input`).boundingBox())?.width;
+
+			await select('auto', 's');
+			const widthWithShortLabel = await triggerWidth('auto');
+			await select('auto', 'l');
+			expect(await triggerWidth('auto')).toBe(widthWithShortLabel);
+
+			await select('narrow', 'l');
+			const host = await page.locator('#narrow').boundingBox();
+			const trigger = await page.locator('#narrow .kol-single-select__input').boundingBox();
+			expect(trigger!.x + trigger!.width).toBeLessThanOrEqual(host!.x + host!.width);
+		});
+
 		test('names the listbox by the label of the field', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Direction" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
 			await page.locator('.kol-single-select__input').click();

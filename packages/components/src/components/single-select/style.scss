@@ -34,12 +34,39 @@
 		}
 
 		&__input {
-			display: flex;
+			// The sizer and the shown text share one grid cell: the widest option sets the width.
+			display: grid;
 			min-width: var(--a11y-min-size);
 			// The trigger is a plain div, so its size does not come from an input element: the height
 			// of a native text input keeps it visible and clickable even without a theme.
 			min-height: to-rem(26);
 			align-items: center;
+		}
+
+		&__sizer,
+		&__value,
+		&__placeholder {
+			grid-area: 1 / 1;
+		}
+
+		&__sizer {
+			// The option labels lie on top of each other in one cell; only the widest one counts.
+			display: grid;
+
+			visibility: hidden;
+		}
+
+		&__sizer-label {
+			overflow: hidden;
+
+			white-space: nowrap;
+			grid-area: 1 / 1;
+			// Cut off at the field like the shown text, so a narrow field does not overflow the page.
+			text-overflow: clip;
+
+			&::before {
+				content: attr(data-label);
+			}
 		}
 
 		&__value,
@@ -59,6 +86,11 @@
 			align-items: center;
 			justify-content: center;
 			cursor: default;
+		}
+
+		// A long selection does not widen the field beyond its column.
+		.kol-input-container__container {
+			min-width: 0;
 		}
 
 		.kol-custom-suggestions-options-group {
