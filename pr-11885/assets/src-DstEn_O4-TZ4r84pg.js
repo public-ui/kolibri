@@ -1,0 +1,1 @@
+import{L as e,f as t}from"./base-web-component-BKYy-RlV-CHhtcNF3.js";var n=t(`src`,``,e);export{n as t};
