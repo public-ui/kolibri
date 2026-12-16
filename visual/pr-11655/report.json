@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11655,
-	"head": "67629923e055e82ab3d14ca4c7b6ef910508e983",
+	"head": "9ba0397093ccbf87d18326c99209b75d55ec9db7",
 	"repository": "public-ui/kolibri",
-	"runId": 49650446167,
-	"generatedAt": "2026-12-15T21:39:12.382Z",
-	"digest": "sha256:4510f1056da24d3defd0ed95da729e17a3c6bfd64c55fa9771dc676ec2604fa6",
+	"runId": 49723170959,
+	"generatedAt": "2026-12-16T05:20:33.363Z",
+	"digest": "sha256:45d799847cb3c311bb3565b24878fc795d51376d0fb9e146fc4049f85b3b6cc2",
 	"baseline": {
 		"sha": "2487fcc5e4f36af5113181c9c216340a87115007",
 		"ref": "develop",
@@ -86,7 +86,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:fa1da8345d5b51d84c887dab739f1b661c831cce42833c35fffa0fb2917f3410",
+			"digest": "sha256:48aa1f11a86da135f51098cabfe2569aa56246539071c59c27cad426271f36d2",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2502,9 +2502,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:b111432ce51625104a53af2ea8ccf71ff346b57ea750aa9192d3011853b655c0",
-					"diffPixels": 11506,
-					"diffRatio": 0.035956,
+					"hash": "sha256:e3b7569cd27f8f9ec6d5aa538c5fcdf3344486efcbbbb10375dca499ed9d4a91",
+					"diffPixels": 11608,
+					"diffRatio": 0.036275,
 					"expected": "theme-bwst/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-bwst/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-bwst/single-select-open-listbox-open-listbox-true.diff.png"
@@ -2844,7 +2844,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:161664d36ecf11185f8139720795ea54db27055ab65162fc8e764834bb44e5e4",
+			"digest": "sha256:74fd5f34541e9a8fb42218e30d136471ccf5f0cf25afb4d052d741c4dcd688ff",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5266,9 +5266,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:4b598cbd821f8f44f1f1ef96c4c61fe7f3e6945ba425c3f7ef21fa39a4aad955",
-					"diffPixels": 12980,
-					"diffRatio": 0.040563,
+					"hash": "sha256:9d968873d583ae68788e3ef50c3601b69a96370eaa1573a1c9d2a729bb107d3d",
+					"diffPixels": 13339,
+					"diffRatio": 0.041684,
 					"expected": "theme-default/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-default/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-default/single-select-open-listbox-open-listbox-true.diff.png"
@@ -5608,7 +5608,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:ddd0f2af4d6cf6b1ac779d74272a4853137e2ade98a5c70dfcbfa83113b5e45c",
+			"digest": "sha256:7950ed20b7257c4406257fa72b347aeee7a10b1c71aa2c3ac8f3d79ff371c46d",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8039,9 +8039,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:3faceccad98349eb62186f2c039b954e775045c00220602bc27232c193fe2533",
-					"diffPixels": 13984,
-					"diffRatio": 0.0437,
+					"hash": "sha256:e2576637ef5b5c1da8178a512dbe009e9c1a86214445ae1390ec1990e9d5b8b2",
+					"diffPixels": 16939,
+					"diffRatio": 0.052934,
 					"expected": "theme-desy/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-desy/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-desy/single-select-open-listbox-open-listbox-true.diff.png"
@@ -8381,7 +8381,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:dbb4276908d45feef5727ac1113c438c62ab0279ea7a392baecd699cb0942e85",
+			"digest": "sha256:c9ad98bdc533f75f2cb28b5f413dab418d7160999d61c49c571e12c318fe2774",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10807,9 +10807,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:40ba683205801bd449e08e1712c2d990178efffa2b2be904bf8c220685aea103",
-					"diffPixels": 13997,
-					"diffRatio": 0.043741,
+					"hash": "sha256:4ef970bc45946d06a21ea50b2eec42c69acceff37d04eea246e100b8dda110f0",
+					"diffPixels": 12979,
+					"diffRatio": 0.040559,
 					"expected": "theme-ecl/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-ecl/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-ecl/single-select-open-listbox-open-listbox-true.diff.png"
@@ -11149,7 +11149,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:a3d35ab59616fc65a32d3a7c76b51c9aa1b2a6d4eb70660b07505d5909efd5c7",
+			"digest": "sha256:f69bf539c1164d627f88ab387df81ad946f189be25bb7df3a01843f325d9b5b0",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13570,9 +13570,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:2002e8c4a3c86443df71818e9eed1428627a97e1d3afa9ff13a6fb40be167f09",
-					"diffPixels": 13519,
-					"diffRatio": 0.042247,
+					"hash": "sha256:e9e7cb6530adbf31717bbc02d27408e746e26ccd8fbf70eda5c7509c82208297",
+					"diffPixels": 14661,
+					"diffRatio": 0.045816,
 					"expected": "theme-kern/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "theme-kern/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "theme-kern/single-select-open-listbox-open-listbox-true.diff.png"
@@ -13918,7 +13918,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:56f7b184e7f4b93c8167549752099307b485c05fb5e57b2ed1480a5b057fe0d1",
+			"digest": "sha256:c090bfbc9336e5cbf1670ac9b872946425906c0ed25ae3bde32697c0ba3054d4",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16389,9 +16389,9 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select/open-listbox?open-listbox=true",
 					"status": "changed",
-					"hash": "sha256:85f69addde125e1d4fbf2d0d8ec7161ce9d3408c3359e6c9bb42fadbdb6bca71",
-					"diffPixels": 11096,
-					"diffRatio": 0.034675,
+					"hash": "sha256:0c52133659f2c02a8422579c6fa78ff22158d0c330618be6321a79349549375f",
+					"diffPixels": 13284,
+					"diffRatio": 0.041513,
 					"expected": "unstyled/single-select-open-listbox-open-listbox-true.expected.png",
 					"actual": "unstyled/single-select-open-listbox-open-listbox-true.actual.png",
 					"diff": "unstyled/single-select-open-listbox-open-listbox-true.diff.png"
