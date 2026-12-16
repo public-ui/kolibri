@@ -29,11 +29,23 @@ export const CreateButton: FC = () => {
 	return (
 		<>
 			<SampleDescription>
-				<p>This sample shows KolTabs with a &quot;create tab&quot; button.</p>
+				<p>This samples shows KolTabs with a &quot;create tab&quot; button. First sample also selects the new tab after creating.</p>
 			</SampleDescription>
 
-			<SampleBlock id="create-button">
+			<SampleBlock id="create-button-with-select">
 				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }} _selected={selected}>
+					{tabs.map((tab, index) => (
+						<p key={`tab-${index}`} slot={`tab-${index}`}>
+							Contents of {tab._label}
+						</p>
+					))}
+
+					<p slot="tab-1">Contents of Tab 2</p>
+				</KolTabs>
+			</SampleBlock>
+
+			<SampleBlock id="create-button">
+				<KolTabs _tabs={tabs} className="mt-4" _label="Tabs with create button" _hasCreateButton _on={{ onCreate: addTab }}>
 					{tabs.map((tab, index) => (
 						<p key={`tab-${index}`} slot={`tab-${index}`}>
 							Contents of {tab._label}
