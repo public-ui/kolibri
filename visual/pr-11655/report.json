@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 11655,
-	"head": "9ba0397093ccbf87d18326c99209b75d55ec9db7",
+	"head": "98faf96c3d22439a2f49619e068e464f7b0acf11",
 	"repository": "public-ui/kolibri",
-	"runId": 49723170959,
-	"generatedAt": "2026-12-16T05:20:33.363Z",
-	"digest": "sha256:45d799847cb3c311bb3565b24878fc795d51376d0fb9e146fc4049f85b3b6cc2",
+	"runId": 49762961273,
+	"generatedAt": "2026-12-16T09:36:17.252Z",
+	"digest": "sha256:42523b0a63389f40c3e09ba68849757cd667183b09da09805816c43ea6a7e38b",
 	"baseline": {
 		"sha": "2487fcc5e4f36af5113181c9c216340a87115007",
 		"ref": "develop",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2684,
-		"changed": 31,
+		"unchanged": 2685,
+		"changed": 30,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -11143,13 +11143,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 449,
-				"changed": 4,
+				"unchanged": 450,
+				"changed": 3,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:f69bf539c1164d627f88ab387df81ad946f189be25bb7df3a01843f325d9b5b0",
+			"digest": "sha256:07921f78580f5824c19259d1451f8263bb2fb9af0df7987a1987632af054a7c2",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11477,14 +11477,9 @@
 				},
 				{
 					"name": "combobox-open-listbox-open-listbox-true",
-					"route": "combobox/open-listbox?open-listbox=true",
-					"status": "changed",
-					"hash": "sha256:d93f651bb74f22a5b628e3401451e8428cb8d3f41bb59c700e10e3b3898b5428",
-					"diffPixels": 1938,
-					"diffRatio": 0.006056,
-					"expected": "theme-kern/combobox-open-listbox-open-listbox-true.expected.png",
-					"actual": "theme-kern/combobox-open-listbox-open-listbox-true.actual.png",
-					"diff": "theme-kern/combobox-open-listbox-open-listbox-true.diff.png"
+					"route": "combobox-open-listbox-open-listbox-true",
+					"status": "unchanged",
+					"hash": "sha256:c3183f3cd944413af0c02e58df14c11ebf8ed95c861b350d9d2fdba8c7720211"
 				},
 				{
 					"name": "details-basic--basic",
@@ -13918,7 +13913,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:c090bfbc9336e5cbf1670ac9b872946425906c0ed25ae3bde32697c0ba3054d4",
+			"digest": "sha256:db81deff44df7227a24cfc43adcd5d42d145656fa81d06b9f4340823cda8c845",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16279,9 +16274,9 @@
 					"name": "single-select-basic-noColumns--hide-label-error",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:503e506fb034074144c29787bfb4dc74e5b309160b0ff8f35f1c547d1061de97",
-					"diffPixels": 2079,
-					"diffRatio": 0.067308,
+					"hash": "sha256:501c7d6e4fe16e57c2d213562c80edf4e6e123083877996c2e6d4efc01e91e41",
+					"diffPixels": 2078,
+					"diffRatio": 0.067275,
 					"expected": "unstyled/single-select-basic-noColumns--hide-label-error.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--hide-label-error.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--hide-label-error.diff.png"
@@ -16334,9 +16329,9 @@
 					"name": "single-select-basic-noColumns--label-error",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:16c122c04d900270440fa593961bc8e19ab0f4c3c86412eb747451c597ae9d99",
-					"diffPixels": 2079,
-					"diffRatio": 0.050481,
+					"hash": "sha256:db6749e8551185bab9cbf276fb055a26a366c727de259d7fd2c174372766985f",
+					"diffPixels": 2078,
+					"diffRatio": 0.050456,
 					"expected": "unstyled/single-select-basic-noColumns--label-error.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-error.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-error.diff.png"
@@ -16356,9 +16351,9 @@
 					"name": "single-select-basic-noColumns--label-long-labels",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:4e8da90bfa8617e99cbf5a1945ca907403cb4bca423229d0446c62e4f28d753d",
-					"diffPixels": 2079,
-					"diffRatio": 0.067308,
+					"hash": "sha256:68f78be3ee605305f5f1de19551c32d4955bf0916f55d624953d1da3ac17f622",
+					"diffPixels": 2078,
+					"diffRatio": 0.067275,
 					"expected": "unstyled/single-select-basic-noColumns--label-long-labels.expected.png",
 					"actual": "unstyled/single-select-basic-noColumns--label-long-labels.actual.png",
 					"diff": "unstyled/single-select-basic-noColumns--label-long-labels.diff.png"
