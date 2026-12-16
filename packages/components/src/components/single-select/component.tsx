@@ -526,6 +526,8 @@ export class KolSingleSelect
 		this.syncFormField();
 		this.clearButton.syncListeners();
 		this.searchClearButton.syncListeners();
+		// Before the focus moves into the search field: focusing a field outside the visible area scrolls it into view sideways.
+		this.fitPickerIntoVisibleArea();
 		if (this.isOpen && this.pendingSearchFocus) {
 			this.searchInput = this.host?.shadowRoot?.querySelector('.kol-single-select__search-input') ?? undefined;
 			this.searchInput?.focus();
@@ -660,6 +662,56 @@ export class KolSingleSelect
 		this.focusedIndex = -1;
 		this.blockSuggestionMouseOver = false;
 		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
+	}
+
+	/**
+	 * The open picker grows with its widest option up to 90vw from the start edge of the field. A field
+	 * near the end edge of the viewport or of a scroll container would push it past that edge, which
+	 * scrolls the page sideways or adds a horizontal scrollbar to the container. The picker moves back
+	 * into the visible area and shrinks to its width where it is wider.
+	 */
+	private fitPickerIntoVisibleArea(): void {
+		const picker = this.host?.shadowRoot?.querySelector<HTMLElement>('.kol-single-select__picker');
+		if (!picker) {
+			return;
+		}
+		picker.style.removeProperty('translate');
+		picker.style.removeProperty('max-width');
+		if (!this.isOpen) {
+			return;
+		}
+		const { start, end } = this.getVisibleArea(picker);
+		if (picker.offsetWidth > end - start) {
+			picker.style.setProperty('max-width', `${end - start}px`);
+		}
+		const { left, right } = picker.getBoundingClientRect();
+		const shift = Math.max(Math.min(0, end - right), start - left);
+		if (shift !== 0) {
+			picker.style.setProperty('translate', `${shift}px`);
+		}
+	}
+
+	/**
+	 * The horizontal range of the viewport that no ancestor clips or scrolls, across shadow boundaries.
+	 * The root and the body are left out: their overflow belongs to the viewport.
+	 */
+	private getVisibleArea(element: HTMLElement): { end: number; start: number } {
+		let start = 0;
+		let end = document.documentElement.clientWidth;
+		let node: Node | null = element.parentNode;
+		while (node) {
+			if (node instanceof ShadowRoot) {
+				node = node.host;
+				continue;
+			}
+			if (node instanceof HTMLElement && node !== document.documentElement && node !== document.body && getComputedStyle(node).overflowX !== 'visible') {
+				const { left } = node.getBoundingClientRect();
+				start = Math.max(start, left + node.clientLeft);
+				end = Math.min(end, left + node.clientLeft + node.clientWidth);
+			}
+			node = node.parentNode;
+		}
+		return { end, start };
 	}
 
 	private closePicker(): void {
