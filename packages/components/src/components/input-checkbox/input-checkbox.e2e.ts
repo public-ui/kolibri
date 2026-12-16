@@ -158,6 +158,16 @@ test.describe(COMPONENT_NAME, () => {
 			.toEqual(['more-details']);
 	});
 
+	test(`should not render aria-expanded on the native input without _aria-expanded`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe(null);
+	});
+
+	test(`should render the given aria-expanded state on the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-expanded="true"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe('true');
+	});
+
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
 		await page.setContent(`<button>Before</button><kol-input-checkbox _label="Checkbox"></kol-input-checkbox><button>After</button>`);
 
