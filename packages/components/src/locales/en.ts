@@ -18,6 +18,7 @@ export default {
 	error: 'Error',
 	'error-list': 'Error list',
 	'error-list-message': 'Please correct the following errors',
+	filter: 'Filter',
 	'filename-text': 'Choose a file or drop it here',
 	'form-description': 'Form fields marked with an asterisk (*) are mandatory.',
 	'hide-password': 'Hide password',

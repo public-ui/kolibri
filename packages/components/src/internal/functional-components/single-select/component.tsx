@@ -2,6 +2,7 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import { bem } from '../../../schema/bem-registry';
+import { preventFocus } from '../../../utils/element-interaction';
 import { IconFC } from '../icon/component';
 
 const singleSelectBem = bem.forBlock('kol-single-select');
@@ -16,9 +17,13 @@ export type SingleSelectToggleFCProps = {
 	handleClick: (event: Event) => void;
 };
 
-/** Opens and closes the option list. */
+/**
+ * Opens and closes the option list. The mousedown keeps the focus where it is: the icon is not
+ * focusable, so the browser default would blur the search field, whose focus-out handler closes
+ * the picker before the click toggles it open again.
+ */
 export const SingleSelectToggleFC: FC<SingleSelectToggleFCProps> = ({ disabled, handleClick }) => (
-	<IconFC icons="kolicon-chevron-down" label="" class={customSuggestionsToggleBem({ disabled })} onClick={handleClick} />
+	<IconFC icons="kolicon-chevron-down" label="" class={customSuggestionsToggleBem({ disabled })} onClick={handleClick} onMouseDown={preventFocus} />
 );
 
 /**

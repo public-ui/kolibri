@@ -18,6 +18,7 @@ export enum KeyEnum {
 	error,
 	'error-list',
 	'error-list-message',
+	filter,
 	'filename-text',
 	'form-description',
 	'hide-password',

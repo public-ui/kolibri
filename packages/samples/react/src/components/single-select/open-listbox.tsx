@@ -14,16 +14,19 @@ export const SingleSelectOpenListbox: FC = () => {
 			return;
 		}
 		/*
-		 * The shadow DOM builds asynchronously, so the input may not exist when the effect runs; poll
-		 * until it does. Firing the input event opens the listbox the way user typing does, which lets
-		 * the visual tests photograph it in its open state.
+		 * The shadow DOM and the picker build asynchronously, so the toggle may not open the
+		 * listbox on the first click; click once per frame until the listbox reports itself open,
+		 * which lets the visual tests photograph it in its open state.
 		 */
 		let tries = 0;
 		const fire = (): void => {
-			const input = ref.current?.shadowRoot?.querySelector('input');
-			if (input) {
-				input.dispatchEvent(new Event('input', { bubbles: true }));
-			} else if (tries++ < 600) {
+			const root = ref.current?.shadowRoot;
+			const toggle = root?.querySelector<HTMLElement>('.kol-custom-suggestions-toggle');
+			const listbox = root?.querySelector('.kol-custom-suggestions-options-group');
+			if (!toggle || !listbox || !listbox.checkVisibility()) {
+				toggle?.click();
+			}
+			if (tries++ < 600) {
 				requestAnimationFrame(fire);
 			}
 		};
