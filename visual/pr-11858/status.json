@@ -1,56 +1,67 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "17 changed – 0 of 17 approved, review pending",
-	"computedAt": "2026-12-17T03:41:27.502Z",
+	"state": "failure",
+	"description": "6 of 17 visual changes rejected",
+	"computedAt": "2026-12-17T09:16:00.577Z",
 	"pr": 11858,
 	"head": "70c0d9bfcbd1f85489189e1de1992c0735536310",
 	"digest": "sha256:f0d0177fb553fc146e06f191c32147bcdbdbc7778b4a6452db9e1761cdd8993a",
 	"counts": {
 		"changes": 17,
-		"open": 17,
-		"approved": 0,
-		"rejected": 0,
+		"open": 8,
+		"approved": 3,
+		"rejected": 6,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"laske185"
+	],
 	"items": {
 		"unstyled/scenarios-accordion-components": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/scenarios-label-lang--label-lang-table": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-action-columns--action-columns": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-column-alignment--column-alignment": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-complex-headers--complex-headers": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-empty": {
-			"state": "open",
-			"notes": []
+			"state": "rejected",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-horizontal-scrollbar--scrollbar-horizontal": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-horizontal-scrollbar--scrollbar-horizontal-empty": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-non-hidable-columns--non-hidable": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/table-state-columns--action-columns": {
 			"state": "open",
