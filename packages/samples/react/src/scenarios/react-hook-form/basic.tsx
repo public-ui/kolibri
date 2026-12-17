@@ -28,7 +28,7 @@ interface FormData {
 	lastName: string;
 	email: string;
 	password: string;
-	age: number;
+	age: number | undefined;
 	volume: number;
 	birthday: string;
 	favoriteColor: string;
@@ -46,7 +46,7 @@ const defaultValues: FormData = {
 	lastName: '',
 	email: '',
 	password: '',
-	age: 18,
+	age: undefined,
 	volume: 50,
 	birthday: '',
 	favoriteColor: '#000000',
