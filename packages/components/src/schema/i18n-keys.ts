@@ -20,6 +20,7 @@ export enum KeyEnum {
 	'error-list-message',
 	'filename-text',
 	'form-description',
+	'form-field-error-addon',
 	'hide-password',
 	info,
 	'kolibri-logo',
