@@ -50,7 +50,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	private tabPanelHost?: HTMLDivElement;
 
-	private readonly onCreateLabel = `${translate('kol-new')} …`;
+	private readonly onCreateLabel = `${translate('kol-new')}`;
 
 	private currentFocusIndex: number | undefined;
 
