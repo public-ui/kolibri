@@ -1,0 +1,19 @@
+{
+	"schema": 1,
+	"state": "failure",
+	"description": "866 route(s) failed before the screenshots could be compared",
+	"computedAt": "2026-12-17T20:11:19.690Z",
+	"pr": 11907,
+	"head": "1fea65fbf7df4fda784bcd94ac9047849f411a29",
+	"digest": "sha256:d3c1c090e81f104676c90f0d6899cdd229b21b74c20ada554444f2045bf4aae0",
+	"counts": {
+		"changes": 0,
+		"open": 0,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 866,
+		"errorItems": 2721
+	},
+	"reviewers": [],
+	"items": {}
+}
