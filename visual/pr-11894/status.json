@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "101 changed – 0 of 101 approved, review pending",
-	"computedAt": "2026-12-17T09:35:14.331Z",
+	"description": "82 changed – 0 of 82 approved, review pending",
+	"computedAt": "2026-12-17T10:03:49.776Z",
 	"pr": 11894,
-	"head": "e20a529bbb338020520b42dffb8ee4c3156bdbdf",
-	"digest": "sha256:40b0e17344dd6ca00ed1691d6378d5905ca3650cf41c2e4176df348a4f9bf86b",
+	"head": "214ff24a429448d5fc1d7e8b1759378462fa950c",
+	"digest": "sha256:d2ca7cc65f8711f3bf820536cab4eeaf297bb4cb74e267659b8a50e56221dd48",
 	"counts": {
-		"changes": 101,
-		"open": 101,
+		"changes": 82,
+		"open": 82,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -64,14 +64,6 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-bwst/quote-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/quote-block--block": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-bwst/scenarios-focus-elements-component-tree": {
 			"state": "open",
 			"notes": []
@@ -81,10 +73,6 @@
 			"notes": []
 		},
 		"theme-bwst/scenarios-label-lang--label-lang-progress": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/scenarios-label-lang--label-lang-quote": {
 			"state": "open",
 			"notes": []
 		},
@@ -148,14 +136,6 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/quote-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/quote-block--block": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-default/scenarios-focus-elements-component-tree": {
 			"state": "open",
 			"notes": []
@@ -165,10 +145,6 @@
 			"notes": []
 		},
 		"theme-default/scenarios-label-lang--label-lang-progress": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/scenarios-label-lang--label-lang-quote": {
 			"state": "open",
 			"notes": []
 		},
@@ -220,14 +196,6 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/quote-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/quote-block--block": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-desy/scenarios-focus-elements-component-tree": {
 			"state": "open",
 			"notes": []
@@ -237,10 +205,6 @@
 			"notes": []
 		},
 		"theme-desy/scenarios-label-lang--label-lang-progress": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/scenarios-label-lang--label-lang-quote": {
 			"state": "open",
 			"notes": []
 		},
@@ -292,39 +256,11 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/quote-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/quote-block--block": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-kern/scenarios-label-lang--label-lang-meter": {
 			"state": "open",
 			"notes": []
 		},
 		"theme-kern/scenarios-label-lang--label-lang-progress": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-quote": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-table": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-tabs": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-toolbar": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-kern/scenarios-label-lang--label-lang-tree": {
 			"state": "open",
 			"notes": []
 		},
@@ -376,14 +312,6 @@
 			"state": "open",
 			"notes": []
 		},
-		"unstyled/quote-basic--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/quote-block--block": {
-			"state": "open",
-			"notes": []
-		},
 		"unstyled/scenarios-focus-elements-component-tree": {
 			"state": "open",
 			"notes": []
@@ -397,10 +325,6 @@
 			"notes": []
 		},
 		"unstyled/scenarios-label-lang--label-lang-progress": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/scenarios-label-lang--label-lang-quote": {
 			"state": "open",
 			"notes": []
 		},
