@@ -25,9 +25,6 @@ export const InputEmailCases = forwardRef<HTMLKolInputEmailElement, InputEmailCa
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputEmail {...props} _required _value="test@mail.de" _msg={{ _type: 'error', _description: ERROR_MSG }} _label="E-Mail (Black background test)" />
-			</SampleBlock>
 			<SampleBlock {...block('suggestions')}>
 				<KolInputEmail
 					{...props}

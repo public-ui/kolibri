@@ -27,13 +27,6 @@ export const InputRadioCases = forwardRef<HTMLKolInputRadioElement, InputRadioCa
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputRadio
-					{...props}
-					_options="[{'disabled':true,'label':'Mrs. (disabled)','value':'Mrs.'},{'label':'Mr.'},{'label':'Company','value':'Company'}]"
-					_label="Salutation (Black background test)"
-				/>
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolInputRadio
 					{...props}

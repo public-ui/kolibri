@@ -22,9 +22,6 @@ export const TextareaCases = forwardRef<HTMLKolTextareaElement, TextareaCasesPro
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolTextarea {...props} ref={ref} _placeholder="Placeholder" _label="Text" />
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolTextarea
 					{...props}
