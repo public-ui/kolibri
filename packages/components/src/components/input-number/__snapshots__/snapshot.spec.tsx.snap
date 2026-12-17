@@ -499,13 +499,18 @@ exports[`kol-input-number should render with _label="Label" _name="field" _place
           </div>
         </div>
       </div>
-      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden" id="input-number-msg-nonce">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
         <span class="visually-hidden">
           kol-error
         </span>
         <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
         <div class="kol-alert__content">
-          Es ist ein Fehler aufgetreten
+          <span class="visually-hidden">
+            kol-form-field-error-addon
+          </span>
+          <span id="input-number-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
       </div>
     </div>
@@ -546,13 +551,18 @@ exports[`kol-input-number should render with _label="Label" _name="field" _place
           </div>
         </div>
       </div>
-      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" id="input-number-msg-nonce" role="alert">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
         <span class="visually-hidden">
           kol-error
         </span>
         <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
         <div class="kol-alert__content">
-          Es ist ein Fehler aufgetreten
+          <span class="visually-hidden">
+            kol-form-field-error-addon
+          </span>
+          <span id="input-number-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
       </div>
     </div>
@@ -1205,13 +1215,18 @@ exports[`kol-input-number should render with _label="Label" _name="field" _place
           </div>
         </div>
       </div>
-      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden" id="input-number-msg-nonce">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
         <span class="visually-hidden">
           kol-error
         </span>
         <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
         <div class="kol-alert__content">
-          Es ist ein Fehler aufgetreten
+          <span class="visually-hidden">
+            kol-form-field-error-addon
+          </span>
+          <span id="input-number-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
       </div>
     </div>
@@ -1257,13 +1272,18 @@ exports[`kol-input-number should render with _label="Label" _name="field" _place
           </div>
         </div>
       </div>
-      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" id="input-number-msg-nonce" role="alert">
+      <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
         <span class="visually-hidden">
           kol-error
         </span>
         <i aria-hidden="true" class="kol-alert__icon kol-icon kol-icon__icon kolicon-alert-error" role="presentation"></i>
         <div class="kol-alert__content">
-          Es ist ein Fehler aufgetreten
+          <span class="visually-hidden">
+            kol-form-field-error-addon
+          </span>
+          <span id="input-number-msg-nonce">
+            Es ist ein Fehler aufgetreten
+          </span>
         </div>
       </div>
     </div>
