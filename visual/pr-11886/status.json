@@ -1,24 +1,27 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "1 changed – 0 of 1 approved, review pending",
-	"computedAt": "2026-12-16T23:13:05.470Z",
+	"state": "success",
+	"description": "1 visual changes approved by deleonio",
+	"computedAt": "2026-12-17T09:32:31.325Z",
 	"pr": 11886,
 	"head": "4fda7b4b48046196bd818ded8c4f9f8a1485a689",
 	"digest": "sha256:88ead682b8351985d407d7ee7091167c7d8ddbc5fd1e942cfed696c4e09b5f2c",
 	"counts": {
 		"changes": 1,
-		"open": 1,
-		"approved": 0,
+		"open": 0,
+		"approved": 1,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"deleonio"
+	],
 	"items": {
 		"theme-kern/combobox-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "deleonio"
 		}
 	}
 }
