@@ -1,0 +1,24 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "1 changed – 0 of 1 approved, review pending",
+	"computedAt": "2026-12-17T11:09:16.654Z",
+	"pr": 11901,
+	"head": "41dd0ea26884b605316a1d42c9c03e0a7ade74f1",
+	"digest": "sha256:5291cdd1dd73dd1604136eb4d41961bcfbe9db75a956b453dcfb830fe6b83adb",
+	"counts": {
+		"changes": 1,
+		"open": 1,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-ecl/single-select-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
