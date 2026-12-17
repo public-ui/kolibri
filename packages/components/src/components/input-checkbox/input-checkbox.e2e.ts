@@ -285,6 +285,31 @@ test.describe(COMPONENT_NAME, () => {
 		});
 	});
 
+	test.describe('_infoPopover', () => {
+		test('renders a markdown link as kol-link with a resolved anchor in the popover content', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Checkbox"></${COMPONENT_NAME}>`);
+			await page
+				.locator(COMPONENT_NAME)
+				.evaluate((element: HTMLKolInputCheckboxElement) => {
+					element._infoPopover = {
+						_label: 'hint',
+						_content: 'Details on [our website](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+						_allowMarkdown: true,
+					};
+				})
+				.then(() => page.waitForChanges());
+
+			await page.locator('kol-input-checkbox .kol-popover-button button').click();
+			await page.waitForChanges();
+
+			const link = page.locator('kol-link');
+			await expect(link).toBeVisible();
+			await expect(link).toContainText('our website');
+			await expect(link.getByRole('link')).toHaveAttribute('href', 'https://public-ui.github.io');
+		});
+	});
+
 	testInputBehaviorContract<HTMLKolInputCheckboxElement>({
 		componentName: COMPONENT_NAME,
 		fillAction: async (input) => {

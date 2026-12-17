@@ -43,7 +43,8 @@ const CLOSER_SUFFIX = `(?=$|[${DELIMITER_NEIGHBOUR}])`;
  */
 const CONTENT = '\\S(?:[\\s\\S]*\\S)?';
 
-const HARD_BREAK = /[ \t]{2,}\n/g;
+const LINE_BREAK = /\n/g;
+const LINK = /\[([\s\S]*?)\]\(([^)\s]+)\)/g;
 const STRIKETHROUGH = new RegExp(`~~(${CONTENT})~~`, 'g');
 const ASTERISK_STRONG = new RegExp(`\\*\\*(${CONTENT})\\*\\*`, 'g');
 const ASTERISK_EM = /\*([^\s*](?:[^*]*[^\s*])?)\*/g;
@@ -54,7 +55,7 @@ const TRIPLE_UNDERSCORE_STRONG_EM = new RegExp(`${OPENER_PREFIX}___(${CONTENT})_
 
 const formatInline = (str: string): string =>
 	str
-		.replace(HARD_BREAK, '<br>\n')
+		.replace(LINE_BREAK, '<br>\n')
 		.replace(TRIPLE_ASTERISK_STRONG_EM, '<em><strong>$1</strong></em>')
 		.replace(TRIPLE_UNDERSCORE_STRONG_EM, '$1<em><strong>$2</strong></em>')
 		.replace(STRIKETHROUGH, '<s>$1</s>')
@@ -64,8 +65,44 @@ const formatInline = (str: string): string =>
 		.replace(UNDERSCORE_EM, '$1<em>$2</em>');
 
 /**
+ * The tags that the other inline elements generate. A user input can never contain a real tag,
+ * because the whole input is escaped before any markup is generated.
+ */
+const GENERATED_TAG = /<\/?(?:br|code|em|s|strong)>/;
+
+/**
+ * Removes the generated inline tags from a link label, repeatedly, because removing one
+ * occurrence could let neighbouring characters form another tag. A line break becomes a space,
+ * so a label over a line break stays a single word sequence.
+ */
+const stripGeneratedTags = (label: string): string => {
+	let result = label;
+	while (GENERATED_TAG.test(result)) {
+		result = result.replace(GENERATED_TAG, '');
+	}
+	return result.replace(/\n/g, ' ');
+};
+
+/**
+ * Renders `[text](url)` as a `kol-link` with the URL as `_href` and the text as plain-text
+ * `_label`; the host application must register the `kol-link` component for the upgrade inside
+ * the rendered markup. Only the `http` and `https` schemes link out, so a URL with another
+ * scheme — `javascript:` and `data:` among them — keeps the syntax visible as text. The label
+ * carries none of the generated tags, and an empty text keeps the syntax as text, because `''`
+ * is the expert-slot sentinel on the label.
+ */
+const renderLinks = (str: string): string =>
+	str.replace(LINK, (match: string, text: string, url: string) => {
+		if (!/^https?:\/\//i.test(url) || !text.trim()) {
+			return match;
+		}
+		return `<kol-link _href="${url}" _label="${stripGeneratedTags(text)}"></kol-link>`;
+	});
+
+/**
  * Renders the Markdown subset documented on `AllowMarkdownPropType` as inline HTML: bold,
- * italic, strikethrough, inline code and hard line breaks. Block syntax stays literal text.
+ * italic, strikethrough, inline code, line breaks and links to http(s) URLs. Block syntax stays
+ * literal text.
  *
  * The whole input is escaped before the first tag is generated, so raw HTML always stays
  * visible text and the output only contains tags generated here.
@@ -81,7 +118,7 @@ export const md = (str: string): string => {
 				return `<${escapedMarkers.length - 1}>`;
 			})
 			.split(/(`[^`]+`)/)
-			.map((segment: string, index: number) => (index % 2 === 0 ? formatInline(segment) : `<code>${segment.slice(1, -1)}</code>`))
+			.map((segment: string, index: number) => (index % 2 === 0 ? renderLinks(formatInline(segment)) : `<code>${segment.slice(1, -1)}</code>`))
 			.join('')
 			.replace(/<(\d+)>/g, (_match: string, index: string) => escapedMarkers[Number.parseInt(index, 10)] ?? '')
 	);

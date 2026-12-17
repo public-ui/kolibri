@@ -442,7 +442,7 @@
 | @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
 | @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
 | knip                             | ISC        | 6.42.1       | Lars Kappert lars@webpro.nl                                    |
-| semver                           | ISC        | 7.8.5        | GitHub Inc.                                                    |
+| semver                           | ISC        | 7.8.6        | GitHub Inc.                                                    |
 | @types/node                      | MIT        | 26.4.0       | n/a                                                            |
 | @types/semver                    | MIT        | 7.8.0        | n/a                                                            |
 | chalk                            | MIT        | 6.0.1        | n/a                                                            |
@@ -526,5 +526,5 @@
 | react                            | MIT        | 19.2.8       | n/a                                                            |
 | react-dom                        | MIT        | 19.2.8       | n/a                                                            |
 | react-router                     | MIT        | 8.5.3        | Remix Software                                                 |
-| vite                             | MIT        | 8.3.4        | Evan You                                                       |
+| vite                             | MIT        | 8.3.7        | Evan You                                                       |
 | @axe-core/playwright             | MPL-2.0    | 4.14.0       | n/a                                                            |
