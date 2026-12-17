@@ -47,6 +47,7 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 						_icons: 'kolicon-alert-info',
 						_allowMarkdown: true,
 					}}
+					_on={handleOn}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>
