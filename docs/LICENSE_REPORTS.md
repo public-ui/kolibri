@@ -34,6 +34,22 @@
 | @angular/core         | MIT           | 21.2.25    | angular                                            |
 | zone.js               | MIT           | 0.16.3     | Brian Ford                                         |
 
+## adapter-angular-v22
+
+| Package               | License       | Version | Author                                             |
+| --------------------- | ------------- | ------- | -------------------------------------------------- |
+| rxjs                  | Apache-2.0    | 7.8.2   | Ben Lesh                                           |
+| typescript            | Apache-2.0    | 6.0.3   | Microsoft Corp.                                    |
+| minimatch             | BlueOak-1.0.0 | 11.0.10 | Isaac Z. Schlueter                                 |
+| rimraf                | BlueOak-1.0.0 | 6.1.3   | Isaac Z. Schlueter                                 |
+| @public-ui/components | EUPL-1.2      | 4.7.0   | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @angular/common       | MIT           | 22.3.3  | angular                                            |
+| @angular/compiler     | MIT           | 22.3.3  | angular                                            |
+| @angular/compiler-cli | MIT           | 22.3.3  | n/a                                                |
+| @angular/core         | MIT           | 22.3.3  | angular                                            |
+| @angular/core         | MIT           | 22.3.3  | angular                                            |
+| zone.js               | MIT           | 0.16.3  | Brian Ford                                         |
+
 ## adapter-hydrate
 
 | Package                          | License       | Version    | Author                                             |
