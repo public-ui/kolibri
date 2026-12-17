@@ -34,11 +34,11 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
+      # Persisted app credentials: git-auto-commit relies on them to push.
       - uses: actions/checkout@v7
         with:
           ref: ${{ matrix.branch }}
           token: ${{ steps.app-token.outputs.token }}
-          persist-credentials: false
 
       # The report script is maintained once on the default branch and self-adapts to each
       # branch's package layout.
@@ -61,8 +61,10 @@ jobs:
         with:
           node-version: 24
           cache: 'pnpm'
+      # Lifecycle scripts (e.g. Playwright browsers in the prepare hook of older branches) are
+      # not needed for the reports and fail on runner images the pinned versions do not support.
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Generate license report
         run: node workflow-src/scripts/license-reports.mjs --output docs/LICENSE_REPORTS.md
