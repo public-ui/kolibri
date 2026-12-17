@@ -1,16 +1,16 @@
 {
 	"schema": 1,
-	"state": "failure",
-	"description": "6 of 17 visual changes rejected",
-	"computedAt": "2026-12-17T09:16:00.577Z",
+	"state": "pending",
+	"description": "1 changed – 0 of 1 approved, review pending",
+	"computedAt": "2026-12-17T14:55:17.446Z",
 	"pr": 11858,
-	"head": "70c0d9bfcbd1f85489189e1de1992c0735536310",
-	"digest": "sha256:f0d0177fb553fc146e06f191c32147bcdbdbc7778b4a6452db9e1761cdd8993a",
+	"head": "8a2b867e9576edfe9e7011021aa5d272b23257b1",
+	"digest": "sha256:5291cdd1dd73dd1604136eb4d41961bcfbe9db75a956b453dcfb830fe6b83adb",
 	"counts": {
-		"changes": 17,
-		"open": 8,
-		"approved": 3,
-		"rejected": 6,
+		"changes": 1,
+		"open": 1,
+		"approved": 0,
+		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
@@ -18,80 +18,7 @@
 		"laske185"
 	],
 	"items": {
-		"unstyled/scenarios-accordion-components": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/scenarios-label-lang--label-lang-table": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-action-columns--action-columns": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-column-alignment--column-alignment": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-complex-headers--complex-headers": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-empty": {
-			"state": "rejected",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-horizontal-scrollbar--scrollbar-horizontal": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-horizontal-scrollbar--scrollbar-horizontal-empty": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-non-hidable-columns--non-hidable": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
-		},
-		"unstyled/table-state-columns--action-columns": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-stateful-with-selection--selection": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-stateful-with-single-selection--single-selection": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-stateless-with-selection--selection": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-stateless-with-single-selection--single-selection": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-sticky-cols--sticky-cols": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-with-footer--with-footer": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/table-with-pagination--with-pagination": {
+		"theme-kern/single-select-open-listbox-open-listbox-true": {
 			"state": "open",
 			"notes": []
 		}
