@@ -1,15 +1,15 @@
 {
 	"schema": 1,
-	"state": "success",
-	"description": "6 visual changes approved by laske185",
-	"computedAt": "2026-12-17T09:23:25.751Z",
+	"state": "pending",
+	"description": "6 changed, 6 added – 0 of 12 approved, review pending",
+	"computedAt": "2026-12-17T09:32:26.223Z",
 	"pr": 11872,
-	"head": "17a184cdc81468f0a92a5f79948458ef9cd14d4a",
-	"digest": "sha256:eb4f3e2203d96a6c373a8b3b101125c3869ba3f1429c9470c0f9a4a781d0bf5b",
+	"head": "0409f5a7bf24f7875396f9f413762f5b0c7330a1",
+	"digest": "sha256:ee84826b3afc6850513eaa7037f6baaa57748cd7898323c02cd0c27bdbc87f03",
 	"counts": {
-		"changes": 6,
-		"open": 0,
-		"approved": 6,
+		"changes": 12,
+		"open": 12,
+		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
@@ -18,35 +18,53 @@
 		"laske185"
 	],
 	"items": {
+		"theme-bwst/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
+		},
 		"theme-bwst/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-default/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-desy/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-ecl/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
 		},
 		"theme-kern/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/tabs-create-button--create-button": {
+			"state": "open",
+			"notes": []
 		},
 		"unstyled/tabs-create-button--create-button-with-select": {
-			"state": "approved",
-			"notes": [],
-			"by": "laske185"
+			"state": "open",
+			"notes": []
 		}
 	}
 }

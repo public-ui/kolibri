@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11872,
-	"head": "17a184cdc81468f0a92a5f79948458ef9cd14d4a",
+	"head": "0409f5a7bf24f7875396f9f413762f5b0c7330a1",
 	"repository": "public-ui/kolibri",
-	"runId": 49773945331,
-	"generatedAt": "2026-12-16T10:38:02.180Z",
-	"digest": "sha256:eb4f3e2203d96a6c373a8b3b101125c3869ba3f1429c9470c0f9a4a781d0bf5b",
+	"runId": 50018508162,
+	"generatedAt": "2026-12-17T09:32:24.942Z",
+	"digest": "sha256:ee84826b3afc6850513eaa7037f6baaa57748cd7898323c02cd0c27bdbc87f03",
 	"baseline": {
-		"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+		"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2685,
-		"changed": 0,
+		"unchanged": 2679,
+		"changed": 6,
 		"added": 6,
 		"removed": 0,
 		"error": 0
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:30:07.418Z",
+					"createdAt": "2026-12-17T04:47:23.304Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:29:34.211Z",
+					"createdAt": "2026-12-17T04:42:51.959Z",
 					"digest": "sha256:b8a88fe400012ee84c04308f6f038d47bb1deb0429af2b6faea6857748ab6ef6",
 					"fallback": null,
 					"distance": 0,
@@ -80,13 +80,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 0,
+				"unchanged": 446,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:5d831ee2343cb2d5122f0b1650cef4e03d9514fb577826db2b2cf1cab1f2d6b1",
+			"digest": "sha256:d2a441d7c5fed7f95623d00f15074a0a5bfce68d00045ae2a2a2825c69824669",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2604,15 +2604,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:c176d21a84cdc62a8839402ba21d7026082dd7be6b81eb40aa4152eac058bcce"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:af62c0b688ccc576efca26d633412c1f8ee634b03feafcd3f295370688929d70",
+					"diffPixels": 3,
+					"diffRatio": 0.000032,
+					"expected": "theme-bwst/tabs-create-button--create-button.expected.png",
+					"actual": "theme-bwst/tabs-create-button--create-button.actual.png",
+					"diff": "theme-bwst/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:c176d21a84cdc62a8839402ba21d7026082dd7be6b81eb40aa4152eac058bcce",
+					"hash": "sha256:af62c0b688ccc576efca26d633412c1f8ee634b03feafcd3f295370688929d70",
 					"actual": "theme-bwst/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
@@ -2787,12 +2792,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:30:07.418Z",
+					"createdAt": "2026-12-17T04:47:23.304Z",
 					"digest": "sha256:ec43a57db22042a8fe619654cbafa5cdf05ef414b0213f5237b2b25558b90531",
 					"fallback": null,
 					"distance": 0,
@@ -2800,13 +2805,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 448,
-				"changed": 0,
+				"unchanged": 447,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:ac9895a12345a841d4c835821fc5822d3f4bea14145f0630e8263b5d77b3a8c0",
+			"digest": "sha256:395f5b1b74ffc10cdd82d17bbb691f1de1a6ba585b299344dfdf660ee7ff1c5e",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5330,15 +5335,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:4d708cca660fd4bbbce9b1233c5115ec5e5aef8f36652c0bb85237c7d8dabe66"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:e0811c5c655a969d3417ed7d7c29198fcbcde266adbc7c53182f88aca0ade331",
+					"diffPixels": 10,
+					"diffRatio": 0.000109,
+					"expected": "theme-default/tabs-create-button--create-button.expected.png",
+					"actual": "theme-default/tabs-create-button--create-button.actual.png",
+					"diff": "theme-default/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:4d708cca660fd4bbbce9b1233c5115ec5e5aef8f36652c0bb85237c7d8dabe66",
+					"hash": "sha256:e0811c5c655a969d3417ed7d7c29198fcbcde266adbc7c53182f88aca0ade331",
 					"actual": "theme-default/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
@@ -5513,12 +5523,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:29:41.018Z",
+					"createdAt": "2026-12-17T04:40:31.201Z",
 					"digest": "sha256:707d34223d91ffc7b284c18390fb58134e31b8cd801098a0abe4c4e119b803c3",
 					"fallback": null,
 					"distance": 0,
@@ -5526,13 +5536,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 0,
+				"unchanged": 446,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:b2f0da991f8d586a5d8ea52dae46ff5334934e1d0793cf898ba5b4c6a69f7a85",
+			"digest": "sha256:48cffebf6d31b53150be634ab9ac88d23c10961cb594ba8f3b09aeb654d131ee",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8050,15 +8060,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:aaff789c03bad06bfdee8be5339ea308f76cd6b8c6ffc06a11d39d9c160153ca"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:874948a6071b3fb7c9bbbcc327c12ac4620abdd8f57b2afe59dc1be3fc65c911",
+					"diffPixels": 5,
+					"diffRatio": 0.000044,
+					"expected": "theme-desy/tabs-create-button--create-button.expected.png",
+					"actual": "theme-desy/tabs-create-button--create-button.actual.png",
+					"diff": "theme-desy/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:aaff789c03bad06bfdee8be5339ea308f76cd6b8c6ffc06a11d39d9c160153ca",
+					"hash": "sha256:874948a6071b3fb7c9bbbcc327c12ac4620abdd8f57b2afe59dc1be3fc65c911",
 					"actual": "theme-desy/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
@@ -8233,12 +8248,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:29:04.907Z",
+					"createdAt": "2026-12-17T04:45:07.761Z",
 					"digest": "sha256:c364a26382a88b51d6b6c4a72a5f00156894083f4f2864da21cbb6920ad83127",
 					"fallback": null,
 					"distance": 0,
@@ -8246,13 +8261,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 0,
+				"unchanged": 446,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:82c091b4fe9fa52ffd5bf4d807374fc51b2e702f2822ab3017413b4459ca89f6",
+			"digest": "sha256:979e7948adfe0f6165d5e1710a799bd732a04d607e3c29798640f79d91edb98e",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10770,15 +10785,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:d862d2fc19d93a98674a3bac269129af6c9075b2431d51f112e018e7d905861e"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:7cf2b425f650f18fa5705dfc626ba5d02ef3306b62c4129c4bc7518bae21e4e6",
+					"diffPixels": 3,
+					"diffRatio": 0.000034,
+					"expected": "theme-ecl/tabs-create-button--create-button.expected.png",
+					"actual": "theme-ecl/tabs-create-button--create-button.actual.png",
+					"diff": "theme-ecl/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:d862d2fc19d93a98674a3bac269129af6c9075b2431d51f112e018e7d905861e",
+					"hash": "sha256:7cf2b425f650f18fa5705dfc626ba5d02ef3306b62c4129c4bc7518bae21e4e6",
 					"actual": "theme-ecl/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
@@ -10953,12 +10973,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:29:23.946Z",
+					"createdAt": "2026-12-17T04:43:59.524Z",
 					"digest": "sha256:4bebe43ffc39a349e44f1abc3c6ea8c577388ffb52331ac81b4893a3824d7f56",
 					"fallback": null,
 					"distance": 0,
@@ -10966,13 +10986,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 448,
-				"changed": 0,
+				"unchanged": 447,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:29d263782f0fd453c271bb8c57333056940a7e6e2937746398db88fd2186ceb0",
+			"digest": "sha256:6a026645eab5770930345e4c31c027ab9edad1211826a6e67db52b8dee804e46",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13496,15 +13516,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:c6b2a20f02c118ae0aa961bd43e062262409feaae12647119883a1f694b6e47c"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:02ccc4c33071c527b0fcf5dbce72756e2eb4337c2eded35df03b2e94a083d901",
+					"diffPixels": 6,
+					"diffRatio": 0.000055,
+					"expected": "theme-kern/tabs-create-button--create-button.expected.png",
+					"actual": "theme-kern/tabs-create-button--create-button.actual.png",
+					"diff": "theme-kern/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:c6b2a20f02c118ae0aa961bd43e062262409feaae12647119883a1f694b6e47c",
+					"hash": "sha256:02ccc4c33071c527b0fcf5dbce72756e2eb4337c2eded35df03b2e94a083d901",
 					"actual": "theme-kern/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
@@ -13679,12 +13704,12 @@
 			"baseline": {
 				"files": 447,
 				"meta": {
-					"sha": "1fe51596c69c9881880060b14513d0ad433ef6c8",
+					"sha": "a5f87e23711319469ac8b922ba8ef695f6b3b6b3",
 					"ref": "release/4",
-					"runId": 49575168427,
+					"runId": 49976599595,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-15T15:29:51.119Z",
+					"createdAt": "2026-12-17T04:45:23.895Z",
 					"digest": "sha256:5e8becccb7c4ede4802fb04986cf3cf00d668c5b273b88864592db4af5574dff",
 					"fallback": null,
 					"distance": 0,
@@ -13692,13 +13717,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 0,
+				"unchanged": 446,
+				"changed": 1,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:fbbef15e2ef18eea7df0cc6d712415602f0178552cfd3525f8e1c92f5c523c78",
+			"digest": "sha256:36debaefcc2c00d568cb0348aeb6e2615c6e473e5bdbbd733d8d20b0d43d06c9",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -16216,15 +16241,20 @@
 				},
 				{
 					"name": "tabs-create-button--create-button",
-					"route": "tabs-create-button",
-					"status": "unchanged",
-					"hash": "sha256:2099d2b6a7325823a75c10d2368a9a2955bb5cb9bdbe445079f9f2ae606995e9"
+					"route": "tabs/create-button",
+					"status": "changed",
+					"hash": "sha256:9ff013da8d0eb4bfe21bd16ad012299046d592964ef2c806f558b0013df36af2",
+					"diffPixels": 3,
+					"diffRatio": 0.000035,
+					"expected": "unstyled/tabs-create-button--create-button.expected.png",
+					"actual": "unstyled/tabs-create-button--create-button.actual.png",
+					"diff": "unstyled/tabs-create-button--create-button.diff.png"
 				},
 				{
 					"name": "tabs-create-button--create-button-with-select",
 					"route": "tabs/create-button",
 					"status": "added",
-					"hash": "sha256:2099d2b6a7325823a75c10d2368a9a2955bb5cb9bdbe445079f9f2ae606995e9",
+					"hash": "sha256:9ff013da8d0eb4bfe21bd16ad012299046d592964ef2c806f558b0013df36af2",
 					"actual": "unstyled/tabs-create-button--create-button-with-select.actual.png"
 				},
 				{
