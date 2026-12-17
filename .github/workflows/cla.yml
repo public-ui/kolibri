@@ -20,7 +20,7 @@ jobs:
           repositories: 'kolibri,.github-private'
 
       - name: 'CLA Assistant'
-        if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA') || github.event_name == 'pull_request_target'
+        if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document v1.1 and I hereby sign the CLA') || github.event_name == 'pull_request_target'
         # Beta Release
         uses: contributor-assistant/github-action@v2.6.1
         env:
@@ -33,16 +33,17 @@ jobs:
           remote-repository-name: '.github-private'
           # branch should not be protected
           branch: 'main'
-          allowlist: actions-user,bot*,Copilot,claude,codex,copilot-swe-agent[bot],mistral-vibe
+          allowlist: actions-user,*[bot],Copilot,claude,codex,copilot-swe-agent[bot],mistral-vibe
           custom-notsigned-prcomment: |
             **CLA Assistant Lite bot** has not detected a CLA signature yet.
 
             Please read the [Collaboration Agreement](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md). The [German version](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md#kollaborationsvereinbarung-cla-v11) is authoritative.
 
             Then comment this sentence on this pull request:
-            `I have read the CLA Document and I hereby sign the CLA`
+            `I have read the CLA Document v1.1 and I hereby sign the CLA`
 
             If your contribution was created in whole or in part with AI tools, the [AI chapter](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md#ai-generated-content) applies to you. Please disclose the AI share per commit (`Assisted-by: <tool>:<model>` trailer) or in the pull request description.
+          custom-pr-sign-comment: 'I have read the CLA Document v1.1 and I hereby sign the CLA'
           custom-allsigned-prcomment: 'All contributors have signed the CLA. Thank you!'
 
           #below are the optional inputs - If the optional inputs are not given, then default values will be taken

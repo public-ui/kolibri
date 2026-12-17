@@ -32,6 +32,10 @@ You represent that, except for the Third-Party Content and Third-Party Rights yo
 
 "AI-Generated Content" within the meaning of this Agreement is any contribution or part of a contribution created in whole or in substantial parts (source code, logic, or documentation) using AI tools. Trivial assistance such as autocomplete, formatting, or spell-checking does not count. In case of doubt, a share is considered AI-generated.
 
+This section applies only to contributions submitted after version 1.1 takes effect; it does not apply to contributions submitted earlier.
+
+The representation of sole authorship in the section "Representations" does not extend to AI-Generated Content. AI-Generated Content disclosed in accordance with item 5 is not Third-Party Content within the meaning of this Agreement, unless it reproduces third-party material. For AI-Generated Content, you grant the licenses above to the extent that you hold rights in it.
+
 1. You represent that you are entitled to submit the AI-Generated Content and that the terms of service of the AI tools used permit this submission and the license grants above.
 2. You bear the same responsibility for the AI-Generated Content as for your other contributions: correctness, security, licensing compliance, and test coverage.
 3. You have read, understood, and tested the content in full before submitting it.
@@ -85,6 +89,10 @@ Sie versichern, dass Sie, abgesehen von den Inhalten Dritter und den Rechten Dri
 ## KI-generierte Inhalte
 
 Ein "KI-generierter Inhalt" im Sinne dieser Vereinbarung ist jeder Beitrag oder Beitragsteil, der ganz oder in wesentlichen Teilen (Quellcode, Logik oder Dokumentation) unter Verwendung von KI-Werkzeugen entstanden ist. Triviale Unterstützung wie Autovervollständigung, Formatierung oder Rechtschreibkorrektur zählt nicht dazu. Im Zweifel gilt ein Anteil als KI-generiert.
+
+Dieser Abschnitt gilt nur für Beiträge, die nach dem Inkrafttreten der Fassung v1.1 eingereicht werden; für früher eingereichte Beiträge gilt er nicht.
+
+Die Zusicherung der alleinigen Urheberschaft im Abschnitt "Zusicherungen" erstreckt sich nicht auf KI-generierte Inhalte. KI-generierte Inhalte, die gemäß Nummer 5 offengelegt sind, sind keine Inhalte Dritter im Sinne dieser Vereinbarung, es sei denn, sie reproduzieren Material Dritter. Für KI-generierte Inhalte gewähren Sie die vorstehenden Lizenzen, soweit Ihnen Rechte daran zustehen.
 
 1. Sie sichern zu, dass Sie zur Einreichung des KI-generierten Inhalts berechtigt sind und dass die Nutzungsbedingungen der eingesetzten KI-Werkzeuge dies und die vorstehenden Lizenzgewährungen zulassen.
 2. Sie tragen für den KI-generierten Inhalt dieselbe Verantwortung wie für Ihre übrigen Beiträge: für Korrektheit, Sicherheit, Lizenzfähigkeit und Testabdeckung.
