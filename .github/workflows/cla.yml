@@ -33,7 +33,7 @@ jobs:
           remote-repository-name: '.github-private'
           # branch should not be protected
           branch: 'main'
-          allowlist: actions-user,*[bot],Copilot,claude,codex,copilot-swe-agent[bot],mistral-vibe
+          allowlist: actions-user,*[bot]
           custom-notsigned-prcomment: |
             **CLA Assistant Lite bot** has not detected a CLA signature yet.
 
