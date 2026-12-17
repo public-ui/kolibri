@@ -51,7 +51,7 @@
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
 		"react-router": "8.5.3",
-		"vite": "8.3.4"
+		"vite": "8.3.7"
 	},
 	"devDependencies": {
 		"@public-ui/eslint-config": "workspace:*",

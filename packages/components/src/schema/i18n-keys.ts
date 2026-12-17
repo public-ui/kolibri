@@ -21,6 +21,7 @@ export enum KeyEnum {
 	filter,
 	'filename-text',
 	'form-description',
+	'form-field-error-addon',
 	'hide-password',
 	info,
 	'kolibri-logo',
