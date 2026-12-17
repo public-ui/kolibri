@@ -101,6 +101,16 @@ $field-inset-start: calc(#{to-rem(7)} + #{$field-border});
 			color: rgb(134, 145, 155);
 		}
 
+		// The trigger is a div, which `.kol-input:disabled` does not match; it shows the disabled state
+		// through `aria-disabled` and takes the text color of a disabled desy input from there.
+		&__input[aria-disabled='true'] {
+			color: var(--color-black-60);
+
+			.kol-single-select__placeholder {
+				color: var(--color-black-60);
+			}
+		}
+
 		&__search-clear {
 			margin-top: -2px;
 			margin-bottom: -2px;
