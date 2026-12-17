@@ -8,15 +8,15 @@
 | --------------------- | ------------- | ------------ | -------------------------------------------------- |
 | rxjs                  | Apache-2.0    | 7.8.2        | Ben Lesh                                           |
 | typescript            | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
-| minimatch             | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                 |
+| minimatch             | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
 | rimraf                | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                 |
-| @public-ui/components | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @angular/common       | MIT           | 20.3.34      | angular                                            |
-| @angular/compiler     | MIT           | 20.3.34      | angular                                            |
-| @angular/compiler-cli | MIT           | 20.3.34      | n/a                                                |
-| @angular/core         | MIT           | 20.3.34      | angular                                            |
-| @angular/core         | MIT           | 20.3.34      | angular                                            |
-| zone.js               | MIT           | 0.16.3       | Brian Ford                                         |
+| @public-ui/components | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @angular/common       | MIT           | 20.3.36      | angular                                            |
+| @angular/compiler     | MIT           | 20.3.36      | angular                                            |
+| @angular/compiler-cli | MIT           | 20.3.36      | n/a                                                |
+| @angular/core         | MIT           | 20.3.36      | angular                                            |
+| @angular/core         | MIT           | 20.3.36      | angular                                            |
+| zone.js               | MIT           | 0.16.4       | Brian Ford                                         |
 
 ## adapter-angular-v21
 
@@ -26,27 +26,27 @@
 | reflect-metadata                  | Apache-2.0    | 0.2.2        | Ron Buckton ron.buckton@microsoft.com http://github.com/rbuckton |
 | rxjs                              | Apache-2.0    | 7.8.2        | Ben Lesh                                                         |
 | typescript                        | Apache-2.0    | 5.9.3        | Microsoft Corp.                                                  |
-| minimatch                         | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                               |
+| minimatch                         | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                               |
 | rimraf                            | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                               |
-| @public-ui/components             | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de               |
-| @angular/common                   | MIT           | 21.2.25      | angular                                                          |
-| @angular/compiler                 | MIT           | 21.2.25      | angular                                                          |
-| @angular/compiler-cli             | MIT           | 21.2.25      | n/a                                                              |
-| @angular/core                     | MIT           | 21.2.25      | angular                                                          |
-| @angular/core                     | MIT           | 21.2.25      | angular                                                          |
-| @angular/platform-browser         | MIT           | 21.2.25      | angular                                                          |
-| @angular/platform-browser-dynamic | MIT           | 21.2.25      | angular                                                          |
+| @public-ui/components             | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de               |
+| @angular/common                   | MIT           | 21.2.27      | angular                                                          |
+| @angular/compiler                 | MIT           | 21.2.27      | angular                                                          |
+| @angular/compiler-cli             | MIT           | 21.2.27      | n/a                                                              |
+| @angular/core                     | MIT           | 21.2.27      | angular                                                          |
+| @angular/core                     | MIT           | 21.2.27      | angular                                                          |
+| @angular/platform-browser         | MIT           | 21.2.27      | angular                                                          |
+| @angular/platform-browser-dynamic | MIT           | 21.2.27      | angular                                                          |
 | happy-dom                         | MIT           | 21.0.4       | David Ortner                                                     |
 | unplugin-swc                      | MIT           | 2.0.0        | EGOIST                                                           |
 | vitest                            | MIT           | 4.1.12       | Anthony Fu                                                       |
-| zone.js                           | MIT           | 0.16.3       | Brian Ford                                                       |
+| zone.js                           | MIT           | 0.16.4       | Brian Ford                                                       |
 
 ## adapter-hydrate
 
 | Package                          | License       | Version      | Author                                             |
 | -------------------------------- | ------------- | ------------ | -------------------------------------------------- |
 | rimraf                           | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                 |
-| @public-ui/components            | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components            | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | chai                             | MIT           | 6.3.0        | Jake Luer                                          |
 | cross-env                        | MIT           | 10.1.0       | Kent C. Dodds                                      |
 | mocha                            | MIT           | 11.8.0       | TJ Holowaychuk                                     |
@@ -56,24 +56,41 @@
 
 ## adapter-preact
 
-| Package               | License    | Version      | Author                                             |
-| --------------------- | ---------- | ------------ | -------------------------------------------------- |
-| typescript            | Apache-2.0 | 5.9.3        | Microsoft Corp.                                    |
-| @public-ui/components | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/react      | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| preact                | MIT        | 10.29.8      | n/a                                                |
-| react                 | MIT        | 18.3.1       | n/a                                                |
-| react-dom             | MIT        | 18.3.1       | n/a                                                |
-| unbuild               | MIT        | 3.6.1        | n/a                                                |
+| Package                 | License    | Version      | Author                                             |
+| ----------------------- | ---------- | ------------ | -------------------------------------------------- |
+| typescript              | Apache-2.0 | 5.9.3        | Microsoft Corp.                                    |
+| @public-ui/components   | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/react-legacy | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| preact                  | MIT        | 10.29.8      | n/a                                                |
+| react                   | MIT        | 18.3.1       | n/a                                                |
+| react-dom               | MIT        | 18.3.1       | n/a                                                |
+| unbuild                 | MIT        | 3.6.1        | n/a                                                |
 
 ## adapter-react
 
 | Package                      | License       | Version      | Author                                             |
 | ---------------------------- | ------------- | ------------ | -------------------------------------------------- |
 | typescript                   | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
-| minimatch                    | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                 |
+| minimatch                    | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
 | @lit/react                   | BSD-3-Clause  | 1.0.8        | Google LLC                                         |
-| @public-ui/components        | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components        | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @stencil/react-output-target | MIT           | 1.8.1        | Ionic Team                                         |
+| @types/react                 | MIT           | 19.3.0       | n/a                                                |
+| @types/react-dom             | MIT           | 19.3.0       | n/a                                                |
+| react                        | MIT           | 19.2.8       | n/a                                                |
+| react                        | MIT           | 19.2.8       | n/a                                                |
+| react-dom                    | MIT           | 19.2.8       | n/a                                                |
+| react-dom                    | MIT           | 19.2.8       | n/a                                                |
+| unbuild                      | MIT           | 3.6.1        | n/a                                                |
+
+## adapter-react-legacy
+
+| Package                      | License       | Version      | Author                                             |
+| ---------------------------- | ------------- | ------------ | -------------------------------------------------- |
+| typescript                   | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
+| minimatch                    | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
+| @lit/react                   | BSD-3-Clause  | 1.0.8        | Google LLC                                         |
+| @public-ui/components        | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @stencil/react-output-target | MIT           | 1.8.1        | Ionic Team                                         |
 | @types/react                 | MIT           | 18.3.31      | n/a                                                |
 | @types/react-dom             | MIT           | 18.3.7       | n/a                                                |
@@ -85,24 +102,24 @@
 
 ## adapter-react-standalone
 
-| Package               | License       | Version      | Author                                                        |
-| --------------------- | ------------- | ------------ | ------------------------------------------------------------- |
-| rimraf                | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                            |
-| @public-ui/components | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
-| @public-ui/react      | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
-| cpy-cli               | MIT           | 7.0.0        | Sindre Sorhus sindresorhus@gmail.com https://sindresorhus.com |
-| react                 | MIT           | 18.3.1       | n/a                                                           |
-| react-dom             | MIT           | 18.3.1       | n/a                                                           |
-| webpack               | MIT           | 5.112.0      | Tobias Koppers @sokra                                         |
-| webpack-cli           | MIT           | 7.2.3        | n/a                                                           |
+| Package                 | License       | Version      | Author                                                        |
+| ----------------------- | ------------- | ------------ | ------------------------------------------------------------- |
+| rimraf                  | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                            |
+| @public-ui/components   | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
+| @public-ui/react-legacy | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
+| cpy-cli                 | MIT           | 7.0.0        | Sindre Sorhus sindresorhus@gmail.com https://sindresorhus.com |
+| react                   | MIT           | 18.3.1       | n/a                                                           |
+| react-dom               | MIT           | 18.3.1       | n/a                                                           |
+| webpack                 | MIT           | 5.112.0      | Tobias Koppers @sokra                                         |
+| webpack-cli             | MIT           | 7.2.3        | n/a                                                           |
 
 ## adapter-solid
 
 | Package               | License       | Version      | Author                                             |
 | --------------------- | ------------- | ------------ | -------------------------------------------------- |
 | typescript            | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
-| minimatch             | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                 |
-| @public-ui/components | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| minimatch             | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
+| @public-ui/components | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | solid-js              | MIT           | 1.9.17       | Ryan Carniato                                      |
 | solid-js              | MIT           | 1.9.17       | Ryan Carniato                                      |
 | unbuild               | MIT           | 3.6.1        | n/a                                                |
@@ -112,8 +129,8 @@
 | Package               | License       | Version      | Author                                             |
 | --------------------- | ------------- | ------------ | -------------------------------------------------- |
 | typescript            | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
-| minimatch             | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                 |
-| @public-ui/components | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| minimatch             | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
+| @public-ui/components | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @babel/types          | MIT           | 8.0.6        | The Babel Team (https://babel.dev/team)            |
 | svelte                | MIT           | 5.57.2       | n/a                                                |
 | svelte                | MIT           | 5.57.2       | n/a                                                |
@@ -124,8 +141,8 @@
 | Package                    | License       | Version      | Author                                             |
 | -------------------------- | ------------- | ------------ | -------------------------------------------------- |
 | typescript                 | Apache-2.0    | 5.9.3        | Microsoft Corp.                                    |
-| minimatch                  | BlueOak-1.0.0 | 10.2.6       | Isaac Z. Schlueter                                 |
-| @public-ui/components      | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| minimatch                  | BlueOak-1.0.0 | 11.0.10      | Isaac Z. Schlueter                                 |
+| @public-ui/components      | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @babel/types               | MIT           | 8.0.6        | The Babel Team (https://babel.dev/team)            |
 | @stencil/vue-output-target | MIT           | 0.15.0       | Ionic Team                                         |
 | @vue/test-utils            | MIT           | 2.6.0        | Lachlan Miller lachlan.miller.1990@outlook.com     |
@@ -144,10 +161,10 @@
 | typescript                             | Apache-2.0    | 5.9.3        | Microsoft Corp.                                                |
 | rimraf                                 | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                             |
 | wcag-contrast                          | BSD-2-Clause  | 3.0.0        | Tom MacWright                                                  |
-| @public-ui/eslint-config               | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/eslint-config               | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
 | @public-ui/size-gate                   | EUPL-1.2      | 4.6.0-rc.3   | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/stylelint-rules             | EUPL-1.2      | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| adopted-style-sheets                   | EUPL-1.2      | 1.2.0-rc.3   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
+| @public-ui/stylelint-rules             | EUPL-1.2      | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| adopted-style-sheets                   | EUPL-1.2      | 1.2.0-rc.9   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
 | knip                                   | ISC           | 6.42.1       | Lars Kappert lars@webpro.nl                                    |
 | @floating-ui/dom                       | MIT           | 1.8.0        | atomiks                                                        |
 | @jest/globals                          | MIT           | 29.7.0       | n/a                                                            |
@@ -169,7 +186,7 @@
 | cross-env                              | MIT           | 10.1.0       | Kent C. Dodds                                                  |
 | cssnano                                | MIT           | 8.0.10       | Ben Briggs beneb.info@gmail.com https://beneb.info             |
 | eslint                                 | MIT           | 9.39.5       | Nicholas C. Zakas                                              |
-| eslint-plugin-perfectionist            | MIT           | 5.12.1       | Azat S.                                                        |
+| eslint-plugin-perfectionist            | MIT           | 5.14.0       | Azat S.                                                        |
 | jest                                   | MIT           | 29.7.0       | n/a                                                            |
 | jest-cli                               | MIT           | 29.7.0       | n/a                                                            |
 | lodash-es                              | MIT           | 4.18.1       | John-David Dalton                                              |
@@ -214,10 +231,10 @@
 | ---------------------------------- | ----------------- | ------------ | -------------------------------------------------------------- |
 | tslib                              | 0BSD              | 2.8.1        | Microsoft Corp.                                                |
 | typescript                         | Apache-2.0        | 5.9.3        | Microsoft Corp.                                                |
-| @public-ui/components              | EUPL-1.2          | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/react-hook-form-adapter | EUPL-1.2          | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/react-v19               | EUPL-1.2          | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| adopted-style-sheets               | EUPL-1.2          | 1.2.0-rc.3   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
+| @public-ui/components              | EUPL-1.2          | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/react                   | EUPL-1.2          | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/react-hook-form-adapter | EUPL-1.2          | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| adopted-style-sheets               | EUPL-1.2          | 1.2.0-rc.9   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
 | knip                               | ISC               | 6.42.1       | Lars Kappert lars@webpro.nl                                    |
 | world_countries_lists              | LGPL-3.0-or-later | 3.3.0        | Stefan Gabos                                                   |
 | @hookform/resolvers                | MIT               | 5.9.2        | bluebill1049                                                   |
@@ -244,10 +261,10 @@
 | -------------------------------- | ------------------------------- | ------------ | ------------------------------------------------------------------ |
 | @fortawesome/fontawesome-free    | (CC-BY-4.0 AND OFL-1.1 AND MIT) | 6.7.2        | The Font Awesome Team (https://github.com/orgs/FortAwesome/people) |
 | typescript                       | Apache-2.0                      | 5.9.3        | Microsoft Corp.                                                    |
-| @public-ui/components            | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/eslint-config         | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/stylelint-rules       | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/visual-tests          | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/components            | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/eslint-config         | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/stylelint-rules       | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/visual-tests          | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
 | @rollup/plugin-commonjs          | MIT                             | 29.0.3       | Rich Harris                                                        |
 | @rollup/plugin-node-resolve      | MIT                             | 16.0.3       | Rich Harris                                                        |
 | @rollup/plugin-typescript        | MIT                             | 12.3.0       | Oskar Segersvärd                                                   |
@@ -273,11 +290,11 @@
 | @fortawesome/fontawesome-free    | (CC-BY-4.0 AND OFL-1.1 AND MIT) | 6.7.2        | The Font Awesome Team (https://github.com/orgs/FortAwesome/people) |
 | typescript                       | Apache-2.0                      | 5.9.3        | Microsoft Corp.                                                    |
 | @vscode/codicons                 | CC-BY-4.0                       | 0.0.46-24    | Microsoft Corporation                                              |
-| @public-ui/components            | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/eslint-config         | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/components            | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/eslint-config         | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
 | @public-ui/size-gate             | EUPL-1.2                        | 4.6.0-rc.3   | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/stylelint-rules       | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
-| @public-ui/visual-tests          | EUPL-1.2                        | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/stylelint-rules       | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
+| @public-ui/visual-tests          | EUPL-1.2                        | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de                 |
 | @rollup/plugin-commonjs          | MIT                             | 29.0.3       | Rich Harris                                                        |
 | @rollup/plugin-node-resolve      | MIT                             | 16.0.3       | Rich Harris                                                        |
 | @rollup/plugin-typescript        | MIT                             | 12.3.0       | Oskar Segersvärd                                                   |
@@ -301,10 +318,10 @@
 | -------------------------------- | ---------- | ------------ | -------------------------------------------------- |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                    |
 | @vscode/codicons                 | CC-BY-4.0  | 0.0.46-24    | Microsoft Corporation                              |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @rollup/plugin-commonjs          | MIT        | 29.0.3       | Rich Harris                                        |
 | @rollup/plugin-node-resolve      | MIT        | 16.0.3       | Rich Harris                                        |
 | @rollup/plugin-typescript        | MIT        | 12.3.0       | Oskar Segersvärd                                   |
@@ -327,10 +344,10 @@
 | Package                          | License    | Version      | Author                                             |
 | -------------------------------- | ---------- | ------------ | -------------------------------------------------- |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                    |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @rollup/plugin-commonjs          | MIT        | 29.0.3       | Rich Harris                                        |
 | @rollup/plugin-node-resolve      | MIT        | 16.0.3       | Rich Harris                                        |
 | @rollup/plugin-typescript        | MIT        | 12.3.0       | Oskar Segersvärd                                   |
@@ -355,10 +372,10 @@
 | -------------------------------- | ---------- | ------------ | -------------------------------------------------- |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                    |
 | @kern-ux/native                  | EUPL-1.2   | 2.3.0        | Kern-UX                                            |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/stylelint-rules       | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/visual-tests          | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | @rollup/plugin-commonjs          | MIT        | 29.0.3       | Rich Harris                                        |
 | @rollup/plugin-node-resolve      | MIT        | 16.0.3       | Rich Harris                                        |
 | @rollup/plugin-typescript        | MIT        | 12.3.0       | Oskar Segersvärd                                   |
@@ -382,8 +399,8 @@
 | Package                          | License    | Version      | Author                                                        |
 | -------------------------------- | ---------- | ------------ | ------------------------------------------------------------- |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                               |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de            |
 | @rollup/plugin-commonjs          | MIT        | 29.0.3       | Rich Harris                                                   |
 | @rollup/plugin-node-resolve      | MIT        | 16.0.3       | Rich Harris                                                   |
 | @rollup/plugin-typescript        | MIT        | 12.3.0       | Oskar Segersvärd                                              |
@@ -408,7 +425,7 @@
 | @typescript-eslint/eslint-plugin | MIT     | 8.58.2  | n/a                                                           |
 | @typescript-eslint/parser        | MIT     | 8.58.2  | n/a                                                           |
 | eslint                           | MIT     | 9.39.5  | Nicholas C. Zakas                                             |
-| eslint-plugin-boundaries         | MIT     | 7.4.2   | Javier Brea                                                   |
+| eslint-plugin-boundaries         | MIT     | 7.4.5   | Javier Brea                                                   |
 | eslint-plugin-json               | MIT     | 5.0.0   | Azeem Bande-Ali                                               |
 | eslint-plugin-jsx-a11y           | MIT     | 6.10.2  | Ethan Cohen                                                   |
 | eslint-plugin-react              | MIT     | 7.37.5  | Yannick Croissant                                             |
@@ -422,8 +439,8 @@
 | Package                          | License    | Version      | Author                                                         |
 | -------------------------------- | ---------- | ------------ | -------------------------------------------------------------- |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                                |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
 | knip                             | ISC        | 6.42.1       | Lars Kappert lars@webpro.nl                                    |
 | semver                           | ISC        | 7.8.5        | GitHub Inc.                                                    |
 | @types/node                      | MIT        | 26.4.0       | n/a                                                            |
@@ -449,8 +466,8 @@
 | fuse.js                          | Apache-2.0             | 7.5.0        | Kiro Risk kirollos@gmail.com http://kiro.me        |
 | typescript                       | Apache-2.0             | 5.9.3        | Microsoft Corp.                                    |
 | glob                             | BlueOak-1.0.0          | 14.0.7       | Isaac Z. Schlueter                                 |
-| @public-ui/components            | EUPL-1.2               | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
-| @public-ui/eslint-config         | EUPL-1.2               | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/components            | EUPL-1.2               | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/eslint-config         | EUPL-1.2               | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | knip                             | ISC                    | 6.42.1       | Lars Kappert lars@webpro.nl                        |
 | @modelcontextprotocol/sdk        | MIT                    | 1.32.2       | Anthropic, PBC (https://anthropic.com)             |
 | @types/express                   | MIT                    | 5.0.6        | n/a                                                |
@@ -470,7 +487,7 @@
 
 | Package                          | License  | Version      | Author                                             |
 | -------------------------------- | -------- | ------------ | -------------------------------------------------- |
-| @public-ui/eslint-config         | EUPL-1.2 | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de |
+| @public-ui/eslint-config         | EUPL-1.2 | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de |
 | knip                             | ISC      | 6.42.1       | Lars Kappert lars@webpro.nl                        |
 | eslint                           | MIT      | 9.39.5       | Nicholas C. Zakas                                  |
 | mocha                            | MIT      | 11.8.0       | TJ Holowaychuk                                     |
@@ -487,11 +504,11 @@
 | tslib                            | 0BSD       | 2.8.1        | Microsoft Corp.                                                |
 | @playwright/test                 | Apache-2.0 | 1.63.0       | Microsoft Corporation                                          |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                                |
-| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/react-v19             | EUPL-1.2   | 5.0.0-beta.6 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
-| @public-ui/sample-react          | EUPL-1.2   | 5.0.0-beta.6 | n/a                                                            |
-| adopted-style-sheets             | EUPL-1.2   | 1.2.0-rc.3   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
+| @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/react                 | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
+| @public-ui/sample-react          | EUPL-1.2   | 5.0.0-beta.8 | n/a                                                            |
+| adopted-style-sheets             | EUPL-1.2   | 1.2.0-rc.9   | Martin Oppitz github@martinoppitz.com https://martinoppitz.com |
 | knip                             | ISC        | 6.42.1       | Lars Kappert lars@webpro.nl                                    |
 | @types/node                      | MIT        | 26.4.0       | n/a                                                            |
 | @types/react                     | MIT        | 19.2.18      | n/a                                                            |
