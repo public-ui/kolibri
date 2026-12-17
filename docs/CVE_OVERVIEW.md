@@ -48,8 +48,8 @@
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
 | critical |   2 |   1 |   5 |   4 |   3 |
-| high     |  35 |  35 |  73 |  62 |  53 |
-| moderate |  19 |  19 |  39 |  49 |  47 |
+| high     |  34 |  35 |  73 |  62 |  53 |
+| moderate |  16 |  19 |  39 |  49 |  47 |
 | low      |   2 |   2 |   4 |  11 |   3 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
@@ -104,7 +104,7 @@
 | follow-redirects                        | high     | CVE-2026-111756     | v3                | follow-redirects array-form headers bypass cross-origin credential stripping     |
 | follow-redirects                        | high     | CVE-2026-111755     | v3                | follow-redirects sensitiveHeaders regex escaping can expose credential headers   |
 | follow-redirects                        | high     | CVE-2026-116689     | v3                | follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom c |
-| http-proxy-middleware                   | high     | GHSA-hvp5-3mrg-q5hg | v5, v4, v2        | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
+| http-proxy-middleware                   | high     | GHSA-hvp5-3mrg-q5hg | v4, v2            | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
 | http-proxy-middleware                   | high     | CVE-2026-140102     | v3                | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
 | js-yaml                                 | high     | GHSA-5p4m-2wfm-xmqj | v3, v2, v1        | JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026 |
 | js-yaml                                 | high     | CVE-2026-84375      | v3, v1            | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
@@ -258,7 +258,7 @@
 | glob                                    | moderate | GHSA-3g3m-2fjr-6pw4 | v5, v4, v2        | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal   |
 | glob                                    | moderate | GHSA-qxr8-q827-836c | v5, v4, v2        | Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`      |
 | glob                                    | moderate | GHSA-c6wh-w8c3-cv3g | v5, v4, v2        | Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contain |
-| http-proxy-middleware                   | moderate | GHSA-vp89-2qrg-8fwc | v5, v4, v2        | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
+| http-proxy-middleware                   | moderate | GHSA-vp89-2qrg-8fwc | v4, v2            | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
 | http-proxy-middleware                   | moderate | CVE-2026-140103     | v3                | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
 | i18next                                 | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
 | js-yaml                                 | moderate | GHSA-mh29-5h37-fv8m | v2                | js-yaml has prototype pollution in merge (<<)                                    |
@@ -284,7 +284,7 @@
 | react-router                            | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
 | react-router                            | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
 | semver                                  | moderate | CVE-2026-137201     | v3, v1            | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
-| semver                                  | moderate | GHSA-rfgr-cjwv-66j6 | v5, v4, v2        | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
+| semver                                  | moderate | GHSA-rfgr-cjwv-66j6 | v4, v2            | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
 | serialize-javascript                    | moderate | GHSA-qj8w-gfj5-8c6v | v5, v4, v2        | Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like |
 | serialize-javascript                    | moderate | GHSA-76p7-773f-r4q5 | v2                | Cross-site Scripting (XSS) in serialize-javascript                               |
 | serialize-javascript                    | moderate | CVE-2026-34043      | v3                | Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like |
@@ -296,7 +296,7 @@
 | tar                                     | moderate | GHSA-p96f-8xj2-g85p | v5, v4, v2        | node-tar: ReadEntry pending PAX size reapplication permits metadata-body file sm |
 | tar                                     | moderate | CVE-2026-140237     | v3                | node-tar: ReadEntry pending PAX size reapplication permits metadata-body file sm |
 | terser                                  | moderate | CVE-2026-140012     | v3, v1            | Terser: Input sourcemap sourcesContent leaks, revealing input source code        |
-| terser                                  | moderate | GHSA-6jpm-p5cq-9q44 | v5, v4, v2        | Terser: Input sourcemap sourcesContent leaks, revealing input source code        |
+| terser                                  | moderate | GHSA-6jpm-p5cq-9q44 | v4, v2            | Terser: Input sourcemap sourcesContent leaks, revealing input source code        |
 | undici                                  | moderate | GHSA-3wwx-pv8p-q78v | v2                | undici vulnerable to Denial of Service via unhandled error in WebSocket permessa |
 | undici                                  | moderate | GHSA-pmjh-fq2x-6v4x | v2                | undici vulnerable to Denial of Service via orphaned RetryHandler response body   |
 | undici                                  | moderate | GHSA-3xpg-4rpp-hhhm | v2                | undici vulnerable to Denial of Service via unbounded decompression of compressed |
