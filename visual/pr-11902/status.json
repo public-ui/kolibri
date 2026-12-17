@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "20 changed, 54 removed – 0 of 74 approved, review pending",
-	"computedAt": "2026-12-17T12:30:44.554Z",
+	"description": "54 removed – 0 of 54 approved, review pending",
+	"computedAt": "2026-12-17T14:24:31.425Z",
 	"pr": 11902,
-	"head": "4a01b1d89bd90f5b49c787753e42cdef03520089",
-	"digest": "sha256:e78d7c42884f55c2bbf3553a31642ede79e723f545ffcd0fb0d91ab278669756",
+	"head": "d23d4ec2ea70b78cca3e51b28cbca6a59510ce65",
+	"digest": "sha256:7465a632bd55417b38ba145d640503cf84cd62d20f289329f4e4e5dbb66b7c18",
 	"counts": {
-		"changes": 74,
-		"open": 74,
+		"changes": 54,
+		"open": 54,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -156,67 +156,7 @@
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/textarea-basic-noColumns--label-access-key": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-ecl/textarea-basic-noColumns--label-black-bg": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-disabled-empty": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-disabled-value": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-msg-default": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-msg-info": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-msg-success": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-msg-warning": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-placeholder": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-readonly": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-rows": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-short-key": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-with-icon-left": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-with-icon-left-and-right": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-ecl/textarea-basic-noColumns--label-with-icon-right": {
 			"state": "open",
 			"notes": []
 		},
@@ -281,26 +221,6 @@
 			"notes": []
 		},
 		"unstyled/input-radio-basic-noColumns--label-black-bg": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/input-radio-basic-noColumns--label-disabled": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/input-radio-basic-noColumns--label-error": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/input-radio-basic-noColumns--label-horizontal": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/input-radio-basic-noColumns--label-horizontal-disabled": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/input-radio-basic-noColumns--label-horizontal-hints": {
 			"state": "open",
 			"notes": []
 		},
