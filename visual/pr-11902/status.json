@@ -1,0 +1,316 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "20 changed, 54 removed – 0 of 74 approved, review pending",
+	"computedAt": "2026-12-17T12:30:44.554Z",
+	"pr": 11902,
+	"head": "4a01b1d89bd90f5b49c787753e42cdef03520089",
+	"digest": "sha256:e78d7c42884f55c2bbf3553a31642ede79e723f545ffcd0fb0d91ab278669756",
+	"counts": {
+		"changes": 74,
+		"open": 74,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-access-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-disabled-empty": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-disabled-value": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-msg-default": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-msg-info": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-msg-success": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-msg-warning": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-placeholder": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-readonly": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-rows": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-left": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-left-and-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/textarea-basic-noColumns--label-with-icon-right": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-color-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-date-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-email-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-file-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-number-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-password-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-horizontal": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-horizontal-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-radio-basic-noColumns--label-horizontal-hints": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/input-range-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/textarea-basic-noColumns--label-black-bg": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
