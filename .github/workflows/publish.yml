@@ -43,6 +43,7 @@ jobs:
         packages/components
         packages/adapters/angular/v20
         packages/adapters/angular/v21
+        packages/adapters/angular/v22
         packages/adapters/react
         packages/adapters/react-legacy
         packages/adapters/react-standalone

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const libDir = join(scriptDir, 'angular-component-lib');
-const adapters = ['../../adapters/angular/v20/src', '../../adapters/angular/v21/src'];
+const adapters = ['../../adapters/angular/v20/src', '../../adapters/angular/v21/src', '../../adapters/angular/v22/src'];
 
 const ANGULAR_CORE_IMPORT = "import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, NgZone } from '@angular/core';\n";
 const COMPONENT_PATTERN =
