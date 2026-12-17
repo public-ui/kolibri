@@ -19,8 +19,8 @@ const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
  *   - skip: boolean (Default: false)
  *   - forceFullPage: boolean (Default: false) – capture the route as one full-page screenshot instead
  *     of one element screenshot per `data-visual-block` container. Required for routes without blocks:
- *     overlays that extend beyond any block (dialog, drawer, toast, open popover), focus-dependent
- *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
+ *     overlays outside any block (toast), focus-dependent content (skip-nav) and deliberate composition
+ *     tests (scenarios/*, handout/basic). Dialogs, drawers and popovers use an `overlay` block instead.
  *   - viewportSize:
  *     - width (Default: 800)
  *     - height (Default: 400)
@@ -64,9 +64,16 @@ ROUTES.set('combobox/open-listbox?open-listbox=true', {
 	},
 });
 ROUTES.set('details/basic');
-ROUTES.set('dialog/basic?show-dialog=true', {
+ROUTES.set('dialog/basic?show-dialog=blank', {
 	snapshot: {
-		forceFullPage: true,
+		viewportSize: {
+			width: 1920,
+			height: 600,
+		},
+	},
+});
+ROUTES.set('dialog/basic?show-dialog=card', {
+	snapshot: {
 		viewportSize: {
 			width: 1920,
 			height: 600,
@@ -75,7 +82,6 @@ ROUTES.set('dialog/basic?show-dialog=true', {
 });
 ROUTES.set('drawer/basic?align=left', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -84,7 +90,6 @@ ROUTES.set('drawer/basic?align=left', {
 });
 ROUTES.set('drawer/basic?align=top', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -93,19 +98,16 @@ ROUTES.set('drawer/basic?align=top', {
 });
 ROUTES.set('drawer/basic?align=right', {
 	snapshot: {
-		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('drawer/basic?align=bottom', {
 	snapshot: {
-		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('drawer/basic?align=left&closer=true', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -236,10 +238,8 @@ ROUTES.set('input-number/basic?noColumns', {
 });
 ROUTES.set('input-number/number-formatter', {
 	snapshot: {
-		viewportSize: {
-			width: 500,
-			height: 0,
-		},
+		// The sample shows input filtering, which a still image cannot capture; input-number/basic covers the appearance.
+		skip: true,
 	},
 });
 ROUTES.set('input-password/basic?noColumns', {
@@ -409,7 +409,8 @@ ROUTES.set('link/target');
 ROUTES.set('link/link-variant');
 ROUTES.set('modal/basic?show-dialog=true', {
 	snapshot: {
-		forceFullPage: true,
+		// The deprecated route wraps the dialog sample, so its snapshot would be identical to `dialog/basic`.
+		skip: true,
 		viewportSize: {
 			width: 1920,
 			height: 600,
@@ -427,7 +428,6 @@ ROUTES.set('pagination/button-visibility');
 ROUTES.set('pagination/sibling-boundary');
 ROUTES.set('popover-button/basic', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 200,
 			height: 220,

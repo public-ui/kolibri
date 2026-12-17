@@ -17,8 +17,8 @@ export const InputPasswordShowPassword: FC = () => {
 				</p>
 			</SampleDescription>
 
-			<SampleBlock id="show-password">
-				<KolForm className="w-full">
+			<KolForm className="w-full">
+				<SampleBlock id="show-password">
 					<KolInputPassword _placeholder="With 'Show password' button" _label="Password" ref={passwordRef} className="block" _visibilityToggle={true} />
 					<KolInputPassword
 						_placeholder="With 'Show password' button"
@@ -36,8 +36,8 @@ export const InputPasswordShowPassword: FC = () => {
 						_disabled
 						_visibilityToggle={true}
 					/>
-				</KolForm>
-			</SampleBlock>
+				</SampleBlock>
+			</KolForm>
 		</>
 	);
 };

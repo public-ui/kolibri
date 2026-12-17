@@ -90,7 +90,7 @@ A run judges the routes it schedules: a baseline file of a registered route that
 
 ### Element screenshots (`data-visual-block`)
 
-Sample views in the [React Sample App](https://github.com/public-ui/kolibri/tree/develop/packages/samples/react) mark their variant blocks with the `SampleBlock` component, which renders the `data-visual-block` attribute. `SampleBlock` is the **only** place that sets the attribute — samples must not set it directly on their own elements. When a route contains such blocks, the visual tests capture **one element screenshot per block** (`<route-slug>--<block-id>.png`) instead of one full-page screenshot. This isolates diffs: a change to one variant no longer invalidates the entire page screenshot through layout shifts.
+Sample views in the [React Sample App](https://github.com/public-ui/kolibri/tree/develop/packages/samples/react) mark their variant blocks with the `SampleBlock` component, which renders the `data-visual-block` attribute. `SampleBlock` is the **only** place that sets the attribute — samples must not set it directly on their own elements. When a route contains such blocks, the visual tests capture **one element screenshot per block** (`<route-slug>--<block-id>.png`) instead of one full-page screenshot. This isolates diffs: a change to one variant no longer invalidates the entire page screenshot through layout shifts. Each snapshot covers the block plus a 16 px margin, so shadows and focus outlines that reach beyond the block stay visible. Everything outside the block is hidden with `visibility: hidden` during the capture, which keeps the layout, so neighbouring blocks and triggers never appear in the margin.
 
 `SampleBlock` renders an optional heading (`heading`/`level` props) above the captured block — headings are sample chrome and stay outside the `data-visual-block` container, so heading changes never invalidate snapshots. The default container layout (`grid gap-4`) can be overridden with the `className` prop.
 
@@ -124,6 +124,28 @@ By default the block container spans the full sample width, so narrow samples pr
 ```
 
 Use it wherever the content has an intrinsic width and the block would otherwise be mostly empty space — inline-ish samples (abbr, badge, link, …) as well as tables and images that size themselves. Do not use it for components that stretch to fill the available width (form fields, cards): there the inline `width: fit-content` overrides the layout class and changes how they render.
+
+### Only the component under test
+
+A block contains the component under test and no other KoliBri component. Otherwise a styling change of KolButton alters the snapshots of every sample that places a button next to the component under test. Everything the sample needs but does not test stands outside the block:
+
+- Triggers, toggles and notes (KolButton, KolInputCheckbox, KolAlert, …) stand before or after the block.
+- Headings belong in the `heading` prop of `SampleBlock` or `SampleGroup`.
+- A wrapping component such as `KolForm` encloses the block instead of standing inside it:
+
+```tsx
+<KolForm>
+	<SampleBlock id="show-password">
+		<KolInputPassword _label="Password" _visibilityToggle />
+	</SampleBlock>
+</KolForm>
+```
+
+- Components that the component under test renders itself (the closer of KolCard, the buttons of KolToolbar) belong to it and stay.
+- The samples of KolForm (`form/basic`, `form/error-list`) are an exception: a form is shown with the fields it encloses, so they stay in the block.
+- Composition tests (`scenarios/*`, `handout/basic`) combine components on purpose and are exempt. `input-text/variant` shows the variants of all form fields, with one block per component.
+- Dialogs, drawers and open popovers lie in the top layer, outside the box of any block. Wrap such a component in a block with the `overlay` prop: the tests capture the region of the open `<dialog>` or popover in it instead of the block. The region spans every visible element of the overlay (the fixed wrapper of the drawer, the tooltip of a focused closer) plus the same margin; a modal dialog is captured alone, a popover together with the block that anchors it. The trigger next to the block stays out of the snapshot. Content inside the overlay (the buttons in the blank dialog, the closer in the drawer) is part of the snapshot.
+- Blocks are independent of each other: the tests move the page until a block starts at a whole pixel before the capture, so a fractional height change of one block or of the content between the blocks does not alter the anti-aliasing of the blocks below it.
 
 ### Reflow (320 px) snapshots
 
@@ -171,9 +193,9 @@ Rules for block ids:
 - Hard-code ids instead of deriving them from visible labels, so text changes don't rename snapshot files.
 - Cases that are rendered more than once per route are prefixed via `blockIdPrefix` – the prefix counts towards the 30 character limit.
 - Blocks must be visible in `?hideMenus` mode and must not have zero size.
-- Overlay content (tooltips, toasts, popovers) that extends beyond the block's bounding box is clipped — such routes should use full-page screenshots instead.
+- Overlay content that extends beyond the block's bounding box is clipped. Use the `overlay` prop for dialogs, drawers and open popovers; overlays that no block can enclose (toasts) need a full-page screenshot.
 
-Every route must either contain at least one `data-visual-block` container or set `snapshot.forceFullPage: true` in `tests/sample-app.routes.js` — a route with neither fails the test. `forceFullPage` is meant for deliberate whole-page captures: overlays that extend beyond any block (dialogs, drawers, toasts, open popovers), focus-dependent content (skip-nav) and composition tests (`scenarios/*`, `form/basic`).
+Every route must either contain at least one `data-visual-block` container or set `snapshot.forceFullPage: true` in `tests/sample-app.routes.js` — a route with neither fails the test. `forceFullPage` is meant for deliberate whole-page captures: overlays that no block can enclose (toasts), focus-dependent content (skip-nav) and composition tests (`scenarios/*`, `handout/basic`).
 
 Snapshot files are named after the route: `button/basic` → `button-basic--<block-id>.png` (element screenshots) or `button-basic.png` (full page).
 
