@@ -1,0 +1,28 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "2 changed – 0 of 2 approved, review pending",
+	"computedAt": "2026-12-18T10:15:22.500Z",
+	"pr": 11923,
+	"head": "54383685f687f3fafcb3b5fd6a0dc244618087f6",
+	"digest": "sha256:5291cdd1dd73dd1604136eb4d41961bcfbe9db75a956b453dcfb830fe6b83adb",
+	"counts": {
+		"changes": 2,
+		"open": 2,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-ecl/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/combobox-open-listbox-open-listbox-true": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
