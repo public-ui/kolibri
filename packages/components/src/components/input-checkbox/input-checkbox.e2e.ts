@@ -149,6 +149,25 @@ test.describe(COMPONENT_NAME, () => {
 		expect(isFocused).toBe(true);
 	});
 
+	test(`should push the aria-controls target as an element reference onto the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-controls="more-details"></kol-input-checkbox><div id="more-details">Details</div>`);
+		await expect
+			.poll(() =>
+				page.locator('input').evaluate((el) => ((el as HTMLElement & { ariaControlsElements?: HTMLElement[] }).ariaControlsElements ?? []).map((el) => el.id)),
+			)
+			.toEqual(['more-details']);
+	});
+
+	test(`should not render aria-expanded on the native input without _aria-expanded`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe(null);
+	});
+
+	test(`should render the given aria-expanded state on the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-expanded="true"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe('true');
+	});
+
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
 		await page.setContent(`<button>Before</button><kol-input-checkbox _label="Checkbox"></kol-input-checkbox><button>After</button>`);
 
