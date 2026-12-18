@@ -1,44 +1,52 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "6 added – 0 of 6 approved, review pending",
-	"computedAt": "2026-12-18T08:49:31.839Z",
+	"state": "success",
+	"description": "6 visual changes approved by laske185",
+	"computedAt": "2026-12-18T09:50:50.274Z",
 	"pr": 11919,
 	"head": "f982fb8a05cddf3820239a9f731d9227a4198142",
 	"digest": "sha256:c3b26f9aa4f8d123a69d3e4e42d4dd4739e01e98a3f4d407611a48a6c94b1ab9",
 	"counts": {
 		"changes": 6,
-		"open": 6,
-		"approved": 0,
+		"open": 0,
+		"approved": 6,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"laske185"
+	],
 	"items": {
 		"theme-bwst/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-default/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-desy/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-ecl/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"theme-kern/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		},
 		"unstyled/accordion-headlines--headlines": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "laske185"
 		}
 	}
 }
