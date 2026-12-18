@@ -1,24 +1,27 @@
 {
 	"schema": 1,
-	"state": "pending",
-	"description": "1 changed – 0 of 1 approved, review pending",
-	"computedAt": "2026-12-16T14:38:48.075Z",
+	"state": "success",
+	"description": "1 visual changes approved by cbraehmig",
+	"computedAt": "2026-12-18T11:38:29.270Z",
 	"pr": 11840,
 	"head": "f100e005eada386b72d25e7c0df2579e7f38ecfb",
 	"digest": "sha256:88ead682b8351985d407d7ee7091167c7d8ddbc5fd1e942cfed696c4e09b5f2c",
 	"counts": {
 		"changes": 1,
-		"open": 1,
-		"approved": 0,
+		"open": 0,
+		"approved": 1,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
 	},
-	"reviewers": [],
+	"reviewers": [
+		"cbraehmig"
+	],
 	"items": {
 		"theme-kern/combobox-open-listbox-open-listbox-true": {
-			"state": "open",
-			"notes": []
+			"state": "approved",
+			"notes": [],
+			"by": "cbraehmig"
 		}
 	}
 }
