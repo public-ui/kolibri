@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11907,
-	"head": "1fea65fbf7df4fda784bcd94ac9047849f411a29",
+	"head": "f0e10bc3590b64d352a7e3ba5a16d5fb19a52202",
 	"repository": "public-ui/kolibri",
-	"runId": 50141982064,
-	"generatedAt": "2026-12-17T20:11:18.947Z",
-	"digest": "sha256:d3c1c090e81f104676c90f0d6899cdd229b21b74c20ada554444f2045bf4aae0",
+	"runId": 50208809523,
+	"generatedAt": "2026-12-18T02:48:44.699Z",
+	"digest": "sha256:26f78018a257f5e0d841d791c9512b43732d45ef85d524d972ced515128f46c5",
 	"baseline": {
-		"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+		"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:25:18.251Z",
+					"createdAt": "2026-12-18T02:25:35.293Z",
 					"digest": "sha256:9a54d55dda0f67b2acc0e07bd83d8bce9edb6845993776480bd1282e7efada5e",
 					"fallback": null,
 					"distance": 0,
@@ -74,12 +74,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:25:03.968Z",
+					"createdAt": "2026-12-18T02:24:19.907Z",
 					"digest": "sha256:3030ff7f2994eb5c873b090ad48287170df07e56167f23ed46c830c8a5ba79e1",
 					"fallback": null,
 					"distance": 0,
@@ -4818,12 +4818,12 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:25:18.251Z",
+					"createdAt": "2026-12-18T02:25:35.293Z",
 					"digest": "sha256:9a54d55dda0f67b2acc0e07bd83d8bce9edb6845993776480bd1282e7efada5e",
 					"fallback": null,
 					"distance": 0,
@@ -9579,12 +9579,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:25:15.077Z",
+					"createdAt": "2026-12-18T02:24:09.213Z",
 					"digest": "sha256:31ab4d95239ee93ef8711aa26c09bc9ddeef4bfffb551b68fe4c1e374623aa20",
 					"fallback": null,
 					"distance": 0,
@@ -14323,12 +14323,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:24:48.762Z",
+					"createdAt": "2026-12-18T02:24:33.175Z",
 					"digest": "sha256:f451a02f7ddc26908a4c0ff54f9d048741519c5fd5f43e3bda22c293ba37d33a",
 					"fallback": null,
 					"distance": 0,
@@ -19067,13 +19067,13 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:24:16.472Z",
-					"digest": "sha256:0712ea0192c8a02dbeaf229c33e4fc38cc9c68552eaec8daedc141fdf0c2e3c1",
+					"createdAt": "2026-12-18T02:24:08.555Z",
+					"digest": "sha256:e1236bc878415a6903c4db394b782f3f52e8a645dc866d612584b0a8235d477b",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -19086,7 +19086,7 @@
 				"removed": 0,
 				"error": 454
 			},
-			"digest": "sha256:0712ea0192c8a02dbeaf229c33e4fc38cc9c68552eaec8daedc141fdf0c2e3c1",
+			"digest": "sha256:e1236bc878415a6903c4db394b782f3f52e8a645dc866d612584b0a8235d477b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -19470,7 +19470,7 @@
 					"name": "combobox-open-listbox-open-listbox-true",
 					"route": "combobox/open-listbox?open-listbox=true",
 					"status": "error",
-					"hash": "sha256:d93f651bb74f22a5b628e3401451e8428cb8d3f41bb59c700e10e3b3898b5428",
+					"hash": "sha256:c3183f3cd944413af0c02e58df14c11ebf8ed95c861b350d9d2fdba8c7720211",
 					"message": "Error: browserType.launch: Executable doesn't exist at /ms-playwright/firefox-1543/firefox/firefox"
 				},
 				{
@@ -23818,12 +23818,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "1b3b5ca2f6f78e8aa876af651681063622258759",
+					"sha": "f4949f4d8676451dc6c1af40028bfea258895c43",
 					"ref": "develop",
-					"runId": 50112039131,
+					"runId": 50208344904,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-17T17:25:07.658Z",
+					"createdAt": "2026-12-18T02:25:32.299Z",
 					"digest": "sha256:e212d7ae2a250296ac10d2ac359b021a6aeecd1112d842adb8ec956582224e3e",
 					"fallback": null,
 					"distance": 0,
