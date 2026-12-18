@@ -129,5 +129,27 @@ test.describe('kol-form', () => {
 
 			await expect(page.locator('#color-field input.kol-input')).toBeFocused();
 		});
+
+		test('should focus a form field whose id is only a property, not an attribute', async ({ page }) => {
+			await page.setContent(`
+				<kol-form>
+					<kol-input-color _label="Farbe"></kol-input-color>
+				</kol-form>
+			`);
+			const kolForm = page.locator('kol-form');
+			// The production state: the framework adapter sets the id as a plain property and the host
+			// carries no id attribute, so the id selector of the error list matches nothing.
+			await page.locator('kol-input-color').evaluate((element: HTMLElement) => {
+				Object.defineProperty(element, 'id', { value: 'color-field', configurable: true });
+			});
+			await kolForm.evaluate((element: HTMLKolFormElement) => {
+				element._errorList = [{ message: 'Die Farbe ist ein Pflichtfeld.', selector: '#color-field' }];
+			});
+			await page.waitForChanges();
+
+			await kolForm.locator('.kol-form__link a').first().click();
+
+			await expect(page.locator('kol-input-color input.kol-input')).toBeFocused();
+		});
 	});
 });
