@@ -16,6 +16,7 @@ import {
 	ariaDescriptionProp,
 	ariaExpandedProp,
 	ariaHasPopupProp,
+	ariaLabelProp,
 	ariaSelectedProp,
 	buttonCallbacksProp,
 	buttonTypeProp,
@@ -56,7 +57,8 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { setEventTarget } from '../../schema';
-import type { AriaHasPopupPropType } from '../../schema/props';
+import type { AriaHasPopupPropType, AriaLabelPropType } from '../../schema/props';
+import { devWarning } from '../../schema/utils/a11y.tipps';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
@@ -220,6 +222,22 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 		this.applyProp(ariaHasPopupProp, value);
 	}
 
+	/**
+	 * Applies the accessible name decoupled from the visible label (button ADR
+	 * https://github.com/public-ui/kolibri/discussions/9307). A set value must contain the visible
+	 * label so voice control can still speak it; an invalid value is ignored. Only plain string
+	 * labels are checkable — with the expert slot or label segments the caller decides. The raw
+	 * value is stored so a later label change re-checks it through {@link applyLabel}.
+	 */
+	protected applyAriaLabel(value?: AriaLabelPropType, label?: LabelWithExpertSlotPropType): void {
+		this.setRawProp('ariaLabel', value);
+		if (typeof value === 'string' && value.length > 0 && typeof label === 'string' && label.length > 0 && !value.includes(label)) {
+			devWarning(`The aria-label "${value}" does not contain the visible label "${label}". The value is ignored.`);
+			value = undefined;
+		}
+		this.applyProp(ariaLabelProp, value);
+	}
+
 	protected applyAriaSelected(value?: boolean): void {
 		this.applyProp(ariaSelectedProp, value);
 	}
@@ -252,6 +270,8 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 		this.applyProp(labelWithExpertSlotProp, value, (v) => {
 			this.setRenderProp('label', v);
 			this.tooltipBehavior.watchLabel(v);
+			// The aria-label must contain the visible label, so every applied label re-checks the stored aria-label value.
+			this.applyAriaLabel(this.getRawProp('ariaLabel'), value);
 		});
 	}
 
@@ -329,6 +349,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 			ariaDescriptionId: this.getState('ariaDescriptionId'),
 			ariaExpanded: this.getRenderProp('ariaExpanded'),
 			ariaHasPopup: this.getRenderProp('ariaHasPopup'),
+			ariaLabel: this.getRenderProp('ariaLabel'),
 			ariaSelected: this.getRenderProp('ariaSelected'),
 			customClass: this.getRenderProp('customClass'),
 			disabled: this.getRenderProp('disabled'),
