@@ -1,0 +1,44 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "6 added – 0 of 6 approved, review pending",
+	"computedAt": "2026-12-18T08:49:31.839Z",
+	"pr": 11919,
+	"head": "f982fb8a05cddf3820239a9f731d9227a4198142",
+	"digest": "sha256:c3b26f9aa4f8d123a69d3e4e42d4dd4739e01e98a3f4d407611a48a6c94b1ab9",
+	"counts": {
+		"changes": 6,
+		"open": 6,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/accordion-headlines--headlines": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
