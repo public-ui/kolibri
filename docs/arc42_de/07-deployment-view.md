@@ -207,7 +207,7 @@ Jedes zu npm veröffentlichte Paket enthält:
 │   ├── index.js           # ES-Modul-Einstieg
 │   ├── index.cjs.js       # CommonJS-Einstieg
 │   ├── types/             # TypeScript-Definitionen
-│   └── esm/               # ES2017-Module
+│   └── esm/               # ES2022-Module
 ├── loader/                # Lazy-Loading-Wrapper
 ├── assets/                # Statische Assets (Icons, etc.)
 ├── doc/                   # Generierte Dokumentation
