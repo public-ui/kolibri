@@ -14,9 +14,6 @@
 		"stylelint-order": "8.1.2",
 		"stylelint-scss": "7.3.0"
 	},
-	"engines": {
-		"pnpm": "^12"
-	},
 	"private": true,
 	"scripts": {
 		"prepare": "lefthook install",
