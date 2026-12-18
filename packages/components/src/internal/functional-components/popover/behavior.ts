@@ -104,7 +104,6 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 		}
 	}
 
-	/** Returns the active element with nested shadow roots resolved. */
 	private getDeepActiveElement(): Element | null {
 		let element: Element | null = document.activeElement;
 		while (element?.shadowRoot?.activeElement) {
