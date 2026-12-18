@@ -173,7 +173,7 @@
 | Package                                | License       | Version      | Author                                                         |
 | -------------------------------------- | ------------- | ------------ | -------------------------------------------------------------- |
 | tslib                                  | 0BSD          | 2.8.1        | Microsoft Corp.                                                |
-| @playwright/test                       | Apache-2.0    | 1.63.0       | Microsoft Corporation                                          |
+| @playwright/test                       | Apache-2.0    | 1.65.1       | Microsoft Corporation                                          |
 | typescript                             | Apache-2.0    | 5.9.3        | Microsoft Corp.                                                |
 | rimraf                                 | BlueOak-1.0.0 | 6.1.3        | Isaac Z. Schlueter                                             |
 | wcag-contrast                          | BSD-2-Clause  | 3.0.0        | Tom MacWright                                                  |
@@ -518,7 +518,7 @@
 | Package                          | License    | Version      | Author                                                         |
 | -------------------------------- | ---------- | ------------ | -------------------------------------------------------------- |
 | tslib                            | 0BSD       | 2.8.1        | Microsoft Corp.                                                |
-| @playwright/test                 | Apache-2.0 | 1.63.0       | Microsoft Corporation                                          |
+| @playwright/test                 | Apache-2.0 | 1.65.1       | Microsoft Corporation                                          |
 | typescript                       | Apache-2.0 | 5.9.3        | Microsoft Corp.                                                |
 | @public-ui/components            | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
 | @public-ui/eslint-config         | EUPL-1.2   | 5.0.0-beta.8 | Informationstechnikzentrum Bund kolibri@itzbund.de             |
