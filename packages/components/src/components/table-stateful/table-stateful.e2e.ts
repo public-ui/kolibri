@@ -386,7 +386,7 @@ test.describe('kol-table-stateful behavior', () => {
 	/** The ids of the displayed rows, in order. */
 	const rowIds = (page: Page) =>
 		table(page)
-			.locator('tbody tr')
+			.locator('tbody tr.kol-table__row--body')
 			.evaluateAll((rows) => rows.map((row) => row.querySelector('td.kol-table__cell--body:not(.kol-table__cell--checkbox)')?.textContent ?? ''));
 
 	const sortStates = (page: Page) =>

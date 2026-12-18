@@ -5,6 +5,9 @@ exports[`kol-table-stateful should render with a multiple selection 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -88,13 +91,9 @@ exports[`kol-table-stateful should render with a multiple selection 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="4"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--selection">
                 <div class="kol-table__selection">
@@ -236,6 +235,9 @@ exports[`kol-table-stateful should render with an initial ascending sort 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -295,13 +297,9 @@ exports[`kol-table-stateful should render with an initial ascending sort 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 20
@@ -359,6 +357,9 @@ exports[`kol-table-stateful should render with an initial descending sort 1`] = 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -418,13 +419,9 @@ exports[`kol-table-stateful should render with an initial descending sort 1`] = 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 22
@@ -482,6 +479,9 @@ exports[`kol-table-stateful should render with data and headers as JSON strings 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -497,13 +497,9 @@ exports[`kol-table-stateful should render with data and headers as JSON strings 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="1"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -537,6 +533,9 @@ exports[`kol-table-stateful should render with data without sorting 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -596,13 +595,9 @@ exports[`kol-table-stateful should render with data without sorting 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -660,6 +655,9 @@ exports[`kol-table-stateful should render with horizontal and vertical headers, 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -682,13 +680,9 @@ exports[`kol-table-stateful should render with horizontal and vertical headers, 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="4"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <th aria-sort="none" class="kol-table__cell kol-table__cell--header kol-table__cell--none" scope="row">
                 Row
@@ -716,6 +710,9 @@ exports[`kol-table-stateful should render with label with language  1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             <span>
@@ -782,13 +779,9 @@ exports[`kol-table-stateful should render with label with language  1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -1062,6 +1055,9 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
     </div>
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -1121,13 +1117,9 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 3
@@ -1390,6 +1382,9 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -1449,13 +1444,9 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -1795,6 +1786,9 @@ exports[`kol-table-stateful should render with pagination false 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -1854,13 +1848,9 @@ exports[`kol-table-stateful should render with pagination false 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -2359,6 +2349,9 @@ exports[`kol-table-stateful should render with pagination object on the second p
     </div>
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -2418,13 +2411,9 @@ exports[`kol-table-stateful should render with pagination object on the second p
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 18
@@ -2493,6 +2482,9 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -2552,13 +2544,9 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -2898,6 +2886,9 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -2957,33 +2948,29 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
-                17
+                21
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Name 19
+                Name 14
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Berlin
+                Bonn
               </td>
             </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
-                16
+                20
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Name 3
+                Name 21
               </td>
               <td class="kol-table__cell kol-table__cell--body">
-                Hamburg
+                Berlin
               </td>
             </tr>
           </tbody>
@@ -3142,6 +3129,9 @@ exports[`kol-table-stateful should render with pagination without data 1`] = `
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -3201,13 +3191,9 @@ exports[`kol-table-stateful should render with pagination without data 1`] = `
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td aria-atomic="false" aria-live="polite" aria-relevant="text" class="kol-table__cell kol-table__cell--body" colspan="3" rowspan="1">
                 kol-no-entries
@@ -3498,6 +3484,9 @@ exports[`kol-table-stateful should render with the props passed to the stateless
         </dialog>
       </div>
       <div class="kol-table__scroll-container">
+        <span aria-busy="true" class="visually-hidden" role="alert">
+          kol-table-data-loading
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -3557,16 +3546,18 @@ exports[`kol-table-stateful should render with the props passed to the stateless
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader kol-table__loader--shown">
-              <div class="kol-spin">
-                <span class="kol-spin__spinner kol-spin__spinner--cycle">
-                  <span class="kol-spin__loader"></span>
-                </span>
-                <span aria-busy="true" class="visually-hidden" role="alert">
-                  kol-table-data-loading
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader kol-table__loader--shown">
+              <td class="kol-table__loader-cell" colspan="3">
+                <div class="kol-spin">
+                  <span class="kol-spin__spinner kol-spin__spinner--cycle">
+                    <span class="kol-spin__loader"></span>
+                  </span>
+                  <span aria-busy="true" class="visually-hidden" role="alert">
+                    kol-table-data-loading
+                  </span>
+                </div>
+              </td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body kol-table__cell--sticky-left" style="left: 0px;">
                 23
@@ -3638,6 +3629,9 @@ exports[`kol-table-stateful should render with two initial sorts with multi sort
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -3703,13 +3697,9 @@ exports[`kol-table-stateful should render with two initial sorts with multi sort
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23
@@ -3767,6 +3757,9 @@ exports[`kol-table-stateful should render with two initial sorts without multi s
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table
@@ -3826,13 +3819,9 @@ exports[`kol-table-stateful should render with two initial sorts without multi s
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 23

@@ -140,4 +140,20 @@ describe('kol-table-stateful', () => {
 			errorSpy.mockRestore();
 		}
 	});
+
+	// Server-side rendering (hydrate) does not wait for timeouts: the first render must already show the data rows.
+	it('should render the data rows and a valid loader row in the first render, without waiting for a timeout', async () => {
+		const page = await newSpecPage({
+			components: [KolTableStateful],
+			template: () => h('kol-table-stateful', { _label: 'Table', _headers: headers({ id: 'ASC' }), _data: FEW_ROWS }),
+		});
+
+		const root = page.root?.shadowRoot ?? page.root;
+		const rows = [...(root?.querySelectorAll('tbody.kol-table__body > tr.kol-table__row--body') ?? [])];
+		expect(rows.map((row) => row.querySelector('td, th')?.textContent?.trim())).toEqual(['20', '21', '22', '23']);
+		// Valid HTML: the loader is the first row of the body (the overlay covers only the data rows), not a <div> in <tbody>.
+		expect(root?.querySelector('tbody.kol-table__body > div')).toBeNull();
+		expect(root?.querySelector('tbody.kol-table__body > tr:first-child')?.classList.contains('kol-table__loader')).toBe(true);
+		expect(root?.querySelector('table [role="alert"]')).toBeNull();
+	});
 });

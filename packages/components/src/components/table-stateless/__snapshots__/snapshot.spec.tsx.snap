@@ -5,6 +5,9 @@ exports[`kol-table-stateless should render with _label="Table shows loading spin
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="true" class="visually-hidden" role="alert">
+          kol-table-data-loading
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(150px + 180px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table shows loading spinner
@@ -23,16 +26,18 @@ exports[`kol-table-stateless should render with _label="Table shows loading spin
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader kol-table__loader--shown">
-              <div class="kol-spin">
-                <span class="kol-spin__spinner kol-spin__spinner--cycle">
-                  <span class="kol-spin__loader"></span>
-                </span>
-                <span aria-busy="true" class="visually-hidden" role="alert">
-                  kol-table-data-loading
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader kol-table__loader--shown">
+              <td class="kol-table__loader-cell" colspan="2">
+                <div class="kol-spin">
+                  <span class="kol-spin__spinner kol-spin__spinner--cycle">
+                    <span class="kol-spin__loader"></span>
+                  </span>
+                  <span aria-busy="true" class="visually-hidden" role="alert">
+                    kol-table-data-loading
+                  </span>
+                </div>
+              </td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--align-left kol-table__cell--body" style="text-align: left;">
                 Cell 1.1
@@ -62,6 +67,9 @@ exports[`kol-table-stateless should render with _label="Table with action column
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="true" class="visually-hidden" role="alert">
+          kol-table-data-loading
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(150px + 180px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with action column
@@ -80,16 +88,18 @@ exports[`kol-table-stateless should render with _label="Table with action column
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader kol-table__loader--shown">
-              <div class="kol-spin">
-                <span class="kol-spin__spinner kol-spin__spinner--cycle">
-                  <span class="kol-spin__loader"></span>
-                </span>
-                <span aria-busy="true" class="visually-hidden" role="alert">
-                  kol-table-data-loading
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader kol-table__loader--shown">
+              <td class="kol-table__loader-cell" colspan="2">
+                <div class="kol-spin">
+                  <span class="kol-spin__spinner kol-spin__spinner--cycle">
+                    <span class="kol-spin__loader"></span>
+                  </span>
+                  <span aria-busy="true" class="visually-hidden" role="alert">
+                    kol-table-data-loading
+                  </span>
+                </div>
+              </td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--align-left kol-table__cell--body" style="text-align: left;">
                 Cell 1.1
@@ -483,6 +493,9 @@ exports[`kol-table-stateless should render with _label="Table with horizontal an
         </dialog>
       </div>
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(80px + 80px + 80px + 140px + 130px + 120px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with horizontal and vertical headers
@@ -505,13 +518,9 @@ exports[`kol-table-stateless should render with _label="Table with horizontal an
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="4"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <th aria-sort="none" class="kol-table__cell kol-table__cell--align-left kol-table__cell--header kol-table__cell--none" scope="row" style="width: 80px;">
                 Row 1
@@ -567,6 +576,9 @@ exports[`kol-table-stateless should render with _label="Table with merged parent
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 300px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with merged parent column width only
@@ -590,13 +602,9 @@ exports[`kol-table-stateless should render with _label="Table with merged parent
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="2"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--body">
                 John
@@ -626,6 +634,9 @@ exports[`kol-table-stateless should render with _label="Table with multiple sele
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 180px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with multiple selection renders selection header with accessible name
@@ -665,13 +676,9 @@ exports[`kol-table-stateless should render with _label="Table with multiple sele
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="2"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--selection">
                 <div class="kol-table__selection">
@@ -711,6 +718,9 @@ exports[`kol-table-stateless should render with _label="Table with only horizont
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(150px + 180px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with only horizontal headers
@@ -729,13 +739,9 @@ exports[`kol-table-stateless should render with _label="Table with only horizont
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="2"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--align-left kol-table__cell--body" style="text-align: left;">
                 Cell 1.1
@@ -765,6 +771,9 @@ exports[`kol-table-stateless should render with _label="Table with single select
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 180px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with single selection renders selection header with accessible name
@@ -785,13 +794,9 @@ exports[`kol-table-stateless should render with _label="Table with single select
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="2"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--selection">
                 <div class="kol-table__selection">
@@ -830,6 +835,9 @@ exports[`kol-table-stateless should render with _label="Table with state column"
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="true" class="visually-hidden" role="alert">
+          kol-table-data-loading
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(150px + 180px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with state column
@@ -848,16 +856,18 @@ exports[`kol-table-stateless should render with _label="Table with state column"
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader kol-table__loader--shown">
-              <div class="kol-spin">
-                <span class="kol-spin__spinner kol-spin__spinner--cycle">
-                  <span class="kol-spin__loader"></span>
-                </span>
-                <span aria-busy="true" class="visually-hidden" role="alert">
-                  kol-table-data-loading
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader kol-table__loader--shown">
+              <td class="kol-table__loader-cell" colspan="2">
+                <div class="kol-spin">
+                  <span class="kol-spin__spinner kol-spin__spinner--cycle">
+                    <span class="kol-spin__loader"></span>
+                  </span>
+                  <span aria-busy="true" class="visually-hidden" role="alert">
+                    kol-table-data-loading
+                  </span>
+                </div>
+              </td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td class="kol-table__cell kol-table__cell--align-left kol-table__cell--body" style="text-align: left;">
                 Cell 1.1
@@ -892,6 +902,9 @@ exports[`kol-table-stateless should render with _label="Table with two horizonta
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(90px + 90px + 120px + 190px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with two horizontal header rows
@@ -919,13 +932,9 @@ exports[`kol-table-stateless should render with _label="Table with two horizonta
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="3"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <th aria-sort="none" class="kol-table__cell kol-table__cell--align-left kol-table__cell--header kol-table__cell--none" scope="row" style="width: 90px;">
                 Row 1
@@ -961,6 +970,9 @@ exports[`kol-table-stateless should render with _label="Table with two spanned h
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: calc(100px + 100px + 130px + 130px);">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table with two spanned horizontal and vertical headers
@@ -985,13 +997,9 @@ exports[`kol-table-stateless should render with _label="Table with two spanned h
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="4"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <th aria-sort="none" class="kol-table__cell kol-table__cell--header kol-table__cell--none" rowspan="2" scope="row">
                 V-Header
@@ -1030,6 +1038,9 @@ exports[`kol-table-stateless should render with _label="Table without data shows
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 180px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table without data shows empty hint
@@ -1045,13 +1056,9 @@ exports[`kol-table-stateless should render with _label="Table without data shows
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="1"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td aria-atomic="false" aria-live="polite" aria-relevant="text" class="kol-table__cell kol-table__cell--body" colspan="1" rowspan="1">
                 kol-no-entries
@@ -1070,6 +1077,9 @@ exports[`kol-table-stateless should render with _label="Table without data with 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 180px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table without data with hidden column shows correct colspan
@@ -1085,13 +1095,9 @@ exports[`kol-table-stateless should render with _label="Table without data with 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="1"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td aria-atomic="false" aria-live="polite" aria-relevant="text" class="kol-table__cell kol-table__cell--body" colspan="1" rowspan="1">
                 kol-no-entries
@@ -1110,6 +1116,9 @@ exports[`kol-table-stateless should render with _label="Table without data with 
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 0px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             Table without data with merged header shows spacer colspan greater than 1
@@ -1125,13 +1134,9 @@ exports[`kol-table-stateless should render with _label="Table without data with 
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="2"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td aria-atomic="false" aria-live="polite" aria-relevant="text" class="kol-table__cell kol-table__cell--body" colspan="2" rowspan="1">
                 kol-no-entries
@@ -1150,6 +1155,9 @@ exports[`kol-table-stateless should render with _label=[{"text":"partly english"
   <template shadowrootmode="open">
     <div class="kol-table">
       <div class="kol-table__scroll-container">
+        <span aria-busy="false" class="visually-hidden" role="alert">
+          kol-table-data-loaded
+        </span>
         <table aria-labelledby="caption" class="kol-table__table" style="min-width: 180px;">
           <caption class="kol-table__caption kol-table__focus-element" id="caption">
             <span>
@@ -1172,13 +1180,9 @@ exports[`kol-table-stateless should render with _label=[{"text":"partly english"
             </tr>
           </thead>
           <tbody class="kol-table__body">
-            <div class="kol-table__loader">
-              <div class="kol-spin">
-                <span aria-busy="false" class="visually-hidden" role="alert">
-                  kol-table-data-loaded
-                </span>
-              </div>
-            </div>
+            <tr aria-hidden="true" class="kol-table__loader">
+              <td class="kol-table__loader-cell" colspan="1"></td>
+            </tr>
             <tr class="kol-table__row kol-table__row--body">
               <td aria-atomic="false" aria-live="polite" aria-relevant="text" class="kol-table__cell kol-table__cell--body" colspan="1" rowspan="1">
                 kol-no-entries
