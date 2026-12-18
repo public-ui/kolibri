@@ -16,6 +16,24 @@ test.describe('kol-split-button', () => {
 		await expect(popover).not.toBeVisible();
 	});
 
+	test('should focus the secondary button after closing the popover from inside', async ({ page }) => {
+		await page.setContent(`<kol-split-button _label="Sample Button"><button id="close">Close</button></kol-split-button>`);
+		const splitButton = page.locator('kol-split-button');
+
+		const secondaryButton = splitButton.locator('.kol-split-button__secondary-button');
+		const popover = splitButton.locator('.kol-popover');
+
+		await secondaryButton.click();
+		await expect(popover).toBeVisible();
+		await splitButton.locator('#close').focus();
+		await splitButton.evaluate((el: HTMLKolSplitButtonElement) => el.closePopup());
+		await expect(popover).not.toBeVisible();
+
+		// Without the focus restoration the active element falls back to the body.
+		const focused = await page.evaluate(() => document.activeElement?.tagName ?? '');
+		expect(focused).toBe('KOL-SPLIT-BUTTON');
+	});
+
 	test.describe('click() method', () => {
 		test('should activate primary button when click() method is called', async ({ page }) => {
 			await page.setContent('<kol-split-button _label="Primary Action">Dropdown contents</kol-split-button>');
