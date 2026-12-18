@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 
 import type { AlignPropType } from '@public-ui/components';
 import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react';
+import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
 import { DrawerRadioAlign } from './partials/align';
@@ -41,22 +42,24 @@ export const DrawerBasic: FC = () => {
 			/>
 
 			<div className="flex flex-wrap gap-4">
-				<KolDrawer
-					ref={drawerElement}
-					_label="I am a drawer"
-					_level={2}
-					_align={align}
-					_hasCloser={hasCloser}
-					_on={{ onClose: () => console.log('Drawer onClose triggered!'), onToggle: (open) => console.log('Drawer onToggle triggered!', open) }}
-				>
-					<div className={align === 'left' || align === 'right' ? 'drawer-content-vertical' : ''}>
-						<p className="mt-0">
-							Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
-							voluptua.
-						</p>
-						<KolButton _label="Close drawer" _on={{ onClick: () => drawerElement.current?.close() }} />
-					</div>
-				</KolDrawer>
+				<SampleBlock id="drawer" overlay>
+					<KolDrawer
+						ref={drawerElement}
+						_label="I am a drawer"
+						_level={2}
+						_align={align}
+						_hasCloser={hasCloser}
+						_on={{ onClose: () => console.log('Drawer onClose triggered!'), onToggle: (open) => console.log('Drawer onToggle triggered!', open) }}
+					>
+						<div className={align === 'left' || align === 'right' ? 'drawer-content-vertical' : ''}>
+							<p className="mt-0">
+								Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed
+								diam voluptua.
+							</p>
+							<KolButton _label="Close drawer" _on={{ onClick: () => drawerElement.current?.close() }} />
+						</div>
+					</KolDrawer>
+				</SampleBlock>
 				<KolButton _label="Open drawer" _on={{ onClick: () => drawerElement.current?.showModal() }} />
 			</div>
 		</>

@@ -2,6 +2,11 @@
 @use '../@shared/global' as *;
 
 @layer kol-component {
+	:host {
+		// overrides global lineheight so component is really inline
+		line-height: inherit;
+	}
+
 	.kol-quote {
 		display: inline;
 		margin: 0;
