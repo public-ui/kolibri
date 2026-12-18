@@ -32,6 +32,7 @@ const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
 
 ROUTES.set('abbr/basic');
 ROUTES.set('accordion/basic');
+ROUTES.set('accordion/headlines');
 ROUTES.set('alert/basic');
 ROUTES.set('alert/card-msg');
 ROUTES.set('alert/html', {
