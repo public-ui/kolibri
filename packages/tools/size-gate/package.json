@@ -16,9 +16,6 @@
 		"name": "Informationstechnikzentrum Bund",
 		"email": "kolibri@itzbund.de"
 	},
-	"engines": {
-		"pnpm": "^12"
-	},
 	"type": "module",
 	"description": "Tracks the artifact size of the KoliBri components and themes, renders a treemap and gates size regressions against a committed baseline.",
 	"bin": {

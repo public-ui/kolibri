@@ -15,9 +15,6 @@
 		"name": "Informationstechnikzentrum Bund",
 		"email": "kolibri@itzbund.de"
 	},
-	"engines": {
-		"pnpm": "^12"
-	},
 	"type": "module",
 	"description": "Provides utility to run visual regression tests for themes.",
 	"scripts": {
