@@ -35,6 +35,17 @@ If you find an error in the source code, you can report it to our ticket system.
 
 It would be even better if you suggested a solution to us as a pull request.
 
+## AI-assisted contributions
+
+Contributions created in whole or in part with AI tools are welcome — under the same quality bar as any other change. If your contribution contains a non-trivial AI share (substantial code, logic, or documentation produced by AI tools), you must:
+
+- **Sign the CLA.** The CLA (v1.1) includes an AI chapter covering the right to submit AI-generated content and your full responsibility for it. Signatures from previous CLA versions do not carry over — every contributor signs the current version once. See [docs/CLA.md](docs/CLA.md).
+- **Disclose the AI share.** State the tool and model in the pull request description, or per commit as an `Assisted-by: <tool>:<model>` trailer.
+- **Review and test everything yourself.** Submit only output you have read, understood, and tested. AI-generated code meets the same security and test standards as any other change.
+- **Respond as a human.** Reviewer feedback must be answered by you, not pasted through an AI.
+
+Pull requests that do not disclose a non-trivial AI share may be closed without review. Unsolicited drive-by submissions without a signed CLA are closed without response after 14 days.
+
 ## Further development
 
 You can request new features by submitting an issue to our ticket system. If you would like to implement a new function, please note the following steps for further action:

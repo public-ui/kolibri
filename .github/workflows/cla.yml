@@ -27,13 +27,23 @@ jobs:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           PERSONAL_ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
-          path-to-signatures: 'cla/kolibri/signatures-v1.0.json'
-          path-to-document: 'https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md' # e.g. a CLA or a DCO document
+          path-to-signatures: 'cla/kolibri/signatures-v1.1.json'
+          path-to-document: 'https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md' # v1.1, includes the AI-generated content chapter
           remote-organization-name: 'public-ui'
           remote-repository-name: '.github-private'
           # branch should not be protected
           branch: 'main'
           allowlist: actions-user,bot*,Copilot,claude,codex,copilot-swe-agent[bot],mistral-vibe
+          custom-notsigned-prcomment: |
+            **CLA Assistant Lite bot** has not detected a CLA signature yet.
+
+            Please read the [Collaboration Agreement](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md). The [German version](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md#kollaborationsvereinbarung-cla-v11) is authoritative.
+
+            Then comment this sentence on this pull request:
+            `I have read the CLA Document and I hereby sign the CLA`
+
+            If your contribution was created in whole or in part with AI tools, the [AI chapter](https://github.com/public-ui/kolibri/blob/develop/docs/CLA.md#ai-generated-content) applies to you. Please disclose the AI share per commit (`Assisted-by: <tool>:<model>` trailer) or in the pull request description.
+          custom-allsigned-prcomment: 'All contributors have signed the CLA. Thank you!'
 
           #below are the optional inputs - If the optional inputs are not given, then default values will be taken
           #remote-organization-name: enter the remote organization name where the signatures should be stored (Default is storing the signatures in the same repository)
