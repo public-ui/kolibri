@@ -705,7 +705,7 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: Set<'bottom' | 'left' | 'right' | 'top'>;
 			};
 			label: {
-				modifiers: Set<'markdown'>;
+				modifiers: null;
 			};
 			slot: {
 				modifiers: null;
@@ -1372,7 +1372,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		elements: {
 			container: { modifiers: null },
 			icon: { modifiers: new Set(['bottom', 'left', 'right', 'top']) },
-			label: { modifiers: new Set(['markdown']) },
+			label: { modifiers: null },
 			slot: { modifiers: null },
 		},
 		modifiers: new Set(['has-badge', 'hide-label']),

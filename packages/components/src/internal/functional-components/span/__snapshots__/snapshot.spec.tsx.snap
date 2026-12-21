@@ -3,7 +3,7 @@
 exports[`SpanFC should allow markdown in label 1`] = `
 <span class="kol-span">
   <span class="kol-span__container">
-    <span class="kol-span__label kol-span__label--markdown">
+    <span class="kol-span__label">
       <strong>
         Bold Label
       </strong>
