@@ -1253,7 +1253,9 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
               <div class="kol-popover__arrow kol-popover__arrow--right"></div>
               <div class="kol-popover-button__popover--styled">
-                Ich bin ein Hinweis.
+                <span class="kol-popover-button__content--markdown">
+                  Ich bin ein Hinweis.
+                </span>
               </div>
             </div>
           </div>
@@ -2318,7 +2320,9 @@ exports[`kol-input-radio should render with _label="Label" _name="field" _placeh
             <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
               <div class="kol-popover__arrow kol-popover__arrow--right"></div>
               <div class="kol-popover-button__popover--styled">
-                Ich bin ein Hinweis.
+                <span class="kol-popover-button__content--markdown">
+                  Ich bin ein Hinweis.
+                </span>
               </div>
             </div>
           </div>

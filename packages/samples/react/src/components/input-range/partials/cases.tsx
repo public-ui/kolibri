@@ -59,7 +59,6 @@ export const InputRangeCases = forwardRef<HTMLKolInputRangeElement, InputRangeCa
 						_label: 'hint',
 						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
 						_icons: 'kolicon-alert-info',
-						_allowMarkdown: true,
 					}}
 				/>
 			</SampleBlock>
