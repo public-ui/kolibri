@@ -1,0 +1,1 @@
+import{k as e,l as t}from"./props-from-config-B0b7wkTa-DIllM-x7.js";var n=t(`src`,``,e);export{n as t};
