@@ -1,1 +1,0 @@
-import{k as e,l as t}from"./props-from-config-Bgruyej4-DOUiDHzp.js";var n=t(`value`,void 0,e);export{n as t};
