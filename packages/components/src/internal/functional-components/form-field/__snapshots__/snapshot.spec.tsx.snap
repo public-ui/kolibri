@@ -5,7 +5,7 @@ exports[`FormFieldFC renders a character limit hint 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -26,7 +26,7 @@ exports[`FormFieldFC renders a counter 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -48,7 +48,7 @@ exports[`FormFieldFC renders a hidden label shown as tooltip 1`] = `
   <label class="kol-form-field__label" for="field-nonce" hidden="">
     <span class="kol-form-field__label-text kol-span kol-span--has-badge">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -65,7 +65,7 @@ exports[`FormFieldFC renders a hidden label shown as tooltip 1`] = `
         <div class="kol-tooltip__arrow"></div>
         <span class="kol-span kol-span--has-badge kol-tooltip__content" id="field-label-nonce">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -85,7 +85,7 @@ exports[`FormFieldFC renders a hidden message 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -117,7 +117,7 @@ exports[`FormFieldFC renders a hint 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -138,7 +138,7 @@ exports[`FormFieldFC renders a touched error message 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -170,7 +170,7 @@ exports[`FormFieldFC renders a variant and a field class 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -196,7 +196,7 @@ exports[`FormFieldFC renders required, read-only and disabled 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -217,7 +217,7 @@ exports[`FormFieldFC renders the default 1`] = `
   <label class="kol-form-field__label" for="field-nonce" id="field-label-nonce">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>

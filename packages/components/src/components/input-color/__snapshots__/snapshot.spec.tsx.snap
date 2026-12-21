@@ -7,7 +7,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span kol-span--has-badge">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -38,7 +38,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -66,7 +66,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -94,7 +94,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" hidden="">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -114,7 +114,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
             <div class="kol-tooltip__arrow"></div>
             <span class="kol-span kol-tooltip__content" id="input-color-label-nonce">
               <span class="kol-span__container">
-                <span class="kol-span__label md">
+                <span class="kol-span__label kol-span__label--markdown">
                   Label
                 </span>
                 <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -135,7 +135,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -166,7 +166,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -200,7 +200,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -232,7 +232,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -264,7 +264,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -302,7 +302,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
             <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
               <div class="kol-popover__arrow kol-popover__arrow--right"></div>
               <div class="kol-popover-button__popover--styled">
-                <span class="md">
+                <span class="kol-popover-button__content--markdown">
                   Ich bin ein Hinweis.
                 </span>
               </div>
@@ -329,7 +329,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -371,7 +371,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -413,7 +413,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -441,7 +441,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -469,7 +469,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span kol-span--has-badge">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -500,7 +500,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -555,7 +555,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span kol-span--has-badge">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -591,7 +591,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -624,7 +624,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -657,7 +657,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" hidden="">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -682,7 +682,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
             <div class="kol-tooltip__arrow"></div>
             <span class="kol-span kol-tooltip__content" id="input-color-label-nonce">
               <span class="kol-span__container">
-                <span class="kol-span__label md">
+                <span class="kol-span__label kol-span__label--markdown">
                   Label
                 </span>
                 <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -703,7 +703,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -739,7 +739,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -778,7 +778,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -815,7 +815,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -852,7 +852,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -890,7 +890,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
             <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
               <div class="kol-popover__arrow kol-popover__arrow--right"></div>
               <div class="kol-popover-button__popover--styled">
-                <span class="md">
+                <span class="kol-popover-button__content--markdown">
                   Ich bin ein Hinweis.
                 </span>
               </div>
@@ -922,7 +922,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -969,7 +969,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1016,7 +1016,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1049,7 +1049,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1082,7 +1082,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span kol-span--has-badge">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1118,7 +1118,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1178,7 +1178,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1211,7 +1211,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1244,7 +1244,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1277,7 +1277,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1305,7 +1305,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1333,7 +1333,7 @@ exports[`kol-input-color should render with _label="Label" _name="field" _placeh
       <label class="kol-form-field__label" for="input-color-nonce" id="input-color-label-nonce">
         <span class="kol-form-field__label-text kol-span">
           <span class="kol-span__container">
-            <span class="kol-span__label md">
+            <span class="kol-span__label kol-span__label--markdown">
               Label
             </span>
             <span aria-hidden="true" class="kol-span__slot" hidden="">

@@ -38,7 +38,7 @@ exports[`FieldControlFC renders a hidden label as tooltip 1`] = `
       <div class="kol-tooltip__arrow"></div>
       <span class="kol-span kol-tooltip__content" id="id-label">
         <span class="kol-span__container">
-          <span class="kol-span__label md">
+          <span class="kol-span__label kol-span__label--markdown">
             Label
           </span>
           <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -49,7 +49,7 @@ exports[`FieldControlFC renders a hidden label as tooltip 1`] = `
   <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="id">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -67,7 +67,7 @@ exports[`FieldControlFC renders a hint 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -88,7 +88,7 @@ exports[`FieldControlFC renders a merged class 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -106,7 +106,7 @@ exports[`FieldControlFC renders a touched error 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -124,7 +124,7 @@ exports[`FieldControlFC renders disabled, required and read-only 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -142,7 +142,7 @@ exports[`FieldControlFC renders no hint 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -160,7 +160,7 @@ exports[`FieldControlFC renders the default 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -175,7 +175,7 @@ exports[`FieldControlFC renders the label on the left 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -196,7 +196,7 @@ exports[`FieldControlFC renders the label on the right 1`] = `
   <label class="kol-field-control__label" for="id" id="id-label">
     <span class="kol-field-control__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -211,7 +211,7 @@ exports[`FormFieldFC as fieldset renders a legend and the horizontal orientation
   <legend class="kol-form-field__label kol-form-field__label--legend" id="id-label">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
@@ -229,7 +229,7 @@ exports[`FormFieldFC as fieldset renders a legend and the vertical orientation 1
   <legend class="kol-form-field__label kol-form-field__label--legend" id="id-label">
     <span class="kol-form-field__label-text kol-span">
       <span class="kol-span__container">
-        <span class="kol-span__label md">
+        <span class="kol-span__label kol-span__label--markdown">
           Label
         </span>
         <span aria-hidden="true" class="kol-span__slot" hidden=""></span>

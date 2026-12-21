@@ -5,7 +5,6 @@ import { isString } from 'lodash-es';
 import type { IconOrIconClass, KoliBriAllIcons, KoliBriCustomIcon, KoliBriIconsProp, LabelLangSegmentsPropType } from '../../../schema';
 import { showExpertSlot } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
-import clsx from '../../../utils/clsx';
 import { md } from '../../../utils/markdown';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import type { FunctionalComponentProps } from '../generic-types';
@@ -86,7 +85,7 @@ function renderLabel(label: LabelLangSegmentsPropType, hideLabel: boolean, allow
 		);
 	} else {
 		if (allowMarkdown) {
-			return <span class={clsx(spanBem('label'), 'md')} innerHTML={md(label)} />;
+			return <span class={spanBem('label', { markdown: true })} innerHTML={md(label)} />;
 		}
 		if (badgeText) {
 			return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label, badgeText)}</span>;

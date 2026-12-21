@@ -80,7 +80,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 				<span>
 					<PopoverButtonFC {...infoPopover.popoverButton}>
 						<div class="kol-popover-button__popover--styled">
-							<span class="md" innerHTML={md(infoPopover.content)} />
+							<span class="kol-popover-button__content--markdown" innerHTML={md(infoPopover.content)} />
 						</div>
 					</PopoverButtonFC>
 				</span>

@@ -1025,7 +1025,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1346,7 +1346,7 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1751,7 +1751,7 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -2328,7 +2328,7 @@ exports[`kol-table-stateful should render with pagination object on the second p
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -2854,7 +2854,7 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -3098,7 +3098,7 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
                 <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
                   <span class="kol-form-field__label-text kol-span">
                     <span class="kol-span__container">
-                      <span class="kol-span__label md">
+                      <span class="kol-span__label kol-span__label--markdown">
                         kol-entries-per-site
                       </span>
                       <span aria-hidden="true" class="kol-span__slot" hidden="">
