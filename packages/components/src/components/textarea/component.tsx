@@ -156,7 +156,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element not focusable and ignore all events. A disabled field is skipped when
+	 * tabbing through the form, so screen readers do not announce it while tabbing — use `_readOnly`
+	 * instead when its content must stay readable for everyone.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
