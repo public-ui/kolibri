@@ -57,6 +57,10 @@ This enables:
 - Possibility for package-specific customizations
 - Easy maintenance of the central configuration
 
+### KoliBri rules
+
+The custom `kolibri/*` rules of [`@public-ui/stylelint-rules`](../packages/tools/stylelint-rules/README.md) keep the SCSS of components and themes inside the KoliBri layer architecture. `kolibri/common-require-to-rem` reports raw `px`/`rem` lengths as a warning: declare lengths with the `to-rem()` function of `@public-ui/components` so they follow the `--kolibri-root-font-size` token. Borders, outlines and shadows are exempt by default — their lengths must not scale with the font — and the exemption is extendable through the `ignoreProperties` option.
+
 ## Dependencies
 
 The required Stylelint packages are installed as devDependencies in the root `package.json`:

@@ -131,6 +131,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 
 	/**
 	 * Adjusts the height of the element to its content.
+	 *
+	 * The native resize grip is mouse-only, so keyboard users cannot resize the textarea with it —
+	 * this option grows the textarea with the input instead.
 	 * @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved
 	 */
 	@Prop()
