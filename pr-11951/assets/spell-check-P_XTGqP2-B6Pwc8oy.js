@@ -1,0 +1,1 @@
+import{O as e,f as t}from"./base-web-component-DA-CPrBx-noFUARmD.js";var n=t(`spellCheck`,void 0,e);export{n as t};
