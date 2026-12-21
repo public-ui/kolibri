@@ -137,6 +137,7 @@ export class KolInputNumber
 
 	/**
 	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 * @deprecated Plain text is backward-compatible with markdown and markdown semantics render as HTML directly, so the property is removed in v5.
 	 */
 	@Prop()
 	public _allowMarkdown?: AllowMarkdownPropType = false;

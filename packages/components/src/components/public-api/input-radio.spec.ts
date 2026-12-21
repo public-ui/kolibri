@@ -27,7 +27,7 @@ const KOL_INPUT_RADIO_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AllowMarkdownPropType',
 		required: false,
-		doc: 'Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.',
+		doc: 'Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`. @deprecated Plain text is backward-compatible with markdown and markdown semantics render as HTML directly, so the property is removed in v5.',
 		default: 'false',
 	},
 	_ariaDetails: {
