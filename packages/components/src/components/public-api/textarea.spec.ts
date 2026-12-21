@@ -33,7 +33,7 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AdjustHeightPropType',
 		required: false,
-		doc: 'Adjusts the height of the element to its content. @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved',
+		doc: 'Adjusts the height of the element to its content. The native resize grip is mouse-only, so keyboard users cannot resize the textarea with it — this option grows the textarea with the input instead. @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved',
 		default: 'false',
 	},
 	_ariaDetails: {
