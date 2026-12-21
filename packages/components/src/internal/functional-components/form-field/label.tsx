@@ -81,9 +81,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 				   line box, which sets the height of the label row. */
 				<span>
 					<PopoverButtonFC {...infoPopover.popoverButton}>
-						<div class="kol-popover-button__popover--styled">
-							{infoPopover.allowMarkdown ? <span class="kol-popover-button__content--markdown" innerHTML={md(infoPopover.content)} /> : infoPopover.content}
-						</div>
+						<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
 					</PopoverButtonFC>
 				</span>
 			)}
