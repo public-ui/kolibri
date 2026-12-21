@@ -260,6 +260,35 @@ Selectors are flat BEM classes. `@at-root` and capturing the parent selector in 
 }
 ```
 
+### `kolibri/common-require-to-rem`
+
+Lengths follow the root font size: declare them with the `to-rem()` function from `@public-ui/components` instead of raw `px` or `rem` values. A raw `px` stays fixed on every device, and a raw `rem` is bound to the browser default instead of the `--kolibri-root-font-size` token. The rule reports as a warning.
+
+Properties whose lengths must not scale are exempt by default — borders, outlines and shadows would distort their drawing if they grew with the font. The `ignoreProperties` secondary option adds further properties to the exemption:
+
+```scss
+// ❌
+.kol-alert {
+	font-size: 16px;
+	width: 20rem;
+}
+
+// ✅
+.kol-alert {
+	font-size: to-rem(16);
+	width: to-rem(20);
+	border-radius: 4px; // exempt by default: must not scale
+}
+```
+
+```json
+{
+	"rules": {
+		"kolibri/common-require-to-rem": [true, { "ignoreProperties": ["padding"] }]
+	}
+}
+```
+
 ### `kolibri/common-z-index-layers`
 
 KoliBri reserves two z-index layers ([ADR-019](https://github.com/public-ui/kolibri/blob/develop/docs/arc42/09-architecture-decisions.md#adr-019-reserved-z-index-layers)): `1` to `10` for the stacking inside a component and `1001` to `1010` for elements above the application, such as tooltips and the skip navigation. `0`, `auto` and the CSS-wide keywords set no layer of their own. Every `z-index` has a comment directly above it that names what the element lies above or below. A variable or `var()` is reported, since its value cannot be checked.
