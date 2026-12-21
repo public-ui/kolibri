@@ -85,7 +85,7 @@ function renderLabel(label: LabelLangSegmentsPropType, hideLabel: boolean, allow
 		);
 	} else {
 		if (allowMarkdown) {
-			return <span class={spanBem('label', { markdown: true })} innerHTML={md(label)} />;
+			return <span class={spanBem('label')} innerHTML={md(label)} />;
 		}
 		if (badgeText) {
 			return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label, badgeText)}</span>;
