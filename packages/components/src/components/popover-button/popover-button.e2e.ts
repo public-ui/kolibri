@@ -156,6 +156,47 @@ test.describe('kol-popover-button', () => {
 			// Close with Escape
 			await page.keyboard.press('Escape');
 			await expect(popover).not.toBeVisible();
+			await expect(button).toBeFocused();
 		});
+
+		test('should return focus to the trigger when Escape closes focused popover content', async ({ page }) => {
+			await page.setContent(`
+				<kol-popover-button _label="Toggle popover">
+					<a href="#help">Help</a>
+				</kol-popover-button>
+			`);
+
+			const button = page.getByRole('button', { name: 'Toggle popover' });
+			const popover = page.locator('.kol-popover');
+			const link = page.getByRole('link', { name: 'Help' });
+
+			await button.focus();
+			await page.keyboard.press('Enter');
+			await expect(popover).toBeVisible();
+			await page.keyboard.press('Tab');
+			await expect(link).toBeFocused();
+
+			await page.keyboard.press('Escape');
+			await expect(popover).not.toBeVisible();
+			await expect(button).toBeFocused();
+		});
+	});
+
+	test('should leave focus on the outside button when it dismisses the popover', async ({ page }) => {
+		await page.setContent(`
+			<kol-popover-button _label="Toggle popover">
+				<a href="#help">Help</a>
+			</kol-popover-button>
+			<button>Outside</button>
+		`);
+
+		const popover = page.locator('.kol-popover');
+		const outside = page.getByRole('button', { name: 'Outside' });
+		await page.getByRole('button', { name: 'Toggle popover' }).click();
+		await expect(popover).toBeVisible();
+		await page.getByRole('link', { name: 'Help' }).focus();
+		await outside.click();
+		await expect(popover).not.toBeVisible();
+		await expect(outside).toBeFocused();
 	});
 });
