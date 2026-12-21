@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-textarea` (28 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-textarea` (29 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -34,6 +34,13 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		type: 'AdjustHeightPropType',
 		required: false,
 		doc: 'Adjusts the height of the element to its content. @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved',
+		default: 'false',
+	},
+	_allowMarkdown: {
+		kind: 'prop',
+		type: 'AllowMarkdownPropType',
+		required: false,
+		doc: 'Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.',
 		default: 'false',
 	},
 	_ariaDetails: {

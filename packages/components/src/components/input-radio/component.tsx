@@ -15,6 +15,7 @@ import { inputRadioPropsConfig } from '../../internal/functional-components/inpu
 import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
 import { radioOptionsProp, radioOrientationProp, radioValueProp, requiredProp, variantProp } from '../../internal/props';
 import type {
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	ClickableElement,
 	DisabledPropType,
@@ -90,6 +91,17 @@ export class KolInputRadio
 	public constructor() {
 		super();
 		this.initFormAssociation('radio', this._name);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -335,6 +347,7 @@ export class KolInputRadio
 
 	public componentWillLoad(): void {
 		this._touched = this._touched === true;
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
@@ -512,6 +525,7 @@ export class KolInputRadio
 				key={customId}
 				id={customId}
 				label={label}
+				allowMarkdown={this.getRenderProp('allowMarkdown')}
 				hint={option.hint}
 				hideLabel={this.getRenderProp('hideLabel')}
 				tooltipAlign={this.getRenderProp('tooltipAlign')}

@@ -94,6 +94,9 @@
 			border-radius: var(--border-radius);
 			padding: to-rem(8) to-rem(12);
 
+			// The base layer pins the font styles of the tooltip, so the theme typeface is restated here.
+			font-family: var(--font-family);
+			font-size: var(--font-size);
 			line-height: 1.5;
 		}
 	}

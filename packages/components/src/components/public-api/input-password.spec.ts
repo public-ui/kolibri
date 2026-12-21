@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-password` (28 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-input-password` (29 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_PASSWORD_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -28,6 +28,13 @@ const KOL_INPUT_PASSWORD_PUBLIC_API: PublicApiContract = {
 		type: 'AccessKeyPropType',
 		required: false,
 		doc: "Defines the key combination that can be used to trigger or focus the component's interactive element.",
+	},
+	_allowMarkdown: {
+		kind: 'prop',
+		type: 'AllowMarkdownPropType',
+		required: false,
+		doc: 'Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.',
+		default: 'false',
 	},
 	_ariaDetails: {
 		kind: 'prop',

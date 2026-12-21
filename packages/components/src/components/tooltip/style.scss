@@ -52,6 +52,17 @@
 			position: relative;
 			// content is above everything except skipnav
 			z-index: 1008;
+
+			/*
+			 * The floating tooltip inherits font styles across the shadow boundary from whatever the
+			 * page sets on the host element, so the base pins the a11y defaults here. A theme with its
+			 * own typeface restates it in the theme layer, which sits above this one.
+			 */
+			font-family: var(--kol-a11y-font-family);
+			font-size: to-rem(16);
+			line-height: 1;
+			letter-spacing: normal;
+			word-spacing: normal;
 		}
 	}
 

@@ -7,6 +7,7 @@ import { selectPropsConfig } from '../../internal/functional-components/select/a
 import { BaseSelectWebComponent } from '../../internal/functional-components/select/base-web-component';
 import type {
 	AccessKeyPropType,
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	DisabledPropType,
 	FocusableElement,
@@ -78,6 +79,17 @@ export class KolSelect extends BaseSelectWebComponent implements FocusableElemen
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyAccessKey(value);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -348,6 +360,7 @@ export class KolSelect extends BaseSelectWebComponent implements FocusableElemen
 	public componentWillLoad(): void {
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);

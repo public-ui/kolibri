@@ -1,4 +1,5 @@
 import {
+	allowMarkdownProp,
 	ariaDetailsProp,
 	disabledProp,
 	hideLabelProp,
@@ -22,6 +23,7 @@ import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 export const formFieldBasePropsConfig = {
 	required: [labelWithExpertSlotProp],
 	optional: [
+		allowMarkdownProp,
 		ariaDetailsProp,
 		disabledProp,
 		hideLabelProp,

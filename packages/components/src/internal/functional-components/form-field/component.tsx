@@ -30,6 +30,8 @@ export type FormFieldFCProps = Omit<JSXBase.HTMLAttributes<HTMLDivElement>, 'ref
 	msg?: Stringified<MsgPropType>;
 	hint?: string;
 	label: LabelLangSegmentsPropType;
+	/** Renders `label` as the Markdown subset documented on `AllowMarkdownPropType`. */
+	allowMarkdown?: boolean;
 	/** Space-separated IDs the root element references through `aria-describedby`. */
 	ariaDescribedBy?: string;
 	hideLabel?: boolean;
@@ -101,6 +103,7 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 		hideMsg,
 		hideLabel,
 		label,
+		allowMarkdown,
 		infoPopover,
 		hint,
 		accessKey,
@@ -154,6 +157,7 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 					hasExpertSlot={hasExpertSlot}
 					hideLabel={hideLabel}
 					label={label}
+					allowMarkdown={allowMarkdown}
 					accessKey={accessKey}
 					shortKey={shortKey}
 					readOnly={readOnly}
@@ -171,7 +175,14 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 				{children}
 				{showTooltip && (
 					<div class={formFieldBem('tooltip')}>
-						<TooltipFC badgeText={badgeText || ''} label={label} align={tooltipAlign} id={createRelatedUniqueId(id, 'label')} refFloating={refTooltip} />
+						<TooltipFC
+							badgeText={badgeText || ''}
+							label={label}
+							align={tooltipAlign}
+							id={createRelatedUniqueId(id, 'label')}
+							allowMarkdown={allowMarkdown}
+							refFloating={refTooltip}
+						/>
 					</div>
 				)}
 			</div>

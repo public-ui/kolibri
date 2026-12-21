@@ -13,6 +13,7 @@ import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
+	allowMarkdownProp,
 	ariaDetailsProp,
 	disabledProp,
 	hideLabelProp,
@@ -170,6 +171,10 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	}
 
 	// --- Prop application (the concrete element's watchers delegate here) ---
+
+	protected applyAllowMarkdown(value?: boolean): void {
+		this.applyProp(allowMarkdownProp, value);
+	}
 
 	protected applyAriaDetails(value?: string): void {
 		this.applyProp(ariaDetailsProp, value);
@@ -412,6 +417,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 			msg: shared.getRenderProp('msg'),
 			hint: shared.getRenderProp('hint'),
 			label,
+			allowMarkdown: shared.getRenderProp('allowMarkdown'),
 			hideLabel: shared.getRenderProp('hideLabel'),
 			hideMsg: shared.getRenderProp('hideMsg'),
 			touched: shared.getRenderProp('touched'),

@@ -15,6 +15,8 @@ const fieldControlBem = bem.forBlock('kol-field-control');
 export type FieldControlFCProps = Omit<JSXBase.HTMLAttributes<HTMLDivElement>, 'id' | 'ref'> & {
 	id: string;
 	label: LabelLangSegmentsPropType;
+	/** Renders `label` as the Markdown subset documented on `AllowMarkdownPropType`. */
+	allowMarkdown?: boolean;
 	hint?: string;
 	hideLabel?: boolean;
 	labelAlign?: LabelAlignPropType;
@@ -60,6 +62,7 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 		class: classNames,
 		id,
 		label,
+		allowMarkdown,
 		hint,
 		hideLabel,
 		labelAlign,
@@ -93,7 +96,14 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 	const renderTooltip = (): VNode | null =>
 		showTooltip ? (
 			<div class="kol-form-field__tooltip">
-				<TooltipFC badgeText={badgeText || ''} label={label} align={tooltipAlign} id={createRelatedUniqueId(id, 'label')} refFloating={refTooltip} />
+				<TooltipFC
+					badgeText={badgeText || ''}
+					label={label}
+					align={tooltipAlign}
+					id={createRelatedUniqueId(id, 'label')}
+					allowMarkdown={allowMarkdown}
+					refFloating={refTooltip}
+				/>
 			</div>
 		) : null;
 	const renderLabel = (): VNode => (
@@ -105,6 +115,7 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 			omitId={showTooltip}
 			hasExpertSlot={hasExpertSlot}
 			label={label}
+			allowMarkdown={allowMarkdown}
 			accessKey={accessKey}
 			shortKey={shortKey}
 			infoPopover={infoPopover}

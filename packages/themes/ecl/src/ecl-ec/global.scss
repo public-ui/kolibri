@@ -14,6 +14,8 @@
 			border-radius: 2px;
 			padding: to-rem(4) to-rem(8);
 
+			// The base layer pins the font styles of the tooltip, so the theme typeface is restated here.
+			font-family: var(--ecl-font-family-default);
 			font-size: to-rem(14);
 			line-height: 1.2;
 			border: 1px solid #626262;

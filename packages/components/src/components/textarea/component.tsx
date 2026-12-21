@@ -28,6 +28,7 @@ import {
 import type {
 	AccessKeyPropType,
 	AdjustHeightPropType,
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	ClickableElement,
 	DisabledPropType,
@@ -137,6 +138,17 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	@Watch('_adjustHeight')
 	public watchAdjustHeight(value?: AdjustHeightPropType): void {
 		this.applyProp(adjustHeightProp, value);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -473,6 +485,7 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
 		this.watchAdjustHeight(this._adjustHeight);
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchDisabled(this._disabled);
 		this.watchHasCounter(this._hasCounter);
 		this.watchHideLabel(this._hideLabel);

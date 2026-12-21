@@ -18,6 +18,7 @@ import { acceptProp, accessKeyProp, horizontalIconsProp, multipleProp, requiredP
 import type {
 	AcceptPropType,
 	AccessKeyPropType,
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	ClickableElement,
 	DisabledPropType,
@@ -122,6 +123,17 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -392,6 +404,7 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 		this._touched = this._touched === true;
 		this.watchAccept(this._accept);
 		this.watchAccessKey(this._accessKey);
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);

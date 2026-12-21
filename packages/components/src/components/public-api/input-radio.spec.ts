@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-radio` (18 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-input-radio` (19 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_RADIO_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -22,6 +22,13 @@ const KOL_INPUT_RADIO_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Returns the current value.',
+	},
+	_allowMarkdown: {
+		kind: 'prop',
+		type: 'AllowMarkdownPropType',
+		required: false,
+		doc: 'Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.',
+		default: 'false',
 	},
 	_ariaDetails: {
 		kind: 'prop',

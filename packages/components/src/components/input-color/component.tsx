@@ -22,6 +22,7 @@ import {
 } from '../../internal/props';
 import type {
 	AccessKeyPropType,
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	AutoCompletePropType,
 	ClickableElement,
@@ -102,6 +103,17 @@ export class KolInputColor
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyProp(accessKeyProp, value);
 		validateAccessAndShortKey(value, this._shortKey);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -368,6 +380,7 @@ export class KolInputColor
 
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchAutoComplete(this._autoComplete);
 		this.watchDisabled(this._disabled);

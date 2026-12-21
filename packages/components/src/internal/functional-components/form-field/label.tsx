@@ -23,6 +23,8 @@ export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement
 	/** `legend` labels the fieldset of a radio group. */
 	component?: 'label' | 'legend';
 	id: string;
+	/** Renders `label` as the Markdown subset documented on `AllowMarkdownPropType`. */
+	allowMarkdown?: boolean;
 	label?: LabelLangSegmentsPropType;
 	accessKey?: string;
 	shortKey?: string;
@@ -44,6 +46,7 @@ export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement
 export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 	component: Component = 'label',
 	id,
+	allowMarkdown,
 	baseClassName = 'kol-form-field',
 	class: classNames,
 	accessKey,
@@ -68,7 +71,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 			hidden={useTooltipInsteadOfLabel}
 			htmlFor={Component === 'legend' ? undefined : id}
 		>
-			<SpanFC class={`${baseClassName}__label-text`} label={hasExpertSlot ? '' : (label ?? '')} badgeText={badgeText}>
+			<SpanFC class={`${baseClassName}__label-text`} allowMarkdown={allowMarkdown} label={hasExpertSlot ? '' : (label ?? '')} badgeText={badgeText}>
 				<slot name="expert"></slot>
 			</SpanFC>
 			{!hasExpertSlot && readOnly && (

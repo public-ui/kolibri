@@ -14,6 +14,7 @@ import { BaseTextInputWebComponent } from '../../internal/functional-components/
 import { visibilityToggleProp } from '../../internal/props';
 import type {
 	AccessKeyPropType,
+	AllowMarkdownPropType,
 	AriaDetailsPropType,
 	AutoCompletePropType,
 	ClickableElement,
@@ -109,6 +110,17 @@ export class KolInputPassword
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
 		this.applyAccessKey(value);
+	}
+
+	/**
+	 * Defines whether the label is rendered as the Markdown subset documented on `AllowMarkdownPropType`.
+	 */
+	@Prop()
+	public _allowMarkdown?: AllowMarkdownPropType = false;
+
+	@Watch('_allowMarkdown')
+	public watchAllowMarkdown(value?: AllowMarkdownPropType): void {
+		this.applyAllowMarkdown(value);
 	}
 
 	/**
@@ -451,6 +463,7 @@ export class KolInputPassword
 		this.unsetRenderProp('smartButton');
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAllowMarkdown(this._allowMarkdown);
 		this.watchAriaDetails(this._ariaDetails);
 		this.watchAutoComplete(this._autoComplete);
 		this.watchDisabled(this._disabled);
