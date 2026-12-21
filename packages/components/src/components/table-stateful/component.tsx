@@ -5,6 +5,7 @@ import { translate } from '../../i18n';
 import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { PaginationInput, PaginationItem } from '../../internal/functional-components/pagination/item';
 import { createPaginationItem } from '../../internal/functional-components/pagination/item';
+import { clampPage, resolvePageSize } from '../../internal/functional-components/pagination/model';
 import type { TableStatefulApi } from '../../internal/functional-components/table-stateful/api';
 import { TableStatefulFC } from '../../internal/functional-components/table-stateful/component';
 import type { SortData } from '../../internal/functional-components/table-stateful/model';
@@ -24,6 +25,7 @@ import type { TablePagination } from '../../internal/props';
 import {
 	allowMultiSortProp,
 	isTablePaginationShown,
+	pageSizeOptionsProp,
 	paginationPositionProp,
 	tableDataFootProp,
 	tableDataProp,
@@ -43,6 +45,7 @@ import type {
 	KoliBriTablePaginationProps,
 	KoliBriTableSelectionKeys,
 	LabelLangSegmentsPropType,
+	Option,
 	PaginationPositionPropType,
 	SelectionChangeEventPayload,
 	SortChangeEventPayload,
@@ -398,11 +401,8 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 
 	/** Derives the displayed rows, the header cells and the paginations before every render. */
 	public componentWillRender(): void {
-		const { rows, end } = selectDisplayedData(
-			this.sortedData,
-			this.showPagination ? (this.pagination._pageSize ?? 10) : this.sortedData.length,
-			this.pagination._page || 1,
-		);
+		const pageSize = this.showPagination ? this.getDisplayedPageSize() : this.sortedData.length;
+		const { rows, end } = selectDisplayedData(this.sortedData, pageSize, this.getDisplayedPage(pageSize));
 		this.pageEndSlice = end;
 		this.applyData(rows);
 		this.applyHeaders(this.buildHeaderCells());
@@ -496,6 +496,21 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		if (this.host) {
 			dispatchDomEvent(this.host, KolEvent.sortChange, payload);
 		}
+	}
+
+	/** The page size of the pagination, so that the table shows the rows of the page the pagination shows. */
+	private getDisplayedPageSize(): number {
+		let options: Option<number>[] = [];
+		pageSizeOptionsProp.apply(this.pagination._pageSizeOptions || PAGINATION_OPTIONS, (normalized) => {
+			options = normalized;
+		});
+		return resolvePageSize(this.pagination._pageSize ?? 10, options);
+	}
+
+	/** The page the pagination shows: a page beyond its last page shows the last page. */
+	private getDisplayedPage(pageSize: number): number {
+		const page = this.pagination._page || 1;
+		return clampPage(page, pageSize, this.pagination._max || this.data.length) ?? page;
 	}
 
 	private getPaginationInput(position: PaginationPosition): PaginationInput {
