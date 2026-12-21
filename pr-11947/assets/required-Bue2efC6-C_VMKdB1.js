@@ -1,1 +1,0 @@
-import{b as e,l as t}from"./props-from-config-B0b7wkTa-MzijCF1f.js";var n=t(`required`,!1,e);export{n as t};
