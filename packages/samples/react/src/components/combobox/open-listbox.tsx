@@ -1,7 +1,9 @@
 import { KolCombobox } from '@public-ui/react-v19';
 import type { FC } from 'react';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { useSearchParams } from 'react-router';
+
+import { useOpenListbox } from '../../hooks/useOpenListbox';
 import { SampleDescription } from '../SampleDescription';
 
 export const ComboboxOpenListbox: FC = () => {
@@ -9,29 +11,11 @@ export const ComboboxOpenListbox: FC = () => {
 	const openListbox = searchParams.get('open-listbox') as string;
 	const ref = useRef<HTMLKolComboboxElement>(null);
 
-	useEffect(() => {
-		if (openListbox !== 'true') {
-			return;
-		}
-		/*
-		 * The shadow DOM and the suggestions build asynchronously, so the toggle may not open the
-		 * listbox on the first click; click once per frame until the listbox reports itself open, which
-		 * lets the visual tests photograph it in its open state.
-		 */
-		let tries = 0;
-		const fire = (): void => {
-			const root = ref.current?.shadowRoot;
-			const toggle = root?.querySelector<HTMLButtonElement>('.kol-combobox-toggle');
-			const listbox = root?.querySelector('.kol-custom-suggestions-options-group');
-			if (!toggle || !listbox || listbox.hasAttribute('hidden')) {
-				toggle?.click();
-			}
-			if (tries++ < 600) {
-				requestAnimationFrame(fire);
-			}
-		};
-		fire();
-	}, [openListbox]);
+	useOpenListbox(ref, openListbox === 'true', {
+		focus: '.kol-combobox__input',
+		listbox: '.kol-custom-suggestions-options-group',
+		toggle: '.kol-combobox-toggle',
+	});
 
 	return (
 		<>
