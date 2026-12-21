@@ -192,7 +192,11 @@ Deaktivierte Optionen in KolSelect beeinflussen die Gesamtanzahl in einigen Scre
 
 KolSelect verwendet das native HTML-Element `<select>`.
 
-Bei Verwendung von KolSelect mit der Eigenschaft `multiple` kann das native HTML-Element `<select>` Probleme mit Screenreadern verursachen. Oft wird nicht die gesamte Auswahl vorgelesen, sondern nur die letzte. Daher ist KolSelect nicht vollständig barrierefrei.
+Bei Verwendung von KolSelect mit der Eigenschaft `multiple` kann das native HTML-Element `<select>` Probleme mit Screenreadern verursachen. Oft wird nicht die gesamte Auswahl vorgelesen, sondern nur die letzte. Nutzende können weder wahrnehmen, wie viele Optionen ausgewählt sind, noch welche es sind — das herauszufinden erfordert die Navigation durch alle Optionen mit der Tastatur. Die Auswahl mehrerer Optionen erfordert zudem eine komplexe Tastenkombination (Strg plus Pfeiltasten). Die Reduzierung der Komponente auf eine einzige sichtbare Zeile (CSS `size`) verbessert das Verhalten in Chrome, verschlechtert es aber in Firefox und Safari. Daher ist KolSelect nicht vollständig barrierefrei.
+
+**Empfehlung:** Für die Mehrfachauswahl ist eine Gruppe von Checkboxen dem nativen Multiselect vorzuziehen.
+
+[🐞 GitHub Issue #10789](https://github.com/public-ui/kolibri/issues/10789)
 
 #### Eingeschränkte Styling-Möglichkeiten für `<select>`- und `<option>`-Elemente
 
