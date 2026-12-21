@@ -1,1 +1,0 @@
-import{b as e,l as t}from"./props-from-config-Bgruyej4-DWYvL-ve.js";var n=t(`readOnly`,!1,e);export{n as t};
