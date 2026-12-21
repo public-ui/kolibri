@@ -27,6 +27,9 @@
 			gap: to-rem(4);
 			order: 2;
 			grid-column: var(--form-field-grid-column-1);
+			/* The label text and the monospace access-key badge share one integer line height, so neither
+			   lands on a half pixel when centered side by side and the input below starts on a whole pixel. */
+			line-height: to-rem(24);
 
 			&--legend {
 				// legends are strange and need float to actually behave in a grid like everyone else
