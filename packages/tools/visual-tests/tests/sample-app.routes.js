@@ -197,6 +197,16 @@ ROUTES.set('input-checkbox/switch?noColumns', {
 		},
 	},
 });
+ROUTES.set('input-checkbox/switch-tooltip-markdown', {
+	// The open tooltip is position: fixed and reaches beyond its block, so the route is captured as a full page.
+	snapshot: {
+		forceFullPage: true,
+		viewportSize: {
+			width: 500,
+			height: 0,
+		},
+	},
+});
 ROUTES.set('input-color/basic?noColumns', {
 	snapshot: {
 		viewportSize: {

@@ -171,7 +171,14 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 				{children}
 				{showTooltip && (
 					<div class={formFieldBem('tooltip')}>
-						<TooltipFC badgeText={badgeText || ''} label={label} align={tooltipAlign} id={createRelatedUniqueId(id, 'label')} refFloating={refTooltip} />
+						<TooltipFC
+							badgeText={badgeText || ''}
+							label={label}
+							align={tooltipAlign}
+							id={createRelatedUniqueId(id, 'label')}
+							allowMarkdown
+							refFloating={refTooltip}
+						/>
 					</div>
 				)}
 			</div>

@@ -11,16 +11,18 @@ type TooltipFCProps = Pick<FunctionalComponentProps<TooltipApi>, 'label'> & {
 	badgeText?: string;
 	id?: string;
 	align?: TooltipAlignPropType;
+	/** Renders `label` as the Markdown subset documented on `AllowMarkdownPropType`. */
+	allowMarkdown?: boolean;
 	refFloating: (el?: HTMLDivElement) => void;
 };
 
 const tooltipBem = bem.forBlock('kol-tooltip');
 
-export const TooltipFC: FC<TooltipFCProps> = ({ label, badgeText, id, refFloating }) => {
+export const TooltipFC: FC<TooltipFCProps> = ({ label, badgeText, id, allowMarkdown, refFloating }) => {
 	return (
 		<div class={tooltipBem('floating')} hidden={!label} ref={refFloating}>
 			<div class={tooltipBem('arrow')} />
-			<SpanFC class={tooltipBem('content')} badgeText={badgeText} id={id} label={label} />
+			<SpanFC class={tooltipBem('content')} badgeText={badgeText} id={id} allowMarkdown={allowMarkdown} label={label} />
 		</div>
 	);
 };

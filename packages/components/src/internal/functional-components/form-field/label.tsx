@@ -15,8 +15,6 @@ import { SpanFC } from '../span/component';
 export type FormFieldInfoPopover = {
 	popoverButton: PopoverButtonFCProps;
 	content: string;
-	/** Renders `content` as the Markdown subset documented on `AllowMarkdownPropType`. */
-	allowMarkdown?: boolean;
 };
 
 export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement | HTMLLegendElement, 'id' | 'hidden' | 'htmlFor'>> & {
@@ -68,7 +66,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 			hidden={useTooltipInsteadOfLabel}
 			htmlFor={Component === 'legend' ? undefined : id}
 		>
-			<SpanFC class={`${baseClassName}__label-text`} label={hasExpertSlot ? '' : (label ?? '')} badgeText={badgeText}>
+			<SpanFC class={`${baseClassName}__label-text`} allowMarkdown label={hasExpertSlot ? '' : (label ?? '')} badgeText={badgeText}>
 				<slot name="expert"></slot>
 			</SpanFC>
 			{!hasExpertSlot && readOnly && (
@@ -82,7 +80,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 				<span>
 					<PopoverButtonFC {...infoPopover.popoverButton}>
 						<div class="kol-popover-button__popover--styled">
-							{infoPopover.allowMarkdown ? <span class="md" innerHTML={md(infoPopover.content)} /> : infoPopover.content}
+							<span class="md" innerHTML={md(infoPopover.content)} />
 						</div>
 					</PopoverButtonFC>
 				</span>

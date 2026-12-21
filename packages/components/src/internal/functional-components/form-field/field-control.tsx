@@ -93,7 +93,14 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 	const renderTooltip = (): VNode | null =>
 		showTooltip ? (
 			<div class="kol-form-field__tooltip">
-				<TooltipFC badgeText={badgeText || ''} label={label} align={tooltipAlign} id={createRelatedUniqueId(id, 'label')} refFloating={refTooltip} />
+				<TooltipFC
+					badgeText={badgeText || ''}
+					label={label}
+					align={tooltipAlign}
+					id={createRelatedUniqueId(id, 'label')}
+					allowMarkdown
+					refFloating={refTooltip}
+				/>
 			</div>
 		) : null;
 	const renderLabel = (): VNode => (

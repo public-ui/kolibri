@@ -1228,7 +1228,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=25 _page=3
             <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
               <span class="kol-form-field__label-text kol-span">
                 <span class="kol-span__container">
-                  <span class="kol-span__label">
+                  <span class="kol-span__label md">
                     kol-entries-per-site
                   </span>
                   <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1447,7 +1447,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
             <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
               <span class="kol-form-field__label-text kol-span">
                 <span class="kol-span__container">
-                  <span class="kol-span__label">
+                  <span class="kol-span__label md">
                     kol-entries-per-site
                   </span>
                   <span aria-hidden="true" class="kol-span__slot" hidden="">
@@ -1666,7 +1666,7 @@ exports[`kol-pagination should render with _label="Label" _on={} _max=40 _page=1
             <label class="kol-form-field__label" for="select-nonce" id="select-label-nonce">
               <span class="kol-form-field__label-text kol-span">
                 <span class="kol-span__container">
-                  <span class="kol-span__label">
+                  <span class="kol-span__label md">
                     kol-entries-per-site
                   </span>
                   <span aria-hidden="true" class="kol-span__slot" hidden="">

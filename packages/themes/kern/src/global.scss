@@ -41,6 +41,8 @@
 			max-width: to-rem(400);
 			padding: to-rem(12);
 
+			// The base layer pins the font styles of the tooltip, so the theme typeface is restated here.
+			font-family: var(--font-family);
 			line-height: 1.55;
 		}
 	}

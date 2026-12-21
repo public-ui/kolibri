@@ -659,3 +659,33 @@ runtime data such as bound objects or JSON attributes.
 ## Toaster is removed
 
 The Toaster Component and the ToasterService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).
+
+## Removal of the `_allowMarkdown` property, labels render as markdown
+
+The `_allowMarkdown` property is **removed**: it existed on the form fields and inside the
+`_infoPopover` object in v4 and is deprecated there. The label, the label tooltip and the info
+popover content render as the markdown subset (bold, italic, strikethrough, inline code, line
+breaks, links to http(s) URLs) **without** the property now.
+
+No content changes with the removal: plain text is backward-compatible with markdown, because the
+markdown renderer passes it through unchanged. Markdown syntax that an application used without the
+property in v4 now renders as HTML instead of its literal characters — a label like
+`Read the [documentation](https://public-ui.github.io)` shows a link now. Remove the literal syntax
+from labels that should keep their characters.
+
+**Before (v4):**
+
+```tsx
+<KolInputCheckbox _label="Read the **documentation**" _allowMarkdown />
+<KolInputText _label="Hints" _infoPopover={{ _label: 'hint', _content: 'Details on **request**.', _allowMarkdown: true }} />
+```
+
+**After (v5):**
+
+```tsx
+<KolInputCheckbox _label="Read the **documentation**" />
+<KolInputText _label="Hints" _infoPopover={{ _label: 'hint', _content: 'Details on **request**.' }} />
+```
+
+The `@public-ui/kolibri-cli` migration tool removes remaining `_allowMarkdown` usages in v4 projects
+(`npx @public-ui/kolibri-cli migrate src`).
