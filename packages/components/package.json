@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/components",
-	"version": "5.0.0-rc.0",
+	"version": "5.0.0-rc.2",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -124,7 +124,7 @@
 	},
 	"devDependencies": {
 		"@jest/globals": "29.7.0",
-		"@playwright/test": "1.63.0",
+		"@playwright/test": "1.65.1",
 		"@public-ui/eslint-config": "workspace:*",
 		"@public-ui/icons": "workspace:*",
 		"@public-ui/size-gate": "workspace:*",

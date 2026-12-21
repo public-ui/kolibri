@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/visual-tests",
-	"version": "5.0.0-rc.0",
+	"version": "5.0.0-rc.2",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -14,9 +14,6 @@
 	"author": {
 		"name": "Informationstechnikzentrum Bund",
 		"email": "kolibri@itzbund.de"
-	},
-	"engines": {
-		"pnpm": "^12"
 	},
 	"type": "module",
 	"description": "Provides utility to run visual regression tests for themes.",
@@ -66,7 +63,7 @@
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
-		"@playwright/test": "1.63.0"
+		"@playwright/test": "1.65.1"
 	},
 	"files": [
 		"app",

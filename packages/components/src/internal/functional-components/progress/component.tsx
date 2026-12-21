@@ -81,7 +81,7 @@ export const ProgressFC: FC<FunctionalComponentProps<ProgressApi>> = (props) => 
 
 	return (
 		<BemRootNodeFC block="kol-progress">
-			<div aria-hidden="true" class={progressBem(variant === 'cycle' ? 'cycle' : 'bar')}>
+			<div class={progressBem(variant === 'cycle' ? 'cycle' : 'bar')}>
 				{variant === 'bar' && label && <div class={progressBem('bar-label')}>{renderLabelWithLang(label)}</div>}
 				{createProgressSVG(variant, max, value)}
 				{variant === 'cycle' && (
