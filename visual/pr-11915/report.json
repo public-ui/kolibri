@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11915,
-	"head": "d6825580ee3b399961340ff4e7b1e6b89e4d601d",
+	"head": "6f45d55d70772b097c7fcad1f2c4f825184b37a3",
 	"repository": "public-ui/kolibri",
-	"runId": 50255046170,
-	"generatedAt": "2026-12-18T08:27:19.615Z",
-	"digest": "sha256:38a72ff5a3345d850acd5a00cc69501ce3b7bb29e1bb0d733587d17b1726e958",
+	"runId": 50770690168,
+	"generatedAt": "2026-12-21T09:43:53.790Z",
+	"digest": "sha256:50681fb50610169885312cc5915876461b7f94125b06e36a9acbdade56eb1a28",
 	"baseline": {
-		"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+		"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,7 +17,7 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2655,
+		"unchanged": 2661,
 		"changed": 0,
 		"added": 0,
 		"removed": 0,
@@ -28,15 +28,15 @@
 			"package": "test-tag-name-transformer",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 453,
+				"files": 454,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:18.732Z",
-					"digest": "sha256:70f61559cc7062c1c4c60921fe385e9a43e011a86f5cee9d13a573894691f498",
+					"createdAt": "2026-12-21T09:32:38.122Z",
+					"digest": "sha256:464dad9331f5559261fb8434e0583d4173f4cd7704a1c2a6173939aa072431ee",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -65,28 +65,28 @@
 			"package": "theme-bwst",
 			"themeDir": "theme-bwst",
 			"baseline": {
-				"files": 440,
+				"files": 441,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:29.939Z",
-					"digest": "sha256:579a46bf20532d7f096a0a254a995255ce7d4363efd5bfea84d2512616d4b829",
+					"createdAt": "2026-12-21T09:33:28.836Z",
+					"digest": "sha256:a38c415e05483ed1872738c4d93eac956bbc0019a5b9c33d7266a26228ed7197",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 440,
+				"unchanged": 441,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:579a46bf20532d7f096a0a254a995255ce7d4363efd5bfea84d2512616d4b829",
+			"digest": "sha256:a38c415e05483ed1872738c4d93eac956bbc0019a5b9c33d7266a26228ed7197",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -99,6 +99,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:2c55389dca4f8efcdaac257807d0f376ec33af1271d6bc77f3e9d1e3393c2853"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:8ae2e0ada2eebbe44760193c3f70bfd51fa6cab6ae92813855b12233b8a15fa0"
 				},
 				{
 					"name": "alert-basic--default",
@@ -2588,7 +2594,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:216aeb7fd144b4c682f8939bb3ef9f9b168ee38ffa9f0fe926ea705a58ec30c6"
+					"hash": "sha256:0cdbbfcf1553d13b20c21f0992c68b1ec7f724a73fae01919b556f710415028c"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -2612,31 +2618,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:68f756ab12c0afce2b713ff05a1200bdea4c70a46cd8d0dedb4d20d9af3b3787"
+					"hash": "sha256:f9e5ee47873aaf9c2a54554a27ca8914541d5028a2d4ff5bde366339566a1293"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:271dd5dbc76fef38c98d08350d7c50e5e647c2cf88ebd0251108cf3213d543da"
+					"hash": "sha256:f4cabb36a3ea29bbe87b854e24bcfa70a75293b396595bb5c38f4cbf6705a70f"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:406304d7c63549acdf278e153a64d6186d643e3429f955c2ab14cc4d20766ea8"
+					"hash": "sha256:635de6017de9a7f6284f31981397e1ae56d3cd04b3695574f5b36518994ed4bb"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:7a5588f61bc4fd554336a85bc8e65b0fe12c483b45fea79893322db2ff4ca862"
+					"hash": "sha256:b15d8dc6d88ffd27056ce637022b54f81d98e4f5897cae424605d82e34f248dc"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4bd15aa6bd764d027d9469c661fc8b3cb876f9ac894c19ef4845776b767e7be8"
+					"hash": "sha256:cd476f87a7771b75dd81b15892dc8330a1d195ffe1aab2ffbb27f55cfca3b4bc"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -2736,28 +2742,28 @@
 			"package": "theme-default",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 453,
+				"files": 454,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:18.732Z",
-					"digest": "sha256:70f61559cc7062c1c4c60921fe385e9a43e011a86f5cee9d13a573894691f498",
+					"createdAt": "2026-12-21T09:32:38.122Z",
+					"digest": "sha256:464dad9331f5559261fb8434e0583d4173f4cd7704a1c2a6173939aa072431ee",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 453,
+				"unchanged": 454,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:70f61559cc7062c1c4c60921fe385e9a43e011a86f5cee9d13a573894691f498",
+			"digest": "sha256:464dad9331f5559261fb8434e0583d4173f4cd7704a1c2a6173939aa072431ee",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2770,6 +2776,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:ee997215df998e6cee724a88d2ade3901ad71154f12b2d51e03033d49a9fae82"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:e992decb0554577a75229ee4a47ba1faac1bd8004526ccaa2833fda44dee8978"
 				},
 				{
 					"name": "alert-basic--default",
@@ -5337,7 +5349,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:d198f050ff0a22f02394bac2c9b4bb096967d1354ed7e64455060309c24f1719"
+					"hash": "sha256:f937b0245ffe6fa8fd72e983543605267703187b6f53f5d2d52120d4bf5bae70"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -5361,31 +5373,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:ace47ecd341c0ee6c1ae808e651881525e1be357d18bb01e22b31261fdbf2b87"
+					"hash": "sha256:d40dbffdc0529eddca9625bb1a16d3da10ffcd933b3d31c5073c7b959c6822dc"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:467a353005ff4b45d17894453ab0a2c7ab499f7b287e4397247917985a30c709"
+					"hash": "sha256:d16583674c65c95cd658b6790f63e59996abe974f5c65685119b88b31adb2e5d"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6f39230450a6e3251ed653f856cd0f26fc41b506fb03cd3940ef68dd247c6301"
+					"hash": "sha256:e4fe0052022d95973c7a7ac0cebdb7c03e06884b3776f58c4912b5bac11b3442"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:8b9a6a91c7aae57e1a53279b7d2df004e4f364dbb4ac5db2ded3c34eb44ebd5e"
+					"hash": "sha256:9ee21bdbade6fb6d8d0e8820967443517b28af7da94876d0d8d1505002218ef4"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:0b728bfca7b5849522a19fa63d610320a630fb281142e3228bc69139a8a40027"
+					"hash": "sha256:cd53c7fae707bea301e2b3bf62a3c8bd3d1cda7a864f1d44d4b20a69892f343b"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -5485,28 +5497,28 @@
 			"package": "theme-desy",
 			"themeDir": "theme-desyv11",
 			"baseline": {
-				"files": 440,
+				"files": 441,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:11.921Z",
-					"digest": "sha256:cfb01240cc66414b7039d3e297235838ff5d6c16861bc0a79576903688a5c215",
+					"createdAt": "2026-12-21T09:33:32.588Z",
+					"digest": "sha256:6e566bc0fae01c33cb5987b25068ff9e6666e9205eeb2cbb631a592288ac0b40",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 440,
+				"unchanged": 441,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:cfb01240cc66414b7039d3e297235838ff5d6c16861bc0a79576903688a5c215",
+			"digest": "sha256:6e566bc0fae01c33cb5987b25068ff9e6666e9205eeb2cbb631a592288ac0b40",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5519,6 +5531,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:c3e0d7a22b707b963bba5a9209d3d5a4cd447e34e9d37b4e96a53cac02ca4600"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:305dc391433d4094ef2d813e46e94ab75b6b768cdc6d34048bb29c4b1174c75d"
 				},
 				{
 					"name": "alert-basic--default",
@@ -8008,7 +8026,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4cfa6856a88d28b94b2b804f8c7447de32b63b81880780a6235a3e08f6991ee6"
+					"hash": "sha256:b32202b3da70fe7d3ec91b857e22f25a5ff87c7e22fb3ab49c7fe0504ec2cd96"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -8032,31 +8050,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b70d111db93add59aba2db8693b8da9fdbc3730738099c9d82cf5bea20931911"
+					"hash": "sha256:70399346e215376a173f7bd00e7700013db9185848c3d644a7b1a1384d07a562"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:b2db9ef8b714cacb026d32cd0c2f24137a8a8778017991a0ecf80f37b530e1b4"
+					"hash": "sha256:562998333a646aa02f5b0b72c9565631509870f1ad026dd824da5665396db8bf"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:57e0ac80cb0b7a7ff8a3bfd033095dad2ab34db02263ebf05a1965c167a7762e"
+					"hash": "sha256:90b3a5f85b7bd5e4f9b57bc4242a6fa76fd6262c1b6c66bf4d34c5ea25606cb9"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:acb646b14213783ff0f4fc5dcc0f6e18d0d6665574e55adde235ff054ff4d477"
+					"hash": "sha256:2aec5a30a5220af2a757aecf40ab52989643f04b26ca373f4d7680e92b85ccd1"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:e9639ba5520505d2c0aa1cf3107fdad642b5a1cb1459ac6c6266cbd5d8fbef17"
+					"hash": "sha256:0b532a2e60144a5b75d77418e44df762b6e97c08c5149c8384acee0ec7454a6b"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -8156,28 +8174,28 @@
 			"package": "theme-ecl",
 			"themeDir": "theme-ecl_ec",
 			"baseline": {
-				"files": 440,
+				"files": 441,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:09.639Z",
-					"digest": "sha256:d4eb33e786e065a269d7320286b7208dfb9dc18e46777229e5c124f78cbd1d9b",
+					"createdAt": "2026-12-21T09:34:26.098Z",
+					"digest": "sha256:108e2371d84d94cce7e37a28e918c129ff9afe8c09d8d9b1b38e67c17bb3ec41",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 440,
+				"unchanged": 441,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:d4eb33e786e065a269d7320286b7208dfb9dc18e46777229e5c124f78cbd1d9b",
+			"digest": "sha256:108e2371d84d94cce7e37a28e918c129ff9afe8c09d8d9b1b38e67c17bb3ec41",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8190,6 +8208,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:1e9aa7ff77e09268dd935ec336ef4ff2dfccd59f4d0a5006f8c7d980e0330524"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:48c587708f8fea197faa7f9d678851d236a7cb4189025861eac0877dcb131fb0"
 				},
 				{
 					"name": "alert-basic--default",
@@ -10679,7 +10703,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:8489391c3b7ac1d4ba1048af46f5a32031d762a3d34eed3ea06f7d77fcf160be"
+					"hash": "sha256:54c05f35e16594f166d187501fc3042ac990d26b98a9721d6b937c5f5ade0cb1"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -10703,31 +10727,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:0ac1305918b3c77f0a1d95aa43669b0c10f7a56f2094b8ef9a3a6e9cee20695a"
+					"hash": "sha256:06b2ba131d0693b785ec6511630e527b3581a9190d2717132b6c816f199bcd74"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:9132a01573586f1b279456abbb9da921a9fe6666978ab0431ce1a30bc099c3eb"
+					"hash": "sha256:dea6cd2ae7e7b22ee2711c48ed91e775dbd5c91519cc502f44e0f15908efe8c9"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:dfbc410b55232448f8556695d0f2d78ad95d10ca468e7825f9ec1e28fbb0c2f8"
+					"hash": "sha256:205fab19de519bc465566b0b11769c73b4f8bfa48ad50f1da0ab3f359c180880"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:7e72b60120b539d3b2d6fb17db121a397296166aec670dac81457c4dace8a96a"
+					"hash": "sha256:e7d712851a9d4d09e6cd152a5ba93bfad43d2bb06f4b90e0ca9847c9157c1bbe"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:096332937425c1acb04100a5470dc8e98e51287ff31aac9f6036a31889da683a"
+					"hash": "sha256:c21481e5aa09c54e0e8f583d46b14bebb6fcdc822c8ab4c6d6c4abaa06dffa9f"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -10827,28 +10851,28 @@
 			"package": "theme-kern",
 			"themeDir": "theme-kern_v2",
 			"baseline": {
-				"files": 441,
+				"files": 442,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:15:18.967Z",
-					"digest": "sha256:381332355fa846a1f3e6109f2b7155db788762469bc2d26fd35874860e636a28",
+					"createdAt": "2026-12-21T09:33:08.715Z",
+					"digest": "sha256:e1cf9df59b2f4973ab17b0c30af9e18fa33e599e8e9542a735d10592a3e62ddf",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 442,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:381332355fa846a1f3e6109f2b7155db788762469bc2d26fd35874860e636a28",
+			"digest": "sha256:e1cf9df59b2f4973ab17b0c30af9e18fa33e599e8e9542a735d10592a3e62ddf",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -10861,6 +10885,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:99aefa7dad13f54e88d777a3de553d8d289d9ae320f94e65dcc52c1b19f5d939"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:7d24fd65bab2d4892458f7578854f9e23d1908d4f2650bf52439a6965dd5c613"
 				},
 				{
 					"name": "alert-basic--default",
@@ -13356,7 +13386,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:de528413d414483fc3ce0c9e477fbf094ae0c81b8a6323e62e75ae6fe654f677"
+					"hash": "sha256:04ff9263bc64c61cc4aa9c5bdf0d205b08ba91ac090ca09121d3d70a901e969b"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -13380,31 +13410,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:ecdf3d06c4d30ce214137d006f39085590121157a375d932796d807525bef50a"
+					"hash": "sha256:4b0c03e40faa6714daf51a1b283f86b0d6a1061b2d86ca2b9f7bcf9ff7ff8c78"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:a33eadeafc920b92cda4d461535abe54ae69444840439542db3b12ba0b12ff85"
+					"hash": "sha256:156b3adcf9c3cfc64ddceb63044c45e96cf8b8167ffaecc867cbcf52077d662d"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:6c3f97c5e29f8fb351ac17abebaa827755a51fbc0cc348e2fe3154046a753106"
+					"hash": "sha256:a72945d5f663c74bd13da5cae4ef73879438c62f296f1b572137a9d8a9c7a604"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:692f400798e62c3f965051452caef5b584baa3cb6133c8023ae200bee45ccc10"
+					"hash": "sha256:a92d7cb874e6ee740d2d1a5a90080a740c1d921e103545b67e3da1f4182a6b52"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:cde82d51f7458d3be6773ef40e5783afdaf7b836f89a88c28821ca17532d06cf"
+					"hash": "sha256:a9b4bcc51eddcca85b6ca9360e80fe925b82de0a8c6125a0e529e65f20ee88af"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
@@ -13504,28 +13534,28 @@
 			"package": "unstyled",
 			"themeDir": "theme-unstyled",
 			"baseline": {
-				"files": 440,
+				"files": 441,
 				"meta": {
-					"sha": "02b9112988402180ae61e8a48a2ff9ae97bf2223",
+					"sha": "31efeacf2a9683a1f4f7d160629157cf0c83d546",
 					"ref": "release/4",
-					"runId": 50254218161,
+					"runId": 50769974832,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-18T08:16:05.222Z",
-					"digest": "sha256:20ac8429ac4f338374db608c21c2df15748902deb92b14708ef016cc7e2c4365",
+					"createdAt": "2026-12-21T09:34:15.802Z",
+					"digest": "sha256:91ea6406f3fd426437dd2800576e15132a5b90ca6965d0485d10d210af0eb8f0",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 440,
+				"unchanged": 441,
 				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:20ac8429ac4f338374db608c21c2df15748902deb92b14708ef016cc7e2c4365",
+			"digest": "sha256:91ea6406f3fd426437dd2800576e15132a5b90ca6965d0485d10d210af0eb8f0",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13538,6 +13568,12 @@
 					"route": "accordion-basic",
 					"status": "unchanged",
 					"hash": "sha256:37a2e747fd5492b46f5a670b1c862ce3f7dd33e0b9b700ce705c33ad797e9a04"
+				},
+				{
+					"name": "accordion-headlines--headlines",
+					"route": "accordion-headlines",
+					"status": "unchanged",
+					"hash": "sha256:209562a5ce78ed63edd7e91d4fab0da583e523e030a1b240f7c79f9c2a388c81"
 				},
 				{
 					"name": "alert-basic--default",
@@ -16027,7 +16063,7 @@
 					"name": "textarea-basic-noColumns--hide-label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:66297b0ae17c02d1d90c57785497afa836f0ccac7135aa09b81a7b739e4ff3a7"
+					"hash": "sha256:9e37670c9a3c3a870c546c8c44bb9abd75e6d17f217aff16bb8cab229e82c7b9"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-access-key",
@@ -16051,31 +16087,31 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:745ebaed4837e3220399b050f495804b069374a98ff3b450a372cc75d89edc5e"
+					"hash": "sha256:ae8a9fa698abf4282351548540be48dae6a3acab325b8c4380a5dd0fb2fad4a6"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:acd5afc60d66d6accb7fe4b0306ffba0e7348b954cc343003ddbbca0d5174f25"
+					"hash": "sha256:d6678491b23af92b52fd5050357318d66c3a73b8453abec58c005e3143e2d302"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:9c7856589ba3d9458ffef415d56399277dac24eb67943dacc873fbd384fda66b"
+					"hash": "sha256:ea2e34d6ba3a5c9d49864976875f7c08637fd5674ffd73b35df060c0d5f25cd1"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:4e5a1f3e3559deb15875fee8d70fca538efb96e39f26d03606088924360c3914"
+					"hash": "sha256:4e8eea83f999f9a2ce9d43c08e85efe057e481ba0fdc87b683cc050ad50daf1b"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea-basic-noColumns",
 					"status": "unchanged",
-					"hash": "sha256:5269c3de5023eb9b14baba096c60ebdf9314d101efc9a1bf74aaeedb2a61d533"
+					"hash": "sha256:d12d06ae674c1bb94fe8103cf7f7150bc0e1a517fb82a28845e402acfa14a560"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-placeholder",
