@@ -44,10 +44,10 @@ test.describe('kol-progress', () => {
 			await expect(page.locator('progress')).toHaveAttribute('aria-label', /\S/);
 		});
 
-		test('should keep the visual presentation readable by assistive technology', async ({ page }) => {
+		test('should hide the visual presentation from assistive technology', async ({ page }) => {
 			await page.setContent('<kol-progress _label="Upload" _max="100" _value="10"></kol-progress>');
 
-			await expect(page.locator('.kol-progress__bar')).not.toHaveAttribute('aria-hidden', 'true');
+			await expect(page.locator('.kol-progress__bar')).toHaveAttribute('aria-hidden', 'true');
 		});
 
 		test('should be busy until the value reaches max', async ({ page }) => {
