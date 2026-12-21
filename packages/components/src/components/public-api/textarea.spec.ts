@@ -52,7 +52,7 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'DisabledPropType',
 		required: false,
-		doc: 'Makes the element not focusable and ignore all events.',
+		doc: 'Makes the element not focusable and ignore all events. A disabled field is skipped when tabbing through the form, so screen readers do not announce it while tabbing — use `_readOnly` instead when its content must stay readable for everyone.',
 		default: 'false',
 	},
 	_hasCounter: {
