@@ -171,7 +171,7 @@ graph TB
         DefaultTheme["@public-ui/theme-default"]
         ECLTheme["@public-ui/theme-ecl"]
         ReactAdapter["@public-ui/react"]
-        AngularAdapter["@public-ui/angular-v21"]
+        AngularAdapter["@public-ui/angular-v20 / v21 / v22"]
         VueAdapter["@public-ui/vue"]
         CLI["@public-ui/kolibri-cli"]
     end

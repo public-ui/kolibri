@@ -261,15 +261,15 @@ All adapters are **automatically generated** by Stencil output targets. Manual e
 
 ### Framework Support
 
-| Framework   | Package(s)                                                                | Purpose                             |
-| ----------- | ------------------------------------------------------------------------- | ----------------------------------- |
-| **React**   | `@public-ui/react`, `@public-ui/react-v19`, `@public-ui/react-standalone` | React 18, 19, and standalone builds |
-| **Angular** | `@public-ui/angular-v20`, `@public-ui/angular-v21`                        | Angular versions 20, 21             |
-| **Vue**     | `@public-ui/vue`                                                          | Vue.js integration                  |
-| **Solid**   | `@public-ui/solid`                                                        | SolidJS integration                 |
-| **Svelte**  | `@public-ui/svelte`                                                       | Svelte integration                  |
-| **Preact**  | `@public-ui/preact`                                                       | Preact integration                  |
-| **Vaadin**  | `@public-ui/vaadin`                                                       | Vaadin Flow (Java) integration      |
+| Framework   | Package(s)                                                                   | Purpose                             |
+| ----------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| **React**   | `@public-ui/react`, `@public-ui/react-v19`, `@public-ui/react-standalone`    | React 18, 19, and standalone builds |
+| **Angular** | `@public-ui/angular-v20`, `@public-ui/angular-v21`, `@public-ui/angular-v22` | Angular versions 20, 21, 22         |
+| **Vue**     | `@public-ui/vue`                                                             | Vue.js integration                  |
+| **Solid**   | `@public-ui/solid`                                                           | SolidJS integration                 |
+| **Svelte**  | `@public-ui/svelte`                                                          | Svelte integration                  |
+| **Preact**  | `@public-ui/preact`                                                          | Preact integration                  |
+| **Vaadin**  | `@public-ui/vaadin`                                                          | Vaadin Flow (Java) integration      |
 
 ## 5.5 Tools Package (Level 2)
 

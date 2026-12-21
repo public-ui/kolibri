@@ -2,7 +2,9 @@ name: CI-Pipeline
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    # `ready_for_review` starts the pipeline for a pull request that leaves draft status without a
+    # new push, so the visual tests skipped during draft (see the `visual-tests` job) still run.
+    types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches:
       - 'develop'
@@ -150,9 +152,11 @@ jobs:
   # job fails when the comparison itself is broken (a route that throws, an invisible block, a
   # timeout) or when axe reports a violation on a route without `axe.skipFailures` (see
   # packages/tools/visual-tests/tests/sample-app.routes.js). `color-contrast` counts only for the
-  # default theme; the other themes report it without failing.
+  # default theme; the other themes report it without failing. Draft pull requests skip the job
+  # entirely; the "Visual Review" workflow reads the skipped jobs as no-visual and reports a plain
+  # success for them.
   visual-tests:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
     permissions:
       contents: read
       actions: read

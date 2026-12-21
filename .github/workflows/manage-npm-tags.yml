@@ -41,6 +41,7 @@ jobs:
         package:
           - '@public-ui/angular-v20'
           - '@public-ui/angular-v21'
+          - '@public-ui/angular-v22'
           - '@public-ui/components'
           - '@public-ui/eslint-config'
           - '@public-ui/hydrate'

@@ -129,6 +129,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 
 	/**
 	 * Adjusts the height of the element to its content.
+	 *
+	 * The native resize grip is mouse-only, so keyboard users cannot resize the textarea with it —
+	 * this option grows the textarea with the input instead.
 	 * @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved
 	 */
 	@Prop()
@@ -153,7 +156,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element not focusable and ignore all events. A disabled field is skipped when
+	 * tabbing through the form, so screen readers do not announce it while tabbing — use `_readOnly`
+	 * instead when its content must stay readable for everyone.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;

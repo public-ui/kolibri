@@ -1,6 +1,6 @@
 {
 	"name": "kolibri-monorepo",
-	"version": "4.7.0",
+	"version": "4.8.0-rc.0",
 	"devDependencies": {
 		"@evilmartians/lefthook": "2.2.2",
 		"js-yaml": "5.5.0",
@@ -13,9 +13,6 @@
 		"stylelint-config-standard": "40.0.0",
 		"stylelint-order": "8.1.2",
 		"stylelint-scss": "7.3.0"
-	},
-	"engines": {
-		"pnpm": "^12"
 	},
 	"private": true,
 	"scripts": {
