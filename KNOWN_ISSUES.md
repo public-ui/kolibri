@@ -1,5 +1,7 @@
 # Known Issues
 
+Known issues that stem from the platform — browser, screen reader and operating system behavior — rather than from KoliBri itself. The German version of this document lives in [KNOWN_ISSUES.de.md](./KNOWN_ISSUES.de.md); both files carry the same content.
+
 ## General
 
 ### Limited support for `aria-description` (WAI-ARIA 1.2)
@@ -42,13 +44,17 @@ The browsers mostly feed the attribute into the accessibility tree correctly; th
 [Scott O'Hara: aria-details](https://www.scottohara.me/blog/2018/11/08/aria-details.html),
 [MDN: aria-details](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-details)
 
-## select
-
-### All text inputs
+### Chrome on Windows: empty text inputs do not receive focus
 
 In Chrome on Windows, clicking outside an HTML input but inside a Web Component does not give focus to the input when it is empty. This issue sometimes does not occur if the input already contains a value. We suspect a focus propagation problem related to Web Component behavior.
 
 [🐞 GitHub issue #7713](https://github.com/public-ui/kolibri/issues/7713)
+
+### Auto Complete / Auto Fill: NVDA does not always read out the suggestions
+
+When an input offers autocomplete or autofill suggestions (for example from the browser or a password manager), NVDA does not always read the available options aloud.
+
+[NVDA issue #17360](https://github.com/nvaccess/nvda/issues/17360)
 
 ### NVDA spells out certain words instead of reading them
 
@@ -68,12 +74,28 @@ In Firefox, text selection when using Web Components does not work as expected. 
 
 ## Components
 
-### kol-select
+### kol-dialog
 
-- Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
+KoliBri uses the native `<dialog>` element. The following behavior must be taken into account:
 
-[🐞 GitHub issue #7453](https://github.com/public-ui/kolibri/pull/7453)
-[🐞 GitHub issue #7920](https://github.com/public-ui/kolibri/pull/7920)
+- The `cancel` event is fired when the user aborts the dialog (for example via the ESC key).
+- The `close` event always fires when the dialog is finally closed, regardless of whether it was closed via the API, a form, or after an abort.
+- Calling `event.preventDefault()` in the `cancel` event keeps the dialog open on the first press of the ESC key. However, if the user presses ESC a second time without interacting with the document in the meantime (for example a click), the dialog is force-closed anyway — the user must not be locked in. (This behavior is still quite new and not consistently implemented in all browsers.)
+
+### kol-icon
+
+#### Firefox does not apply `aria-label` and `aria-labelledby`
+
+The use of `aria-label` or `aria-labelledby` on `<kol-icon>` or its nested elements does not work reliably in Firefox. Even applying these attributes directly to `<kol-icon>` has no effect, which points to a browser-specific issue with ARIA support in custom elements or shadow DOM contexts.
+
+- The issue lies in Firefox's handling of ARIA attributes on custom web components or deeply nested elements.
+- This is not related to dynamic announcements (`aria-live`) but specifically to the inability of Firefox to process `aria-label` or `aria-labelledby` correctly in these cases.
+- The issue is browser-specific and does not consistently occur in Chrome, Edge, or Safari.
+
+This is a limitation in Firefox's ARIA implementation. Until it is resolved, alternative strategies like visually hidden text near the element or redundant error messages should be used to ensure accessibility.
+
+[🐞 GitHub issue #7076](https://github.com/public-ui/kolibri/issues/7076),
+[🐞 GitHub issue #7119](https://github.com/public-ui/kolibri/issues/7119)
 
 ### kol-input-color
 
@@ -94,34 +116,6 @@ For full accessibility, consider using predefined colors lists, e.g. using KolSe
 
 [🐞 GitHub issue #5549](https://github.com/public-ui/kolibri/issues/5549),
 [🐞 GitHub issue #7455](https://github.com/public-ui/kolibri/pull/7455)
-
-### kol-table-stateful and kol-table-stateless
-
-#### `aria-sort` changes sometimes not announced in NVDA
-
-When a table column changes its sort order (i.e. when its `aria-sort` attribute changes), screen readers announce this change automatically. For unknown reasons, this sometimes does not happen in NVDA.
-
-[🐞 GitHub issue (PR) #5780](https://github.com/public-ui/kolibri/pull/5780),
-[🐞 NVDA issue #10890](https://github.com/nvaccess/nvda/issues/10890),
-[🐞 NVDA issue #8132](https://github.com/nvaccess/nvda/issues/8132)
-
-#### Sticky headers
-
-Sticky headers in tables are not supported at the moment, because `position: sticky` doesn't work together with `overflow: auto` on the table container, without introducing other drawbacks.
-
-[🐞 GitHub issue #7490](https://github.com/public-ui/kolibri/issues/7490),
-[CSSWG Drafts issue](https://github.com/w3c/csswg-drafts/issues/865),
-[Code sample (StackBlitz)](https://stackblitz.com/edit/stackblitz-starters-umfg2y7m)
-
-### kol-input-number and kol-input-date
-
-#### `readonly` not announced in NVDA
-
-The components InputNumber and InputDate render their respective native HTML elements `<input type="number">` and `<input type="date">` which both support the attribute `readonly`. When focusing the element, it's expected that the `readonly` attribute is announced as part of the element description. This isn't the case for NVDA.
-
-[🐞 GitHub issue #5554](https://github.com/public-ui/kolibri/issues/5554) (For number),
-[🐞 GitHub issue #5749](https://github.com/public-ui/kolibri/issues/5749) (For date),
-[🐞 NVDA issue #13672](https://github.com/nvaccess/nvda/issues/13672)
 
 ### kol-input-date
 
@@ -150,6 +144,36 @@ As long as the date is incomplete, the native element reports an empty value and
 [🐞 GitHub issue #10542](https://github.com/public-ui/kolibri/issues/10542),
 [MDN: `ValidityState.badInput`](https://developer.mozilla.org/en-US/docs/Web/API/ValidityState/badInput)
 
+#### Screen readers announce empty date fields with unexpected role labels
+
+The native HTML element `<input type="date">` consists internally of three spin button segments for day, month, and year (ARIA role `spinbutton`). When the field is empty, the browser assigns these segments the value `0`. Screen readers announce this value together with their respective translation of the role, resulting in unexpected announcements:
+
+- **NVDA in Chrome**: Each segment is announced as "spin button 0".
+- **NVDA in Firefox**: Each segment is announced as "spin button" (without a value).
+- **VoiceOver in Safari**: Each segment is announced as "stepper".
+
+Since the internal segments of the native date input are rendered by the browser and are not accessible via the DOM, KoliBri cannot adjust the announced output.
+
+[🐞 GitHub issue (documentation) #427](https://github.com/public-ui/public-ui.github.io/issues/427)
+
+#### Screen readers announce the year field as "Baujahr" in Google Chrome
+
+In Google Chrome, the screen reader announces the year segment of the date input as "Baujahr" (German for "year of construction") instead of "year". This behavior matches the native `<input type="date">`.
+
+#### The date icon is not 44px × 44px
+
+The native date picker and therefore the native icon is used; its size is determined by the browser.
+
+### kol-input-number and kol-input-date
+
+#### `readonly` not announced in NVDA
+
+The components InputNumber and InputDate render their respective native HTML elements `<input type="number">` and `<input type="date">` which both support the attribute `readonly`. When focusing the element, it's expected that the `readonly` attribute is announced as part of the element description. This isn't the case for NVDA.
+
+[🐞 GitHub issue #5554](https://github.com/public-ui/kolibri/issues/5554) (for number),
+[🐞 GitHub issue #5749](https://github.com/public-ui/kolibri/issues/5749) (for date),
+[🐞 NVDA issue #13672](https://github.com/nvaccess/nvda/issues/13672)
+
 ### kol-input-text
 
 The `search` of this component is highly browser-dependent. For example, the close button is either shown or hidden depending on the browser. Accessibility is therefore not achieved.
@@ -157,6 +181,11 @@ The `search` of this component is highly browser-dependent. For example, the clo
 [🐞 GitHub issue #6307](https://github.com/public-ui/kolibri/issues/6307)
 
 ### kol-select
+
+Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
+
+[🐞 GitHub issue #7453](https://github.com/public-ui/kolibri/pull/7453),
+[🐞 GitHub issue #7920](https://github.com/public-ui/kolibri/pull/7920)
 
 #### Screen reader only reads last selected option
 
@@ -174,30 +203,41 @@ The `<select>` element and its `<option>` tags offer limited styling options. Sp
 
 - **Limited customization**: The visual state of dropdown options (e.g., on focus or selection) cannot be consistently customized across all browsers. This makes it difficult to create an accessible visual experience for all users.
 - **Browser-dependent rendering**: The appearance of the `<select>` element varies across browsers and operating systems, resulting in inconsistent user experiences.
+  - Chromium-based browsers [now offer](https://developer.chrome.com/blog/a-customizable-select) the possibility to style `<select>` elements via the CSS property `appearance: base-select`. This also partially changes the [keyboard behavior](https://open-ui.org/components/customizable-select.explainer/#keyboard-behavior). It is possible that the browsers will still make some adjustments in the coming months until the new standard and its accompanying UX have stabilized and become established.
+- **Multiple with `rows=1`**: Browsers also differ greatly here. Chromium browsers display this as a multi-select with a dropdown. Firefox renders a single-line multi-select container — see [🐞 GitHub issue #10453](https://github.com/public-ui/kolibri/issues/10453).
 - **Contrast issues**: Since the contrast of the default dropdown rendering is controlled by the browser, it's not always possible to ensure WCAG-compliant contrast ratios, which may hinder readability for users with visual impairments.
 
-### kol-icon
+### kol-table-stateful and kol-table-stateless
 
-#### Firefox accessibility issue with `aria-label`
+#### `aria-sort` changes sometimes not announced in NVDA
 
-The use of `aria-label` or `aria-labelledby` on `<kol-icon>` or its nested elements does not work reliably in Firefox. Even applying these attributes directly to `<kol-icon>` has no effect, which points to a browser-specific issue with ARIA support in custom elements or shadow DOM contexts.
+When a table column changes its sort order (i.e. when its `aria-sort` attribute changes), screen readers announce this change automatically. For unknown reasons, this sometimes does not happen in NVDA.
 
-##### Key points
+[🐞 GitHub issue (PR) #5780](https://github.com/public-ui/kolibri/pull/5780),
+[🐞 NVDA issue #10890](https://github.com/nvaccess/nvda/issues/10890),
+[🐞 NVDA issue #8132](https://github.com/nvaccess/nvda/issues/8132)
 
-- The issue lies in Firefox's handling of ARIA attributes on custom web components or deeply nested elements.
-- This is not related to dynamic announcements (`aria-live`) but specifically to the inability of Firefox to process `aria-label` or `aria-labelledby` correctly in these cases.
-- The issue is browser-specific and does not consistently occur in Chrome, Edge, or Safari.
+#### Sticky headers
 
-##### Conclusion
+Sticky headers in tables are not supported at the moment, because `position: sticky` doesn't work together with `overflow: auto` on the table container, without introducing other drawbacks.
 
-This is a limitation in Firefox’s ARIA implementation. Until it is resolved, alternative strategies like visually hidden text near the element or redundant error messages should be used to ensure accessibility.
+[🐞 GitHub issue #7490](https://github.com/public-ui/kolibri/issues/7490),
+[CSSWG Drafts issue](https://github.com/w3c/csswg-drafts/issues/865),
+[Code sample (StackBlitz)](https://stackblitz.com/edit/stackblitz-starters-umfg2y7m)
 
-[🐞 GitHub issue #7076](https://github.com/public-ui/kolibri/issues/7076),
-[🐞 GitHub issue #7119](https://github.com/public-ui/kolibri/issues/7119)
+### kol-tabs
+
+#### NVDA reads newly focused tabs twice
+
+When the tab elements receive focus via <kbd>Tab</kbd>, NVDA announces the newly focused element twice.
+
+[NVDA issue #21166](https://github.com/nvaccess/nvda/issues/21166)
 
 ### Toaster
 
 > **Deprecated** — The `kol-toast-container` component and `ToasterService` are deprecated and will be removed in the next major version. See [#8372](https://github.com/public-ui/kolibri/issues/8372) and [#9110](https://github.com/public-ui/kolibri/issues/9110). Use [`kol-alert`](./packages/components/src/components/alert) for inline notifications and [`kol-dialog`](./packages/components/src/components/dialog) for interactive messages instead.
+
+Toasts are rendered in a container that is appended as the first element of `<body>` and elevated with a high `z-index`. When [modal dialogs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) are used, they are rendered above toasts on the [top layer](https://developer.mozilla.org/en-US/docs/Glossary/Top_layer). Toast messages are therefore always blocked by modal dialogs. We recommend avoiding toasts in modals entirely and giving feedback directly within the modal.
 
 #### Why toast notifications are fundamentally inaccessible
 
