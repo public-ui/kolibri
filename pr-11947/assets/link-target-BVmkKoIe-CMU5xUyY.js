@@ -1,0 +1,1 @@
+import{k as e,l as t}from"./props-from-config-B0b7wkTa-4WdKVfWp.js";var n=t(`target`,``,e);export{n as t};
