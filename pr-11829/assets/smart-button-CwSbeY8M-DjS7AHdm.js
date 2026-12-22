@@ -1,1 +1,0 @@
-import{G as e}from"./index-DtUQunHy-DWw1D8Op.js";import{l as t}from"./props-from-config-B0b7wkTa-CjArClFt.js";function n(t){let n=typeof t==`string`?e(t):t;if(typeof n==`object`&&n)return n;throw Error(`Invalid smart button: ${typeof t}`)}var r=t(`smartButton`,{_label:``},n);export{r as t};
