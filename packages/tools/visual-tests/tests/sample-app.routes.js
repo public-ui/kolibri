@@ -552,6 +552,14 @@ ROUTES.set('table/stateful-with-selection', {
 			width: 800,
 			height: 509,
 		},
+	},
+});
+ROUTES.set('table/stateful-with-selection?selected=T-02', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 509,
+		},
 		/* Selects a second row beside the sample's initial selection, so the snapshot covers the
 		   interactive selection state instead of only the state the sample renders by itself. */
 		interact: async (page) => {
@@ -560,6 +568,14 @@ ROUTES.set('table/stateful-with-selection', {
 	},
 });
 ROUTES.set('table/stateful-with-single-selection', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 370,
+		},
+	},
+});
+ROUTES.set('table/stateful-with-single-selection?selected=T-02', {
 	snapshot: {
 		viewportSize: {
 			width: 800,
@@ -578,6 +594,14 @@ ROUTES.set('table/stateless-with-selection', {
 			width: 800,
 			height: 495,
 		},
+	},
+});
+ROUTES.set('table/stateless-with-selection?selected=AAA1001', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 495,
+		},
 		/* Selects a row beside the sample's initial selection, so the snapshot covers the interactive
 		   selection state instead of only the state the sample renders by itself. */
 		interact: async (page) => {
@@ -586,6 +610,14 @@ ROUTES.set('table/stateless-with-selection', {
 	},
 });
 ROUTES.set('table/stateless-with-single-selection', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 370,
+		},
+	},
+});
+ROUTES.set('table/stateless-with-single-selection?selected=AAA1002', {
 	snapshot: {
 		viewportSize: {
 			width: 800,
