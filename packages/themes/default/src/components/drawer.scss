@@ -11,7 +11,7 @@ $duration: 0.4s;
 		 * The base layer hardcodes `color: black` on the drawer card (contrast fallback for unstyled
 		 * themes), which has to follow the color scheme.
 		 */
-		color: var(--color-ink);
+		color: var(--color-text);
 	}
 
 	.kol-drawer {
