@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11927,
-	"head": "b1b3c592afe812d7ecca97cfe719586b45d3566f",
+	"head": "b4814c5250c445b375f1875332bf427f9e6c8253",
 	"repository": "public-ui/kolibri",
-	"runId": 50771391235,
-	"generatedAt": "2026-12-21T10:28:35.636Z",
-	"digest": "sha256:3fd79b9a4be24f0ceb494fb089743ffcfb7bd9ee268967de6141b91414766129",
+	"runId": 51015022886,
+	"generatedAt": "2026-12-22T09:27:39.591Z",
+	"digest": "sha256:8b620f50fb063c38e542349902f13e66fbe5fd76d251fb05cbf156e5adc6ad5c",
 	"baseline": {
-		"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+		"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 		"playwright": "1.65.1",
@@ -30,13 +30,13 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:54:48.757Z",
-					"digest": "sha256:031d297c7b4c6d875ebaac474cab6db9e35abad87f6c4655c595e04c5927e3aa",
+					"createdAt": "2026-12-22T08:38:13.786Z",
+					"digest": "sha256:c508db19fc11326ea04ab75973bccbb4591bcc0884b22a093d79418f1275e6d7",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -49,7 +49,7 @@
 				"removed": 4,
 				"error": 0
 			},
-			"digest": "sha256:5dbc16101e35c6f69e28b7620800a9f0c0d5590150bec54d4102233173cf08bb",
+			"digest": "sha256:f773ba53ce32fd48242450e5fdbc8ed5db7e1699066fe8ef5102933c91b3c339",
 			"items": [
 				{
 					"name": "dialog-basic-show-dialog-true",
@@ -62,17 +62,17 @@
 					"name": "handout-basic",
 					"route": "handout/basic",
 					"status": "changed",
-					"hash": "sha256:cf8b578b52cb1aae22835929397f581c17a61dfe3463943c17afc3eb0097b451",
-					"diffPixels": 179653,
-					"diffRatio": 0.078906,
+					"hash": "sha256:37c1d71009c7ecddbae80d58f49958be8d102c6407823c3d9a427742e5b5fcbe",
+					"diffPixels": 179535,
+					"diffRatio": 0.078195,
 					"sizeMismatch": {
 						"expected": [
 							800,
-							2846
+							2870
 						],
 						"actual": [
 							800,
-							2831
+							2855
 						]
 					},
 					"expected": "test-tag-name-transformer/handout-basic.expected.png",
@@ -83,14 +83,14 @@
 					"name": "input-number-number-formatter--currency",
 					"route": "input-number-number-formatter",
 					"status": "removed",
-					"hash": "sha256:de8c0ea25c379b6b075c6f43a60ae3ad0c2060337e29fe93e0bf820995f86966",
+					"hash": "sha256:b70741fc8b79cf051db5ac4c05a197791ff2a318c07331a15a06c5f80e668fd4",
 					"expected": "test-tag-name-transformer/input-number-number-formatter--currency.expected.png"
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
 					"route": "input-number-number-formatter",
 					"status": "removed",
-					"hash": "sha256:1cb5006c0fedc760cafd591cc7d27a74e0dce913cbeafc5ce300cd718d204d8f",
+					"hash": "sha256:ad6763060f6fad576d9cf00a5775a95cb503bfdbdebc486a5562e5ae3fa13aa6",
 					"expected": "test-tag-name-transformer/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
@@ -110,12 +110,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:53:34.433Z",
+					"createdAt": "2026-12-22T08:38:59.672Z",
 					"digest": "sha256:04a9aff18669602ca2e552d9b7c4a0c63a20836f1a4cf949468a67c9d888f563",
 					"fallback": null,
 					"distance": 0,
@@ -8910,13 +8910,13 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:54:48.757Z",
-					"digest": "sha256:031d297c7b4c6d875ebaac474cab6db9e35abad87f6c4655c595e04c5927e3aa",
+					"createdAt": "2026-12-22T08:38:13.786Z",
+					"digest": "sha256:c508db19fc11326ea04ab75973bccbb4591bcc0884b22a093d79418f1275e6d7",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -8929,7 +8929,7 @@
 				"removed": 18,
 				"error": 0
 			},
-			"digest": "sha256:7c5a9b55c8d56a192fd777a385650258ff9cd13a75782614c826b2fb2a7cda4e",
+			"digest": "sha256:f2a0609b905de1e5c966b81fb407076681f875c0439d63f8f1f8ec0345da373c",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -9951,12 +9951,12 @@
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:129cd83b37478f2f6521b77f75fa23563563084f70af5493ef343233e6c64a49",
-					"diffPixels": 7687,
-					"diffRatio": 0.095136,
+					"diffPixels": 7635,
+					"diffRatio": 0.094493,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							70
+							69
 						],
 						"actual": [
 							800,
@@ -9971,17 +9971,17 @@
 					"name": "combobox-basic-noColumns--label-access-key",
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:f887d3d0ee90a5b3e09a2a69fea13c1de6e0dd0914ce274c22f20b0886e6f9e7",
-					"diffPixels": 7701,
-					"diffRatio": 0.093459,
+					"hash": "sha256:df1ef9419e1113a2b211449731f4660684c708b947727f9cc39090978c8778f0",
+					"diffPixels": 7694,
+					"diffRatio": 0.090731,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							72
+							74
 						],
 						"actual": [
 							800,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/combobox-basic-noColumns--label-access-key.expected.png",
@@ -9992,17 +9992,17 @@
 					"name": "combobox-basic-noColumns--label-disabled",
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:20c2e03c4fb3735f00571e1e703052b4d69dc41367702d86e05759fce5030680",
-					"diffPixels": 4364,
-					"diffRatio": 0.05401,
+					"hash": "sha256:a915ba3ef025e612f6d0249413c04fb4bb9969fd9ef0ba4ac81418e2425a7eed",
+					"diffPixels": 4373,
+					"diffRatio": 0.051568,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/combobox-basic-noColumns--label-disabled.expected.png",
@@ -10013,17 +10013,17 @@
 					"name": "combobox-basic-noColumns--label-error",
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a3fdd8c182c317b557b4213a91d5726de7fc7415fd154824665a875707e872dc",
-					"diffPixels": 8326,
-					"diffRatio": 0.081949,
+					"hash": "sha256:9494c786f8421fc8882c4748423beb2ce87f034b8159f5a53369de6cbc6b8db1",
+					"diffPixels": 8279,
+					"diffRatio": 0.080223,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							95
+							97
 						],
 						"actual": [
 							800,
-							127
+							129
 						]
 					},
 					"expected": "theme-default/combobox-basic-noColumns--label-error.expected.png",
@@ -10034,17 +10034,17 @@
 					"name": "combobox-basic-noColumns--label-hint",
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:001fd7c364c177a04db51d9bf9e6df8503ebca82d9552e8c1de113b763b241f9",
-					"diffPixels": 6948,
-					"diffRatio": 0.07061,
+					"hash": "sha256:fb86b18eb4e3dafd8315d3983971eda74fd8da07a82c9c2dae2b9c611ab533b2",
+					"diffPixels": 6965,
+					"diffRatio": 0.068018,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							91
+							96
 						],
 						"actual": [
 							800,
-							123
+							128
 						]
 					},
 					"expected": "theme-default/combobox-basic-noColumns--label-hint.expected.png",
@@ -10055,17 +10055,17 @@
 					"name": "combobox-basic-noColumns--label-short-key",
 					"route": "combobox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ff2c98b6d9130e1b5df050a89213e9aa5b49d2574d56a1629e20ffdb9f76ac28",
-					"diffPixels": 7701,
-					"diffRatio": 0.093459,
+					"hash": "sha256:d69d28c2756514dc2b8d305c0738cfa6fb0d9b0c07aed491f460d943f640d6fd",
+					"diffPixels": 7698,
+					"diffRatio": 0.090778,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							72
+							74
 						],
 						"actual": [
 							800,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/combobox-basic-noColumns--label-short-key.expected.png",
@@ -10076,7 +10076,7 @@
 					"name": "combobox-open-listbox-open-listbox-true",
 					"route": "combobox-open-listbox-open-listbox-true",
 					"status": "unchanged",
-					"hash": "sha256:6a1c486a445ead1c7692aae17a75eca43c6f363413bd26b569cf9c7c361ea8d6"
+					"hash": "sha256:fbbf3dd09f74c00defb63e7d282f6a565cd802165df1deea344f26845dbbcb2f"
 				},
 				{
 					"name": "details-basic--basic",
@@ -10152,7 +10152,7 @@
 					"name": "drawer-basic-align-top",
 					"route": "drawer-basic-align-top",
 					"status": "removed",
-					"hash": "sha256:b0c9dfd80da3a78e1271b57ca5126e327e4ec3ef5d65a30324f12ff43fd0968e",
+					"hash": "sha256:936b2bd68f89b428522a811bced8e1c82729e50f71f9b66acdcf0f2774b610fa",
 					"expected": "theme-default/drawer-basic-align-top.expected.png"
 				},
 				{
@@ -10166,17 +10166,17 @@
 					"name": "form-basic--form-basic",
 					"route": "form/basic",
 					"status": "changed",
-					"hash": "sha256:d608f00225cd5127cbf47f6ebde101aaabfbf99ef5c8861a3b0d972f934f02e6",
-					"diffPixels": 12834,
-					"diffRatio": 0.12119,
+					"hash": "sha256:017b9262fb02f6ba2884959abb6c71636c700ca6ff160b5cfbde93941aedbee2",
+					"diffPixels": 12842,
+					"diffRatio": 0.116322,
 					"sizeMismatch": {
 						"expected": [
 							268,
-							321
+							336
 						],
 						"actual": [
 							300,
-							353
+							368
 						]
 					},
 					"expected": "theme-default/form-basic--form-basic.expected.png",
@@ -10187,17 +10187,17 @@
 					"name": "form-error-list-submitted-true--error-list",
 					"route": "form/error-list?submitted=true",
 					"status": "changed",
-					"hash": "sha256:05f75a1295a6d0eb07097fb30d6c0f8c8928255c9966b1426f1fc6c3d852e0f9",
-					"diffPixels": 45298,
-					"diffRatio": 0.136235,
+					"hash": "sha256:72f2c76e46678d0960e3db4f9bcb1df31ef75df41c6395812253bcdc90e569b7",
+					"diffPixels": 45405,
+					"diffRatio": 0.132569,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							633
+							653
 						],
 						"actual": [
 							500,
-							665
+							685
 						]
 					},
 					"expected": "theme-default/form-error-list-submitted-true--error-list.expected.png",
@@ -10208,17 +10208,17 @@
 					"name": "form-result-submitted-true--form-result",
 					"route": "form/result?submitted=true",
 					"status": "changed",
-					"hash": "sha256:29cea1fc8f63b7732fbf77b535b5ae67483ada2d6eb9b6962380037f9ef950c6",
-					"diffPixels": 25222,
-					"diffRatio": 0.194015,
+					"hash": "sha256:080e7bc01dfe81395188f0efc946cff7f5f3cd4fb0ce0793210bea6568c65a0e",
+					"diffPixels": 25289,
+					"diffRatio": 0.19086,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							228
+							233
 						],
 						"actual": [
 							500,
-							260
+							265
 						]
 					},
 					"expected": "theme-default/form-result-submitted-true--form-result.expected.png",
@@ -10229,17 +10229,17 @@
 					"name": "handout-basic",
 					"route": "handout/basic",
 					"status": "changed",
-					"hash": "sha256:cf8b578b52cb1aae22835929397f581c17a61dfe3463943c17afc3eb0097b451",
-					"diffPixels": 179653,
-					"diffRatio": 0.078906,
+					"hash": "sha256:37c1d71009c7ecddbae80d58f49958be8d102c6407823c3d9a427742e5b5fcbe",
+					"diffPixels": 179535,
+					"diffRatio": 0.078195,
 					"sizeMismatch": {
 						"expected": [
 							800,
-							2846
+							2870
 						],
 						"actual": [
 							800,
-							2831
+							2855
 						]
 					},
 					"expected": "theme-default/handout-basic.expected.png",
@@ -10292,9 +10292,9 @@
 					"name": "input-checkbox-basic-noColumns--left-access-key",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:5e24cf68e98820d3ec050eb9d0bf921a3924d777dae196f301c9311ef2e26d1e",
-					"diffPixels": 1391,
-					"diffRatio": 0.036605,
+					"hash": "sha256:8469f63db17cd230cc0ee344f397a4938ced32d3f626f2bbc8e17e5e7add68a5",
+					"diffPixels": 1487,
+					"diffRatio": 0.039132,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10313,9 +10313,9 @@
 					"name": "input-checkbox-basic-noColumns--left-checked",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:df19ef736d0ddf3330ffc4fa6e02948701bbef8d00bb55218d68bf11a2e36a9c",
-					"diffPixels": 1744,
-					"diffRatio": 0.045895,
+					"hash": "sha256:900d0badd94df1e5a8efbd50d1631dc61392b80e579a6536ad4c34134355dec5",
+					"diffPixels": 1837,
+					"diffRatio": 0.048342,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10460,7 +10460,7 @@
 					"name": "input-checkbox-basic-noColumns--left-info-popover",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:724bc0be28a3c75665e00e31055fe639faf78cd38cf46c7dfd70376e59ff731a",
+					"hash": "sha256:dcae1bc0715bbc24203925d9edebd8b20d7a7c65c449df67824d1fb58226694b",
 					"diffPixels": 749,
 					"diffRatio": 0.019711,
 					"sizeMismatch": {
@@ -10481,17 +10481,17 @@
 					"name": "input-checkbox-basic-noColumns--left-long-label",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a975233562add188dc87552c324b70ed73f026219df6cbfd9f239adc22771ca3",
-					"diffPixels": 6282,
-					"diffRatio": 0.116333,
+					"hash": "sha256:7f01b9604c0840bf290d3cb314e0a061009c2492236a8dcf01892f9267160294",
+					"diffPixels": 6619,
+					"diffRatio": 0.103422,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							76
+							96
 						],
 						"actual": [
 							500,
-							108
+							128
 						]
 					},
 					"expected": "theme-default/input-checkbox-basic-noColumns--left-long-label.expected.png",
@@ -10502,9 +10502,9 @@
 					"name": "input-checkbox-basic-noColumns--left-short-key",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2918197fc38af12264c0d1f6f11db7fee1ecd8683d8925ab8260221e9281b6b2",
-					"diffPixels": 1393,
-					"diffRatio": 0.036658,
+					"hash": "sha256:e1bce6a4f1f81a89b2fdf2c9ea0461229559f97f9933257c83f0ea7a9db94f48",
+					"diffPixels": 1489,
+					"diffRatio": 0.039184,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10544,9 +10544,9 @@
 					"name": "input-checkbox-basic-noColumns--right-access-key",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:6e4d2c28faafb7ede5fe8b45c3fdc5fb7b31c6a945f59c0fcc8b777e9c6c1d00",
-					"diffPixels": 1392,
-					"diffRatio": 0.036632,
+					"hash": "sha256:63254c0ed46d8959dbed2fd5d67c83b07879cb413eb54d20aa0becfdea303c7e",
+					"diffPixels": 1488,
+					"diffRatio": 0.039158,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10565,9 +10565,9 @@
 					"name": "input-checkbox-basic-noColumns--right-checked",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a36942e4279a8c1445758307984f9809d49d64987ea0bb7e0a90847a3c078f2d",
-					"diffPixels": 1716,
-					"diffRatio": 0.045158,
+					"hash": "sha256:14e8c6a34dc3a4549f0f54e6466a9cb4f8f18ed7ce75bbab5df0dd11e38a857e",
+					"diffPixels": 1810,
+					"diffRatio": 0.047632,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10712,7 +10712,7 @@
 					"name": "input-checkbox-basic-noColumns--right-info-popover",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:01b772dbab7092bd81f32588d6a3988c088d4a0b23d0899e9b2ac94d9aebe940",
+					"hash": "sha256:6e78772daf8b2d5f4987bf3d4b23b35e561f98b0a9de0ed97d512318c1092cd4",
 					"diffPixels": 746,
 					"diffRatio": 0.019632,
 					"sizeMismatch": {
@@ -10733,17 +10733,17 @@
 					"name": "input-checkbox-basic-noColumns--right-long-label",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:85a20e399923d1ae22abe180cb98e81468fb414539ff52d8258297c097fb0f38",
-					"diffPixels": 6111,
-					"diffRatio": 0.113167,
+					"hash": "sha256:252dec147445b69770354189404209c0228cb8987d20c55b3bba0b1ae5cdf1dd",
+					"diffPixels": 6476,
+					"diffRatio": 0.101187,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							76
+							96
 						],
 						"actual": [
 							500,
-							108
+							128
 						]
 					},
 					"expected": "theme-default/input-checkbox-basic-noColumns--right-long-label.expected.png",
@@ -10754,9 +10754,9 @@
 					"name": "input-checkbox-basic-noColumns--right-short-key",
 					"route": "input-checkbox/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d305d8bf80e1295cc3f62ae8935f2454167a45fe06734de721b832a47d1b10de",
-					"diffPixels": 1338,
-					"diffRatio": 0.035211,
+					"hash": "sha256:9466a25857f4595c8810f4b62511ebd83034aa4bd985cb0cb1b99346d69b7026",
+					"diffPixels": 1434,
+					"diffRatio": 0.037737,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10796,9 +10796,9 @@
 					"name": "input-checkbox-button-noColumns--left-access-key",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:e6b3a51659b49c8363ce477bb4eb848493aa73c1bb5b7d99611ca4572fcfd24e",
-					"diffPixels": 2976,
-					"diffRatio": 0.076308,
+					"hash": "sha256:8f09992653c6da70163e57db9bcc4f53cef29f6cdaf0f6887278cb76a18568f2",
+					"diffPixels": 3072,
+					"diffRatio": 0.078769,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10817,9 +10817,9 @@
 					"name": "input-checkbox-button-noColumns--left-checked",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:fc0637133a246f609f8f2e657f7f28b14422bef354f3fc752130b5cee5a4bfc0",
-					"diffPixels": 16799,
-					"diffRatio": 0.430744,
+					"hash": "sha256:8291f04cc63079d6e85ce8ecef8b8772e583ae52cb845ca2496edd87e3bad76f",
+					"diffPixels": 16838,
+					"diffRatio": 0.431744,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10964,9 +10964,9 @@
 					"name": "input-checkbox-button-noColumns--left-info-popover",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:167b278e94f9449b73d5dbc1ae4cd4b02b5d140629c851b8f2b5eb10d5e5cac0",
-					"diffPixels": 2829,
-					"diffRatio": 0.072538,
+					"hash": "sha256:26763fdc2330b4649154e490dc974dc1a7511af0d092f609a7ee4e25e24ae3f6",
+					"diffPixels": 2836,
+					"diffRatio": 0.072718,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -10985,17 +10985,17 @@
 					"name": "input-checkbox-button-noColumns--left-long-label",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:1640d9c67e1fdd6a11e10a9d842fdcd792c92ef3b47a0d6c1d7ce640e2603d5b",
-					"diffPixels": 18933,
-					"diffRatio": 0.344236,
+					"hash": "sha256:759ab60f788bee14621a33da80394d2c1fa9ae3076b721e7159e5fdc85075a48",
+					"diffPixels": 21433,
+					"diffRatio": 0.329738,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							78
+							98
 						],
 						"actual": [
 							500,
-							110
+							130
 						]
 					},
 					"expected": "theme-default/input-checkbox-button-noColumns--left-long-label.expected.png",
@@ -11006,9 +11006,9 @@
 					"name": "input-checkbox-button-noColumns--left-short-key",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:df160f63b64bb9b69fbd53d151c74971de37b1484bf7b5b51783d69728924d45",
-					"diffPixels": 2962,
-					"diffRatio": 0.075949,
+					"hash": "sha256:59e7337b74f42bece2307c3da00e3a35b9f217bde57e1a274c8d3a4bf86a6366",
+					"diffPixels": 3058,
+					"diffRatio": 0.07841,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11048,9 +11048,9 @@
 					"name": "input-checkbox-button-noColumns--right-access-key",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:a2b5bf2a6690f5050870d7a04f9709cf384a5f2391b67db961a0a581602b26c1",
-					"diffPixels": 3448,
-					"diffRatio": 0.08841,
+					"hash": "sha256:0840b2ee4e641bf8f9e3388f59125db7e5a0f0943609689d51dba091361731d9",
+					"diffPixels": 3544,
+					"diffRatio": 0.090872,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11069,9 +11069,9 @@
 					"name": "input-checkbox-button-noColumns--right-checked",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:f1bcf0ce23f8bba61f0c605d4cfc37dc378a0ef80d0c0e48d14a38ffd8991191",
-					"diffPixels": 16799,
-					"diffRatio": 0.430744,
+					"hash": "sha256:a9bfb91ee76ea0dc51818c05196ea9857ef99eeeec19a979c403c603e579b5ce",
+					"diffPixels": 16838,
+					"diffRatio": 0.431744,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11216,9 +11216,9 @@
 					"name": "input-checkbox-button-noColumns--right-info-popover",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:a71f64aeb4392128eebc7ac0af631b0bbd0e84fdc2688d0ad2f4d63f5bf75bb2",
-					"diffPixels": 2826,
-					"diffRatio": 0.072462,
+					"hash": "sha256:c090f4999e249894639f887a05c25d4fb301dbe3d6f32e129299ec0f8805c603",
+					"diffPixels": 2833,
+					"diffRatio": 0.072641,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11237,17 +11237,17 @@
 					"name": "input-checkbox-button-noColumns--right-long-label",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:e936e0f6dddf2310597c446a9574f23697d3bbc04ccbd3f1ee29d9997cf94961",
-					"diffPixels": 19304,
-					"diffRatio": 0.350982,
+					"hash": "sha256:ae21f5ee98a35dd7793d3f78dd7be2c5ee4716190c3e26a5576cc21775523a31",
+					"diffPixels": 21852,
+					"diffRatio": 0.336185,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							78
+							98
 						],
 						"actual": [
 							500,
-							110
+							130
 						]
 					},
 					"expected": "theme-default/input-checkbox-button-noColumns--right-long-label.expected.png",
@@ -11258,9 +11258,9 @@
 					"name": "input-checkbox-button-noColumns--right-short-key",
 					"route": "input-checkbox/button?noColumns",
 					"status": "changed",
-					"hash": "sha256:c13d718bb65870840a94247b77a2bc1feda476d66bd7ebb7b821b63d50fbf3b7",
-					"diffPixels": 3419,
-					"diffRatio": 0.087667,
+					"hash": "sha256:44654fcc1f8a9a45ece8999ed52a1fabd67102079ed2572c93760cc7306844ec",
+					"diffPixels": 3515,
+					"diffRatio": 0.090128,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11300,9 +11300,9 @@
 					"name": "input-checkbox-switch-noColumns--left-access-key",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:1a6be3a29bc053e0ad967a44616d48eefd2cac49f78f9c73093ab486c7e96ef6",
-					"diffPixels": 2477,
-					"diffRatio": 0.065184,
+					"hash": "sha256:429d8ec8a5aeef86c8e37d2735c3ca9b1d2e4e0f1ee1c8d6b07e69ea7640f797",
+					"diffPixels": 2573,
+					"diffRatio": 0.067711,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11321,9 +11321,9 @@
 					"name": "input-checkbox-switch-noColumns--left-checked",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:33141ed58d4383a72ab158c6f4ab1213e80e907702c819db244f15f1979eac54",
-					"diffPixels": 2206,
-					"diffRatio": 0.058053,
+					"hash": "sha256:d721fb632c9e1c5dfe6827fb2b409811d7233493dbb7c79acb71a293b550bbcb",
+					"diffPixels": 2299,
+					"diffRatio": 0.0605,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11468,7 +11468,7 @@
 					"name": "input-checkbox-switch-noColumns--left-info-popover",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:f5cec07c0c0d9f8aff61bc52a961580d3ff835748ec4d27f5deb18235599d668",
+					"hash": "sha256:520bc8c97de649fbf33d97685108f09499b5cb22a53265c588ba15923fded3ef",
 					"diffPixels": 1834,
 					"diffRatio": 0.048263,
 					"sizeMismatch": {
@@ -11489,17 +11489,17 @@
 					"name": "input-checkbox-switch-noColumns--left-long-label",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:8e4c8008ad90df6eec90a28fdc2fa84d495bde374feff16c8d3a6ea485bb4464",
-					"diffPixels": 6897,
-					"diffRatio": 0.127722,
+					"hash": "sha256:b239d99386a95a8e1e3778e4c180ccb085e4a83f36029cce9c3854f94eb2c0aa",
+					"diffPixels": 6951,
+					"diffRatio": 0.108609,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							76
+							96
 						],
 						"actual": [
 							500,
-							108
+							128
 						]
 					},
 					"expected": "theme-default/input-checkbox-switch-noColumns--left-long-label.expected.png",
@@ -11510,9 +11510,9 @@
 					"name": "input-checkbox-switch-noColumns--left-short-key",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:99a8ea1e38707f08074e3ebda57eda90d4b60a4ca46e46ec255a9722ba4990c5",
-					"diffPixels": 2479,
-					"diffRatio": 0.065237,
+					"hash": "sha256:3a19aa4759cab982de8f66e7930ab458f3a9d32dfccc1af8421d7a3798b6331d",
+					"diffPixels": 2575,
+					"diffRatio": 0.067763,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11552,9 +11552,9 @@
 					"name": "input-checkbox-switch-noColumns--right-access-key",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:24ba01d8ca0d87e3c4767d5f23311278a29dbb6075da04d331ca9065f30206f0",
-					"diffPixels": 2492,
-					"diffRatio": 0.065579,
+					"hash": "sha256:617279c791a9a4ffe385b09f0137ee8c06b4db1af39512dccda6d2d36f61cfdf",
+					"diffPixels": 2588,
+					"diffRatio": 0.068105,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11573,9 +11573,9 @@
 					"name": "input-checkbox-switch-noColumns--right-checked",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:ec35b2b623d55367b8f657ea31cdeeded4cfe4b2132d73d761ea04dcc60ea442",
-					"diffPixels": 2193,
-					"diffRatio": 0.057711,
+					"hash": "sha256:f725d00ffa468d5ec996d754101e35cf079445f3793d32ee2ade73377c0688c2",
+					"diffPixels": 2287,
+					"diffRatio": 0.060184,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11720,7 +11720,7 @@
 					"name": "input-checkbox-switch-noColumns--right-info-popover",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:7a9c6ac39e004cabf7c98a4be4fbbf176dc6e55870e0c4226e4ad5348cb8ffd0",
+					"hash": "sha256:8bed17bb4ad745f33ddffa95603008e1b6db25a8d3734d3d3819e9641e6671e6",
 					"diffPixels": 1846,
 					"diffRatio": 0.048579,
 					"sizeMismatch": {
@@ -11741,17 +11741,17 @@
 					"name": "input-checkbox-switch-noColumns--right-long-label",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:b59a94bef6e1dcc9cf112f9e1b3c25e2e9c6da0d26f4e4726540186e49c56c36",
-					"diffPixels": 6851,
-					"diffRatio": 0.12687,
+					"hash": "sha256:a611dd10282e4995d923a8e5bab15f65e400b33180e8a4a11acaa81954d4aef7",
+					"diffPixels": 6983,
+					"diffRatio": 0.109109,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							76
+							96
 						],
 						"actual": [
 							500,
-							108
+							128
 						]
 					},
 					"expected": "theme-default/input-checkbox-switch-noColumns--right-long-label.expected.png",
@@ -11762,9 +11762,9 @@
 					"name": "input-checkbox-switch-noColumns--right-short-key",
 					"route": "input-checkbox/switch?noColumns",
 					"status": "changed",
-					"hash": "sha256:e27d9dde0fb7287d14d9d7ae18ba946acd38eea9d6ee14fd568b97ef70eb0ec4",
-					"diffPixels": 2438,
-					"diffRatio": 0.064158,
+					"hash": "sha256:5aac59da8eb3152e727f89a0924462a9a1f60d9d1a222258828d92ff75297303",
+					"diffPixels": 2534,
+					"diffRatio": 0.066684,
 					"sizeMismatch": {
 						"expected": [
 							468,
@@ -11805,12 +11805,12 @@
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:58f9d1d82d314f642725826aeca0fe673b633ea7b474ece1b4d9397e7d577cc5",
-					"diffPixels": 15501,
-					"diffRatio": 0.30695,
+					"diffPixels": 16284,
+					"diffRatio": 0.322455,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							69
 						],
 						"actual": [
 							500,
@@ -11825,17 +11825,17 @@
 					"name": "input-color-basic-noColumns--label-access-key",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:14d28606c8eb415fcd077a1c6b80a4dd00b390829d70b3c499240423e563bd86",
-					"diffPixels": 16647,
-					"diffRatio": 0.323243,
+					"hash": "sha256:c66afa28aef76a86bc616fa1c5cd93d6c91acce28cb94f9b1b13279d092bfd1b",
+					"diffPixels": 16748,
+					"diffRatio": 0.316,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-access-key.expected.png",
@@ -11846,24 +11846,24 @@
 					"name": "input-color-basic-noColumns--label-black-bg",
 					"route": "input-color-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:6fddc477fe62927b60b4bc92c71d2c66ee5b402cee03abf0e987b6d404c42e9b",
+					"hash": "sha256:303813af8fa184af9cb2b79fc8a52f76f4d84bd7764929f51a7cff75020a9534",
 					"expected": "theme-default/input-color-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-color-basic-noColumns--label-disabled",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:30e7a042a74392201dfe7163b668423995ed843fe1e881a44edb3fbce0f8cba6",
-					"diffPixels": 10861,
-					"diffRatio": 0.215069,
+					"hash": "sha256:c411f50c976e8600488bc7817d2fe1373042368b6071266ef1858fdb9a1dfbeb",
+					"diffPixels": 11790,
+					"diffRatio": 0.222453,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-disabled.expected.png",
@@ -11874,17 +11874,17 @@
 					"name": "input-color-basic-noColumns--label-hint",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:560b36d998baa43eb672577b0ae4c0fea14e46206dc019116d52fd806fe2caea",
-					"diffPixels": 18581,
-					"diffRatio": 0.297296,
+					"hash": "sha256:59181c452e1da499aedccc450f931ba04025aeac7c93317db67adadff25a91e2",
+					"diffPixels": 18683,
+					"diffRatio": 0.291922,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							96
 						],
 						"actual": [
 							500,
-							125
+							128
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-hint.expected.png",
@@ -11895,17 +11895,17 @@
 					"name": "input-color-basic-noColumns--label-info-popover",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b9f7c6c73f85215fe6a216481b63791ff74172c9ae424ac108be9bee74420a99",
-					"diffPixels": 16194,
-					"diffRatio": 0.311423,
+					"hash": "sha256:a075f7bc12797a2640863d2bd5065698ec7ecd4459c8894b110ea8911edec06e",
+					"diffPixels": 16204,
+					"diffRatio": 0.305736,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							104
+							106
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-info-popover.expected.png",
@@ -11916,17 +11916,17 @@
 					"name": "input-color-basic-noColumns--label-msg-default",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:4ae1ab4a2c4ff28e867f322d5363171ada8f36be6903d0306490ef64fc2e43c8",
-					"diffPixels": 16485,
-					"diffRatio": 0.265887,
+					"hash": "sha256:66ef505cad3a4d490f9fd0cbed21c4d2765c3a64da73b255cfe7d72094237bb0",
+					"diffPixels": 16435,
+					"diffRatio": 0.254806,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-msg-default.expected.png",
@@ -11937,17 +11937,17 @@
 					"name": "input-color-basic-noColumns--label-msg-info",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:24e24003045141feba675359798ec0a8cd9305406a7ba20c1af8f6079ea0764e",
-					"diffPixels": 16545,
-					"diffRatio": 0.266855,
+					"hash": "sha256:1509bc473a81197f990d4426a20fe0555e8b4bcaabbbd44ed23f251f4e649322",
+					"diffPixels": 16492,
+					"diffRatio": 0.25569,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-msg-info.expected.png",
@@ -11958,17 +11958,17 @@
 					"name": "input-color-basic-noColumns--label-msg-success",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:f7726715de3fc42742d406901fabbe3bbd5f8f3e94cd08048c8b0e64647370e6",
-					"diffPixels": 16429,
-					"diffRatio": 0.264984,
+					"hash": "sha256:c681caa5df211ebc648c61446756265efd9d5e9452dfd1eeba3de7f9fc7326e5",
+					"diffPixels": 16380,
+					"diffRatio": 0.253953,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-msg-success.expected.png",
@@ -11979,17 +11979,17 @@
 					"name": "input-color-basic-noColumns--label-msg-warning",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2908b3feed4d84f02a76b1fc951171ab8576b22f0fc1d6e1a2a28bfb53ebfff0",
-					"diffPixels": 16410,
-					"diffRatio": 0.264677,
+					"hash": "sha256:43332a34ad6d5563ed6ea8cc56548cad8a06a40fc6b73af0c3b0a25c86559cf7",
+					"diffPixels": 16352,
+					"diffRatio": 0.253519,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-msg-warning.expected.png",
@@ -12000,17 +12000,17 @@
 					"name": "input-color-basic-noColumns--label-short-key",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b1ea19dc474cd382030f361c6e2ffe8d4f091bbd38b6712fdfe0e3d9cffaf45e",
-					"diffPixels": 16650,
-					"diffRatio": 0.323301,
+					"hash": "sha256:db35b4f24eb4509c1381f9fe50996fa632c31a878593760a166bb682b2a2078c",
+					"diffPixels": 16748,
+					"diffRatio": 0.316,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-short-key.expected.png",
@@ -12021,17 +12021,17 @@
 					"name": "input-color-basic-noColumns--label-suggestions-error",
 					"route": "input-color/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:7186d685ac7e3cd77a9ebb8fc07b821196dd14bf6adca31203ee219c626b620c",
-					"diffPixels": 17440,
-					"diffRatio": 0.28129,
+					"hash": "sha256:700a2f70161e53f6afe60174f849810aaf726dd9e094dd967bbe3db37255bb42",
+					"diffPixels": 17425,
+					"diffRatio": 0.270155,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-color-basic-noColumns--label-suggestions-error.expected.png",
@@ -12043,12 +12043,12 @@
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:a8a0e441c37ca07fb1551ee9a6e057b1a2f51b9041280035456bb6def1100bb1",
-					"diffPixels": 5647,
-					"diffRatio": 0.091821,
+					"diffPixels": 5637,
+					"diffRatio": 0.091659,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							91
 						],
 						"actual": [
 							500,
@@ -12063,17 +12063,17 @@
 					"name": "input-date-basic-noColumns--label-access-key",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a8d454a51433beca37bd9b4a7d157d5803375e6f3536f5ca2b1b4cb9bd411da2",
-					"diffPixels": 5197,
-					"diffRatio": 0.100913,
+					"hash": "sha256:3205efdb088c56b8192b5126b5fd60fe7e11d2eb8aa5dba813fbb738b1f441b0",
+					"diffPixels": 5283,
+					"diffRatio": 0.099679,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-access-key.expected.png",
@@ -12084,24 +12084,24 @@
 					"name": "input-date-basic-noColumns--label-black-bg",
 					"route": "input-date-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:4ffc84760aab83658c3b113a71a437abd75b8ad4e389896795f9d2723bf15cca",
+					"hash": "sha256:48a1f5ff65cc4e2a8639e7c3ec9685155964a49468fa1ec0b661e1fec42de7c9",
 					"expected": "theme-default/input-date-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-date-basic-noColumns--label-datetime-local",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:8d022a11eee96080c121171ebd88c1f5a605cec55d151f9ab8961f8068bc800d",
-					"diffPixels": 4833,
-					"diffRatio": 0.095703,
+					"hash": "sha256:6aa2dcce403fb56ac1190da8980360aa487c67e12681270e0db507703b627471",
+					"diffPixels": 4875,
+					"diffRatio": 0.091981,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-datetime-local.expected.png",
@@ -12112,17 +12112,17 @@
 					"name": "input-date-basic-noColumns--label-datetime-seconds",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d7b5c65ddb985f7646468fe7ba6ad42604382f37b4609179a977ad376d5c0bdb",
-					"diffPixels": 6752,
-					"diffRatio": 0.090631,
+					"hash": "sha256:0272553562be50ef7489ddfa76662564fbfe2657d01e9aea7de50816b338fd12",
+					"diffPixels": 6714,
+					"diffRatio": 0.088927,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							119
 						],
 						"actual": [
 							500,
-							149
+							151
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-datetime-seconds.expected.png",
@@ -12133,17 +12133,17 @@
 					"name": "input-date-basic-noColumns--label-disabled",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b3865d1a8448ffafcaa6ac9480b83d1a57d1cb40d7e0900fd21be4dfc5cd6a47",
-					"diffPixels": 3155,
-					"diffRatio": 0.062475,
+					"hash": "sha256:3ae99c809b3f0a685f6f6f7e5361cc5e60e67bf9b3e9f9f9a480ec059abdf48f",
+					"diffPixels": 3129,
+					"diffRatio": 0.059038,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-disabled.expected.png",
@@ -12154,17 +12154,17 @@
 					"name": "input-date-basic-noColumns--label-month",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:bd9b4b999c8af14db9c479d3979686ed5a4f5ea5cc99f548438f46571d706293",
-					"diffPixels": 4195,
-					"diffRatio": 0.083069,
+					"hash": "sha256:6b2728f893a4a9ed7e295661a8817e75065a66633a123df3f459bf80d050a05f",
+					"diffPixels": 3741,
+					"diffRatio": 0.070585,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-month.expected.png",
@@ -12175,17 +12175,17 @@
 					"name": "input-date-basic-noColumns--label-msg-default",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:c19dad39d42533c812949648340f0c23159870ba2042e8d4a25152edfab3e309",
-					"diffPixels": 4974,
-					"diffRatio": 0.080226,
+					"hash": "sha256:32df7abae0cf6112a24a41bf39962cdd51c9fb068a14505c8c809ed87929f316",
+					"diffPixels": 4554,
+					"diffRatio": 0.070605,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-msg-default.expected.png",
@@ -12196,17 +12196,17 @@
 					"name": "input-date-basic-noColumns--label-msg-info",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2674cdd511fd9576ad996df40954710affcadcf5a4e3b582cb6785deeec46738",
-					"diffPixels": 4710,
-					"diffRatio": 0.075968,
+					"hash": "sha256:dc3ee2a38320a9d243fc70e4dca9f782702e0d12f6c160232206220c21fdda48",
+					"diffPixels": 4290,
+					"diffRatio": 0.066512,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-msg-info.expected.png",
@@ -12217,17 +12217,17 @@
 					"name": "input-date-basic-noColumns--label-msg-success",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e35ab5f24c6707b1d3e845c7a5fa9a639079855b37056af6adc22fc91311087b",
-					"diffPixels": 4922,
-					"diffRatio": 0.079387,
+					"hash": "sha256:e90f7e63642ef584ba3e0ffad0f9e5d9bb5630d821badcca5f18123c69426915",
+					"diffPixels": 4499,
+					"diffRatio": 0.069752,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-msg-success.expected.png",
@@ -12238,17 +12238,17 @@
 					"name": "input-date-basic-noColumns--label-msg-warning",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a00682b53055308313fd28bd55d7d1d0c6f2dd1f7277eb137080f6d253114b26",
-					"diffPixels": 4897,
-					"diffRatio": 0.078984,
+					"hash": "sha256:a93dbc3b78773e9870340f7961d6e5108990ab34bc0ea51e2b73c73222415095",
+					"diffPixels": 4470,
+					"diffRatio": 0.069302,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-msg-warning.expected.png",
@@ -12259,17 +12259,17 @@
 					"name": "input-date-basic-noColumns--label-readonly",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a329b27b9e7b3c109bb2d18cca2451c5378abd4b69ccb90f3caf5eeea0a82e2b",
-					"diffPixels": 3976,
-					"diffRatio": 0.078733,
+					"hash": "sha256:8ae23021887c12382cf1ee37e4b7f0e4654bf8f58bb498746f43fa00f2bbbe3b",
+					"diffPixels": 3952,
+					"diffRatio": 0.074566,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-readonly.expected.png",
@@ -12280,17 +12280,17 @@
 					"name": "input-date-basic-noColumns--label-short-key",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:50a315ed0e7861716baa5a96dcae751a05463d72ddca02c574d8c799a19568ce",
-					"diffPixels": 5192,
-					"diffRatio": 0.100816,
+					"hash": "sha256:a914e9277dd88c7eef4a68e40547dbebf1312de8487e5c1f423c43c8e149eb0c",
+					"diffPixels": 5282,
+					"diffRatio": 0.09966,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-short-key.expected.png",
@@ -12301,17 +12301,17 @@
 					"name": "input-date-basic-noColumns--label-time",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e5f39de575e80610f41bc82c9333e68708588e43ee205ca0c5c904d6fe694fe5",
-					"diffPixels": 4360,
-					"diffRatio": 0.086337,
+					"hash": "sha256:e870dc19223fe7e746d2f2a3cb8ee09215df6e9464853f6764c4f6b2b380c4db",
+					"diffPixels": 4364,
+					"diffRatio": 0.08234,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-time.expected.png",
@@ -12322,17 +12322,17 @@
 					"name": "input-date-basic-noColumns--label-time-seconds",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:015294ffbe5aaf192e3fe3486438db35d9a895a17f5208051757b6756b9edd9c",
-					"diffPixels": 4466,
-					"diffRatio": 0.088436,
+					"hash": "sha256:16733e700e97fd29a5f3b44b0425ee8344cb7a82a8e376dd332b25b65a6b74f0",
+					"diffPixels": 4462,
+					"diffRatio": 0.084189,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-time-seconds.expected.png",
@@ -12343,17 +12343,17 @@
 					"name": "input-date-basic-noColumns--label-week",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ca6d64a6e1bbe8e43ed252211b05ef39ce779fe18d01b1c2233976bd9b1bb56b",
-					"diffPixels": 4773,
-					"diffRatio": 0.09268,
+					"hash": "sha256:c328725b1f39e5161d6dcfa7fa0ed6b54e1127557fb7b7d7054a9be24d72a123",
+					"diffPixels": 4871,
+					"diffRatio": 0.091906,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--label-week.expected.png",
@@ -12364,17 +12364,17 @@
 					"name": "input-date-basic-noColumns--min-max-date-iso",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:fbb64310a9973d08616bf3e2c0afe21805f67c24d8047c1e568e333b0bc9d6d7",
+					"hash": "sha256:e4707ba74d6704ebae526cbab4bf05dd3f4b77f4e840f6fb36ba8f5bbca26ffb",
 					"diffPixels": 4528,
-					"diffRatio": 0.089663,
+					"diffRatio": 0.085434,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-date-iso.expected.png",
@@ -12385,17 +12385,17 @@
 					"name": "input-date-basic-noColumns--min-max-date-object",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:4c2a4a4b07353f24d16291b8550797aad28c502ca70f47ac712fd980f8d66760",
-					"diffPixels": 4606,
-					"diffRatio": 0.091208,
+					"hash": "sha256:71d8f515765aa0cef223c649b5dada26f6ef30f196a70828794d406c4f1613cf",
+					"diffPixels": 4612,
+					"diffRatio": 0.087019,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-date-object.expected.png",
@@ -12406,17 +12406,17 @@
 					"name": "input-date-basic-noColumns--min-max-datetime-iso",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:01b41191ebfe295d96f5e403b81d4dbd0b52b10237ddec51b7e4b832ae275b12",
-					"diffPixels": 4653,
-					"diffRatio": 0.092139,
+					"hash": "sha256:f0b9e2992fb2906f8ff5bb9e25ce293aedaa54f740cf279d111b6024747103f8",
+					"diffPixels": 4639,
+					"diffRatio": 0.087528,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-datetime-iso.expected.png",
@@ -12427,17 +12427,17 @@
 					"name": "input-date-basic-noColumns--min-max-datetime-object",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:74e091f74ab31523b637df2cc75bded38651e1097620a329d6206e8a0e300c2d",
-					"diffPixels": 4686,
-					"diffRatio": 0.092792,
+					"hash": "sha256:d07ce849808e981b4e8f7faefb207f039a36917b240993bbcc2bee3417163032",
+					"diffPixels": 4680,
+					"diffRatio": 0.088302,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-datetime-object.expected.png",
@@ -12448,17 +12448,17 @@
 					"name": "input-date-basic-noColumns--min-max-month-iso",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b837c77565e57e55cdc2dbaeebcf091de57d4efbed233632a38bc68fe72984d1",
+					"hash": "sha256:63db64c6840a3b47e34f0717f71fa3c3cdc54825096e3bd67de1d8e54ab72a82",
 					"diffPixels": 4350,
-					"diffRatio": 0.086139,
+					"diffRatio": 0.082075,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-month-iso.expected.png",
@@ -12469,17 +12469,17 @@
 					"name": "input-date-basic-noColumns--min-max-month-object",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:61c455e97c96182c6d341e73d6ca29847a008931733ee5236e0044ae6060cac8",
-					"diffPixels": 4394,
-					"diffRatio": 0.08701,
+					"hash": "sha256:42fbab5a64d954d8b49afec322963530fae8e5a75a8a4c413df9b5874bf14888",
+					"diffPixels": 4403,
+					"diffRatio": 0.083075,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-month-object.expected.png",
@@ -12490,17 +12490,17 @@
 					"name": "input-date-basic-noColumns--min-max-time-iso",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:993035569989d4dc09322554c4c6359f78e17e88f09dc65e3128a9bba442a11d",
-					"diffPixels": 4302,
-					"diffRatio": 0.085188,
+					"hash": "sha256:13e7d50a86ff7e98e5f1fccec46f9f6dcc75d7a24a984a56d38eeac825a0a804",
+					"diffPixels": 4299,
+					"diffRatio": 0.081113,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-time-iso.expected.png",
@@ -12511,17 +12511,17 @@
 					"name": "input-date-basic-noColumns--min-max-time-object",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b20c420ab51313329d237204a089aafdf4a0b1e0b1420e24fdfe0ecc50407913",
-					"diffPixels": 4364,
-					"diffRatio": 0.086416,
+					"hash": "sha256:c01fb0e43ca3b0c17681ea2dadedad32e78c9674f31baf032ff073f15a583de0",
+					"diffPixels": 4363,
+					"diffRatio": 0.082321,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-time-object.expected.png",
@@ -12532,17 +12532,17 @@
 					"name": "input-date-basic-noColumns--min-max-week-iso",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:06d883d97cb321237b32c14b02c25df60035d8ef3604d1bd298294f69e1281e1",
-					"diffPixels": 4314,
-					"diffRatio": 0.085426,
+					"hash": "sha256:fb732af33198f250ebf4704bd0debb1948a8c37adffbd857a89d6e5a5b9c8ba4",
+					"diffPixels": 4325,
+					"diffRatio": 0.081604,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-week-iso.expected.png",
@@ -12553,17 +12553,17 @@
 					"name": "input-date-basic-noColumns--min-max-week-object",
 					"route": "input-date/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b0c716914fdc2ed7a97a2a02e036850d881525db830b1026fc488b8db4f02845",
-					"diffPixels": 4382,
-					"diffRatio": 0.086772,
+					"hash": "sha256:9ed8a9abd235efbb4c31177791a533f909667d2e5ae860bd8f92883766b2177c",
+					"diffPixels": 4403,
+					"diffRatio": 0.083075,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-date-basic-noColumns--min-max-week-object.expected.png",
@@ -12575,12 +12575,12 @@
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:a519e1bf3ccd1f8afe149bddaab34c3ecb3cebb7734e84505b6ed27144d6fa77",
-					"diffPixels": 5862,
-					"diffRatio": 0.095317,
+					"diffPixels": 5852,
+					"diffRatio": 0.095154,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							91
 						],
 						"actual": [
 							500,
@@ -12595,17 +12595,17 @@
 					"name": "input-email-basic-noColumns--label-access-key",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:718cd46ef309e7f24efbce6a0660b4cbe5716b32831bc905623a929e6c3c04a3",
-					"diffPixels": 5292,
-					"diffRatio": 0.102757,
+					"hash": "sha256:5e38a7b9621682f31e201a3c099c62bf6caacf88a9cbdbfc277ac9859808d73b",
+					"diffPixels": 5317,
+					"diffRatio": 0.100321,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-access-key.expected.png",
@@ -12616,24 +12616,24 @@
 					"name": "input-email-basic-noColumns--label-black-bg",
 					"route": "input-email-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:aa32dea98c913decbdbe4df571c5f2e31d53fe14ae7df13270d834854ae1a2e5",
+					"hash": "sha256:aaeeedfb2919c41421d22a54df273776f8fea9e91952cea393da18b96f86130d",
 					"expected": "theme-default/input-email-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-email-basic-noColumns--label-disabled",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2cac1af07ae94dcc2edcf7e2c7efe3884dabbadcca8c121ef22019ff0c5e701f",
-					"diffPixels": 3200,
-					"diffRatio": 0.063366,
+					"hash": "sha256:b33b55c20fa21d7116f89f83224d217b6db67b625f14f6ef7f179306e2fe3848",
+					"diffPixels": 2798,
+					"diffRatio": 0.052792,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-disabled.expected.png",
@@ -12644,17 +12644,17 @@
 					"name": "input-email-basic-noColumns--label-info-popover",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2a79adca02f03b6e8a599c6bf491ad060eacef889de21a7c56e0c42b25c6e8e6",
-					"diffPixels": 4238,
-					"diffRatio": 0.0815,
+					"hash": "sha256:fede46f76b6c5ea0faaa3223569d6c69a77f439c9087142f820d37a7906824f5",
+					"diffPixels": 4242,
+					"diffRatio": 0.080038,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							104
+							106
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-info-popover.expected.png",
@@ -12665,17 +12665,17 @@
 					"name": "input-email-basic-noColumns--label-msg-default",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:bb2825d7c0f8e36e396bb4f7274552a2035e922a08e56c05ab7848c71067d3bb",
-					"diffPixels": 4809,
-					"diffRatio": 0.077565,
+					"hash": "sha256:cbc2db0b437592b2057f15e562cf22534b6ee1f748255386455d5cff876c5f9d",
+					"diffPixels": 4348,
+					"diffRatio": 0.067411,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-msg-default.expected.png",
@@ -12686,17 +12686,17 @@
 					"name": "input-email-basic-noColumns--label-msg-info",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:64d165854e427f583a8a694de37c5e5aabafb8140d705b11bb60d582c55015da",
-					"diffPixels": 4547,
-					"diffRatio": 0.073339,
+					"hash": "sha256:04138ad4b6002969f495b3fb99e934a438c0a1e0ed7e4b6c7e159b78d459db92",
+					"diffPixels": 4542,
+					"diffRatio": 0.070419,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-msg-info.expected.png",
@@ -12707,17 +12707,17 @@
 					"name": "input-email-basic-noColumns--label-msg-success",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:642056a1c4afd874cbe3897cfb45753852861238d76ed4077fdcf594c49d5f86",
-					"diffPixels": 4752,
-					"diffRatio": 0.076645,
+					"hash": "sha256:04b03a82855a06317a6f6f28405d955df392f50cd8c986ed857f6f40b204186a",
+					"diffPixels": 4292,
+					"diffRatio": 0.066543,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-msg-success.expected.png",
@@ -12728,17 +12728,17 @@
 					"name": "input-email-basic-noColumns--label-msg-warning",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:7406fba0b5f00ad59a42d8ef1b8510a6896e196a353421035c826752d60e2c95",
-					"diffPixels": 4730,
-					"diffRatio": 0.07629,
+					"hash": "sha256:4cfa9438a4269d9514c2f05356c1bb395940acab3c95bb8871cac2a56cc7f4d4",
+					"diffPixels": 4277,
+					"diffRatio": 0.06631,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-msg-warning.expected.png",
@@ -12749,17 +12749,17 @@
 					"name": "input-email-basic-noColumns--label-readonly",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:8eb58be3753277bd202f9e9a6fc22ca86fc0ef2882cb9ab01323ed72606f1c56",
-					"diffPixels": 4079,
-					"diffRatio": 0.080772,
+					"hash": "sha256:2a29e8afa29ff3674f9e1e4d3af33d666b4836968f9ca2e0f30efed03b546ad1",
+					"diffPixels": 4030,
+					"diffRatio": 0.076038,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-readonly.expected.png",
@@ -12770,17 +12770,17 @@
 					"name": "input-email-basic-noColumns--label-short-key",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:6c76757e006569749d1b4c323c4b00fbb0d2be02ed00564e25752be8da2f29d8",
-					"diffPixels": 5292,
-					"diffRatio": 0.102757,
+					"hash": "sha256:583a40c65a8db74f76fb2e3318cc99b3e93d89a8ddeb3b5c22553c78cbeb1d0f",
+					"diffPixels": 5321,
+					"diffRatio": 0.100396,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-short-key.expected.png",
@@ -12791,17 +12791,17 @@
 					"name": "input-email-basic-noColumns--label-suggestions",
 					"route": "input-email/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:53e929aab7f42b78337a8ef3bbf7cc2db3b7bef3a23b5867cc0b83cdb0521af9",
-					"diffPixels": 7005,
-					"diffRatio": 0.094662,
+					"hash": "sha256:187d85d9b2c9e5cd46f394e5ef1609057ad38222f7af55d13080e1281404dd05",
+					"diffPixels": 7112,
+					"diffRatio": 0.094199,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							116
+							119
 						],
 						"actual": [
 							500,
-							148
+							151
 						]
 					},
 					"expected": "theme-default/input-email-basic-noColumns--label-suggestions.expected.png",
@@ -12812,17 +12812,17 @@
 					"name": "input-email-counter-noColumns--counter",
 					"route": "input-email/counter?noColumns",
 					"status": "changed",
-					"hash": "sha256:40095de8d30c64a633e86c70761f15de29b97c50ff7b0b3d9b6a3523b7c7cbf8",
-					"diffPixels": 5026,
-					"diffRatio": 0.081065,
+					"hash": "sha256:e55a7431bf32b3d1dac6f5ccf52b0f3ec9d4494414af2438c8635b79158fd67c",
+					"diffPixels": 5043,
+					"diffRatio": 0.078186,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-email-counter-noColumns--counter.expected.png",
@@ -12854,17 +12854,17 @@
 					"name": "input-file-basic-noColumns--label-access-key",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:7fc71ed7f386607a2736442e43158dda587ba04483f88e6bdc397f2349ae1359",
-					"diffPixels": 8362,
-					"diffRatio": 0.162369,
+					"hash": "sha256:c2868aff4199bb1893ed77ea7ba19abe9b67ea76c226a4c2c573b8c9685e2134",
+					"diffPixels": 8915,
+					"diffRatio": 0.168208,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-access-key.expected.png",
@@ -12875,24 +12875,24 @@
 					"name": "input-file-basic-noColumns--label-black-bg",
 					"route": "input-file-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:011a7af9873bddcfc3b8a99d7937ee0b98042dec94a24258401a2b6a5ac7b87e",
+					"hash": "sha256:4ca27c1cb46c48deabe74243037796d5361b84aca6ab371ddde0c832f7095968",
 					"expected": "theme-default/input-file-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-file-basic-noColumns--label-disabled",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:75adfb13b187ebca6f12da039d09b02de2082a65813be2dd82a7106bc07fc398",
-					"diffPixels": 6675,
-					"diffRatio": 0.132178,
+					"hash": "sha256:9707e42201ce93e6072a9dc2bf7b9bf4903350ab4f6b576c893155bb3d84ec27",
+					"diffPixels": 6968,
+					"diffRatio": 0.131472,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-disabled.expected.png",
@@ -12903,17 +12903,17 @@
 					"name": "input-file-basic-noColumns--label-error",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:74b19007907ac2706095f59747ddcc4ba082993612fea055aab6e894dbfcbea1",
-					"diffPixels": 10245,
-					"diffRatio": 0.140342,
+					"hash": "sha256:e558a01152e067ca563ac600b8908366da45d859491ef6af58715088ba50efe0",
+					"diffPixels": 10307,
+					"diffRatio": 0.136517,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							114
+							119
 						],
 						"actual": [
 							500,
-							146
+							151
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-error.expected.png",
@@ -12924,17 +12924,17 @@
 					"name": "input-file-basic-noColumns--label-msg-default",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:c372de836f3de14f41785782f7c3340df66107ca212d29fb73d5684002de63d2",
-					"diffPixels": 8768,
-					"diffRatio": 0.141419,
+					"hash": "sha256:8a65966f8c3cd247f60662a52736d4d886f9ce01d4d50b2932830bd6b9a71125",
+					"diffPixels": 8305,
+					"diffRatio": 0.12876,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-msg-default.expected.png",
@@ -12945,17 +12945,17 @@
 					"name": "input-file-basic-noColumns--label-msg-info",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:5acb3dd40bd368ad6920196351c3bbe76f9d9d01a532b471348088ebaa2a131c",
-					"diffPixels": 8527,
-					"diffRatio": 0.137532,
+					"hash": "sha256:54612d52bff7a74fcbaae1e41b7f770cd0f0fa61c051266199ccec6ea608b949",
+					"diffPixels": 8044,
+					"diffRatio": 0.124713,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-msg-info.expected.png",
@@ -12966,17 +12966,17 @@
 					"name": "input-file-basic-noColumns--label-msg-success",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:709e49f6a67fc3fb7f07e71a76e5b9fc91043f8eb10340fb970bdfb89d758820",
-					"diffPixels": 8695,
-					"diffRatio": 0.140242,
+					"hash": "sha256:3f3c9ff2a2d80b75e50ca84496db2ac0f75b0779381f39916f917a7f3651c86d",
+					"diffPixels": 8242,
+					"diffRatio": 0.127783,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-msg-success.expected.png",
@@ -12987,17 +12987,17 @@
 					"name": "input-file-basic-noColumns--label-msg-warning",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:8d92c062357d6d3942d55e2cb8c7bf2a4a6d3dca21daa6264e465d95d9faee1c",
-					"diffPixels": 8682,
-					"diffRatio": 0.140032,
+					"hash": "sha256:10debf664bd54dd56cb48305f3a6cfdc2c504a55793d082863239bd86e915ee5",
+					"diffPixels": 8218,
+					"diffRatio": 0.127411,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-msg-warning.expected.png",
@@ -13008,17 +13008,17 @@
 					"name": "input-file-basic-noColumns--label-multiple",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:2d0dc50bb6322cc3631463b2cf19a1d5403cb3c7eade63e8775707d161ac0792",
-					"diffPixels": 8511,
-					"diffRatio": 0.165262,
+					"hash": "sha256:9d200fb71e6724c5c957b125cd3cd1ea7303a535a98065cced5034ae57b669e2",
+					"diffPixels": 9063,
+					"diffRatio": 0.171,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-multiple.expected.png",
@@ -13029,17 +13029,17 @@
 					"name": "input-file-basic-noColumns--label-short-key",
 					"route": "input-file/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a8a3baeb495fb71b90b8e6b68eb03f1bb8f9c642ca2f782bfe04cdbd527e0038",
-					"diffPixels": 8368,
-					"diffRatio": 0.162485,
+					"hash": "sha256:b4d649a5947f2a792355122dc8b7a51906e16891ca7db81a990bb1219b697c73",
+					"diffPixels": 8919,
+					"diffRatio": 0.168283,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-file-basic-noColumns--label-short-key.expected.png",
@@ -13050,17 +13050,17 @@
 					"name": "input-file-with-file-noColumns--long-name",
 					"route": "input-file/with-file?noColumns",
 					"status": "changed",
-					"hash": "sha256:443dde7b5057c23007f1a74e58f73b0e743b2d752d67f686232651067c621f32",
-					"diffPixels": 11162,
-					"diffRatio": 0.189186,
+					"hash": "sha256:d24eec44c8d7260874701e9dd134b4d2a7a91593c3bfabeaa534f26696a632c9",
+					"diffPixels": 11176,
+					"diffRatio": 0.181724,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							86
+							91
 						],
 						"actual": [
 							500,
-							118
+							123
 						]
 					},
 					"expected": "theme-default/input-file-with-file-noColumns--long-name.expected.png",
@@ -13071,17 +13071,17 @@
 					"name": "input-file-with-file-noColumns--long-name-320",
 					"route": "input-file/with-file?noColumns",
 					"status": "changed",
-					"hash": "sha256:81cd0952afe7775300c1da3c6ebdcf3304230909afaa7683062c67152c1b9ff0",
-					"diffPixels": 11949,
-					"diffRatio": 0.213375,
+					"hash": "sha256:d6d40f551647c80f06047d5ea218440e94357adf3266bd6a642635536326df08",
+					"diffPixels": 11963,
+					"diffRatio": 0.207691,
 					"sizeMismatch": {
 						"expected": [
 							288,
-							143
+							148
 						],
 						"actual": [
 							320,
-							175
+							180
 						]
 					},
 					"expected": "theme-default/input-file-with-file-noColumns--long-name-320.expected.png",
@@ -13092,17 +13092,17 @@
 					"name": "input-file-with-file-noColumns--long-names-multiple",
 					"route": "input-file/with-file?noColumns",
 					"status": "changed",
-					"hash": "sha256:8f38c59c36fe65619d6ad4b1f221e569821cd36357e54a7d7941cb87fc3f8538",
-					"diffPixels": 15249,
-					"diffRatio": 0.1955,
+					"hash": "sha256:cc47188abce426373c5561825d25e41a8cc0d388883c6989ffe7aa9d6c7454f3",
+					"diffPixels": 15266,
+					"diffRatio": 0.18964,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							124
+							129
 						],
 						"actual": [
 							500,
-							156
+							161
 						]
 					},
 					"expected": "theme-default/input-file-with-file-noColumns--long-names-multiple.expected.png",
@@ -13113,17 +13113,17 @@
 					"name": "input-file-with-file-noColumns--long-names-multiple-320",
 					"route": "input-file/with-file?noColumns",
 					"status": "changed",
-					"hash": "sha256:339d88f063aefd2402284c06b5bc174560425b9595d86f3ae7a9cee9926720c3",
-					"diffPixels": 18413,
-					"diffRatio": 0.199103,
+					"hash": "sha256:49636562cc1732d4411415550480b302e6cf56499b1f9816997eca12e4ddf807",
+					"diffPixels": 18919,
+					"diffRatio": 0.201095,
 					"sizeMismatch": {
 						"expected": [
 							288,
-							257
+							262
 						],
 						"actual": [
 							320,
-							289
+							294
 						]
 					},
 					"expected": "theme-default/input-file-with-file-noColumns--long-names-multiple-320.expected.png",
@@ -13135,12 +13135,12 @@
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:32853803e99a110817477e11de9be7714d7db194967dcc3482cf4ec7cf35e5d1",
-					"diffPixels": 5189,
-					"diffRatio": 0.102752,
+					"diffPixels": 4754,
+					"diffRatio": 0.094139,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							69
 						],
 						"actual": [
 							500,
@@ -13155,17 +13155,17 @@
 					"name": "input-number-basic-noColumns--label-access-key",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:033ac7990047f24907afeee4c30d383c513374ce1f136bdc85340c0e8f6eb971",
-					"diffPixels": 5048,
-					"diffRatio": 0.098019,
+					"hash": "sha256:9e4334650a9ef137d9443db7eec0864e258d2918f44a394994c6651ec2f082bc",
+					"diffPixels": 5144,
+					"diffRatio": 0.097057,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-access-key.expected.png",
@@ -13176,24 +13176,24 @@
 					"name": "input-number-basic-noColumns--label-black-bg",
 					"route": "input-number-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:39141f16fc9b924acd1b724c01676cce1bedc1e4361146409b4a703e3032ea14",
+					"hash": "sha256:f76adbab3bb5f83d1a197933afd4fc1d954e88d9780d599b80d1e745c354ff0b",
 					"expected": "theme-default/input-number-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-number-basic-noColumns--label-disabled",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:fd928d0159d47ce794f03606284530b9ad40e5795a5d4164f33a577629c1f10b",
-					"diffPixels": 3107,
-					"diffRatio": 0.061525,
+					"hash": "sha256:38ca6e2e5b86c7f59d7713f1ef9ac23ebc414dce6f4a0b3e3389af88b0aee33d",
+					"diffPixels": 3111,
+					"diffRatio": 0.058698,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-disabled.expected.png",
@@ -13204,17 +13204,17 @@
 					"name": "input-number-basic-noColumns--label-hint",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d007ae518d786fb1f035b0e3b61594016348aa310b0a6660602982584b5d92d2",
-					"diffPixels": 4883,
-					"diffRatio": 0.079398,
+					"hash": "sha256:6c1b2df5cc6bc555bb94e95e640f2174427fc20cd1a7b26ca51ef98df19a3299",
+					"diffPixels": 4865,
+					"diffRatio": 0.076016,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							96
 						],
 						"actual": [
 							500,
-							123
+							128
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-hint.expected.png",
@@ -13225,17 +13225,17 @@
 					"name": "input-number-basic-noColumns--label-icons-error",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a889b0f859c28e91ad1665d3a08c844e85afbec003c2c5c1f2d6b71ddb7ecc52",
-					"diffPixels": 6289,
-					"diffRatio": 0.099039,
+					"hash": "sha256:2e155c14d3a0693dfd13e2fb9fa9793cddd4444b00bffca4f3dafc3409724849",
+					"diffPixels": 6254,
+					"diffRatio": 0.096961,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							95
+							97
 						],
 						"actual": [
 							500,
-							127
+							129
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-icons-error.expected.png",
@@ -13246,17 +13246,17 @@
 					"name": "input-number-basic-noColumns--label-min-max-step",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9d83fd266ec67c0f4d8a4c20fed7bf5d8ef24d5369516b3e8a0f359183de587e",
-					"diffPixels": 5485,
-					"diffRatio": 0.106505,
+					"hash": "sha256:f0d529ef08c0b8c273233bdeca3c3c77de555d7291b65285b28996543de92387",
+					"diffPixels": 5583,
+					"diffRatio": 0.10534,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-min-max-step.expected.png",
@@ -13267,17 +13267,17 @@
 					"name": "input-number-basic-noColumns--label-msg-error",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:3cfddbea363daf02c37a134bffbe91d7a1456c4a8eb2f26e5b15eae6d3f1da9b",
-					"diffPixels": 6007,
-					"diffRatio": 0.096887,
+					"hash": "sha256:4eef6767a8ff32e26f61a0b7510cb9cca8e5b6644a8a7c074f8fd37a9f960b8f",
+					"diffPixels": 5569,
+					"diffRatio": 0.086341,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-msg-error.expected.png",
@@ -13288,17 +13288,17 @@
 					"name": "input-number-basic-noColumns--label-msg-info",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9f2eacd126e23f6a062b1dcc67a0773e773aaa93a2b3b79043a373b082ac7bff",
-					"diffPixels": 5239,
-					"diffRatio": 0.0845,
+					"hash": "sha256:a33843635ec79cbb79d4461c6ea2a1d498548e541ed83611699887bed87615eb",
+					"diffPixels": 4773,
+					"diffRatio": 0.074,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-msg-info.expected.png",
@@ -13309,17 +13309,17 @@
 					"name": "input-number-basic-noColumns--label-msg-success",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:44a07ec7a7ae81dc3825db79024a5b14c7245792013f40a8f9748284da05c415",
-					"diffPixels": 5243,
-					"diffRatio": 0.084565,
+					"hash": "sha256:5aa4d626fee70921a34b9d7c33b0abbc70ff86d34b4cd1fac051d0c2aeedf54a",
+					"diffPixels": 4779,
+					"diffRatio": 0.074093,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-msg-success.expected.png",
@@ -13330,17 +13330,17 @@
 					"name": "input-number-basic-noColumns--label-msg-warning",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:38336b8832b12ad96aa57fc39189dd45a98b27b9515e6d4c215df58aaef64884",
-					"diffPixels": 5258,
-					"diffRatio": 0.084806,
+					"hash": "sha256:9b1dc92332c0d1b1e590b98b5ca550169e7131dd4e423cafad91431c9699ecc5",
+					"diffPixels": 4783,
+					"diffRatio": 0.074155,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-msg-warning.expected.png",
@@ -13351,17 +13351,17 @@
 					"name": "input-number-basic-noColumns--label-readonly",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:c5e296595f567367d769f68a9ebedc84e5f4d2705ff3b1de6b9e3d80169a388d",
-					"diffPixels": 3967,
-					"diffRatio": 0.078554,
+					"hash": "sha256:57670c1cccddbcc9cc33b2998e92ee5efd7635e6f61c66b2dca45ad2b39ee871",
+					"diffPixels": 3971,
+					"diffRatio": 0.074925,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-readonly.expected.png",
@@ -13372,17 +13372,17 @@
 					"name": "input-number-basic-noColumns--label-short-key",
 					"route": "input-number/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:c0e845e3780b4b772ab700a3e6846616f2e17e061555f7e7e2e83c0f7b27f294",
-					"diffPixels": 5048,
-					"diffRatio": 0.098019,
+					"hash": "sha256:1b85345b6f72b08fe074be886578cce244a4af7c971cbe78fd41791ec9934ec0",
+					"diffPixels": 5148,
+					"diffRatio": 0.097132,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-number-basic-noColumns--label-short-key.expected.png",
@@ -13393,14 +13393,14 @@
 					"name": "input-number-number-formatter--currency",
 					"route": "input-number-number-formatter",
 					"status": "removed",
-					"hash": "sha256:de8c0ea25c379b6b075c6f43a60ae3ad0c2060337e29fe93e0bf820995f86966",
+					"hash": "sha256:b70741fc8b79cf051db5ac4c05a197791ff2a318c07331a15a06c5f80e668fd4",
 					"expected": "theme-default/input-number-number-formatter--currency.expected.png"
 				},
 				{
 					"name": "input-number-number-formatter--whole-number",
 					"route": "input-number-number-formatter",
 					"status": "removed",
-					"hash": "sha256:1cb5006c0fedc760cafd591cc7d27a74e0dce913cbeafc5ce300cd718d204d8f",
+					"hash": "sha256:ad6763060f6fad576d9cf00a5775a95cb503bfdbdebc486a5562e5ae3fa13aa6",
 					"expected": "theme-default/input-number-number-formatter--whole-number.expected.png"
 				},
 				{
@@ -13408,12 +13408,12 @@
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:f08e5c37d01cd4abb79792b3937b4d27561ec835ae6581ed2e3089dc60cb136f",
-					"diffPixels": 5583,
-					"diffRatio": 0.09078,
+					"diffPixels": 5573,
+					"diffRatio": 0.090618,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							91
 						],
 						"actual": [
 							500,
@@ -13428,17 +13428,17 @@
 					"name": "input-password-basic-noColumns--label-access-key",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:f71ccea24ad29931b3bb577631d0b00065653a34251555336ffe8d23224cfa38",
-					"diffPixels": 4943,
-					"diffRatio": 0.095981,
+					"hash": "sha256:4b4ff6bfc3f5fde69fc68313aeb1af3481270adabb1d95bf1c94cd72879b7e1d",
+					"diffPixels": 5038,
+					"diffRatio": 0.095057,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-access-key.expected.png",
@@ -13449,24 +13449,24 @@
 					"name": "input-password-basic-noColumns--label-black-bg",
 					"route": "input-password-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:78e533899c7135dbe20117ff394abcf9b66ad411fa1862448c3da53ea8947fb1",
+					"hash": "sha256:ee8a84644526427fab4151bc1708246f76f31eb0c6621e4b923f94967a05031d",
 					"expected": "theme-default/input-password-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-password-basic-noColumns--label-disabled",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:fd839e068b76154b4b8ff41db98db21e78678a79d595190b5ee5d8c32a039f29",
-					"diffPixels": 4391,
-					"diffRatio": 0.070823,
+					"hash": "sha256:32d686ea438ab60f339775390133b5a2d7e6c233575a364e06ce3e0751ad0095",
+					"diffPixels": 4016,
+					"diffRatio": 0.062264,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-disabled.expected.png",
@@ -13477,17 +13477,17 @@
 					"name": "input-password-basic-noColumns--label-icons-error",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:30393a9014cadc08dad2a63f17740cd63c266490232df3554748c14d1623e969",
-					"diffPixels": 6800,
-					"diffRatio": 0.091275,
+					"hash": "sha256:0aa2151a22af39c57b5d6cf4611c3e377c4060ea121582d6bc6e1ea39046ef5e",
+					"diffPixels": 6830,
+					"diffRatio": 0.090464,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							119
 						],
 						"actual": [
 							500,
-							149
+							151
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-icons-error.expected.png",
@@ -13498,17 +13498,17 @@
 					"name": "input-password-basic-noColumns--label-msg-default",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:6adc4357e1705c84b761380b683d8a6208a3291fdc84b2c7e0e32ff82344f6f9",
-					"diffPixels": 4818,
-					"diffRatio": 0.07771,
+					"hash": "sha256:888613ac8fcfe23ebf3a7d2aeedf46353032693f9b402d9f542efb3d7db95ae7",
+					"diffPixels": 4347,
+					"diffRatio": 0.067395,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-msg-default.expected.png",
@@ -13519,17 +13519,17 @@
 					"name": "input-password-basic-noColumns--label-msg-info",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:7e5636317412af189fe1916e24ca3f34b107b789e89a44f19230461161fde2be",
-					"diffPixels": 4549,
-					"diffRatio": 0.073371,
+					"hash": "sha256:f9e13d844116228b7c71ff840990e9df3c81ae7342e818f06b1ddee0a1869931",
+					"diffPixels": 4085,
+					"diffRatio": 0.063333,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-msg-info.expected.png",
@@ -13540,17 +13540,17 @@
 					"name": "input-password-basic-noColumns--label-msg-success",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e12d68f5ebf3ba0f9b277e49706a4dc47fa4526a6e784076bdf1ce51e841fe93",
-					"diffPixels": 4766,
-					"diffRatio": 0.076871,
+					"hash": "sha256:3496562d965185d3571d532546a13d7d2e8916e3856fba68c02c0cc1052bf988",
+					"diffPixels": 4294,
+					"diffRatio": 0.066574,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-msg-success.expected.png",
@@ -13561,17 +13561,17 @@
 					"name": "input-password-basic-noColumns--label-msg-warning",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ae7db095bc19884e96834eefbad2d78e6d17bede32f617ea71dce2646a22b957",
-					"diffPixels": 4734,
-					"diffRatio": 0.076355,
+					"hash": "sha256:76845907f973557fe662829465b53703bed4b89f99cfb598054ae10a4c0b0df1",
+					"diffPixels": 4276,
+					"diffRatio": 0.066295,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-msg-warning.expected.png",
@@ -13582,17 +13582,17 @@
 					"name": "input-password-basic-noColumns--label-readonly",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:410c3b7465ee4fcc2379c0cd9edc499a9fa2cb120fc8c1f505953d482b6b2df1",
-					"diffPixels": 3686,
-					"diffRatio": 0.07299,
+					"hash": "sha256:a8a966ed433b021a8e482b3a1b0e89228311a42fa49de0105364677298abe2ff",
+					"diffPixels": 3286,
+					"diffRatio": 0.062,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-readonly.expected.png",
@@ -13603,17 +13603,17 @@
 					"name": "input-password-basic-noColumns--label-short-key",
 					"route": "input-password/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:57ec6035e52e566a41791c025d6a47787ac6781493814fe6023d458b14842838",
-					"diffPixels": 4943,
-					"diffRatio": 0.095981,
+					"hash": "sha256:c40971d3f7ac7a418f1c2c3c250bb159c71de63fbdea7c0643939aa16c876dc0",
+					"diffPixels": 5042,
+					"diffRatio": 0.095132,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-password-basic-noColumns--label-short-key.expected.png",
@@ -13624,17 +13624,17 @@
 					"name": "input-password-counter-noColumns--counter",
 					"route": "input-password/counter?noColumns",
 					"status": "changed",
-					"hash": "sha256:a77a114f434a801086dadc908749d61ff9f4605148b78a7a2608b2892bb82252",
-					"diffPixels": 4626,
-					"diffRatio": 0.074613,
+					"hash": "sha256:6827e2b5c7dbeee10c7dbbc22f0735bf8a094713e9411c519c6a1d02a3e6bc7a",
+					"diffPixels": 4645,
+					"diffRatio": 0.072016,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-password-counter-noColumns--counter.expected.png",
@@ -13645,17 +13645,17 @@
 					"name": "input-password-show-password-noColumns--show-password",
 					"route": "input-password/show-password?noColumns",
 					"status": "changed",
-					"hash": "sha256:41404f320e69d2b8b6c90a6730a642655cfc80ea4f0c7a03bb347831b5f075d5",
-					"diffPixels": 13567,
-					"diffRatio": 0.100125,
+					"hash": "sha256:79ca549c9c1f5bc90d242db26d940df1f196d16027d87e2138206b69412dbc19",
+					"diffPixels": 13568,
+					"diffRatio": 0.094881,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							258
+							273
 						],
 						"actual": [
 							500,
-							271
+							286
 						]
 					},
 					"expected": "theme-default/input-password-show-password-noColumns--show-password.expected.png",
@@ -13666,17 +13666,17 @@
 					"name": "input-radio-basic-noColumns--hide-label-error",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:10e63467fbd152ffef5fedfda7351ba877c2c638ce306629810823e3564a6e43",
-					"diffPixels": 3642,
-					"diffRatio": 0.033109,
+					"hash": "sha256:93387f28c4e07774dbc850598b0c07081eeffc6a18ab9f359d620e9f2e279848",
+					"diffPixels": 3670,
+					"diffRatio": 0.032622,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							189
+							193
 						],
 						"actual": [
 							500,
-							220
+							225
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--hide-label-error.expected.png",
@@ -13687,24 +13687,24 @@
 					"name": "input-radio-basic-noColumns--label-black-bg",
 					"route": "input-radio-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:952fcfa82bc74347c28a1ba438b93492040da5668690babdedbf013b987bac8b",
+					"hash": "sha256:43d8f5a743ad3e8f4d68562bc835df668a54c9418b0e26daa492e1cffd729e9c",
 					"expected": "theme-default/input-radio-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-radio-basic-noColumns--label-disabled",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:0efdbd8f24118a23d0a589259ac49b2d31ffe4c9d8deb76d5c45d454072885a1",
-					"diffPixels": 1612,
-					"diffRatio": 0.016365,
+					"hash": "sha256:d90d97723e0066816a61903a690c5c46d84d094752a535beaeb6eab8af0cf855",
+					"diffPixels": 1636,
+					"diffRatio": 0.016198,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							166
+							170
 						],
 						"actual": [
 							500,
-							197
+							202
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--label-disabled.expected.png",
@@ -13715,17 +13715,17 @@
 					"name": "input-radio-basic-noColumns--label-error",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ce6eb64ef273411d225ac0b5597df6e3306a89bb23880fef2c7596c4208b973c",
-					"diffPixels": 4961,
-					"diffRatio": 0.0451,
+					"hash": "sha256:30d73e499e02e29f5981123b20d3e5457e1b2d0bbbdb6fe7da01946fcab69dea",
+					"diffPixels": 4973,
+					"diffRatio": 0.044204,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							188
+							193
 						],
 						"actual": [
 							500,
-							220
+							225
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--label-error.expected.png",
@@ -13736,17 +13736,17 @@
 					"name": "input-radio-basic-noColumns--label-horizontal",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ea7a7ad551bd9fc1fc54e801c48e90555fe692a1c5a8de125e4146a0dd05bd8e",
-					"diffPixels": 2144,
-					"diffRatio": 0.040075,
+					"hash": "sha256:176bfcb43c68f29310a38fd00cd28fd15a5be7cf13d9b06dd101d8cb31c01091",
+					"diffPixels": 2123,
+					"diffRatio": 0.038954,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							75
+							77
 						],
 						"actual": [
 							500,
-							107
+							109
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--label-horizontal.expected.png",
@@ -13757,17 +13757,17 @@
 					"name": "input-radio-basic-noColumns--label-horizontal-disabled",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e36ab1d6f6bac69094c8cd471186193cb467ec911d433866cdeed8c028253713",
-					"diffPixels": 4572,
-					"diffRatio": 0.072571,
+					"hash": "sha256:024f91a5a5d1dc3f526a86d14dea9d409b948bab18f92ee2bf252709a1791b7f",
+					"diffPixels": 4600,
+					"diffRatio": 0.070229,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							95
+							99
 						],
 						"actual": [
 							500,
-							126
+							131
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--label-horizontal-disabled.expected.png",
@@ -13778,17 +13778,17 @@
 					"name": "input-radio-basic-noColumns--label-horizontal-hints",
 					"route": "input-radio/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ddebc390dfa2001c68e6c807384f36b436473f2e73a60710796a4a6818e56e87",
-					"diffPixels": 9802,
-					"diffRatio": 0.0845,
+					"hash": "sha256:0e49d0e414a2c70ed5a1e1c92b6e3333d7a2adea89143a8e1336cf25fb0015ed",
+					"diffPixels": 9765,
+					"diffRatio": 0.082405,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							201
+							205
 						],
 						"actual": [
 							500,
-							232
+							237
 						]
 					},
 					"expected": "theme-default/input-radio-basic-noColumns--label-horizontal-hints.expected.png",
@@ -13799,17 +13799,17 @@
 					"name": "input-radio-horizontal-noColumns--orientation",
 					"route": "input-radio/horizontal?noColumns",
 					"status": "changed",
-					"hash": "sha256:33d3bb63696daec812519bd9a7e2d4f29b94d3a9b11c18b4bba918bffe4ed2e0",
-					"diffPixels": 1839,
-					"diffRatio": 0.021138,
+					"hash": "sha256:1bbf56af3a6c7e5486fa184317a8fa76dab5a6c9d363fdf0be356b5cb75a2864",
+					"diffPixels": 1846,
+					"diffRatio": 0.020065,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							142
+							152
 						],
 						"actual": [
 							500,
-							174
+							184
 						]
 					},
 					"expected": "theme-default/input-radio-horizontal-noColumns--orientation.expected.png",
@@ -13820,17 +13820,17 @@
 					"name": "input-radio-object-noColumns--no-value",
 					"route": "input-radio/object?noColumns",
 					"status": "changed",
-					"hash": "sha256:9c7d1c7864e558d4a7cbf5fd5d3a33cecc18bc32ad8213e103fddc9e810ea4b4",
-					"diffPixels": 1242,
-					"diffRatio": 0.016671,
+					"hash": "sha256:4ac3d666a6178856049475d392f9d99d02954886c8b74e4c23fd4647616ff64c",
+					"diffPixels": 1244,
+					"diffRatio": 0.016156,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/input-radio-object-noColumns--no-value.expected.png",
@@ -13841,17 +13841,17 @@
 					"name": "input-radio-object-noColumns--object-value",
 					"route": "input-radio/object?noColumns",
 					"status": "changed",
-					"hash": "sha256:5509804d272dfdac36026f0901e4291d3b62cbfe12d7368d2f866ccede0c3522",
-					"diffPixels": 1500,
-					"diffRatio": 0.020134,
+					"hash": "sha256:bb6eaf94adce69445c84fe288d51ef68865001034b46ee7cd7b8bd9532f57a33",
+					"diffPixels": 1502,
+					"diffRatio": 0.019506,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/input-radio-object-noColumns--object-value.expected.png",
@@ -13863,12 +13863,12 @@
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:ca9c925533b059849da0bfde05b4d25bd5ed8ac3c07b1d6787a38fffe698d9b0",
-					"diffPixels": 7519,
-					"diffRatio": 0.12226,
+					"diffPixels": 7525,
+					"diffRatio": 0.122358,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							91
 						],
 						"actual": [
 							500,
@@ -13883,17 +13883,17 @@
 					"name": "input-range-basic-noColumns--label-access-key",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:f67ca53bd74bc5abb269a4b33b29765713d611192363e8f2e308f47ac9be1f00",
-					"diffPixels": 7190,
-					"diffRatio": 0.139612,
+					"hash": "sha256:e982e9ddf3422d8c02ff7363eaa041a3dd984b46e214b4338080fbcb72629a4d",
+					"diffPixels": 7244,
+					"diffRatio": 0.136679,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-access-key.expected.png",
@@ -13904,24 +13904,24 @@
 					"name": "input-range-basic-noColumns--label-black-bg",
 					"route": "input-range-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:e0513e22b28ebb4d6cb86b0fb560d56f232f15442a3d7db49d7c71f69cc8411b",
+					"hash": "sha256:2e1bd7c7f86c7ba09637e6ad265acf9bc229dd9594aa2b9c8210f4735c7bb9bb",
 					"expected": "theme-default/input-range-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "input-range-basic-noColumns--label-disabled",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9d7f0e9aaa5b639c2a5f166c093f3c40af69ca0bc784d3cb5cd5659adb35ab53",
-					"diffPixels": 5118,
-					"diffRatio": 0.101347,
+					"hash": "sha256:c23f6443219c9286fe1c8f38bb09589c840e19ba4399634847c775b3924ff0bf",
+					"diffPixels": 5110,
+					"diffRatio": 0.096415,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-disabled.expected.png",
@@ -13932,17 +13932,17 @@
 					"name": "input-range-basic-noColumns--label-error",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:65a4a6ae10362920c66c948649688237278955174bb8f3ad7a32522fe9cc0155",
-					"diffPixels": 8883,
-					"diffRatio": 0.119235,
+					"hash": "sha256:113f49a4f48300db9aa4736eebb3751d0f13a6380e10e6691f1041123b9513b3",
+					"diffPixels": 8934,
+					"diffRatio": 0.118331,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							119
 						],
 						"actual": [
 							500,
-							149
+							151
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-error.expected.png",
@@ -13953,17 +13953,17 @@
 					"name": "input-range-basic-noColumns--label-msg-default",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a8a44e499b5a4b4ea9cb118046112b22ee36a7e947a97f7942db7bd273c49f18",
-					"diffPixels": 7036,
-					"diffRatio": 0.113484,
+					"hash": "sha256:d403374b358efb2a1cadfd855504f312391348b8256f775941e2db1397dff368",
+					"diffPixels": 6602,
+					"diffRatio": 0.102357,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-msg-default.expected.png",
@@ -13974,17 +13974,17 @@
 					"name": "input-range-basic-noColumns--label-msg-info",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:182cf8bf794f90667a2812679c22dd3e2441ddb8cef1b37d77516ea1f468f496",
-					"diffPixels": 6770,
-					"diffRatio": 0.109194,
+					"hash": "sha256:ee42205d3fed508d27968645f7722b9ae447cb8457972b435388e1bf723a98a9",
+					"diffPixels": 6336,
+					"diffRatio": 0.098233,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-msg-info.expected.png",
@@ -13995,17 +13995,17 @@
 					"name": "input-range-basic-noColumns--label-msg-success",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:81c9091c85c5d26b09a9f5477ad943f43001aa5aa7748a807dc43245055a7483",
-					"diffPixels": 6980,
-					"diffRatio": 0.112581,
+					"hash": "sha256:61c0844a6f861d1ab481c95bd1440d73fedc934255215d152ba5d2454835f624",
+					"diffPixels": 6548,
+					"diffRatio": 0.101519,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-msg-success.expected.png",
@@ -14016,17 +14016,17 @@
 					"name": "input-range-basic-noColumns--label-msg-warning",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:98a4a6035aa6b600eefc44cf12bb6ff8652ba69783708965cf988a21d05db78b",
-					"diffPixels": 6969,
-					"diffRatio": 0.112403,
+					"hash": "sha256:4abe8f9cf3be0b3ebb350d64865ee321b1284ce9307f8f6b6c0857d87de5cc54",
+					"diffPixels": 6526,
+					"diffRatio": 0.101178,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-msg-warning.expected.png",
@@ -14037,17 +14037,17 @@
 					"name": "input-range-basic-noColumns--label-short-key",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e3d4ff3750aaeca89cbde1bffc3864c646174ea2c6d85c5e6d5dc10cee72ff3e",
-					"diffPixels": 7190,
-					"diffRatio": 0.139612,
+					"hash": "sha256:80ef7a64c223b6e92a0c75473d431a09d503e13ebd4141cc918ef51d78d2646d",
+					"diffPixels": 7248,
+					"diffRatio": 0.136755,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-short-key.expected.png",
@@ -14058,17 +14058,17 @@
 					"name": "input-range-basic-noColumns--label-small-range",
 					"route": "input-range/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:de2be76d1569193e181e02921f13797d34a3d14c7beecbab4691cbc6f04e4ddd",
-					"diffPixels": 8269,
-					"diffRatio": 0.137817,
+					"hash": "sha256:f8a93acbcbbc0e7d5663afa4e6bedc429453e658d1e763a7f3e05606264f30f8",
+					"diffPixels": 8254,
+					"diffRatio": 0.126985,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							89
+							98
 						],
 						"actual": [
 							500,
-							120
+							130
 						]
 					},
 					"expected": "theme-default/input-range-basic-noColumns--label-small-range.expected.png",
@@ -14079,17 +14079,17 @@
 					"name": "input-text-access-short-key-noColumns--access-key-placeholder",
 					"route": "input-text/access-short-key?noColumns",
 					"status": "changed",
-					"hash": "sha256:7d98e78be45bf56501a87fa070cd2e9e4ec79d8c1e0e3e42f8281713999b91ab",
-					"diffPixels": 5122,
-					"diffRatio": 0.099456,
+					"hash": "sha256:dd5a0503aeadfca41b9b99c828e9286ed399c4dd254de50c330bb4ef833c5a1e",
+					"diffPixels": 5227,
+					"diffRatio": 0.098623,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-text-access-short-key-noColumns--access-key-placeholder.expected.png",
@@ -14100,17 +14100,17 @@
 					"name": "input-text-access-short-key-noColumns--access-key-value",
 					"route": "input-text/access-short-key?noColumns",
 					"status": "changed",
-					"hash": "sha256:7d1ce9c4d69f07e79f0fddfe8baf9339270bc78ff57ef82ba07d35cc3f04c42f",
-					"diffPixels": 5433,
-					"diffRatio": 0.105495,
+					"hash": "sha256:3d81744e3360a12acbc0f99da87e7c9cf2efbf76eab79558f136a2d7ec93ad05",
+					"diffPixels": 5543,
+					"diffRatio": 0.104585,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-text-access-short-key-noColumns--access-key-value.expected.png",
@@ -14121,17 +14121,17 @@
 					"name": "input-text-access-short-key-noColumns--short-key-placeholder",
 					"route": "input-text/access-short-key?noColumns",
 					"status": "changed",
-					"hash": "sha256:5328f3f3471fc58d80738e8a72d6513b8845a384e109975ff5c7bb35a97ea752",
-					"diffPixels": 5198,
-					"diffRatio": 0.100932,
+					"hash": "sha256:1d7b7f62899ee76e1ddce775abccb931a0c1d2f800a74d1f9f6ff966cde31356",
+					"diffPixels": 5299,
+					"diffRatio": 0.099981,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-text-access-short-key-noColumns--short-key-placeholder.expected.png",
@@ -14142,17 +14142,17 @@
 					"name": "input-text-access-short-key-noColumns--short-key-value",
 					"route": "input-text/access-short-key?noColumns",
 					"status": "changed",
-					"hash": "sha256:cb8a9803bd176929076a7ca8fa85d10081b2bcf2b64c9232902d87738d1f45ce",
-					"diffPixels": 5430,
-					"diffRatio": 0.105437,
+					"hash": "sha256:14cc2ec20c8f36a93d5fed27a7ac6286e0838236631e5abe3eb11761a9ed22a6",
+					"diffPixels": 5537,
+					"diffRatio": 0.104472,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/input-text-access-short-key-noColumns--short-key-value.expected.png",
@@ -14163,17 +14163,17 @@
 					"name": "input-text-background-noColumns--background-default",
 					"route": "input-text/background?noColumns",
 					"status": "changed",
-					"hash": "sha256:8bd1a641fe2722971cd97f37a4724ce5f8b4186d622f576c8498978c0137e4d3",
-					"diffPixels": 20188,
-					"diffRatio": 0.475012,
+					"hash": "sha256:791b6506ae3a10053ce6b3875e5b8d81933fab36a51f68d32e39f16c1a747665",
+					"diffPixels": 20604,
+					"diffRatio": 0.470949,
 					"sizeMismatch": {
 						"expected": [
 							218,
-							138
+							143
 						],
 						"actual": [
 							250,
-							170
+							175
 						]
 					},
 					"expected": "theme-default/input-text-background-noColumns--background-default.expected.png",
@@ -14184,17 +14184,17 @@
 					"name": "input-text-background-noColumns--background-unset",
 					"route": "input-text/background?noColumns",
 					"status": "changed",
-					"hash": "sha256:caf44aa884f771392a23cf657b9eb3100ab36498c44279258dde792708db57d3",
-					"diffPixels": 19171,
-					"diffRatio": 0.451082,
+					"hash": "sha256:ecfbe290a39651415c56b49b2c7c5fd8eaed766f696e5f8ee023a1d69458f0d5",
+					"diffPixels": 19421,
+					"diffRatio": 0.443909,
 					"sizeMismatch": {
 						"expected": [
 							218,
-							138
+							143
 						],
 						"actual": [
 							250,
-							170
+							175
 						]
 					},
 					"expected": "theme-default/input-text-background-noColumns--background-unset.expected.png",
@@ -14205,17 +14205,17 @@
 					"name": "input-text-basic-noColumns--disabled",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:95e46f2a2068b1569cbb4726644c90adfda7dd34ef9decd003310a5067bee7c9",
-					"diffPixels": 4348,
-					"diffRatio": 0.053812,
+					"hash": "sha256:5def3b65c810fb41051224e9dadc1eca47457b5d3ecb52ddf7e8441989703a77",
+					"diffPixels": 4349,
+					"diffRatio": 0.051285,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--disabled.expected.png",
@@ -14226,17 +14226,17 @@
 					"name": "input-text-basic-noColumns--error",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:0715cf198caba534b3c1414c7c689411e8a78f116e1d3d9181446ecacec0eadd",
-					"diffPixels": 8100,
-					"diffRatio": 0.081653,
+					"hash": "sha256:8a57e97892a4be8a0f52ee6e751d4f94752768c7b289f106b6547adcdf1ce00d",
+					"diffPixels": 8127,
+					"diffRatio": 0.07875,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							92
+							97
 						],
 						"actual": [
 							800,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--error.expected.png",
@@ -14247,17 +14247,17 @@
 					"name": "input-text-basic-noColumns--events",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:347707f78657402756ccf3e29448672de2a532bf33c0f53d72452dfb6ae8c47b",
-					"diffPixels": 6840,
-					"diffRatio": 0.084653,
+					"hash": "sha256:7dbc36cda79bc44bc5106b94c3e10cf1971257e7a7fc8e78b9a008580d7c03bc",
+					"diffPixels": 6854,
+					"diffRatio": 0.080825,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--events.expected.png",
@@ -14268,17 +14268,17 @@
 					"name": "input-text-basic-noColumns--hint",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:45a8b4f2792ad549ea545b84df8214e6fe130d9b60b7361c6c4e39af1bc5b7ff",
-					"diffPixels": 6865,
-					"diffRatio": 0.069766,
+					"hash": "sha256:362144c0e26b7af45f84c01a2333533071d888abdb2b22bc94d186ad05a0510a",
+					"diffPixels": 6879,
+					"diffRatio": 0.067178,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							91
+							96
 						],
 						"actual": [
 							800,
-							123
+							128
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--hint.expected.png",
@@ -14289,17 +14289,17 @@
 					"name": "input-text-basic-noColumns--icon",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:464360b838cbaca3733f4dd8a8056363ea7dca15600055ca6bf541c6c08a20fb",
-					"diffPixels": 7129,
-					"diffRatio": 0.08823,
+					"hash": "sha256:2301bea28cd95b52ea08949c296a43d5dbdb0ac7766798d0c8f60f14bab47734",
+					"diffPixels": 7143,
+					"diffRatio": 0.084233,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--icon.expected.png",
@@ -14310,17 +14310,17 @@
 					"name": "input-text-basic-noColumns--info-popover",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e153abbf91396c503c4dee0e5a957453312f790fc5afe24b548c3d909521e638",
-					"diffPixels": 6989,
-					"diffRatio": 0.084002,
+					"hash": "sha256:a6e24ca6db9a54424326ccf906cd3e924cd297be59207bf8bad2815a6479ade5",
+					"diffPixels": 6915,
+					"diffRatio": 0.081545,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							72
+							74
 						],
 						"actual": [
 							800,
-							104
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--info-popover.expected.png",
@@ -14331,17 +14331,17 @@
 					"name": "input-text-basic-noColumns--readonly-popover",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:5dbf9ebd67ab5273c642a287e547b8bc966325d9bea33ba7d11f8a2fcd2a8410",
-					"diffPixels": 5649,
-					"diffRatio": 0.067897,
+					"hash": "sha256:67eea4a4e3eeef76b36b1867d9a4cce9c9700505e8d2e2cb85b25547fa6cb934",
+					"diffPixels": 5547,
+					"diffRatio": 0.065413,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							72
+							74
 						],
 						"actual": [
 							800,
-							104
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--readonly-popover.expected.png",
@@ -14352,17 +14352,17 @@
 					"name": "input-text-basic-noColumns--search",
 					"route": "input-text/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a97dadd571993c91f3b71107938aacf9e6724d390971c0a236dcfa5b17596f04",
-					"diffPixels": 6616,
-					"diffRatio": 0.081881,
+					"hash": "sha256:6477bf4bf199720e2a29ff1e61cce788c436b575932d422bd386735cdfbf6474",
+					"diffPixels": 6623,
+					"diffRatio": 0.078101,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-basic-noColumns--search.expected.png",
@@ -14373,17 +14373,17 @@
 					"name": "input-text-clear-button-noColumns--search-disabled",
 					"route": "input-text/clear-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:eb6b7fb4a99a17998a7c5b1e299f78d1fc90f92a92970c3f12f20678a68b146a",
-					"diffPixels": 4387,
-					"diffRatio": 0.054295,
+					"hash": "sha256:264aa1d88251763afe7f6862414ae5944781b0f27bdfa26e5dbfd3ee7d141da3",
+					"diffPixels": 4388,
+					"diffRatio": 0.051745,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-clear-button-noColumns--search-disabled.expected.png",
@@ -14394,17 +14394,17 @@
 					"name": "input-text-clear-button-noColumns--search-empty",
 					"route": "input-text/clear-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:bde3ca085d8ece4df5668214c396ae66d195ceddfa140b21542e7c14b5998aa0",
-					"diffPixels": 6752,
-					"diffRatio": 0.083564,
+					"hash": "sha256:898cae803ef1ac2ac2f584bc5101b8abc477e33d4842171108027afd7a3311be",
+					"diffPixels": 6759,
+					"diffRatio": 0.079705,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-clear-button-noColumns--search-empty.expected.png",
@@ -14415,17 +14415,17 @@
 					"name": "input-text-clear-button-noColumns--search-read-only",
 					"route": "input-text/clear-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:91df9e531fa42a2c15e9c605bbc655270f816344a9711b49eda35054deb9dc79",
-					"diffPixels": 5478,
-					"diffRatio": 0.067797,
+					"hash": "sha256:8557b93ec0d94ac5df41b6f0f22e19bf3c61ab1da2bdcaccf4e36188f15aef06",
+					"diffPixels": 5476,
+					"diffRatio": 0.064575,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-clear-button-noColumns--search-read-only.expected.png",
@@ -14436,17 +14436,17 @@
 					"name": "input-text-clear-button-noColumns--search-value",
 					"route": "input-text/clear-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:c4ace65a2ab35d722926b48f3a147f54fc959895d36961349c16772f2cc88e9f",
-					"diffPixels": 6876,
-					"diffRatio": 0.085099,
+					"hash": "sha256:df1ad95369b2b0b89da8c6e54795bb34f7cf87037acc13a06ef697d0e4422716",
+					"diffPixels": 6895,
+					"diffRatio": 0.081309,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-clear-button-noColumns--search-value.expected.png",
@@ -14457,17 +14457,17 @@
 					"name": "input-text-clear-button-noColumns--text-no-clear-button",
 					"route": "input-text/clear-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:59f98db90b7fae78830a4b8758ab2d67a06f163d8cbe5dfd500fcc3b0f23517c",
-					"diffPixels": 6854,
-					"diffRatio": 0.084827,
+					"hash": "sha256:d0181d5cd3e7f38f4d5df34f88a919870d79e5689b6d847122f4ba8d158606ef",
+					"diffPixels": 6867,
+					"diffRatio": 0.080979,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							69
+							74
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-clear-button-noColumns--text-no-clear-button.expected.png",
@@ -14478,17 +14478,17 @@
 					"name": "input-text-counter-noColumns--counter",
 					"route": "input-text/counter?noColumns",
 					"status": "changed",
-					"hash": "sha256:2b63319e76ee91d547ae1ad45e7a3b75d9914227712cdb8d7762d6f4f548608f",
-					"diffPixels": 5103,
-					"diffRatio": 0.082306,
+					"hash": "sha256:131bc2ae9f8faa06e9077234306c60157601d3ed09a895958566b0b105798f89",
+					"diffPixels": 5117,
+					"diffRatio": 0.079333,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-counter-noColumns--counter.expected.png",
@@ -14499,17 +14499,17 @@
 					"name": "input-text-disabled-noColumns--enabled",
 					"route": "input-text/disabled?noColumns",
 					"status": "changed",
-					"hash": "sha256:98342609ab6ad522432bb5ffcf0de21353221a0678ab934de79e14d3a36a57e6",
-					"diffPixels": 4857,
-					"diffRatio": 0.096178,
+					"hash": "sha256:47d38d57683e6d8874728d51a4fda03676b4701f011ca540a59b9d9e022f9154",
+					"diffPixels": 4870,
+					"diffRatio": 0.091887,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-disabled-noColumns--enabled.expected.png",
@@ -14520,17 +14520,17 @@
 					"name": "input-text-disabled-noColumns--error",
 					"route": "input-text/disabled?noColumns",
 					"status": "changed",
-					"hash": "sha256:30f37aee8c47cbf1616e3fc92c7ff51a61a45ab56347f8164d194c68f252cb15",
-					"diffPixels": 4477,
-					"diffRatio": 0.07221,
+					"hash": "sha256:517dd0da9c5cefbe4f23b2500fa43df1187c315737282acabaa3f6bd7ae44272",
+					"diffPixels": 4502,
+					"diffRatio": 0.069798,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-disabled-noColumns--error.expected.png",
@@ -14541,17 +14541,17 @@
 					"name": "input-text-disabled-noColumns--placeholder",
 					"route": "input-text/disabled?noColumns",
 					"status": "changed",
-					"hash": "sha256:568fb12a03a8663bb231c10c9f354d59c83cdf564cbc0714d674b4f09a458646",
-					"diffPixels": 3325,
-					"diffRatio": 0.065842,
+					"hash": "sha256:273ca1707ce10069198fa7bcdde0b04e91802516e290c9a17fa136182e930bbd",
+					"diffPixels": 3326,
+					"diffRatio": 0.062755,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-disabled-noColumns--placeholder.expected.png",
@@ -14562,17 +14562,17 @@
 					"name": "input-text-disabled-noColumns--value",
 					"route": "input-text/disabled?noColumns",
 					"status": "changed",
-					"hash": "sha256:7ef7f6755746b7402661dcb8d747f2a3da05c092810588db3a2844a5ee65a627",
-					"diffPixels": 3269,
-					"diffRatio": 0.064733,
+					"hash": "sha256:2b31c771b58e1e32b45576cb1d04eaf6779f7d098e35c7355166c10d68aa7c77",
+					"diffPixels": 3280,
+					"diffRatio": 0.061887,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-disabled-noColumns--value.expected.png",
@@ -14646,17 +14646,17 @@
 					"name": "input-text-hide-msg-noColumns--combined-error",
 					"route": "input-text/hide-msg?noColumns",
 					"status": "changed",
-					"hash": "sha256:0adc0bafbf3cff09a99b6d1f02b226310e39181dd20785a31c9d58c198f3a081",
-					"diffPixels": 10314,
-					"diffRatio": 0.093914,
+					"hash": "sha256:d0de9ca77eb1ea8d93db9d0872457777295bfc99145a40bc8691041e712d11fe",
+					"diffPixels": 10475,
+					"diffRatio": 0.092158,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							143
+							148
 						],
 						"actual": [
 							768,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-hide-msg-noColumns--combined-error.expected.png",
@@ -14667,17 +14667,17 @@
 					"name": "input-text-hide-msg-noColumns--single-error",
 					"route": "input-text/hide-msg?noColumns",
 					"status": "changed",
-					"hash": "sha256:0eab77061f82ddf4212010da32fdfd2a3c5bc6d5391fb22db79f76e91938aeff",
-					"diffPixels": 7816,
-					"diffRatio": 0.07879,
+					"hash": "sha256:5c6b5b425ccffd9c78f50645990139fbfeefa81f189124a7a4291164c5f0d7ff",
+					"diffPixels": 7854,
+					"diffRatio": 0.076105,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							92
+							97
 						],
 						"actual": [
 							800,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-hide-msg-noColumns--single-error.expected.png",
@@ -14688,17 +14688,17 @@
 					"name": "input-text-message-types-noColumns--msg-default",
 					"route": "input-text/message-types?noColumns",
 					"status": "changed",
-					"hash": "sha256:1f56c63fe8bc913c3c695f43603588182cc712ef376f0769944a0b471152e960",
-					"diffPixels": 5491,
-					"diffRatio": 0.088565,
+					"hash": "sha256:7d4f3fdd52b8aa08d19befdb1c06ca31c6791f65688ed7e77f55cb15f616ea65",
+					"diffPixels": 5526,
+					"diffRatio": 0.085674,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-message-types-noColumns--msg-default.expected.png",
@@ -14709,17 +14709,17 @@
 					"name": "input-text-message-types-noColumns--msg-error",
 					"route": "input-text/message-types?noColumns",
 					"status": "changed",
-					"hash": "sha256:cd6d25a4794e8d741447f1e3d4c14b4a444e833a6b18fcaef2f8c23d96cc3075",
-					"diffPixels": 6216,
-					"diffRatio": 0.100258,
+					"hash": "sha256:a42057101fa242317d96715599a89b18a6a93f320d01f1dceeadb5bffb755041",
+					"diffPixels": 6239,
+					"diffRatio": 0.096729,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-message-types-noColumns--msg-error.expected.png",
@@ -14730,17 +14730,17 @@
 					"name": "input-text-message-types-noColumns--msg-info",
 					"route": "input-text/message-types?noColumns",
 					"status": "changed",
-					"hash": "sha256:d9c19cc6cb3fb910e159fc2c4817cd3a18df3427abaccb97a65efebb5442c858",
-					"diffPixels": 5623,
-					"diffRatio": 0.090694,
+					"hash": "sha256:61ae15dcf0aeb15907dcb9d118ce938a40f47eae02e2b695540c8f384c339690",
+					"diffPixels": 5629,
+					"diffRatio": 0.087271,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-message-types-noColumns--msg-info.expected.png",
@@ -14751,17 +14751,17 @@
 					"name": "input-text-message-types-noColumns--msg-success",
 					"route": "input-text/message-types?noColumns",
 					"status": "changed",
-					"hash": "sha256:a85dbe5be6ea025d0e33c36bca30577cd44b402a165673706c8427428c77557f",
-					"diffPixels": 5412,
-					"diffRatio": 0.08729,
+					"hash": "sha256:a6aa8826c48c0b714ef903b58c0261eeb01228956cea9f3c622d55d4d09a904f",
+					"diffPixels": 5443,
+					"diffRatio": 0.084388,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-message-types-noColumns--msg-success.expected.png",
@@ -14772,17 +14772,17 @@
 					"name": "input-text-message-types-noColumns--msg-warning",
 					"route": "input-text/message-types?noColumns",
 					"status": "changed",
-					"hash": "sha256:29027dfdbd7a5c82a1f7960910d7df19340d6c6dc1c0ce4145358232472990d8",
-					"diffPixels": 5634,
-					"diffRatio": 0.090871,
+					"hash": "sha256:f3b2f4ea0ba3006cbd1fe3c6bc3782511cb6faa6a90dcf4c41156c7a0179c487",
+					"diffPixels": 5661,
+					"diffRatio": 0.087767,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-message-types-noColumns--msg-warning.expected.png",
@@ -14793,17 +14793,17 @@
 					"name": "input-text-placeholder-noColumns--email",
 					"route": "input-text/placeholder?noColumns",
 					"status": "changed",
-					"hash": "sha256:b90bfc36f18ca0ef4c964a231bdd60981b921a8c6f736635ae3a421f2580c922",
-					"diffPixels": 4626,
-					"diffRatio": 0.091604,
+					"hash": "sha256:7c02611ae622f8e7463f5f1fb3a506133588c03ddada89e1448acd49af4fe6c6",
+					"diffPixels": 4651,
+					"diffRatio": 0.087755,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-placeholder-noColumns--email.expected.png",
@@ -14814,17 +14814,17 @@
 					"name": "input-text-placeholder-noColumns--first-name",
 					"route": "input-text/placeholder?noColumns",
 					"status": "changed",
-					"hash": "sha256:720da81898a392835dd5af932e4de23c2db318a8260c94f992d93857d0231527",
-					"diffPixels": 4566,
-					"diffRatio": 0.090416,
+					"hash": "sha256:27cd5f5e9098ccc8a655bfbd5564120758910bc465cba3b714899f07b8000154",
+					"diffPixels": 4587,
+					"diffRatio": 0.086547,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-placeholder-noColumns--first-name.expected.png",
@@ -14835,17 +14835,17 @@
 					"name": "input-text-placeholder-noColumns--search",
 					"route": "input-text/placeholder?noColumns",
 					"status": "changed",
-					"hash": "sha256:62e9b0a8f4b2fa1dc9a4b98946fa3033d971c275338d9458412747a0cbae64c2",
-					"diffPixels": 4168,
-					"diffRatio": 0.082535,
+					"hash": "sha256:60547df283d8bc8dcaf3adbd51a4a83c070a8088fa0adf88e88cb1e12ebc57ee",
+					"diffPixels": 4175,
+					"diffRatio": 0.078774,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-placeholder-noColumns--search.expected.png",
@@ -14856,17 +14856,17 @@
 					"name": "input-text-placeholder-noColumns--tel",
 					"route": "input-text/placeholder?noColumns",
 					"status": "changed",
-					"hash": "sha256:dc3487e08cc4b6d06817bd071c07449a833429cd2d7d0fce46dfa55c9c8a0bed",
-					"diffPixels": 4370,
-					"diffRatio": 0.086535,
+					"hash": "sha256:b83b4e884d3e07d11a8cb86571d3de11d86093f459f846f6d9b6be5f7535329b",
+					"diffPixels": 4389,
+					"diffRatio": 0.082811,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-placeholder-noColumns--tel.expected.png",
@@ -14877,17 +14877,17 @@
 					"name": "input-text-placeholder-noColumns--url",
 					"route": "input-text/placeholder?noColumns",
 					"status": "changed",
-					"hash": "sha256:3b38422cb08a9241bc595de67dac4b8b5115109a575d16dac003be7438ef857a",
-					"diffPixels": 4431,
-					"diffRatio": 0.087743,
+					"hash": "sha256:28d21b24c9e0b8344453c9270cb0c18a1256dfe56e5022552cb2803d093d21ad",
+					"diffPixels": 4451,
+					"diffRatio": 0.083981,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-placeholder-noColumns--url.expected.png",
@@ -14898,17 +14898,17 @@
 					"name": "input-text-readonly-noColumns--editable",
 					"route": "input-text/readonly?noColumns",
 					"status": "changed",
-					"hash": "sha256:e34323c66b97dda081fec01ba297f9aabc80eb6986829f18f710edc2c7f56042",
-					"diffPixels": 4875,
-					"diffRatio": 0.096535,
+					"hash": "sha256:77de6c36ac6ded3542ea3b30e749ef76b380309b436502d5e2abfed43d6ed2d6",
+					"diffPixels": 4889,
+					"diffRatio": 0.092245,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-readonly-noColumns--editable.expected.png",
@@ -14919,17 +14919,17 @@
 					"name": "input-text-readonly-noColumns--info",
 					"route": "input-text/readonly?noColumns",
 					"status": "changed",
-					"hash": "sha256:d8f4f4f4e016e8ebef400440b8a2ef9058850812fd4f68236f7124d1bd3bf217",
-					"diffPixels": 5142,
-					"diffRatio": 0.082935,
+					"hash": "sha256:1e38610672256ff632c423e290da9dce4d4734a8710bd28d61255390bff7f014",
+					"diffPixels": 5171,
+					"diffRatio": 0.080171,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/input-text-readonly-noColumns--info.expected.png",
@@ -14940,17 +14940,17 @@
 					"name": "input-text-readonly-noColumns--placeholder",
 					"route": "input-text/readonly?noColumns",
 					"status": "changed",
-					"hash": "sha256:a70af83452f9a37961b03c40bb817fac86ab5dc24f7a9a48e00bf2aa43912503",
-					"diffPixels": 4186,
-					"diffRatio": 0.082891,
+					"hash": "sha256:8deb164e35e025e4c7dccf5b1c86f9a737e13773c83fd2ae4000f1f2b1ae9d0a",
+					"diffPixels": 4183,
+					"diffRatio": 0.078925,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-readonly-noColumns--placeholder.expected.png",
@@ -14961,17 +14961,17 @@
 					"name": "input-text-readonly-noColumns--value",
 					"route": "input-text/readonly?noColumns",
 					"status": "changed",
-					"hash": "sha256:0e993149808bd19564f9fc7411b8f45d18362ad6b209947c8156e519d1ca1a9c",
-					"diffPixels": 4229,
-					"diffRatio": 0.083743,
+					"hash": "sha256:cedec20737095e85c9d9f6b0d12d40ce29977b5cc45d66d1b69a82256f3171de",
+					"diffPixels": 4223,
+					"diffRatio": 0.079679,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-readonly-noColumns--value.expected.png",
@@ -14982,17 +14982,17 @@
 					"name": "input-text-smart-button-noColumns--disabled",
 					"route": "input-text/smart-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:461420a8c93335fd5ac58cf6c168c6da37f40fa0ac22f3de18cc9382bfe8e676",
-					"diffPixels": 3392,
-					"diffRatio": 0.067168,
+					"hash": "sha256:4a3b13452cf0eb249edd2dcbc20fc6ecf9bbec22f21d2f76e5455a3247853bd9",
+					"diffPixels": 3408,
+					"diffRatio": 0.064302,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-smart-button-noColumns--disabled.expected.png",
@@ -15003,17 +15003,17 @@
 					"name": "input-text-smart-button-noColumns--enabled",
 					"route": "input-text/smart-button?noColumns",
 					"status": "changed",
-					"hash": "sha256:8a282226fc64baad231c1b791a7498034059732cc4b24a2498f91aa50fa1e92f",
-					"diffPixels": 4617,
-					"diffRatio": 0.091426,
+					"hash": "sha256:e8eeb412ff170be132e4529457ef34d1fd6a5234fd1552dac58e49f840997ed9",
+					"diffPixels": 4618,
+					"diffRatio": 0.087132,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/input-text-smart-button-noColumns--enabled.expected.png",
@@ -15073,7 +15073,7 @@
 					"name": "input-text-variant-noColumns--variant-0-input-radio",
 					"route": "input-text/variant?noColumns",
 					"status": "added",
-					"hash": "sha256:d740f1ccc3e13e2f46f44bfb624faa3816c099a638a3f6f1405af4c9122538eb",
+					"hash": "sha256:df652f230cc8f988c1f86ffa6c546145ec8c5d297c66790b127e6f01106354a9",
 					"actual": "theme-default/input-text-variant-noColumns--variant-0-input-radio.actual.png"
 				},
 				{
@@ -15115,7 +15115,7 @@
 					"name": "input-text-variant-noColumns--variant-left",
 					"route": "input-text-variant-noColumns",
 					"status": "removed",
-					"hash": "sha256:6dc90bc71b4f829b78acabfd6c78ac5ad79f4f132221271352a546a67fa95230",
+					"hash": "sha256:d8a962fda0f6a69dbb10e5426f318ff686561577988e8767105132351ae91459",
 					"expected": "theme-default/input-text-variant-noColumns--variant-left.expected.png"
 				},
 				{
@@ -15668,7 +15668,7 @@
 					"name": "scenarios-accordion-components",
 					"route": "scenarios-accordion-components",
 					"status": "unchanged",
-					"hash": "sha256:0e51379e95d75ab54c01570d610f0d67949f977b42e0adaecb6cd6e326551da7"
+					"hash": "sha256:8370c9b8a548252a262912dd68a67a16e8ae3480d05d4f4e0d411f4134e60d46"
 				},
 				{
 					"name": "scenarios-focus-elements-component-accordion",
@@ -15704,7 +15704,7 @@
 					"name": "scenarios-focus-elements-component-combobox",
 					"route": "scenarios-focus-elements-component-combobox",
 					"status": "unchanged",
-					"hash": "sha256:a5ac20cc5343ea4eed50953b4f82655fc10a3489a383df41fce2f5acc8f2a03c"
+					"hash": "sha256:4ead0c3ede4149485221e76c779bb880fee38e5aebc44e886c9659b4fb5f1609"
 				},
 				{
 					"name": "scenarios-focus-elements-component-details",
@@ -15722,61 +15722,61 @@
 					"name": "scenarios-focus-elements-component-inputColor",
 					"route": "scenarios-focus-elements-component-inputColor",
 					"status": "unchanged",
-					"hash": "sha256:14b5cc8d1fc53977852dcd59e33210c72d84e8763dee78bb9e8fd34ea748a8a1"
+					"hash": "sha256:f1dc23791aeee669b17aee1ee69c3c441537cc00a266248f756e57017176ddb8"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputDate",
 					"route": "scenarios-focus-elements-component-inputDate",
 					"status": "unchanged",
-					"hash": "sha256:e7fdaf8e783b74628fea83065045397234a4d56c8647a571f3cd8e008a9bdbf1"
+					"hash": "sha256:3f88d9020c7b23e7736403b21201e11636c3f94d056da8e48bff38fcb917cbef"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputEmail",
 					"route": "scenarios-focus-elements-component-inputEmail",
 					"status": "unchanged",
-					"hash": "sha256:613ad53a6a7c11f4bf1485edea7e1bdd0b862139773ecbf4e3c93ca812b599a6"
+					"hash": "sha256:6fb4a3ae1e98e1fa5b0b1a74be388cdc86476974963a8d0ccfb7599418f439ca"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputFile",
 					"route": "scenarios-focus-elements-component-inputFile",
 					"status": "unchanged",
-					"hash": "sha256:350ec5a887867f58bd68424654ae8e8ffee3ec97743f57308d8d32a32b49c71d"
+					"hash": "sha256:34d963dc589da8ee1cc34ce6caffe68d15e93c47f883f078d66aacb981ed3122"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputFileMultiple",
 					"route": "scenarios-focus-elements-component-inputFileMultiple",
 					"status": "unchanged",
-					"hash": "sha256:16fb84b97649b4b5773c1fb4d660732d18e3cb8c6d7cd13d2f8f00a5026ba9e9"
+					"hash": "sha256:81a6445aa7b7d1cbfc0b73b1fe4e0be85af15bdb2995ad5171a9b3948c3c3ddf"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputNumber",
 					"route": "scenarios-focus-elements-component-inputNumber",
 					"status": "unchanged",
-					"hash": "sha256:0d674de9ec429a37642909b5a935da0fe491691696c2cece53e483054a5c0923"
+					"hash": "sha256:63c0d5501abfbbfbf17bacf9aa948d0f224ea6d845944b6767e7e354b1514b82"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputPassword",
 					"route": "scenarios-focus-elements-component-inputPassword",
 					"status": "unchanged",
-					"hash": "sha256:f2ef7b014344bcecbaea3c1ef50f2faaeaffb7f930b1def0e9fdae3b40bb301a"
+					"hash": "sha256:c233139d42759514b23e3b11d91d9ac9308e81888858a91fe63afbaf390a3e6b"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputRadio",
 					"route": "scenarios-focus-elements-component-inputRadio",
 					"status": "unchanged",
-					"hash": "sha256:d7c139106a498881133c6656cde53d335fa37a2bc413310396453eeb080146ef"
+					"hash": "sha256:90733a853d9756298cf7de37e49a81fdec231e6d414aa190f83fb0dabb4549a3"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputRange",
 					"route": "scenarios-focus-elements-component-inputRange",
 					"status": "unchanged",
-					"hash": "sha256:765ce647fcb9c1622baca4b22f32309e942152aeac2460df440ce48b15db82a8"
+					"hash": "sha256:3856b06d81f683df27c9c8bb28bacc206c2250757791ef175fc5f67c43c3b25c"
 				},
 				{
 					"name": "scenarios-focus-elements-component-inputText",
 					"route": "scenarios-focus-elements-component-inputText",
 					"status": "unchanged",
-					"hash": "sha256:fc21b3e4a1dcf947fe3bd507c584c1db66dc6bf6ff5f9502b67171ed1c025900"
+					"hash": "sha256:f59ada444066ccbb995239d0942178fd12708bdde743471bd3fa81f2956ac85b"
 				},
 				{
 					"name": "scenarios-focus-elements-component-link",
@@ -15800,19 +15800,19 @@
 					"name": "scenarios-focus-elements-component-select",
 					"route": "scenarios-focus-elements-component-select",
 					"status": "unchanged",
-					"hash": "sha256:ebf921334e37e604c495892eebdb8e0b030aea29b45c9a08788d59697eb613e2"
+					"hash": "sha256:6869a76b2222f9fb6bd966683c15c0d8dd20b2df2c1899e56ea1b46098139055"
 				},
 				{
 					"name": "scenarios-focus-elements-component-selectMultiple",
 					"route": "scenarios-focus-elements-component-selectMultiple",
 					"status": "unchanged",
-					"hash": "sha256:2575fb6395b36bfda85e47c77dff7d4b72e3c33308ab3c9196b06fb4a9fa515a"
+					"hash": "sha256:d7e9ad1830694e94c4493f201160a5241875a753809c227f98f9d4ea27ca3e40"
 				},
 				{
 					"name": "scenarios-focus-elements-component-singleSelect",
 					"route": "scenarios-focus-elements-component-singleSelect",
 					"status": "unchanged",
-					"hash": "sha256:39f7eccf7a7212b8e463ee22c351804c9b130817aa748b5cc46b843a820e41ae"
+					"hash": "sha256:dcf3b25573ea9f2c949dd6dfc7decae60206bca710efdf5ceda0325a21541732"
 				},
 				{
 					"name": "scenarios-focus-elements-component-skipNav",
@@ -15836,7 +15836,7 @@
 					"name": "scenarios-focus-elements-component-textarea",
 					"route": "scenarios-focus-elements-component-textarea",
 					"status": "unchanged",
-					"hash": "sha256:0f3ffe71e0c442f0f63db48977537c615d22b74d6cc325d778d34f7006a652f9"
+					"hash": "sha256:ab187e1fb7208522273beacff977900a01e212905743e8aa1ac9d1d8f2051eed"
 				},
 				{
 					"name": "scenarios-focus-elements-component-toolbar",
@@ -16079,17 +16079,17 @@
 					"name": "scenarios-label-lang--label-lang-input",
 					"route": "scenarios/label-lang",
 					"status": "changed",
-					"hash": "sha256:63dbd80c19cb183267234a2651bea205146f91a02f0e15c2b2f00c8723aebeb0",
-					"diffPixels": 8235,
-					"diffRatio": 0.101918,
+					"hash": "sha256:6f14b47c96dd9573b10300101d0c4628c2efb08a39bd7da273a0836f7525320e",
+					"diffPixels": 8133,
+					"diffRatio": 0.095908,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							70
+							75
 						],
 						"actual": [
 							800,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/scenarios-label-lang--label-lang-input.expected.png",
@@ -16331,7 +16331,7 @@
 					"name": "scenarios-same-height-of-all-form-elements-with-label",
 					"route": "scenarios-same-height-of-all-form-elements-with-label",
 					"status": "unchanged",
-					"hash": "sha256:1c0fa48576e26a27ded625a62497fc0ff307f14f51ed4736724391700c67ff39"
+					"hash": "sha256:fdd1653fcfe17db3baba6791fbc5b3a4021c22a92b80de3ab21eebcfa71f3213"
 				},
 				{
 					"name": "scenarios-same-height-of-all-interactive-elements",
@@ -16344,12 +16344,12 @@
 					"route": "select/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:dff5142d4217ed92e6f7b6f489577040c87046bbc1cbea9163c79d333af5e38b",
-					"diffPixels": 5459,
-					"diffRatio": 0.108099,
+					"diffPixels": 5027,
+					"diffRatio": 0.099545,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							69
 						],
 						"actual": [
 							500,
@@ -16364,17 +16364,17 @@
 					"name": "select-basic-noColumns--label-access-key",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e48a0a2ee5cdd6008d7c2b9fd64c3140e56a8f5a68952346c34cff4b1d3aa957",
-					"diffPixels": 6240,
-					"diffRatio": 0.121165,
+					"hash": "sha256:9c100b538d7aa6552049a7afb8d8ca50bf2726aea0f5b6622c31fc83f6de377e",
+					"diffPixels": 6074,
+					"diffRatio": 0.114604,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-access-key.expected.png",
@@ -16385,17 +16385,17 @@
 					"name": "select-basic-noColumns--label-disabled",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9c917fef9780d4b96f397687a5939e83b4658c36b53fb5be996b97cd0d549375",
-					"diffPixels": 3557,
-					"diffRatio": 0.070436,
+					"hash": "sha256:147137f72232e248c87691bd40695fbbeb87c60352c58c8d49723373e6a71eb0",
+					"diffPixels": 3566,
+					"diffRatio": 0.067283,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-disabled.expected.png",
@@ -16406,17 +16406,17 @@
 					"name": "select-basic-noColumns--label-error",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:bad0ce2ad2cd6486a28ecfb8ac101596725c53c0b926dd9d25575de0b2872e55",
-					"diffPixels": 6189,
-					"diffRatio": 0.099823,
+					"hash": "sha256:280db43b52a3da8b7a1e99de4e61778e051eb3dc1b03cb4de5aa154bc047c9c4",
+					"diffPixels": 6229,
+					"diffRatio": 0.096574,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							97
 						],
 						"actual": [
 							500,
-							124
+							129
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-error.expected.png",
@@ -16427,17 +16427,17 @@
 					"name": "select-basic-noColumns--label-grouped",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:13469ce62d3752669e1e7655a7b1ec5da3be5a462fd4ccc96b28c3a1b697eeca",
-					"diffPixels": 4891,
-					"diffRatio": 0.096851,
+					"hash": "sha256:42b1364c3db2ea493d5a7593b6b755d33770ea6903c3191c17244624ac764397",
+					"diffPixels": 4854,
+					"diffRatio": 0.091585,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-grouped.expected.png",
@@ -16448,17 +16448,17 @@
 					"name": "select-basic-noColumns--label-grouped-multiple",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:7ae830c732bab2ce19e6689dae542080e37804211f6a5db984d6a6824e8e9cf0",
-					"diffPixels": 21289,
-					"diffRatio": 0.179654,
+					"hash": "sha256:2d3671c1f6dbce11d7253beae7293c35322dc78a0761dd20f4ea29275b6e7fa0",
+					"diffPixels": 22152,
+					"diffRatio": 0.183074,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							206
+							210
 						],
 						"actual": [
 							500,
-							237
+							242
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-grouped-multiple.expected.png",
@@ -16469,17 +16469,17 @@
 					"name": "select-basic-noColumns--label-multiple",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:1494711ed3a4ed069652857ef65e871d7f73467d76c488a2cbb6e4d3289ca1f8",
-					"diffPixels": 6373,
-					"diffRatio": 0.053781,
+					"hash": "sha256:fa16e6f5f43e8a5b4692c0fccfc35228540d7d064461b6bf31f2ce961cc93ef9",
+					"diffPixels": 6783,
+					"diffRatio": 0.056058,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							205
+							210
 						],
 						"actual": [
 							500,
-							237
+							242
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-multiple.expected.png",
@@ -16490,17 +16490,17 @@
 					"name": "select-basic-noColumns--label-multiple-error",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d4416f748f98c13c693e71c8bad29f82c52d4b8de2fff5750d09ba4f90c36a53",
-					"diffPixels": 9641,
-					"diffRatio": 0.067656,
+					"hash": "sha256:3141f11abb32a6661b6d9fa65c7f6d6b72efa0e860f5f74f5c5542b70cc96d24",
+					"diffPixels": 9614,
+					"diffRatio": 0.066997,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							253
+							255
 						],
 						"actual": [
 							500,
-							285
+							287
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-multiple-error.expected.png",
@@ -16511,17 +16511,17 @@
 					"name": "select-basic-noColumns--label-salutation-icons",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:53301377414eaa81f520c4d9313e406090359fffffa099fe6e0c3fa166d45b62",
-					"diffPixels": 5664,
-					"diffRatio": 0.109981,
+					"hash": "sha256:e995c95cc1feba22f9a1d34d645e519792ce79c91a529813cbb57b70d5b5ad12",
+					"diffPixels": 5764,
+					"diffRatio": 0.108755,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							71
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-salutation-icons.expected.png",
@@ -16532,17 +16532,17 @@
 					"name": "select-basic-noColumns--label-short-key",
 					"route": "select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:127d1b1b0fbeec8e44b07316d3cf1d7dd1203a4cdbbac70d456bdd8d014c6936",
-					"diffPixels": 6240,
-					"diffRatio": 0.121165,
+					"hash": "sha256:9dee49982d9b3bbf8ce44ad7cc3a8aa392e13262731f1f8feb5014418c8a472f",
+					"diffPixels": 6078,
+					"diffRatio": 0.114679,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/select-basic-noColumns--label-short-key.expected.png",
@@ -16554,12 +16554,12 @@
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:09a0444e5fcb3428787c599fad0a7434775b983aa4a00bb1e76fcbc05ffe3d5e",
-					"diffPixels": 5289,
-					"diffRatio": 0.104733,
+					"diffPixels": 4850,
+					"diffRatio": 0.09604,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							69
 						],
 						"actual": [
 							500,
@@ -16574,17 +16574,17 @@
 					"name": "single-select-basic-noColumns--label-access-key",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:25677943a92373a69991bd3a1369d02ab4c05cd17d6b4a4dc59c2f3de8bb104e",
-					"diffPixels": 5303,
-					"diffRatio": 0.102971,
+					"hash": "sha256:feef0ad04a7084d1e68257eef21f23903116a4e449f01bea959d54504a9e568b",
+					"diffPixels": 5302,
+					"diffRatio": 0.100038,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-access-key.expected.png",
@@ -16595,17 +16595,17 @@
 					"name": "single-select-basic-noColumns--label-boolean-values",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:308ea4f183d5783940c5606c687d954b44adcf8bd14b48f40cfab6b0033c8276",
-					"diffPixels": 4911,
-					"diffRatio": 0.097248,
+					"hash": "sha256:8daa734c9964507f0b9ed79906ce2bfc92253f7831359ba4e56481b5677a6c79",
+					"diffPixels": 4890,
+					"diffRatio": 0.092264,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-boolean-values.expected.png",
@@ -16616,17 +16616,17 @@
 					"name": "single-select-basic-noColumns--label-disabled",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:433fc90264be166c8a072977f25d23d50ab852010da733b207bfd275193b9ed7",
-					"diffPixels": 2872,
-					"diffRatio": 0.056871,
+					"hash": "sha256:2216d0b186c585a25e09abe7fddc595b3b35427fdb3328c5174d338fcc44601f",
+					"diffPixels": 2881,
+					"diffRatio": 0.054358,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							69
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-disabled.expected.png",
@@ -16637,17 +16637,17 @@
 					"name": "single-select-basic-noColumns--label-disabled-options",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d99f96dcdf47542834fe43e6e96fc31b7d1d5c86ea42e5afd10986c3f90d0def",
-					"diffPixels": 4907,
-					"diffRatio": 0.079789,
+					"hash": "sha256:394c0924333bfa2c617fa914de0f527a7dca02827a22fbd65696ec892d607b84",
+					"diffPixels": 4867,
+					"diffRatio": 0.076047,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							96
 						],
 						"actual": [
 							500,
-							123
+							128
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-disabled-options.expected.png",
@@ -16658,17 +16658,17 @@
 					"name": "single-select-basic-noColumns--label-error",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:ed6218aabe51c7e04e9e28279e9541b8cc47046f16ff9fa24997f528844a1567",
-					"diffPixels": 5934,
-					"diffRatio": 0.093449,
+					"hash": "sha256:a657e23fda4953c33e02333b2cf1d81c4100ab0768340bf73534d2307ae355fe",
+					"diffPixels": 5887,
+					"diffRatio": 0.091271,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							95
+							97
 						],
 						"actual": [
 							500,
-							127
+							129
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-error.expected.png",
@@ -16679,17 +16679,17 @@
 					"name": "single-select-basic-noColumns--label-hint",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:f1f0db5fb2fdbd5c958aa9dde402fbb124ee1f04a2d0d4cd863874684349620f",
-					"diffPixels": 4556,
-					"diffRatio": 0.074081,
+					"hash": "sha256:7b8d6ef26f2666458d567dad783f36879ee225b0e400c93f5a662223d45c539c",
+					"diffPixels": 4573,
+					"diffRatio": 0.071453,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							91
+							96
 						],
 						"actual": [
 							500,
-							123
+							128
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-hint.expected.png",
@@ -16700,17 +16700,17 @@
 					"name": "single-select-basic-noColumns--label-long-labels",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:82e943f1ecaf4a6a2efb2e8f7c7ab92ade0ffd307916f86e5073f897645fba5c",
-					"diffPixels": 4618,
-					"diffRatio": 0.091446,
+					"hash": "sha256:c0d6bb1da176293f507852f431d07e6389d1b45a5c7b9e4113a546350ba16bc4",
+					"diffPixels": 4562,
+					"diffRatio": 0.086075,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-long-labels.expected.png",
@@ -16721,17 +16721,17 @@
 					"name": "single-select-basic-noColumns--label-no-clear-button",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:325f15c999607523ed9cc0ce4817bee91e607822df31306e04f303ad90517207",
-					"diffPixels": 4832,
-					"diffRatio": 0.095683,
+					"hash": "sha256:582e66c5a8acaaf58319cc7bc8c05577c125b890eeac4d09763ec49a012b9934",
+					"diffPixels": 4762,
+					"diffRatio": 0.089849,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-no-clear-button.expected.png",
@@ -16742,17 +16742,17 @@
 					"name": "single-select-basic-noColumns--label-short-key",
 					"route": "single-select/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b33823a23407c1dcd35fd7a17e22bb1acd5be30bce0422de3f98e8bf59574f45",
-					"diffPixels": 5303,
-					"diffRatio": 0.102971,
+					"hash": "sha256:35287f28dc93ba2ca11954dc67207c3554e16c77d14021a5382bd262a6978523",
+					"diffPixels": 5306,
+					"diffRatio": 0.100113,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							72
+							74
 						],
 						"actual": [
 							500,
-							103
+							106
 						]
 					},
 					"expected": "theme-default/single-select-basic-noColumns--label-short-key.expected.png",
@@ -16763,7 +16763,7 @@
 					"name": "single-select-open-listbox-open-listbox-true",
 					"route": "single-select-open-listbox-open-listbox-true",
 					"status": "unchanged",
-					"hash": "sha256:8264fc16904fc51da35b4200413a9c7d016f63ebebe627f389b3084ed5dd5096"
+					"hash": "sha256:2b6f6135334cda825024f6627eb68815fc216fdda0829064391def022a21b577"
 				},
 				{
 					"name": "skip-nav-basic",
@@ -17291,17 +17291,17 @@
 					"name": "textarea-adjust-height--adjust-height",
 					"route": "textarea/adjust-height",
 					"status": "changed",
-					"hash": "sha256:f69b87788ae9c60bed1a8989b0df4ba849ee84aebae9398bdb4c4f118df992f2",
-					"diffPixels": 25736,
-					"diffRatio": 0.09434,
+					"hash": "sha256:a18642b378b6e17d4ba7b6eb14339d4558c3e135176c66e3e716fd32d443a177",
+					"diffPixels": 25752,
+					"diffRatio": 0.093035,
 					"sizeMismatch": {
 						"expected": [
 							768,
-							309
+							314
 						],
 						"actual": [
 							800,
-							341
+							346
 						]
 					},
 					"expected": "theme-default/textarea-adjust-height--adjust-height.expected.png",
@@ -17313,12 +17313,12 @@
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
 					"hash": "sha256:f937b0245ffe6fa8fd72e983543605267703187b6f53f5d2d52120d4bf5bae70",
-					"diffPixels": 6000,
-					"diffRatio": 0.070175,
+					"diffPixels": 5996,
+					"diffRatio": 0.070129,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							92
+							91
 						],
 						"actual": [
 							500,
@@ -17333,17 +17333,17 @@
 					"name": "textarea-basic-noColumns--label-access-key",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:a37457a6a0d6c97c1f133de2f8dce13685a6257e6d1b3cf3819fad2f60775be2",
-					"diffPixels": 5753,
-					"diffRatio": 0.076199,
+					"hash": "sha256:b4131463dc21049fa3782bab0ff6b843b7f9aa4eada8abd82755564dd00ff8f5",
+					"diffPixels": 5848,
+					"diffRatio": 0.075948,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							120
+							122
 						],
 						"actual": [
 							500,
-							151
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-access-key.expected.png",
@@ -17354,24 +17354,24 @@
 					"name": "textarea-basic-noColumns--label-black-bg",
 					"route": "textarea-basic-noColumns",
 					"status": "removed",
-					"hash": "sha256:82bf5535a97c0d6caf928a341f48e4fb485ea797c810f27b651ee95d0b892aaa",
+					"hash": "sha256:0182c4636f1ba00e7e69b834224f61e774acb988c7d4516acc2d27a5acbcbc14",
 					"expected": "theme-default/textarea-basic-noColumns--label-black-bg.expected.png"
 				},
 				{
 					"name": "textarea-basic-noColumns--label-disabled-empty",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:140f58ee8130bda74326fec7f7933dfe85139fd93b83a353e08755399b6cf595",
-					"diffPixels": 3514,
-					"diffRatio": 0.047168,
+					"hash": "sha256:827e446e349a3a4117e9e79251d1efda5aa2f05c8da1fa3bd7d4137cf2096ba0",
+					"diffPixels": 3526,
+					"diffRatio": 0.045792,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							118
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-disabled-empty.expected.png",
@@ -17382,17 +17382,17 @@
 					"name": "textarea-basic-noColumns--label-disabled-value",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:5f22966ec6abf072cc7bb336801bbdd70ee8c854f649fa08e7935725ae211d0e",
-					"diffPixels": 3377,
-					"diffRatio": 0.045329,
+					"hash": "sha256:c2849b53215173ffb8bdcff4376d358c63b410f82776bf7392cf272dd06570a7",
+					"diffPixels": 3390,
+					"diffRatio": 0.044026,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							118
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-disabled-value.expected.png",
@@ -17403,17 +17403,17 @@
 					"name": "textarea-basic-noColumns--label-error",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d40dbffdc0529eddca9625bb1a16d3da10ffcd933b3d31c5073c7b959c6822dc",
-					"diffPixels": 6556,
-					"diffRatio": 0.066558,
+					"hash": "sha256:27a616585884d511bc68ab4f6d7a4ab3eb518146a8de0b411fd14f4f1bcf9f61",
+					"diffPixels": 6506,
+					"diffRatio": 0.065387,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							117
+							119
 						],
 						"actual": [
 							500,
-							197
+							199
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-error.expected.png",
@@ -17424,17 +17424,17 @@
 					"name": "textarea-basic-noColumns--label-msg-default",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:d16583674c65c95cd658b6790f63e59996abe974f5c65685119b88b31adb2e5d",
-					"diffPixels": 5167,
-					"diffRatio": 0.060081,
+					"hash": "sha256:1b48ad685f08fe76564cb570682d8697bfeaf60ba614fa81b635f4e313a8987a",
+					"diffPixels": 4715,
+					"diffRatio": 0.053277,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							172
+							177
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-msg-default.expected.png",
@@ -17445,17 +17445,17 @@
 					"name": "textarea-basic-noColumns--label-msg-info",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:e4fe0052022d95973c7a7ac0cebdb7c03e06884b3776f58c4912b5bac11b3442",
-					"diffPixels": 4901,
-					"diffRatio": 0.056988,
+					"hash": "sha256:11b7007bcecc2d17a54a100af1b655b87d7258f805c5d2b67d049158251babc9",
+					"diffPixels": 4448,
+					"diffRatio": 0.05026,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							172
+							177
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-msg-info.expected.png",
@@ -17466,17 +17466,17 @@
 					"name": "textarea-basic-noColumns--label-msg-success",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:9ee21bdbade6fb6d8d0e8820967443517b28af7da94876d0d8d1505002218ef4",
-					"diffPixels": 5110,
-					"diffRatio": 0.059419,
+					"hash": "sha256:8417a97177cbf9e79ea5d40c55a3f744c0b2635efaa6fb7aa6fb6768c4e8b6f0",
+					"diffPixels": 4658,
+					"diffRatio": 0.052633,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							172
+							177
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-msg-success.expected.png",
@@ -17487,17 +17487,17 @@
 					"name": "textarea-basic-noColumns--label-msg-warning",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:cd53c7fae707bea301e2b3bf62a3c8bd3d1cda7a864f1d44d4b20a69892f343b",
-					"diffPixels": 5099,
-					"diffRatio": 0.059291,
+					"hash": "sha256:209bb13de6aa0174bd15e62735e0d7397a94c4adae91fd02ab85a04865a5c322",
+					"diffPixels": 4639,
+					"diffRatio": 0.052418,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							93
+							97
 						],
 						"actual": [
 							500,
-							172
+							177
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-msg-warning.expected.png",
@@ -17508,17 +17508,17 @@
 					"name": "textarea-basic-noColumns--label-placeholder",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:bf065fc0c2461e3d83d0d39766bdf7b24494246b1a8ad736d82a69482528436a",
-					"diffPixels": 5129,
-					"diffRatio": 0.068846,
+					"hash": "sha256:966c45b22dff0d239f843a4a59321e5b7822008842df12a890c49d2039b86858",
+					"diffPixels": 5143,
+					"diffRatio": 0.066792,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							118
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-placeholder.expected.png",
@@ -17529,17 +17529,17 @@
 					"name": "textarea-basic-noColumns--label-readonly",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:cde364f44601127af6e341791789e573fa1b82ccf4d62de82a2f9de479eab187",
-					"diffPixels": 4104,
-					"diffRatio": 0.055087,
+					"hash": "sha256:889e64fa3d52d718a6f435ac0a14d1a177322c48a777f02ad4f0e63716166fb1",
+					"diffPixels": 4116,
+					"diffRatio": 0.053455,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							118
+							122
 						],
 						"actual": [
 							500,
-							149
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-readonly.expected.png",
@@ -17550,17 +17550,17 @@
 					"name": "textarea-basic-noColumns--label-rows",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:5a29b4a6a540126f7041c0ffed6779db92e9adbf414a79940af7ba289506157f",
-					"diffPixels": 5218,
-					"diffRatio": 0.069113,
+					"hash": "sha256:c2d08b57da6e5ec2482a025f4683800620b8f2af84af53d41735ed2226e3400c",
+					"diffPixels": 5316,
+					"diffRatio": 0.069039,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							120
+							122
 						],
 						"actual": [
 							500,
-							151
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-rows.expected.png",
@@ -17571,17 +17571,17 @@
 					"name": "textarea-basic-noColumns--label-short-key",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:486c82f535bccbe791e5334b672bb5a3a5671c8977853526dd5f0bcb846b9b7e",
-					"diffPixels": 5753,
-					"diffRatio": 0.076199,
+					"hash": "sha256:e8b7fa11588605f7bb73b74efbd095c3d8b7a7a79f2563e57feac44f5cd5b029",
+					"diffPixels": 5852,
+					"diffRatio": 0.076,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							120
+							122
 						],
 						"actual": [
 							500,
-							151
+							154
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-short-key.expected.png",
@@ -17592,17 +17592,17 @@
 					"name": "textarea-basic-noColumns--label-with-icon-left",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:bedcbe9b8d66bf26d6b034cc2d4351fb24b9e2ae3bf9ffe907368c74e8b1a171",
-					"diffPixels": 5775,
-					"diffRatio": 0.114356,
+					"hash": "sha256:42d96d1df574dfab006205fb81c138aeca6f78f1a4d3766993e1e297bf339908",
+					"diffPixels": 5440,
+					"diffRatio": 0.102642,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-with-icon-left.expected.png",
@@ -17613,17 +17613,17 @@
 					"name": "textarea-basic-noColumns--label-with-icon-left-and-right",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:b737a3e2437ba298740eb2d6fa295fe62ee45f8d29f73fd0dd98e4361e712aed",
-					"diffPixels": 5920,
-					"diffRatio": 0.117228,
+					"hash": "sha256:decd207d1ecfb7c917a6320b8e7a8d1a985fea7ea0de6012d3c7167e250150e3",
+					"diffPixels": 5562,
+					"diffRatio": 0.104943,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-with-icon-left-and-right.expected.png",
@@ -17634,17 +17634,17 @@
 					"name": "textarea-basic-noColumns--label-with-icon-right",
 					"route": "textarea/basic?noColumns",
 					"status": "changed",
-					"hash": "sha256:c7adb2bc39a036e2651e983ba3b666a67dae8057ae8bf0e847025392ab8f58ad",
-					"diffPixels": 5798,
-					"diffRatio": 0.114812,
+					"hash": "sha256:0667d92c9d0a762cfaaaebfe469dc5b35716ebdd2ee35896fea8771bd537c739",
+					"diffPixels": 5463,
+					"diffRatio": 0.103075,
 					"sizeMismatch": {
 						"expected": [
 							468,
-							70
+							74
 						],
 						"actual": [
 							500,
-							101
+							106
 						]
 					},
 					"expected": "theme-default/textarea-basic-noColumns--label-with-icon-right.expected.png",
@@ -17655,17 +17655,17 @@
 					"name": "textarea-with-counter--with-counter",
 					"route": "textarea/with-counter",
 					"status": "changed",
-					"hash": "sha256:c9c161c3189eb47266a05090a5e3575c31ff5d65e02220749de40fa298c3fe16",
-					"diffPixels": 12081,
-					"diffRatio": 0.11333,
+					"hash": "sha256:191f8eb6acb604468955193f087011fc231861e72505d66faf99f412487e245a",
+					"diffPixels": 11847,
+					"diffRatio": 0.104287,
 					"sizeMismatch": {
 						"expected": [
 							168,
-							501
+							536
 						],
 						"actual": [
 							200,
-							533
+							568
 						]
 					},
 					"expected": "theme-default/textarea-with-counter--with-counter.expected.png",
@@ -17808,12 +17808,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:57:18.040Z",
+					"createdAt": "2026-12-22T08:38:43.086Z",
 					"digest": "sha256:9ab891f1d451b165a005fb159f39e1a7b70295b31f20e4d32d895cdc5d965e34",
 					"fallback": null,
 					"distance": 0,
@@ -26608,12 +26608,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:55:57.132Z",
+					"createdAt": "2026-12-22T08:39:18.796Z",
 					"digest": "sha256:ba2dae7975ef46c96105145886752e002096a46f158d95926ae9959e610f0cab",
 					"fallback": null,
 					"distance": 0,
@@ -35393,12 +35393,12 @@
 			"baseline": {
 				"files": 454,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:55:37.754Z",
+					"createdAt": "2026-12-22T08:40:12.144Z",
 					"digest": "sha256:0d4c123f351196fb5ef23070e86c08fef52f0b0b504bf88f81924bb617391b1d",
 					"fallback": null,
 					"distance": 0,
@@ -44197,12 +44197,12 @@
 			"baseline": {
 				"files": 453,
 				"meta": {
-					"sha": "3f8470ae9109fbb0f2d1440264d6334fdd9bb70f",
+					"sha": "43c3bdc517d4252bf9342db8444a75308192d72e",
 					"ref": "develop",
-					"runId": 50762914230,
+					"runId": 51011043512,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-21T08:54:08.828Z",
+					"createdAt": "2026-12-22T08:35:22.530Z",
 					"digest": "sha256:0ca391f2aaddb4745ca2c75e412d23e800c0848ea5ac4ab99e480dda77c6c9f2",
 					"fallback": null,
 					"distance": 0,

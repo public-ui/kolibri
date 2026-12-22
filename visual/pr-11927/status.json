@@ -1,15 +1,15 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "2394 changed, 55 added, 107 removed – 40 of 2556 approved, review pending",
-	"computedAt": "2026-12-21T10:28:36.932Z",
+	"description": "2394 changed, 55 added, 107 removed – 38 of 2556 approved, review pending",
+	"computedAt": "2026-12-22T09:27:40.822Z",
 	"pr": 11927,
-	"head": "b1b3c592afe812d7ecca97cfe719586b45d3566f",
-	"digest": "sha256:3fd79b9a4be24f0ceb494fb089743ffcfb7bd9ee268967de6141b91414766129",
+	"head": "b4814c5250c445b375f1875332bf427f9e6c8253",
+	"digest": "sha256:8b620f50fb063c38e542349902f13e66fbe5fd76d251fb05cbf156e5adc6ad5c",
 	"counts": {
 		"changes": 2556,
-		"open": 2516,
-		"approved": 40,
+		"open": 2518,
+		"approved": 38,
 		"rejected": 0,
 		"routeErrors": 0,
 		"errorItems": 0
@@ -29,14 +29,12 @@
 			"notes": []
 		},
 		"test-tag-name-transformer/input-number-number-formatter--currency": {
-			"state": "approved",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"test-tag-name-transformer/input-number-number-formatter--whole-number": {
-			"state": "approved",
-			"notes": [],
-			"by": "deleonio"
+			"state": "open",
+			"notes": []
 		},
 		"test-tag-name-transformer/modal-basic-show-dialog-true": {
 			"state": "approved",
