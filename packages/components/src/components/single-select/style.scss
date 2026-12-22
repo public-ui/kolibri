@@ -20,7 +20,7 @@
 	@include kol-input;
 	@include kol-icon-styles();
 
-	$option-height: to-rem(40);
+	$option-height: 40;
 	$visible-options: var(--visible-options, 5);
 
 	.kol-single-select {
@@ -42,7 +42,7 @@
 		}
 
 		.kol-custom-suggestions-options-group {
-			max-height: calc($option-height * $visible-options + to-rem(2)) !important;
+			max-height: to-rem(calc($option-height * $visible-options + 2));
 		}
 
 		&--open .kol-custom-suggestions-toggle {
