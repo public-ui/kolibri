@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-split-button` (19 props plus `getValue()`, `focus()`, `click()` and
+ * Pinned public API of `kol-split-button` (20 props plus `getValue()`, `focus()`, `click()` and
  * `closePopup()`). `_role` stays declared but is not forwarded to the inner element.
  */
 const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
@@ -53,6 +53,12 @@ const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
 		type: 'AriaExpandedPropType',
 		required: false,
 		doc: 'Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)',
+	},
+	_ariaLabel: {
+		kind: 'prop',
+		type: 'AriaLabelPropType',
+		required: false,
+		doc: 'Defines the accessible name, decoupled from the visible label. A set value must contain the visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is ignored. Unset, the accessible name falls back to the visible label.',
 	},
 	_ariaSelected: {
 		kind: 'prop',

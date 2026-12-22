@@ -8,6 +8,7 @@ import type {
 	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	AriaLabelPropType,
 	AriaSelectedPropType,
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
@@ -97,6 +98,19 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 	@Watch('_ariaExpanded')
 	public watchAriaExpanded(value?: AriaExpandedPropType): void {
 		this.applyAriaExpanded(value);
+	}
+
+	/**
+	 * Defines the accessible name, decoupled from the visible label. A set value must contain the
+	 * visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is
+	 * ignored. Unset, the accessible name falls back to the visible label.
+	 */
+	@Prop()
+	public _ariaLabel?: AriaLabelPropType = undefined;
+
+	@Watch('_ariaLabel')
+	public watchAriaLabel(value?: AriaLabelPropType): void {
+		this.applyAriaLabel(value, this._label);
 	}
 
 	/**
@@ -315,6 +329,7 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaLabel(this._ariaLabel);
 		this.watchAriaSelected(this._ariaSelected);
 		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
