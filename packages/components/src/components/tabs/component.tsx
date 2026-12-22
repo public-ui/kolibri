@@ -52,7 +52,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	private tabPanelHost?: HTMLDivElement;
 
-	private readonly onCreateLabel = `${translate('kol-new')} …`;
+	private readonly onCreateLabel = `${translate('kol-new')}`;
 
 	private currentFocusIndex: number | undefined;
 
@@ -261,14 +261,15 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	/**
 	 * Clamps a set `_selected` into the list without wrapping and rotates forward past a disabled
-	 * target tab — unlike the keyboard search it never moves a valid, active selection. Runs after
-	 * `_selected` and after `_tabs`, because the result depends on both.
+	 * target tab. Runs after `_selected` and after `_tabs`, because the result depends on both.
 	 */
 	private syncSelected(): void {
 		const tabs = this.getRenderProp('tabs');
 		if (tabs.length > 0) {
 			const selected = Math.min(Math.max(this.getRenderProp('selected'), 0), tabs.length - 1);
-			this.setRenderProp('selected', tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected);
+			const nextTab = tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected;
+			this.setRenderProp('selected', nextTab);
+			this.focusTabById(nextTab);
 		}
 	}
 
@@ -420,7 +421,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 				{
 					_ariaControls: `${this.tabsId}-panel-${index}`,
 					_ariaSelected: isSelected,
-					_customClass: isSelected ? 'selected' : '',
 					_disabled: tab._disabled,
 					_hideLabel: tab._hideLabel,
 					_icons: tab._icons,
@@ -431,7 +431,6 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 					_tabIndex: isSelected ? 0 : -1,
 					_tooltipAlign: tab._tooltipAlign,
 					_value: index,
-					_variant: isSelected ? 'custom' : undefined,
 				},
 				this.host,
 			);

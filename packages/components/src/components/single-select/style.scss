@@ -33,6 +33,53 @@
 			@include kol-button-styles('kol-button');
 		}
 
+		&__input {
+			// The sizer and the shown text share one grid cell: the widest option sets the width.
+			display: grid;
+			min-width: var(--a11y-min-size);
+			// The trigger is a plain div, so its size does not come from an input element: the height
+			// of a native text input keeps it visible and clickable even without a theme.
+			min-height: to-rem(26);
+			align-items: center;
+		}
+
+		&__sizer,
+		&__value,
+		&__placeholder {
+			grid-area: 1 / 1;
+		}
+
+		&__sizer {
+			// The option labels lie on top of each other in one cell; only the widest one counts.
+			display: grid;
+
+			visibility: hidden;
+		}
+
+		&__sizer-label {
+			overflow: hidden;
+
+			white-space: nowrap;
+			grid-area: 1 / 1;
+			// Cut off at the field like the shown text, so a narrow field does not overflow the page.
+			text-overflow: clip;
+
+			&::before {
+				content: attr(data-label);
+			}
+		}
+
+		&__value,
+		&__placeholder {
+			min-width: 0;
+			overflow: hidden;
+
+			white-space: nowrap;
+			// The selected text cuts off like a native select; the full label stays in the DOM for
+			// assistive technology.
+			text-overflow: clip;
+		}
+
 		&__no-results-message {
 			display: flex;
 			min-height: to-rem(50);
@@ -41,12 +88,60 @@
 			cursor: default;
 		}
 
+		// A long selection does not widen the field beyond its column.
+		.kol-input-container__container {
+			min-width: 0;
+		}
+
 		.kol-custom-suggestions-options-group {
 			max-height: to-rem(calc($option-height * $visible-options + 2));
 		}
 
 		&--open .kol-custom-suggestions-toggle {
 			transform: rotate(180deg);
+		}
+
+		&__picker {
+			background-color: white;
+			display: block;
+			position: absolute;
+			// The open picker lies above the content following the field.
+			z-index: 2;
+			// The search row and the option list form one box: at least the trigger width, growing with
+			// the widest option and capped at the viewport.
+			width: max-content;
+			min-width: 100%;
+			max-width: 90vw;
+		}
+
+		&__picker .kol-custom-suggestions-options-group {
+			background-color: transparent;
+			position: static !important;
+			// The picker carries the width; the option list fills it.
+			width: auto;
+			min-width: 0;
+			max-width: none;
+			max-height: none !important;
+		}
+
+		&__search {
+			display: flex;
+			align-items: center;
+		}
+
+		&__search-input {
+			color: inherit;
+			background-color: transparent;
+			min-width: 0;
+			flex: 1 1 auto;
+
+			font-family: inherit;
+			font-size: inherit;
+			border: none;
+		}
+
+		&__search-clear {
+			flex: 0 0 auto;
 		}
 	}
 

@@ -35,7 +35,14 @@ const PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; unset: un
 	{ name: 'autoCompleteProp', definition: autoCompleteProp, unset: 'off', valid: 'email', normalized: 'email', invalid: '' },
 	{ name: 'hideMsgProp', definition: hideMsgProp, unset: false, valid: true, normalized: true, invalid: {} },
 	{ name: 'hintProp', definition: hintProp, unset: '', valid: 'Hint', normalized: 'Hint', invalid: {} },
-	{ name: 'infoPopoverProp', definition: infoPopoverProp, unset: undefined, valid: { _label: 'Info' }, normalized: { _label: 'Info' }, invalid: 'Info' },
+	{
+		name: 'infoPopoverProp',
+		definition: infoPopoverProp,
+		unset: undefined,
+		valid: { _label: 'Info', _content: 'Info' },
+		normalized: { _label: 'Info', _content: 'Info' },
+		invalid: 'Info',
+	},
 	{
 		name: 'msgProp',
 		definition: msgProp,

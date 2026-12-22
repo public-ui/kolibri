@@ -24,7 +24,6 @@ describe('kol-split-button lifecycle before componentWillLoad (#11744)', () => {
 			instance.watchAriaDescription(undefined);
 			instance.watchAriaExpanded(undefined);
 			instance.watchAriaSelected(undefined);
-			instance.watchCustomClass(undefined);
 			instance.watchDisabled(undefined);
 			instance.watchHideLabel(undefined);
 			instance.watchIcons(undefined);

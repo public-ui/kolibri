@@ -26,7 +26,7 @@
 				outline: var(--color-blue-130) solid to-rem(2);
 			}
 
-			&.selected {
+			&__interactive-element[aria-selected='true'] {
 				.kol-span {
 					color: var(--color-blue);
 					box-shadow: 0 -3px var(--color-blue);

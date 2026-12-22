@@ -24,7 +24,7 @@ exports[`kol-tabs should render with _label="Text" _selected=1 _tabs=[{"_icons":
             </div>
           </div>
           <div class="kol-tabs__tab">
-            <div class="kol-button kol-button--custom kol-button--standalone selected">
+            <div class="kol-button kol-button--normal kol-button--standalone">
               <button aria-controls="tabs-nonce-panel-1" aria-selected="true" class="kol-button__interactive-element" id="tabs-nonce-tab-1" role="tab" tabindex="0" type="button">
                 <span class="kol-button__text kol-span">
                   <span class="kol-span__container">

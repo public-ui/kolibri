@@ -386,6 +386,9 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		this.watchPaginationPosition(this._paginationPosition);
 		this.watchSelection(this._selection);
 		this.watchVariant(this._variant);
+		// The watchers above sort asynchronously (setTimeout); sort once synchronously so that the first render,
+		// and with it the server-side rendering (hydrate), already contains the data rows.
+		this.sortedData = sortRows(this.data, this.sortData, this.disableSort);
 	}
 
 	public componentDidLoad(): void {
@@ -502,7 +505,6 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		const positionLabel = position === 'top' ? translate('kol-pagination-position-top') : translate('kol-pagination-position-bottom');
 		return {
 			boundaryCount: this.pagination._boundaryCount,
-			customClass: this.pagination._customClass,
 			hasButtons: this.pagination._hasButtons,
 			on: this.handlePagination,
 			page: this.pagination._page,

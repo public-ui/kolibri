@@ -77,7 +77,11 @@ export const InputCheckboxCases = forwardRef<HTMLKolInputCheckboxElement, InputC
 					_label="With popover"
 					_value={false}
 					_required
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
 				>
 					<span slot="expert">Expert Slot & required</span>
 				</KolInputCheckbox>

@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/kolibri-cli",
-	"version": "5.0.0-beta.7",
+	"version": "5.0.0-rc.3",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -41,7 +41,7 @@
 		"loglevel": "1.9.2",
 		"prettier": "3.9.10",
 		"prettier-plugin-organize-imports": "4.3.0",
-		"semver": "7.8.5",
+		"semver": "7.8.6",
 		"typed-bem": "1.0.2"
 	},
 	"devDependencies": {

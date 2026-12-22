@@ -18,7 +18,7 @@ export const PopoverButtonInline: FC = () => {
 				<p>
 					Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur aut dolore dolores itaque praesentium.
 					<KolPopoverButton _inline={true} _label="Help" _icons="kolicon-alert-info" _popoverAlign="right" _tooltipAlign="bottom" _hideLabel>
-						<div className="w-sm p-2 border border-solid border-gray">
+						<div className="w-sm kol-popover-button__popover--styled">
 							<KolHeading _label="Help Information" _level={0}></KolHeading>
 							<p>
 								<u>Lorem ipsum dolor sit amet</u>, consectetur adipisicing elit. Aspernatur aut dolore dolores itaque praesentium reprehenderit sed voluptatum!

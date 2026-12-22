@@ -63,6 +63,11 @@
 		}
 	}
 
+	.kol-drawer__wrapper .kol-card {
+		color: black;
+		background-color: white;
+	}
+
 	.kol-drawer__dialog .kol-card__content {
 		overflow-y: auto;
 		overscroll-behavior: contain;

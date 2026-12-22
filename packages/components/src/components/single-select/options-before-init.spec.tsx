@@ -44,8 +44,8 @@ describe('kol-single-select props assigned before the first render (#11449)', ()
 		select._value = '2';
 		await page.waitForChanges();
 
-		const input = select.shadowRoot?.querySelector('input');
-		expect(input?.value).toBe('Option 2');
+		const input = select.shadowRoot?.querySelector('.kol-single-select__input');
+		expect(input?.textContent?.trim()).toBe('Option 2');
 	});
 
 	it('seeds the render props with their defaults and applies a watcher without componentWillLoad', () => {

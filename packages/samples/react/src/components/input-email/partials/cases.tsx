@@ -50,7 +50,16 @@ export const InputEmailCases = forwardRef<HTMLKolInputEmailElement, InputEmailCa
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('info-popover')}>
-				<KolInputEmail {...props} _required _label="E-Mail" _infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }} />
+				<KolInputEmail
+					{...props}
+					_required
+					_label="E-Mail"
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
+				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>
 				<KolInputEmail {...props} _msg={{ _type: 'info', _description: 'Just a hint' }} _label="E-Mail" _touched />

@@ -13,7 +13,10 @@
 			color: var(--color-primary-variant);
 		}
 
-		&:not(&--disabled):focus {
+		&:not(&--disabled):focus,
+		// The picker of the single select keeps the focus in the search field and highlights the
+		// active option with the modifier instead of a DOM focus.
+		&--active:not(&--disabled) {
 			color: var(--color-light);
 			background-color: var(--color-primary-variant);
 			outline: 0;

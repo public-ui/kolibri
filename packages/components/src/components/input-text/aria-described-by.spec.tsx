@@ -64,7 +64,7 @@ describe('kol-input-text aria-describedby', () => {
 		const input = page.root?.shadowRoot?.querySelector('input');
 		expect(input?.getAttribute('aria-describedby')).toBe('input-text-msg-nonce');
 		expect(input?.getAttribute('aria-invalid')).toBe('true');
-		const msgEl = page.root?.shadowRoot?.querySelector('#input-text-msg-nonce');
+		const msgEl = page.root?.shadowRoot?.querySelector('.kol-alert:has(#input-text-msg-nonce)');
 		expect(msgEl).not.toBeNull();
 		expect(msgEl?.classList.contains('visually-hidden')).toBe(true);
 		expect(msgEl?.getAttribute('role')).toBeNull();
@@ -76,7 +76,7 @@ describe('kol-input-text aria-describedby', () => {
 			template: () => <kol-input-text _label="Label" _msg={{ _description: 'Fehler', _type: 'error', _alert: true }} _hideMsg={true} _touched={true} />,
 		});
 
-		const msgEl = page.root?.shadowRoot?.querySelector('#input-text-msg-nonce');
+		const msgEl = page.root?.shadowRoot?.querySelector('.kol-alert:has(#input-text-msg-nonce)');
 		expect(msgEl).not.toBeNull();
 		expect(msgEl?.classList.contains('visually-hidden')).toBe(true);
 		expect(msgEl?.getAttribute('role')).toBeNull();

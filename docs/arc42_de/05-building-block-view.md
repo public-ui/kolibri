@@ -264,7 +264,7 @@ Alle Adapter werden **automatisch generiert** von Stencil Output Targets. Manuel
 | Framework   | Paket(e)                                                                     | Zweck                                                                |
 | ----------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | **React**   | `@public-ui/react`, `@public-ui/react-legacy`, `@public-ui/react-standalone` | React 19, React 18 (veraltet, entfällt mit v6) und Standalone-Builds |
-| **Angular** | `@public-ui/angular-v20`, `@public-ui/angular-v21`                           | Angular-Versionen 20, 21                                             |
+| **Angular** | `@public-ui/angular-v20`, `@public-ui/angular-v21`, `@public-ui/angular-v22` | Angular-Versionen 20, 21, 22                                         |
 | **Vue**     | `@public-ui/vue`                                                             | Vue.js-Integration                                                   |
 | **Solid**   | `@public-ui/solid`                                                           | SolidJS-Integration                                                  |
 | **Svelte**  | `@public-ui/svelte`                                                          | Svelte-Integration                                                   |

@@ -8,7 +8,6 @@ import type {
 	PropAriaSelected,
 	PropButtonCallbacks,
 	PropButtonType,
-	PropCustomClass,
 	PropDisabled,
 	PropHideLabel,
 	PropIcons,
@@ -36,7 +35,6 @@ export type OptionalButtonProps = {
 	PropButtonCallbacks<StencilUnknown> &
 	PropButtonType &
 	PropVariantClassName &
-	PropCustomClass &
 	PropDisabled &
 	PropHideLabel &
 	PropIcons &

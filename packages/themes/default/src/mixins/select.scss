@@ -62,6 +62,9 @@
 
 	.kol-input-container:has(.kol-select[multiple][size='1']),
 	.kol-input-container:not(:has(.kol-select[multiple])) {
+		// We have to use border to push the select inwards instead of the normal padding
+		padding: 0;
+
 		gap: 0;
 		grid-template-columns: auto max-content min-content;
 
@@ -93,16 +96,17 @@
 			border-right: to-rem(10) solid transparent;
 		}
 
+		// clicking on the icons should open the select. so we have to put them below the click area of the select
 		&:has(.kol-input-container__adornment--start:not(:empty)) .kol-select {
-			border-left-width: to-rem(38);
+			border-left-width: to-rem(46);
 		}
 
 		&:has(.kol-input-container__adornment--end:not(:empty)) .kol-select {
-			border-right-width: to-rem(38);
+			border-right-width: to-rem(46);
 		}
 
 		&:has(.kol-input-container__adornment--end .kol-input-container__smart-button + .kol-input-container__icon) .kol-select {
-			border-right-width: to-rem(76);
+			border-right-width: to-rem(84);
 		}
 	}
 }

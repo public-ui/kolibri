@@ -12,6 +12,7 @@ import type { InputCheckboxApi } from '../../internal/functional-components/inpu
 import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
 import {
 	accessKeyProp,
+	ariaExpandedProp,
 	checkboxValueProp,
 	checkedProp,
 	iconsInputCheckboxProp,
@@ -23,7 +24,9 @@ import {
 } from '../../internal/props';
 import type {
 	AccessKeyPropType,
+	AriaControlsPropType,
 	AriaDetailsPropType,
+	AriaExpandedPropType,
 	CheckedPropType,
 	ClickableElement,
 	DisabledPropType,
@@ -111,6 +114,20 @@ export class KolInputCheckbox
 	}
 
 	/**
+	 * References the element the checkbox controls (e.g. a region revealed by activating the
+	 * checkbox) as an ID or ID list. The reference is pushed to the native input as
+	 * `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. Pair with
+	 * `_ariaExpanded` to announce whether the controlled region is currently shown.
+	 */
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
+
+	@Watch('_ariaControls')
+	public watchAriaControls(value?: AriaControlsPropType): void {
+		this.applyAriaControls(value);
+	}
+
+	/**
 	 * References an external element by ID that provides accessible details for this input.
 	 *
 	 * Behavior and screen reader support: see `AriaDetailsPropType` and KNOWN_ISSUES.md.
@@ -121,6 +138,20 @@ export class KolInputCheckbox
 	@Watch('_ariaDetails')
 	public watchAriaDetails(value?: AriaDetailsPropType): void {
 		this.applyAriaDetails(value);
+	}
+
+	/**
+	 * Indicates whether the region referenced by `_ariaControls` is currently expanded. The state
+	 * belongs on the disclosing element — here the checkbox — not on the target region, which
+	 * communicates its own visibility. Kept unset by default so that a checkbox that does not
+	 * disclose anything does not announce a collapsed state.
+	 */
+	@Prop()
+	public _ariaExpanded?: AriaExpandedPropType = undefined;
+
+	@Watch('_ariaExpanded')
+	public watchAriaExpanded(value?: AriaExpandedPropType): void {
+		this.applyProp(ariaExpandedProp, value);
 	}
 
 	/**
@@ -397,7 +428,9 @@ export class KolInputCheckbox
 	public componentWillLoad(): void {
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
+		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDetails(this._ariaDetails);
+		this.watchAriaExpanded(this._ariaExpanded);
 		this.watchChecked(this._checked);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
@@ -517,6 +550,7 @@ export class KolInputCheckbox
 			onFocus: this.handleFocus,
 			onInput: this.handleCheckboxInput,
 			onKeyDown: this.handleCheckboxKeyDown,
+			'aria-expanded': this.getRenderProp('ariaExpanded') || undefined,
 			'aria-invalid': hasError ? 'true' : undefined,
 		};
 	}

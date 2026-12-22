@@ -517,6 +517,35 @@ The Stylelint rule `kolibri/common-z-index-layers` enforces the layers and the c
 - ❌ Applications place their own overlays between 11 and 1000.
 - ❌ A component that needs a new layer has to fit into the reserved ranges.
 
+### ADR-020: Forced-Colors Styling Layers
+
+**Status:** Accepted
+
+**Context:**
+Web Components must stay readable when the operating system runs in forced-colors mode (Windows High Contrast). Styling that hard-codes author colors breaks in this mode: borders disappear, state indicators vanish, and form controls lose their appearance. The five-layer styling architecture (ADR-008) has no dedicated home for forced-colors rules — putting them into the base or theme layers would mix system-driven color requirements with brand styling, and neither layer owns the system color keywords.
+
+**Decision:**
+Two styling layers extend the layer order and are reserved for forced-colors styling:
+
+- `kol-forced-colors` (in `@public-ui/components`): accessibility baseline under `forced-colors: active` with system color keywords — borders, highlights and state indicators the browser must not recolor.
+- `kol-theme-forced-colors` (in `@public-ui/theme-*`): theme-specific additions for forced colors, so a theme can fine-tune how its components respond without touching the base layer.
+
+Rules:
+
+- Both layers only apply under `forced-colors: active`.
+- Dark mode stays out of these layers — forced colors is not dark mode (see the separation in the theming concept).
+- Themes without forced-colors additions simply leave the theme layer empty.
+
+The layer order is defined in `packages/components/src/components/_layer-order.scss`: `kol-a11y, kol-global, kol-component, kol-theme-global, kol-theme-component, kol-forced-colors, kol-theme-forced-colors`.
+
+**Consequences:**
+
+- ✅ Components stay readable in forced-colors mode without applications adding their own overrides.
+- ✅ Forced-colors styling is standardized per layer; themes and components follow the same structure.
+- ✅ The full layer order (7 layers) is documented and reproducible in `_layer-order.scss`.
+- ❌ Two more layers are two more places to check when styling changes.
+- ❌ Themes without forced-colors additions ship the baseline behavior only.
+
 ---
 
 ## 9.2 Open Decisions
@@ -538,3 +567,25 @@ SSR support for Web Components is complex. Current hydrate adapter is limited. F
 4. Document limitations and workarounds
 
 **Decision Timeline:** To be reviewed in upcoming quarterly planning sessions
+
+### ADR-020: ARIA relations across the shadow boundary use element references
+
+**Status:** Accepted
+
+**Context:**
+ARIA relations (`labelledby`, `describedby`, `details`, `controls`, `owns`, error message) connect an element inside a component's shadow root to a target element. String IDREF attributes are tree-scoped: an element inside the shadow root cannot resolve an ID that lives in the light DOM of the host page — the `_ariaControls` rollout on `kol-input-checkbox` rendered the attribute, and it stayed ineffective over the boundary (#11840, #11337). ARIA element references (`ariaControlsElements`, `ariaDetailsElements`, …) are JS object references, not tree-scoped, and cross shadow boundaries. Relations can exist on two sides at once: the component connects shadow-internal elements by string ID, and a consumer connects external elements to the same native control.
+
+**Decision:**
+
+- **Inside the shadow root:** relations to elements of the same tree use string IDREF attributes (`aria-labelledby="heading-id"`); the ids follow the readable nonce pattern (see the ARIA ID uniqueness concept in the architecture overview).
+- **Across the shadow boundary:** relations to light-DOM elements are pushed as element references (`aria*Elements`) onto the native control — never as string IDREF attributes. The pattern follows `_ariaDetails` (#11414): the watcher caches the raw value, every render re-resolves the ids against the host's tree (`resolveTargets`) and writes only changes, feature-detected.
+- **Collision rule: the external reference wins.** When an internal string relation and an external element reference target the same native control, the external reference takes precedence. Components therefore do not set an internal IDREF attribute for a relation a consumer can also target from outside (e.g. the checkbox `_ariaControls` renders no attribute — the element reference alone carries the relation).
+
+**Consequences:**
+
+- ✅ External relationships reach assistive technology across the shadow boundary.
+- ❌ The mechanism depends on element reference support (`ARIAMixin`); VoiceOver does not announce the references yet — the platform gaps and fallbacks are tracked in [`KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md).
+- ❌ Consumers retarget these relations through the props (`_ariaControls`, `_ariaDetails`, …), not through attributes on the host element — the component resolves and pushes the references.
+- The dedicated pattern research for checkbox/radio state communication is tracked in #11841.
+
+---

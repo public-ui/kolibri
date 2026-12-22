@@ -30,7 +30,6 @@ export * from './checked';
 export * from './collapsible';
 export * from './collapsible-callbacks';
 export * from './color';
-export * from './custom-class';
 export * from './dialog-callbacks';
 export * from './disabled';
 export * from './download';

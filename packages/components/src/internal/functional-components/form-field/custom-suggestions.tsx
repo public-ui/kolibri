@@ -15,6 +15,8 @@ export type CustomSuggestionsOptionsGroupFCProps = JSXBase.HTMLAttributes<HTMLUL
 };
 
 export type CustomSuggestionsOptionFCProps = JSXBase.HTMLAttributes<HTMLLIElement> & {
+	/** Whether the option is the active option of a listbox that keeps the focus in its input. */
+	active?: boolean;
 	disabled: boolean;
 	/** Unique per field, because the input references the focused option with `aria-activedescendant`. */
 	id: string;
@@ -54,10 +56,12 @@ const highlightSearchTerm = (text: string, searchTerm: string) => {
 };
 
 /**
- * One option of the custom suggestions. It is focusable (`tabIndex=-1`), so the keyboard moves the
- * real focus into the list.
+ * One option of the custom suggestions. It is focusable (`tabIndex=-1`): the combobox moves the
+ * real focus onto the option, a listbox that keeps the focus in its search input marks the active
+ * option with the `active` modifier.
  */
 export const CustomSuggestionsOptionFC: FC<CustomSuggestionsOptionFCProps> = ({
+	active,
 	disabled,
 	id,
 	index,
@@ -82,7 +86,7 @@ export const CustomSuggestionsOptionFC: FC<CustomSuggestionsOptionFCProps> = ({
 		onClick={onClick}
 		onMouseOver={onMouseOver}
 		onFocus={onFocus}
-		class={optionBem({ disabled: Boolean(disabled) })}
+		class={optionBem({ active: Boolean(active), disabled: Boolean(disabled) })}
 		onKeyDown={onKeyDown}
 	>
 		<span>{highlightSearchTerm(String(option), searchTerm || '')}</span>

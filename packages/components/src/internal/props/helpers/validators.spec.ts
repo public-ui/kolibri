@@ -1,12 +1,10 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
-import { customClassProp } from '../custom-class';
 import { variantProp } from '../variant';
 import { isSafeClassName } from './validators';
 
 /**
- * Pins the class-name rule of validators.ts: a single safe class name of 1–61 characters,
- * shared by `_customClass` and `_variant`.
+ * Pins the class-name rule of validators.ts: a single safe class name of 1–61 characters
  */
 describe('isSafeClassName', () => {
 	it.each(['a', 'ab', 'abc', 'custom', 'theme-link', 'kol-link__anchor', 'A1'])('accepts "%s" (relaxed minimum: 1–3 char names are valid)', (value) => {
@@ -19,20 +17,6 @@ describe('isSafeClassName', () => {
 
 	it('accepts the maximum length of 61 characters', () => {
 		expect(isSafeClassName('a'.repeat(61))).toBe(true);
-	});
-});
-
-describe('customClassProp validation (single safe class name only)', () => {
-	it('accepts short single class names', () => {
-		const callback = jest.fn();
-		customClassProp.apply('abc', callback);
-		expect(callback).toHaveBeenCalledWith('abc');
-	});
-
-	it('rejects multi-class values like "foo bar"', () => {
-		const callback = jest.fn();
-		customClassProp.apply('foo bar', callback);
-		expect(callback).not.toHaveBeenCalled();
 	});
 });
 

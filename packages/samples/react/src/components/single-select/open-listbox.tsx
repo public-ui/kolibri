@@ -1,7 +1,9 @@
 import { KolSingleSelect } from '@public-ui/react';
 import type { FC } from 'react';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { useSearchParams } from 'react-router';
+
+import { useOpenListbox } from '../../hooks/useOpenListbox';
 import { SampleDescription } from '../SampleDescription';
 
 export const SingleSelectOpenListbox: FC = () => {
@@ -9,26 +11,11 @@ export const SingleSelectOpenListbox: FC = () => {
 	const openListbox = searchParams.get('open-listbox') as string;
 	const ref = useRef<HTMLKolSingleSelectElement>(null);
 
-	useEffect(() => {
-		if (openListbox !== 'true') {
-			return;
-		}
-		/*
-		 * The shadow DOM builds asynchronously, so the input may not exist when the effect runs; poll
-		 * until it does. Firing the input event opens the listbox the way user typing does, which lets
-		 * the visual tests photograph it in its open state.
-		 */
-		let tries = 0;
-		const fire = (): void => {
-			const input = ref.current?.shadowRoot?.querySelector('input');
-			if (input) {
-				input.dispatchEvent(new Event('input', { bubbles: true }));
-			} else if (tries++ < 600) {
-				requestAnimationFrame(fire);
-			}
-		};
-		fire();
-	}, [openListbox]);
+	useOpenListbox(ref, openListbox === 'true', {
+		focus: '.kol-single-select__search-input',
+		listbox: '.kol-custom-suggestions-options-group',
+		toggle: '.kol-custom-suggestions-toggle',
+	});
 
 	return (
 		<>

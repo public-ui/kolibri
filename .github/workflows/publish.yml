@@ -14,6 +14,7 @@ on:
         options:
           - 'beta-new-major: first beta of the next major (4.5.x -> 5.0.0-beta.0), tag beta'
           - 'beta-next: next beta of the current pre-release (5.0.0-beta.0 -> 5.0.0-beta.1), tag beta'
+          - 'rc-from-beta: first RC of the current beta (5.0.0-beta.8 -> 5.0.0-rc.0), tag next'
           - 'rc-next: next RC of the current pre-release (4.5.0-rc.0 -> 4.5.0-rc.1), tag next'
           - 'rc-new-minor: first RC of the next minor (4.5.x -> 4.6.0-rc.0), tag next'
           - 'rc-new-patch: first RC of the next patch (4.5.0 -> 4.5.1-rc.0), tag next'
@@ -42,6 +43,7 @@ jobs:
         packages/components
         packages/adapters/angular/v20
         packages/adapters/angular/v21
+        packages/adapters/angular/v22
         packages/adapters/react
         packages/adapters/react-legacy
         packages/adapters/react-standalone
@@ -133,6 +135,7 @@ jobs:
           case "$RELEASE" in
             beta-new-major) BUMP=premajor;   PREID=beta; TAG=beta ;;
             beta-next)      BUMP=prerelease; PREID=beta; TAG=beta ;;
+            rc-from-beta)   BUMP=prerelease; PREID=rc; TAG=next ;;
             rc-next)        BUMP=prerelease; PREID=rc; TAG=next ;;
             rc-new-minor)   BUMP=preminor;   PREID=rc; TAG=next ;;
             rc-new-patch)   BUMP=prepatch;   PREID=rc; TAG=next ;;
@@ -153,8 +156,11 @@ jobs:
             beta-next)
               [[ "$CURRENT" == *-beta.* ]] || { echo "::error::beta-next requires a current beta version, but the repository is at $CURRENT. Use beta-new-major to start a new beta line."; exit 1; }
               ;;
+            rc-from-beta)
+              [[ "$CURRENT" == *-beta.* ]] || { echo "::error::rc-from-beta requires a current beta version, but the repository is at $CURRENT. Use rc-next to continue an RC line."; exit 1; }
+              ;;
             rc-next)
-              [[ "$CURRENT" == *-rc.* ]] || { echo "::error::rc-next requires a current RC version, but the repository is at $CURRENT. Use rc-new-minor or rc-new-patch to start a new RC line."; exit 1; }
+              [[ "$CURRENT" == *-rc.* ]] || { echo "::error::rc-next requires a current RC version, but the repository is at $CURRENT. Use rc-from-beta to leave a beta line, or rc-new-minor or rc-new-patch to start a new RC line."; exit 1; }
               ;;
             stable-from-rc)
               [[ "$CURRENT" == *-* ]] || { echo "::error::stable-from-rc requires a current pre-release version, but the repository is at $CURRENT. Use stable-patch or stable-minor."; exit 1; }

@@ -207,6 +207,18 @@ test.describe(COMPONENT_NAME, () => {
 		await expect(input).toHaveAttribute('aria-autocomplete', 'list');
 	});
 
+	test('keeps the internal aria-controls relation of the input across renders', async ({ page }) => {
+		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
+		const input = page.locator('input.kol-combobox__input');
+		await page.waitForChanges();
+		// The shared form-field sync writes element references only for an external _ariaControls
+		// value; the input's own relation to the listbox must survive it.
+		const listboxId = await page.locator('.kol-custom-suggestions-options-group').getAttribute('id');
+		await expect(input).toHaveAttribute('aria-controls', listboxId!);
+		await input.press('ArrowDown');
+		await expect(input).toHaveAttribute('aria-controls', listboxId!);
+	});
+
 	test('names the listbox by the label of the field', async ({ page }) => {
 		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
 		const input = page.locator('input.kol-combobox__input');

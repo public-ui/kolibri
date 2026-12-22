@@ -48,7 +48,7 @@ lines (Angular `v20`/`v21`, React 18/19, Stencil 4, ESLint 9) and four maintaine
   (Dependabot for Actions + a daily `ncu` workflow for npm).
 - **Dependabot — viable fallback.** Now supports `groups:`, but every package directory needs its
   own `updates:` entry (≈30 for this monorepo × 4 branches) and it cannot hold a dependency on a
-  specific major _per folder_ — exactly what the `angular/v20|v21` and `react*` adapters need.
+  specific major _per folder_ — exactly what the `angular/v20|v21|v22` and `react*` adapters need.
 - **npm-check-updates — not an automation tool.** It is a CLI that rewrites version ranges; it has
   no PR/grouping/scheduling of its own. We only use it _inside_ a hand-written workflow
   (`.github/workflows/auto-dependency-updater.yml`). Renovate makes that workflow redundant.
@@ -303,7 +303,7 @@ workflow (or app) from [§3](#3-enabling-renovate) actually runs, so there is no
 
 **Empfehlung: Renovate.** Es ist die einzige Lösung, die das KoliBri-Monorepo in _einer_ Konfiguration
 abbildet — verwandte Pakete gruppieren (z. B. alle `@angular/*`), jeden Adapter-Ordner auf seiner
-fixierten Major-Version halten (`angular/v20|v21`, `react*`), sichere Updates automatisch mergen
+fixierten Major-Version halten (`angular/v20|v21|v22`, `react*`), sichere Updates automatisch mergen
 (GitHub Actions, `@types/*`) und alles Riskante (Stencil, kern-ux, ESLint-/Angular-Majors) über das
 **Dependency Dashboard** zur manuellen Freigabe leiten.
 

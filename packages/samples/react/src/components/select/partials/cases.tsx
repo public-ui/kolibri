@@ -107,7 +107,11 @@ export const SelectCases = forwardRef<HTMLKolSelectElement, SelectCasesProps>(fu
 					_msg={{ _type: 'error', _description: ERROR_MSG }}
 					_hint={HINT_MSG}
 					_touched
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('access-key')}>

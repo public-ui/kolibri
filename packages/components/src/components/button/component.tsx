@@ -12,7 +12,6 @@ import type {
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
 	ClickableElement,
-	CustomClassPropType,
 	DisabledPropType,
 	FocusableElement,
 	HideLabelPropType,
@@ -108,18 +107,6 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 	@Watch('_ariaSelected')
 	public watchAriaSelected(value?: AriaSelectedPropType): void {
 		this.applyAriaSelected(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 * @deprecated Use _variant="VARIANT_NAME" instead. We will remove this prop in v5.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.applyCustomClass(value);
 	}
 
 	/**
@@ -316,7 +303,6 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
 		this.watchAriaSelected(this._ariaSelected);
-		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
 		this.watchIcons(this._icons);

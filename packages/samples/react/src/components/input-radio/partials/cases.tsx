@@ -54,7 +54,11 @@ export const InputRadioCases = forwardRef<HTMLKolInputRadioElement, InputRadioCa
 					_value="Company"
 					_options="[{'label':'Mrs.','value':'Mrs.'},{'disabled':true,'label':'Mr. (disabled)'},{'label':'Company','value':'Company'}]"
 					_label="Salutation (horizontal)"
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
 					_tooltipAlign="right"
 				/>
 			</SampleBlock>

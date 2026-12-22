@@ -95,7 +95,6 @@ export const AlertFC: FC<AlertFCProps> = (props, children) => {
 					ariaHasPopup=""
 					ariaSelected={UNSET_BUTTON_PROP}
 					class={clsx(BEM_CLASS_ALERT__CLOSER, BEM_CLASS_CLOSE_BUTTON)}
-					customClass=""
 					disabled={false}
 					handleBlur={() => undefined}
 					handleClick={handleCloserClick}

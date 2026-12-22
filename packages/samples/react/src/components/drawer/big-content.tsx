@@ -75,7 +75,7 @@ export const DrawerBigContent: FC = () => {
 					</div>
 				</KolDrawer>
 
-				<KolButton _label="Open scrollable drawer" _on={{ onClick: () => drawerElement.current?.open() }} />
+				<KolButton _label="Open scrollable drawer" _on={{ onClick: () => drawerElement.current?.showModal() }} />
 			</div>
 		</>
 	);
