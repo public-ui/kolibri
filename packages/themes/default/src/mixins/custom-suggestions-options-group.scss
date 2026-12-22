@@ -1,6 +1,4 @@
-@use '../mixins/to-rem' as *;
-
-@mixin kol-custom-suggestions-options-group-theme($option-height, $visible-options) {
+@mixin kol-custom-suggestions-options-group-theme {
 	.kol-custom-suggestions-options-group {
 		// The base layer paints the list white; it floats above the page, so it takes the highest level.
 		background-color: var(--color-overlay);
