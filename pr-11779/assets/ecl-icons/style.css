@@ -1,12 +1,12 @@
 @layer kol-theme-component {
   @font-face {
     font-family: "ecl-icons";
-    src: url('ecl-icons.eot?t=1796641467530'); /* IE9*/
-    src: url('ecl-icons.eot?t=1796641467530#iefix') format('embedded-opentype'), /* IE6-IE8 */
-    url("ecl-icons.woff2?t=1796641467530") format("woff2"),
-    url("ecl-icons.woff?t=1796641467530") format("woff"),
-    url('ecl-icons.ttf?t=1796641467530') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
-    url('ecl-icons.svg?t=1796641467530#ecl-icons') format('svg'); /* iOS 4.1- */
+    src: url('ecl-icons.eot?t=1797930803841'); /* IE9*/
+    src: url('ecl-icons.eot?t=1797930803841#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url("ecl-icons.woff2?t=1797930803841") format("woff2"),
+    url("ecl-icons.woff?t=1797930803841") format("woff"),
+    url('ecl-icons.ttf?t=1797930803841') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
+    url('ecl-icons.svg?t=1797930803841#ecl-icons') format('svg'); /* iOS 4.1- */
   }
 
   [class^="ecl-icons-"], [class*=" ecl-icons-"] {
