@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 
 import { KolButton, KolDialog } from '@public-ui/react';
 import { useSearchParams } from 'react-router';
+import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
 export const DialogBasic: FC = () => {
@@ -24,17 +25,17 @@ export const DialogBasic: FC = () => {
 	};
 
 	useEffect(() => {
-		if (showDialog !== 'true') {
-			return;
-		}
 		/*
-		 * `openModal` is asynchronous, so firing both calls without awaiting leaves the order in
-		 * which the two dialogs enter the top layer to whichever component finishes loading first.
-		 * The visual tests photograph that race. Awaiting keeps the card dialog on top.
+		 * `show-dialog=blank` or `card` opens one dialog for its snapshot, `true` opens both. `openModal`
+		 * is asynchronous, so the calls are awaited: the card dialog then always lies on top.
 		 */
 		void (async () => {
-			await blankRef.current?.openModal();
-			await cardRef.current?.openModal();
+			if (showDialog === 'true' || showDialog === 'blank') {
+				await blankRef.current?.openModal();
+			}
+			if (showDialog === 'true' || showDialog === 'card') {
+				await cardRef.current?.openModal();
+			}
 		})();
 	}, [showDialog]);
 
@@ -50,20 +51,24 @@ export const DialogBasic: FC = () => {
 			<div className="grid gap-8">
 				<div>
 					<KolButton _label="Open blank dialog" _on={onOpenBlankDialog} />
-					<KolDialog ref={blankRef} _label="Blank dialog" _variant="blank" _width="40%">
-						<div className="bg-white p-4 rounded shadow">
-							<p className="mt-0">You must add styling and a close button yourself.</p>
-							<KolButton _label="Open card dialog" className="mr" _on={onOpenCardDialog} />
-							<KolButton _label="Close" _on={onCloseBlankDialog} />
-						</div>
-					</KolDialog>
+					<SampleBlock id="blank" overlay skipSnapshot={showDialog !== 'blank'}>
+						<KolDialog ref={blankRef} _label="Blank dialog" _variant="blank" _width="40%">
+							<div className="bg-white text-black p-4 rounded shadow">
+								<p className="mt-0">You must add styling and a close button yourself.</p>
+								<KolButton _label="Open card dialog" className="mr" _on={onOpenCardDialog} />
+								<KolButton _label="Close" _on={onCloseBlankDialog} />
+							</div>
+						</KolDialog>
+					</SampleBlock>
 				</div>
 
 				<div>
 					<KolButton _label="Open card dialog" _on={onOpenCardDialog} />
-					<KolDialog ref={cardRef} _label="Card dialog" _variant="card" _width="30%">
-						<p className="mt-0">This variant wraps content inside a KolCard.</p>
-					</KolDialog>
+					<SampleBlock id="card" overlay skipSnapshot={showDialog !== 'card'}>
+						<KolDialog ref={cardRef} _label="Card dialog" _variant="card" _width="30%">
+							<p className="mt-0">This variant wraps content inside a KolCard.</p>
+						</KolDialog>
+					</SampleBlock>
 				</div>
 			</div>
 		</>

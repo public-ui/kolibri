@@ -1,6 +1,11 @@
 @mixin kol-abbr-styles() {
-	:host > abbr {
-		text-decoration: underline dashed;
+	:host {
+		// overrides global lineheight so component is really inline
+		line-height: inherit;
+
+		& > abbr {
+			text-decoration: underline dashed;
+		}
 	}
 
 	/* The help cursor promises an explanation, so it needs the tooltip of the long form. */

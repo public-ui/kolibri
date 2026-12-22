@@ -12,6 +12,9 @@
 	:host {
 		// Causing linebreak, when removed
 		display: inline-block;
+
+		// overrides global lineheight so component is really inline
+		line-height: inherit;
 	}
 
 	.#{$block-classname} {

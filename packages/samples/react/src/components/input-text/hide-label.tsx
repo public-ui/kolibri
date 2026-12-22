@@ -21,12 +21,12 @@ export const InputTextHideLabel: FC = () => (
 			<KolInputText _hideLabel _label="Email" _placeholder="Enter email" _msg={{ _type: 'error', _description: 'Invalid email format' }} _touched />
 		</SampleBlock>
 
-		<SampleBlock id="address-group">
-			<fieldset className="grid md:grid-cols-2 gap-4">
-				<legend>Street Address</legend>
-				<KolAlert className="col-span-2" _level={0} _type="error">
-					Please complete the address
-				</KolAlert>
+		<fieldset className="grid gap-4">
+			<legend>Street Address</legend>
+			<KolAlert _level={0} _type="error">
+				Please complete the address
+			</KolAlert>
+			<SampleBlock id="address-group" className="grid md:grid-cols-2 gap-4">
 				<KolInputText
 					_hideLabel
 					_hideMsg
@@ -43,7 +43,7 @@ export const InputTextHideLabel: FC = () => (
 					_msg={{ _type: 'error', _description: 'Please complete the address' }}
 					_touched
 				/>
-			</fieldset>
-		</SampleBlock>
+			</SampleBlock>
+		</fieldset>
 	</div>
 );

@@ -25,9 +25,6 @@ export const InputPasswordCases = forwardRef<HTMLKolInputPasswordElement, InputP
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputPassword {...props} _label="Passwort (Black background test)" />
-			</SampleBlock>
 			<SampleBlock {...block('icons-error')}>
 				<KolInputPassword
 					{...props}

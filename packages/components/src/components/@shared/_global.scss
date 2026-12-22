@@ -12,6 +12,12 @@
 		max-width: 100%;
 
 		font-size: to-rem(16);
+
+		/*
+		* Most of our components set the line height to 1 to prevent it from cascading in. This way our components keep their theme controlled height.
+		* exceptions: abbr, icon, link, button-link
+		*/
+		line-height: 1;
 	}
 
 	* {

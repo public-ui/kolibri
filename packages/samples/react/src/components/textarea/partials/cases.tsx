@@ -22,9 +22,6 @@ export const TextareaCases = forwardRef<HTMLKolTextareaElement, TextareaCasesPro
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolTextarea {...props} ref={ref} _placeholder="Placeholder" _label="Text" />
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolTextarea
 					{...props}
@@ -32,6 +29,7 @@ export const TextareaCases = forwardRef<HTMLKolTextareaElement, TextareaCasesPro
 					_required
 					_msg={{ _type: 'error', _description: ERROR_MSG }}
 					_label="Text"
+					_rows={3}
 					_touched
 					_hint={HINT_MSG}
 					_infoPopover={{
@@ -42,16 +40,16 @@ export const TextareaCases = forwardRef<HTMLKolTextareaElement, TextareaCasesPro
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>
-				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _msg={{ _type: 'info', _description: 'Just a hint' }} _touched />
+				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _rows={3} _msg={{ _type: 'info', _description: 'Just a hint' }} _touched />
 			</SampleBlock>
 			<SampleBlock {...block('msg-warning')}>
-				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _msg={{ _type: 'warning', _description: 'Small warning' }} _touched />
+				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _rows={3} _msg={{ _type: 'warning', _description: 'Small warning' }} _touched />
 			</SampleBlock>
 			<SampleBlock {...block('msg-success')}>
-				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _msg={{ _type: 'success', _description: 'Success message' }} _touched />
+				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _rows={3} _msg={{ _type: 'success', _description: 'Success message' }} _touched />
 			</SampleBlock>
 			<SampleBlock {...block('msg-default')}>
-				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _msg={{ _type: 'default', _description: 'Default message' }} _touched />
+				<KolTextarea {...props} _placeholder="Placeholder" _label="Text" _rows={3} _msg={{ _type: 'default', _description: 'Default message' }} _touched />
 			</SampleBlock>
 			<SampleBlock {...block('rows')}>
 				<KolTextarea {...props} ref={ref} _accessKey="T" _label="Text (3 rows)" _rows={3} />
