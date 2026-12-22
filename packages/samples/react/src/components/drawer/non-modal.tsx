@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 
-import { KolButton, KolDrawer } from '@public-ui/react-v19';
+import { KolButton, KolDrawer } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 export const DrawerNonModal: FC = () => {
