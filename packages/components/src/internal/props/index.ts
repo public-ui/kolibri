@@ -16,6 +16,7 @@ export * from './aria-description';
 export * from './aria-details';
 export * from './aria-expanded';
 export * from './aria-has-popup';
+export * from './aria-label';
 export * from './aria-owns';
 export * from './aria-selected';
 export * from './auto-complete';
