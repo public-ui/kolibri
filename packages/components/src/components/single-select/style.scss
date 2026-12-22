@@ -115,13 +115,7 @@
 		}
 
 		&__picker .kol-custom-suggestions-options-group {
-			background-color: transparent;
-			position: static !important;
-			// The picker carries the width; the option list fills it.
-			width: auto;
-			min-width: 0;
-			max-width: none;
-			max-height: none !important;
+			position: static;
 		}
 
 		&__search {
