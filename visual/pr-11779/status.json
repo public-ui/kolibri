@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "24 changed – 0 of 24 approved, review pending",
-	"computedAt": "2026-12-21T06:21:44.141Z",
+	"description": "24 added – 0 of 24 approved, review pending",
+	"computedAt": "2026-12-22T09:28:31.417Z",
 	"pr": 11779,
-	"head": "1776942caf9cebae2733854a751cdc89a0c4de75",
-	"digest": "sha256:1afaa5d86c0e5684f6b1f30a3b5c88b2a5ad57d28122b70962a864527e702103",
+	"head": "96bb5f473b76820569aa427560052701a85114da",
+	"digest": "sha256:95dc865589b72c817f0ff95baeaeb8e47051befc7369030b60fc46dfd80d40dd",
 	"counts": {
 		"changes": 24,
 		"open": 24,
@@ -16,99 +16,99 @@
 	},
 	"reviewers": [],
 	"items": {
-		"theme-bwst/table-stateful-with-selection--selection": {
+		"theme-bwst/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-bwst/table-stateful-with-single-selection--single-selection": {
+		"theme-bwst/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-bwst/table-stateless-with-selection--selection": {
+		"theme-bwst/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-bwst/table-stateless-with-single-selection--single-selection": {
+		"theme-bwst/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/table-stateful-with-selection--selection": {
+		"theme-default/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/table-stateful-with-single-selection--single-selection": {
+		"theme-default/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/table-stateless-with-selection--selection": {
+		"theme-default/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-default/table-stateless-with-single-selection--single-selection": {
+		"theme-default/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/table-stateful-with-selection--selection": {
+		"theme-desy/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/table-stateful-with-single-selection--single-selection": {
+		"theme-desy/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/table-stateless-with-selection--selection": {
+		"theme-desy/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-desy/table-stateless-with-single-selection--single-selection": {
+		"theme-desy/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/table-stateful-with-selection--selection": {
+		"theme-ecl/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/table-stateful-with-single-selection--single-selection": {
+		"theme-ecl/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/table-stateless-with-selection--selection": {
+		"theme-ecl/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-ecl/table-stateless-with-single-selection--single-selection": {
+		"theme-ecl/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/table-stateful-with-selection--selection": {
+		"theme-kern/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/table-stateful-with-single-selection--single-selection": {
+		"theme-kern/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/table-stateless-with-selection--selection": {
+		"theme-kern/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"theme-kern/table-stateless-with-single-selection--single-selection": {
+		"theme-kern/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"unstyled/table-stateful-with-selection--selection": {
+		"unstyled/table-stateful-with-selection-selected-T-02--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"unstyled/table-stateful-with-single-selection--single-selection": {
+		"unstyled/table-stateful-with-single-selection-selected-T-02--single-selection": {
 			"state": "open",
 			"notes": []
 		},
-		"unstyled/table-stateless-with-selection--selection": {
+		"unstyled/table-stateless-with-selection-selected-AAA1001--selection": {
 			"state": "open",
 			"notes": []
 		},
-		"unstyled/table-stateless-with-single-selection--single-selection": {
+		"unstyled/table-stateless-with-single-selection-selected-AAA1002--single-selection": {
 			"state": "open",
 			"notes": []
 		}
