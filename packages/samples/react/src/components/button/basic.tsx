@@ -68,8 +68,8 @@ export const ButtonBasic: FC = () => {
 
 				<SampleBlock id="aria-label" heading="Decoupled accessible name" fitContent>
 					<div className="flex flex-wrap gap-4 items-center">
-						<KolButton _icons="kolicon-close" _hideLabel _label="Entferne Filter" _ariaLabel="Entferne Filter Name" _on={dummyEventHandler} />
-						<KolButton _icons="kolicon-save" _label="Save" _ariaLabel="Save Rechnung 4711" _on={dummyEventHandler} />
+						<KolButton _icons="kolicon-cross" _hideLabel _label="Entferne Filter" _ariaLabel="Entferne Filter Name" _on={dummyEventHandler} />
+						<KolButton _label="Save" _ariaLabel="Save Rechnung 4711" _on={dummyEventHandler} />
 					</div>
 				</SampleBlock>
 
