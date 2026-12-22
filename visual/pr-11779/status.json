@@ -2,7 +2,7 @@
 	"schema": 1,
 	"state": "pending",
 	"description": "24 added – 0 of 24 approved, review pending",
-	"computedAt": "2026-12-22T09:28:31.417Z",
+	"computedAt": "2026-12-22T09:43:56.641Z",
 	"pr": 11779,
 	"head": "96bb5f473b76820569aa427560052701a85114da",
 	"digest": "sha256:95dc865589b72c817f0ff95baeaeb8e47051befc7369030b60fc46dfd80d40dd",
