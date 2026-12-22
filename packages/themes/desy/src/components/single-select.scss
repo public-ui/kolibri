@@ -9,7 +9,6 @@
 @use '../@shared/input-core' as *;
 
 $option-height: to-rem(40);
-$visible-options: 5;
 // Left padding and border of the field box (`kol-input-container`) in front of the inner field container.
 $field-border: 1px;
 $field-inset-start: calc(#{to-rem(7)} + #{$field-border});
@@ -17,7 +16,7 @@ $field-inset-start: calc(#{to-rem(7)} + #{$field-border});
 @layer kol-theme-component {
 	@include alert;
 	@include kol-custom-suggestions-option-theme($option-height);
-	@include kol-custom-suggestions-options-group-theme($option-height, $visible-options);
+	@include kol-custom-suggestions-options-group-theme;
 	@include kol-custom-suggestions-toggle-theme;
 	@include listbox-common(kol-single-select);
 
