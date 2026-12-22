@@ -192,7 +192,11 @@ Disabled options in KolSelect affect the total count in some screen readers. Whe
 
 KolSelect is using native HTML `<select>`.
 
-When using KolSelect with the `multiple` property, the native HTML `<select>` may cause problems with screen readers. Often the entire selection is not read out, but only the last one. Therefore, the KolSelect has no full accessibility.
+When using KolSelect with the `multiple` property, the native HTML `<select>` may cause problems with screen readers. Often the entire selection is not read out, but only the last one. Users can neither perceive how many options are selected nor which ones — finding out requires navigating through all options with the keyboard. Selecting several options also requires a complex key combination (Ctrl plus arrow keys). Reducing the component to a single visible row (CSS `size`) improves the behavior in Chrome, but worsens it in Firefox and Safari. Therefore, the KolSelect has no full accessibility.
+
+**Recommendation:** for multiple selection, prefer a group of checkboxes over the native multi-select.
+
+[🐞 GitHub issue #10789](https://github.com/public-ui/kolibri/issues/10789)
 
 #### Limited styling capabilities for `<select>` and `<option>` elements
 
