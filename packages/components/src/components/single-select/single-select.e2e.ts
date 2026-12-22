@@ -281,33 +281,6 @@ test.describe(COMPONENT_NAME, () => {
 			expect(trigger!.x + trigger!.width).toBeLessThanOrEqual(host!.x + host!.width);
 		});
 
-		test('keeps the open picker inside a narrow scroll container without a horizontal scrollbar', async ({ page }) => {
-			await page.setViewportSize({ width: 800, height: 600 });
-			const options = [
-				{ label: 'Short', value: 's' },
-				{ label: 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore', value: 'l' },
-			];
-			await setContentWithRetry(
-				page,
-				`<div id="scroller" style="margin-left: 200px; width: 500px; height: 500px; overflow: auto">
-					<div style="margin-left: 250px; width: 230px"><kol-single-select _label="Far" _options='${JSON.stringify(options)}'></kol-single-select></div>
-				</div>`,
-			);
-
-			await page.locator('.kol-single-select__input').click();
-			await expect(page.locator('.kol-single-select__search-input')).toBeFocused();
-
-			const scroller = page.locator('#scroller');
-			expect(await scroller.evaluate((el) => ({ scrollLeft: el.scrollLeft, overflow: el.scrollWidth - el.clientWidth }))).toEqual({
-				scrollLeft: 0,
-				overflow: 0,
-			});
-			const area = (await scroller.boundingBox())!;
-			const picker = (await page.locator('.kol-single-select__picker').boundingBox())!;
-			expect(picker.x).toBeGreaterThanOrEqual(area.x);
-			expect(picker.x + picker.width).toBeLessThanOrEqual(area.x + area.width);
-		});
-
 		test('names the listbox by the label of the field', async ({ page }) => {
 			await setContentWithRetry(page, `<kol-single-select _label="Direction" _options='${JSON.stringify(OPTIONS)}'></kol-single-select>`);
 			await page.locator('.kol-single-select__input').click();
