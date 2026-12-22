@@ -72,6 +72,19 @@
 			}
 		}
 
+		/*
+		 * The hidden loader row keeps its place in the table layout, so that the position of the data rows and the
+		 * row gaps of the body do not change.
+		 */
+		&__loader {
+			visibility: hidden;
+		}
+
+		// the overlay is the row; its cell only holds the spinner
+		&__loader-cell {
+			display: contents;
+		}
+
 		&__cell {
 			&--align-left {
 				text-align: left;
@@ -262,6 +275,8 @@
 			z-index: 8;
 			align-items: center;
 			justify-content: center;
+
+			visibility: visible;
 		}
 	}
 }

@@ -483,6 +483,23 @@ const renderSpacer = (context: RenderContext, variant: 'foot' | 'head', cellDefs
 	);
 };
 
+/**
+ * The visible loader: the first row of the table body, so that valid HTML keeps it inside the body and the overlay
+ * covers only the data rows. It stays in the DOM when hidden, so the position of the data rows does not change. Hidden
+ * from assistive technology like the spacer rows; the table announces the status outside the table.
+ */
+const renderLoader = (context: RenderContext, loading: boolean, label: string): JSX.Element => {
+	const colspan = context.headers.vertical.length + getVisibleColSpan(context.headers.horizontal?.[0]) + (context.selection ? 1 : 0);
+
+	return (
+		<tr aria-hidden="true" class={tableBem('loader', { shown: loading })}>
+			<td class={tableBem('loader-cell')} colSpan={colspan}>
+				{loading && <SpinFC label={label} show variant="cycle" />}
+			</td>
+		</tr>
+	);
+};
+
 const renderFoot = (context: RenderContext): JSX.Element | null => {
 	const { dataFoot, headers, primaryHeaders, translateNoEntries } = context;
 	if (dataFoot.length === 0) {
@@ -542,6 +559,7 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 	};
 	const dataField = createDataField({ data, dataFoot, headers, isFoot: false, noEntriesLabel: translateNoEntries, primaryHeaders });
 	const showInternalCaption = externalLabelElements.length === 0;
+	const loadingLabel = (loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label));
 
 	return (
 		<BemRootNodeFC block="kol-table" class={classNameFromVariant(variant, 'table')}>
@@ -552,6 +570,10 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 			 * When an external label is active the caption is not rendered — the scroll container becomes the keyboard stop instead.
 			 */}
 			<div ref={refScrollContainer} class={BEM_CLASS_TABLE__SCROLL_CONTAINER} tabindex={hasScrollbar ? (showInternalCaption ? '-1' : '0') : undefined}>
+				{/* The status message for assistive technology; the visible loader is a row of the table body (renderLoader). */}
+				<span aria-busy={loading ? 'true' : 'false'} class="visually-hidden" role="alert">
+					{loadingLabel}
+				</span>
 				<table
 					ref={refTable}
 					aria-labelledby={showInternalCaption ? TABLE_CAPTION_ID : undefined}
@@ -591,13 +613,7 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 						]}
 					</thead>
 					<tbody class={BEM_CLASS_TABLE__BODY}>
-						<div class={tableBem('loader', { shown: loading })}>
-							<SpinFC
-								label={(loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label))}
-								show={loading}
-								variant="cycle"
-							/>
-						</div>
+						{renderLoader(context, loading, loadingLabel)}
 						{dataField.map((row, rowIndex) => renderTableRow(context, row, rowIndex, true))}
 					</tbody>
 					{renderFoot(context)}

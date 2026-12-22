@@ -15,8 +15,6 @@ import { SpanFC } from '../span/component';
 export type FormFieldInfoPopover = {
 	popoverButton: PopoverButtonFCProps;
 	content: string;
-	/** Renders `content` as the Markdown subset documented on `AllowMarkdownPropType`. */
-	allowMarkdown?: boolean;
 };
 
 export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement | HTMLLegendElement, 'id' | 'hidden' | 'htmlFor'>> & {
@@ -81,11 +79,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 				   line box, which sets the height of the label row. */
 				<span>
 					<PopoverButtonFC {...infoPopover.popoverButton}>
-						{infoPopover.allowMarkdown ? (
-							<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
-						) : (
-							<div class="kol-popover-button__popover--styled">{infoPopover.content}</div>
-						)}
+						<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
 					</PopoverButtonFC>
 				</span>
 			)}
