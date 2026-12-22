@@ -146,6 +146,7 @@ Development and migration utilities.
 - `kolibri-cli/` – Migration and project management CLI
 - `visual-tests/` – Visual regression testing framework
 - `visual-review/` – Review page of the visual regression tests (built from KoliBri components)
+- `visual-review-gitlab/` – The visual review for other Playwright projects on GitLab (CLI, CI template, self-contained review page)
 - `benchmark-tests/` – Performance testing tools
 
 #### Sample Applications (`packages/samples/`)

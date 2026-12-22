@@ -2,6 +2,7 @@ import type { ToolbarItemsPropType } from '@public-ui/components';
 import { KolHeading, KolToolbar } from '@public-ui/react';
 
 import { decide, draftState, needsDecision } from './decision';
+import { EMBEDDED } from './embedded';
 import type { Entry, ReviewDraft, ReviewState, StatusFile } from './types';
 
 interface Props {
@@ -101,10 +102,12 @@ export function ReviewBar({ entry, draft, digest, status, onChange, position, to
 					<dt>Route</dt>
 					<dd>{item.route}</dd>
 				</div>
-				<div>
-					<dt>Published review</dt>
-					<dd>{serverState ? `${serverState.state}${serverState.by ? ` by ${serverState.by}` : ''}` : 'none'}</dd>
-				</div>
+				{!EMBEDDED && (
+					<div>
+						<dt>Published review</dt>
+						<dd>{serverState ? `${serverState.state}${serverState.by ? ` by ${serverState.by}` : ''}` : 'none'}</dd>
+					</div>
+				)}
 				{decidable && (
 					<div>
 						<dt>Your decision</dt>

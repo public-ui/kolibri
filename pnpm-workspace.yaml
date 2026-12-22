@@ -27,6 +27,7 @@ packages:
   - packages/tools/size-gate
   - packages/tools/stylelint-rules
   - packages/tools/visual-review
+  - packages/tools/visual-review-gitlab
   - packages/tools/visual-tests
   - packages/unstyled
 

@@ -4,6 +4,7 @@ import { KolInputCheckbox, KolInputRadio, KolInputRange } from '@public-ui/react
 
 import { isChecked } from './checkbox';
 import { needsDecision } from './decision';
+import { REQUEST_NAME } from './embedded';
 import { rangeInputCallbacks } from './range-input';
 import type { Entry } from './types';
 
@@ -139,7 +140,7 @@ export function Viewer({ entry, base, mode, zoom, fit, onModeChange, onZoomChang
 				<p className="viewer-note">The report holds no image of this snapshot.</p>
 			) : (
 				<figure>
-					<figcaption>{caption(expected ? 'Baseline (removed in this pull request)' : 'New snapshot (no baseline yet)', sizes[only])}</figcaption>
+					<figcaption>{caption(expected ? `Baseline (removed in this ${REQUEST_NAME})` : 'New snapshot (no baseline yet)', sizes[only])}</figcaption>
 					{image(only, expected ? 'baseline' : 'actual')}
 				</figure>
 			);

@@ -5,6 +5,7 @@ import { KolAlert, KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox,
 
 import { isChecked } from './checkbox';
 import { decide, draftState, needsDecision } from './decision';
+import { EMBEDDED, REQUEST_NAME } from './embedded';
 import { findOwnReview, getLogin, listComments, listReviews, saveReview } from './github';
 import { ItemList } from './ItemList';
 import { emptyDraft, formatReviewComment, summarize } from './review-comment';
@@ -49,8 +50,9 @@ function withoutStaleVerdicts(draft: ReviewDraft, unchanged: Set<string>): Revie
 	};
 }
 
+/* Pages opened from the file system can share one storage, so their key names the repository as well. */
 function draftKey(pr: number) {
-	return `visual-review.draft.${pr}`;
+	return EMBEDDED ? `visual-review.draft.${EMBEDDED.report.repository}.${pr}` : `visual-review.draft.${pr}`;
 }
 
 function readStoredDraft(pr: number): ReviewDraft {
@@ -123,11 +125,11 @@ function revealSelected() {
 
 export function App() {
 	const params = new URLSearchParams(window.location.search);
-	const pr = Number(params.get('pr'));
-	const base = reportFolder(params, pr);
-	const pageUrl = `${window.location.origin}${window.location.pathname}?pr=${pr}`;
+	const pr = EMBEDDED ? EMBEDDED.report.pr : Number(params.get('pr'));
+	const base = EMBEDDED ? '.' : reportFolder(params, pr);
+	const pageUrl = EMBEDDED ? EMBEDDED.pageUrl : `${window.location.origin}${window.location.pathname}?pr=${pr}`;
 
-	const [report, setReport] = useState<Report | null>(null);
+	const [report, setReport] = useState<Report | null>(EMBEDDED?.report ?? null);
 	const [status, setStatus] = useState<StatusFile | null>(null);
 	const [loadError, setLoadError] = useState<string | null>(null);
 	const [filter, setFilter] = useState(DEFAULT_FILTER);
@@ -139,7 +141,7 @@ export function App() {
 	const [fit, setFit] = useState(true);
 	const [draft, setDraft] = useState<ReviewDraft>(() => readStoredDraft(pr));
 	const [savedDraft, setSavedDraft] = useState<string>(JSON.stringify(emptyDraft()));
-	const [token, setToken] = useState(readToken);
+	const [token, setToken] = useState(() => (EMBEDDED ? '' : readToken()));
 	const [remember, setRemember] = useState(false);
 	const [login, setLogin] = useState<string | null>(null);
 	const [ownCommentId, setOwnCommentId] = useState<number | null>(null);
@@ -181,7 +183,7 @@ export function App() {
 	});
 
 	useEffect(() => {
-		if (base === null) return;
+		if (base === null || EMBEDDED) return;
 		fetch(`${base}/report.json?ts=${Date.now()}`)
 			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(`${response.status} ${response.statusText}`))))
 			.then((data: Report) => onReportLoaded(data))
@@ -343,7 +345,7 @@ export function App() {
 		);
 	}
 
-	const prUrl = repository ? `https://github.com/${repository}/pull/${report.pr}` : null;
+	const prUrl = EMBEDDED ? EMBEDDED.requestUrl : repository ? `https://github.com/${repository}/pull/${report.pr}` : null;
 	const warnings = [
 		report.baseline?.sha && report.baseline.fallback ? `Baseline fallback: ${report.baseline.fallback}` : null,
 		report.baseline?.sha && report.baseline.imageMismatch ? 'The Playwright image differs from the one of the baseline.' : null,
@@ -356,7 +358,7 @@ export function App() {
 				<div className="header-text">
 					<div className="header-title">
 						<KolHeading _level={1} _label={`Visual Review #${report.pr}`} />
-						{prUrl && <KolLink _href={prUrl} _target="_blank" _label="Open the pull request" />}
+						{prUrl && <KolLink _href={prUrl} _target="_blank" _label={`Open the ${REQUEST_NAME}`} />}
 					</div>
 					<p className="header-meta">
 						Commit <code>{report.head.slice(0, 10)}</code>
@@ -372,9 +374,11 @@ export function App() {
 					</p>
 				</div>
 				<div className="header-status">
-					<KolAlert _type={status ? STATUS_ALERT_TYPE[status.state] : 'default'} _variant="msg">
-						{status ? `${status.state}: ${status.description}` : 'Status not computed yet'}
-					</KolAlert>
+					{!EMBEDDED && (
+						<KolAlert _type={status ? STATUS_ALERT_TYPE[status.state] : 'default'} _variant="msg">
+							{status ? `${status.state}: ${status.description}` : 'Status not computed yet'}
+						</KolAlert>
+					)}
 					{warnings.length > 0 && (
 						<KolAlert _type="warning" _variant="msg">
 							<ul className="header-warnings">
@@ -453,8 +457,15 @@ export function App() {
 			</main>
 
 			<footer className="footer">
-				<ReviewSubmit draft={effectiveDraft} pageUrl={pageUrl} prUrl={prUrl} auth={{ login, saving, error: saveError, dirty, onSave: () => void save() }} />
-				{login ? (
+				<ReviewSubmit
+					draft={effectiveDraft}
+					pageUrl={pageUrl}
+					prUrl={prUrl}
+					auth={{ login, saving, error: saveError, dirty: dirty && !EMBEDDED, onSave: () => void save() }}
+				/>
+				{EMBEDDED ? (
+					<p className="hint">Post the copied comment on the merge request, then retry the job visual-gate. Only your newest comment counts.</p>
+				) : login ? (
 					<div className="auth-connected">
 						<span>
 							Connected as <strong>{login}</strong>.

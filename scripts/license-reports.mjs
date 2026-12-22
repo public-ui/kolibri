@@ -30,6 +30,7 @@ const excludedPackages = new Set([
 	'packages/tools/hydrate-server',
 	'packages/tools/size-gate',
 	'packages/tools/visual-review',
+	'packages/tools/visual-review-gitlab',
 	'packages/unstyled',
 ]);
 

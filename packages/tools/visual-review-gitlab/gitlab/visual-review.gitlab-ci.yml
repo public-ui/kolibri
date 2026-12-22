@@ -1,0 +1,66 @@
+# Visual review of Playwright screenshots in merge requests.
+# Settings and set-up: README of @public-ui/visual-review-gitlab.
+
+variables:
+  # Must match the @playwright/test version of the project.
+  VISUAL_IMAGE: 'mcr.microsoft.com/playwright:v1.65.1-noble'
+  # Makes a fresh checkout ready for the tests; also runs in the checkout of the base commit.
+  VISUAL_PREPARE: 'npm ci'
+
+.visual-review:
+  image: $VISUAL_IMAGE
+  variables:
+    # The base commit of the merge request must be part of the clone.
+    GIT_DEPTH: '0'
+  before_script:
+    # Trust the certificate authority of a self-managed instance.
+    - if [ -n "$CI_SERVER_TLS_CA_FILE" ]; then export NODE_EXTRA_CA_CERTS="$CI_SERVER_TLS_CA_FILE"; fi
+    - sh -ec "$VISUAL_PREPARE"
+
+# Publishes the screenshots of every commit on a protected branch to the package registry.
+visual-baseline:
+  extends: .visual-review
+  stage: test
+  rules:
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")
+  script:
+    - npx --no visual-review-gitlab capture
+    - npx --no visual-review-gitlab baseline-push
+
+# Deletes baselines older than VISUAL_KEEP_DAYS. Needs a pipeline schedule with VISUAL_PRUNE=true that is
+# owned by a maintainer.
+visual-baseline-prune:
+  extends: .visual-review
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $VISUAL_PRUNE == "true"
+  script:
+    - npx --no visual-review-gitlab baseline-prune
+
+# Compares the merge request with its base commit and builds the review page.
+visual-compare:
+  extends: .visual-review
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - npx --no visual-review-gitlab capture
+    - npx --no visual-review-gitlab compare
+  artifacts:
+    name: visual-review-$CI_MERGE_REQUEST_IID
+    expose_as: 'Visual Review'
+    paths:
+      - visual-review/
+    expire_in: 14 days
+
+# Passes once every changed screenshot is approved. Retry it after posting a review comment.
+visual-gate:
+  extends: .visual-review
+  stage: test
+  needs:
+    - job: visual-compare
+      artifacts: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - npx --no visual-review-gitlab gate

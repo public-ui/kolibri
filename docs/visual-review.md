@@ -141,3 +141,10 @@ pnpm --filter @public-ui/visual-review serve          # the review page against 
 ```
 
 `pnpm test:update:docker <theme>` regenerates a baseline locally in the pinned Playwright container.
+
+## Use in other projects
+
+`packages/tools/visual-review-gitlab` packs the review for any Playwright project on GitLab: without
+committed screenshots and without a deployed page. It bundles the review page, the comment format
+(`review-comment.mjs`) and the status rules (`review-status.mjs`) of this repository, so changes to them
+reach both. See its [README](../packages/tools/visual-review-gitlab/README.md).

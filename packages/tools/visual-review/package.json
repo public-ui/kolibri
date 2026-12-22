@@ -1,5 +1,6 @@
 {
 	"name": "@public-ui/visual-review",
+	"version": "5.0.0-rc.3",
 	"private": true,
 	"license": "EUPL-1.2",
 	"description": "Review page of the visual regression tests, deployed to GitHub Pages under visual/.",

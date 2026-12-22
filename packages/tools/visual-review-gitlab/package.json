@@ -1,0 +1,50 @@
+{
+	"name": "@public-ui/visual-review-gitlab",
+	"version": "5.0.0-rc.3",
+	"private": true,
+	"license": "EUPL-1.2",
+	"homepage": "https://public-ui.github.io",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/public-ui/kolibri"
+	},
+	"bugs": {
+		"url": "https://github.com/public-ui/kolibri/issues",
+		"email": "kolibri@itzbund.de"
+	},
+	"author": {
+		"name": "Informationstechnikzentrum Bund",
+		"email": "kolibri@itzbund.de"
+	},
+	"type": "module",
+	"description": "Visual review of Playwright screenshots in GitLab merge requests, without committed snapshots and without a deployed page.",
+	"bin": {
+		"visual-review-gitlab": "dist/cli.mjs"
+	},
+	"scripts": {
+		"build": "node build.mjs",
+		"format": "prettier --check build.mjs gitlab src test",
+		"lint": "pnpm lint:eslint",
+		"lint:eslint": "eslint build.mjs src test",
+		"test:unit": "node --test test/*.test.mjs"
+	},
+	"dependencies": {
+		"pixelmatch": "8.0.0",
+		"pngjs": "7.0.0"
+	},
+	"devDependencies": {
+		"@public-ui/eslint-config": "workspace:*",
+		"@public-ui/visual-review": "workspace:*",
+		"esbuild": "0.28.2",
+		"eslint": "9.39.5",
+		"prettier": "3.9.10",
+		"prettier-plugin-organize-imports": "4.3.0"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"files": [
+		"dist",
+		"gitlab"
+	]
+}

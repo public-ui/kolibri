@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { KolAlert, KolButton, KolLink } from '@public-ui/react';
 
+import { REQUEST_NAME } from './embedded';
 import { formatReviewComment, summarize } from './review-comment';
 import type { ReviewDraft } from './types';
 
@@ -12,7 +13,7 @@ interface Props {
 	auth: { login: string | null; saving: boolean; error: string | null; dirty: boolean; onSave: () => void };
 }
 
-/** The whole review and the way it gets onto the pull request: saved with the token, or copied as a comment. */
+/** The whole review and the way it gets onto the request: saved with the token, or copied as a comment. */
 export function ReviewSubmit({ draft, pageUrl, prUrl, auth }: Props) {
 	const [copied, setCopied] = useState(false);
 
@@ -23,7 +24,7 @@ export function ReviewSubmit({ draft, pageUrl, prUrl, auth }: Props) {
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 2000);
 		} catch {
-			window.prompt('Copy the comment and post it on the pull request:', body);
+			window.prompt(`Copy the comment and post it on the ${REQUEST_NAME}:`, body);
 		}
 	};
 
@@ -43,8 +44,8 @@ export function ReviewSubmit({ draft, pageUrl, prUrl, auth }: Props) {
 					/>
 				) : (
 					<>
-						<KolButton _label={copied ? 'Copied!' : 'Copy comment for the pull request'} _variant="primary" _on={{ onClick: () => void copyComment() }} />
-						{prUrl && <KolLink _href={prUrl} _target="_blank" _label="Open the pull request" />}
+						<KolButton _label={copied ? 'Copied!' : `Copy comment for the ${REQUEST_NAME}`} _variant="primary" _on={{ onClick: () => void copyComment() }} />
+						{prUrl && <KolLink _href={prUrl} _target="_blank" _label={`Open the ${REQUEST_NAME}`} />}
 					</>
 				)}
 			</div>
