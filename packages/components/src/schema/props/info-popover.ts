@@ -13,6 +13,7 @@ export type FormFieldLabelInfoPopoverProps = Omit<PopoverButtonProps, '_hideLabe
 	 * Renders the content as the Markdown subset documented on `AllowMarkdownPropType` (bold,
 	 * italic, strikethrough, inline code, line breaks, links to http(s) URLs). Default is plain
 	 * text.
+	 * @deprecated Plain text is backward-compatible with markdown and markdown semantics render as HTML directly, so the property is removed in v5 and the content always renders as markdown.
 	 */
 	_allowMarkdown?: boolean;
 	/** The embedded popover button renders no expert slot, so an empty label is not accepted. */

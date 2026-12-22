@@ -267,7 +267,7 @@
 | @types/react                       | MIT               | 19.2.18    | n/a                                                            |
 | @types/react-dom                   | MIT               | 19.2.5     | n/a                                                            |
 | eslint                             | MIT               | 9.39.5     | Nicholas C. Zakas                                              |
-| papaparse                          | MIT               | 5.7.0      | Matthew Holt https://twitter.com/mholt6                        |
+| papaparse                          | MIT               | 5.7.1      | Matthew Holt https://twitter.com/mholt6                        |
 | prettier                           | MIT               | 3.9.10     | James Long                                                     |
 | prettier-plugin-organize-imports   | MIT               | 4.3.0      | Simon Haenisch (https://github.com/simonhaenisch)              |
 | react                              | MIT               | 19.2.8     | n/a                                                            |
