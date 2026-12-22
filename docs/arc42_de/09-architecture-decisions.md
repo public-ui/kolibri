@@ -511,6 +511,35 @@ Die Stylelint-Regel `kolibri/common-z-index-layers` setzt die Ebenen und den Kom
 - ❌ Anwendungen legen ihre eigenen Überlagerungen zwischen 11 und 1000.
 - ❌ Eine Komponente, die eine neue Ebene braucht, muss in die reservierten Bereiche passen.
 
+### ADR-020: Forced-Colors-Styling-Ebenen
+
+**Status:** Akzeptiert
+
+**Kontext:**
+Web Components müssen lesbar bleiben, wenn das Betriebssystem im Forced-Colors-Modus läuft (Windows Hoher Kontrast). Styling, das Autorenfarben fest einsetzt, bricht in diesem Modus: Rahmen verschwinden, Zustandskennzeichnungen werden unsichtbar, und Formularelemente verlieren ihr Aussehen. Die Fünf-Ebenen-Styling-Architektur (ADR-008) hat keinen eigenen Ort für Forced-Colors-Regeln — sie in die Basis- oder Theme-Layer zu mischen, würde systemgetriebene Farbanforderungen mit Marken-Styling vermischen, und keiner der Layer besitzt die System-Farbschlüsselwörter.
+
+**Entscheidung:**
+Zwei Styling-Ebenen erweitern die Layer-Reihenfolge und sind für Forced-Colors-Styling reserviert:
+
+- `kol-forced-colors` (in `@public-ui/components`): Barrierefreiheits-Baseline unter `forced-colors: active` mit System-Farbschlüsselwörtern — Rahmen, Hervorhebungen und Zustandskennzeichnungen, die der Browser nicht umfärbt.
+- `kol-theme-forced-colors` (in `@public-ui/theme-*`): Theme-spezifische Ergänzungen für Forced Colors, damit ein Theme abstimmen kann, wie seine Komponenten reagieren, ohne die Basis anzufassen.
+
+Regeln:
+
+- Beide Ebenen greifen nur unter `forced-colors: active`.
+- Dark Mode bleibt außen vor — Forced Colors ist kein Dark Mode (siehe die Abgrenzung im Theming-Konzept).
+- Themes ohne Forced-Colors-Ergänzungen lassen den Theme-Layer einfach leer.
+
+Die Layer-Reihenfolge ist in `packages/components/src/components/_layer-order.scss` definiert: `kol-a11y, kol-global, kol-component, kol-theme-global, kol-theme-component, kol-forced-colors, kol-theme-forced-colors`.
+
+**Konsequenzen:**
+
+- ✅ Komponenten bleiben im Forced-Colors-Modus lesbar, ohne dass Anwendungen eigene Overrides ergänzen.
+- ✅ Forced-Colors-Styling ist je Layer standardisiert; Themes und Komponenten folgen derselben Struktur.
+- ✅ Die vollständige Layer-Reihenfolge (7 Layer) ist in `_layer-order.scss` dokumentiert und reproduzierbar.
+- ❌ Zwei weitere Layer sind zwei weitere Stellen, die bei Styling-Änderungen geprüft werden.
+- ❌ Themes ohne Forced-Colors-Ergänzungen liefern nur das Baseline-Verhalten aus.
+
 ## 9.2 Offene Entscheidungen
 
 Diese Entscheidungen werden in Betracht gezogen und werden in zukünftigen Planungszyklen adressiert, während sich das Projekt weiterentwickelt und neue Anforderungen aufkommen.
