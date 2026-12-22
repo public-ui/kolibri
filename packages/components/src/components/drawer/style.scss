@@ -8,6 +8,12 @@
 
 	.kol-drawer {
 		&__dialog {
+			/*
+			 * Same z-index as the shared dialog mixin — see its comment for the layer reasoning.
+			 * The drawer restates the dialog element styles because it carries no dialog block
+			 * classes.
+			 */
+			z-index: 1002;
 			padding: 0;
 			border: none;
 			/* Prevent scroll chaining from scrollable drawer content to the page. */
