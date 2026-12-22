@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 11835,
-	"head": "adf7998cc435878eaad08365f35d84a80c1e6910",
+	"head": "b24d45ec0395609eb48b38fbf595805a729a98b9",
 	"repository": "public-ui/kolibri",
-	"runId": 51010879465,
-	"generatedAt": "2026-12-22T08:46:48.374Z",
-	"digest": "sha256:6f1b3ed0fbc2d1862e931cae506dbea309d68c6f8dbdbd64581e07337c29b8b9",
+	"runId": 51026762573,
+	"generatedAt": "2026-12-22T10:11:19.484Z",
+	"digest": "sha256:1cb7effb213aa8c9d92348557e2078e5e074013df2acba9ada6e23bba85bf441",
 	"baseline": {
-		"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+		"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 		"ref": "release/4",
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
@@ -17,7 +17,7 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2661,
+		"unchanged": 2685,
 		"changed": 0,
 		"added": 6,
 		"removed": 0,
@@ -28,15 +28,15 @@
 			"package": "test-tag-name-transformer",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 454,
+				"files": 458,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:31:40.522Z",
-					"digest": "sha256:464dad9331f5559261fb8434e0583d4173f4cd7704a1c2a6173939aa072431ee",
+					"createdAt": "2026-12-22T09:55:46.558Z",
+					"digest": "sha256:3844f79e9c0c6efdf5ec9582a417ee31319362a1bcd31df83eaf7b4a42cea8ba",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -65,28 +65,28 @@
 			"package": "theme-bwst",
 			"themeDir": "theme-bwst",
 			"baseline": {
-				"files": 441,
+				"files": 445,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:33:09.185Z",
-					"digest": "sha256:a38c415e05483ed1872738c4d93eac956bbc0019a5b9c33d7266a26228ed7197",
+					"createdAt": "2026-12-22T09:57:21.097Z",
+					"digest": "sha256:a66d112da12bbc49e7c8d0044e108b82d009395eba5873bfd118e876aa3802bc",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0c1ec9a870a29dd1b04a52b6176b47c386ce7abe02f74105c85598fcf31b2e5c",
+			"digest": "sha256:1a25816ce4bf1f49ff2ca48ed415e95cbb182f3a713094e0431b4dd7a3a87bb4",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -212,7 +212,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:a2651184ba56b134f0a6ec64139849108bca4f90fa66ce770c6cf2dbc43bf8ba",
+					"hash": "sha256:eacab84b91245209871b47400a4363568eb6c34ce8c91e0e3d21832e99cad0fb",
 					"actual": "theme-bwst/button-basic--aria-label.actual.png"
 				},
 				{
@@ -2514,10 +2514,22 @@
 					"hash": "sha256:e8eee7baebf9b8f9b20a94adad88a5173810b1826b193e9570f504f1fa598833"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:a1b00d1b19fa59b7f1643199df85c131fa30807fa11bdfe58f58a3939c682fd2"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:02317c059b78f5a580b40e3ba214c15d72623855096c6f68e341d05d2635bea9"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:808cbd62d60c98ca0692cad5e500c7efe8e79a48b978de71190a8952301826f7"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -2526,10 +2538,22 @@
 					"hash": "sha256:2fc546ee658fdb766c145b1b8ccd64ca0e6a91e848d12bf346fd8ab2e90852a1"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:efd1596bd096c807cc9bc8586c720ef233a68658288d5849baafae97296891c3"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:93fb5acda841a74a1beaadeb784576c0eaabc3d16a2b4e46f55dac6e66ba0d4d"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:ffdff2abaf752bc7d2f34d52c2d3592c60d886ac2fd19a2dd2d96a57aee5b6b9"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
@@ -2749,28 +2773,28 @@
 			"package": "theme-default",
 			"themeDir": "theme-default",
 			"baseline": {
-				"files": 454,
+				"files": 458,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:31:40.522Z",
-					"digest": "sha256:464dad9331f5559261fb8434e0583d4173f4cd7704a1c2a6173939aa072431ee",
+					"createdAt": "2026-12-22T09:55:46.558Z",
+					"digest": "sha256:3844f79e9c0c6efdf5ec9582a417ee31319362a1bcd31df83eaf7b4a42cea8ba",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 454,
+				"unchanged": 458,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:07b7043f6cc8e9ae2f275d8ede41403a5bb101b56b24246a56ee79529c9c23d2",
+			"digest": "sha256:9f8371a6e37ea4c63e51e34f384f752f80d8c6d076e92ee5ebff263c7cc01728",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -2896,7 +2920,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:80e9bed45a37196d98b68d7c9d884c4754f2271ea29b1133ce01ecdb9e423d55",
+					"hash": "sha256:fae63e430b84c7b0698030bcc372c981ca4f4577bf39d72f9debffb6ad85b42b",
 					"actual": "theme-default/button-basic--aria-label.actual.png"
 				},
 				{
@@ -3125,19 +3149,19 @@
 					"name": "drawer-basic-align-left--drawer",
 					"route": "drawer-basic-align-left",
 					"status": "unchanged",
-					"hash": "sha256:51e61aec30b79c4d0d22efd78c38eaf92987cd03b7caa6a5a107287dec531d52"
+					"hash": "sha256:3d09860fc8aa84803dfb8bce834e93ae25422e3484e064aa0525f3a0ac5c58fa"
 				},
 				{
 					"name": "drawer-basic-align-left-closer-true--drawer",
 					"route": "drawer-basic-align-left-closer-true",
 					"status": "unchanged",
-					"hash": "sha256:79092430d4e80e6920f74710d77deb0b73e6065b9841a4cb37450ee7f0cda538"
+					"hash": "sha256:7c932027504d403c8918c9ec08d4215b2bbda278c9dec55ff4c011a2aa868d0f"
 				},
 				{
 					"name": "drawer-basic-align-top--drawer",
 					"route": "drawer-basic-align-top",
 					"status": "unchanged",
-					"hash": "sha256:2441575a4048e86652a8fce3ade97f37c7610b3807f30daac2fab536378804d9"
+					"hash": "sha256:c048538c0a6f9388ff3e89b9ecc6c457f073aac64b9fc05785b12d767c5f1002"
 				},
 				{
 					"name": "form-basic--form-basic",
@@ -5276,10 +5300,22 @@
 					"hash": "sha256:e35508ac708759f365f66a914f3816b99c0c66563fafdca5e83a1ce6bbec6e2e"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:dcd7c04cfbca53ad52a763a6cf4d745327285fad771c32aa2b33ba175003cdcb"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:f074d17e829d4882efed5f3e38747cef4d0fe9f9f1bb3deb4e6fcf458f3b2178"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:fa4fed5b9ecdc1bcbc55911254561300c7fc9d1901fa4f1d9aadf84f8d7263b9"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -5288,10 +5324,22 @@
 					"hash": "sha256:b433d84bee21c68dccc6e3fc3615c178738d18c3d02b74dc73ba8b9070f3f117"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:f4f14fbafc9b1f7491babd507d8678b8ad022026f9d1465e0dedd67c407fe6b1"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:52837f9e1d3c37e61e64eb1913aef6c16e271a02331d7f982355cfa6e747f597"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:eae1112365acc52e25a4dc845921d14b2a447e158513edf0abeb2df98461b6cd"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
@@ -5511,28 +5559,28 @@
 			"package": "theme-desy",
 			"themeDir": "theme-desyv11",
 			"baseline": {
-				"files": 441,
+				"files": 445,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:32:09.995Z",
-					"digest": "sha256:6e566bc0fae01c33cb5987b25068ff9e6666e9205eeb2cbb631a592288ac0b40",
+					"createdAt": "2026-12-22T09:58:11.424Z",
+					"digest": "sha256:45ce1d4ab816f0f70df2a56b58c2b76067dc58a1f364748a1a3bb4bf9d4e5ce0",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:0f6e1f870307871cd96735ffcaa51984c5dc626ad008f1df127aa7de135298a4",
+			"digest": "sha256:bc16a8dc9d51f20c8c2e8d7d49a62f224f215507ec6176072865badb59331ce0",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5658,7 +5706,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:a10623c2159b4c2a375e7042d000aefe04f274887e23b7bbd98a0fa0973ae76a",
+					"hash": "sha256:c4b7afc0d3eb30c9adc8cc4ace95bf2787ad034bcd42dd4eaa477f939bca97e5",
 					"actual": "theme-desy/button-basic--aria-label.actual.png"
 				},
 				{
@@ -7960,10 +8008,22 @@
 					"hash": "sha256:259981e18bc36de73c09f7c7e347968f734753cad6b278d17f67d8ff09f14316"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:a9d47751211c5bb7846557b02a508112fe05b9bfb906a8040f9d948b54577841"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:aa1e2fd98702dbf16ea828ce024db1908d02f881e5a82deede69c968c3b3bada"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:a849d1c315be888025b8a87de2a36f21f88b91fe678c09066260f6f284ec60d2"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -7972,10 +8032,22 @@
 					"hash": "sha256:948cc22fd744f6aa00b9577454c106ed96f898347b39d44f468f44c5c2602392"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:a99e9839cd65abb1bb22ee8edb43073618d6b813d8f2397d9b17895598f1f7f3"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:da370951affabade2cda954e0e26fae97d5c8c668fabac4c925aae4696efd5e5"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:a34d96c0c2747f21a93e8ceb7676624e488411fe10177261e9b05187aa042bc4"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
@@ -8195,28 +8267,28 @@
 			"package": "theme-ecl",
 			"themeDir": "theme-ecl_ec",
 			"baseline": {
-				"files": 441,
+				"files": 445,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:32:44.598Z",
-					"digest": "sha256:108e2371d84d94cce7e37a28e918c129ff9afe8c09d8d9b1b38e67c17bb3ec41",
+					"createdAt": "2026-12-22T09:56:49.327Z",
+					"digest": "sha256:5ede709ac80cc9e82e5e8c7ad1f32d0da40d7c0efe9724064433387bfcc8d9dc",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:4f1aa7c6a1d403f40060771bd9fcd4b56d7e35a3fdacc896a50b8da87a7e6a63",
+			"digest": "sha256:9f04ed09c9e9093612f4f313bcb48b7ed5360cfc859bc4062915c1fcd551c181",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8342,7 +8414,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:9290a89a05955786ea4477c7dd27c61aa60dd02da57d06f2dab485e3a09ff2db",
+					"hash": "sha256:2a6cf391435f6094e17f34b0fe37e6156ae781216c116322dd636c1154dc8c22",
 					"actual": "theme-ecl/button-basic--aria-label.actual.png"
 				},
 				{
@@ -10644,10 +10716,22 @@
 					"hash": "sha256:66f1e9c2008c85b482ac932eb9ee2cc579e94c3d3c621f06c27a61d3499ba63c"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:9037e2633948eef9110a82b4dd5d24d3965ff884182016bd89d6074026957c37"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:6e055b71b6f92bc12a965de4b4e4973c69d6c7d3d154f79ef6d6b4d01b9d15b7"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:dc2541d7ec9b7ce197908fffb3d478c7eec98c5791d3d99600d204bd2f399cc1"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -10656,10 +10740,22 @@
 					"hash": "sha256:9eb388536e4bd4f390f837900114eddd553dc466045d495184e6bcca1f2246a3"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:2e478e44d124bf0c6b009c670fd3e2135e5c88dcb5f48f6f95fca163efd342ac"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:deb996141351c3f172ab1e45833dee4627e9d77edfeff05be0a20b5fd0e8f19f"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:afef8248b956c1deb7a5c2c12bad1df8f082f447c453d54f47291a9853e32c92"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
@@ -10879,28 +10975,28 @@
 			"package": "theme-kern",
 			"themeDir": "theme-kern_v2",
 			"baseline": {
-				"files": 442,
+				"files": 446,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:31:58.539Z",
-					"digest": "sha256:e1cf9df59b2f4973ab17b0c30af9e18fa33e599e8e9542a735d10592a3e62ddf",
+					"createdAt": "2026-12-22T09:56:48.579Z",
+					"digest": "sha256:13b79b7aa294bb80c9daff3669d67e48d5b7b35b75172a5aa321beab9b2caeec",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 442,
+				"unchanged": 446,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:983dc00019de29e75269d9b8f69ef741112a83c9281d93e0d46958147a0156cc",
+			"digest": "sha256:c8a233cf1e429753855429f945fc76eff0b11a1ca35a93e5c7898eb168d52bf1",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11026,7 +11122,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:0ea2ea1551ce9e7d5ecfe48931274e9d4a48134f0ce0e83be5a592b1795afd9a",
+					"hash": "sha256:570d78cc3f85a16d2e06a91956b2447b0de1f6781645643b491ec1c8210927fd",
 					"actual": "theme-kern/button-basic--aria-label.actual.png"
 				},
 				{
@@ -13328,10 +13424,22 @@
 					"hash": "sha256:77f2272fd9d20599624c15f0f579b0f3acb58e0663e59d98a93dde0a141f82ed"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:88ba92842722388dc3e1bf1cb6b64eb59e7f762bbead4a92615844f86e7412cd"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:f6860e9cb9afd8a0ed3f722bc1ba4e8fec5e2af9a9329049b932e4b8a9175f88"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:a87cfc9f67b7aa3659578294f96743dd8dc750a7e50ddf4b4bdba68b8efd5243"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -13340,10 +13448,22 @@
 					"hash": "sha256:89bc0c2070bf4663366df731fbe53e70008ce069bd7a0ed570df89f588ace433"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:5b5b2b4d332b047ad32d67597afcdb445bc1e0b86aa8886dd77db4f94d1978d2"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:41af563c2be7f726a5c720d38c61d4b25abec4b5c22526100ffdcdcff5bae3a5"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:987b56517fdadc1ff9d4600e9b9fa0382d251bb204e35d5a8e7b7fdd360a4e10"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
@@ -13569,28 +13689,28 @@
 			"package": "unstyled",
 			"themeDir": "theme-unstyled",
 			"baseline": {
-				"files": 441,
+				"files": 445,
 				"meta": {
-					"sha": "db52c8e283c2d2a0a94eef19bb6a565d1035acdd",
+					"sha": "00b0b1724e091801d81c9aa758775902a1042bee",
 					"ref": "release/4",
-					"runId": 51010304467,
+					"runId": 51026500476,
 					"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 					"playwright": "1.63.0",
-					"createdAt": "2026-12-22T08:32:04.467Z",
-					"digest": "sha256:91ea6406f3fd426437dd2800576e15132a5b90ca6965d0485d10d210af0eb8f0",
+					"createdAt": "2026-12-22T09:58:15.839Z",
+					"digest": "sha256:4436d3fc6b07d78dd1b607f9d6714a5bb6c3344a326065ae3036db2789c88405",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 441,
+				"unchanged": 445,
 				"changed": 0,
 				"added": 1,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:21c058088b394d3399fdac5d2088238c2013380874479cfe961dbc32124b911e",
+			"digest": "sha256:2a6da2e7ba8bf8b1bab865acb7118be2e62c109b31ee29b4dd934c894ed71dfa",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -13716,7 +13836,7 @@
 					"name": "button-basic--aria-label",
 					"route": "button/basic",
 					"status": "added",
-					"hash": "sha256:224de0250e465f5bacd7a56eab71b42301a5f7d8b57b1ab93a78a40e9552d3df",
+					"hash": "sha256:77f00af9c092d90bb6d62a65c6371dbdefe9c4818ff59bd1ba25f1790038ebef",
 					"actual": "unstyled/button-basic--aria-label.actual.png"
 				},
 				{
@@ -16018,10 +16138,22 @@
 					"hash": "sha256:d624f28c8c24ae6be67166d0218fbbc762f914ef53c79f4f0b6665282d63f453"
 				},
 				{
+					"name": "table-stateful-with-selection-selected-T-02--selection",
+					"route": "table-stateful-with-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:4bef375e534cd99c788d5d60e985234d07d45fbbe6c2346cd44daabb5350f273"
+				},
+				{
 					"name": "table-stateful-with-single-selection--single-selection",
 					"route": "table-stateful-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:22f2c91ccba95c0cc45584e60808d28b23b7750cce64aa2cc268ae4ef0ef025f"
+				},
+				{
+					"name": "table-stateful-with-single-selection-selected-T-02--single-selection",
+					"route": "table-stateful-with-single-selection-selected-T-02",
+					"status": "unchanged",
+					"hash": "sha256:de9d505f6926ee6bd7e58eca8d050a4db1352770e7564ac8970b9035a37322ad"
 				},
 				{
 					"name": "table-stateless-with-selection--selection",
@@ -16030,10 +16162,22 @@
 					"hash": "sha256:80b0aa0bc93917bc0478df8a58010f63217facad4f8f1403f6f15a93b76022bc"
 				},
 				{
+					"name": "table-stateless-with-selection-selected-AAA1001--selection",
+					"route": "table-stateless-with-selection-selected-AAA1001",
+					"status": "unchanged",
+					"hash": "sha256:e19d8ba41526014e030fff6735e1aaa954161ba229386864a6c71e2a529dce4f"
+				},
+				{
 					"name": "table-stateless-with-single-selection--single-selection",
 					"route": "table-stateless-with-single-selection",
 					"status": "unchanged",
 					"hash": "sha256:c36637da92630947541f4ff1a8b6920c0868d1a3a37167100ed86126a82de2a4"
+				},
+				{
+					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:a66599275cc6b6ba64a00fc0018afa8968061c3cc162efd165a6aa9e0e32aec8"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
