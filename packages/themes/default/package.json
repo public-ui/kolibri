@@ -41,7 +41,9 @@
 		"wcag"
 	],
 	"type": "module",
-	"sideEffects": false,
+	"sideEffects": [
+		"*.css"
+	],
 	"scripts": {
 		"build": "rollup -c",
 		"dev": "rollup -c --watch",
