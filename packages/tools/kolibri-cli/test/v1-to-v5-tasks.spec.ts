@@ -253,4 +253,16 @@ const style = { width: '20px' };
 			'b.vue': '<template><kol-button _label="A" @click="open" v-on:focus.once="focus" /></template>',
 		});
 	});
+
+	it('renames the tag names in scripts and style sheets', () => {
+		const { files, messages } = migrate(v4Tasks, {
+			'a.ts': `const modal: HTMLKolModalElement | null = document.querySelector('.kol-modal > kol-modal');\ncy.get('kol-modal');\n`,
+			'b.scss': `/* kol-modal */\n.kol-modal kol-modal, kol-modal-own { color: red; }\n@include kol-modal;\n`,
+		});
+		assert.deepStrictEqual(files, {
+			'a.ts': `const modal: HTMLKolDialogElement | null = document.querySelector('.kol-modal > kol-dialog');\ncy.get('kol-modal');\n`,
+			'b.scss': `/* kol-modal */\n.kol-modal kol-dialog, kol-modal-own { color: red; }\n@include kol-modal;\n`,
+		});
+		assert.match(messages, /remaining usages of the old name:\n\s+a\.ts:2$/);
+	});
 });
