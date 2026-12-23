@@ -82,7 +82,6 @@ export function hasKoliBriTags(dir: string): boolean {
 			while ((bytesRead = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0) {
 				content += buffer.toString('utf8', 0, bytesRead);
 				if (regexes.some((regex) => regex.test(content))) {
-					fs.closeSync(fd);
 					return true;
 				}
 				if (content.length > 1024) {

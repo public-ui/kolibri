@@ -1,4 +1,5 @@
 import { execSync } from 'child_process';
+import { POST_MESSAGES } from '../../../shares/reuse';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 export class ExecTask extends AbstractTask {
@@ -28,7 +29,10 @@ export class ExecTask extends AbstractTask {
 				encoding: 'utf8',
 			});
 		} catch (error) {
-			console.warn(error);
+			POST_MESSAGES.add({
+				message: `The command "${this.command}" failed: ${error instanceof Error ? error.message : String(error)}`,
+				type: 'error',
+			});
 		}
 	}
 }

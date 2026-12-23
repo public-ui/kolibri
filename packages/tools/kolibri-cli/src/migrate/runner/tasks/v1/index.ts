@@ -25,7 +25,11 @@ import { CardRenamePropertyHeadingToLabel, CardRenamePropertyHeadlineToLabel } f
 import { DetailsRenamePropertySummaryToLabel } from './details';
 import { IconRemovePropertyPart, IconRenamePropertyAriaLabelToLabel, IconRenamePropertyIconToIcons } from './icon';
 import { InputRenamePropertyIconToIcons } from './input';
-import { InputCheckboxRenamePropertyIconToIcons, InputCheckboxRenamePropertyTypeToVariant } from './input-checkbox';
+import {
+	InputCheckboxRenamePropertyIconToIcons,
+	InputCheckboxRenamePropertyTypeToVariant,
+	InputCheckboxUpdatePropertyValue_Variant_Checkbox,
+} from './input-checkbox';
 import { InputColorRenamePropertyIconToIcons, InputColorRenamePropertyListToSuggestions } from './input-color';
 import { InputDateRenamePropertyIconToIcons, InputDateRenamePropertyListToSuggestions } from './input-date';
 import { InputEmailRemovePropertySize, InputEmailRenamePropertyIconToIcons, InputEmailRenamePropertyListToSuggestions } from './input-email';
@@ -41,7 +45,6 @@ import {
 	LinkRemovePropertyAriaExpanded,
 	LinkRemovePropertyAriaLabel,
 	LinkRemovePropertyAriaSelected,
-	LinkRemovePropertyDisabled,
 	LinkRemovePropertySelector,
 	LinkRemovePropertyStealth,
 	LinkRemovePropertyUseCase,
@@ -54,7 +57,6 @@ import {
 	LinkButtonRemovePropertyAriaExpanded,
 	LinkButtonRemovePropertyAriaLabel,
 	LinkButtonRemovePropertyAriaSelected,
-	LinkButtonRemovePropertyDisabled,
 	LinkButtonRenamePropertyAriaCurrentToListenAriaCurrent,
 	LinkButtonRenamePropertyIconOnlyToHideLabel,
 	LinkButtonRenamePropertyIconToIcons,
@@ -118,6 +120,7 @@ v1Tasks.push(IconRenamePropertyAriaLabelToLabel);
 v1Tasks.push(IconRenamePropertyIconToIcons);
 v1Tasks.push(InputCheckboxRenamePropertyIconToIcons);
 v1Tasks.push(InputCheckboxRenamePropertyTypeToVariant);
+v1Tasks.push(InputCheckboxUpdatePropertyValue_Variant_Checkbox);
 v1Tasks.push(InputColorRenamePropertyIconToIcons);
 v1Tasks.push(InputColorRenamePropertyListToSuggestions);
 v1Tasks.push(InputDateRenamePropertyIconToIcons);
@@ -142,7 +145,6 @@ v1Tasks.push(LinkButtonRemovePropertyAriaControls);
 v1Tasks.push(LinkButtonRemovePropertyAriaExpanded);
 v1Tasks.push(LinkButtonRemovePropertyAriaLabel);
 v1Tasks.push(LinkButtonRemovePropertyAriaSelected);
-v1Tasks.push(LinkButtonRemovePropertyDisabled);
 v1Tasks.push(LinkButtonRenamePropertyAriaCurrentToListenAriaCurrent);
 v1Tasks.push(LinkButtonRenamePropertyIconOnlyToHideLabel);
 v1Tasks.push(LinkButtonRenamePropertyIconToIcons);
@@ -154,7 +156,6 @@ v1Tasks.push(LinkRemovePropertyAriaControls);
 v1Tasks.push(LinkRemovePropertyAriaExpanded);
 v1Tasks.push(LinkRemovePropertyAriaLabel);
 v1Tasks.push(LinkRemovePropertyAriaSelected);
-v1Tasks.push(LinkRemovePropertyDisabled);
 v1Tasks.push(LinkRefactorPropertyIconAlign);
 v1Tasks.push(LinkRemovePropertySelector);
 v1Tasks.push(LinkRemovePropertyStealth);
