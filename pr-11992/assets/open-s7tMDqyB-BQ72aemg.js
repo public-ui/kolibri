@@ -1,1 +1,0 @@
-import{b as e,l as t}from"./props-from-config-DQPgEvMd-AxmgNaD8.js";var n=t(`open`,!1,e);export{n as t};
