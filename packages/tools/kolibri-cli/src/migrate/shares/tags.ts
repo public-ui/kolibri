@@ -95,7 +95,8 @@ export function toAttributeValue({ isComponent, jsx }: Tag, { binding }: TagAttr
 	return binding ? `"'${value}'"` : `"${value}"`;
 }
 
-function getStaticText(value: ts.Expression | undefined): string | undefined {
+/** Text of a value that is known without running the code. */
+export function getStaticText(value: ts.Expression | undefined): string | undefined {
 	if (value === undefined) {
 		return undefined;
 	}
