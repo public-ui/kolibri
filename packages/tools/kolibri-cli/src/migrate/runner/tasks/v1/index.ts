@@ -9,6 +9,7 @@ import { AlertRenamePropertyHeadingToLabel } from './alert';
 import { BadgeRemovePropertyHideLabel, BadgeRemovePropertyIconOnly, BadgeRenamePropertyIconOnlyToHideLabel, BadgeRenamePropertyIconToIcons } from './badge';
 import { BreadcrumbRenamePropertyAriaLabelToLabel } from './breadcrumb';
 import {
+	ButtonMovePropertyAriaLabelToLabel,
 	ButtonRefactorPropertyIconAlign,
 	ButtonRemovePropertyAriaCurrent,
 	ButtonRemovePropertyAriaLabel,
@@ -16,6 +17,7 @@ import {
 	ButtonRenamePropertyIconToIcons,
 } from './button';
 import {
+	ButtonLinkMovePropertyAriaLabelToLabel,
 	ButtonLinkRemovePropertyAriaCurrent,
 	ButtonLinkRemovePropertyAriaLabel,
 	ButtonLinkRenamePropertyIconOnlyToHideLabel,
@@ -40,6 +42,7 @@ import { InputRadioRenamePropertyListToOptions } from './input-radio';
 import { InputRangeRenamePropertyIconToIcons, InputRangeRenamePropertyListToSuggestions } from './input-range';
 import { InputTextRemovePropertySize, InputTextRenamePropertyIconToIcons, InputTextRenamePropertyListToSuggestions } from './input-text';
 import {
+	LinkMovePropertyAriaLabelToLabel,
 	LinkRefactorPropertyIconAlign,
 	LinkRemovePropertyAriaControls,
 	LinkRemovePropertyAriaExpanded,
@@ -53,6 +56,7 @@ import {
 	LinkRenamePropertyIconToIcons,
 } from './link';
 import {
+	LinkButtonMovePropertyAriaLabelToLabel,
 	LinkButtonRemovePropertyAriaControls,
 	LinkButtonRemovePropertyAriaExpanded,
 	LinkButtonRemovePropertyAriaLabel,
@@ -77,6 +81,7 @@ import { SelectRemovePropertySize, SelectRenamePropertyHeightToRows, SelectRenam
 import { SkipNavButtonRenamePropertyAriaLabelToLabel } from './skip-nav';
 import { SpanRenamePropertyIconOnlyToHideLabel, SpanRenamePropertyIconToIcons } from './span';
 import {
+	SplitButtonMovePropertyAriaLabelToLabel,
 	SplitButtonRemovePropertyAccessKey,
 	SplitButtonRemovePropertyAriaLabel,
 	SplitButtonRemovePropertyShowDropdown,
@@ -104,10 +109,12 @@ v1Tasks.push(BadgeRenamePropertyIconOnlyToHideLabel);
 v1Tasks.push(BadgeRenamePropertyIconToIcons);
 v1Tasks.push(BreadcrumbRenamePropertyAriaLabelToLabel);
 v1Tasks.push(ButtonLinkRemovePropertyAriaCurrent);
+v1Tasks.push(ButtonLinkMovePropertyAriaLabelToLabel);
 v1Tasks.push(ButtonLinkRemovePropertyAriaLabel);
 v1Tasks.push(ButtonLinkRenamePropertyIconOnlyToHideLabel);
 v1Tasks.push(ButtonLinkRenamePropertyIconToIcons);
 v1Tasks.push(ButtonRemovePropertyAriaCurrent);
+v1Tasks.push(ButtonMovePropertyAriaLabelToLabel);
 v1Tasks.push(ButtonRemovePropertyAriaLabel);
 v1Tasks.push(ButtonRenamePropertyIconOnlyToHideLabel);
 v1Tasks.push(ButtonRefactorPropertyIconAlign);
@@ -143,6 +150,7 @@ v1Tasks.push(InputTextRenamePropertyListToSuggestions);
 v1Tasks.push(InputTextRemovePropertySize);
 v1Tasks.push(LinkButtonRemovePropertyAriaControls);
 v1Tasks.push(LinkButtonRemovePropertyAriaExpanded);
+v1Tasks.push(LinkButtonMovePropertyAriaLabelToLabel);
 v1Tasks.push(LinkButtonRemovePropertyAriaLabel);
 v1Tasks.push(LinkButtonRemovePropertyAriaSelected);
 v1Tasks.push(LinkButtonRenamePropertyAriaCurrentToListenAriaCurrent);
@@ -154,6 +162,7 @@ v1Tasks.push(LinkGroupRenamePropertyAriaLabelToLabel);
 v1Tasks.push(LinkGroupRenamePropertyHeadingToLabel);
 v1Tasks.push(LinkRemovePropertyAriaControls);
 v1Tasks.push(LinkRemovePropertyAriaExpanded);
+v1Tasks.push(LinkMovePropertyAriaLabelToLabel);
 v1Tasks.push(LinkRemovePropertyAriaLabel);
 v1Tasks.push(LinkRemovePropertyAriaSelected);
 v1Tasks.push(LinkRefactorPropertyIconAlign);
@@ -182,6 +191,7 @@ v1Tasks.push(SelectRemovePropertySize);
 v1Tasks.push(SkipNavButtonRenamePropertyAriaLabelToLabel);
 v1Tasks.push(SpanRenamePropertyIconOnlyToHideLabel);
 v1Tasks.push(SpanRenamePropertyIconToIcons);
+v1Tasks.push(SplitButtonMovePropertyAriaLabelToLabel);
 v1Tasks.push(SplitButtonRemovePropertyAriaLabel);
 v1Tasks.push(SplitButtonRemovePropertyAccessKey);
 v1Tasks.push(SplitButtonRemovePropertyShowDropdown);

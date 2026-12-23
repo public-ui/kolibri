@@ -9,7 +9,7 @@ export const SCRIPT_FILE_EXTENSIONS: FileExtension[] = ['cjs', 'cts', 'js', 'jsx
 
 export type Edit = { start: number; end: number; text: string };
 
-function parseScript(file: string, content: string): ts.SourceFile {
+export function parseScript(file: string, content: string): ts.SourceFile {
 	const kind = /\.tsx$/.test(file) ? ts.ScriptKind.TSX : /\.[cm]?ts$/.test(file) ? ts.ScriptKind.TS : ts.ScriptKind.JSX;
 	return ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, kind);
 }

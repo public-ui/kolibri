@@ -1,7 +1,5 @@
-import fs from 'fs';
-
-import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import { filterFilesByExt, kebabToCapitalCase, MODIFIED_FILES } from '../../../shares/reuse';
+import { MARKUP_EXTENSIONS } from '../../../../types';
+import { editTags, findAttribute, removeAttribute, replaceAttribute } from '../../../shares/tags';
 import { AbstractTask } from '../../abstract-task';
 
 export class RefactorPropertyIconAlign extends AbstractTask {
@@ -21,53 +19,14 @@ export class RefactorPropertyIconAlign extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		this.transpileComponentFile(baseDir);
-		this.transpileCustomElementFile(baseDir);
-	}
-
-	private transpileComponentFile(baseDir: string): void {
-		filterFilesByExt(baseDir, COMPONENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = this.rewriteComponentContents(content, true);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
+		editTags(baseDir, this.tag, (tag) => {
+			const align = findAttribute(tag, '_icon-align');
+			const icons = findAttribute(tag, '_icons');
+			if (!align?.text || !icons?.text) {
+				return [];
 			}
-		});
-	}
-
-	private transpileCustomElementFile(baseDir: string): void {
-		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = this.rewriteComponentContents(content, false);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
-	}
-
-	private rewriteComponentContents(input: string, isComponent: boolean): string {
-		const tagName = isComponent ? kebabToCapitalCase(this.tag) : this.tag;
-		const tagsRegex = new RegExp(`<(${tagName}[^>]*_icon(?:-a|A)lign[^>]*)>`, 'g');
-		const iconAlignRegex = /_icon(?:-a|A)lign=["'{]+?(\w+)["'}]/;
-		const iconsRegex = /_icons=(?:'|"|{"|{')([\w\s-]+)["'}]/;
-
-		return input.replace(tagsRegex, (componentTag) => {
-			const iconAlignMatches = componentTag.match(iconAlignRegex);
-			const iconsMatches = componentTag.match(iconsRegex);
-
-			// Make sure icons and iconAlign are valid
-			if (iconAlignMatches?.[1] && iconsMatches?.[1]) {
-				// Replace icons and iconAlign with one joined object
-				const newIcons = isComponent
-					? `_icons={{ '${iconAlignMatches?.[1]}': '${iconsMatches?.[1]}' }}`
-					: `_icons="{ '${iconAlignMatches?.[1]}': '${iconsMatches?.[1]}' }"`;
-
-				return componentTag.replace(iconAlignRegex, '').replace(iconsRegex, newIcons);
-			}
-
-			return componentTag;
+			const value = `{ '${align.text}': '${icons.text}' }`;
+			return [removeAttribute(align), replaceAttribute(icons, tag.isComponent ? `_icons={${value}}` : `_icons="${value}"`)];
 		});
 	}
 }

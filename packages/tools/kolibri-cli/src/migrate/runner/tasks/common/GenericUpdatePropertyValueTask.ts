@@ -1,26 +1,14 @@
-import fs from 'fs';
-
-import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import {
-	filterFilesByExt,
-	isPropertyKebabCaseRegExp,
-	isTagKebabCaseRegExp,
-	kebabToCamelCase,
-	kebabToCapitalCase,
-	logAndCreateError,
-	MODIFIED_FILES,
-} from '../../../shares/reuse';
+import { MARKUP_EXTENSIONS } from '../../../../types';
+import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
+import { editTags, findAttributes, getAttributeName, replaceAttribute } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 export class GenericUpdatePropertyValueTask extends AbstractTask {
-	private readonly componentRegExp: RegExp;
-	private readonly customElementRegExp: RegExp;
-
 	public constructor(
 		identifier: string,
 		description: string,
-		tag: string,
-		property: string,
+		private readonly tag: string,
+		private readonly property: string,
 		private readonly oldValue: string,
 		private readonly newValue: string,
 		versionRange: string,
@@ -35,45 +23,13 @@ export class GenericUpdatePropertyValueTask extends AbstractTask {
 		if (!isPropertyKebabCaseRegExp.test(property)) {
 			throw logAndCreateError(`Property "${property}" is not in kebab case.`);
 		}
-
-		const propertyInCamelCase = kebabToCamelCase(property);
-
-		// Use propertyInCamelCase for Angular components
-		this.componentRegExp = new RegExp(`<${kebabToCapitalCase(tag)}[^>]+${propertyInCamelCase}=['"]${oldValue}['"]`, 'g');
-		// Use original property name for custom elements
-		this.customElementRegExp = new RegExp(`<${tag}[^>]+${property}=['"]${oldValue}['"]`, 'g');
 	}
 
 	public run(baseDir: string): void {
-		this.transpileComponentFileUpdate(baseDir);
-		this.transpileCustomElementFileUpdate(baseDir);
+		editTags(baseDir, this.tag, (tag) =>
+			findAttributes(tag, this.property)
+				.filter(({ text }) => text === this.oldValue)
+				.map((attribute) => replaceAttribute(attribute, `${getAttributeName(tag, this.property)}="${this.newValue}"`)),
+		);
 	}
-
-	private transpileComponentFileUpdate(baseDir: string): void {
-		filterFilesByExt(baseDir, COMPONENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = updateAttributeValue(content, this.componentRegExp, this.oldValue, this.newValue);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
-	}
-
-	private transpileCustomElementFileUpdate(baseDir: string): void {
-		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = updateAttributeValue(content, this.customElementRegExp, this.oldValue, this.newValue);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
-	}
-}
-
-function updateAttributeValue(htmlString: string, tagRegExp: RegExp, oldValue: string, newValue: string): string {
-	return htmlString.replace(tagRegExp, (match) => {
-		return match.replace(`="${oldValue}"`, `="${newValue}"`).replace(`='${oldValue}'`, `='${newValue}'`);
-	});
 }
