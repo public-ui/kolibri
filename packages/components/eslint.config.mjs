@@ -4,6 +4,8 @@ import {
 	defaultIgnores,
 	js,
 	jsxA11yPlugin,
+	kolibriComponentConfigs,
+	kolibriGlobalRules,
 	kolibriPlugin,
 	stencilPlugin,
 	tsParser,
@@ -62,13 +64,9 @@ export default [
 			...tsTypeCheckedRules,
 			...stencilRecommendedRules,
 			...baseRules,
-
-			/**
-			 * translate() must be called with a plain 'kol-...' string literal.
-			 * Forbids casts (as TranslationKey), template literals, variables
-			 * and concatenation so keys stay statically resolvable.
-			 */
-			'kolibri/no-translate-cast-or-concat': 'error',
+			// All custom KoliBri rules are on by default; switching one off in a
+			// package config is the explicit opt-out.
+			...kolibriGlobalRules,
 
 			// Disable rules that TypeScript already handles
 			'no-undef': 'off',
@@ -261,38 +259,9 @@ export default [
 		},
 	},
 
-	// Barrel import rule – keep the existing non-Skeleton scope separate from the Skeleton boundary rules.
-	{
-		files: ['src/internals/**/*.{ts,tsx}', 'src/components/avatar/*.tsx'],
-		plugins: {
-			kolibri: kolibriPlugin,
-		},
-		rules: {
-			/**
-			 * Props must be imported via barrel files (index.ts), not directly.
-			 */
-			'kolibri/require-barrel-import': [
-				'error',
-				{
-					directories: ['schema/props'],
-				},
-			],
-		},
-	},
-
-	// Requiredness must be threaded into apply — scoped to the web component layer. Appliers
-	// outside a component config (items, behaviors, resolve-props) deliberately omit it.
-	{
-		files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/form-field/base-web-component.tsx'],
-		plugins: {
-			kolibri: kolibriPlugin,
-		},
-		rules: {
-			'kolibri/apply-passes-required': 'error',
-			'kolibri/prop-required-no-initializer': 'error',
-			'kolibri/prop-optional-requires-initializer': 'error',
-		},
-	},
+	// The component-scoped custom KoliBri rules (requiredness threading, barrel imports)
+	// come from the shared presets and are active by default.
+	...kolibriComponentConfigs(),
 
 	// JSX accessibility rules for TSX files
 	{
