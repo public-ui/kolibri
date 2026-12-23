@@ -1,7 +1,7 @@
 {
 	"name": "@public-ui/unstyled",
 	"private": true,
-	"version": "5.0.0-rc.7",
+	"version": "5.0.0-rc.8",
 	"scripts": {
 		"test": "cross-env THEME_MODULE=theme.ts THEME_EXPORT=UNSTYLED kolibri-visual-test",
 		"test:update:e2e": "cross-env THEME_MODULE=theme.ts THEME_EXPORT=UNSTYLED kolibri-visual-test --update-snapshots=changed theme-snapshots.spec.js"
