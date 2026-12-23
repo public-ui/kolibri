@@ -35,14 +35,18 @@ export class ReportRemovedComponentTask extends AbstractTask {
 		return this.instances.get(identifier) as ReportRemovedComponentTask;
 	}
 
+	/** Names of the exports the task reports. */
+	public get names(): string[] {
+		return [kebabToCapitalCase(this.tag), ...this.exportNames];
+	}
+
 	public run(): void {}
 
 	public report(baseDir: string): void {
 		const component = kebabToCapitalCase(this.tag);
-		const names = [component, ...this.exportNames];
 		const positions = new Set<string>();
 
-		names.forEach((name) => {
+		this.names.forEach((name) => {
 			forEachScript(baseDir, name, (source) => {
 				getNamedImports(source, (specifier) => specifier.startsWith('@public-ui/'))
 					.filter((specifier) => getImportedName(specifier) === name)
@@ -58,7 +62,7 @@ export class ReportRemovedComponentTask extends AbstractTask {
 				});
 			});
 		});
-		const templates: FileExtension[] = ['html', 'vue', 'xhtml'];
+		const templates: FileExtension[] = ['html', 'ts', 'vue', 'xhtml'];
 		filterFilesByExt(path.resolve(process.cwd(), baseDir), templates).forEach((file) => {
 			findLines(file, new RegExp(`<(${component}|${this.tag})(?![\\w-])`)).forEach((position) => positions.add(position));
 		});
