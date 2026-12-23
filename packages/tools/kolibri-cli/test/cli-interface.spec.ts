@@ -7,7 +7,7 @@ import generateScss from '../src/generate-scss';
 import info from '../src/info';
 import migrate from '../src/migrate';
 import { TaskRunner } from '../src/migrate/runner/task-runner';
-import { getRemoveMode, setRemoveMode } from '../src/migrate/shares/reuse';
+import { getRemoveMode, POST_MESSAGES, setRemoveMode } from '../src/migrate/shares/reuse';
 
 describe('CLI interface', function () {
 	this.timeout(5000);
@@ -109,6 +109,35 @@ describe('CLI interface', function () {
 		} finally {
 			// Always restore working directory
 			process.chdir(cwd);
+		}
+	});
+
+	it('exits with an error code when the installation fails', async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
+		fs.writeFileSync(path.join(tmpDir, 'package.json'), '{}');
+		fs.writeFileSync(path.join(tmpDir, 'pnpm-lock.yaml'), '');
+		const cwd = process.cwd();
+		const childProc = require('child_process');
+		const { exec, execFileSync } = childProc;
+		const { exitCode } = process;
+
+		try {
+			process.chdir(tmpDir);
+			childProc.exec = (command: string, cb: (err: Error | null, out: string) => void) =>
+				cb(command.endsWith('install') ? new Error('install failed') : null, '');
+			childProc.execFileSync = () => '';
+
+			const program = new Command();
+			migrate(program);
+			await program.parseAsync(['node', 'cli', 'migrate', '.', '--overwrite-current-version', '5.0.0', '--overwrite-target-version', '5.0.0']);
+			await new Promise((resolve) => setImmediate(resolve));
+
+			assert.equal(process.exitCode, 1);
+		} finally {
+			Object.assign(childProc, { exec, execFileSync });
+			process.exitCode = exitCode;
+			process.chdir(cwd);
+			POST_MESSAGES.clear();
 		}
 	});
 });

@@ -9,6 +9,7 @@ import semver from 'semver';
 import { Configuration } from '../types';
 import { TaskRunner } from './runner/task-runner';
 import { commonTasks } from './runner/tasks';
+import { removedComponentTasks } from './runner/tasks/common/removed-components';
 import { testTasks } from './runner/tasks/test';
 import { v1Tasks } from './runner/tasks/v1';
 import { getAssetTasks } from './runner/tasks/v1/assets';
@@ -67,6 +68,7 @@ export default function (program: Command): void {
 			exec('git status --porcelain', (err, stdout) => {
 				if (err) {
 					console.error(`exec error: ${err.message}`);
+					process.exitCode = 1;
 					return;
 				}
 
@@ -130,7 +132,8 @@ Source folder to migrate: ${baseDir}
 				runner.registerTasks(v3Tasks);
 				runner.registerTasks(v4Tasks);
 				runner.registerTasks(v5Tasks);
-				runner.registerTasks(getAssetTasks(baseDir));
+				runner.registerTasks(removedComponentTasks);
+				runner.registerTasks(getAssetTasks(baseDir, options.overwriteCurrentVersion, options.overwriteTargetVersion));
 
 				if (options.testTasks) {
 					runner.registerTasks(testTasks);
@@ -163,20 +166,15 @@ Source folder to migrate: ${baseDir}
 				}
 
 				/**
-				 * Runs the task runner in batch mode with collected version steps.
+				 * Runs all tasks, sets the target version and installs the dependencies once.
 				 */
-				async function runMigrationBatch() {
-					// Set execution mode to batch - tasks don't install immediately
-					runner.setExecutionMode('batch');
-
-					console.log(`\nStarting migration in batch mode...`);
-
+				async function runMigration() {
 					// Start version is the current project version (from package.json or --overwrite-current-version)
 					const startVersion = options.overwriteCurrentVersion;
 					// Target version is --overwrite-target-version (CLI version = migration target)
 					const targetVersion = options.overwriteTargetVersion;
 
-					console.log(`Migration path: ${startVersion} → ${targetVersion}`);
+					console.log(`\nMigration path: ${startVersion} → ${targetVersion}`);
 
 					// Run all tasks (they transform the code, not the dependencies)
 					runner.run();
@@ -186,18 +184,17 @@ Source folder to migrate: ${baseDir}
 
 					// Install only once at the end
 					console.log(`\nInstalling dependencies once...`);
-					await new Promise<void>((resolve, reject) => {
-						exec(getPackageManagerCommand('install'), (err) => {
+					await new Promise<void>((resolve) => {
+						const command = getPackageManagerCommand('install');
+						exec(command, (err) => {
 							if (err) {
-								console.error(`exec error: ${err.message}`);
-								reject(err);
-								return;
+								POST_MESSAGES.add({ message: `The command "${command}" failed: ${err.message}`, type: 'error' });
+							} else {
+								console.log(`Dependencies installed successfully.`);
 							}
 							resolve();
 						});
 					});
-
-					console.log(`Dependencies installed successfully.`);
 
 					finish();
 				}
@@ -248,10 +245,20 @@ We try to format the modified files with prettier...`);
 						console.log();
 					}
 
-					console.log(
-						chalk.cyan(`
+					runner.report();
+
+					if (Array.from(POST_MESSAGES).some(({ type }) => type === 'error')) {
+						process.exitCode = 1;
+						console.log(
+							chalk.red(`
+${chalk.bold.bgRed(`The migration finished with errors.`)} Please resolve the errors listed below and check the modified files.`),
+						);
+					} else {
+						console.log(
+							chalk.cyan(`
 ${chalk.bold.bgCyan(`The migration is complete.`)} Please check the modified files and commit them if necessary.`),
-					);
+						);
+					}
 
 					if (POST_MESSAGES.size > 0) {
 						console.log(`
@@ -284,16 +291,17 @@ When migrating the labels, the text (innerText) is assigned 1 to 1 to the _label
 Afterwards, it may be that functions or themes have changed or are no longer included in newer major versions. This should be checked finally and corrected manually if necessary.
 
 If something is wrong, the migration can be reverted with ${chalk.italic.white(
-							`git reset --hard HEAD~1`,
-						)} or by discarding the affected files. For more information, read the troubleshooting section in the README.`),
+							`git reset --hard`,
+						)} or by discarding the affected files. The migration does not commit, so uncommitted changes from before the migration are lost, too. New files are not reverted, ${chalk.italic.white(
+							`git status`,
+						)} lists them. For more information, read the troubleshooting section in the README.`),
 					);
 				}
 
 				const status = runner.getStatus();
 				console.log(`
 Execute ${status.total} registered tasks...`);
-				// Use optimized batch mode for single-pass installation
-				runMigrationBatch().catch((error) => {
+				runMigration().catch((error) => {
 					console.error('Migration failed:', error);
 					process.exit(1);
 				});
