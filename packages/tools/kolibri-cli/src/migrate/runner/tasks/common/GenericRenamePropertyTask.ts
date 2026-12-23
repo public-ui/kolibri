@@ -1,6 +1,6 @@
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
-import { editTags, findAttributes, getAttributeName, renameAttribute } from '../../../shares/tags';
+import { editTags, findAttributes, renameAttribute } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 export class GenericRenamePropertyTask extends AbstractTask {
@@ -28,8 +28,6 @@ export class GenericRenamePropertyTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		editTags(baseDir, this.tag, (tag) =>
-			findAttributes(tag, this.oldProperty).map((attribute) => renameAttribute(attribute, getAttributeName(tag, this.newProperty))),
-		);
+		editTags(baseDir, this.tag, (tag) => findAttributes(tag, this.oldProperty).map((attribute) => renameAttribute(tag, attribute, this.newProperty)));
 	}
 }

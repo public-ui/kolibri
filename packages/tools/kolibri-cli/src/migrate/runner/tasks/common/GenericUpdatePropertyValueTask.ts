@@ -1,6 +1,6 @@
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
-import { editTags, findAttributes, getAttributeName, replaceAttribute } from '../../../shares/tags';
+import { editTags, findAttributes, replaceAttribute, toAttributeValue } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 export class GenericUpdatePropertyValueTask extends AbstractTask {
@@ -29,7 +29,7 @@ export class GenericUpdatePropertyValueTask extends AbstractTask {
 		editTags(baseDir, this.tag, (tag) =>
 			findAttributes(tag, this.property)
 				.filter(({ text }) => text === this.oldValue)
-				.map((attribute) => replaceAttribute(attribute, `${getAttributeName(tag, this.property)}="${this.newValue}"`)),
+				.map((attribute) => replaceAttribute(tag, attribute, this.property, toAttributeValue(tag, attribute, this.newValue))),
 		);
 	}
 }

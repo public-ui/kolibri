@@ -43,19 +43,23 @@ export class RefactorPropertyErrorToMsg extends AbstractTask {
 					return [removeAttribute(error)];
 				}
 				const msg = this.getMsg(tag, error);
-				return msg === undefined ? [] : [replaceAttribute(error, `_msg=${msg}`)];
+				return msg === undefined ? [] : [replaceAttribute(tag, error, '_msg', msg)];
 			}),
 		);
 	}
 
-	private getMsg({ isComponent, jsx }: Tag, { isBinding, text, value }: TagAttribute): string | undefined {
+	private getMsg({ isComponent, jsx }: Tag, { binding, text, value }: TagAttribute): string | undefined {
 		if (value === undefined) {
 			return undefined;
 		}
 		if (jsx && isComponent) {
 			return text === undefined ? `{${toMsgExpression(value, "'")}}` : `{{ _type: 'error', _description: ${quote(text)} }}`;
 		}
-		if (isBinding) {
+		if (binding === 'angular-attribute') {
+			// An attribute takes no object, but a text is an error message, too. Without a text, `null` removes the attribute.
+			return value.includes('"') ? `'(${value}) || null'` : `"(${value}) || null"`;
+		}
+		if (binding) {
 			return value.includes('"') ? `'${toMsgExpression(value, '"')}'` : `"${toMsgExpression(value, "'")}"`;
 		}
 		return text === undefined ? undefined : `'${JSON.stringify({ _type: 'error', _description: text }).replace(/'/g, '&#39;')}'`;

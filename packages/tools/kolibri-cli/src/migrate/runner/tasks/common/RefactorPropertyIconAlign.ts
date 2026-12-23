@@ -26,7 +26,7 @@ export class RefactorPropertyIconAlign extends AbstractTask {
 				return [];
 			}
 			const value = `{ '${align.text}': '${icons.text}' }`;
-			return [removeAttribute(align), replaceAttribute(icons, tag.isComponent ? `_icons={${value}}` : `_icons="${value}"`)];
+			return [removeAttribute(align), replaceAttribute(tag, icons, '_icons', tag.jsx && tag.isComponent ? `{${value}}` : `"${value}"`)];
 		});
 	}
 }

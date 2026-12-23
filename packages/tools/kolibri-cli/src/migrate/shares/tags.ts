@@ -8,9 +8,9 @@ import { applyEdits, Edit, parseScript, visit } from './script';
 
 export type TagAttribute = {
 	end: number;
-	/** Whether the value is an expression of a Vue binding. */
-	isBinding: boolean;
-	/** Name without the prefix of a Vue binding. */
+	/** Binding of Angular (`[_label]`, `[attr._label]`) or Vue (`:_label`, `v-bind:_label`), whose value is an expression. */
+	binding?: 'angular' | 'angular-attribute' | 'vue';
+	/** Name without the characters of a binding. */
 	name: string;
 	nameStart: number;
 	start: number;
@@ -44,19 +44,23 @@ const REMOVED_PREFIX = 'data-removed-';
 /** Attributes of an opening tag. A `>` within quotation marks does not end the tag. */
 const TEMPLATE_ATTRIBUTES = `(?:"[^"]*"|'[^']*'|[^"'>])*`;
 const TEMPLATE_ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
-const VUE_BINDING = /^(?::|v-bind:)/;
+/** Characters in front of the name, the name and the characters behind it. */
+const TEMPLATE_BINDING = /^(:|v-bind:|\[\(?(attr\.)?)?(.*?)(\)?\])?$/;
 
-/** Name of the property in the notation of the tag. */
-export function getAttributeName({ isComponent }: Tag, property: string): string {
-	if (!isComponent) {
-		return property;
-	}
-	return property.startsWith(REMOVED_PREFIX) ? `${REMOVED_PREFIX}${kebabToCamelCase(property.slice(REMOVED_PREFIX.length))}` : kebabToCamelCase(property);
+const toCamelCase = (property: string): string =>
+	property.startsWith(REMOVED_PREFIX) ? `${REMOVED_PREFIX}${kebabToCamelCase(property.slice(REMOVED_PREFIX.length))}` : kebabToCamelCase(property);
+
+/**
+ * Name of the property in the notation of the attribute it replaces. Components and property bindings of Angular take
+ * the camel case, attributes of custom elements the kebab case, unless the attribute is written in camel case.
+ */
+function getAttributeName({ isComponent }: Tag, { binding, name }: TagAttribute, property: string): string {
+	return isComponent || binding === 'angular' || /[A-Z]/.test(name) ? toCamelCase(property) : property;
 }
 
 /** Attributes of the property in kebab case. */
-export function findAttributes(tag: Tag, property: string): TagAttribute[] {
-	return tag.attributes.filter(({ name }) => name === getAttributeName(tag, property));
+export function findAttributes({ attributes, isComponent }: Tag, property: string): TagAttribute[] {
+	return attributes.filter(({ name }) => name === toCamelCase(property) || (!isComponent && name === property));
 }
 
 export function findAttribute(tag: Tag, property: string): TagAttribute | undefined {
@@ -69,14 +73,26 @@ export const isEmptyLabel = (label: TagAttribute | undefined): boolean => label 
 /** Removes the attribute and the white space in front of it. */
 export const removeAttribute = ({ end, start }: TagAttribute): Edit => ({ start, end, text: '' });
 
-export const renameAttribute = ({ name, nameStart }: TagAttribute, newName: string): Edit => ({
-	start: nameStart,
-	end: nameStart + name.length,
-	text: newName,
-});
+export function renameAttribute(tag: Tag, attribute: TagAttribute, property: string): Edit {
+	const { binding, name, nameStart } = attribute;
+	// Angular rejects the binding of an unknown property, but not of an attribute.
+	const prefix = binding === 'angular' && property.startsWith(REMOVED_PREFIX) ? 'attr.' : '';
+	return { start: nameStart, end: nameStart + name.length, text: `${prefix}${getAttributeName(tag, attribute, property)}` };
+}
 
-/** Replaces the attribute, but keeps the white space and the prefix of a Vue binding in front of it. */
-export const replaceAttribute = ({ end, nameStart }: TagAttribute, text: string): Edit => ({ start: nameStart, end, text });
+/** Replaces name and value of the attribute, but keeps the white space and the binding around the name. */
+export function replaceAttribute(tag: Tag, attribute: TagAttribute, property: string, source: string): Edit {
+	const { binding, end, nameStart } = attribute;
+	return { start: nameStart, end, text: `${getAttributeName(tag, attribute, property)}${binding?.startsWith('angular') ? ']' : ''}=${source}` };
+}
+
+/** Source of the attribute value for a text or a boolean. */
+export function toAttributeValue({ isComponent, jsx }: Tag, { binding }: TagAttribute, value: boolean | string): string {
+	if (typeof value === 'boolean') {
+		return jsx && isComponent ? `{${value}}` : `"${value}"`;
+	}
+	return binding ? `"'${value}'"` : `"${value}"`;
+}
 
 function getStaticText(value: ts.Expression | undefined): string | undefined {
 	if (value === undefined) {
@@ -95,7 +111,6 @@ function getJsxAttribute(attribute: ts.JsxAttribute): TagAttribute {
 	const { initializer } = attribute;
 	return {
 		end: attribute.getEnd(),
-		isBinding: false,
 		name: attribute.name.getText(),
 		nameStart: attribute.getStart(),
 		start: attribute.getFullStart(),
@@ -129,19 +144,25 @@ function getJsxTags(file: string, content: string, name: string, isComponent: bo
 	return tags;
 }
 
+/** Text of an expression in a template if it is a literal. */
+const getLiteralText = (expression: string): string | undefined =>
+	/^\s*(?:(true|false)|(['"`])((?:(?!\2)[^\\$])*)\2)\s*$/
+		.exec(expression)
+		?.slice(1)
+		.find((text, index) => index !== 1 && text !== undefined);
+
 function getTemplateAttributes(attributes: string, offset: number): TagAttribute[] {
 	return Array.from(attributes.matchAll(TEMPLATE_ATTRIBUTE), ({ 0: match, 1: fullName, 2: double, 3: single, 4: unquoted, index }) => {
-		const name = fullName.replace(VUE_BINDING, '');
-		const isBinding = name !== fullName;
+		const [, prefix, attributePrefix, name = fullName] = TEMPLATE_BINDING.exec(fullName) ?? [];
 		const value = double ?? single ?? unquoted;
 		const whiteSpace = /\s*$/.exec(attributes.slice(0, index))?.[0].length ?? 0;
 		return {
+			binding: prefix?.startsWith('[') ? (attributePrefix ? 'angular-attribute' : 'angular') : prefix ? 'vue' : undefined,
 			end: offset + index + match.length,
-			isBinding,
 			name,
-			nameStart: offset + index + fullName.length - name.length,
+			nameStart: offset + index + (prefix?.length ?? 0),
 			start: offset + index - whiteSpace,
-			text: isBinding ? undefined : value,
+			text: prefix && value !== undefined ? getLiteralText(value) : value,
 			value,
 		};
 	});

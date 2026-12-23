@@ -1,7 +1,7 @@
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
 import { Edit } from '../../../shares/script';
-import { editTags, findAttribute, getAttributeName, removeAttribute, replaceAttribute, Tag } from '../../../shares/tags';
+import { editTags, findAttribute, removeAttribute, replaceAttribute, Tag, toAttributeValue } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 type BooleanMappingResult = 'false' | 'remove' | 'true';
@@ -57,6 +57,6 @@ export abstract class AbstractMapPropertyValueToBooleanTask extends AbstractTask
 		if (result === 'remove' || (this.preserveExistingTarget && findAttribute(tag, this.targetProperty))) {
 			return [removeAttribute(source)];
 		}
-		return [replaceAttribute(source, `${getAttributeName(tag, this.targetProperty)}=${tag.isComponent ? `{${result}}` : `"${result}"`}`)];
+		return [replaceAttribute(tag, source, this.targetProperty, toAttributeValue(tag, source, result === 'true'))];
 	}
 }

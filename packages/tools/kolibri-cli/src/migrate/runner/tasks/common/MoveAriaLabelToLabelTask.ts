@@ -37,7 +37,7 @@ export class MoveAriaLabelToLabelTask extends AbstractTask {
 			if (ariaLabel === undefined || !isEmptyLabel(label) || (label === undefined && tag.hasSpread) || EXPERT_SLOT.test(tag.content)) {
 				return [];
 			}
-			return [...(label ? [removeAttribute(label)] : []), renameAttribute(ariaLabel, '_label')];
+			return [...(label ? [removeAttribute(label)] : []), renameAttribute(tag, ariaLabel, '_label')];
 		});
 	}
 }

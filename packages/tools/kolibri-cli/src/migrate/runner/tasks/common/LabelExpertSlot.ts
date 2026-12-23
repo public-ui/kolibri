@@ -3,7 +3,7 @@ import ts from 'typescript';
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
 import { Edit, visit } from '../../../shares/script';
-import { editTags, findAttribute, getAttributeName, isEmptyLabel, removeAttribute, Tag } from '../../../shares/tags';
+import { editTags, findAttribute, isEmptyLabel, removeAttribute, Tag } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 const collapseWhiteSpace = (text: string): string => text.replace(/\s+/g, ' ');
@@ -76,13 +76,12 @@ export class LabelExpertSlot extends AbstractTask {
 
 	private getEdits(tag: Tag): Edit[] {
 		const label = findAttribute(tag, this.property);
-		const name = getAttributeName(tag, this.property);
 		const innerText = getInnerText(tag);
 		if (innerText !== undefined && isEmptyLabel(label)) {
 			const closing = tag.isComponent ? ' />' : `></${tag.name}>`;
-			return [...(label ? [removeAttribute(label)] : []), { start: tag.attributesEnd, end: tag.end, text: ` ${name}=${innerText}${closing}` }];
+			return [...(label ? [removeAttribute(label)] : []), { start: tag.attributesEnd, end: tag.end, text: ` ${this.property}=${innerText}${closing}` }];
 		}
 		// The empty label activates the expert slot. A spread may already set the label.
-		return label || tag.hasSpread ? [] : [{ start: tag.attributesEnd, end: tag.attributesEnd, text: ` ${name}=""` }];
+		return label || tag.hasSpread ? [] : [{ start: tag.attributesEnd, end: tag.attributesEnd, text: ` ${this.property}=""` }];
 	}
 }
