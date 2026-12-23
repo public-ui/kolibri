@@ -30,10 +30,12 @@ yarn add -g @public-ui/kolibri-cli
 ## Quickstart (Happy Path)
 
 1. Install the CLI version that matches your target `@public-ui/components` release (see above).
-2. Run the migration in your project root: `kolibri migrate .`.
-3. Review the changes: `git status` and `git diff`.
-4. Format updated files: `pnpm format`.
-5. Commit the result and continue development.
+2. Preview the changes in your project root: `kolibri migrate . --dry-run`.
+3. Run the migration: `kolibri migrate .`.
+4. Work through the report `kolibri-migration.md`.
+5. Review the changes: `git status` and `git diff`.
+6. Format updated files: `pnpm format`.
+7. Commit the result and continue development.
 
 ## Usage
 
@@ -239,10 +241,25 @@ Using these tasks, theme packages remain aligned with component updates. Future 
 #### How does it work?
 
 1. The migration command will check your project for clear `git history` and the `installed version` of `KoliBri`. Now it loads all available migration tasks.
-2. Tasks in the correct version range will be executed one by one. Otherwise they will be skipped.
-3. After that the `package.json` will be updated with the new version of `KoliBri` and execute the `npm install` command.
-4. If there are any pending tasks, the migration command will be executed again. Otherwise the migration is finished.
-5. Now you can check the result and commit the changes.
+2. It names what to check before the migration to version 5:
+   - the React adapter for your React version: `@public-ui/react-legacy` for React 18, `@public-ui/react` for React 19
+   - the `minimumReleaseAge` of pnpm, which blocks the installation of a new release
+   - the `file-loader` and the `url-loader` of Webpack, which break the icon fonts
+3. Tasks in the correct version range will be executed one by one. Otherwise they will be skipped.
+4. After that the `package.json` will be updated with the new version of `KoliBri` and execute the `npm install` command.
+5. The report `kolibri-migration.md` lists what is left to do.
+6. Now you can check the result and commit the changes.
+
+#### Report
+
+The migration writes the file `kolibri-migration.md` to your project root and replaces it with every run. It names each position as `file:line` with the reason and a link to the documentation:
+
+- failed commands and other errors
+- components and properties the target version does not support, and missing required properties
+- code marked with `data-removed-`
+- notes of the migration tasks, such as the usages of removed components
+
+The report compares the names of the components and properties in JSX, HTML and Vue files with the types of the target version. It does not check their values, callbacks and styles, nor properties set with a spread or by a script. Run your type check, build and tests as well.
 
 > **Note:** You can reset the migration with `git reset --hard` or by discarding the affected files. The migration does not commit, so changes you had not committed before are lost, too. New files stay, `git status` lists them.
 
@@ -262,6 +279,7 @@ kolibri migrate <path>
 
 | Option                         | Description                                                        |         Type         |          Default          |
 | ------------------------------ | ------------------------------------------------------------------ | :------------------: | :-----------------------: |
+| `--dry-run`                    | Show the changes and the report without changing the project       |       boolean        |           false           |
 | `--format`                     | Try to format the modified files with prettier                     |       boolean        |           true            |
 | `--overwrite-current-version`  | Migrate from this current version instead of the installed version |       version        | current installed version |
 | `--overwrite-target-version`   | Migrate to this target version instead of the version of the CLI   |       version        |    version of the CLI     |
@@ -502,7 +520,7 @@ Please give us feedback, if you have problems with the migration: [GitHub Issues
 
 ## Dry run
 
-You have always the possibility of a dry run. Because before the migration will be executed, you need a clean git history of you project.
+`kolibri migrate <path> --dry-run` shows the changes as a diff and the content of the report. The migration then runs on a copy of your project in the temporary folder of your system. Your project stays unchanged, so uncommitted changes are allowed. The dry run neither installs dependencies nor executes the commands of the tasks, and it needs a relative `<path>` within the current directory. A Prettier configuration above the current directory is not copied, so the formatting of the diff can differ from the migration.
 
 After the migration you can check the result with `git status` and `git diff`.
 

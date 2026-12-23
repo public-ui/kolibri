@@ -1,67 +1,96 @@
+import child_process from 'child_process';
 import fs from 'fs';
 import assert from 'node:assert';
 import os from 'os';
 import path from 'path';
 
-import { TaskRunner } from '../src/migrate/runner/task-runner';
-import { RemovePropertyNameTask } from '../src/migrate/runner/tasks/common/RemovePropertyNameTask';
-import { RenamePropertyNameTask } from '../src/migrate/runner/tasks/common/RenamePropertyNameTask';
-import { RenameTagNameTask } from '../src/migrate/runner/tasks/common/RenameTagNameTask';
-import { setRemoveMode } from '../src/migrate/shares/reuse';
+const CLI = path.resolve(__dirname, '..');
+const FIXTURE = path.join(__dirname, 'fixtures/v1-react');
+const MODULES = path.join(CLI, 'node_modules');
+const { version } = JSON.parse(fs.readFileSync(path.join(CLI, 'package.json'), 'utf8')) as { version: string };
 
-function createStubModules(baseDir: string) {
-	const reactTypes = path.join(baseDir, 'node_modules', '@types', 'react');
-	fs.mkdirSync(reactTypes, { recursive: true });
-	fs.writeFileSync(path.join(reactTypes, 'index.d.ts'), 'export {};');
-	const reactRuntime = path.join(baseDir, 'node_modules', 'react');
-	fs.mkdirSync(reactRuntime, { recursive: true });
-	fs.writeFileSync(path.join(reactRuntime, 'jsx-runtime.d.ts'), 'export {};');
-	const publicUiReact = path.join(baseDir, 'node_modules', '@public-ui', 'react');
-	fs.mkdirSync(publicUiReact, { recursive: true });
-	fs.writeFileSync(path.join(publicUiReact, 'index.d.ts'), 'export class KolTable {}; export class KolTableStateful {};');
-}
+/** Stands in for the package manager, because the versions of the workspace are not published yet. */
+const PNPM_STUB = `const fs = require('fs');
+const args = process.argv.slice(2).join(' ');
+fs.appendFileSync(process.env.PNPM_CALLS, args + '\\n');
+if (args === 'config get minimumReleaseAge') console.log('1440');`;
 
-describe('end-to-end migration', () => {
-	beforeEach(() => {
-		(RenameTagNameTask as any).instances?.clear();
-		(RenamePropertyNameTask as any).instances?.clear();
-		(RemovePropertyNameTask as any).instances?.clear();
+const run = (cwd: string, args: string[], env: NodeJS.ProcessEnv = process.env): string => {
+	const { status, stderr, stdout } = child_process.spawnSync(process.execPath, args, { cwd, encoding: 'utf8', env, maxBuffer: Infinity });
+	assert.strictEqual(status, 0, `${args.join(' ')}\n${stdout}\n${stderr}`);
+	return stdout;
+};
+
+/** Content of all files by their path, without the linked packages. */
+const readFiles = (dir: string): Record<string, string> =>
+	Object.fromEntries(
+		fs
+			.readdirSync(dir, { recursive: true, withFileTypes: true })
+			.filter((entry) => entry.isFile() && !/[\\/](\.git|node_modules)([\\/]|$)/.test(entry.parentPath))
+			.map((entry) => path.join(entry.parentPath, entry.name))
+			.map((file) => [path.relative(dir, file).split(path.sep).join('/'), fs.readFileSync(file, 'utf8')]),
+	);
+
+describe('end-to-end migration of a KoliBri 1 project', function () {
+	this.timeout(120_000);
+
+	let root: string;
+	let project: string;
+	let env: NodeJS.ProcessEnv;
+
+	const migrate = (...options: string[]) =>
+		run(project, [path.join(CLI, 'dist/index.js'), 'migrate', 'src', '--overwrite-current-version', '1.7.31', ...options], env);
+
+	before(() => {
+		root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-e2e-')));
+		project = path.join(root, 'project');
+		fs.cpSync(FIXTURE, project, { recursive: true });
+		fs.writeFileSync(path.join(project, 'pnpm-lock.yaml'), '');
+		const modules = path.join(project, 'node_modules');
+		fs.mkdirSync(path.join(modules, '.bin'), { recursive: true });
+		fs.readdirSync(MODULES)
+			.filter((name) => !name.startsWith('.'))
+			.forEach((name) => fs.symlinkSync(path.join(MODULES, name), path.join(modules, name), 'junction'));
+		child_process.execFileSync('git', ['init', '--quiet'], { cwd: project });
+
+		const bin = path.join(root, 'bin');
+		fs.mkdirSync(bin);
+		fs.writeFileSync(path.join(bin, 'pnpm.js'), PNPM_STUB);
+		fs.writeFileSync(path.join(bin, 'prettier.js'), `require(${JSON.stringify(path.join(MODULES, 'prettier/bin/prettier.cjs'))});`);
+		// Leads out of the project by a relative path, like the launchers pnpm creates in a workspace.
+		fs.writeFileSync(path.join(modules, '.bin/prettier'), `#!/bin/sh\nexec "${process.execPath}" "$(dirname "$0")/../../../bin/prettier.js" "$@"\n`, {
+			mode: 0o755,
+		});
+		fs.writeFileSync(path.join(modules, '.bin/prettier.cmd'), `@"${process.execPath}" "%~dp0..\\..\\..\\bin\\prettier.js" %*\r\n`);
+		fs.writeFileSync(path.join(bin, 'pnpm'), `#!/bin/sh\nexec "${process.execPath}" "${path.join(bin, 'pnpm.js')}" "$@"\n`, { mode: 0o755 });
+		fs.writeFileSync(path.join(bin, 'pnpm.cmd'), `@"${process.execPath}" "${path.join(bin, 'pnpm.js')}" %*\r\n`);
+		env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, PNPM_CALLS: path.join(root, 'pnpm-calls') };
 	});
 
-	it('runs multiple tasks and compiles the project', () => {
-		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-e2e-'));
-		const srcDir = path.join(tmpDir, 'src');
-		fs.mkdirSync(srcDir);
-		fs.writeFileSync(
-			path.join(srcDir, 'index.tsx'),
-			'import { KolTable } from \'@public-ui/react\';\nexport const App = () => <KolTable _old="foo" _remove="bar" />;\n',
-		);
-		fs.writeFileSync(path.join(tmpDir, 'index.html'), '<kol-table _old="foo" _remove="bar"></kol-table>');
-		createStubModules(tmpDir);
-		const tsconfigPath = path.join(tmpDir, 'tsconfig.json');
-		fs.writeFileSync(tsconfigPath, '{}');
+	after(() => fs.rmSync(root, { force: true, recursive: true }));
 
-		const runner = new TaskRunner(tmpDir, '3.0.0', '1.0.0', { migrate: { tasks: {} } });
-		setRemoveMode('delete');
-		const tasks = [
-			RenameTagNameTask.getInstance('kol-table', 'kol-table-stateful', '^1'),
-			RenamePropertyNameTask.getInstance('kol-table-stateful', '_old', '_new', '^1'),
-			RemovePropertyNameTask.getInstance('kol-table-stateful', '_remove', '^1'),
-		];
-		runner.registerTasks(tasks);
-		runner.run();
+	it('shows the changes and the report in a dry run without touching the project', () => {
+		const files = readFiles(project);
+		const output = migrate('--dry-run');
 
-		const tsxContent = fs.readFileSync(path.join(srcDir, 'index.tsx'), 'utf8');
-		const htmlContent = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');
-		console.log('debug-tsx', tsxContent);
-		console.log('debug-html', htmlContent);
-		assert.ok(tsxContent.includes('KolTableStateful'));
-		assert.ok(tsxContent.includes('_new="foo"'));
-		assert.ok(!tsxContent.includes('_remove'));
-		assert.ok(htmlContent.includes('<kol-table-stateful'));
-		assert.ok(htmlContent.includes('_new="foo"'));
-		assert.ok(!htmlContent.includes('_remove'));
+		assert.deepStrictEqual(readFiles(project), files);
+		assert.doesNotMatch(fs.readFileSync(env.PNPM_CALLS as string, 'utf8'), /install/);
+		assert.match(output, /minimumReleaseAge/);
+		assert.match(output, /^\+.*<KolTableStateful/m);
+		assert.match(output, /Modified files have been formatted/);
+		assert.match(output, /^# KoliBri migration report$/m);
+	});
 
-		setRemoveMode('prefix');
+	it('migrates the project, which then compiles and builds', () => {
+		migrate('--ignore-uncommitted-changes');
+
+		assert.match(fs.readFileSync(env.PNPM_CALLS as string, 'utf8'), /^install$/m);
+		const report = fs.readFileSync(path.join(project, 'kolibri-migration.md'), 'utf8');
+		assert.ok(report.includes(`were checked against version ${version}.`), report);
+		assert.doesNotMatch(report, /^## (Errors|Unknown|Missing)/m, report);
+
+		run(project, [path.join(MODULES, 'typescript/bin/tsc'), '--project', project]);
+		run(project, [path.join(MODULES, 'vite/bin/vite.js'), 'build']);
+		assert.ok(fs.existsSync(path.join(project, 'dist/index.html')));
 	});
 });

@@ -12,7 +12,7 @@ The `@public-ui/themes` meta package only ever re-exported and bundled the indiv
 It was never meant to be used directly and is the reason for a circular dependency between the themes,
 the visual-tests runner and the sample app.
 
-Starting with version 4 the package is **deprecated**; it will be **removed in version 5**. Migrate to
+The package is **deprecated** since version 4 and **not published anymore since version 5**. Migrate to
 the individual `@public-ui/theme-*` packages instead; `kolibri migrate` replaces the dependency and the imports. When an application uses several themes (as the
 presentation app does), add every theme as its own dependency.
 

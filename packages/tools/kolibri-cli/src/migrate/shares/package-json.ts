@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import semver from 'semver';
 
 import { MODIFIED_FILES } from './reuse';
 
@@ -44,3 +45,31 @@ export function writeProjectPackageJson(packageJson: PackageJsonContent): void {
 export function hasDependency(packageJson: PackageJsonContent | null | undefined, name: string): boolean {
 	return DEPENDENCY_SECTIONS.some((section) => name in (packageJson?.[section] ?? {}));
 }
+
+function getInstalledReactMajor(): number | undefined {
+	try {
+		const { version } = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'node_modules/react/package.json'), 'utf8')) as { version?: string };
+		return semver.valid(version) ? semver.major(version as string) : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+function getDeclaredReactMajor(packageJson?: PackageJsonContent | null): number | undefined {
+	for (const section of DEPENDENCY_SECTIONS) {
+		const range = packageJson?.[section]?.react;
+		if (typeof range === 'string' && semver.validRange(range)) {
+			const minVersion = semver.minVersion(range);
+			if (minVersion) {
+				return minVersion.major;
+			}
+		}
+	}
+	return undefined;
+}
+
+/**
+ * The React version installed in `node_modules` wins over the declared range, because the range
+ * (e.g. `catalog:` or `latest`) does not always name a version.
+ */
+export const getReactMajor = (packageJson?: PackageJsonContent | null): number | undefined => getInstalledReactMajor() ?? getDeclaredReactMajor(packageJson);

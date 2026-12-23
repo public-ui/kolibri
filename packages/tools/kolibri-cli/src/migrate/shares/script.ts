@@ -79,14 +79,19 @@ export function getPosition(node: ts.Node): string {
 	return formatPosition(source.fileName, source.getLineAndCharacterOfPosition(node.getStart()).line + 1);
 }
 
-function formatPosition(file: string, line: number): string {
+export function formatPosition(file: string, line: number): string {
 	return `${path.relative(process.cwd(), file).split(path.sep).join('/')}:${line}`;
+}
+
+/** All matches of the global expression within a line. */
+export function findMatches(file: string, regExp: RegExp): { match: string; position: string }[] {
+	return fs
+		.readFileSync(file, 'utf8')
+		.split('\n')
+		.flatMap((line, index) => Array.from(line.matchAll(regExp), ([match]) => ({ match, position: formatPosition(file, index + 1) })));
 }
 
 /** Positions of all lines the expression matches. */
 export function findLines(file: string, regExp: RegExp): string[] {
-	return fs
-		.readFileSync(file, 'utf8')
-		.split('\n')
-		.flatMap((line, index) => (regExp.test(line) ? [formatPosition(file, index + 1)] : []));
+	return Array.from(new Set(findMatches(file, new RegExp(regExp, `${regExp.flags.replace('g', '')}g`)).map(({ position }) => position)));
 }

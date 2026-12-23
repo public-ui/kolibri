@@ -12,7 +12,7 @@ import { v4Tasks } from '../src/migrate/runner/tasks/v4';
 import { FONTS, ImportIconFonts } from '../src/migrate/runner/tasks/v5/icon-fonts';
 import { RemoveReactLoader } from '../src/migrate/runner/tasks/v5/react-loader';
 import { ReplaceThemesMetaPackage } from '../src/migrate/runner/tasks/v5/themes';
-import { POST_MESSAGES } from '../src/migrate/shares/reuse';
+import { formatPostMessage, POST_MESSAGES } from '../src/migrate/shares/reuse';
 
 type Files = Record<string, string>;
 type Json = { dependencies: Record<string, string>; scripts?: Record<string, string> };
@@ -50,7 +50,7 @@ describe('migration from version 1 to version 5', () => {
 		runner.report();
 		return {
 			files: Object.fromEntries(Object.keys(files).map((file) => [file, fs.readFileSync(file, 'utf8')])),
-			messages: Array.from(POST_MESSAGES, ({ message }) => message).join('\n'),
+			messages: Array.from(POST_MESSAGES, formatPostMessage).join('\n'),
 		};
 	};
 	const createPackageJson = (dependencies: Record<string, string>, scripts?: Record<string, string>) => JSON.stringify({ dependencies, scripts }, null, '\t');

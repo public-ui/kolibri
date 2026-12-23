@@ -1,5 +1,6 @@
 import ts from 'typescript';
 
+import { getBreakingChangesUrl } from '../../../shares/docs';
 import { reportPositions } from '../../../shares/reuse';
 import { applyEdits, Edit, forEachScript, getPosition, SCRIPT_FILE_EXTENSIONS, visit } from '../../../shares/script';
 import { AbstractTask } from '../../abstract-task';
@@ -53,10 +54,11 @@ class SelectSingleValueTask extends AbstractTask {
 				}
 			});
 		});
-		reportPositions('"kol-select" without "_multiple" takes a single "_value". Replace the lists:', lists);
+		reportPositions('"kol-select" without "_multiple" takes a single "_value". Replace the lists:', lists, getBreakingChangesUrl(3));
 		reportPositions(
 			'The callbacks of "kol-select" without "_multiple" receive a single value instead of a list, and "getValue()" returns one. Check the callbacks:',
 			callbacks,
+			getBreakingChangesUrl(3),
 		);
 	}
 

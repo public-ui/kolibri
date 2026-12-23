@@ -3,6 +3,7 @@ import path from 'path';
 import ts from 'typescript';
 
 import { FileExtension } from '../../../../types';
+import { getBreakingChangesUrl } from '../../../shares/docs';
 import { DEPENDENCY_SECTIONS, hasDependency, readProjectPackageJson, writeProjectPackageJson } from '../../../shares/package-json';
 import { filterFilesByExt, POST_MESSAGES, reportPositions } from '../../../shares/reuse';
 import { applyEdits, Edit, findLines, forEachScript, getImportedName, SCRIPT_FILE_EXTENSIONS } from '../../../shares/script';
@@ -77,6 +78,7 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 		reportPositions(
 			`"${THEMES_PACKAGE}" is empty since version 5. Themes such as "BMF" and "ITZBund" are not part of KoliBri anymore; import other themes from their "@public-ui/theme-*" package:`,
 			positions,
+			getBreakingChangesUrl(5),
 		);
 		if (positions.length === 0 && hasDependency(readProjectPackageJson(), THEMES_PACKAGE)) {
 			POST_MESSAGES.add({

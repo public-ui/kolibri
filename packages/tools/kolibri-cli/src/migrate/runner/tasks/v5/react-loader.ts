@@ -1,5 +1,6 @@
 import ts from 'typescript';
 
+import { getBreakingChangesUrl } from '../../../shares/docs';
 import { hasDependency, readProjectPackageJson } from '../../../shares/package-json';
 import { reportPositions } from '../../../shares/reuse';
 import {
@@ -83,8 +84,8 @@ class RemoveReactLoaderTask extends AbstractTask {
 				}
 			});
 		});
-		reportPositions(`The React adapters register the components themselves. Remove "${LOADER}":`, loaders);
-		reportPositions('Custom element tags are not registered without the loader. Replace them by the React components:', elements);
+		reportPositions(`The React adapters register the components themselves. Remove "${LOADER}":`, loaders, getBreakingChangesUrl(5));
+		reportPositions('Custom element tags are not registered without the loader. Replace them by the React components:', elements, getBreakingChangesUrl(5));
 	}
 
 	private usesReactAdapter(): boolean {

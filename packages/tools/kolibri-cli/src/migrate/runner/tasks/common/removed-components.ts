@@ -1,9 +1,8 @@
-import { AbstractTask } from '../../abstract-task';
 import { ReportRemovedComponentTask } from './ReportRemovedComponentTask';
 
 const getInstance = ReportRemovedComponentTask.getInstance.bind(ReportRemovedComponentTask);
 
-export const removedComponentTasks: AbstractTask[] = [
+export const removedComponentTasks: ReportRemovedComponentTask[] = [
 	getInstance('kol-button-group', 3, 'Group the buttons with an element of your own, e.g. a flex container.'),
 	getInstance('kol-icon-font-awesome', 2, 'Use "kol-icon" with the Font Awesome classes.'),
 	getInstance('kol-icon-icofont', 2, 'Use "kol-icon" with the classes of your icon font.'),

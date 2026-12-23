@@ -1,0 +1,94 @@
+import fs from 'fs';
+import path from 'path';
+import ts from 'typescript';
+
+import { FileExtension } from '../../types';
+import { toTagName } from './component-api';
+import { filterFilesByExt } from './reuse';
+import { forEachScript, formatPosition, getImportedName, getNamedImports, getPosition, visit } from './script';
+
+export type KoliBriElement = {
+	/** Whether further properties may be set outside of the markup, e.g. by a spread or a reference. */
+	isOpen: boolean;
+	/** Name of the element as written in the file. */
+	name: string;
+	position: string;
+	/** Properties of KoliBri. The key is the name the element resolves to, in camel case if it is valid. */
+	properties: { key: string; name: string }[];
+	/** Tag name in kebab case. */
+	tag: string;
+};
+
+/** Packages that export the components. Others, such as the `react-hook-form-adapter`, export components of their own. */
+const JSX_ADAPTERS = /^@public-ui\/(preact|react(-legacy|-standalone|-v19)?|solid)(\/|$)/;
+
+const TEMPLATE_EXTENSIONS: FileExtension[] = ['html', 'vue', 'xhtml'];
+const TEMPLATE_COMMENT = /<!--[\s\S]*?-->/g;
+const TEMPLATE_TAG = /<(kol-[a-z-]+|Kol[A-Z][A-Za-z]*)(?![\w-])((?:"[^"]*"|'[^']*'|[^"'>])*)>/g;
+const TEMPLATE_ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?/g;
+/** Matches `_label` and its bindings in Angular (`[_label]`, `[attr._label]`) and Vue (`:_label`, `v-bind:_label`). */
+const TEMPLATE_PROPERTY = /^(?:\[\(?(?:attr\.)?|:|v-bind:)?(_[a-zA-Z][\w-]*)/;
+
+const toCamelCase = (name: string): string => name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+
+const toProperty = (name: string) => ({ key: toCamelCase(name), name });
+
+const toElement = (name: string, position: string, properties: KoliBriElement['properties'], isOpen: boolean): KoliBriElement => ({
+	isOpen,
+	name,
+	position,
+	properties,
+	tag: toTagName(name),
+});
+
+function getJsxElement(node: ts.JsxOpeningLikeElement, name: string): KoliBriElement {
+	const names = node.attributes.properties.map((property) => (ts.isJsxAttribute(property) ? property.name.getText() : undefined));
+	const isOpen = names.includes(undefined) || (name.startsWith('kol-') && names.includes('ref'));
+	return toElement(
+		name,
+		getPosition(node),
+		names
+			.filter((property) => property !== undefined)
+			.filter((property) => property.startsWith('_'))
+			// The adapters accept the properties in camel case only, the custom elements take the attributes, too.
+			.map((property) => (name.startsWith('kol-') ? toProperty(property) : { key: property, name: property })),
+		isOpen,
+	);
+}
+
+function getTemplateElements(file: string): KoliBriElement[] {
+	const content = fs.readFileSync(file, 'utf8').replace(TEMPLATE_COMMENT, (comment) => comment.replace(/[^\n]/g, ' '));
+	return Array.from(content.matchAll(TEMPLATE_TAG), ({ 1: name, 2: attributes, index }) => {
+		const names = Array.from(attributes.matchAll(TEMPLATE_ATTRIBUTE), ([, attribute]) => attribute);
+		return toElement(
+			name,
+			formatPosition(file, content.slice(0, index).split('\n').length),
+			names.flatMap((attribute) => TEMPLATE_PROPERTY.exec(attribute)?.[1] ?? []).map(toProperty),
+			names.some((attribute) => /^(v-bind|ref|#.+)$/.test(attribute)),
+		);
+	});
+}
+
+/** Finds the KoliBri components in JSX, HTML and Vue files. */
+export function findKoliBriElements(baseDir: string): KoliBriElement[] {
+	const elements: KoliBriElement[] = [];
+	forEachScript(baseDir, '@public-ui/', (source) => {
+		const components = new Map(
+			getNamedImports(source, (name) => JSX_ADAPTERS.test(name)).map((specifier) => [specifier.name.text, getImportedName(specifier)]),
+		);
+		visit(source, (node) => {
+			const name = ts.isJsxOpeningLikeElement(node) ? components.get(node.tagName.getText()) : undefined;
+			if (name && /^Kol[A-Z]/.test(name)) {
+				elements.push(getJsxElement(node as ts.JsxOpeningLikeElement, name));
+			}
+		});
+	});
+	forEachScript(baseDir, '<kol-', (source) => {
+		visit(source, (node) => {
+			if (ts.isJsxOpeningLikeElement(node) && node.tagName.getText().startsWith('kol-')) {
+				elements.push(getJsxElement(node, node.tagName.getText()));
+			}
+		});
+	});
+	return elements.concat(filterFilesByExt(path.resolve(process.cwd(), baseDir), TEMPLATE_EXTENSIONS).flatMap(getTemplateElements));
+}

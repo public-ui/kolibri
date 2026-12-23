@@ -3,6 +3,7 @@ import path from 'path';
 import ts from 'typescript';
 
 import { FileExtension } from '../../../../types';
+import { ICON_FONTS_URL } from '../../../shares/docs';
 import { DEPENDENCY_SECTIONS, hasDependency, PackageJsonContent, readProjectPackageJson, writeProjectPackageJson } from '../../../shares/package-json';
 import { filterFilesByExt, findIndexHtml, MODIFIED_FILES, POST_MESSAGES, reportPositions, resolveIndexHtmlPath } from '../../../shares/reuse';
 import { applyEdits, findLines, forEachScript, getImportedName, getNamedImports, SCRIPT_FILE_EXTENSIONS } from '../../../shares/script';
@@ -142,6 +143,7 @@ class ImportIconFontsTask extends AbstractTask {
 			reportPositions(
 				'KoliBri does not publish these fonts as assets anymore. Remove the links or load the fonts from their own packages:',
 				findLines(indexHtml, new RegExp(`<link\\b.*assets/(${folders.join('|')})/`)),
+				ICON_FONTS_URL,
 			);
 		}
 	}

@@ -2,6 +2,7 @@ import path from 'path';
 import ts from 'typescript';
 
 import { FileExtension, MARKUP_EXTENSIONS } from '../../../../types';
+import { getBreakingChangesUrl } from '../../../shares/docs';
 import { filterFilesByExt, kebabToCapitalCase, reportPositions } from '../../../shares/reuse';
 import { findLines, forEachScript, getImportedName, getNamedImports, getPosition, visit } from '../../../shares/script';
 import { AbstractTask } from '../../abstract-task';
@@ -13,7 +14,7 @@ import { AbstractTask } from '../../abstract-task';
 export class ReportRemovedComponentTask extends AbstractTask {
 	private constructor(
 		identifier: string,
-		private readonly tag: string,
+		public readonly tag: string,
 		private readonly replacement: string,
 		private readonly removedInMajor: number,
 		private readonly exportNames: string[],
@@ -62,6 +63,10 @@ export class ReportRemovedComponentTask extends AbstractTask {
 			findLines(file, new RegExp(`<(${component}|${this.tag})(?![\\w-])`)).forEach((position) => positions.add(position));
 		});
 
-		reportPositions(`"${this.tag}" was removed in version ${this.removedInMajor}. ${this.replacement}`, Array.from(positions));
+		reportPositions(
+			`"${this.tag}" was removed in version ${this.removedInMajor}. ${this.replacement}`,
+			Array.from(positions),
+			getBreakingChangesUrl(this.removedInMajor),
+		);
 	}
 }

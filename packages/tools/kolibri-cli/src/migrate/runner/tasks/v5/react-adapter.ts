@@ -3,7 +3,14 @@ import path from 'path';
 import semver from 'semver';
 
 import { FileExtension } from '../../../../types';
-import { DEPENDENCY_SECTIONS, hasDependency, PackageJsonContent, readProjectPackageJson, writeProjectPackageJson } from '../../../shares/package-json';
+import {
+	DEPENDENCY_SECTIONS,
+	getReactMajor,
+	hasDependency,
+	PackageJsonContent,
+	readProjectPackageJson,
+	writeProjectPackageJson,
+} from '../../../shares/package-json';
 import { filterFilesByExt, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
@@ -66,7 +73,7 @@ export class RenameReactAdapterPackagesTask extends AbstractTask {
 		}
 		const renames: [string, string][] = [];
 
-		if (!this.hasInstalledReact19Adapter() && !this.usesReact19OrNewer(packageJson)) {
+		if (!this.hasInstalledReact19Adapter() && (getReactMajor(packageJson) ?? 18) < 19) {
 			renames.push([REACT_PACKAGE, REACT_LEGACY_PACKAGE]);
 		}
 		renames.push([REACT_V19_PACKAGE, REACT_PACKAGE]);
@@ -99,37 +106,6 @@ export class RenameReactAdapterPackagesTask extends AbstractTask {
 		} catch {
 			return false;
 		}
-	}
-
-	/**
-	 * The React version installed in `node_modules` wins over the declared range, because the range
-	 * (e.g. `catalog:` or `latest`) does not always name a version.
-	 */
-	private usesReact19OrNewer(packageJson?: PackageJsonContent): boolean {
-		const major = this.getInstalledReactMajor() ?? this.getDeclaredReactMajor(packageJson);
-		return major !== undefined && major >= 19;
-	}
-
-	private getInstalledReactMajor(): number | undefined {
-		try {
-			const { version } = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'node_modules/react/package.json'), 'utf8')) as { version?: string };
-			return semver.valid(version) ? semver.major(version as string) : undefined;
-		} catch {
-			return undefined;
-		}
-	}
-
-	private getDeclaredReactMajor(packageJson?: PackageJsonContent): number | undefined {
-		for (const section of DEPENDENCY_SECTIONS) {
-			const range = packageJson?.[section]?.react;
-			if (typeof range === 'string' && semver.validRange(range)) {
-				const minVersion = semver.minVersion(range);
-				if (minVersion) {
-					return minVersion.major;
-				}
-			}
-		}
-		return undefined;
 	}
 
 	/**
