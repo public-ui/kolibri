@@ -64,8 +64,8 @@ importers:
         specifier: workspace:*
         version: link:../../../components
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       rimraf:
         specifier: 6.1.3
         version: 6.1.3
@@ -109,8 +109,8 @@ importers:
         specifier: 21.0.4
         version: 21.0.4
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       reflect-metadata:
         specifier: 0.2.2
         version: 0.2.2
@@ -163,8 +163,8 @@ importers:
         specifier: 21.0.4
         version: 21.0.4
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       reflect-metadata:
         specifier: 0.2.2
         version: 0.2.2
@@ -258,8 +258,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -334,8 +334,8 @@ importers:
         specifier: 18.3.7
         version: 18.3.7(@types/react@18.3.31)
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -383,8 +383,8 @@ importers:
         specifier: workspace:*
         version: link:../../components
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       solid-js:
         specifier: 1.9.17
         version: 1.9.17
@@ -404,8 +404,8 @@ importers:
         specifier: workspace:*
         version: link:../../components
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       svelte:
         specifier: 5.57.2
         version: 5.57.2(@typescript-eslint/types@8.74.0)
@@ -435,8 +435,8 @@ importers:
         specifier: 21.0.4
         version: 21.0.4
       minimatch:
-        specifier: 11.0.10
-        version: 11.0.10
+        specifier: 11.0.22
+        version: 11.0.22
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -3249,8 +3249,8 @@ packages:
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
     engines: {node: '>=18.0.0'}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.10':
+    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     resolution: {integrity: sha512-VjeHSlIzpv/NyD3N0YuHfXOPDIixcA1q2ZV98wsMqcYlPmv2n3Yb2lYP9XMElnaFVXg5A7YLTeLu6V84uQDjmQ==}
@@ -6342,8 +6342,8 @@ packages:
   brace-expansion@2.1.8:
     resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
 
-  brace-expansion@5.1.2:
-    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -9318,10 +9318,6 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.5.4:
-    resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
-    engines: {node: 20 || >=22}
-
   lru-cache@11.6.4:
     resolution: {integrity: sha512-DGhmmNO2DWLt3F78HM4TyqPfT3sFdQMOwqKvDRqdLfBPBnPeyGrXi+haxlZqTEKiyHO0RPNnlJVs5DrqvTAg+w==}
     engines: {node: 20 || >=22}
@@ -9467,8 +9463,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+  minimatch@11.0.22:
+    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -12601,10 +12597,6 @@ packages:
     resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
     engines: {node: '>=20.18.1'}
 
-  undici@8.14.0:
-    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
-    engines: {node: '>=22.19.0'}
-
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
@@ -14630,7 +14622,7 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.10': {}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     dependencies:
@@ -15195,7 +15187,7 @@ snapshots:
       pino: 9.14.0
       proper-lockfile: 4.1.2
       react: 19.3.1
-      undici: 8.14.0
+      undici: 8.14.1
       vite: 8.3.7(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.105.2)(sass@1.105.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       yaml: 2.9.1
       zod: 4.6.7
@@ -16386,7 +16378,7 @@ snapshots:
 
   '@ts-morph/common@0.29.1':
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.22
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
@@ -16699,7 +16691,7 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@10.2.2)
-      minimatch: 11.0.10
+      minimatch: 11.0.22
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -17745,7 +17737,7 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.1.2:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -19975,7 +19967,7 @@ snapshots:
 
   glob@14.0.7:
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.22
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -20132,7 +20124,7 @@ snapshots:
 
   hosted-git-info@10.1.1:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.4
 
   hosted-git-info@7.0.2:
     dependencies:
@@ -21585,8 +21577,6 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.5.4: {}
-
   lru-cache@11.6.4: {}
 
   lru-cache@5.1.1:
@@ -21700,12 +21690,12 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.2
+      brace-expansion: 5.1.6
 
-  minimatch@11.0.10:
+  minimatch@11.0.22:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.2
+      '@isaacs/nonrecursive-glob-match': 1.1.10
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
@@ -22509,12 +22499,12 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.4
       minipass: 7.1.3
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.4
       minipass: 7.1.3
 
   path-to-regexp@3.3.0: {}
@@ -25516,8 +25506,6 @@ snapshots:
   undici@6.29.1: {}
 
   undici@7.30.3: {}
-
-  undici@8.14.0: {}
 
   undici@8.14.1: {}
 
