@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 12002,
-	"head": "12f7304b0a53e1c1f1f25a1ad67874da0fc89fa2",
+	"head": "a85e5755f8c9edbdf7e9ad82ebd4814f8f8f4f37",
 	"repository": "public-ui/kolibri",
-	"runId": 51394632842,
-	"generatedAt": "2026-12-23T17:48:06.776Z",
+	"runId": 51409367375,
+	"generatedAt": "2026-12-23T18:54:03.070Z",
 	"digest": "sha256:5d78fc91df15eb24de79f78f98f12c5271cb873acccdd363e0fd3a3162b821c2",
 	"baseline": {
-		"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+		"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 		"playwright": "1.65.1",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2703,
-		"changed": 0,
+		"unchanged": 2702,
+		"changed": 1,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -30,13 +30,13 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:31:28.995Z",
-					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
+					"createdAt": "2026-12-23T17:53:52.740Z",
+					"digest": "sha256:e422d41b6788067ae3a6c231e6efe433b97fc39dd4ebb44807828cf13d375a2a",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:29:40.000Z",
+					"createdAt": "2026-12-23T17:53:06.606Z",
 					"digest": "sha256:953e405c6ec98c82d37d6a28eb5c00a0952bb7406adc66bb7df3e333876906f9",
 					"fallback": null,
 					"distance": 0,
@@ -2786,21 +2786,21 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:31:28.995Z",
-					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
+					"createdAt": "2026-12-23T17:53:52.740Z",
+					"digest": "sha256:e422d41b6788067ae3a6c231e6efe433b97fc39dd4ebb44807828cf13d375a2a",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 461,
-				"changed": 0,
+				"unchanged": 460,
+				"changed": 1,
 				"added": 0,
 				"removed": 0,
 				"error": 0
@@ -5359,9 +5359,14 @@
 				},
 				{
 					"name": "table-stateless-with-selection-selected-AAA1001--selection",
-					"route": "table-stateless-with-selection-selected-AAA1001",
-					"status": "unchanged",
-					"hash": "sha256:c319242c9285dd60de96e491ef290054fec96b48379ae1e334becc8ff46d18e4"
+					"route": "table/stateless-with-selection?selected=AAA1001",
+					"status": "changed",
+					"hash": "sha256:c319242c9285dd60de96e491ef290054fec96b48379ae1e334becc8ff46d18e4",
+					"diffPixels": 315,
+					"diffRatio": 0.00092,
+					"expected": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.expected.png",
+					"actual": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.actual.png",
+					"diff": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.diff.png"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
@@ -5583,12 +5588,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:30:01.928Z",
+					"createdAt": "2026-12-23T17:53:41.735Z",
 					"digest": "sha256:59950e48e6f54ed9d534eb49073377153d08071e414c07d98c78cd9d7135b68a",
 					"fallback": null,
 					"distance": 0,
@@ -8302,12 +8307,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:31:25.461Z",
+					"createdAt": "2026-12-23T17:52:35.998Z",
 					"digest": "sha256:4f52a0efd9810cf99f283367667f1f9261a06e8228bb8022a9df02d7eadb8198",
 					"fallback": null,
 					"distance": 0,
@@ -11021,12 +11026,12 @@
 			"baseline": {
 				"files": 449,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:31:15.974Z",
+					"createdAt": "2026-12-23T17:53:29.048Z",
 					"digest": "sha256:293dd23acfa46cd3e27ba47f561111567d74e978af33ab8603a73fe16ad40809",
 					"fallback": null,
 					"distance": 0,
@@ -13746,12 +13751,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "23a37634c48c09d3eeba0f25e47fc7d021ff0ff9",
+					"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 					"ref": "develop",
-					"runId": 51393763699,
+					"runId": 51398382388,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T17:29:44.788Z",
+					"createdAt": "2026-12-23T17:52:28.842Z",
 					"digest": "sha256:46d49b43472f53827806f62e23c77f4dfefa70dd91ca255e3404550e510d495f",
 					"fallback": null,
 					"distance": 0,
