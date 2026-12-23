@@ -29,6 +29,9 @@ packages:
   - packages/tools/visual-tests
   - packages/unstyled
 
+overrides:
+  jsdom@^25.0.0: 31.3.0
+
 allowBuilds:
   '@evilmartians/lefthook': true
   '@modelcontextprotocol/ext-apps': true
