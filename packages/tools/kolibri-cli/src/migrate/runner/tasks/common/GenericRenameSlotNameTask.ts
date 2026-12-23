@@ -1,6 +1,7 @@
 import fs from 'fs';
 
 import { COMPONENT_FILE_EXTENSIONS, FileExtension, MARKUP_EXTENSIONS } from '../../../../types';
+import { getInlineTemplates, toFileEdits } from '../../../shares/inline-templates';
 import { filterFilesByExt, isKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError, MODIFIED_FILES } from '../../../shares/reuse';
 import { applyEdits, Edit } from '../../../shares/script';
 import { findChildren } from '../../../shares/template';
@@ -57,6 +58,12 @@ export class GenericRenameSlotNameTask extends AbstractTask {
 			}
 		});
 		filterFilesByExt(baseDir, TEMPLATE_FILE_EXTENSIONS).forEach((file) => applyEdits(file, this.getTemplateEdits(fs.readFileSync(file, 'utf8'))));
+		filterFilesByExt(baseDir, 'ts').forEach((file) =>
+			applyEdits(
+				file,
+				getInlineTemplates(file, fs.readFileSync(file, 'utf8')).flatMap((template) => toFileEdits(template, this.getTemplateEdits(template.text))),
+			),
+		);
 	}
 
 	/** Edits the slots of the direct children of the tag only, because other elements may have a slot of the same name. */

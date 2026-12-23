@@ -1,7 +1,10 @@
 import fs from 'fs';
+import ts from 'typescript';
 
 import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
+import { replaceInlineTemplates } from '../../../shares/inline-templates';
 import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES } from '../../../shares/reuse';
+import { applyEdits, forEachScript, getImportedName, getNamedImports, visit } from '../../../shares/script';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
 export class GenericRenameTagNameTask extends AbstractTask {
@@ -69,6 +72,35 @@ export class GenericRenameTagNameTask extends AbstractTask {
 	public run(baseDir: string): void {
 		this.transpileComponentFileRename(baseDir);
 		this.transpileCustomElementFileRename(baseDir);
+		this.renameImports(baseDir);
+		replaceInlineTemplates(baseDir, (template) => template.replace(this.customElementRegExp, `$1${this.newTagName}$2`));
+	}
+
+	/** Renames the component in scripts without JSX that import it from KoliBri, e.g. in the `imports` of an Angular component. */
+	private renameImports(baseDir: string): void {
+		forEachScript(baseDir, this.oldTagNameInCamelCase, (source, file) => {
+			const isRenamed = COMPONENT_FILE_EXTENSIONS.some((extension) => file.endsWith(`.${extension}`));
+			const specifier = getNamedImports(source, (name) => name.startsWith('@public-ui/')).find(
+				(element) => getImportedName(element) === this.oldTagNameInCamelCase,
+			);
+			if (isRenamed || !specifier) {
+				return;
+			}
+			const names: ts.Node[] = [];
+			if (specifier.propertyName) {
+				names.push(specifier.propertyName);
+			} else {
+				visit(source, (node) => {
+					if (ts.isIdentifier(node) && node.text === this.oldTagNameInCamelCase && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)) {
+						names.push(node);
+					}
+				});
+			}
+			applyEdits(
+				file,
+				names.map((node) => ({ start: node.getStart(), end: node.getEnd(), text: this.newTagNameInCamelCase })),
+			);
+		});
 	}
 
 	private transpileComponentFileRename(baseDir: string): void {

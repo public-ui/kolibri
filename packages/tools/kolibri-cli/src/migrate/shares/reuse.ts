@@ -75,7 +75,7 @@ export function filterFilesByExt(dir: string, ext: FileExtension | FileExtension
 export function hasKoliBriTags(dir: string): boolean {
 	const regexes = [WEB_TAG_REGEX, REACT_TAG_REGEX];
 	const dirPath = path.resolve(process.cwd(), dir);
-	const files = filterFilesByExt(dirPath, MARKUP_EXTENSIONS);
+	const files = filterFilesByExt(dirPath, [...MARKUP_EXTENSIONS, 'ts']);
 
 	for (const file of files) {
 		let fd: number | undefined;
