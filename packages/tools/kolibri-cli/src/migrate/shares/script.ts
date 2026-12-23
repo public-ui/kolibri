@@ -93,5 +93,5 @@ export function findMatches(file: string, regExp: RegExp): { match: string; posi
 
 /** Positions of all lines the expression matches. */
 export function findLines(file: string, regExp: RegExp): string[] {
-	return Array.from(new Set(findMatches(file, new RegExp(regExp, 'g')).map(({ position }) => position)));
+	return Array.from(new Set(findMatches(file, new RegExp(regExp, `${regExp.flags.replace('g', '')}g`)).map(({ position }) => position)));
 }

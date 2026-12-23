@@ -6,6 +6,7 @@ import path from 'path';
 import { getPreflightHints } from '../src/migrate/preflight';
 import { createReport } from '../src/migrate/report';
 import { POST_MESSAGES } from '../src/migrate/shares/reuse';
+import { findLines } from '../src/migrate/shares/script';
 
 const COMPONENTS = {
 	'node_modules/@public-ui/components/dist/types/components.d.ts': `declare namespace LocalJSX {
@@ -77,6 +78,11 @@ const d = <KolGone />;`,
 			new Set(['https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md', 'https://public-ui.github.io/docs/components/input-text']),
 		);
 		assert.ok(report.includes('BREAKING_CHANGES.v4.md'));
+	});
+
+	it('keeps the flags of the expression when searching lines', () => {
+		createProject({ 'src/a.html': '<b>\n<KOL-LINK>\n<kol-link><kol-link>' });
+		assert.deepStrictEqual(findLines('src/a.html', /<kol-link>/i), ['src/a.html:2', 'src/a.html:3']);
 	});
 
 	it('names the React adapter and the font loaders of Webpack before the migration', () => {
