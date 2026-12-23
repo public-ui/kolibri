@@ -66,12 +66,12 @@
 		"import": "./dist/index.js"
 	},
 	"devDependencies": {
-		"@angular/common": "21.2.27",
-		"@angular/compiler": "21.2.27",
-		"@angular/compiler-cli": "21.2.27",
-		"@angular/core": "21.2.27",
-		"@angular/platform-browser": "21.2.27",
-		"@angular/platform-browser-dynamic": "21.2.27",
+		"@angular/common": "21.2.28",
+		"@angular/compiler": "21.2.28",
+		"@angular/compiler-cli": "21.2.28",
+		"@angular/core": "21.2.28",
+		"@angular/platform-browser": "21.2.28",
+		"@angular/platform-browser-dynamic": "21.2.28",
 		"@public-ui/components": "workspace:*",
 		"@swc/core": "1.16.32",
 		"happy-dom": "21.0.4",
