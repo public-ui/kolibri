@@ -64,8 +64,6 @@ export default [
 			...tsTypeCheckedRules,
 			...stencilRecommendedRules,
 			...baseRules,
-			// All custom KoliBri rules are on by default; switching one off in a
-			// package config is the explicit opt-out.
 			...kolibriGlobalRules,
 
 			// Disable rules that TypeScript already handles
@@ -259,8 +257,6 @@ export default [
 		},
 	},
 
-	// The component-scoped custom KoliBri rules (requiredness threading, barrel imports)
-	// come from the shared presets and are active by default.
 	...kolibriComponentConfigs(),
 
 	// JSX accessibility rules for TSX files
