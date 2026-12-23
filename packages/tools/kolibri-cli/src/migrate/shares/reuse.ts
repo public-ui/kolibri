@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 import fs from 'fs';
+import child_process from 'node:child_process';
 import path from 'path';
 
 import { FileExtension, MARKUP_EXTENSIONS, PackageJson, REACT_TAG_REGEX, WEB_TAG_REGEX } from '../../types';
@@ -42,23 +43,61 @@ Error:`),
 
 export const IGNORED_DIRECTORIES = ['.git', 'node_modules'];
 
+const gitIgnoredPaths = new Map<string, Set<string>>();
+
 /**
- * Recursively searches for files with the specified extension in the specified directory.
+ * Untracked files and folders in the directory that Git ignores, e.g. build output such as `dist`. Without Git or
+ * outside of a repository, the set is empty. The result is kept per directory, as the tasks search the same directory
+ * many times; a file that becomes ignored during the migration is still searched.
+ */
+export function getGitIgnoredPaths(dir: string): Set<string> {
+	let ignored = gitIgnoredPaths.get(dir);
+	if (!ignored) {
+		try {
+			const output = child_process.execFileSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '-z'], {
+				cwd: dir,
+				encoding: 'utf8',
+				maxBuffer: Infinity,
+				stdio: ['ignore', 'pipe', 'ignore'],
+			});
+			ignored = new Set(
+				output
+					.split('\0')
+					.filter(Boolean)
+					.map((file) => path.resolve(dir, file)),
+			);
+		} catch {
+			ignored = new Set();
+		}
+		gitIgnoredPaths.set(dir, ignored);
+	}
+	return ignored;
+}
+
+/**
+ * Recursively searches for files with the specified extension in the specified directory. Files and folders that Git
+ * ignores are left out.
  * @param {string} dir The directory to search in
  * @param {FileExtension | FileExtension[]} ext The extension to search for
  * @returns {string[]} The found files
  */
 export function filterFilesByExt(dir: string, ext: FileExtension | FileExtension[]): string[] {
-	ext = Array.isArray(ext) ? ext : [ext];
-	let files: string[] = [];
 	const dirPath = path.resolve(process.cwd(), dir);
+	return findFiles(dirPath, Array.isArray(ext) ? ext : [ext], getGitIgnoredPaths(dirPath));
+}
+
+function findFiles(dirPath: string, ext: FileExtension[], ignored: Set<string>): string[] {
+	let files: string[] = [];
 	fs.readdirSync(dirPath).forEach((file) => {
 		const fullPath = path.resolve(dirPath, file);
+		if (ignored.has(fullPath)) {
+			return;
+		}
 		if (fs.lstatSync(fullPath).isDirectory()) {
 			if (IGNORED_DIRECTORIES.includes(file)) {
 				return;
 			}
-			files = files.concat(filterFilesByExt(fullPath, ext));
+			files = files.concat(findFiles(fullPath, ext, ignored));
 		} else if (ext.includes(path.extname(fullPath).replace('.', '') as FileExtension)) {
 			files.push(fullPath);
 		}

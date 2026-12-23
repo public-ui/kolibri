@@ -3,22 +3,22 @@ import child_process from 'node:child_process';
 import os from 'os';
 import path from 'path';
 
-import { IGNORED_DIRECTORIES, logAndCreateError, setDryRun } from './shares/reuse';
+import { getGitIgnoredPaths, IGNORED_DIRECTORIES, logAndCreateError, setDryRun } from './shares/reuse';
 
 /**
- * Copies the files of the project. Linked files become files of their own and linked folders are left out, so nothing
- * in the copy leads back to the project.
+ * Copies the files of the project without the ones Git ignores, as the migration leaves them out as well. Linked files
+ * become files of their own and linked folders are left out, so nothing in the copy leads back to the project.
  */
-function copyProject(source: string, target: string): void {
+function copyProject(source: string, target: string, ignored = getGitIgnoredPaths(source)): void {
 	fs.mkdirSync(target, { recursive: true });
 	fs.readdirSync(source, { withFileTypes: true }).forEach((entry) => {
 		const from = path.join(source, entry.name);
 		const to = path.join(target, entry.name);
-		if (IGNORED_DIRECTORIES.includes(entry.name)) {
+		if (IGNORED_DIRECTORIES.includes(entry.name) || ignored.has(from)) {
 			return;
 		}
 		if (entry.isDirectory()) {
-			copyProject(from, to);
+			copyProject(from, to, ignored);
 		} else if (fs.statSync(from, { throwIfNoEntry: false })?.isFile()) {
 			fs.copyFileSync(from, to);
 		}
