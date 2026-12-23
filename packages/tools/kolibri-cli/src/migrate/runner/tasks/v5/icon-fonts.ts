@@ -93,6 +93,7 @@ class ImportIconFontsTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
+		this.removedLinks = [];
 		const packageJson = readProjectPackageJson();
 		if (!packageJson) {
 			return;

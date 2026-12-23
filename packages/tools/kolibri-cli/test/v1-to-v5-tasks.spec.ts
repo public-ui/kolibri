@@ -143,6 +143,11 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 			'public/index.html': '<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n<link rel="stylesheet" href="assets/roboto/roboto.css" />\n',
 		});
 		assert.strictEqual(files['public/index.html'], '<link rel="stylesheet" href="assets/roboto/roboto.css" />\n');
+
+		// The task is a singleton; a second run without removed links must not repeat the note of the first one.
+		POST_MESSAGES.clear();
+		const { messages } = migrate([ImportIconFonts], { 'public/index.html': files['public/index.html'] });
+		assert.doesNotMatch(messages, /Their links were removed/);
 	});
 
 	it('installs the font versions the theme packages require', () => {
