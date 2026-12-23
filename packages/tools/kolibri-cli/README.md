@@ -262,7 +262,7 @@ The migration writes the file `kolibri-migration.md` to your project root and re
 - components in the comments of JSX files, which the migration does not change
 - notes of the migration tasks, such as the usages of removed components
 
-The report compares the names of the components and properties in JSX, HTML and Vue files with the types of the target version. It does not check their values, callbacks and styles, nor properties set with a spread or by a script. Run your type check, build and tests as well.
+The report compares the names of the components and properties in JSX, HTML and Vue files and in the inline templates of Angular with the types of the target version. It does not check their values, callbacks and styles, nor properties set with a spread or by a script. Run your type check, build and tests as well.
 
 > **Note:** You can reset the migration with `git reset --hard` or by discarding the affected files. The migration does not commit, so changes you had not committed before are lost, too. New files stay, `git status` lists them.
 
