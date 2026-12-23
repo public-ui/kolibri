@@ -243,6 +243,7 @@ Using these tasks, theme packages remain aligned with component updates. Future 
 1. The migration command will check your project for clear `git history` and the `installed version` of `KoliBri`. Now it loads all available migration tasks.
 2. It names what to check before the migration to version 5:
    - the React adapter for your React version: `@public-ui/react-legacy` for React 18, `@public-ui/react` for React 19
+   - an Angular adapter without a version 5, i.e. `@public-ui/angular-v19` and older
    - the `minimumReleaseAge` of pnpm, which blocks the installation of a new release
    - the `file-loader` and the `url-loader` of Webpack, which break the icon fonts
 3. Tasks in the correct version range will be executed one by one. Otherwise they will be skipped.

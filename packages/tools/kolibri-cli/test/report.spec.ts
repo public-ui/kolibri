@@ -120,4 +120,13 @@ const a = <div>{/* <KolInputText
 		assert.strictEqual(getHints('19.0.0'), 'React 19 needs "@public-ui/react".');
 		assert.match(getHints('19.0.0', { 'file-loader': '6.2.0' }), /asset\/resource/);
 	});
+
+	it('names the Angular adapters without a version 5 before the migration', () => {
+		const getHints = (name: string) => {
+			createProject({ 'package-lock.json': '{}', 'package.json': JSON.stringify({ dependencies: { [name]: '3.1.6' } }) });
+			return getPreflightHints('5.0.0').join('\n');
+		};
+		assert.match(getHints('@public-ui/angular-v19'), /"@public-ui\/angular-v19" has no version 5/);
+		assert.strictEqual(getHints('@public-ui/angular-v21'), '');
+	});
 });

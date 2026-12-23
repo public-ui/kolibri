@@ -216,4 +216,9 @@ const style = { width: '20px' };
 		assert.match(messages, /"asTd"[^]*?table\.tsx:2/);
 		assert.match(messages, /"_activeElement"[^]*?table\.tsx:3/);
 	});
+
+	it('reports the imports of the KoliBriModule', () => {
+		const { messages } = migrate(v3Tasks, { 'app.module.ts': `import { KoliBriModule } from '@public-ui/angular-v17';\n` });
+		assert.match(messages, /"KoliBriModule"[^]*?app\.module\.ts:1/);
+	});
 });
