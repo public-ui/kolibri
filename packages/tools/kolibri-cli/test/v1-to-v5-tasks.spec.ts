@@ -1,5 +1,6 @@
 import fs from 'fs';
 import assert from 'node:assert';
+import child_process from 'node:child_process';
 import os from 'os';
 import path from 'path';
 import { AbstractTask } from '../src/migrate/runner/abstract-task';
@@ -129,6 +130,19 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		assert.match(messages, / public\/index\.html:1$/m);
 		assert.doesNotMatch(messages, / public\/index\.html:2$/m);
 		assert.match(messages, /"file-loader"/);
+	});
+
+	it('keeps the links to font folders the project keeps itself', () => {
+		child_process.execFileSync('git', ['init', '--quiet']);
+		const { files } = migrate([ImportIconFonts], {
+			'.gitignore': '/public/assets/icofont/\n',
+			'main.ts': MAIN,
+			'package.json': createPackageJson({ '@public-ui/components': '1.7.31' }),
+			'public/assets/icofont/icofont.min.css': '',
+			'public/assets/roboto/roboto.css': '',
+			'public/index.html': '<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n<link rel="stylesheet" href="assets/roboto/roboto.css" />\n',
+		});
+		assert.strictEqual(files['public/index.html'], '<link rel="stylesheet" href="assets/roboto/roboto.css" />\n');
 	});
 
 	it('installs the font versions the theme packages require', () => {

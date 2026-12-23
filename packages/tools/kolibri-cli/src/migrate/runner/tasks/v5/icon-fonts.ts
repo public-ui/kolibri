@@ -1,4 +1,5 @@
 import fs from 'fs';
+import child_process from 'node:child_process';
 import path from 'path';
 import ts from 'typescript';
 
@@ -72,7 +73,7 @@ const createLinkRegExp = (folders: string[]): RegExp =>
 /**
  * Loads the icon fonts with CSS imports next to the registration of KoliBri. The packages of KoliBri 5 contain neither
  * the third-party fonts nor the assets of `@public-ui/themes`, so the links and copy scripts of these fonts are removed.
- * A link stays if a script of the project still copies its folder.
+ * A link stays if a script of the project still copies its folder or the project keeps the folder itself.
  */
 class ImportIconFontsTask extends AbstractTask {
 	private hasNewImports = false;
@@ -120,7 +121,9 @@ class ImportIconFontsTask extends AbstractTask {
 
 		if (indexHtml) {
 			const scripts = Object.values(packageJson.scripts ?? {}).join('\n');
-			const unshipped = [...UNSHIPPED_FOLDERS, ...FONTS.flatMap(({ folders }) => folders)].filter((folder) => !scripts.includes(folder));
+			const unshipped = [...UNSHIPPED_FOLDERS, ...FONTS.flatMap(({ folders }) => folders)].filter(
+				(folder) => !scripts.includes(folder) && !this.isOwnFolder(path.join(path.dirname(indexHtml), 'assets', folder)),
+			);
 			const folders = Array.from(new Set([...fonts.flatMap(({ folders }) => folders), ...unshipped]));
 			const links = html.match(createLinkRegExp(folders)) ?? [];
 			if (links.length > 0) {
@@ -160,6 +163,20 @@ class ImportIconFontsTask extends AbstractTask {
 				findLines(indexHtml, new RegExp(`<link\\b.*assets/(${folders.join('|')})/`)),
 				ICON_FONTS_URL,
 			);
+		}
+	}
+
+	/** Whether the folder exists and Git does not ignore it, i.e. it is no copy of former assets. */
+	private isOwnFolder(folder: string): boolean {
+		if (!fs.existsSync(folder)) {
+			return false;
+		}
+		try {
+			child_process.execFileSync('git', ['check-ignore', '--quiet', '--no-index', folder], { cwd: path.dirname(folder), stdio: 'ignore' });
+			return false;
+		} catch {
+			// Exit code 1 means not ignored; without Git the folder counts as part of the project, too.
+			return true;
 		}
 	}
 
