@@ -14,6 +14,14 @@ const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const repoRoot = path.resolve(packageRoot, '../../..');
 const templatesRoot = path.join(packageRoot, 'templates');
 
+/**
+ * The React-family adapters import React. A link would resolve it to the copy of the monorepo,
+ * which breaks the hooks of the app, so their build output is copied into the installed package
+ * instead. The installed package keeps its dependency context, and the React of the template
+ * stays the only one.
+ */
+const COPY_PACKAGES = new Set(['@public-ui/react', '@public-ui/react-legacy', '@public-ui/react-hook-form-adapter']);
+
 const PACKAGES = {
 	'@public-ui/components': 'packages/components',
 	'@public-ui/eslint-config': 'packages/tools/eslint-config',
@@ -42,16 +50,22 @@ for (const template of templates) {
 
 	for (const name of declared) {
 		const target = path.join(repoRoot, PACKAGES[name]);
-		if (!fs.existsSync(target)) {
+		const installedSource = path.join(templatesRoot, template, 'node_modules', name);
+		if (!fs.existsSync(target) || !fs.existsSync(installedSource)) {
 			continue;
 		}
-		const installed = path.join(templatesRoot, template, 'node_modules', name);
-		fs.rmSync(installed, { force: true, recursive: true });
-		fs.mkdirSync(path.dirname(installed), { recursive: true });
-		fs.symlinkSync(target, installed, 'junction');
+		if (COPY_PACKAGES.has(name)) {
+			const installed = fs.realpathSync(installedSource);
+			fs.rmSync(path.join(installed, 'dist'), { force: true, recursive: true });
+			fs.cpSync(path.join(target, 'dist'), path.join(installed, 'dist'), { recursive: true });
+		} else {
+			fs.rmSync(installedSource, { force: true, recursive: true });
+			fs.mkdirSync(path.dirname(installedSource), { recursive: true });
+			fs.symlinkSync(target, installedSource, 'junction');
+		}
 		linked++;
 	}
-	console.log(`  ${template}: ${declared.length} packages linked`);
+	console.log(`  ${template}: ${declared.length} packages replaced`);
 }
 
-console.log(`Linked ${linked} local packages into ${templates.length} templates.`);
+console.log(`Replaced ${linked} packages in ${templates.length} templates.`);
