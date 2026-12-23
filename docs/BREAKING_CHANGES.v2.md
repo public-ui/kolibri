@@ -250,6 +250,7 @@ kol-pagination:
 
 - prop `_max` now required
 - prop `_total` removed (use `_max` instead)
+- prop `_variant` removed
 
 kol-progress:
 

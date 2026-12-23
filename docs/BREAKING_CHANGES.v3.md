@@ -43,6 +43,15 @@ The following components have been removed:
 
 - The property `_activeElement` has been removed. Use the methods `openModal` and `closeModal` instead.
 
+### kol-select
+
+- Without `_multiple`, the property `_value` takes a single value and the callbacks and `getValue()` return a single value instead of an array. With `_multiple`, both stay arrays.
+
+  ```diff
+  - <KolSelect _value={[value]} _on={{ onChange: (_event, value) => setValue(value[0]) }} />
+  + <KolSelect _value={value} _on={{ onChange: (_event, value) => setValue(value) }} />
+  ```
+
 ### kol-table-stateful
 
 - The table header property `sort` has been removed. Use `compareFn` instead.
@@ -71,6 +80,10 @@ The public `focus`-methods have been removed from all components. Use `kolFocus`
 - The toast property `alertVariant` has been removed. Use `variant` instead. The options property `defaultAlertType` has been renamed to `defaultVariant`.
 
 ## Themes
+
+### ITZBund-Theme (Informationstechnikzentrum Bund)
+
+- The theme has been removed.
 
 ### BMF-Theme (Bundesministerium der Finanzen)
 

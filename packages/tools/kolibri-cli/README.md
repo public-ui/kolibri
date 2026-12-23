@@ -80,8 +80,8 @@ With the `migrate` command you can migrate your project to the latest version of
 > **Hint:** The migration tool currently supports React projects (JSX/TSX), Vue single-file components, and HTML/XHTML template-based projects such as Angular applications or vanilla custom elements. Support for additional project types is planned.
 
 The migration runner registers tasks in the following order and executes only those whose semantic version ranges match your
-project: common tasks (`*`), v1 tasks (`^1`), v2 tasks (`^2` / `>=2.1.7 <3`), v3 tasks (`>=2 <4`), v4 tasks (`^4`) and
-asset-related tasks (`^1`). All tasks are enabled by default. If you need to disable a noisy task or explicitly re-enable a
+project: common tasks (`*`), v1 tasks (`^1`), v2 tasks (`^2` / `>=2.1.7 <3`), v3 tasks (`>=2 <4`), v4 tasks (`^4`), v5 tasks,
+the reports of removed components and asset-related tasks (`^1`). All tasks are enabled by default. If you need to disable a noisy task or explicitly re-enable a
 previously deactivated one for better migratability, set the corresponding flag in `.kolibri.config.json` under
 `migrate.tasks` to `false` or `true`.
 
@@ -124,8 +124,9 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-link-group`: rename `_aria-label` → `_label`; rename `_heading` → `_label`; remove `_heading`; remove `_ordered`.
   - `kol-logo`: rename `_abbr` → `_org`.
   - `kol-modal`: rename `_aria-label` → `_label`.
-  - `kol-nav`: rename `_aria-label` → `_label`; rename `_compact` → `_hide-label`; remove `_variant`.
-  - `kol-pagination`: rename `_count` → `_total`; rename `_total` → `_max`.
+  - `kol-nav`: rename `_aria-label` → `_label`; rename `_compact` → `_hide-label`; remove `_aria-current-value`
+    and `_variant`.
+  - `kol-pagination`: remove `_variant`; rename `_count` → `_total`; rename `_total` → `_max`.
   - `kol-progress`: rename `_type` → `_variant`.
   - `kol-quote`: rename `_caption` → `_label`.
   - `kol-select`: rename `_height` → `_rows`; rename `_list` → `_options`; rename `_icon` → `_icons`; remove `_size`.
@@ -151,21 +152,37 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-abbr`: remove `_tooltip-align`.
   - `kol-input-file`: remove `_value`.
   - `kol-modal`: remove `_active-element`.
+  - `kol-select` without `_multiple` (JSX only): replace a list with one entry in `_value` by the entry (`_value={[a]}` → `_value={a}`);
+    report other lists and all callbacks, because they receive a single value (**`<3`**).
+  - Table header cells: replace `sort: (data) => data.sort(fn)` by `compareFn: fn`; report all other `sort` functions (**`<3`**).
   - `kol-textarea`: `_resize="both"` → `_resize="vertical"`; `_resize="horizontal"` → `_resize="none"`.
   - `kol-toaster`: rename `alertVariant` → `variant`; rename `defaultAlertType` → `defaultVariant`.
   - All inputs (`kol-combobox`, `kol-input-*`, `kol-select`, `kol-single-select`, `kol-textarea`): remove `_alert`; rename
     `_hide-error` → `_hide-msg`; refactor `_error` → `_msg`.
 - **Version 4 tasks (`^4`)**
+  - `kol-nav`: remove `_orientation`.
+  - `kol-table-stateful` and `kol-table-stateless`: remove `_min-width`.
   - Remove `_id` from `kol-button`, `kol-button-link`, `kol-combobox`, `kol-input-*`, `kol-popover-button`, `kol-select`,
     `kol-single-select`, `kol-split-button`, `kol-textarea`, `kol-tooltip`.
   - Remove `_label` and `_variant` keys from `_msg` objects.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
-- **Version 5 tasks (`^5`)**
+- **Version 5 tasks (`^5`, unless noted)**
+  - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
+    report imports without a successor such as `BMF` and `ITZBund` (**`^4`**, target version 5 and above).
+  - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
+    remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
+  - Icon fonts: import the CSS of the fonts the used themes need in the file that calls `register` or `bootstrap`; add the font
+    packages to the `package.json`; remove the links in the `index.html` and the `cpy` commands they replace; report other links to
+    KoliBri fonts. Angular applications only get the list of the CSS files (**`^4`**, target version 5 and above).
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
   - `kol-tooltip-wc`: remove the tag.
+- **Reports of removed components**
+  - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
+    `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and
+    `kol-toast-container` (with `ToasterService`) as `file:line`. The code stays unchanged.
 - **Asset tasks (`^1`, target version below 4)**
   - Add `cpy-cli` and `rimraf` to the `devDependencies` if the project does not declare them.
   - Add `scripts.prepare` to copy component assets into the project, unless the project defines a `prepare` script of its own.

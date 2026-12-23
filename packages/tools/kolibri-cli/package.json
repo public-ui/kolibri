@@ -42,7 +42,8 @@
 		"prettier": "3.9.10",
 		"prettier-plugin-organize-imports": "4.3.0",
 		"semver": "7.8.6",
-		"typed-bem": "1.0.2"
+		"typed-bem": "1.0.2",
+		"typescript": "5.9.3"
 	},
 	"devDependencies": {
 		"@public-ui/components": "workspace:*",
@@ -54,8 +55,7 @@
 		"knip": "6.42.1",
 		"mocha": "11.8.0",
 		"nodemon": "3.1.14",
-		"ts-node": "10.9.2",
-		"typescript": "5.9.3"
+		"ts-node": "10.9.2"
 	},
 	"engines": {
 		"node": ">=22"

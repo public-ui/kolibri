@@ -16,9 +16,9 @@ const FIRST_MAJOR_WITH_KOLICONS = 4;
 
 export const getAssetTasks = (baseDir: string, currentVersion: string, targetVersion: string): AbstractTask[] => {
 	if (semver.major(targetVersion) >= FIRST_MAJOR_WITH_KOLICONS) {
-		if (semver.major(currentVersion) < FIRST_MAJOR_WITH_KOLICONS) {
+		if (semver.major(currentVersion) < FIRST_MAJOR_WITH_KOLICONS && semver.major(targetVersion) === FIRST_MAJOR_WITH_KOLICONS) {
 			POST_MESSAGES.add({
-				message: `The components use the "KolIcons" icon font instead of the Codicons. Load it as described in BREAKING_CHANGES.v4.md and, for KoliBri 5, in BREAKING_CHANGES.v5.md.`,
+				message: `The components use the "KolIcons" icon font instead of the Codicons. Load it as described in BREAKING_CHANGES.v4.md.`,
 				type: 'warn',
 			});
 		}

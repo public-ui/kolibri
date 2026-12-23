@@ -13,7 +13,7 @@ It was never meant to be used directly and is the reason for a circular dependen
 the visual-tests runner and the sample app.
 
 Starting with version 4 the package is **deprecated**; it will be **removed in version 5**. Migrate to
-the individual `@public-ui/theme-*` packages instead. When an application uses several themes (as the
+the individual `@public-ui/theme-*` packages instead; `kolibri migrate` replaces the dependency and the imports. When an application uses several themes (as the
 presentation app does), add every theme as its own dependency.
 
 ### Package dependency
@@ -161,7 +161,7 @@ copied out of `node_modules/@public-ui/theme-default/assets/…` manually.
 
 ### Integration
 
-Import the font CSS once in the application entry point. It declares the `@font-face` rules at
+Import the font CSS once in the application entry point; `kolibri migrate` adds the imports next to the registration of KoliBri. It declares the `@font-face` rules at
 document level, from where the shadow DOM of the components picks the fonts up. The glyph classes
 stay in the theme, so `_icons="fas fa-house"` and `_icons="codicon codicon-plus"` keep working
 unchanged:
@@ -414,7 +414,7 @@ of a React application.
 
 ### Registration
 
-Remove the `defineCustomElements` loader from `bootstrap`. Elements the loader defines do not receive
+Remove the `defineCustomElements` loader from `bootstrap` (`kolibri migrate` does this for React applications). Elements the loader defines do not receive
 the props of the React components, so both registrations must not be mixed.
 
 **Before (v4):**

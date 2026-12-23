@@ -114,6 +114,9 @@ export class TaskRunner {
 					}) is lower than the task version range (${task.getVersionRange()}).`,
 				);
 				this.config.migrate!.tasks[task.getIdentifier()] = false;
+			} else if (semver.major(this.cliVersion) < (task.getAppliesSinceMajor() ?? 0)) {
+				console.log(`Task "${task.getTitle()}" will be excluded. It applies to target versions since ${task.getAppliesSinceMajor()}.0.0 (${this.cliVersion}).`);
+				this.config.migrate!.tasks[task.getIdentifier()] = false;
 			} else if (semver.major(this.cliVersion) >= (task.getObsoleteSinceMajor() ?? Infinity)) {
 				console.log(
 					`Task "${task.getTitle()}" will be excluded. It is obsolete for target versions since ${task.getObsoleteSinceMajor()}.0.0 (${this.cliVersion}).`,
@@ -186,6 +189,14 @@ export class TaskRunner {
 		if (this.tasks.size > 0) {
 			console.log(); // New line after progress bar
 		}
+	}
+
+	public report(): void {
+		this.tasks.forEach((task) => {
+			if (task.getStatus() === 'done') {
+				task.report(this.baseDir);
+			}
+		});
 	}
 
 	public getPendingMinVersion(): string {

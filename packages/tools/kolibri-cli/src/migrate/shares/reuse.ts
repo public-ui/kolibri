@@ -40,6 +40,8 @@ Error:`),
 	return new Error();
 }
 
+const IGNORED_DIRECTORIES = ['.git', 'node_modules'];
+
 /**
  * Recursively searches for files with the specified extension in the specified directory.
  * @param {string} dir The directory to search in
@@ -53,6 +55,9 @@ export function filterFilesByExt(dir: string, ext: FileExtension | FileExtension
 	fs.readdirSync(dirPath).forEach((file) => {
 		const fullPath = path.resolve(dirPath, file);
 		if (fs.lstatSync(fullPath).isDirectory()) {
+			if (IGNORED_DIRECTORIES.includes(file)) {
+				return;
+			}
 			files = files.concat(filterFilesByExt(fullPath, ext));
 		} else if (ext.includes(path.extname(fullPath).replace('.', '') as FileExtension)) {
 			files.push(fullPath);
@@ -247,3 +252,10 @@ type PostMessage = {
 	type: 'log' | 'warn' | 'error';
 };
 export const POST_MESSAGES = new Set<PostMessage>();
+
+/** Reports the positions the migration leaves to the developer. */
+export function reportPositions(message: string, positions: string[]): void {
+	if (positions.length > 0) {
+		POST_MESSAGES.add({ message: `${message}\n${positions.map((position) => `    ${position}`).join('\n')}`, type: 'warn' });
+	}
+}

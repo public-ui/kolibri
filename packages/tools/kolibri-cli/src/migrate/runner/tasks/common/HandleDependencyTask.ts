@@ -1,12 +1,5 @@
-import fs from 'fs';
-import path from 'path';
-
-import { MODIFIED_FILES } from '../../../shares/reuse';
+import { hasDependency, PackageJsonContent, readProjectPackageJson, writeProjectPackageJson } from '../../../shares/package-json';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
-
-const DEPENDENCY_SECTIONS = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'] as const;
-
-type PackageJsonContent = Partial<Record<(typeof DEPENDENCY_SECTIONS)[number], Record<string, string>>>;
 
 /**
  * Adds missing dependencies to the `package.json` of the project. The migration installs them once at the
@@ -42,27 +35,22 @@ export class HandleDependencyTask extends AbstractTask {
 	}
 
 	public run(): void {
-		const packageJsonPath = path.resolve(process.cwd(), 'package.json');
-		if (!fs.existsSync(packageJsonPath)) {
+		const packageJson = readProjectPackageJson();
+		if (!packageJson) {
 			return;
 		}
-		const content = fs.readFileSync(packageJsonPath, 'utf8');
-		const packageJson = JSON.parse(content) as PackageJsonContent;
-
 		const added = [
 			this.addMissing(packageJson, 'dependencies', this.dependencies),
 			this.addMissing(packageJson, 'devDependencies', this.devDependencies),
 		].includes(true);
 
 		if (added) {
-			const indent = /^[ \t]+/m.exec(content)?.[0] ?? '\t';
-			fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, indent)}\n`);
-			MODIFIED_FILES.add(packageJsonPath);
+			writeProjectPackageJson(packageJson);
 		}
 	}
 
 	private addMissing(packageJson: PackageJsonContent, section: 'dependencies' | 'devDependencies', dependencies: Record<string, string>): boolean {
-		const missing = Object.entries(dependencies).filter(([name]) => !DEPENDENCY_SECTIONS.some((key) => name in (packageJson[key] ?? {})));
+		const missing = Object.entries(dependencies).filter(([name]) => !hasDependency(packageJson, name));
 		if (missing.length > 0) {
 			packageJson[section] = { ...packageJson[section], ...Object.fromEntries(missing) };
 		}

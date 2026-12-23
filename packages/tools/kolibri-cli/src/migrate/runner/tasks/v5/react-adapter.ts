@@ -3,16 +3,15 @@ import path from 'path';
 import semver from 'semver';
 
 import { FileExtension } from '../../../../types';
+import { DEPENDENCY_SECTIONS, hasDependency, PackageJsonContent, readProjectPackageJson, writeProjectPackageJson } from '../../../shares/package-json';
 import { filterFilesByExt, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
-const DEPENDENCY_SECTIONS = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'] as const;
 const IMPORT_FILE_EXTENSIONS: FileExtension[] = ['cjs', 'cts', 'js', 'jsx', 'mjs', 'mts', 'ts', 'tsx', 'vue'];
 
 const REACT_PACKAGE = '@public-ui/react';
 const REACT_LEGACY_PACKAGE = '@public-ui/react-legacy';
 const REACT_V19_PACKAGE = '@public-ui/react-v19';
-const UTF8_BOM = /^\uFEFF/;
 
 /**
  * Matches a module specifier of the package or one of its subpaths, e.g. `'@public-ui/react'` or
@@ -20,8 +19,6 @@ const UTF8_BOM = /^\uFEFF/;
  * `@public-ui/react-hook-form-adapter`, untouched.
  */
 const createSpecifierRegExp = (packageName: string): RegExp => new RegExp(`(['"\`])${packageName.replace('/', '\\/')}(?=['"\`/])`, 'g');
-
-type PackageJsonContent = Record<string, unknown> & Partial<Record<(typeof DEPENDENCY_SECTIONS)[number], Record<string, string>>>;
 
 /**
  * Renames the React adapters for KoliBri 5, in the `package.json` of the project and in the module
@@ -58,7 +55,8 @@ export class RenameReactAdapterPackagesTask extends AbstractTask {
 
 	public run(baseDir: string): void {
 		const packageJsonPath = path.resolve(process.cwd(), 'package.json');
-		const packageJson = this.readPackageJson(packageJsonPath);
+		const packageJson = readProjectPackageJson();
+		// Renamed imports without renamed dependencies would break the project.
 		if (packageJson === null) {
 			POST_MESSAGES.add({
 				message: `"${packageJsonPath}" could not be parsed, so "${REACT_PACKAGE}" and "${REACT_V19_PACKAGE}" were not renamed. Fix the file and rename the packages in the "package.json" and in the imports as described in BREAKING_CHANGES.v5.md.`,
@@ -74,44 +72,16 @@ export class RenameReactAdapterPackagesTask extends AbstractTask {
 		renames.push([REACT_V19_PACKAGE, REACT_PACKAGE]);
 
 		if (packageJson && this.renameDependencies(packageJson, renames)) {
-			this.writePackageJson(packageJsonPath, packageJson);
+			writeProjectPackageJson(packageJson);
 		}
 
 		const renamedLegacyImports = this.renameSpecifiers(baseDir, renames);
-		if (renamedLegacyImports || this.hasDependency(packageJson, REACT_LEGACY_PACKAGE)) {
+		if (renamedLegacyImports || hasDependency(packageJson, REACT_LEGACY_PACKAGE)) {
 			POST_MESSAGES.add({
 				message: `"${REACT_LEGACY_PACKAGE}" (React 18) is deprecated and will be removed with KoliBri 6. Upgrade to React 19 and replace it with "${REACT_PACKAGE}".`,
 				type: 'warn',
 			});
 		}
-	}
-
-	/**
-	 * @returns `undefined` without a `package.json`, `null` for a `package.json` that cannot be parsed.
-	 * A parse failure stops the whole task, because renamed imports without renamed dependencies break the project.
-	 */
-	private readPackageJson(packageJsonPath: string): PackageJsonContent | null | undefined {
-		if (!fs.existsSync(packageJsonPath)) {
-			return undefined;
-		}
-		try {
-			return JSON.parse(fs.readFileSync(packageJsonPath, 'utf8').replace(UTF8_BOM, '')) as PackageJsonContent;
-		} catch {
-			return null;
-		}
-	}
-
-	/**
-	 * Keeps the indentation and the line endings of the existing file, so the diff only shows the renamed keys.
-	 */
-	private writePackageJson(packageJsonPath: string, packageJson: PackageJsonContent): void {
-		const content = fs.readFileSync(packageJsonPath, 'utf8');
-		const bom = UTF8_BOM.test(content) ? '\uFEFF' : '';
-		const indent = /^[ \t]+/m.exec(content)?.[0] ?? '\t';
-		const newline = content.includes('\r\n') ? '\r\n' : '\n';
-		const trailingNewline = /\r?\n$/.test(content) ? newline : '';
-		fs.writeFileSync(packageJsonPath, bom + JSON.stringify(packageJson, null, indent).replace(/\n/g, newline) + trailingNewline);
-		MODIFIED_FILES.add(packageJsonPath);
 	}
 
 	/**
@@ -160,10 +130,6 @@ export class RenameReactAdapterPackagesTask extends AbstractTask {
 			}
 		}
 		return undefined;
-	}
-
-	private hasDependency(packageJson: PackageJsonContent | undefined, name: string): boolean {
-		return DEPENDENCY_SECTIONS.some((section) => typeof packageJson?.[section]?.[name] === 'string');
 	}
 
 	/**

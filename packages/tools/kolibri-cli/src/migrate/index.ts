@@ -9,6 +9,7 @@ import semver from 'semver';
 import { Configuration } from '../types';
 import { TaskRunner } from './runner/task-runner';
 import { commonTasks } from './runner/tasks';
+import { removedComponentTasks } from './runner/tasks/common/removed-components';
 import { testTasks } from './runner/tasks/test';
 import { v1Tasks } from './runner/tasks/v1';
 import { getAssetTasks } from './runner/tasks/v1/assets';
@@ -131,6 +132,7 @@ Source folder to migrate: ${baseDir}
 				runner.registerTasks(v3Tasks);
 				runner.registerTasks(v4Tasks);
 				runner.registerTasks(v5Tasks);
+				runner.registerTasks(removedComponentTasks);
 				runner.registerTasks(getAssetTasks(baseDir, options.overwriteCurrentVersion, options.overwriteTargetVersion));
 
 				if (options.testTasks) {
@@ -242,6 +244,8 @@ We try to format the modified files with prettier...`);
 						}
 						console.log();
 					}
+
+					runner.report();
 
 					if (Array.from(POST_MESSAGES).some(({ type }) => type === 'error')) {
 						process.exitCode = 1;
