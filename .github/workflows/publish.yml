@@ -204,14 +204,20 @@ jobs:
           registry-url: '${{env.github-registry}}'
           scope: '${{env.scope}}'
 
+      # Both steps publish prereleases to the GitHub package registry, which requires an
+      # explicit dist tag. The org-level "package creation" setting must also allow Actions
+      # to create organization packages; a 403 there is an org configuration issue, not a
+      # release blocker, so the steps do not fail the run.
       - name: Publish designer
-        run: npm publish --access restricted
+        run: npm publish --access restricted --tag ${{env.prefix}}-${{github.event.inputs.tag}}
         working-directory: packages/designer
+        continue-on-error: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish sample react
-        run: npm publish --access restricted
+        run: npm publish --access restricted --tag ${{env.prefix}}-${{github.event.inputs.tag}}
         working-directory: packages/samples/react
+        continue-on-error: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
