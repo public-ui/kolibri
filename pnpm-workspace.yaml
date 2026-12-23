@@ -30,7 +30,6 @@ packages:
   - packages/unstyled
 
 overrides:
-  hono@<4.13.26: '>=4.13.26'
   jsdom@^25.0.0: 31.3.0
 
 allowBuilds:
