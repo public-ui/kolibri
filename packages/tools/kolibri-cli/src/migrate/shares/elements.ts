@@ -7,6 +7,7 @@ import { toTagName } from './component-api';
 import { getInlineTemplates } from './inline-templates';
 import { filterFilesByExt } from './reuse';
 import { forEachScript, formatPosition, getImportedName, getNamedImports, getPosition, visit } from './script';
+import { getStaticText } from './tags';
 
 export type KoliBriElement = {
 	/** Whether further properties may be set outside of the markup, e.g. by a spread or a reference. */
@@ -16,9 +17,9 @@ export type KoliBriElement = {
 	position: string;
 	/**
 	 * Properties of KoliBri. The key is the name the element resolves to, in camel case if it is valid. A property from a
-	 * spread has a position of its own.
+	 * spread has a position of its own. The value is only known if the code sets a literal.
 	 */
-	properties: { key: string; name: string; position?: string }[];
+	properties: { key: string; name: string; position?: string; value?: string }[];
 	/** Tag name in kebab case. */
 	tag: string;
 };
@@ -29,13 +30,13 @@ const JSX_ADAPTERS = /^@public-ui\/(preact|react(-legacy|-standalone|-v19)?|soli
 const TEMPLATE_EXTENSIONS: FileExtension[] = ['html', 'vue', 'xhtml'];
 const TEMPLATE_COMMENT = /<!--[\s\S]*?-->/g;
 const TEMPLATE_TAG = /<(kol-[a-z-]+|Kol[A-Z][A-Za-z]*)(?![\w-])((?:"[^"]*"|'[^']*'|[^"'>])*)>/g;
-const TEMPLATE_ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?/g;
+const TEMPLATE_ATTRIBUTE = /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+/** Placeholders of template engines, e.g. `{{ type }}`. */
+const TEMPLATE_PLACEHOLDER = /[{}$%<]/;
 /** Matches `_label` and its bindings in Angular (`[_label]`, `[attr._label]`) and Vue (`:_label`, `v-bind:_label`). */
 const TEMPLATE_PROPERTY = /^(?:\[\(?(?:attr\.)?|:|v-bind:)?(_[a-zA-Z][\w-]*)/;
 
 const toCamelCase = (name: string): string => name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-
-const toProperty = (name: string) => ({ key: toCamelCase(name), name });
 
 const toElement = (name: string, position: string, properties: KoliBriElement['properties'], isOpen: boolean): KoliBriElement => ({
 	isOpen,
@@ -64,14 +65,27 @@ function getObjectLiteral(expression: ts.Expression): ts.ObjectLiteralExpression
 	return ts.isObjectLiteralExpression(expression) ? expression : undefined;
 }
 
+function getStaticValue(value?: ts.Expression): string | undefined {
+	const expression = value && ts.isJsxExpression(value) ? value.expression : value;
+	return expression && ts.isNumericLiteral(expression) ? expression.text : getStaticText(expression);
+}
+
 function getJsxElement(node: ts.JsxOpeningLikeElement, name: string): KoliBriElement {
 	const { properties } = node.attributes;
-	const attributes = properties.filter(ts.isJsxAttribute).map((attribute) => ({ name: attribute.name.getText() }));
+	const attributes = properties
+		.filter(ts.isJsxAttribute)
+		.map((attribute) => ({ name: attribute.name.getText(), value: getStaticValue(attribute.initializer) }));
 	const spreads = properties.filter(ts.isJsxSpreadAttribute);
 	const spreadProperties = spreads.flatMap(({ expression }) =>
 		(getObjectLiteral(expression)?.properties ?? []).flatMap((property) =>
 			property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))
-				? [{ name: property.name.text, position: getPosition(property) }]
+				? [
+						{
+							name: property.name.text,
+							position: getPosition(property),
+							value: ts.isPropertyAssignment(property) ? getStaticValue(property.initializer) : undefined,
+						},
+					]
 				: [],
 		),
 	);
@@ -93,12 +107,17 @@ const getLine = (content: string, position: number): number => content.slice(0, 
 function getTemplateElements(file: string, template: string, firstLine = 1): KoliBriElement[] {
 	const content = template.replace(TEMPLATE_COMMENT, (comment) => comment.replace(/[^\n]/g, ' '));
 	return Array.from(content.matchAll(TEMPLATE_TAG), ({ 1: name, 2: attributes, index }) => {
-		const names = Array.from(attributes.matchAll(TEMPLATE_ATTRIBUTE), ([, attribute]) => attribute);
+		const matches = Array.from(attributes.matchAll(TEMPLATE_ATTRIBUTE));
 		return toElement(
 			name,
 			formatPosition(file, firstLine + getLine(content, index)),
-			names.flatMap((attribute) => TEMPLATE_PROPERTY.exec(attribute)?.[1] ?? []).map(toProperty),
-			names.some((attribute) => /^(v-bind|ref|#.+)$/.test(attribute)),
+			matches.flatMap(([, attribute, double, single, unquoted]) => {
+				const property = TEMPLATE_PROPERTY.exec(attribute)?.[1];
+				const value = double ?? single ?? unquoted;
+				const isStatic = property === attribute && value !== undefined && !TEMPLATE_PLACEHOLDER.test(value);
+				return property ? [{ key: toCamelCase(property), name: property, value: isStatic ? value : undefined }] : [];
+			}),
+			matches.some(([, attribute]) => /^(v-bind|ref|#.+)$/.test(attribute)),
 		);
 	});
 }
