@@ -28,17 +28,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Install dependencies (repository root)
-        run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/pnpm-setup
 
       - name: Lint and test the CLI
         run: pnpm --filter create-kolibri lint && pnpm --filter create-kolibri test
@@ -47,10 +37,13 @@ jobs:
         run: pnpm --filter create-kolibri sync-shared:check
 
       - name: Install template dependencies
-        run: pnpm -C packages/tools/create-kolibri/templates install --frozen-lockfile
+        run: pnpm -C packages/tools/create-kolibri/templates ci
 
       - name: Build all templates
         run: pnpm -C packages/tools/create-kolibri/templates -r build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
 
       - name: End-to-end test every template in the browser
         run: pnpm --filter create-kolibri test:e2e

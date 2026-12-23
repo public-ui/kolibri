@@ -14,7 +14,7 @@
 		"lint:stylelint": "stylelint \"src/**/*.{css,scss}\"",
 		"lint:tsc": "tsc --noemit",
 		"unused": "knip",
-		"prepare": "cpy \"node_modules/@public-ui/components/assets/**/*\" assets --dot",
+		"prepare": "kolibri-copy-assets --dest assets @public-ui/components",
 		"preview": "npm-run-all2 --parallel dev serve",
 		"serve": "sh serve.sh YOUR_THEME",
 		"test": "cross-env THEME_MODULE=dist THEME_EXPORT=YOUR_THEME kolibri-visual-test",
