@@ -13,8 +13,8 @@
 		"prebuild": "node scripts/copy-assets.mjs public"
 	},
 	"dependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:",
 		"astro": "7.5.3",
 		"cookie": "2.0.2"
 	},

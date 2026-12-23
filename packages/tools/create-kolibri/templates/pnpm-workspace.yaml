@@ -3,6 +3,25 @@
 packages:
   - '*'
 
+# Single source of the KoliBri versions. The unpack of create-kolibri replaces these
+# catalog references with the version of the CLI, so a generated project always uses the
+# release its create-kolibri belongs to.
+catalog:
+  '@public-ui/components': 5.0.0-rc.5
+  '@public-ui/eslint-config': 5.0.0-rc.5
+  '@public-ui/hydrate': 5.0.0-rc.5
+  '@public-ui/preact': 5.0.0-rc.5
+  '@public-ui/react': 5.0.0-rc.5
+  '@public-ui/react-hook-form-adapter': 5.0.0-rc.5
+  '@public-ui/react-legacy': 5.0.0-rc.5
+  '@public-ui/sample-react': 5.0.0-rc.5
+  '@public-ui/solid': 5.0.0-rc.5
+  '@public-ui/stylelint-rules': 5.0.0-rc.5
+  '@public-ui/svelte': 5.0.0-rc.5
+  '@public-ui/theme-default': 5.0.0-rc.5
+  '@public-ui/visual-tests': 5.0.0-rc.5
+  '@public-ui/vue': 5.0.0-rc.5
+
 allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
@@ -10,19 +29,9 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
 
+# The releases of KoliBri install without the release age delay, so a fresh release works
+# in the seed templates right away.
 minimumReleaseAgeExclude:
-  - '@public-ui/components@5.0.0-rc.5'
-  - '@public-ui/react-hook-form-adapter@5.0.0-rc.5'
-  - '@public-ui/react@5.0.0-rc.5'
-  - '@public-ui/theme-default@5.0.0-rc.5'
-  - '@public-ui/vue@5.0.0-rc.5'
+  - '@public-ui/*'
+  - '@hookform/resolvers'
   - '@hookform/resolvers@7.0.26'
-  - '@public-ui/hydrate@5.0.0-rc.5'
-  - '@public-ui/preact@5.0.0-rc.5'
-  - '@public-ui/react-legacy@5.0.0-rc.5'
-  - '@public-ui/sample-react@5.0.0-rc.5'
-  - '@public-ui/solid@5.0.0-rc.5'
-  - '@public-ui/svelte@5.0.0-rc.5'
-  - '@public-ui/visual-tests@5.0.0-rc.5'
-  - '@public-ui/eslint-config@5.0.0-rc.5'
-  - '@public-ui/stylelint-rules@5.0.0-rc.5'

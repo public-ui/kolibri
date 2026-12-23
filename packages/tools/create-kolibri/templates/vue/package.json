@@ -14,9 +14,9 @@
 		"prebuild": "node scripts/copy-assets.mjs"
 	},
 	"dependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
-		"@public-ui/vue": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"@public-ui/vue": "catalog:",
 		"vue": "3.5.48"
 	},
 	"devDependencies": {

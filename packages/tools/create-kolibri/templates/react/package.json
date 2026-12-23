@@ -14,10 +14,10 @@
 		"prebuild": "node scripts/copy-assets.mjs"
 	},
 	"dependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/react": "5.0.0-rc.5",
-		"@public-ui/react-hook-form-adapter": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/react": "catalog:",
+		"@public-ui/react-hook-form-adapter": "catalog:",
+		"@public-ui/theme-default": "catalog:",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-hook-form": "7.94.0"

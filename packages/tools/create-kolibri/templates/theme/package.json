@@ -27,11 +27,11 @@
 		"pretest:update:e2e:dark": "pnpm build"
 	},
 	"devDependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/eslint-config": "5.0.0-rc.5",
-		"@public-ui/sample-react": "5.0.0-rc.5",
-		"@public-ui/stylelint-rules": "5.0.0-rc.5",
-		"@public-ui/visual-tests": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/eslint-config": "catalog:",
+		"@public-ui/sample-react": "catalog:",
+		"@public-ui/stylelint-rules": "catalog:",
+		"@public-ui/visual-tests": "catalog:",
 		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",
 		"@rollup/plugin-typescript": "12.3.0",

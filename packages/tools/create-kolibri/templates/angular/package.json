@@ -17,8 +17,8 @@
 		"@angular/compiler": "22.3.4",
 		"@angular/core": "22.3.4",
 		"@angular/platform-browser": "22.3.4",
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:",
 		"rxjs": "7.8.2",
 		"tslib": "2.8.1",
 		"zone.js": "0.16.3"

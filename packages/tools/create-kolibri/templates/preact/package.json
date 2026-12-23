@@ -14,10 +14,10 @@
 		"prebuild": "node scripts/copy-assets.mjs"
 	},
 	"dependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/preact": "5.0.0-rc.5",
-		"@public-ui/react-legacy": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/preact": "catalog:",
+		"@public-ui/react-legacy": "catalog:",
+		"@public-ui/theme-default": "catalog:",
 		"preact": "10.29.8"
 	},
 	"devDependencies": {

@@ -13,9 +13,9 @@
 		"start": "npm run dev"
 	},
 	"dependencies": {
-		"@public-ui/components": "5.0.0-rc.5",
-		"@public-ui/hydrate": "5.0.0-rc.5",
-		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@public-ui/components": "catalog:",
+		"@public-ui/hydrate": "catalog:",
+		"@public-ui/theme-default": "catalog:",
 		"express": "5.3.0"
 	},
 	"devDependencies": {

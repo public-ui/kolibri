@@ -4,6 +4,51 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@public-ui/components':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/eslint-config':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/hydrate':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/preact':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/react':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/react-hook-form-adapter':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/react-legacy':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/sample-react':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/solid':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/stylelint-rules':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/svelte':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/theme-default':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/visual-tests':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+    '@public-ui/vue':
+      specifier: 5.0.0-rc.5
+      version: 5.0.0-rc.5
+
 importers:
   angular:
     dependencies:
@@ -20,10 +65,10 @@ importers:
         specifier: 22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.3))
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       rxjs:
         specifier: 7.8.2
@@ -57,10 +102,10 @@ importers:
   astro:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       astro:
         specifier: 7.5.3
@@ -79,13 +124,13 @@ importers:
   express:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/hydrate':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       express:
         specifier: 5.3.0
@@ -110,10 +155,10 @@ importers:
   html:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
     devDependencies:
       prettier:
@@ -126,16 +171,16 @@ importers:
   nextjs:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       next:
         specifier: 16.5.3
@@ -169,13 +214,13 @@ importers:
   nuxt:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@public-ui/vue':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       nuxt:
         specifier: 4.7.1
@@ -194,16 +239,16 @@ importers:
   preact:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/preact':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/react-legacy@5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(preact@10.29.8)
       '@public-ui/react-legacy':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       preact:
         specifier: 10.29.8
@@ -228,16 +273,16 @@ importers:
   react:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       react:
         specifier: 19.3.1
@@ -277,16 +322,16 @@ importers:
         specifier: 7.0.26
         version: 7.0.26(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@3.25.76)
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       react:
         specifier: 19.3.1
@@ -326,16 +371,16 @@ importers:
   react-router:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@react-router/node':
         specifier: 8.5.5
@@ -384,13 +429,13 @@ importers:
   solid:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/solid':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(solid-js@1.9.21)
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       solid-js:
         specifier: 1.9.21
@@ -415,13 +460,13 @@ importers:
   svelte:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/svelte':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(svelte@5.63.0(@typescript-eslint/types@8.58.2))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       svelte:
         specifier: 5.63.0
@@ -443,19 +488,19 @@ importers:
   theme:
     devDependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
       '@public-ui/eslint-config':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
       '@public-ui/sample-react':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))
       '@public-ui/stylelint-rules':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))
       '@public-ui/visual-tests':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@playwright/test@1.65.1)(@stencil/core@4.45.3)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.20.0)(axe-core@4.14.1)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(playwright-core@1.66.1)(postcss@8.5.31)(sass-embedded@1.105.2)(sass@1.108.2)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(valibot@1.6.0(typescript@5.9.3))(yaml@2.9.1)
       '@rollup/plugin-commonjs':
         specifier: 29.0.3
@@ -521,13 +566,13 @@ importers:
   vue:
     dependencies:
       '@public-ui/components':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@public-ui/vue':
-        specifier: 5.0.0-rc.5
+        specifier: 'catalog:'
         version: 5.0.0-rc.5(@public-ui/components@5.0.0-rc.5(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: 3.5.48

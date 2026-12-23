@@ -53,7 +53,7 @@ export const unpackTemplate = (templateName: string, targetDir: string, version:
 		const deps = pkg[section] as Record<string, string> | undefined;
 		if (deps) {
 			for (const [name, spec] of Object.entries(deps)) {
-				if (name.startsWith('@public-ui/') && spec.startsWith('workspace:')) {
+				if (name.startsWith('@public-ui/') && (spec.startsWith('workspace:') || spec.startsWith('catalog:'))) {
 					deps[name] = version;
 				}
 			}
