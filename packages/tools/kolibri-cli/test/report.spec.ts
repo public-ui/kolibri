@@ -72,7 +72,10 @@ const d = <KolGone />;`,
 				['src/a.tsx:4', 'data-removed-_id', undefined],
 			],
 		);
-		assert.ok(report.includes('https://public-ui.github.io/docs/components/input-text'));
+		assert.deepStrictEqual(
+			new Set(Array.from(report.matchAll(/\[documentation\]\((.*?)\)/g), ([, url]) => url)),
+			new Set(['https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md', 'https://public-ui.github.io/docs/components/input-text']),
+		);
 		assert.ok(report.includes('BREAKING_CHANGES.v4.md'));
 	});
 
