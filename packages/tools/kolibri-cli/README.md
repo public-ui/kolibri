@@ -257,12 +257,13 @@ The migration writes the file `kolibri-migration.md` to your project root and re
 
 - failed commands and other errors
 - components and properties the target version does not support, and missing required properties
+- values the target version ignores, e.g. `_type="unknown"`
 - imports from `@public-ui/components` the target version does not export
 - code marked with `data-removed-`
 - components in the comments of JSX files, which the migration does not change
 - notes of the migration tasks, such as the usages of removed components
 
-The report compares the names of the components and properties in JSX, HTML and Vue files and in the inline templates of Angular with the types of the target version. It does not check their values, callbacks and styles, nor properties set by a script. Properties set with a spread are only checked if the object is defined in the same file. Run your type check, build and tests as well.
+The report compares the names of the components and properties in JSX, HTML and Vue files and in the inline templates of Angular with the types of the target version. It checks a value only if the code sets a text or a number and the property takes a list of them. It does not check callbacks and styles, nor properties set by a script. Properties set with a spread are only checked if the object is defined in the same file. Run your type check, build and tests as well.
 
 > **Note:** You can reset the migration with `git reset --hard` or by discarding the affected files. The migration does not commit, so changes you had not committed before are lost, too. New files stay, `git status` lists them.
 

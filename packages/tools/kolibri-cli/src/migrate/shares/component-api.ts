@@ -12,6 +12,8 @@ export type ComponentApi = {
 	exports?: Set<string>;
 	/** Paths of the package that may be imported, e.g. `.` or `./assets/*`. */
 	paths: string[];
+	/** Values by tag name and property (`kol-alert _type`), if the type is a list of texts or numbers. */
+	values: Map<string, string[]>;
 	version: string;
 };
 
@@ -28,20 +30,47 @@ function getPackageFolders(): string[] {
 	return folders;
 }
 
-/** Names the entry point of the types exports, including the ones it re-exports. */
-function readExports(entryPoint: string): Set<string> | undefined {
-	const program = ts.createProgram([entryPoint], { noLib: true, skipLibCheck: true, types: [] });
+/** Visits the components and their properties. */
+function visitProperties(
+	source: ts.SourceFile,
+	onProperty: (tag: string, property: string, signature: ts.PropertySignature) => void,
+	onComponent?: (tag: string) => void,
+): void {
+	visit(source, (node) => {
+		if (!ts.isModuleDeclaration(node) || node.name.text !== 'LocalJSX' || !node.body || !ts.isModuleBlock(node.body)) {
+			return;
+		}
+		node.body.statements.filter(ts.isInterfaceDeclaration).forEach(({ members, name }) => {
+			if (/^Kol(?!.*Attributes$)/.test(name.text)) {
+				const tag = toTagName(name.text);
+				onComponent?.(tag);
+				members.filter(ts.isPropertySignature).forEach((member) => {
+					const property = (member.name as ts.StringLiteral | ts.Identifier).text;
+					if (property.startsWith('_')) {
+						onProperty(tag, property, member);
+					}
+				});
+			}
+		});
+	});
+}
+
+/** Reads what only the resolved types tell: the exports of the entry point and the values of the properties. */
+function readTypes(entryPoint: string, declarations: string): Pick<ComponentApi, 'exports' | 'values'> {
+	const program = ts.createProgram([declarations, entryPoint], { lib: ['lib.es2022.d.ts'], skipLibCheck: true, strict: true, types: [] });
+	const checker = program.getTypeChecker();
 	const source = program.getSourceFile(entryPoint);
-	const symbol = source && program.getTypeChecker().getSymbolAtLocation(source);
-	return (
-		symbol &&
-		new Set(
-			program
-				.getTypeChecker()
-				.getExportsOfModule(symbol)
-				.map(({ name }) => name),
-		)
-	);
+	const symbol = source && checker.getSymbolAtLocation(source);
+	const values: ComponentApi['values'] = new Map();
+	visitProperties(program.getSourceFile(declarations) as ts.SourceFile, (tag, property, { type }) => {
+		const propertyType = type && checker.getNonNullableType(checker.getTypeAtLocation(type));
+		const types = propertyType?.isUnion() ? propertyType.types : [propertyType];
+		const literals = types.flatMap((element) => (element?.isStringLiteral() || element?.isNumberLiteral() ? [String(element.value)] : []));
+		if (literals.length === types.length) {
+			values.set(`${tag} ${property}`, literals);
+		}
+	});
+	return { exports: symbol && new Set(checker.getExportsOfModule(symbol).map(({ name }) => name)), values };
 }
 
 /**
@@ -68,23 +97,11 @@ export function readComponentApi(targetVersion: string): ComponentApi | undefine
 
 	const components: ComponentApi['components'] = new Map();
 	const source = ts.createSourceFile(candidate.declarations, fs.readFileSync(candidate.declarations, 'utf8'), ts.ScriptTarget.Latest, true);
-	visit(source, (node) => {
-		if (!ts.isModuleDeclaration(node) || node.name.text !== 'LocalJSX' || !node.body || !ts.isModuleBlock(node.body)) {
-			return;
-		}
-		node.body.statements.filter(ts.isInterfaceDeclaration).forEach(({ members, name }) => {
-			if (/^Kol(?!.*Attributes$)/.test(name.text)) {
-				components.set(
-					toTagName(name.text),
-					new Map(
-						members
-							.filter(ts.isPropertySignature)
-							.map((member) => [(member.name as ts.StringLiteral | ts.Identifier).text, !member.questionToken] as const)
-							.filter(([property]) => property.startsWith('_')),
-					),
-				);
-			}
-		});
-	});
-	return { components, exports: readExports(path.join(candidate.folder, 'dist/types/index.d.ts')), paths: candidate.paths, version: candidate.version };
+	visitProperties(
+		source,
+		(tag, property, { questionToken }) => components.get(tag)?.set(property, !questionToken),
+		(tag) => components.set(tag, new Map()),
+	);
+	const types = readTypes(path.join(candidate.folder, 'dist/types/index.d.ts'), candidate.declarations);
+	return { ...types, components, paths: candidate.paths, version: candidate.version };
 }
