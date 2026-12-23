@@ -1,0 +1,1 @@
+import{O as e,f as t}from"./base-web-component-B_6Q34Gd-Xvsthlzm.js";var n=t(`open`,!1,e);export{n as t};
