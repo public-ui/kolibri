@@ -59,10 +59,17 @@ The following components have been removed:
   automatically horizontally scrollbar.
 - The DOM event `kol-selection-change` has been renamed to `kolSelectionChange`.
 - Header cells with `compareFn` must include a `key` property to enable sorting.
+- The header cell property `asTd` has been removed. Header cells always render a `th`. Remove the property; `kolibri migrate` reports its usages.
+
+  ```diff
+  - const headers = { horizontal: [[{ label: 'Name', asTd: true }]] };
+  + const headers = { horizontal: [[{ label: 'Name' }]] };
+  ```
 
 ### kol-table-stateless
 
 - The DOM event `kol-selection-change` has been renamed to `kolSelectionChange`.
+- The header cell property `asTd` has been removed. See [kol-table-stateful](#kol-table-stateful).
 
 ## `focus`-methods
 
