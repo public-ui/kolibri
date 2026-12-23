@@ -89,10 +89,15 @@ function getMissingExports(baseDir: string, { exports, paths }: ComponentApi, do
 	return findings;
 }
 
+/** Removes duplicates, because several elements may share the object of a spread. */
+const getUnique = (findings: Finding[]): Finding[] =>
+	Array.from(new Map(findings.map((finding) => [`${finding.position} ${finding.reason}`, finding])).values());
+
 /** Checks the components in the code against the API of the target version. */
-function getApiSections(baseDir: string, components: Map<string, Map<string, boolean>>, docs: string): Section[] {
+function getApiSections(baseDir: string, { components, values }: ComponentApi, docs: string): Section[] {
 	const unknownComponents: Finding[] = [];
 	const unknownProperties: Finding[] = [];
+	const invalidValues: Finding[] = [];
 	const missingProperties: Finding[] = [];
 	// The tasks list these components together with their replacement.
 	const reportedTags = removedComponentTasks.filter((task) => task.getStatus() === 'done').map(({ tag }) => tag);
@@ -107,9 +112,23 @@ function getApiSections(baseDir: string, components: Map<string, Map<string, boo
 		}
 		properties
 			.filter(({ key }) => !api.has(key))
-			.forEach(({ name: property }) =>
-				unknownProperties.push({ docs: getComponentUrl(tag), position, reason: `\`${name}\` does not support the property \`${property}\`.` }),
+			.forEach(({ name: property, position: propertyPosition = position }) =>
+				unknownProperties.push({
+					docs: getComponentUrl(tag),
+					position: propertyPosition,
+					reason: `\`${name}\` does not support the property \`${property}\`.`,
+				}),
 			);
+		properties.forEach(({ key, name: property, position: propertyPosition = position, value }) => {
+			const allowedValues = values.get(`${tag} ${key}`);
+			if (value !== undefined && allowedValues && !allowedValues.includes(value)) {
+				invalidValues.push({
+					docs: getComponentUrl(tag),
+					position: propertyPosition,
+					reason: `\`${name}\` ignores the value "${value}" of the property \`${property}\`. Use one of: ${allowedValues.join(', ')}.`,
+				});
+			}
+		});
 		if (!isOpen) {
 			const used = properties.map(({ key }) => key);
 			api.forEach((isRequired, property) => {
@@ -122,7 +141,8 @@ function getApiSections(baseDir: string, components: Map<string, Map<string, boo
 
 	return [
 		{ findings: unknownComponents, title: 'Unknown components' },
-		{ findings: unknownProperties, title: 'Unknown properties' },
+		{ findings: getUnique(unknownProperties), title: 'Unknown properties' },
+		{ findings: getUnique(invalidValues), title: 'Invalid values' },
 		{ findings: missingProperties, title: 'Missing required properties' },
 	];
 }
@@ -148,7 +168,7 @@ export function createReport({ baseDir, currentVersion, targetVersion }: ReportO
 	const hints = messages.filter(({ type }) => type !== 'error');
 	const api = readComponentApi(targetVersion);
 	const sections = [
-		...(api ? [...getApiSections(baseDir, api.components, docs), { findings: getMissingExports(baseDir, api, docs), title: 'Missing exports' }] : []),
+		...(api ? [...getApiSections(baseDir, api, docs), { findings: getMissingExports(baseDir, api, docs), title: 'Missing exports' }] : []),
 		{ findings: getMarkedCode(baseDir, docs), title: 'Marked code' },
 		{ findings: getCommentedCode(baseDir, docs), title: 'Commented-out code' },
 	].filter(({ findings }) => findings.length > 0);
@@ -158,7 +178,7 @@ export function createReport({ baseDir, currentVersion, targetVersion }: ReportO
 		'# KoliBri migration report',
 		`Migration of \`${baseDir}\` from version ${currentVersion} to ${targetVersion}. Every run of the migration replaces this file.`,
 		api
-			? `The components and their properties were checked against version ${api.version}. Values, callbacks and styles were not checked.`
+			? `The components and their properties were checked against version ${api.version}. Values were checked if the code sets a text or a number and the property takes a list of them. Callbacks and styles were not checked.`
 			: `The components and their properties were not checked, because the types of \`@public-ui/components\` ${targetMajor} were not found.`,
 	];
 	if (majors.length > 0) {

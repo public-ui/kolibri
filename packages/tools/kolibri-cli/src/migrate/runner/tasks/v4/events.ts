@@ -87,6 +87,10 @@ export class RenameKolEventNamesTask extends AbstractTask {
 		const jsxPropPattern = new RegExp(`\\b${oldPropName}\\b`, 'g');
 		updatedContent = updatedContent.replace(jsxPropPattern, newPropName);
 
+		// Handle event bindings of Angular and Vue: (kolX)="…", @kolX="…", v-on:kolX.once="…"
+		const templateBindingPattern = new RegExp(`(\\(|(?<![\\w.])(?:@|v-on:))${oldName}((?:\\)|(?:\\.\\w+)*)\\s*=\\s*["'])`, 'g');
+		updatedContent = updatedContent.replace(templateBindingPattern, `$1${newName}$2`);
+
 		// Handle simple template literals: `kolX`
 		const templateLiteralPattern = new RegExp(`(\`)${oldName}(\`)`, 'g');
 		updatedContent = updatedContent.replace(templateLiteralPattern, `$1${newName}$2`);

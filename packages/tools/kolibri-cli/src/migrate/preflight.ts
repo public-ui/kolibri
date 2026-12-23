@@ -4,11 +4,14 @@ import path from 'path';
 import semver from 'semver';
 
 import { ICON_FONTS_URL } from './shares/docs';
-import { getReactMajor, hasDependency, PackageJsonContent, readProjectPackageJson } from './shares/package-json';
+import { DEPENDENCY_SECTIONS, getReactMajor, hasDependency, PackageJsonContent, readProjectPackageJson } from './shares/package-json';
 import { getPackageManagerCommand } from './shares/reuse';
 
 /** Minutes pnpm holds back new releases by default since version 11. `pnpm config get` does not return this default. */
 const DEFAULT_MINIMUM_RELEASE_AGE = 1440;
+
+/** Oldest version of Angular with an adapter for KoliBri 5. */
+const MIN_ANGULAR_MAJOR = 20;
 
 /** Dependencies that bundle fonts with the "file-loader" or the "url-loader". */
 const FONT_LOADERS = ['@leanup/stack-webpack', 'file-loader', 'url-loader'];
@@ -27,6 +30,16 @@ function getReactHint(packageJson: PackageJsonContent): string | undefined {
 	return major === 18
 		? 'React 18 needs "@public-ui/react-legacy", which will be removed with KoliBri 6. Upgrade to React 19 to use "@public-ui/react".'
 		: `React ${major} needs "@public-ui/react".`;
+}
+
+/** Hint on an adapter that is not published for version 5. */
+function getAngularHint(packageJson: PackageJsonContent): string | undefined {
+	const major = DEPENDENCY_SECTIONS.flatMap((section) => Object.keys(packageJson[section] ?? {}))
+		.map((name) => Number(/^@public-ui\/angular-v(\d+)$/.exec(name)?.[1]))
+		.find((version) => version < MIN_ANGULAR_MAJOR);
+	return major === undefined
+		? undefined
+		: `"@public-ui/angular-v${major}" has no version 5, so the installation will fail. Upgrade to Angular ${MIN_ANGULAR_MAJOR} or later and replace the package, e.g. by "@public-ui/angular-v${MIN_ANGULAR_MAJOR}".`;
 }
 
 function getReleaseAgeHint(): string | undefined {
@@ -63,7 +76,7 @@ export function getPreflightHints(targetVersion: string): string[] {
 	const packageJson = readProjectPackageJson();
 	const hints = [getReleaseAgeHint()];
 	if (packageJson && semver.major(targetVersion) >= 5) {
-		hints.push(getReactHint(packageJson), getWebpackHint(packageJson));
+		hints.push(getAngularHint(packageJson), getReactHint(packageJson), getWebpackHint(packageJson));
 	}
 	return hints.filter((hint) => hint !== undefined);
 }

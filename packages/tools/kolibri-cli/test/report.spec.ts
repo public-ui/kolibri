@@ -80,7 +80,7 @@ const d = <KolGone />;`,
 		assert.ok(report.includes('BREAKING_CHANGES.v4.md'));
 	});
 
-	it('lists missing exports and commented-out components', () => {
+	it('lists missing exports, commented-out components and the elements of inline templates', () => {
 		createProject({
 			...COMPONENTS,
 			'node_modules/@public-ui/components/dist/types/index.d.ts': `export * from './kolibri';`,
@@ -91,13 +91,15 @@ import type { HeadingLevel } from '@public-ui/components/dist/types/heading-leve
 import '@public-ui/components/assets/a.css';
 const a = <div>{/* <KolInputText
 	_old /> */}</div>;`,
+			'src/b.component.ts': '@Component({ template: `\n<kol-input-text [_label]="label" _old></kol-input-text>` })\nexport class B {}',
 		});
 		const report = getReport();
 
-		assert.deepStrictEqual(report.match(/^## .*/gm), ['## Missing exports (2)', '## Commented-out code (1)']);
+		assert.deepStrictEqual(report.match(/^## .*/gm), ['## Unknown properties (1)', '## Missing exports (2)', '## Commented-out code (1)']);
 		assert.deepStrictEqual(
 			Array.from(report.matchAll(/^- `(.*?)`: `(.*?)`/gm), ([, position, name]) => [position, name]),
 			[
+				['src/b.component.ts:2', 'kol-input-text'],
 				['src/a.tsx:1', '@public-ui/components'],
 				['src/a.tsx:2', '@public-ui/components/dist/types/heading-level'],
 				['src/a.tsx:4', 'KolInputText'],
@@ -119,5 +121,60 @@ const a = <div>{/* <KolInputText
 		assert.match(getHints('17.0.2'), /React 17 is not supported/);
 		assert.strictEqual(getHints('19.0.0'), 'React 19 needs "@public-ui/react".');
 		assert.match(getHints('19.0.0', { 'file-loader': '6.2.0' }), /asset\/resource/);
+	});
+
+	it('names the Angular adapters without a version 5 before the migration', () => {
+		const getHints = (name: string) => {
+			createProject({ 'package-lock.json': '{}', 'package.json': JSON.stringify({ dependencies: { [name]: '3.1.6' } }) });
+			return getPreflightHints('5.0.0').join('\n');
+		};
+		assert.match(getHints('@public-ui/angular-v19'), /"@public-ui\/angular-v19" has no version 5/);
+		assert.strictEqual(getHints('@public-ui/angular-v21'), '');
+	});
+
+	it('lists the unknown properties of a spread', () => {
+		createProject({
+			...COMPONENTS,
+			'src/a.tsx': `import { KolInputText } from '@public-ui/react';
+const props = {
+	_icon: 'a',
+	_label: 'A',
+};
+const a = [<KolInputText {...props} {...{ _old: true }} />, <KolInputText {...props} />];
+const b = ({ other }) => <KolInputText {...other} />;`,
+		});
+		assert.deepStrictEqual(
+			Array.from(getReport().matchAll(/^- `(.*?)`: .*?`(_.*?)`/gm), ([, position, property]) => [position, property]),
+			[
+				['src/a.tsx:3', '_icon'],
+				['src/a.tsx:6', '_old'],
+			],
+		);
+	});
+
+	it('lists the values the target version ignores', () => {
+		createProject({
+			...COMPONENTS,
+			'node_modules/@public-ui/components/dist/types/components.d.ts': `import { Type } from './type';
+export declare namespace LocalJSX {
+	interface KolAlert { "_level"?: 0 | 1; "_type"?: Type; "_text"?: string }
+}`,
+			'node_modules/@public-ui/components/dist/types/type.d.ts': `export declare const types: readonly ['error', 'info']; export type Type = (typeof types)[number];`,
+			'src/a.html': `<kol-alert _type="nope" _level="1" _text="nope"></kol-alert>
+<kol-alert _type="info" _level="9"></kol-alert>
+<kol-alert [_type]="type" _level="{{ level }}"></kol-alert>`,
+			'src/b.tsx': `import { KolAlert } from '@public-ui/react';
+const a = [<KolAlert _type="error" _level={1} />, <KolAlert _type={type} _level={9} />];`,
+		});
+		const report = getReport();
+		assert.deepStrictEqual(report.match(/^## .*/gm), ['## Invalid values (3)']);
+		assert.deepStrictEqual(
+			Array.from(report.matchAll(/^- `(.*?)`: .*?"(.*?)".*?`(_.*?)`/gm), ([, position, value, property]) => [position, property, value]),
+			[
+				['src/a.html:1', '_type', 'nope'],
+				['src/a.html:2', '_level', '9'],
+				['src/b.tsx:2', '_level', '9'],
+			],
+		);
 	});
 });

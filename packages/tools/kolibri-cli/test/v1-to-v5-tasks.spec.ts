@@ -194,6 +194,25 @@ const logo = <KolLogo _org="BMF" />;`;
 		});
 	});
 
+	it('migrates the inline templates of Angular together with the imports', () => {
+		const createComponent = (modal: string, template: string) =>
+			`import { ${modal} } from '@public-ui/angular-v20';\n@Component({ imports: [${modal}], template: \`\n${template}\n\` })\nexport class App { @ViewChild(${modal}) modal!: ${modal}; }\n`;
+		const { files } = migrate([...v1Tasks, ...v3Tasks, ...v4Tasks], {
+			'app.component.ts': createComponent(
+				'KolModal',
+				'<kol-button [_icon]="icon" [_label]="false"></kol-button><kol-modal _label="A" (kolClose)="close()"><kol-card _label="B"><p slot="content"></p></kol-card></kol-modal>',
+			),
+			'own.ts': `import { KolModal } from './own-modal';\nexport const modal = KolModal;\n`,
+		});
+		assert.deepStrictEqual(files, {
+			'app.component.ts': createComponent(
+				'KolDialog',
+				`<kol-button [_icons]="icon" [_label]="''"></kol-button><kol-dialog _label="A" (close)="close()"><kol-card _label="B"><p slot=""></p></kol-card></kol-dialog>`,
+			),
+			'own.ts': `import { KolModal } from './own-modal';\nexport const modal = KolModal;\n`,
+		});
+	});
+
 	it('migrates the JSX of .js files', () => {
 		const { files } = migrate([...v1Tasks, ...v3Tasks, ...v4Tasks], {
 			'app.js': `import { KolButton, KolModal } from '@public-ui/react';\nexport const App = () => <KolModal _label="A"><KolButton _icon="a" _iconOnly _label="B" /></KolModal>;\n`,
@@ -215,5 +234,35 @@ const style = { width: '20px' };
 		assert.match(messages, /"width" as a number[^]*?table\.tsx:2/);
 		assert.match(messages, /"asTd"[^]*?table\.tsx:2/);
 		assert.match(messages, /"_activeElement"[^]*?table\.tsx:3/);
+	});
+
+	it('reports the imports of the KoliBriModule', () => {
+		const { messages } = migrate(v3Tasks, { 'app.module.ts': `import { KoliBriModule } from '@public-ui/angular-v17';\n` });
+		assert.match(messages, /"KoliBriModule"[^]*?app\.module\.ts:1/);
+	});
+
+	it('renames the events and the slots in templates', () => {
+		const { files } = migrate([...v1Tasks, ...v4Tasks], {
+			'a.html':
+				'<kol-card _label="A"><br><div slot="content"><my-card><p slot="content"></p></my-card></div></kol-card>\n<kol-button _label="A" (kolClick)="open()"></kol-button>',
+			'b.vue': '<template><kol-button _label="A" @kolClick="open" v-on:kolFocus.once="focus" /></template>',
+		});
+		assert.deepStrictEqual(files, {
+			'a.html':
+				'<kol-card _label="A"><br><div slot=""><my-card><p slot="content"></p></my-card></div></kol-card>\n<kol-button _label="A" (click)="open()"></kol-button>',
+			'b.vue': '<template><kol-button _label="A" @click="open" v-on:focus.once="focus" /></template>',
+		});
+	});
+
+	it('renames the tag names in scripts and style sheets', () => {
+		const { files, messages } = migrate(v4Tasks, {
+			'a.ts': `const modal: HTMLKolModalElement | null = document.querySelector('.kol-modal > kol-modal');\ncy.get('kol-modal');\n`,
+			'b.scss': `/* kol-modal */\n.kol-modal kol-modal, kol-modal-own { color: red; }\n@include kol-modal;\n`,
+		});
+		assert.deepStrictEqual(files, {
+			'a.ts': `const modal: HTMLKolDialogElement | null = document.querySelector('.kol-modal > kol-dialog');\ncy.get('kol-modal');\n`,
+			'b.scss': `/* kol-modal */\n.kol-modal kol-dialog, kol-modal-own { color: red; }\n@include kol-modal;\n`,
+		});
+		assert.match(messages, /remaining usages of the old name:\n\s+a\.ts:2$/);
 	});
 });
