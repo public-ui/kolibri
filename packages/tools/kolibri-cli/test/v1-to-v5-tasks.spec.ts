@@ -147,6 +147,49 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		assert.doesNotMatch(messages, /select\.tsx:2/);
 	});
 
+	it('unwraps the casts of the value to a list in the callbacks of a single kol-select', () => {
+		const { files, messages } = migrate([SelectSingleValue], {
+			'callbacks.tsx': `const handleChange = (_event: Event, value: unknown) => {
+	setTheme((value as [string])[0]);
+	setLength((value as [string])[0].length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const [district] = values as [District];
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const [item] = values as [Item]; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		});
+		assert.strictEqual(
+			files['callbacks.tsx'],
+			`const handleChange = (_event: Event, value: unknown) => {
+	setTheme(value as string);
+	setLength((value as string).length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const district = values as District;
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const item = values as Item; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		);
+		assert.deepStrictEqual(messages.match(/ callbacks\.tsx:\d+$/gm), [' callbacks.tsx:13', ' callbacks.tsx:14', ' callbacks.tsx:15']);
+	});
+
 	it('converts sort to compareFn and reports the functions it cannot convert', () => {
 		const { files, messages } = migrate([TableSortToCompareFn], {
 			'table.tsx': `const HEADERS: KoliBriTableHeaders = { horizontal: [[
