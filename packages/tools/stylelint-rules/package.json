@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/stylelint-rules",
-	"version": "5.0.0-rc.5",
+	"version": "5.0.0-rc.8",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -26,7 +26,8 @@
 	],
 	"type": "module",
 	"exports": {
-		".": "./src/index.js"
+		".": "./src/index.js",
+		"./recommended": "./src/recommended.js"
 	},
 	"files": [
 		"src",

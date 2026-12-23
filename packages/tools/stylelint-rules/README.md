@@ -53,16 +53,18 @@ A KoliBri theme keeps its sources in `src/`: `global.scss` for the theme global 
 ```json
 {
 	"customSyntax": "postcss-scss",
-	"plugins": ["@public-ui/stylelint-rules"],
+	"extends": ["@public-ui/stylelint-rules/recommended"]
+}
+```
+
+Extending the recommended config activates every rule of the plugin immediately. Switching a rule off (`null` or `false`) in your own config is the explicit opt-out:
+
+```json
+{
+	"customSyntax": "postcss-scss",
+	"extends": ["@public-ui/stylelint-rules/recommended"],
 	"rules": {
-		"kolibri/common-layer-name-convention": true,
-		"kolibri/common-no-at-root": true,
-		"kolibri/common-no-layer-in-reuse-files": true,
-		"kolibri/common-no-root-selector": true,
-		"kolibri/common-require-component-layer": [true, { "layerName": "kol-theme-component", "pathPattern": "/src/components/" }],
-		"kolibri/common-z-index-layers": true,
-		"kolibri/theme-allowed-layer-names": [true, { "pathPattern": "/src/" }],
-		"kolibri/theme-require-global-layer": true
+		"kolibri/common-z-index-layers": null
 	}
 }
 ```
@@ -94,43 +96,42 @@ A component file that passes all rules looks like this:
 }
 ```
 
-## Which rules each package enables
+## Which rules each package switches off
 
-The rules are written for three kinds of packages. The table lists, for each of them, the rules and options in use; the first two columns are the configurations of the KoliBri monorepo (`packages/components/.stylelintrc.json` and `packages/themes/*/.stylelintrc.json`, both extending the root `.stylelintrc.json`).
+Every package extends the [recommended config](#recommended-config), so all rules are active everywhere and the table lists only the deviations; the first two columns are the configurations of the KoliBri monorepo (`packages/components/.stylelintrc.json` and `packages/themes/*/.stylelintrc.json`, both extending the root `.stylelintrc.json`).
 
-| Rule                                            | Components package (`packages/components`)                                                                   | Theme in the monorepo (`packages/themes/*`)                                     | Theme in its own repository                                                   |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `kolibri/common-component-css-must-be-in-layer` | ✓                                                                                                            | –                                                                               | –                                                                             |
-| `kolibri/common-layer-name-convention`          | –                                                                                                            | ✓ (warning)                                                                     | ✓ (warning)                                                                   |
-| `kolibri/common-no-at-root`                     | ✓                                                                                                            | ✓                                                                               | ✓                                                                             |
-| `kolibri/common-no-layer-in-reuse-files`        | ✓                                                                                                            | ✓                                                                               | ✓                                                                             |
-| `kolibri/common-no-root-selector`               | –                                                                                                            | ✓ in `ecl` and `kern`, off in `bwst`, `default` and `desy`                      | ✓                                                                             |
-| `kolibri/common-require-component-layer`        | ✓ `{ "layerName": "kol-component", "pathPattern": "/packages/components/src/components/", "strict": false }` | ✓ `{ "layerName": "kol-theme-component", "pathPattern": "/src/components/" }`   | ✓ `{ "layerName": "kol-theme-component", "pathPattern": "/src/components/" }` |
-| `kolibri/common-z-index-layers`                 | ✓                                                                                                            | ✓, off for the Font Awesome copy `src/mixins/icon.scss` in `bwst` and `default` | ✓                                                                             |
-| `kolibri/component-allowed-layer-names`         | ✓                                                                                                            | –                                                                               | –                                                                             |
-| `kolibri/theme-allowed-layer-names`             | –                                                                                                            | ✓ (default `pathPattern`)                                                       | ✓ `{ "pathPattern": "/src/" }`                                                |
-| `kolibri/theme-require-global-layer`            | –                                                                                                            | ✓                                                                               | ✓                                                                             |
+| Rule                                     | Components package (`packages/components`)                                  | Theme in the monorepo (`packages/themes/*`)                                  |
+| ---------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `kolibri/common-no-root-selector`        | active                                                                      | off in `bwst`, `default` and `desy`                                          |
+| `kolibri/common-require-component-layer` | `{ "strict": false }` (legacy presence check instead of the strict default) | active (defaults: `kol-theme-component`, `/src/components/`)                 |
+| `kolibri/common-z-index-layers`          | active                                                                      | off for the Font Awesome copy `src/mixins/icon.scss` in `bwst` and `default` |
 
-The column _Theme in its own repository_ is the configuration of the [quick start](#quick-start-for-a-theme).
+Everything else runs with its defaults in both kinds of packages. A theme in its own repository needs no rule of its own either — it extends the recommended config and only sets `pathPattern` options where its folder layout differs from the monorepo defaults.
 
-## Where a rule applies
+## Recommended config
 
-Most rules decide by the path of the linted file whether they apply. A file outside the path of a rule passes it silently, so check that your folder layout matches:
+The package exports a shareable config beside the plugin. Extending it registers the plugin and activates every rule, so installing the package is all it takes to get the full rule set; switching a rule off in the project's own config is the explicit opt-out.
 
-| Rule                                            | Applies to                                                                                                                        |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `kolibri/common-component-css-must-be-in-layer` | `style.scss` files below `/packages/components/src/components/`                                                                   |
-| `kolibri/common-layer-name-convention`          | `.scss` files below a `/src/` folder                                                                                              |
-| `kolibri/common-no-at-root`                     | every file                                                                                                                        |
-| `kolibri/common-no-layer-in-reuse-files`        | files below a `/src/` folder that are in a `helpers` or `mixins` folder or start with `_`                                         |
-| `kolibri/common-no-root-selector`               | `.scss` files below a `/src/` folder                                                                                              |
-| `kolibri/common-require-component-layer`        | `.scss` files whose path contains `pathPattern`, except partials (`_*.scss`), `a11y.scss`, `preset.scss` and `forced-colors.scss` |
-| `kolibri/common-z-index-layers`                 | every file                                                                                                                        |
-| `kolibri/component-allowed-layer-names`         | files below `/packages/components/`, except `a11y.scss` and `_layer-order.scss`                                                   |
-| `kolibri/theme-allowed-layer-names`             | files whose path contains `pathPattern` (default `/packages/themes/`)                                                             |
-| `kolibri/theme-require-global-layer`            | files named `global.scss`                                                                                                         |
+```json
+{ "extends": ["@public-ui/stylelint-rules/recommended"] }
+```
 
-The default `pathPattern` of `kolibri/theme-allowed-layer-names` matches the themes of the monorepo; a theme in its own repository sets `pathPattern` to its own folders, as the quick start shows.
+The rules decide by the path of the linted file whether they apply, so the config is safe to extend from any package. A file outside the path of a rule passes it silently; check that your folder layout matches:
+
+| Rule                                            | Applies to                                                                                                                                                     |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kolibri/common-component-css-must-be-in-layer` | `style.scss` files below `/packages/components/src/components/`                                                                                                |
+| `kolibri/common-layer-name-convention`          | `.scss` files whose path contains `pathPattern` (default `/packages/themes/`)                                                                                  |
+| `kolibri/common-no-at-root`                     | every file                                                                                                                                                     |
+| `kolibri/common-no-layer-in-reuse-files`        | files below a `/src/` folder that are in a `helpers` or `mixins` folder or start with `_`                                                                      |
+| `kolibri/common-no-root-selector`               | `.scss` files whose path contains `pathPattern` (default `/packages/themes/`)                                                                                  |
+| `kolibri/common-require-component-layer`        | `.scss` files whose path contains `pathPattern` (default `/src/components/`), except partials (`_*.scss`), `a11y.scss`, `preset.scss` and `forced-colors.scss` |
+| `kolibri/common-z-index-layers`                 | every file                                                                                                                                                     |
+| `kolibri/component-allowed-layer-names`         | files below `/packages/components/`, except `a11y.scss` and `_layer-order.scss`                                                                                |
+| `kolibri/theme-allowed-layer-names`             | files whose path contains `pathPattern` (default `/packages/themes/`)                                                                                          |
+| `kolibri/theme-require-global-layer`            | files named `global.scss`                                                                                                                                      |
+
+The default `pathPattern`s match the packages of the monorepo; a project with a different folder layout sets `pathPattern` to its own folders.
 
 ## Rules for themes
 
@@ -138,13 +139,13 @@ The default `pathPattern` of `kolibri/theme-allowed-layer-names` matches the the
 
 Every CSS rule, root-level declaration and `@include` of a component file stands inside the configured layer, and the file uses no other layer. Rules inside `@keyframes` and SCSS variables at root level are allowed outside the layer.
 
-| Option        | Type      | Required | Description                                                                                                  |
-| ------------- | --------- | :------: | ------------------------------------------------------------------------------------------------------------ |
-| `layerName`   | `string`  |    ✓     | The expected layer, `kol-theme-component` for a theme.                                                       |
-| `pathPattern` | `string`  |    ✓     | A substring of the file path that marks the component files, e.g. `/src/components/`.                        |
-| `strict`      | `boolean` |          | `true` (default) checks every rule and include. `false` only checks that the file declares the layer at all. |
+| Option        | Type      | Required | Description                                                                                                               |
+| ------------- | --------- | :------: | ------------------------------------------------------------------------------------------------------------------------- |
+| `layerName`   | `string`  |          | The expected layer. Default: `kol-theme-component` for theme files (path contains `/themes/`), otherwise `kol-component`. |
+| `pathPattern` | `string`  |          | A substring of the file path that marks the component files. Default `/src/components/`.                                  |
+| `strict`      | `boolean` |          | `true` (default) checks every rule and include. `false` only checks that the file declares the layer at all.              |
 
-Without `layerName` or `pathPattern`, the rule does nothing. Since a component file uses only the configured layer, additions for forced colors go into a `forced-colors.scss` with `@layer kol-theme-forced-colors`, which the rule skips, not into the component files.
+Without options the layer is derived from the file path, so the rule is fully active as a bare `true`. Since a component file uses only the configured layer, additions for forced colors go into a `forced-colors.scss` with `@layer kol-theme-forced-colors`, which the rule skips, not into the component files.
 
 ```scss
 // ❌ the selector is outside the layer
@@ -200,7 +201,7 @@ A theme uses only its own layers: `kol-theme-global`, `kol-theme-component` and 
 
 ### `kolibri/common-layer-name-convention`
 
-The soft variant of `kolibri/theme-allowed-layer-names` for all `.scss` files below a `/src/` folder: every `@layer` is named `kol-theme-global`, `kol-theme-component` or `kol-theme-forced-colors`. The rule always reports a **warning**, whatever severity you configure, so it fits a theme that migrates step by step.
+The soft variant of `kolibri/theme-allowed-layer-names`: every `@layer` of a theme file is named `kol-theme-global`, `kol-theme-component` or `kol-theme-forced-colors`. The rule always reports a **warning**, whatever severity you configure, so it fits a theme that migrates step by step. Its `pathPattern` option works like the one of `kolibri/theme-allowed-layer-names`, default `/packages/themes/`.
 
 ```scss
 // ❌
@@ -227,7 +228,7 @@ Files in `helpers/` or `mixins/` folders and partials (`_*.scss`) declare no `@l
 
 ### `kolibri/common-no-root-selector`
 
-`:root` styles the whole page and does not reach into the shadow DOM of a component. A theme sets its tokens on `:host`.
+`:root` styles the whole page and does not reach into the shadow DOM of a component. A theme sets its tokens on `:host`. Its `pathPattern` option works like the one of `kolibri/theme-allowed-layer-names`, default `/packages/themes/` — page stylesheets outside themes keep their legitimate `:root`.
 
 ```scss
 // ❌

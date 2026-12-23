@@ -30,10 +30,12 @@ yarn add -g @public-ui/kolibri-cli
 ## Quickstart (Happy Path)
 
 1. Install the CLI version that matches your target `@public-ui/components` release (see above).
-2. Run the migration in your project root: `kolibri migrate .`.
-3. Review the changes: `git status` and `git diff`.
-4. Format updated files: `pnpm format`.
-5. Commit the result and continue development.
+2. Preview the changes in your project root: `kolibri migrate . --dry-run`.
+3. Run the migration: `kolibri migrate .`.
+4. Work through the report `kolibri-migration.md`.
+5. Review the changes: `git status` and `git diff`.
+6. Format updated files: `pnpm format`.
+7. Commit the result and continue development.
 
 ## Usage
 
@@ -80,8 +82,8 @@ With the `migrate` command you can migrate your project to the latest version of
 > **Hint:** The migration tool currently supports React projects (JSX/TSX), Vue single-file components, and HTML/XHTML template-based projects such as Angular applications or vanilla custom elements. Support for additional project types is planned.
 
 The migration runner registers tasks in the following order and executes only those whose semantic version ranges match your
-project: common tasks (`*`), v1 tasks (`^1`), v2 tasks (`^2` / `>=2.1.7 <3`), v3 tasks (`>=2 <4`), v4 tasks (`^4`) and
-asset-related tasks (`^1`). All tasks are enabled by default. If you need to disable a noisy task or explicitly re-enable a
+project: common tasks (`*`), v1 tasks (`^1`), v2 tasks (`^2` / `>=2.1.7 <3`), v3 tasks (`>=2 <4`), v4 tasks (`^4`), v5 tasks,
+the reports of removed components and asset-related tasks (`^1`). All tasks are enabled by default. If you need to disable a noisy task or explicitly re-enable a
 previously deactivated one for better migratability, set the corresponding flag in `.kolibri.config.json` under
 `migrate.tasks` to `false` or `true`.
 
@@ -106,9 +108,9 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-details`: rename `_summary` → `_label`.
   - `kol-icon`: rename `_aria-label` → `_label`; remove `_part`; rename `_icon` → `_icons`.
   - `kol-input`: rename `_icon` → `_icons`.
-  - `kol-input-checkbox`: rename `_type` → `_variant`; rename `_icon` → `_icons`.
+  - `kol-input-checkbox`: rename `_type` → `_variant`; `_variant="checkbox"` → `_variant="default"`; rename `_icon` → `_icons`.
   - `kol-input-color`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`.
-  - `kol-input-date` / `kol-date`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`.
+  - `kol-input-date`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`.
   - `kol-input-email`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`; remove `_size`.
   - `kol-input-file`: rename `_icon` → `_icons`.
   - `kol-input-number`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`; remove `_type`.
@@ -116,22 +118,23 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-input-radio`: rename `_list` → `_options`.
   - `kol-input-range`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`.
   - `kol-input-text`: rename `_list` → `_suggestions`; rename `_icon` → `_icons`; remove `_size`.
-  - `kol-link`: remove `_aria-controls`, `_aria-expanded`, `_aria-label`, `_aria-selected`, `_disabled`, `_selector`, `_stealth`,
-    `_use-case`; rename `_aria-current` → `_listen-aria-current`; rename `_icon-only` → `_hide-label`; rename `_icon` → `_icons`;
-    refactor `_icon-align` (**`^2`**).
-  - `kol-link-button`: remove `_aria-controls`, `_aria-expanded`, `_aria-label`, `_aria-selected`, `_disabled`; rename
-    `_aria-current` → `_listen-aria-current`; rename `_icon-only` → `_hide-label`; rename `_icon` → `_icons`.
+  - `kol-link`: remove `_aria-controls` and `_aria-expanded` (target version below 3 only), `_aria-label`, `_aria-selected`,
+    `_selector`, `_stealth`, `_use-case`; rename `_aria-current` → `_listen-aria-current`; rename `_icon-only` → `_hide-label`;
+    rename `_icon` → `_icons`; refactor `_icon-align` (**`^2`**).
+  - `kol-link-button`: remove `_aria-controls` (target version below 3 only), `_aria-expanded`, `_aria-label`, `_aria-selected`;
+    rename `_aria-current` → `_listen-aria-current`; rename `_icon-only` → `_hide-label`; rename `_icon` → `_icons`.
   - `kol-link-group`: rename `_aria-label` → `_label`; rename `_heading` → `_label`; remove `_heading`; remove `_ordered`.
   - `kol-logo`: rename `_abbr` → `_org`.
   - `kol-modal`: rename `_aria-label` → `_label`.
-  - `kol-nav`: rename `_aria-label` → `_label`; rename `_compact` → `_hide-label`; remove `_variant`.
-  - `kol-pagination`: rename `_count` → `_total`; rename `_total` → `_max`.
+  - `kol-nav`: rename `_aria-label` → `_label`; rename `_compact` → `_hide-label`; remove `_aria-current-value`
+    and `_variant`.
+  - `kol-pagination`: remove `_variant`; rename `_count` → `_total`; rename `_total` → `_max`.
   - `kol-progress`: rename `_type` → `_variant`.
   - `kol-quote`: rename `_caption` → `_label`.
   - `kol-select`: rename `_height` → `_rows`; rename `_list` → `_options`; rename `_icon` → `_icons`; remove `_size`.
   - `kol-skip-nav`: rename `_aria-label` → `_label`.
   - `kol-span`: rename `_icon-only` → `_hide-label`; rename `_icon` → `_icons`.
-  - `kol-split-button`: remove `_aria-label`, `_access-key`, `_show-dropdown`; remove `_show`.
+  - `kol-split-button`: remove `_aria-label`, `_access-key` (target version below 3 only), `_show-dropdown`, `_show`.
   - `kol-symbol`: rename `_aria-label` → `_label`.
   - `kol-table`: rename `_caption` → `_label`.
   - `kol-tabs`: rename `_aria-label` → `_label`; rename `_tab-align` → `_align`; rename `_icon` → `_icons`; rename `_icon-only`
@@ -151,24 +154,41 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-abbr`: remove `_tooltip-align`.
   - `kol-input-file`: remove `_value`.
   - `kol-modal`: remove `_active-element`.
+  - `kol-select` without `_multiple` (JSX only): replace a list with one entry in `_value` by the entry (`_value={[a]}` → `_value={a}`);
+    report other lists and all callbacks, because they receive a single value (**`<3`**).
+  - Table header cells: replace `sort: (data) => data.sort(fn)` by `compareFn: fn`; report all other `sort` functions (**`<3`**).
   - `kol-textarea`: `_resize="both"` → `_resize="vertical"`; `_resize="horizontal"` → `_resize="none"`.
   - `kol-toaster`: rename `alertVariant` → `variant`; rename `defaultAlertType` → `defaultVariant`.
   - All inputs (`kol-combobox`, `kol-input-*`, `kol-select`, `kol-single-select`, `kol-textarea`): remove `_alert`; rename
     `_hide-error` → `_hide-msg`; refactor `_error` → `_msg`.
 - **Version 4 tasks (`^4`)**
+  - `kol-nav`: remove `_orientation`.
+  - `kol-table-stateful` and `kol-table-stateless`: remove `_min-width`.
   - Remove `_id` from `kol-button`, `kol-button-link`, `kol-combobox`, `kol-input-*`, `kol-popover-button`, `kol-select`,
     `kol-single-select`, `kol-split-button`, `kol-textarea`, `kol-tooltip`.
   - Remove `_label` and `_variant` keys from `_msg` objects.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
-- **Version 5 tasks (`^5`)**
+- **Version 5 tasks (`^5`, unless noted)**
+  - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
+    report imports without a successor such as `BMF` and `ITZBund` (**`^4`**, target version 5 and above).
+  - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
+    remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
+  - Icon fonts: import the CSS of the fonts the used themes need in the file that calls `register` or `bootstrap`; add the font
+    packages to the `package.json`; remove the links in the `index.html` and the `cpy` commands they replace; report other links to
+    KoliBri fonts. Angular applications only get the list of the CSS files (**`^4`**, target version 5 and above).
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
   - `kol-tooltip-wc`: remove the tag.
-- **Asset tasks (`^1`)**
-  - Remove old `cpy-cli`/`rimraf` versions and reinstall pinned ones.
-  - Add `scripts.prepare` to copy component assets into the project and remove `public/assets/codicons` before copying.
+- **Reports of removed components**
+  - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
+    `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and
+    `kol-toast-container` (with `ToasterService`) as `file:line`. The code stays unchanged.
+- **Asset tasks (`^1`, target version below 4)**
+  - Add `cpy-cli` and `rimraf` to the `devDependencies` if the project does not declare them.
+  - Add `scripts.prepare` to copy component assets into the project, unless the project defines a `prepare` script of its own.
+  - Remove `public/assets/codicons` before copying the assets.
   - Inject the Codicon stylesheet link into `index.html` (or warn if the file is missing).
 
 #### Theme Migration
@@ -221,12 +241,31 @@ Using these tasks, theme packages remain aligned with component updates. Future 
 #### How does it work?
 
 1. The migration command will check your project for clear `git history` and the `installed version` of `KoliBri`. Now it loads all available migration tasks.
-2. Tasks in the correct version range will be executed one by one. Otherwise they will be skipped.
-3. After that the `package.json` will be updated with the new version of `KoliBri` and execute the `npm install` command.
-4. If there are any pending tasks, the migration command will be executed again. Otherwise the migration is finished.
-5. Now you can check the result and commit the changes.
+2. It names what to check before the migration to version 5:
+   - the React adapter for your React version: `@public-ui/react-legacy` for React 18, `@public-ui/react` for React 19
+   - an Angular adapter without a version 5, i.e. `@public-ui/angular-v19` and older
+   - the `minimumReleaseAge` of pnpm, which blocks the installation of a new release
+   - the `file-loader` and the `url-loader` of Webpack, which break the icon fonts
+3. Tasks in the correct version range will be executed one by one. Otherwise they will be skipped.
+4. After that the `package.json` will be updated with the new version of `KoliBri` and execute the `npm install` command.
+5. The report `kolibri-migration.md` lists what is left to do.
+6. Now you can check the result and commit the changes.
 
-> **Note:** You can reset the migration with `git reset --hard HEAD~1` or by discarding the affected files.
+#### Report
+
+The migration writes the file `kolibri-migration.md` to your project root and replaces it with every run. It names each position as `file:line` with the reason and a link to the documentation:
+
+- failed commands and other errors
+- components and properties the target version does not support, and missing required properties
+- values the target version ignores, e.g. `_type="unknown"`
+- imports from `@public-ui/components` the target version does not export
+- code marked with `data-removed-`
+- components in the comments of JSX files, which the migration does not change
+- notes of the migration tasks, such as the usages of removed components
+
+The report compares the names of the components and properties in JSX, HTML and Vue files and in the inline templates of Angular with the types of the target version. It checks a value only if the code sets a text or a number and the property takes a list of them. It does not check callbacks and styles, nor properties set by a script. Properties set with a spread are only checked if the object is defined in the same file. Run your type check, build and tests as well.
+
+> **Note:** You can reset the migration with `git reset --hard` or by discarding the affected files. The migration does not commit, so changes you had not committed before are lost, too. New files stay, `git status` lists them.
 
 #### Help
 
@@ -244,6 +283,7 @@ kolibri migrate <path>
 
 | Option                         | Description                                                        |         Type         |          Default          |
 | ------------------------------ | ------------------------------------------------------------------ | :------------------: | :-----------------------: |
+| `--dry-run`                    | Show the changes and the report without changing the project       |       boolean        |           false           |
 | `--format`                     | Try to format the modified files with prettier                     |       boolean        |           true            |
 | `--overwrite-current-version`  | Migrate from this current version instead of the installed version |       version        | current installed version |
 | `--overwrite-target-version`   | Migrate to this target version instead of the version of the CLI   |       version        |    version of the CLI     |
@@ -298,14 +338,10 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 			"kol-card-rename-property-_heading-to-_label": true,
 			"kol-card-rename-property-_headline-to-_label": true,
 			"kol-card-rename-slot-content-to-": true,
-			"kol-checkbox-rename-property-_type-to-_variant": true,
-			"kol-color-rename-property-_icon-to-_icons": true,
-			"kol-color-rename-property-_list-to-_suggestions": true,
 			"kol-combobox-refactor-property-error-to-msg": true,
 			"kol-combobox-remove-property-_alert": true,
 			"kol-combobox-remove-property-_id": true,
 			"kol-combobox-rename-property-_hide-error-to-_hide-msg": true,
-			"kol-date-rename-property-_list-to-_suggestions": true,
 			"kol-details-rename-property-_summary-to-_label": true,
 			"kol-heading-move-innerText-to-property-_label": true,
 			"kol-icon-remove-property-_part": true,
@@ -385,7 +421,6 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 			"kol-link-button-remove-property-_aria-expanded": true,
 			"kol-link-button-remove-property-_aria-label": true,
 			"kol-link-button-remove-property-_aria-selected": true,
-			"kol-link-button-remove-property-_disabled": true,
 			"kol-link-button-rename-property-_aria-current-to-_listen-aria-current": true,
 			"kol-link-button-rename-property-_icon-only-to-_hide-label": true,
 			"kol-link-button-rename-property-_icon-to-_icons": true,
@@ -399,7 +434,6 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 			"kol-link-remove-property-_aria-expanded": true,
 			"kol-link-remove-property-_aria-label": true,
 			"kol-link-remove-property-_aria-selected": true,
-			"kol-link-remove-property-_disabled": true,
 			"kol-link-remove-property-_selector": true,
 			"kol-link-remove-property-_stealth": true,
 			"kol-link-remove-property-_use-case": true,
@@ -460,7 +494,6 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 			"package.json-reconfigure-scripts.prepare": true,
 			"refactor-property-icon-align": true,
 			"refactor-property-label-replace-false": true,
-			"remove--cpy-cli,rimraf": true,
 			"remove-msg-props": true,
 			"remove-public/assets/codicons": true,
 			"remove-toast-variant-^4": true,
@@ -473,11 +506,11 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 }
 ```
 
-> The `exec-npx cpy` task copies the packaged component assets into your project's `public/assets` folder; leave it enabled unless your build already handles asset copying in a different location.
+> For target versions below 4, the `exec-npx cpy` task copies the packaged component assets into your project's `public/assets` folder; leave it enabled unless your build already handles asset copying in a different location.
 
 ## Troubleshooting
 
-If the migration failed, you can reset the migration with `git reset --hard HEAD~1`.
+If the migration failed, the summary lists the errors and the exit code is `1`. You can reset the migration with `git reset --hard`; new files stay, `git status` lists them.
 
 Use the configuration (`.kolibri.config.json`) to exclude some tasks.
 
@@ -491,8 +524,8 @@ Please give us feedback, if you have problems with the migration: [GitHub Issues
 
 ## Dry run
 
-You have always the possibility of a dry run. Because before the migration will be executed, you need a clean git history of you project.
+`kolibri migrate <path> --dry-run` shows the changes as a diff and the content of the report. The migration then runs on a copy of your project in the temporary folder of your system. Your project stays unchanged, so uncommitted changes are allowed. The dry run neither installs dependencies nor executes the commands of the tasks, and it needs a relative `<path>` within the current directory. A Prettier configuration above the current directory is not copied, so the formatting of the diff can differ from the migration.
 
 After the migration you can check the result with `git status` and `git diff`.
 
-Is anything wrong, you can reset the migration with `git reset --hard HEAD~1` or by discarding the affected files.
+Is anything wrong, you can reset the migration with `git reset --hard` or by discarding the affected files.

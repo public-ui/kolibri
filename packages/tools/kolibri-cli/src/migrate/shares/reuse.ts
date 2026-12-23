@@ -40,6 +40,8 @@ Error:`),
 	return new Error();
 }
 
+export const IGNORED_DIRECTORIES = ['.git', 'node_modules'];
+
 /**
  * Recursively searches for files with the specified extension in the specified directory.
  * @param {string} dir The directory to search in
@@ -53,6 +55,9 @@ export function filterFilesByExt(dir: string, ext: FileExtension | FileExtension
 	fs.readdirSync(dirPath).forEach((file) => {
 		const fullPath = path.resolve(dirPath, file);
 		if (fs.lstatSync(fullPath).isDirectory()) {
+			if (IGNORED_DIRECTORIES.includes(file)) {
+				return;
+			}
 			files = files.concat(filterFilesByExt(fullPath, ext));
 		} else if (ext.includes(path.extname(fullPath).replace('.', '') as FileExtension)) {
 			files.push(fullPath);
@@ -70,7 +75,7 @@ export function filterFilesByExt(dir: string, ext: FileExtension | FileExtension
 export function hasKoliBriTags(dir: string): boolean {
 	const regexes = [WEB_TAG_REGEX, REACT_TAG_REGEX];
 	const dirPath = path.resolve(process.cwd(), dir);
-	const files = filterFilesByExt(dirPath, MARKUP_EXTENSIONS);
+	const files = filterFilesByExt(dirPath, [...MARKUP_EXTENSIONS, 'ts']);
 
 	for (const file of files) {
 		let fd: number | undefined;
@@ -82,7 +87,6 @@ export function hasKoliBriTags(dir: string): boolean {
 			while ((bytesRead = fs.readSync(fd, buffer, 0, buffer.length, null)) > 0) {
 				content += buffer.toString('utf8', 0, bytesRead);
 				if (regexes.some((regex) => regex.test(content))) {
-					fs.closeSync(fd);
 					return true;
 				}
 				if (content.length > 1024) {
@@ -243,8 +247,32 @@ export const findIndexHtml = (baseDir: string) => {
 	return INDEX_HTML_LOCATIONS.find(existsIndexHtml);
 };
 
-type PostMessage = {
+export type PostMessage = {
+	/** Link to the documentation. */
+	docs?: string;
 	message: string;
+	/** Positions in the code the message refers to, as `file:line`. */
+	positions?: string[];
 	type: 'log' | 'warn' | 'error';
 };
 export const POST_MESSAGES = new Set<PostMessage>();
+
+/** Reports the positions the migration leaves to the developer. */
+export function reportPositions(message: string, positions: string[], docs: string): void {
+	if (positions.length > 0) {
+		POST_MESSAGES.add({ docs, message, positions, type: 'warn' });
+	}
+}
+
+export const formatPostMessage = ({ message, positions = [] }: PostMessage): string => [message, ...positions.map((position) => `    ${position}`)].join('\n');
+
+let DRY_RUN = false;
+
+/** In a dry run, the tasks work on a copy of the project and do not execute commands. */
+export function setDryRun(dryRun: boolean): void {
+	DRY_RUN = dryRun;
+}
+
+export function isDryRun(): boolean {
+	return DRY_RUN;
+}

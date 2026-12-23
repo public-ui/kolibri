@@ -1,11 +1,13 @@
 import fs from 'fs';
 
 import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
+import { replaceInlineTemplates } from '../../../shares/inline-templates';
 import { MODIFIED_FILES, filterFilesByExt } from '../../../shares/reuse';
 import { AbstractTask } from '../../abstract-task';
 
 export class RefactorPropertyLabelReplaceFalse extends AbstractTask {
 	private readonly componentRegExp = /_label={false}/g;
+	private readonly bindingRegExp = /((?::|\[)_label\]?)="false"/g;
 	private readonly customElementRegExp = /_label="false"/g;
 
 	private constructor() {
@@ -23,6 +25,11 @@ export class RefactorPropertyLabelReplaceFalse extends AbstractTask {
 	public run(baseDir: string): void {
 		this.transpileComponentFileDelete(baseDir);
 		this.transpileCustomElementFileDelete(baseDir);
+		replaceInlineTemplates(baseDir, (template) => this.replaceCustomElements(template));
+	}
+
+	private replaceCustomElements(content: string): string {
+		return content.replace(this.bindingRegExp, `$1="''"`).replace(this.customElementRegExp, `_label=""`);
 	}
 
 	private transpileComponentFileDelete(baseDir: string): void {
@@ -41,9 +48,7 @@ export class RefactorPropertyLabelReplaceFalse extends AbstractTask {
 	private transpileCustomElementFileDelete(baseDir: string): void {
 		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
 			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content
-				// Replacements
-				.replace(this.customElementRegExp, `_label=""`);
+			const newContent = this.replaceCustomElements(content);
 			if (content !== newContent) {
 				MODIFIED_FILES.add(file);
 				fs.writeFileSync(file, newContent);

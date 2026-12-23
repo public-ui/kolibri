@@ -39,4 +39,13 @@ describe('RemovePropertyNameTask', () => {
 		assert.ok(!tsxContent.includes('_deprecated'));
 		assert.ok(!htmlContent.includes('_deprecated'));
 	});
+
+	it('keeps the property of components whose name starts with the tag name', () => {
+		const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-')), 'component.tsx');
+		fs.writeFileSync(file, '<><KolToast _showDuration /><KolToaster _showDuration /></>');
+
+		RemovePropertyNameTask.getInstance('kol-toast', '_show-duration', '^1').run(path.dirname(file));
+
+		assert.strictEqual(fs.readFileSync(file, 'utf8'), '<><KolToast data-removed-_showDuration /><KolToaster _showDuration /></>');
+	});
 });

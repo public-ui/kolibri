@@ -14,7 +14,7 @@ Shared ESLint flat config presets and custom rules of the KoliBri monorepo, read
 Every package of the KoliBri monorepo lints with exactly this configuration. The package bundles all ESLint plugins and parsers in fixed versions, so a project needs only two devDependencies, `eslint` and `@public-ui/eslint-config`, and gets:
 
 - **Presets** for plain JavaScript, type-aware TypeScript, KoliBri themes and React applications, each a function that returns a flat config array and takes your project-specific files, ignores and rules as options.
-- **The `kolibri` plugin** with the custom rules that guard the KoliBri conventions for Stencil components: decorator placement, documented `@Prop` defaults, requiredness, static translation keys and barrel imports.
+- **The `kolibri` plugin** with the custom rules that guard the KoliBri conventions for Stencil components: decorator placement, documented `@Prop` defaults, requiredness, static translation keys and barrel imports. Every preset activates all of them; switching a rule off in your own `rules` block is the explicit opt-out.
 - **Re-exports** of all bundled plugins and parsers, so a config with special needs uses the same versions as the presets.
 
 ## Installation
@@ -82,16 +82,16 @@ npx eslint src
 
 ## Which preset and rules each package uses
 
-| Kind of package                                                                      | Preset                                                                                                                       | `kolibri` rules                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Components package (`packages/components`)                                           | none: its own config, built from the exports (`tsParser`, `tsPlugin`, `stencilPlugin`, `tsRecommendedRules`, `baseRules`, …) | all six: `decorator-on-own-line` and `no-translate-cast-or-concat` for `src/**/*.{ts,tsx}`; `require-barrel-import` with `directories: ['internal/props', 'schema/props']` for the web components and functional components; `apply-passes-required`, `prop-optional-requires-initializer` and `prop-required-no-initializer` for the web components |
-| Theme in the monorepo (`packages/themes/*`)                                          | `themeConfig`                                                                                                                | none                                                                                                                                                                                                                                                                                                                                                 |
-| Theme in its own repository                                                          | `themeConfig`                                                                                                                | none                                                                                                                                                                                                                                                                                                                                                 |
-| React samples (`packages/samples/*`)                                                 | `reactConfig`                                                                                                                | none                                                                                                                                                                                                                                                                                                                                                 |
-| Tools and adapters (`packages/tools/*`, `packages/adapters/react-hook-form-adapter`) | `nodeConfig` or `typescriptConfig`                                                                                           | none                                                                                                                                                                                                                                                                                                                                                 |
-| Stencil components of your own                                                       | `typescriptConfig` with `jsx: true`                                                                                          | `decorator-on-own-line`, `prop-optional-requires-initializer`, `prop-required-no-initializer`; `require-barrel-import` for directories with a barrel file                                                                                                                                                                                            |
+| Kind of package                                                                      | Preset                                                                                                                       | `kolibri` rules                                                              |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Components package (`packages/components`)                                           | none: its own config, built from the exports (`tsParser`, `tsPlugin`, `stencilPlugin`, `tsRecommendedRules`, `baseRules`, …) | all six, via `kolibriGlobalRules` and `kolibriComponentConfigs()`            |
+| Theme in the monorepo (`packages/themes/*`)                                          | `themeConfig`                                                                                                                | all six (the component-scoped ones stay inert outside `packages/components`) |
+| Theme in its own repository                                                          | `themeConfig`                                                                                                                | all six (the component-scoped ones stay inert outside `packages/components`) |
+| React samples (`packages/samples/*`)                                                 | `reactConfig`                                                                                                                | all six (the component-scoped ones stay inert outside `packages/components`) |
+| Tools and adapters (`packages/tools/*`, `packages/adapters/react-hook-form-adapter`) | `nodeConfig` or `typescriptConfig`                                                                                           | all six (the component-scoped ones stay inert outside `packages/components`) |
+| Stencil components of your own                                                       | `typescriptConfig` with `jsx: true`                                                                                          | all six                                                                      |
 
-`kolibri/apply-passes-required` and `kolibri/no-translate-cast-or-concat` check APIs internal to `@public-ui/components` (`BaseWebComponent.isRequired`, `PropDefinition.apply` and `translate()`) and only make sense in that package. The other four rules check plain Stencil and TypeScript code.
+`kolibri/apply-passes-required` and `kolibri/no-translate-cast-or-concat` check APIs internal to `@public-ui/components` (`BaseWebComponent.isRequired`, `PropDefinition.apply` and `translate()`) and only fire on code that uses them. The component-scoped rules arrive through file patterns of that package's layout and match nothing in other packages.
 
 ## Presets
 
@@ -109,7 +109,7 @@ export default [
 ];
 ```
 
-All presets ignore `dist/**`, `node_modules/**` and `**/assets/**` and enforce `eqeqeq`.
+All presets ignore `dist/**`, `node_modules/**` and `**/assets/**`, enforce `eqeqeq` and activate every custom `kolibri` rule.
 
 ### `nodeConfig(options?)`
 
@@ -170,23 +170,18 @@ export default reactConfig({
 
 ## Custom rules
 
-The custom rules live in `kolibriPlugin`. No preset enables them: register the plugin as `kolibri` and switch on the rules you want, scoped to the files they are meant for.
+The custom rules live in `kolibriPlugin`. Every preset registers the plugin and enables all rules — a package that uses a preset gets them active immediately. Switching a rule off in your own `rules` block is the explicit opt-out:
 
 ```js
-import { kolibriPlugin, typescriptConfig } from '@public-ui/eslint-config';
+import { typescriptConfig } from '@public-ui/eslint-config';
 
-export default [
-	...typescriptConfig({ tsconfigRootDir: import.meta.dirname, jsx: true }),
-	{
-		files: ['src/components/**/*.{ts,tsx}'],
-		plugins: { kolibri: kolibriPlugin },
-		rules: {
-			'kolibri/decorator-on-own-line': 'error',
-			'kolibri/prop-optional-requires-initializer': 'error',
-			'kolibri/prop-required-no-initializer': 'error',
-		},
+export default typescriptConfig({
+	tsconfigRootDir: import.meta.dirname,
+	jsx: true,
+	rules: {
+		'kolibri/no-translate-cast-or-concat': 'off',
 	},
-];
+});
 ```
 
 | Rule                                         | Fixable | Purpose                                                                   |
@@ -270,7 +265,7 @@ import { countProp } from '../../schema/props/count';
 import { countProp } from '../../schema/props';
 ```
 
-Option `directories` (`string[]`) lists the directory path patterns, with forward slashes. Without directories, the rule does nothing.
+Option `directories` (`string[]`) lists the directory path patterns, with forward slashes. Without options the schema prop barrel (`schema/props`) is protected, so the rule is fully active as a bare `'error'`.
 
 ## Exports
 
@@ -278,6 +273,8 @@ Option `directories` (`string[]`) lists the directory path patterns, with forwar
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `nodeConfig`, `typescriptConfig`, `themeConfig`, `reactConfig`                                                                                 | The presets described above.                                                                   |
 | `kolibriPlugin`                                                                                                                                | The custom rules, to be registered as `kolibri`.                                               |
+| `kolibriGlobalRules`                                                                                                                           | The custom rules that apply package-wide, activated by every preset.                           |
+| `kolibriComponentConfigs()`                                                                                                                    | Config blocks with the component-scoped custom rules, appended by every TypeScript preset.     |
 | `defaultIgnores`                                                                                                                               | The shared ignore patterns: `dist/**`, `node_modules/**`, `**/assets/**`.                      |
 | `baseRules`                                                                                                                                    | The rules every preset applies (`eqeqeq`).                                                     |
 | `tsRecommendedRules`, `tsTypeCheckedRules`                                                                                                     | The rule sets `recommended` and `recommended-type-checked` of `@typescript-eslint`, to spread. |

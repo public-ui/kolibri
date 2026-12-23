@@ -61,4 +61,14 @@ describe('kolibri/layer-name-convention', () => {
 		const warnings = result.results[0].warnings.filter((w) => w.rule === 'kolibri/common-layer-name-convention');
 		assert.equal(warnings.length, 0);
 	});
+
+	it('ignores non-theme sources so the component package layers stay out of the theme convention', async () => {
+		const result = await stylelint.lint({
+			code: '@layer kol-component { .button { color: red; } }',
+			config,
+			codeFilename: '/repo/packages/components/src/components/button.scss',
+		});
+		const warnings = result.results[0].warnings.filter((w) => w.rule === 'kolibri/common-layer-name-convention');
+		assert.equal(warnings.length, 0);
+	});
 });

@@ -14,9 +14,11 @@ const meta = {
  * Custom stylelint rule to prevent :root selector usage in theme files:
  * - :root affects global scope and breaks web component encapsulation
  * - Use :host instead for proper component-scoped styling
- * - Applies to all SCSS files in src/ directory
+ * - Only applies to SCSS files of theme packages, marked by `pathPattern` (default "/packages/themes/")
  */
-const ruleFunction = (primaryOption) => {
+const defaultPathPattern = '/packages/themes/';
+
+const ruleFunction = (primaryOption, secondaryOptions) => {
 	return (root, result) => {
 		if (!primaryOption) return;
 
@@ -26,9 +28,9 @@ const ruleFunction = (primaryOption) => {
 		// Normalize path separators for cross-platform compatibility
 		const normalizedPath = filePath.replace(/\\/g, '/');
 
-		// Only apply to SCSS files in src directory
-		const isInSrc = normalizedPath.includes('/src/') && normalizedPath.endsWith('.scss');
-		if (!isInSrc) return;
+		// Only apply to SCSS files of the theme sources
+		const isThemeSource = normalizedPath.includes(secondaryOptions?.pathPattern ?? defaultPathPattern) && normalizedPath.endsWith('.scss');
+		if (!isThemeSource) return;
 
 		// Check for :root selectors
 		root.walkRules((rule) => {

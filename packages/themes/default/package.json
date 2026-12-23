@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/theme-default",
-	"version": "5.0.0-rc.5",
+	"version": "5.0.0-rc.8",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -41,7 +41,9 @@
 		"wcag"
 	],
 	"type": "module",
-	"sideEffects": false,
+	"sideEffects": [
+		"*.css"
+	],
 	"scripts": {
 		"build": "rollup -c",
 		"dev": "rollup -c --watch",

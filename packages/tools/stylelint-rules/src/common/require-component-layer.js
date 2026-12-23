@@ -26,13 +26,18 @@ function isInsideLayer(node, root, layerName) {
 /**
  * Custom stylelint rule to ensure component SCSS files use the correct @layer.
  *
+ * All options are optional; without them the target layer is derived from the
+ * file path, so the rule is fully active when enabled as a bare `true`:
+ *
  * Options:
  *   primaryOption: true
  *   secondaryOptions:
- *     layerName  {string} – required, e.g. "kol-component" or "kol-theme-component"
- *     pathPattern {string} – required, substring that must be present in the file path,
- *                            e.g. "/packages/components/src/components/" or "/src/components/"
- *     strict     {boolean} – optional (default true). When true every CSS rule/include is
+ *     layerName  {string} – target @layer; defaults to "kol-theme-component" for
+ *                           theme files (path contains "/themes/") and to
+ *                           "kol-component" otherwise.
+ *     pathPattern {string} – substring that must be present in the file path,
+ *                            default "/src/components/".
+ *     strict     {boolean} – default true. When true every CSS rule/include is
  *                            checked individually. When false only the presence of the layer
  *                            is checked (legacy behaviour for packages/components).
  */
@@ -40,17 +45,15 @@ const ruleFunction = (primaryOption, secondaryOptions) => {
 	return (root, result) => {
 		if (!primaryOption) return;
 
-		const layerName = secondaryOptions?.layerName;
-		const pathPattern = secondaryOptions?.pathPattern;
-		const strict = secondaryOptions?.strict !== false;
-
-		if (!layerName || !pathPattern) return;
-
 		const filePath = result.root.source.input.from;
 		if (!filePath) return;
 
 		const normalizedPath = filePath.replace(/\\/g, '/');
 		const fileName = path.basename(filePath);
+
+		const layerName = secondaryOptions?.layerName ?? (normalizedPath.includes('/themes/') ? 'kol-theme-component' : 'kol-component');
+		const pathPattern = secondaryOptions?.pathPattern ?? '/src/components/';
+		const strict = secondaryOptions?.strict !== false;
 
 		if (!normalizedPath.includes(pathPattern) || !fileName.endsWith('.scss')) return;
 
