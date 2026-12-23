@@ -1,7 +1,7 @@
 {
 	"name": "@public-ui/benchmark-tests",
 	"private": true,
-	"version": "5.0.0-rc.6",
+	"version": "5.0.0-rc.7",
 	"scripts": {
 		"build:deps": "pnpm --filter @public-ui/components --filter @public-ui/theme-default build",
 		"format": "prettier --check tests",
