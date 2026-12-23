@@ -14,9 +14,16 @@ type JsxTag = ts.JsxOpeningElement | ts.JsxSelfClosingElement;
  */
 class SelectSingleValueTask extends AbstractTask {
 	private constructor(identifier: string) {
-		super(identifier, 'Replace the list in "_value" of a "kol-select" without "_multiple" by a single value', SCRIPT_FILE_EXTENSIONS, '<3', [], {
-			appliesSinceMajor: 3,
-		});
+		super(
+			identifier,
+			'Replace the lists in "_value" and in the callbacks of a "kol-select" without "_multiple" by a single value',
+			SCRIPT_FILE_EXTENSIONS,
+			'<3',
+			[],
+			{
+				appliesSinceMajor: 3,
+			},
+		);
 	}
 
 	public static getInstance(): SelectSingleValueTask {
@@ -31,12 +38,15 @@ class SelectSingleValueTask extends AbstractTask {
 		forEachScript(baseDir, 'KolSelect', (source, file) => {
 			const callbacks = new Set<Callback>();
 			const edits: Edit[] = [];
+			const shared = this.getCallbacksOfMultipleSelects(source);
 			this.visitSingleSelects(source, (tag) => {
 				const value = this.getExpression(this.getAttribute(tag, '_value'));
 				if (value && ts.isArrayLiteralExpression(value) && value.elements.length === 1 && !ts.isSpreadElement(value.elements[0])) {
 					edits.push({ start: value.getStart(), end: value.getEnd(), text: value.elements[0].getText() });
 				}
-				this.getCallbacks(source, tag)?.forEach((callback) => callbacks.add(callback));
+				this.getCallbacks(tag)
+					?.filter((callback) => !shared.has(callback))
+					.forEach((callback) => callbacks.add(callback));
 			});
 			callbacks.forEach((callback) => edits.push(...this.unwrapValueCasts(callback)));
 			applyEdits(file, edits);
@@ -47,9 +57,10 @@ class SelectSingleValueTask extends AbstractTask {
 		const callbacks: string[] = [];
 		const lists: string[] = [];
 		forEachScript(baseDir, 'KolSelect', (source) => {
+			const shared = this.getCallbacksOfMultipleSelects(source);
 			this.visitSingleSelects(source, (tag) => {
 				const on = this.getAttribute(tag, '_on');
-				if (on && !this.getCallbacks(source, tag)?.every((callback) => this.receivesSingleValue(callback))) {
+				if (on && !this.getCallbacks(tag)?.every((callback) => !shared.has(callback) && this.receivesSingleValue(callback))) {
 					callbacks.push(getPosition(on));
 				}
 				const value = this.getAttribute(tag, '_value');
@@ -68,7 +79,7 @@ class SelectSingleValueTask extends AbstractTask {
 	}
 
 	/** Functions of the `_on` object, or nothing if the object or one of its functions is not defined in the file. */
-	private getCallbacks(source: ts.SourceFile, tag: JsxTag): Callback[] | undefined {
+	private getCallbacks(tag: JsxTag): Callback[] | undefined {
 		const on = this.getExpression(this.getAttribute(tag, '_on'));
 		if (!on || !ts.isObjectLiteralExpression(on)) {
 			return undefined;
@@ -78,9 +89,9 @@ class SelectSingleValueTask extends AbstractTask {
 			const callback = ts.isMethodDeclaration(property)
 				? property
 				: ts.isPropertyAssignment(property)
-					? this.resolveCallback(source, property.initializer)
+					? this.resolveCallback(tag, property.initializer)
 					: ts.isShorthandPropertyAssignment(property)
-						? this.resolveCallback(source, property.name)
+						? this.resolveCallback(tag, property.name)
 						: undefined;
 			if (!callback) {
 				return undefined;
@@ -90,32 +101,45 @@ class SelectSingleValueTask extends AbstractTask {
 		return callbacks;
 	}
 
-	/** The function itself, or the function a name refers to in the file. */
-	private resolveCallback(source: ts.SourceFile, expression: ts.Expression): Callback | undefined {
+	/** Functions of the `_on` objects of the `kol-select` elements with `_multiple`, which receive a list. */
+	private getCallbacksOfMultipleSelects(source: ts.SourceFile): Set<Callback> {
+		const callbacks = new Set<Callback>();
+		visit(source, (node) => {
+			if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'KolSelect' && !this.isSingle(node)) {
+				this.getCallbacks(node)?.forEach((callback) => callbacks.add(callback));
+			}
+		});
+		return callbacks;
+	}
+
+	/** The function itself, or the function a name refers to in the nearest enclosing scope of the tag. */
+	private resolveCallback(tag: JsxTag, expression: ts.Expression): Callback | undefined {
 		if (ts.isArrowFunction(expression) || ts.isFunctionExpression(expression)) {
 			return expression;
 		}
 		if (!ts.isIdentifier(expression)) {
 			return undefined;
 		}
-		let callback: Callback | undefined;
-		visit(source, (node) => {
-			if (callback) {
-				return;
+		for (let scope: ts.Node | undefined = tag; scope; scope = scope.parent) {
+			if (ts.isBlock(scope) || ts.isModuleBlock(scope) || ts.isSourceFile(scope)) {
+				for (const statement of scope.statements) {
+					if (ts.isFunctionDeclaration(statement) && statement.name?.text === expression.text) {
+						return statement;
+					}
+					if (ts.isVariableStatement(statement)) {
+						const declaration = statement.declarationList.declarations.find(
+							(declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === expression.text,
+						);
+						if (declaration) {
+							return declaration.initializer && (ts.isArrowFunction(declaration.initializer) || ts.isFunctionExpression(declaration.initializer))
+								? declaration.initializer
+								: undefined;
+						}
+					}
+				}
 			}
-			if (ts.isFunctionDeclaration(node) && node.name?.text === expression.text) {
-				callback = node;
-			} else if (
-				ts.isVariableDeclaration(node) &&
-				ts.isIdentifier(node.name) &&
-				node.name.text === expression.text &&
-				node.initializer &&
-				(ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer))
-			) {
-				callback = node.initializer;
-			}
-		});
-		return callback;
+		}
+		return undefined;
 	}
 
 	/** Name of the parameter behind the event, which receives the value. */
@@ -206,14 +230,15 @@ class SelectSingleValueTask extends AbstractTask {
 
 	private visitSingleSelects(source: ts.SourceFile, callback: (tag: JsxTag) => void): void {
 		visit(source, (node) => {
-			if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'KolSelect') {
-				const multiple = this.getAttribute(node, '_multiple');
-				const isSingle = !multiple || this.getExpression(multiple)?.kind === ts.SyntaxKind.FalseKeyword;
-				if (isSingle) {
-					callback(node);
-				}
+			if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === 'KolSelect' && this.isSingle(node)) {
+				callback(node);
 			}
 		});
+	}
+
+	private isSingle(tag: JsxTag): boolean {
+		const multiple = this.getAttribute(tag, '_multiple');
+		return !multiple || this.getExpression(multiple)?.kind === ts.SyntaxKind.FalseKeyword;
 	}
 
 	private getAttribute(tag: JsxTag, name: string): ts.JsxAttribute | undefined {

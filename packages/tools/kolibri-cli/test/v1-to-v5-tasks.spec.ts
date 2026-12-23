@@ -190,6 +190,27 @@ export const Form = () => (
 		assert.deepStrictEqual(messages.match(/ callbacks\.tsx:\d+$/gm), [' callbacks.tsx:13', ' callbacks.tsx:14', ' callbacks.tsx:15']);
 	});
 
+	it('keeps the callbacks a kol-select with _multiple shares and resolves names in the scope of the tag', () => {
+		const source = `const handleShared = (_event: Event, value: unknown) => setShared((value as [string])[0]);
+export const First = () => {
+	const handleChange = (_event: Event, value: unknown) => setFirst((value as [string])[0]);
+	return <KolSelect _on={{ onChange: handleChange }} />;
+};
+export const Second = () => {
+	const handleChange = (_event: Event, value: unknown) => setSecond(value as string[]);
+	return (
+		<>
+			<KolSelect _on={{ onChange: handleChange }} />
+			<KolSelect _on={{ onChange: handleShared }} />
+			<KolSelect _multiple _on={{ onChange: handleShared }} />
+		</>
+	);
+};`;
+		const { files, messages } = migrate([SelectSingleValue], { 'scopes.tsx': source });
+		assert.strictEqual(files['scopes.tsx'], source.replace('setFirst((value as [string])[0])', 'setFirst(value as string)'));
+		assert.deepStrictEqual(messages.match(/ scopes\.tsx:\d+$/gm), [' scopes.tsx:10', ' scopes.tsx:11']);
+	});
+
 	it('converts sort to compareFn and reports the functions it cannot convert', () => {
 		const { files, messages } = migrate([TableSortToCompareFn], {
 			'table.tsx': `const HEADERS: KoliBriTableHeaders = { horizontal: [[
