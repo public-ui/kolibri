@@ -520,7 +520,7 @@ Please give us feedback, if you have problems with the migration: [GitHub Issues
 
 ## Dry run
 
-`kolibri migrate <path> --dry-run` shows the changes as a diff and the content of the report. The migration then runs on a copy of your project in the temporary folder of your system. Your project stays unchanged, so uncommitted changes are allowed. The dry run neither installs dependencies nor executes the commands of the tasks, and it needs a relative `<path>` within the current directory.
+`kolibri migrate <path> --dry-run` shows the changes as a diff and the content of the report. The migration then runs on a copy of your project in the temporary folder of your system. Your project stays unchanged, so uncommitted changes are allowed. The dry run neither installs dependencies nor executes the commands of the tasks, and it needs a relative `<path>` within the current directory. A Prettier configuration above the current directory is not copied, so the formatting of the diff can differ from the migration.
 
 After the migration you can check the result with `git status` and `git diff`.
 

@@ -129,8 +129,9 @@ Source folder to migrate: ${baseDir}
 				/**
 				 * Migrates the project in the current working directory.
 				 * @param getDiff returns the changes, only defined for a dry run
+				 * @param project folder of the project, only defined for a dry run
 				 */
-				async function migrateProject(getDiff?: () => string): Promise<void> {
+				async function migrateProject(getDiff?: () => string, project?: string): Promise<void> {
 					const configFile = path.resolve(process.cwd(), '.kolibri.config.json');
 					let config: Configuration = {};
 					if (fs.existsSync(configFile)) {
@@ -256,7 +257,9 @@ Modified files: ${MODIFIED_FILES.size}`);
 We try to format the modified files with prettier...`);
 
 							try {
-								child_process.execFileSync('npx', ['prettier', '-w', ...Array.from(MODIFIED_FILES)], {
+								// The launchers of pnpm in `.bin` use relative paths, which do not resolve through the linked `node_modules` of a dry run.
+								const prefix = project ? ['--prefix', project] : [];
+								child_process.execFileSync('npx', [...prefix, 'prettier', '-w', ...Array.from(MODIFIED_FILES)], {
 									encoding: 'utf-8',
 								});
 								console.log(`Modified files have been formatted.`);

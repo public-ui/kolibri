@@ -27,9 +27,9 @@ function copyProject(source: string, target: string): void {
 
 /**
  * Runs the migration on a copy of the project in the temporary folder of the system.
- * @param migrate receives a function that returns the changes as a diff, to be called when the migration is done
+ * @param migrate receives a function that returns the changes as a diff, to be called when the migration is done, and the folder of the project
  */
-export async function runOnCopy(baseDir: string, migrate: (getDiff: () => string) => Promise<void>): Promise<void> {
+export async function runOnCopy(baseDir: string, migrate: (getDiff: () => string, project: string) => Promise<void>): Promise<void> {
 	const project = process.cwd();
 	if (path.relative(project, path.resolve(baseDir)).split(path.sep)[0] === '..' || path.isAbsolute(baseDir)) {
 		throw logAndCreateError('The dry run needs a relative source folder within the current directory.');
@@ -63,7 +63,7 @@ export async function runOnCopy(baseDir: string, migrate: (getDiff: () => string
 			removeModules();
 			git('add', '--all', '--intent-to-add');
 			return git('diff', '--no-ext-diff', `--color=${process.stdout.isTTY ? 'always' : 'never'}`);
-		});
+		}, project);
 	} finally {
 		setDryRun(false);
 		process.chdir(project);

@@ -46,21 +46,28 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 		project = path.join(root, 'project');
 		fs.cpSync(FIXTURE, project, { recursive: true });
 		fs.writeFileSync(path.join(project, 'pnpm-lock.yaml'), '');
-		fs.symlinkSync(MODULES, path.join(project, 'node_modules'), 'junction');
+		const modules = path.join(project, 'node_modules');
+		fs.mkdirSync(path.join(modules, '.bin'), { recursive: true });
+		fs.readdirSync(MODULES)
+			.filter((name) => !name.startsWith('.'))
+			.forEach((name) => fs.symlinkSync(path.join(MODULES, name), path.join(modules, name), 'junction'));
 		child_process.execFileSync('git', ['init', '--quiet'], { cwd: project });
 
 		const bin = path.join(root, 'bin');
 		fs.mkdirSync(bin);
 		fs.writeFileSync(path.join(bin, 'pnpm.js'), PNPM_STUB);
+		fs.writeFileSync(path.join(bin, 'prettier.js'), `require(${JSON.stringify(path.join(MODULES, 'prettier/bin/prettier.cjs'))});`);
+		// Leads out of the project by a relative path, like the launchers pnpm creates in a workspace.
+		fs.writeFileSync(path.join(modules, '.bin/prettier'), `#!/bin/sh\nexec "${process.execPath}" "$(dirname "$0")/../../../bin/prettier.js" "$@"\n`, {
+			mode: 0o755,
+		});
+		fs.writeFileSync(path.join(modules, '.bin/prettier.cmd'), `@"${process.execPath}" "%~dp0..\\..\\..\\bin\\prettier.js" %*\r\n`);
 		fs.writeFileSync(path.join(bin, 'pnpm'), `#!/bin/sh\nexec "${process.execPath}" "${path.join(bin, 'pnpm.js')}" "$@"\n`, { mode: 0o755 });
 		fs.writeFileSync(path.join(bin, 'pnpm.cmd'), `@"${process.execPath}" "${path.join(bin, 'pnpm.js')}" %*\r\n`);
 		env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, PNPM_CALLS: path.join(root, 'pnpm-calls') };
 	});
 
-	after(() => {
-		fs.rmSync(path.join(project, 'node_modules'), { force: true });
-		fs.rmSync(root, { force: true, recursive: true });
-	});
+	after(() => fs.rmSync(root, { force: true, recursive: true }));
 
 	it('shows the changes and the report in a dry run without touching the project', () => {
 		const files = readFiles(project);
@@ -69,7 +76,8 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 		assert.deepStrictEqual(readFiles(project), files);
 		assert.doesNotMatch(fs.readFileSync(env.PNPM_CALLS as string, 'utf8'), /install/);
 		assert.match(output, /minimumReleaseAge/);
-		assert.match(output, /^\+.*<KolTableStateful _label="Persons"/m);
+		assert.match(output, /^\+.*<KolTableStateful/m);
+		assert.match(output, /Modified files have been formatted/);
 		assert.match(output, /^# KoliBri migration report$/m);
 	});
 
