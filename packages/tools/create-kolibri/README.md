@@ -17,16 +17,22 @@ Ohne `--template` fragt die CLI das Projekt interaktiv ab.
 
 ### Templates
 
-| Template       | Framework                                  | Formular-Binding            |
-| -------------- | ------------------------------------------ | --------------------------- |
-| `angular`      | Angular 22, native Web Components          | Unkontrolliert + Validierung |
-| `astro`        | Astro 7, Client-Scripts                    | Properties + DOM-Events     |
-| `html`         | Reines HTML/JS, kein Bundler               | Properties + DOM-Events     |
-| `nextjs`       | Next.js (App Router, Client-Rendering)     | React Hook Form             |
-| `nuxt`         | Nuxt 4, Client-Plugin                      | Eingabebindung per Event    |
-| `react`        | React 19 + Vite                            | React Hook Form             |
-| `react-router` | React Router 8 (Framework-Mode, echtes SSR)| React Hook Form             |
-| `vue`          | Vue 3 + Vite                               | Eingabebindung per Event    |
+| Template          | Framework                                         | Formular-Binding             |
+| ----------------- | ------------------------------------------------- | ---------------------------- |
+| `angular`         | Angular 22, native Web Components                 | Unkontrolliert + Validierung |
+| `astro`           | Astro 7, Client-Scripts                           | Properties + DOM-Events      |
+| `express`         | Express 5 + `@public-ui/hydrate` (SSR)            | Client-Validierung           |
+| `html`            | Reines HTML/JS, kein Bundler                      | Properties + DOM-Events      |
+| `nextjs`          | Next.js (App Router, Client-Rendering)            | React Hook Form              |
+| `nuxt`            | Nuxt 4, Client-Plugin                             | Eingabebindung per Event     |
+| `preact`          | Preact 10 + Vite                                  | Hook-Bindings                |
+| `react`           | React 19 + Vite                                   | React Hook Form              |
+| `react-hook-form` | React 19 + Vite + Zod                             | React Hook Form + Zod-Schema |
+| `react-router`    | React Router 8 (Framework-Mode, echtes SSR)       | React Hook Form              |
+| `solid`           | SolidJS + Vite                                    | Signal-Bindings              |
+| `svelte`          | Svelte 5 + Vite                                   | Rune-Bindings                |
+| `theme`           | KoliBri-Theme-Paket (Toolchain wie theme-default) | —                            |
+| `vue`             | Vue 3 + Vite                                      | Eingabebindung per Event     |
 
 ### Optionen
 

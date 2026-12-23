@@ -20,11 +20,11 @@ export const printError = (message: string): void => {
 	console.error(`\n❌ ${message}\n`);
 };
 
-export const printHelp = (version: string): void => {
+export const printHelp = (version: string, templateNames: string[]): void => {
 	console.log(`Usage: npm create kolibri@latest <project-name> -- --template <name>
 
 Options:
-  -t, --template <name>   Template to use (${['angular', 'astro', 'html', 'nextjs', 'nuxt', 'react', 'react-router', 'vue'].join(', ')})
+  -t, --template <name>   Template to use (${templateNames.join(', ')})
   --install               Install dependencies right after unpacking
   --force                 Overwrite a non-empty target directory
   -h, --help              Show this help

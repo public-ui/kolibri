@@ -1,0 +1,19 @@
+@use '../mixins/kol-table-stateless-wc' as *;
+
+@layer kol-theme-component {
+	:host * {
+		font-family: var(--font-family);
+		line-height: var(--line-height);
+	}
+
+	@media (width >=1024px) {
+		div.pagination .kol-pagination {
+			display: flex;
+			align-items: center;
+		}
+	}
+}
+
+@layer kol-theme-component {
+	@include kol-table-stateless-wc;
+}

@@ -48,8 +48,23 @@ test('unpacking an unknown template fails', () => {
 	assert.throws(() => unpackTemplate('does-not-exist', path.join(createWorkspace(), 'app'), VERSION, 'app'), /Unknown template/);
 });
 
-test('the registry holds exactly the round-one templates with unique names', () => {
-	assert.deepEqual(templateNames().sort(), ['angular', 'astro', 'html', 'nextjs', 'nuxt', 'react', 'react-router', 'vue']);
+test('the registry holds exactly the registered templates with unique names', () => {
+	assert.deepEqual(templateNames().sort(), [
+		'angular',
+		'astro',
+		'express',
+		'html',
+		'nextjs',
+		'nuxt',
+		'preact',
+		'react',
+		'react-hook-form',
+		'react-router',
+		'solid',
+		'svelte',
+		'theme',
+		'vue',
+	]);
 	assert.equal(new Set(templates.map((entry) => entry.name)).size, templates.length);
 	assert.ok(templates.every((entry) => getTemplate(entry.name) === entry));
 });

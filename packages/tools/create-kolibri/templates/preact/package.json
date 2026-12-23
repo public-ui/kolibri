@@ -1,0 +1,33 @@
+{
+	"name": "create-kolibri-template-preact",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: Preact 10 with Vite and hook-based bindings.",
+	"scripts": {
+		"build": "tsc --noemit && vite build",
+		"dev": "vite",
+		"format": "prettier --check src index.html",
+		"lint": "tsc --noemit",
+		"preview": "vite preview",
+		"start": "npm run dev",
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs"
+	},
+	"dependencies": {
+		"@public-ui/components": "5.0.0-rc.5",
+		"@public-ui/preact": "5.0.0-rc.5",
+		"@public-ui/react-legacy": "5.0.0-rc.5",
+		"@public-ui/theme-default": "5.0.0-rc.5",
+		"preact": "10.29.8"
+	},
+	"devDependencies": {
+		"@preact/preset-vite": "2.10.6",
+		"@types/node": "26.6.12",
+		"prettier": "3.9.10",
+		"typescript": "5.9.3",
+		"vite": "8.4.5"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

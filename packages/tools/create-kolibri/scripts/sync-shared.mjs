@@ -22,24 +22,39 @@ const VALUE_FILES = ['form-values.ts', 'model.ts', 'showcase.css'];
 const TYPE_SCRIPT_TEMPLATES = ['astro'];
 /** The html template cannot compile TypeScript, so it receives a transpiled copy. */
 const JAVASCRIPT_TEMPLATE = 'html';
+/** The theme template ships its own content and takes no part in the shared showcase. */
+const NO_SHOWCASE_TEMPLATES = new Set(['theme']);
 /** Templates that keep their sources outside a `src` directory. */
 const SHARED_DIRS = { html: 'app', nextjs: 'app/shared', nuxt: 'app/shared', 'react-router': 'app/shared' };
 
+/** The express template needs the TypeScript model for the server and the transpiled values for the client. */
+const MULTI_TARGET_TEMPLATES = {
+	express: [
+		{ dir: 'src/shared', files: ['model.ts'] },
+		{ dir: 'app', files: ['form-values.js', 'model.js', 'showcase.css'] },
+	],
+};
+
 const syncTargets = (templateName) => {
-	if (templateName === JAVASCRIPT_TEMPLATE) {
-		return { dir: SHARED_DIRS[templateName], files: ['form-values.js', 'model.js', 'showcase.css', 'showcase.js'] };
+	if (MULTI_TARGET_TEMPLATES[templateName]) {
+		return MULTI_TARGET_TEMPLATES[templateName];
 	}
-	return {
-		dir: SHARED_DIRS[templateName] ?? 'src/shared',
-		files: TYPE_SCRIPT_TEMPLATES.includes(templateName) ? SOURCE_FILES : VALUE_FILES,
-	};
+	if (templateName === JAVASCRIPT_TEMPLATE) {
+		return [{ dir: SHARED_DIRS[templateName], files: ['form-values.js', 'model.js', 'showcase.css', 'showcase.js'] }];
+	}
+	return [
+		{
+			dir: SHARED_DIRS[templateName] ?? 'src/shared',
+			files: TYPE_SCRIPT_TEMPLATES.includes(templateName) ? SOURCE_FILES : VALUE_FILES,
+		},
+	];
 };
 
 const listTemplates = () => {
 	const dir = path.join(packageRoot, 'templates');
 	return existsSync(dir)
 		? readdirSync(dir, { withFileTypes: true })
-				.filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+				.filter((entry) => entry.isDirectory() && !entry.name.startsWith('.') && !NO_SHOWCASE_TEMPLATES.has(entry.name))
 				.map((entry) => entry.name)
 		: [];
 };
@@ -57,27 +72,28 @@ const check = process.argv.includes('--check');
 const drift = [];
 
 for (const templateName of listTemplates()) {
-	const target = syncTargets(templateName);
-	const targetRoot = path.join(packageRoot, 'templates', templateName, target.dir);
+	for (const target of syncTargets(templateName)) {
+		const targetRoot = path.join(packageRoot, 'templates', templateName, target.dir);
 
-	const buildEntries = target.files.map((file) => {
-		const sourceName = file.replace(/\.js$/, '.ts');
-		const sourcePath = path.join(sharedRoot, sourceName);
-		if (!existsSync(sourcePath)) {
-			throw new Error(`Missing shared source file: ${sourceName}`);
-		}
-		const content = file.endsWith('.js') ? transpile(sourcePath) : readFileSync(sourcePath, 'utf8');
-		return { file, content, targetPath: path.join(targetRoot, file) };
-	});
-
-	for (const { file, content, targetPath } of buildEntries) {
-		if (check) {
-			if (!existsSync(targetPath) || readFileSync(targetPath, 'utf8') !== content) {
-				drift.push(`templates/${templateName}/${target.dir}/${file}`);
+		const buildEntries = target.files.map((file) => {
+			const sourceName = file.replace(/\.js$/, '.ts');
+			const sourcePath = path.join(sharedRoot, sourceName);
+			if (!existsSync(sourcePath)) {
+				throw new Error(`Missing shared source file: ${sourceName}`);
 			}
-		} else {
-			mkdirSync(targetRoot, { recursive: true });
-			writeFileSync(targetPath, content);
+			const content = file.endsWith('.js') ? transpile(sourcePath) : readFileSync(sourcePath, 'utf8');
+			return { file, content, targetPath: path.join(targetRoot, file) };
+		});
+
+		for (const { file, content, targetPath } of buildEntries) {
+			if (check) {
+				if (!existsSync(targetPath) || readFileSync(targetPath, 'utf8') !== content) {
+					drift.push(`templates/${templateName}/${target.dir}/${file}`);
+				}
+			} else {
+				mkdirSync(targetRoot, { recursive: true });
+				writeFileSync(targetPath, content);
+			}
 		}
 	}
 }

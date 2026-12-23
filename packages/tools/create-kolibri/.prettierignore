@@ -14,3 +14,7 @@ templates/*/public
 templates/html/app/model.js
 templates/html/app/showcase.js
 templates/html/app/form-values.js
+
+# Transpiled by sync-shared from shared/*.ts
+templates/express/app/model.js
+templates/express/app/form-values.js

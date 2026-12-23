@@ -92,7 +92,7 @@ const runCli = async (): Promise<void> => {
 	}
 
 	if (args.help) {
-		printHelp(version);
+		printHelp(version, templateNames());
 		return;
 	}
 	if (args.version) {
