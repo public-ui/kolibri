@@ -2,7 +2,7 @@
 	"schema": 1,
 	"state": "success",
 	"description": "1 visual changes approved by deleonio",
-	"computedAt": "2026-12-23T12:08:45.201Z",
+	"computedAt": "2026-12-23T12:20:03.577Z",
 	"pr": 11998,
 	"head": "90e1218ac49a2589be5951c2bafbccdccb1cd929",
 	"digest": "sha256:5d78fc91df15eb24de79f78f98f12c5271cb873acccdd363e0fd3a3162b821c2",
