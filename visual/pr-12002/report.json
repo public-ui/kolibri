@@ -1,11 +1,11 @@
 {
 	"schema": 1,
 	"pr": 12002,
-	"head": "9374078dc407c6219381e934e02257e842aeba53",
+	"head": "a952d531b3804f1209c343f69f2b57ac641315b2",
 	"repository": "public-ui/kolibri",
-	"runId": 51426967410,
-	"generatedAt": "2026-12-23T20:22:31.755Z",
-	"digest": "sha256:06da94172e6b68ba54febe5de54be02c4c750be43854360b8d51ab77c76507ee",
+	"runId": 51434975879,
+	"generatedAt": "2026-12-23T21:16:37.929Z",
+	"digest": "sha256:5d78fc91df15eb24de79f78f98f12c5271cb873acccdd363e0fd3a3162b821c2",
 	"baseline": {
 		"sha": "c1fd72b6dd550edeb354fc187ae68a8233d7e992",
 		"ref": "develop",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2703,
-		"changed": 0,
+		"unchanged": 2702,
+		"changed": 1,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -2799,13 +2799,13 @@
 				}
 			},
 			"summary": {
-				"unchanged": 461,
-				"changed": 0,
+				"unchanged": 460,
+				"changed": 1,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:e422d41b6788067ae3a6c231e6efe433b97fc39dd4ebb44807828cf13d375a2a",
+			"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5359,9 +5359,14 @@
 				},
 				{
 					"name": "table-stateless-with-selection-selected-AAA1001--selection",
-					"route": "table-stateless-with-selection-selected-AAA1001",
-					"status": "unchanged",
-					"hash": "sha256:234cc089ad094aeec9d7cd348370383e85a45c03b83ed5e67ac677c38a10070f"
+					"route": "table/stateless-with-selection?selected=AAA1001",
+					"status": "changed",
+					"hash": "sha256:c319242c9285dd60de96e491ef290054fec96b48379ae1e334becc8ff46d18e4",
+					"diffPixels": 315,
+					"diffRatio": 0.00092,
+					"expected": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.expected.png",
+					"actual": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.actual.png",
+					"diff": "theme-default/table-stateless-with-selection-selected-AAA1001--selection.diff.png"
 				},
 				{
 					"name": "table-stateless-with-single-selection--single-selection",
