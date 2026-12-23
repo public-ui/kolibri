@@ -39,7 +39,7 @@ export type Tag = {
 	start: number;
 };
 
-const JSX_EXTENSIONS = ['.jsx', '.tsx'];
+const JSX_EXTENSIONS = ['.js', '.jsx', '.tsx'];
 const REMOVED_PREFIX = 'data-removed-';
 /** Attributes of an opening tag. A `>` within quotation marks does not end the tag. */
 const TEMPLATE_ATTRIBUTES = `(?:"[^"]*"|'[^']*'|[^"'>])*`;

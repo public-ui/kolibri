@@ -3,6 +3,7 @@ import ts from 'typescript';
 import { getBreakingChangesUrl } from '../../../shares/docs';
 import { reportPositions } from '../../../shares/reuse';
 import { applyEdits, Edit, forEachScript, getPosition, SCRIPT_FILE_EXTENSIONS, visit } from '../../../shares/script';
+import { visitHeaderCells } from '../../../shares/table';
 import { AbstractTask } from '../../abstract-task';
 
 /** Signature of `compareFn`. The assertion to it takes a row type that is an interface only by way of `unknown`. */
@@ -53,16 +54,10 @@ class TableSortToCompareFnTask extends AbstractTask {
 	}
 
 	private visitHeaderCellSorts(source: ts.SourceFile, callback: (property: ts.ObjectLiteralElementLike, hasKey: boolean) => void): void {
-		if (!/KolTable|KoliBriTable/.test(source.text)) {
-			return;
-		}
-		visit(source, (node) => {
-			if (ts.isObjectLiteralExpression(node)) {
-				const getProperty = (name: string) => node.properties.find((property) => property.name?.getText().replace(/['"]/g, '') === name);
-				const sort = getProperty('sort');
-				if (sort && getProperty('label')) {
-					callback(sort, getProperty('key') !== undefined);
-				}
+		visitHeaderCells(source, (getProperty) => {
+			const sort = getProperty('sort');
+			if (sort) {
+				callback(sort, getProperty('key') !== undefined);
 			}
 		});
 	}

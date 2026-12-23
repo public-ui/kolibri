@@ -32,6 +32,23 @@ export function visit(node: ts.Node, callback: (node: ts.Node) => void): void {
 	ts.forEachChild(node, (child) => visit(child, callback));
 }
 
+/** Comments of the file without the ones that document code (JSDoc). */
+export function getComments(source: ts.SourceFile): { start: number; text: string }[] {
+	const comments = new Map<number, string>();
+	const visitTokens = (node: ts.Node): void => {
+		const children = node.getChildren(source);
+		if (children.length > 0) {
+			children.forEach(visitTokens);
+		} else if (node.kind !== ts.SyntaxKind.JsxText) {
+			[...(ts.getLeadingCommentRanges(source.text, node.pos) ?? []), ...(ts.getTrailingCommentRanges(source.text, node.pos) ?? [])]
+				.filter(({ end }) => end <= node.getStart(source))
+				.forEach(({ end, pos }) => comments.set(pos, source.text.slice(pos, end)));
+		}
+	};
+	visitTokens(source);
+	return Array.from(comments, ([start, text]) => ({ start, text })).filter(({ text }) => !text.startsWith('/**'));
+}
+
 /** Writes the edits to the file. An edit within the range of another one is dropped. */
 export function applyEdits(file: string, edits: Edit[]): void {
 	if (edits.length === 0) {

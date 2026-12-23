@@ -8,6 +8,10 @@ import { visit } from './script';
 export type ComponentApi = {
 	/** Properties in camel case by tag name in kebab case. The value tells whether the property is required. */
 	components: Map<string, Map<string, boolean>>;
+	/** Names the package exports. Missing if its entry point was not found. */
+	exports?: Set<string>;
+	/** Paths of the package that may be imported, e.g. `.` or `./assets/*`. */
+	paths: string[];
 	version: string;
 };
 
@@ -24,6 +28,22 @@ function getPackageFolders(): string[] {
 	return folders;
 }
 
+/** Names the entry point of the types exports, including the ones it re-exports. */
+function readExports(entryPoint: string): Set<string> | undefined {
+	const program = ts.createProgram([entryPoint], { noLib: true, skipLibCheck: true, types: [] });
+	const source = program.getSourceFile(entryPoint);
+	const symbol = source && program.getTypeChecker().getSymbolAtLocation(source);
+	return (
+		symbol &&
+		new Set(
+			program
+				.getTypeChecker()
+				.getExportsOfModule(symbol)
+				.map(({ name }) => name),
+		)
+	);
+}
+
 /**
  * Reads the API of the components from the package of the project or, before the installation, from the one of the CLI.
  * The type declarations are the source, because the `custom-elements.json` misses the properties without an attribute.
@@ -33,8 +53,10 @@ export function readComponentApi(targetVersion: string): ComponentApi | undefine
 	const candidates = getPackageFolders().flatMap((folder) => {
 		const declarations = path.join(folder, 'dist/types/components.d.ts');
 		try {
-			const { version } = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8')) as { version: string };
-			return semver.major(version) === semver.major(targetVersion) && fs.existsSync(declarations) ? [{ declarations, version }] : [];
+			const { exports = {}, version } = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8')) as { exports?: object; version: string };
+			return semver.major(version) === semver.major(targetVersion) && fs.existsSync(declarations)
+				? [{ declarations, folder, paths: Object.keys(exports), version }]
+				: [];
 		} catch {
 			return [];
 		}
@@ -64,5 +86,5 @@ export function readComponentApi(targetVersion: string): ComponentApi | undefine
 			}
 		});
 	});
-	return { components, version: candidate.version };
+	return { components, exports: readExports(path.join(candidate.folder, 'dist/types/index.d.ts')), paths: candidate.paths, version: candidate.version };
 }

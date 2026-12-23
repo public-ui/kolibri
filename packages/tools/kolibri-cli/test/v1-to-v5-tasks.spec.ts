@@ -193,4 +193,27 @@ const logo = <KolLogo _org="BMF" />;`;
 			'input.html': `<kol-input-text [_msg]="error ? { _type: 'error', _description: error } : undefined" [_label]="label"></kol-input-text>`,
 		});
 	});
+
+	it('migrates the JSX of .js files', () => {
+		const { files } = migrate([...v1Tasks, ...v3Tasks, ...v4Tasks], {
+			'app.js': `import { KolButton, KolModal } from '@public-ui/react';\nexport const App = () => <KolModal _label="A"><KolButton _icon="a" _iconOnly _label="B" /></KolModal>;\n`,
+		});
+		assert.strictEqual(
+			files['app.js'],
+			`import { KolButton, KolDialog } from '@public-ui/react';\nexport const App = () => <KolDialog _label="A"><KolButton _icons="a" _hideLabel _label="B" /></KolDialog>;\n`,
+		);
+	});
+
+	it('converts the width of table header cells and reports what has no successor', () => {
+		const createCode = (width: string) => `import { KolModal, KolTable } from '@public-ui/react';
+const headers = { horizontal: [[{ label: 'A', width: ${width} }, { label: 'B', width: '10em' }, { asTd: true, label: 'C' }]] };
+const open = () => { ref.current._activeElement = button; };
+const style = { width: '20px' };
+`;
+		const { files, messages } = migrate([...v3Tasks, ...v4Tasks], { 'table.tsx': createCode(`'150px'`) });
+		assert.strictEqual(files['table.tsx'], createCode('150').replace('KolModal', 'KolDialog'));
+		assert.match(messages, /"width" as a number[^]*?table\.tsx:2/);
+		assert.match(messages, /"asTd"[^]*?table\.tsx:2/);
+		assert.match(messages, /"_activeElement"[^]*?table\.tsx:3/);
+	});
 });

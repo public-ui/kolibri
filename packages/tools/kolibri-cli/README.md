@@ -256,7 +256,9 @@ The migration writes the file `kolibri-migration.md` to your project root and re
 
 - failed commands and other errors
 - components and properties the target version does not support, and missing required properties
+- imports from `@public-ui/components` the target version does not export
 - code marked with `data-removed-`
+- components in the comments of JSX files, which the migration does not change
 - notes of the migration tasks, such as the usages of removed components
 
 The report compares the names of the components and properties in JSX, HTML and Vue files with the types of the target version. It does not check their values, callbacks and styles, nor properties set with a spread or by a script. Run your type check, build and tests as well.

@@ -1,12 +1,24 @@
 import semver from 'semver';
+import ts from 'typescript';
 
 import { FileExtension, MARKUP_EXTENSIONS } from '../types';
 import { removedComponentTasks } from './runner/tasks/common/removed-components';
-import { readComponentApi } from './shares/component-api';
+import { ComponentApi, readComponentApi } from './shares/component-api';
 import { getBreakingChangesUrl, getComponentUrl } from './shares/docs';
 import { findKoliBriElements } from './shares/elements';
 import { filterFilesByExt, POST_MESSAGES, PostMessage } from './shares/reuse';
-import { findMatches, SCRIPT_FILE_EXTENSIONS } from './shares/script';
+import {
+	findMatches,
+	forEachScript,
+	formatPosition,
+	getComments,
+	getImportedName,
+	getNamedImports,
+	getPosition,
+	SCRIPT_FILE_EXTENSIONS,
+} from './shares/script';
+
+const COMPONENTS_PACKAGE = '@public-ui/components';
 
 export const REPORT_FILE = 'kolibri-migration.md';
 
@@ -27,6 +39,54 @@ function getMarkedCode(baseDir: string, docs: string): Finding[] {
 			reason: `\`${match}\` marks code the target version does not support. Replace or delete it.`,
 		})),
 	);
+}
+
+/** Finds the components in comments of JSX files. The tasks do not change comments. */
+function getCommentedCode(baseDir: string, docs: string): Finding[] {
+	const findings = new Map<string, Finding>();
+	['<Kol', '<kol-'].forEach((keyword) =>
+		forEachScript(baseDir, keyword, (source, file) => {
+			if (!/\.(js|jsx|tsx)$/.test(file)) {
+				return;
+			}
+			getComments(source).forEach(({ start, text }) =>
+				Array.from(text.matchAll(/<(Kol[A-Z][A-Za-z]*|kol-[a-z-]+)/g), ({ 1: name, index }) => {
+					const position = formatPosition(file, source.getLineAndCharacterOfPosition(start + index).line + 1);
+					findings.set(`${position} ${name}`, { docs, position, reason: `\`${name}\` is commented out and was not migrated.` });
+				}),
+			);
+		}),
+	);
+	return Array.from(findings.values());
+}
+
+/** Checks the imports from the components package against the exports of the target version. */
+function getMissingExports(baseDir: string, { exports, paths }: ComponentApi, docs: string): Finding[] {
+	const findings: Finding[] = [];
+	const reportedNames = removedComponentTasks.filter((task) => task.getStatus() === 'done').flatMap(({ names }) => names);
+	const isPath = (specifier: string) =>
+		paths.length === 0 || paths.some((path) => (path.endsWith('*') ? specifier.startsWith(path.slice(0, -1)) : specifier === path));
+
+	forEachScript(baseDir, COMPONENTS_PACKAGE, (source) => {
+		source.statements.filter(ts.isImportDeclaration).forEach((statement) => {
+			const { text } = statement.moduleSpecifier as ts.StringLiteral;
+			if (text.startsWith(`${COMPONENTS_PACKAGE}/`) && !isPath(text.replace(COMPONENTS_PACKAGE, '.'))) {
+				findings.push({ docs, position: getPosition(statement), reason: `\`${text}\` is no path the package exports.` });
+			}
+		});
+		if (exports) {
+			getNamedImports(source, (specifier) => specifier === COMPONENTS_PACKAGE)
+				.filter((specifier) => !exports.has(getImportedName(specifier)) && !reportedNames.includes(getImportedName(specifier)))
+				.forEach((specifier) =>
+					findings.push({
+						docs,
+						position: getPosition(specifier),
+						reason: `\`${COMPONENTS_PACKAGE}\` does not export \`${getImportedName(specifier)}\`. Derive the type of a property from the element, e.g. \`HTMLKolAlertElement['_type']\`.`,
+					}),
+				);
+		}
+	});
+	return findings;
 }
 
 /** Checks the components in the code against the API of the target version. */
@@ -87,9 +147,11 @@ export function createReport({ baseDir, currentVersion, targetVersion }: ReportO
 	const errors = messages.filter(({ type }) => type === 'error');
 	const hints = messages.filter(({ type }) => type !== 'error');
 	const api = readComponentApi(targetVersion);
-	const sections = [...(api ? getApiSections(baseDir, api.components, docs) : []), { findings: getMarkedCode(baseDir, docs), title: 'Marked code' }].filter(
-		({ findings }) => findings.length > 0,
-	);
+	const sections = [
+		...(api ? [...getApiSections(baseDir, api.components, docs), { findings: getMissingExports(baseDir, api, docs), title: 'Missing exports' }] : []),
+		{ findings: getMarkedCode(baseDir, docs), title: 'Marked code' },
+		{ findings: getCommentedCode(baseDir, docs), title: 'Commented-out code' },
+	].filter(({ findings }) => findings.length > 0);
 
 	const majors = Array.from({ length: Math.max(0, targetMajor - semver.major(currentVersion)) }, (_, index) => semver.major(currentVersion) + index + 1);
 	const parts = [
