@@ -1,1 +1,0 @@
-import{c as e}from"./index-0kFV0W3i-x_5grCV1.js";var t=class{constructor(n){new.target===t&&e(this,n)}};export{t as test_component};
