@@ -63,7 +63,6 @@ jobs:
         packages/themes/desy
         packages/themes/ecl
         packages/themes/kern
-        packages/themes
         packages/samples/react
         packages/tools/visual-tests
     permissions:
