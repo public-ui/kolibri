@@ -3,7 +3,6 @@ import path from 'path';
 import ts from 'typescript';
 
 import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, FileExtension, MARKUP_EXTENSIONS } from '../../types';
-import { getInlineTemplates, toFileEdits } from './inline-templates';
 import { filterFilesByExt, kebabToCamelCase, kebabToCapitalCase } from './reuse';
 import { applyEdits, Edit, parseScript, visit } from './script';
 
@@ -196,22 +195,17 @@ function getTags(file: string, content: string, name: string, isComponent: boole
 }
 
 /**
- * Applies the edits to every usage of the tag in JSX, HTML and Vue files and in the inline templates of Angular, as a
- * component as well as a custom element.
+ * Applies the edits to every usage of the tag in JSX, HTML and Vue files, as a component as well as a custom element.
  * @returns The number of modified files
  */
 export function editTags(baseDir: string, tag: string, getEdits: (tag: Tag) => Edit[]): number {
-	return filterFilesByExt(baseDir, [...MARKUP_EXTENSIONS, 'ts']).filter((file) => {
+	return filterFilesByExt(baseDir, MARKUP_EXTENSIONS).filter((file) => {
 		const content = fs.readFileSync(file, 'utf8');
 		const hasExtension = (extensions: FileExtension[]) => extensions.some((extension) => path.extname(file) === `.${extension}`);
-		const edits = hasExtension(['ts'])
-			? getInlineTemplates(file, content).flatMap((template) =>
-					getTemplateTags(template.text, tag, false).flatMap((element) => toFileEdits(template, getEdits(element))),
-				)
-			: [
-					...(hasExtension(COMPONENT_FILE_EXTENSIONS) ? getTags(file, content, kebabToCapitalCase(tag), true) : []),
-					...(hasExtension(CUSTOM_ELEMENT_FILE_EXTENSIONS) ? getTags(file, content, tag, false) : []),
-				].flatMap(getEdits);
+		const edits = [
+			...(hasExtension(COMPONENT_FILE_EXTENSIONS) ? getTags(file, content, kebabToCapitalCase(tag), true) : []),
+			...(hasExtension(CUSTOM_ELEMENT_FILE_EXTENSIONS) ? getTags(file, content, tag, false) : []),
+		].flatMap(getEdits);
 		applyEdits(file, edits);
 		return edits.length > 0;
 	}).length;

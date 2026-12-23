@@ -62,7 +62,7 @@ export class ReportRemovedComponentTask extends AbstractTask {
 				});
 			});
 		});
-		const templates: FileExtension[] = ['html', 'ts', 'vue', 'xhtml'];
+		const templates: FileExtension[] = ['html', 'vue', 'xhtml'];
 		filterFilesByExt(path.resolve(process.cwd(), baseDir), templates).forEach((file) => {
 			findLines(file, new RegExp(`<(${component}|${this.tag})(?![\\w-])`)).forEach((position) => positions.add(position));
 		});

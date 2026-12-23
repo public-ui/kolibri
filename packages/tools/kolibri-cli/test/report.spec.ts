@@ -80,7 +80,7 @@ const d = <KolGone />;`,
 		assert.ok(report.includes('BREAKING_CHANGES.v4.md'));
 	});
 
-	it('lists missing exports, commented-out components and the elements of inline templates', () => {
+	it('lists missing exports and commented-out components', () => {
 		createProject({
 			...COMPONENTS,
 			'node_modules/@public-ui/components/dist/types/index.d.ts': `export * from './kolibri';`,
@@ -91,15 +91,13 @@ import type { HeadingLevel } from '@public-ui/components/dist/types/heading-leve
 import '@public-ui/components/assets/a.css';
 const a = <div>{/* <KolInputText
 	_old /> */}</div>;`,
-			'src/b.component.ts': '@Component({ template: `\n<kol-input-text [_label]="label" _old></kol-input-text>` })\nexport class B {}',
 		});
 		const report = getReport();
 
-		assert.deepStrictEqual(report.match(/^## .*/gm), ['## Unknown properties (1)', '## Missing exports (2)', '## Commented-out code (1)']);
+		assert.deepStrictEqual(report.match(/^## .*/gm), ['## Missing exports (2)', '## Commented-out code (1)']);
 		assert.deepStrictEqual(
 			Array.from(report.matchAll(/^- `(.*?)`: `(.*?)`/gm), ([, position, name]) => [position, name]),
 			[
-				['src/b.component.ts:2', 'kol-input-text'],
 				['src/a.tsx:1', '@public-ui/components'],
 				['src/a.tsx:2', '@public-ui/components/dist/types/heading-level'],
 				['src/a.tsx:4', 'KolInputText'],

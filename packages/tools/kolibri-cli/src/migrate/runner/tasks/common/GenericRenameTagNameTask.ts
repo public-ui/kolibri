@@ -1,7 +1,6 @@
 import fs from 'fs';
 
 import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import { replaceInlineTemplates } from '../../../shares/inline-templates';
 import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES } from '../../../shares/reuse';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
@@ -70,7 +69,6 @@ export class GenericRenameTagNameTask extends AbstractTask {
 	public run(baseDir: string): void {
 		this.transpileComponentFileRename(baseDir);
 		this.transpileCustomElementFileRename(baseDir);
-		replaceInlineTemplates(baseDir, (template) => template.replace(this.customElementRegExp, `$1${this.newTagName}$2`));
 	}
 
 	private transpileComponentFileRename(baseDir: string): void {

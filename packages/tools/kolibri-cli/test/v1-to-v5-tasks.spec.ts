@@ -194,17 +194,6 @@ const logo = <KolLogo _org="BMF" />;`;
 		});
 	});
 
-	it('migrates the inline templates of Angular', () => {
-		const createComponent = (template: string) => `@Component({ selector: 'app', template: \`\n${template}\n\` })\nexport class App {}\n`;
-		const { files } = migrate([...v1Tasks, ...v3Tasks, ...v4Tasks], {
-			'app.component.ts': createComponent('<kol-button [_icon]="icon" [_label]="false"></kol-button><kol-modal _label="A"></kol-modal>'),
-		});
-		assert.strictEqual(
-			files['app.component.ts'],
-			createComponent(`<kol-button [_icons]="icon" [_label]="''"></kol-button><kol-dialog _label="A"></kol-dialog>`),
-		);
-	});
-
 	it('migrates the JSX of .js files', () => {
 		const { files } = migrate([...v1Tasks, ...v3Tasks, ...v4Tasks], {
 			'app.js': `import { KolButton, KolModal } from '@public-ui/react';\nexport const App = () => <KolModal _label="A"><KolButton _icon="a" _iconOnly _label="B" /></KolModal>;\n`,

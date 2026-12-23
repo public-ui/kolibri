@@ -4,7 +4,6 @@ import ts from 'typescript';
 
 import { FileExtension } from '../../types';
 import { toTagName } from './component-api';
-import { getInlineTemplates } from './inline-templates';
 import { filterFilesByExt } from './reuse';
 import { forEachScript, formatPosition, getImportedName, getNamedImports, getPosition, visit } from './script';
 
@@ -57,23 +56,20 @@ function getJsxElement(node: ts.JsxOpeningLikeElement, name: string): KoliBriEle
 	);
 }
 
-/** Number of line breaks in front of the position. */
-const getLine = (content: string, position: number): number => content.slice(0, position).split('\n').length - 1;
-
-function getTemplateElements(file: string, template: string, firstLine = 1): KoliBriElement[] {
-	const content = template.replace(TEMPLATE_COMMENT, (comment) => comment.replace(/[^\n]/g, ' '));
+function getTemplateElements(file: string): KoliBriElement[] {
+	const content = fs.readFileSync(file, 'utf8').replace(TEMPLATE_COMMENT, (comment) => comment.replace(/[^\n]/g, ' '));
 	return Array.from(content.matchAll(TEMPLATE_TAG), ({ 1: name, 2: attributes, index }) => {
 		const names = Array.from(attributes.matchAll(TEMPLATE_ATTRIBUTE), ([, attribute]) => attribute);
 		return toElement(
 			name,
-			formatPosition(file, firstLine + getLine(content, index)),
+			formatPosition(file, content.slice(0, index).split('\n').length),
 			names.flatMap((attribute) => TEMPLATE_PROPERTY.exec(attribute)?.[1] ?? []).map(toProperty),
 			names.some((attribute) => /^(v-bind|ref|#.+)$/.test(attribute)),
 		);
 	});
 }
 
-/** Finds the KoliBri components in JSX, HTML and Vue files and in the inline templates of Angular. */
+/** Finds the KoliBri components in JSX, HTML and Vue files. */
 export function findKoliBriElements(baseDir: string): KoliBriElement[] {
 	const elements: KoliBriElement[] = [];
 	forEachScript(baseDir, '@public-ui/', (source) => {
@@ -94,13 +90,5 @@ export function findKoliBriElements(baseDir: string): KoliBriElement[] {
 			}
 		});
 	});
-	const getFiles = (extensions: FileExtension[]) => filterFilesByExt(path.resolve(process.cwd(), baseDir), extensions);
-	const inlineElements = getFiles(['ts']).flatMap((file) => {
-		const content = fs.readFileSync(file, 'utf8');
-		return getInlineTemplates(file, content).flatMap(({ start, text }) => getTemplateElements(file, text, 1 + getLine(content, start)));
-	});
-	return elements.concat(
-		getFiles(TEMPLATE_EXTENSIONS).flatMap((file) => getTemplateElements(file, fs.readFileSync(file, 'utf8'))),
-		inlineElements,
-	);
+	return elements.concat(filterFilesByExt(path.resolve(process.cwd(), baseDir), TEMPLATE_EXTENSIONS).flatMap(getTemplateElements));
 }
