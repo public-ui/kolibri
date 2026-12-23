@@ -41,7 +41,7 @@
 		"react-dom": "18.3.1",
 		"react-router": "6.30.6",
 		"react-router-dom": "6.30.6",
-		"rimraf": "5.0.10",
+		"rimraf": "6.1.4",
 		"ts-prune": "0.10.3",
 		"typescript": "5.9.3",
 		"world_countries_lists": "2.9.0",

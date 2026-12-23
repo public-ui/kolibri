@@ -25,6 +25,7 @@ overrides:
   axios@>=1.15.1 <1.18.0: '>=1.18.0'
   axios@>=1.15.2 <1.18.0: '>=1.18.0'
   axios@>=1.7.0 <1.18.0: '>=1.18.0'
+  basic-ftp@<=6.2.3: '>=6.2.4'
   body-parser@<1.20.6: '>=1.20.6'
   # brace-expansion stays within the consumer's major: 3.x+ is ESM-only with named
   # exports, which breaks the CJS/default imports of minimatch 3-9.
@@ -39,12 +40,18 @@ overrides:
   esbuild@<=0.24.2: '>=0.25.0'
   fast-uri@>=3.0.0 <3.1.3: '>=3.1.3'
   fast-uri@>=3.0.0 <=3.1.3: '>=3.1.4'
+  # htmlparser2 8/10 resolve domutils 3.x, which is vulnerable; 12 pulls domutils 4.1.
+  htmlparser2@10.1.0: 12.0.0
+  htmlparser2@8.0.2: 12.0.0
   immutable@<4.3.9: '>=4.3.9'
   immutable@>=5.0.0-beta.1 <5.1.8: '>=5.1.8'
   ip-address@<=10.1.0: '>=10.1.1'
   js-yaml@>=4.0.0 <4.1.1: '>=4.1.1'
   js-yaml@>=4.0.0 <4.3.0: '>=4.3.0'
   js-yaml@>=4.0.0 <=4.1.1: '>=4.2.0'
+  js-yaml@>=4.0.0 <4.3.1: '>=4.3.1'
+  js-yaml@>=4.0.0 <4.3.2: '>=4.3.2'
+  jsdom@22.1.0: 31.3.0
   # minimatch 3 stays in 3.x: eslint-plugin-jsx-a11y uses the CJS default export,
   # which is gone in newer majors.
   minimatch@<3.1.3: '>=3.1.3 <4'
@@ -69,6 +76,7 @@ overrides:
   react-router@>=6.0.0 <6.30.6: '>=7.18.0'
   react-router@>6.30.6 <7.18.0: '>=7.18.0'
   semver@>=7.0.0 <7.5.2: '>=7.5.2'
+  semver@>=7.0.0 <7.8.6: '>=7.8.6'
   serialize-javascript@<=7.0.2: '>=7.0.3'
   serialize-javascript@>=5.0.0 <7.0.5: '>=7.0.5'
   serialize-javascript@>=6.0.0 <6.0.2: '>=6.0.2'
