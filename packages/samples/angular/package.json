@@ -1,7 +1,7 @@
 {
 	"name": "@public-ui/sample-angular",
 	"private": true,
-	"version": "5.0.0-rc.5",
+	"version": "5.0.0-rc.6",
 	"scripts": {
 		"build": "cross-env NG_FORCE_AUTOCOMPLETE=false ng build",
 		"build:deps": "pnpm --filter @public-ui/sample-angular^... build",
