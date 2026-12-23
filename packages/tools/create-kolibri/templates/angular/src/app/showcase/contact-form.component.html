@@ -1,0 +1,156 @@
+<section id="form" class="app-section app-container">
+	<h2 class="app-section-title">{{ 'Contact form' }}</h2>
+	<p class="app-section-intro">
+		{{ 'Every field is a real KoliBri component. Submitting validates all fields, shows an accessible error list and opens the confirmation dialog.' }}
+	</p>
+	<div class="app-form-panel">
+		<kol-form #formHost [_errorList]="errorList()" [_on]="formHandler">
+			<div class="app-form-grid">
+				@for (field of FIELDS; track field.name; let index = $index) {
+					<div [class.app-form-wide]="index >= 12">
+						@switch (field.kind) {
+							@case ('checkbox') {
+								<kol-input-checkbox
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-checkbox>
+							}
+							@case ('date') {
+								<kol-input-date
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-date>
+							}
+							@case ('email') {
+								<kol-input-email
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-email>
+							}
+							@case ('file') {
+								<kol-input-file
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-file>
+							}
+							@case ('number') {
+								<kol-input-number
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_max]="maxOf(field)"
+									[_msg]="msgFor(field)"
+									[_min]="minOf(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-number>
+							}
+							@case ('password') {
+								<kol-input-password
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-password>
+							}
+							@case ('radio') {
+								<kol-input-radio
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_options]="optionsOf(field)"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-radio>
+							}
+							@case ('range') {
+								<kol-input-range
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_max]="maxOf(field)"
+									[_min]="minOf(field)"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_step]="stepOf(field)"
+									[_touched]="true"
+								></kol-input-range>
+							}
+							@case ('select') {
+								<kol-select
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_options]="optionsOf(field)"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-select>
+							}
+							@case ('text') {
+								<kol-input-text
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_touched]="true"
+								></kol-input-text>
+							}
+							@case ('textarea') {
+								<kol-textarea
+									id="{{ fieldId(field) }}"
+									[_id]="fieldId(field)"
+									[_label]="field.label"
+									[_msg]="msgFor(field)"
+									[_name]="field.name"
+									[_required]="isRequired(field)"
+									[_rows]="rowsOf(field)"
+									[_touched]="true"
+								></kol-textarea>
+							}
+						}
+					</div>
+				}
+			</div>
+			<div class="app-form-actions">
+				<kol-button _label="Send message" _type="submit" _variant="primary"></kol-button>
+				<kol-button _label="Reset form" _type="reset" _variant="secondary"></kol-button>
+			</div>
+		</kol-form>
+	</div>
+	<kol-dialog #dialog _label="Submitted data" _variant="card" _width="42rem">
+		<div class="app-dialog-body">
+			<kol-table-stateful _label="Submitted data" [_data]="dialogRows()" [_headers]="TABLE_HEADERS"></kol-table-stateful>
+			<kol-button _label="Close" [_on]="closeHandler" _variant="primary"></kol-button>
+		</div>
+	</kol-dialog>
+</section>

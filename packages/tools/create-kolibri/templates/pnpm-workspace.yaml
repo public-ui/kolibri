@@ -1,0 +1,18 @@
+# Own workspace root of the seed templates. Kept out of the repository root workspace so a
+# plain root install stays light; install, build and e2e of the templates run from here.
+packages:
+  - '*'
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - '@public-ui/components@5.0.0-rc.5'
+  - '@public-ui/react-hook-form-adapter@5.0.0-rc.5'
+  - '@public-ui/react@5.0.0-rc.5'
+  - '@public-ui/theme-default@5.0.0-rc.5'
+  - '@public-ui/vue@5.0.0-rc.5'

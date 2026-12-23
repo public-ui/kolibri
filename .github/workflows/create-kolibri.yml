@@ -1,0 +1,56 @@
+name: Create KoliBri
+
+on:
+  pull_request:
+    paths:
+      - 'packages/tools/create-kolibri/**'
+      - '.github/workflows/create-kolibri.yml'
+  push:
+    branches:
+      - develop
+      - 'release/*'
+    paths:
+      - 'packages/tools/create-kolibri/**'
+      - '.github/workflows/create-kolibri.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: 'workflow-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}'
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  create-kolibri:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies (repository root)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and test the CLI
+        run: pnpm --filter create-kolibri lint && pnpm --filter create-kolibri test
+
+      - name: Verify the shared showcase is in sync
+        run: pnpm --filter create-kolibri sync-shared:check
+
+      - name: Install template dependencies
+        run: pnpm -C packages/tools/create-kolibri/templates install --frozen-lockfile
+
+      - name: Build all templates
+        run: pnpm -C packages/tools/create-kolibri/templates -r build
+
+      - name: End-to-end test every template in the browser
+        run: pnpm --filter create-kolibri test:e2e

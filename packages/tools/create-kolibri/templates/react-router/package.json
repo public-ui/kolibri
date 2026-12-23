@@ -1,0 +1,41 @@
+{
+	"name": "create-kolibri-template-react-router",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: React Router 8 framework mode with server rendering and React Hook Form.",
+	"scripts": {
+		"build": "react-router build",
+		"dev": "react-router dev",
+		"format": "prettier --check app",
+		"lint": "tsc --noemit",
+		"start": "react-router-serve ./build/server/index.js",
+		"typecheck": "react-router typegen && tsc --noemit",
+		"predev": "node scripts/copy-assets.mjs public",
+		"prebuild": "node scripts/copy-assets.mjs public"
+	},
+	"dependencies": {
+		"@public-ui/components": "5.0.0-rc.5",
+		"@public-ui/react": "5.0.0-rc.5",
+		"@public-ui/react-hook-form-adapter": "5.0.0-rc.5",
+		"@public-ui/theme-default": "5.0.0-rc.5",
+		"@react-router/node": "8.5.5",
+		"@react-router/serve": "8.5.5",
+		"isbot": "5.2.2",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-hook-form": "7.94.0",
+		"react-router": "8.5.5"
+	},
+	"devDependencies": {
+		"@react-router/dev": "8.5.5",
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"prettier": "3.9.10",
+		"typescript": "5.9.3",
+		"vite": "8.4.5"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

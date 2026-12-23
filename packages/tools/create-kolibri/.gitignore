@@ -1,0 +1,15 @@
+node_modules
+dist
+
+# Generated output of the nested template workspace
+templates/*/node_modules
+templates/*/build
+templates/*/dist
+templates/*/.nuxt
+templates/*/.output
+templates/*/.astro
+templates/*/.next
+templates/*/.react-router
+templates/*/assets
+templates/*/public
+templates/*/.angular

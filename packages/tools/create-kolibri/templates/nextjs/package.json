@@ -1,0 +1,35 @@
+{
+	"name": "create-kolibri-template-nextjs",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: Next.js App Router with client rendering and React Hook Form.",
+	"scripts": {
+		"build": "next build",
+		"dev": "next dev",
+		"format": "prettier --check app",
+		"lint": "tsc --noemit",
+		"start": "next start",
+		"predev": "node scripts/copy-assets.mjs public",
+		"prebuild": "node scripts/copy-assets.mjs public"
+	},
+	"dependencies": {
+		"@public-ui/components": "5.0.0-rc.5",
+		"@public-ui/react": "5.0.0-rc.5",
+		"@public-ui/react-hook-form-adapter": "5.0.0-rc.5",
+		"@public-ui/theme-default": "5.0.0-rc.5",
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-hook-form": "7.94.0"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"prettier": "3.9.10",
+		"typescript": "5.9.3"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}
