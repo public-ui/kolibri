@@ -5,6 +5,21 @@ import path from 'node:path';
 import { FIELDS, FIELD_COUNT } from './src/shared/model.js';
 
 /**
+ * Removes every HTML comment, including an unterminated one: in a browser an unclosed
+ * comment marker comments out the rest of the document, so truncating at the marker matches
+ * what the browser would render.
+ */
+function removeHtmlComments(html: string): string {
+	let start = html.indexOf('<!--');
+	while (start !== -1) {
+		const end = html.indexOf('-->', start + 4);
+		html = end === -1 ? html.slice(0, start) : html.slice(0, start) + html.slice(end + 3);
+		start = html.indexOf('<!--', start);
+	}
+	return html;
+}
+
+/**
  * Copies the browser modules out of node_modules into the served app folder. The node_modules
  * directory itself is never served: it can contain private files.
  */
@@ -29,10 +44,7 @@ async function ssr(html: string): Promise<string> {
 	doc.html = doc.html.replace(cutBody, '$2');
 	const removeIds = /(c|s)-(id|mode)="[^"]+"/g;
 	doc.html = doc.html.replace(removeIds, '');
-	// Remove complete comments first, then any leftover opening sequence, so no "<!--"
-	// survives the sanitization.
-	doc.html = doc.html.replace(/<!--[\s\S]*?-->/g, '');
-	doc.html = doc.html.replaceAll('<!--', '');
+	doc.html = removeHtmlComments(doc.html);
 	const removeEmptyLines = /[\r\n]+/g;
 	doc.html = doc.html.replace(removeEmptyLines, '');
 	const removeHtmlSpaces = /\s{2,}/g;
