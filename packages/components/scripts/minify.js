@@ -1,26 +1,21 @@
-const { minify } = require('terser');
 const fs = require('fs');
 const path = require('path');
 
-var options = {};
-
-function minifyFiles(dir) {
+// The built dist files are published unminified — the bundlers of the consumers handle
+// minification themselves. This script only applies the KoliBri branding replacement.
+function replaceInFiles(dir) {
 	const dirItems = fs.readdirSync(dir);
-	dirItems.forEach((dirItem) => {
+	for (const dirItem of dirItems) {
 		const dirItemPath = path.resolve(dir, dirItem);
 		const stats = fs.lstatSync(dirItemPath);
 		if (stats.isFile()) {
 			let code = fs.readFileSync(dirItemPath, { encoding: 'utf-8' });
 			code = code.replace(/Stencil/g, 'KoliBri');
-			minify(code, options)
-				.then((result) => {
-					fs.writeFileSync(dirItemPath, result.code, { encoding: 'utf-8' });
-				})
-				.catch(() => {});
+			fs.writeFileSync(dirItemPath, code, { encoding: 'utf-8' });
 		} else if (stats.isDirectory()) {
-			minifyFiles(dirItemPath);
+			replaceInFiles(dirItemPath);
 		}
-	});
+	}
 }
 
-minifyFiles(path.resolve(__dirname, '../dist'));
+replaceInFiles(path.resolve(__dirname, '../dist'));
