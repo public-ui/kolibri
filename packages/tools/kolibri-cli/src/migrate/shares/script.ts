@@ -9,7 +9,7 @@ export const SCRIPT_FILE_EXTENSIONS: FileExtension[] = ['cjs', 'cts', 'js', 'jsx
 
 export type Edit = { start: number; end: number; text: string };
 
-export function parseScript(file: string, content: string): ts.SourceFile {
+function parseScript(file: string, content: string): ts.SourceFile {
 	const kind = /\.tsx$/.test(file) ? ts.ScriptKind.TSX : /\.[cm]?ts$/.test(file) ? ts.ScriptKind.TS : ts.ScriptKind.JSX;
 	return ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, kind);
 }
@@ -79,7 +79,7 @@ export function getPosition(node: ts.Node): string {
 	return formatPosition(source.fileName, source.getLineAndCharacterOfPosition(node.getStart()).line + 1);
 }
 
-export function formatPosition(file: string, line: number): string {
+function formatPosition(file: string, line: number): string {
 	return `${path.relative(process.cwd(), file).split(path.sep).join('/')}:${line}`;
 }
 
