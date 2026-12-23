@@ -131,4 +131,24 @@ const a = <div>{/* <KolInputText
 		assert.match(getHints('@public-ui/angular-v19'), /"@public-ui\/angular-v19" has no version 5/);
 		assert.strictEqual(getHints('@public-ui/angular-v21'), '');
 	});
+
+	it('lists the unknown properties of a spread', () => {
+		createProject({
+			...COMPONENTS,
+			'src/a.tsx': `import { KolInputText } from '@public-ui/react';
+const props = {
+	_icon: 'a',
+	_label: 'A',
+};
+const a = [<KolInputText {...props} {...{ _old: true }} />, <KolInputText {...props} />];
+const b = ({ other }) => <KolInputText {...other} />;`,
+		});
+		assert.deepStrictEqual(
+			Array.from(getReport().matchAll(/^- `(.*?)`: .*?`(_.*?)`/gm), ([, position, property]) => [position, property]),
+			[
+				['src/a.tsx:3', '_icon'],
+				['src/a.tsx:6', '_old'],
+			],
+		);
+	});
 });

@@ -107,8 +107,12 @@ function getApiSections(baseDir: string, components: Map<string, Map<string, boo
 		}
 		properties
 			.filter(({ key }) => !api.has(key))
-			.forEach(({ name: property }) =>
-				unknownProperties.push({ docs: getComponentUrl(tag), position, reason: `\`${name}\` does not support the property \`${property}\`.` }),
+			.forEach(({ name: property, position: propertyPosition = position }) =>
+				unknownProperties.push({
+					docs: getComponentUrl(tag),
+					position: propertyPosition,
+					reason: `\`${name}\` does not support the property \`${property}\`.`,
+				}),
 			);
 		if (!isOpen) {
 			const used = properties.map(({ key }) => key);
@@ -122,7 +126,11 @@ function getApiSections(baseDir: string, components: Map<string, Map<string, boo
 
 	return [
 		{ findings: unknownComponents, title: 'Unknown components' },
-		{ findings: unknownProperties, title: 'Unknown properties' },
+		// Several elements may share the object of a spread.
+		{
+			findings: Array.from(new Map(unknownProperties.map((finding) => [`${finding.position} ${finding.reason}`, finding])).values()),
+			title: 'Unknown properties',
+		},
 		{ findings: missingProperties, title: 'Missing required properties' },
 	];
 }

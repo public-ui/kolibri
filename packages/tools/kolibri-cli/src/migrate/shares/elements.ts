@@ -14,8 +14,11 @@ export type KoliBriElement = {
 	/** Name of the element as written in the file. */
 	name: string;
 	position: string;
-	/** Properties of KoliBri. The key is the name the element resolves to, in camel case if it is valid. */
-	properties: { key: string; name: string }[];
+	/**
+	 * Properties of KoliBri. The key is the name the element resolves to, in camel case if it is valid. A property from a
+	 * spread has a position of its own.
+	 */
+	properties: { key: string; name: string; position?: string }[];
 	/** Tag name in kebab case. */
 	tag: string;
 };
@@ -42,17 +45,44 @@ const toElement = (name: string, position: string, properties: KoliBriElement['p
 	tag: toTagName(name),
 });
 
+/** The object literal of an expression. A variable is resolved if the file declares its name only once. */
+function getObjectLiteral(expression: ts.Expression): ts.ObjectLiteralExpression | undefined {
+	if (ts.isAsExpression(expression) || ts.isParenthesizedExpression(expression) || ts.isSatisfiesExpression(expression)) {
+		return getObjectLiteral(expression.expression);
+	}
+	if (ts.isIdentifier(expression)) {
+		const declarations: (ts.BindingElement | ts.ParameterDeclaration | ts.VariableDeclaration)[] = [];
+		visit(expression.getSourceFile(), (node) => {
+			if ((ts.isBindingElement(node) || ts.isParameter(node) || ts.isVariableDeclaration(node)) && node.name.getText() === expression.text) {
+				declarations.push(node);
+			}
+		});
+		const [declaration] = declarations;
+		const isObject = declarations.length === 1 && ts.isVariableDeclaration(declaration) && declaration.initializer && !ts.isIdentifier(declaration.initializer);
+		return isObject ? getObjectLiteral(declaration.initializer as ts.Expression) : undefined;
+	}
+	return ts.isObjectLiteralExpression(expression) ? expression : undefined;
+}
+
 function getJsxElement(node: ts.JsxOpeningLikeElement, name: string): KoliBriElement {
-	const names = node.attributes.properties.map((property) => (ts.isJsxAttribute(property) ? property.name.getText() : undefined));
-	const isOpen = names.includes(undefined) || (name.startsWith('kol-') && names.includes('ref'));
+	const { properties } = node.attributes;
+	const attributes = properties.filter(ts.isJsxAttribute).map((attribute) => ({ name: attribute.name.getText() }));
+	const spreads = properties.filter(ts.isJsxSpreadAttribute);
+	const spreadProperties = spreads.flatMap(({ expression }) =>
+		(getObjectLiteral(expression)?.properties ?? []).flatMap((property) =>
+			property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name))
+				? [{ name: property.name.text, position: getPosition(property) }]
+				: [],
+		),
+	);
+	const isOpen = spreads.length > 0 || (name.startsWith('kol-') && attributes.some((attribute) => attribute.name === 'ref'));
 	return toElement(
 		name,
 		getPosition(node),
-		names
-			.filter((property) => property !== undefined)
-			.filter((property) => property.startsWith('_'))
+		[...attributes, ...spreadProperties]
+			.filter((property) => property.name.startsWith('_'))
 			// The adapters accept the properties in camel case only, the custom elements take the attributes, too.
-			.map((property) => (name.startsWith('kol-') ? toProperty(property) : { key: property, name: property })),
+			.map((property) => ({ ...property, key: name.startsWith('kol-') ? toCamelCase(property.name) : property.name })),
 		isOpen,
 	);
 }
