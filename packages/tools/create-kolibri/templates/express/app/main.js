@@ -4,9 +4,9 @@
  * that cannot travel as attributes, and runs the validation, error list and dialog exactly
  * like in the other templates.
  */
-import { register } from '../node_modules/@public-ui/components/dist/index.js';
-import { defineCustomElements } from '../node_modules/@public-ui/components/dist/loader/index.js';
-import { DEFAULT } from '../node_modules/@public-ui/theme-default/dist/index.mjs';
+import { register } from './vendor/@public-ui/components/dist/index.js';
+import { defineCustomElements } from './vendor/@public-ui/components/dist/loader/index.js';
+import { DEFAULT } from './vendor/@public-ui/theme-default/dist/index.mjs';
 
 import { readFormValues } from './form-values.js';
 import { applyColorScheme, createDialogRows, FIELDS, initColorScheme, validateForm } from './model.js';

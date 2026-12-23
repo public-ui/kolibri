@@ -1,6 +1,22 @@
 import { renderToString } from '@public-ui/hydrate';
 import express from 'express';
+import { cpSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { FIELDS, FIELD_COUNT } from './src/shared/model.js';
+
+/**
+ * Copies the browser modules out of node_modules into the served app folder. The node_modules
+ * directory itself is never served: it can contain private files.
+ */
+function copyBrowserModules(): void {
+	for (const [source, target] of [
+		['node_modules/@public-ui/components/dist', 'app/vendor/@public-ui/components/dist'],
+		['node_modules/@public-ui/theme-default/dist', 'app/vendor/@public-ui/theme-default/dist'],
+	] as const) {
+		mkdirSync(path.join(target, '..'), { recursive: true });
+		cpSync(source, target, { recursive: true });
+	}
+}
 
 /**
  * Renders one KoliBri snippet on the server, so the browser receives the components with
@@ -13,8 +29,10 @@ async function ssr(html: string): Promise<string> {
 	doc.html = doc.html.replace(cutBody, '$2');
 	const removeIds = /(c|s)-(id|mode)="[^"]+"/g;
 	doc.html = doc.html.replace(removeIds, '');
-	const removeHtmlComments = /<!--[^>]*-->/g;
-	doc.html = doc.html.replace(removeHtmlComments, '');
+	// Remove complete comments first, then any leftover opening sequence, so no "<!--"
+	// survives the sanitization.
+	doc.html = doc.html.replace(/<!--[\s\S]*?-->/g, '');
+	doc.html = doc.html.replaceAll('<!--', '');
 	const removeEmptyLines = /[\r\n]+/g;
 	doc.html = doc.html.replace(removeEmptyLines, '');
 	const removeHtmlSpaces = /\s{2,}/g;
@@ -59,7 +77,8 @@ const port = 3305;
 
 app.use('/assets', express.static('assets'));
 app.use('/app', express.static('app'));
-app.use('/node_modules', express.static('node_modules'));
+
+copyBrowserModules();
 
 const metrics = [
 	{ label: 'Accessible components', value: '68' },
