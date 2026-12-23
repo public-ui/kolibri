@@ -171,7 +171,8 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
 - **Version 5 tasks (`^5`, unless noted)**
   - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
-    report imports without a successor such as `BMF` and `ITZBund` (**`^4`**, target version 5 and above).
+    remove themes without a successor such as `BMF` and `ITZBund` from the imports and lists if the lists are their only usages,
+    report them and the imports that stay (**`^4`**, target version 5 and above).
   - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
     remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
   - Icon fonts: import the CSS of the fonts the used themes need in the file that calls `register` or `bootstrap`; add the font
