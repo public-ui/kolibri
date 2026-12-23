@@ -8,10 +8,10 @@
 
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
-| critical |   0 |   0 |   1 |   1 |   0 |
-| high     |   3 |   1 |   0 |   0 |  10 |
-| moderate |   6 |   2 |   1 |   1 |  12 |
-| low      |   0 |   0 |   1 |   0 |   0 |
+| critical |   0 |   0 |   0 |   0 |   0 |
+| high     |   0 |   0 |   0 |   0 |   4 |
+| moderate |   2 |   2 |   0 |   0 |   4 |
+| low      |   0 |   0 |   0 |   0 |   0 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
@@ -19,41 +19,16 @@
 
 | Package      | Severity | CVE                 | Affected Versions | Description                                                                      |
 | ------------ | -------- | ------------------- | ----------------- | -------------------------------------------------------------------------------- |
-| vite         | critical | GHSA-p4f5-76q4-ffq7 | v2                | Vite: Network-exposed development server permits remote code execution           |
-| vite         | critical | CVE-2026-140097     | v3                | Vite: Network-exposed development server permits remote code execution           |
-| basic-ftp    | high     | CVE-2026-102990     | v1                | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
-| domutils     | high     | CVE-2026-145165     | v1                | domutils: Many nodes from deeply nested or wide documents cause excessive CPU us |
-| domutils     | high     | CVE-2026-145164     | v1                | domutils: Nested feed items multiply media objects in getFeed()                  |
-| domutils     | high     | GHSA-42h4-gpjh-8xhf | v5                | domutils: Many nodes from deeply nested or wide documents cause excessive CPU us |
-| domutils     | high     | GHSA-67qx-9g9r-35qr | v5                | domutils: Nested feed items multiply media objects in getFeed()                  |
 | extract-zip  | high     | CVE-2026-56876      | v1                | extract-zip unvalidated symlink path traversal                                   |
 | extract-zip  | high     | CVE-2026-19693      | v1                | extract-zip allows arbitrary file writes through symlink archive entries         |
-| js-yaml      | high     | GHSA-5p4m-2wfm-xmqj | v1                | JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026 |
-| js-yaml      | high     | CVE-2026-84375      | v1                | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
 | lodash.pick  | high     | CVE-2020-8203       | v1                | Prototype Pollution in lodash                                                    |
-| parse5       | high     | CVE-2026-133245     | v1                | parse5: denial of service through incorrect low-surrogate pairing                |
-| parse5       | high     | GHSA-wp8c-jm64-5g84 | v5, v4            | parse5: denial of service through incorrect low-surrogate pairing                |
 | react-router | high     | CVE-2026-139998     | v1                | React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash  |
-| basic-ftp    | moderate | CVE-2026-126345     | v1                | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
-| basic-ftp    | moderate | CVE-2026-126346     | v1                | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
-| domutils     | moderate | CVE-2026-145168     | v1                | domutils: Deeply nested documents make find() and findAll() take quadratic time  |
-| domutils     | moderate | CVE-2026-145167     | v1                | domutils: Deeply nested documents overflow the call stack during text extraction |
-| domutils     | moderate | CVE-2026-145166     | v1                | domutils: Deeply nested documents overflow the call stack in findOne(), existsOn |
-| domutils     | moderate | CVE-2026-145158     | v1                | domutils: Comparing the positions of deeply nested nodes takes quadratic time    |
-| domutils     | moderate | GHSA-qx47-vpjg-465w | v5                | domutils: Deeply nested documents make find() and findAll() take quadratic time  |
-| domutils     | moderate | GHSA-f3vc-4w2g-4762 | v5                | domutils: Deeply nested documents overflow the call stack during text extraction |
-| domutils     | moderate | GHSA-5pwf-qwq7-cwxj | v5                | domutils: Deeply nested documents overflow the call stack in findOne(), existsOn |
-| domutils     | moderate | GHSA-pvqx-4ghw-x6gp | v5                | domutils: Comparing the positions of deeply nested nodes takes quadratic time    |
-| glob         | moderate | CVE-2026-118773     | v1                | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal   |
 | i18next      | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
 | minimatch    | moderate | GHSA-g3hv-75wg-m249 | v5, v4            | minimatch has potential denial of service via globparts amplification            |
 | minimatch    | moderate | GHSA-c859-jr93-m5j4 | v5, v4            | minimatch: minimatch.escape() output matches more or less than the literal input |
 | react-router | moderate | CVE-2026-53669      | v1                | React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68 |
 | react-router | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
 | react-router | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
-| semver       | moderate | CVE-2026-137201     | v3, v1            | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
-| semver       | moderate | GHSA-rfgr-cjwv-66j6 | v2                | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
-| hono         | low      | CVE-2026-154431     | v3                | Hono: AWS Lambda adapters put the `Host` header into the request URL without a c |
 
 ## 2. All Dependencies
 
@@ -61,10 +36,10 @@
 
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
-| critical |   0 |   0 |   5 |   4 |   3 |
-| high     |  30 |  30 |  78 |  66 |  57 |
-| moderate |  18 |  18 |  43 |  52 |  51 |
-| low      |   2 |   2 |   5 |  12 |   3 |
+| critical |   0 |   0 |   4 |   3 |   3 |
+| high     |  30 |  30 |  78 |  65 |  53 |
+| moderate |  18 |  18 |  42 |  51 |  48 |
+| low      |   2 |   2 |   4 |  12 |   3 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
@@ -76,7 +51,7 @@
 | locutus                                 | critical | GHSA-vh9h-29pq-r5m8 | v2                | Locutus vulnerable to RCE via unsanitized input in create_function()             |
 | seroval                                 | critical | CVE-2026-104846     | v3                | Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced call |
 | tar                                     | critical | CVE-2026-59873      | v3, v1            | node-tar: Decompression/parse DoS via unlimited input                            |
-| vite                                    | critical | CVE-2026-140097     | v3, v1            | Vite: Network-exposed development server permits remote code execution           |
+| vite                                    | critical | CVE-2026-140097     | v1                | Vite: Network-exposed development server permits remote code execution           |
 | vite                                    | critical | GHSA-p4f5-76q4-ffq7 | v2                | Vite: Network-exposed development server permits remote code execution           |
 | websocket-driver                        | critical | GHSA-v36f-rjg3-3v46 | v2                | websocket-driver: Message corruption and denial of service triggered by crafted  |
 | websocket-driver                        | critical | CVE-2026-140004     | v3                | websocket-driver: Message corruption and denial of service triggered by crafted  |
@@ -103,8 +78,8 @@
 | axios                                   | high     | CVE-2026-101905     | v3                | Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack |
 | axios                                   | high     | CVE-2026-101907     | v3                | Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-b |
 | axios                                   | high     | CVE-2026-139876     | v3                | axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch sign |
-| basic-ftp                               | high     | CVE-2026-102990     | v3, v1            | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
 | basic-ftp                               | high     | GHSA-c475-qrg2-pj4r | v5, v4, v2        | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
+| basic-ftp                               | high     | CVE-2026-102990     | v3                | basic-ftp: Quadratic-time CPU denial of service in Client.list() Unix directory- |
 | brace-expansion                         | high     | CVE-2026-69152      | v3                | brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-1 |
 | brace-expansion                         | high     | CVE-2026-102278     | v3                | brace-expansion: DoS via uncontrolled recursion on nested brace groups causing s |
 | brace-expansion                         | high     | CVE-2026-102276     | v3                | brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack |
@@ -125,11 +100,11 @@
 | follow-redirects                        | high     | CVE-2026-116689     | v3                | follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom c |
 | http-proxy-middleware                   | high     | GHSA-hvp5-3mrg-q5hg | v2                | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
 | http-proxy-middleware                   | high     | CVE-2026-140102     | v3                | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
-| js-yaml                                 | high     | GHSA-5p4m-2wfm-xmqj | v3, v2, v1        | JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026 |
-| js-yaml                                 | high     | CVE-2026-84375      | v3, v1            | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
 | js-yaml                                 | high     | GHSA-52cp-r559-cp3m | v2                | js-yaml: YAML merge-key chains can force quadratic CPU consumption               |
+| js-yaml                                 | high     | GHSA-5p4m-2wfm-xmqj | v3, v2            | JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026 |
 | js-yaml                                 | high     | GHSA-2883-xcg3-v3hh | v2                | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
 | js-yaml                                 | high     | CVE-2026-59869      | v3                | js-yaml: YAML merge-key chains can force quadratic CPU consumption               |
+| js-yaml                                 | high     | CVE-2026-84375      | v3                | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
 | locutus                                 | high     | CVE-2026-29091      | v3, v1            | locutus call_user_func_array vulnerable to Remote Code Execution (RCE) due to Co |
 | locutus                                 | high     | GHSA-fp25-p6mj-qqg6 | v2                | locutus call_user_func_array vulnerable to Remote Code Execution (RCE) due to Co |
 | lodash.pick                             | high     | CVE-2020-8203       | v1                | Prototype Pollution in lodash                                                    |
@@ -145,8 +120,8 @@
 | nx                                      | high     | GHSA-w2vw-w76x-qr89 | v1                | Nx: OS command injection via git revisions and remote refs                       |
 | nx                                      | high     | CVE-2026-104854     | v1                | Nx daemon and plugin worker sockets are accessible to other local users          |
 | pacote                                  | high     | CVE-2026-9496       | v3, v1            | pacote is vulnerable to Denial of Service (DoS) via the addGitSha function       |
-| parse5                                  | high     | CVE-2026-133245     | v3, v1            | parse5: denial of service through incorrect low-surrogate pairing                |
 | parse5                                  | high     | GHSA-wp8c-jm64-5g84 | v5, v4, v2        | parse5: denial of service through incorrect low-surrogate pairing                |
+| parse5                                  | high     | CVE-2026-133245     | v3                | parse5: denial of service through incorrect low-surrogate pairing                |
 | postcss                                 | high     | GHSA-6g55-p6wh-862q | v5, v4, v2        | PostCSS: Arbitrary file read and information disclosure via attacker-controlled  |
 | postcss                                 | high     | GHSA-r28c-9q8g-f849 | v5, v4, v2        | PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) l |
 | postcss                                 | high     | CVE-2026-45623      | v3                | PostCSS: Arbitrary file read and information disclosure via attacker-controlled  |
@@ -154,7 +129,6 @@
 | promzard                                | high     | CVE-2026-127109     | v3, v1            | promzard context property names allow JavaScript code injection                  |
 | promzard                                | high     | GHSA-fc4x-77cm-c82f | v2                | promzard context property names allow JavaScript code injection                  |
 | react-router                            | high     | CVE-2026-139998     | v1                | React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash  |
-| semver                                  | high     | GHSA-c2qf-rxjj-qqgw | v2                | semver vulnerable to Regular Expression Denial of Service                        |
 | serialize-javascript                    | high     | GHSA-5c6j-r48x-rmvq | v5, v4, v3, v2    | Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.to |
 | seroval                                 | high     | CVE-2026-104845     | v3                | Seroval: Memory exhaustion via unchecked TypedArray length in JSON deserializati |
 | seroval                                 | high     | CVE-2026-116581     | v3                | Seroval: fromJSON deserializer trusts node-supplied array length and sequence do |
@@ -259,10 +233,10 @@
 | axios                                   | moderate | CVE-2026-101904     | v3                | Axios: Header Injection via Inherited headers After Minimal Interceptor          |
 | axios                                   | moderate | CVE-2026-101900     | v3                | Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders          |
 | axios                                   | moderate | CVE-2026-101899     | v3                | Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass fo |
-| basic-ftp                               | moderate | CVE-2026-126345     | v3, v1            | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
-| basic-ftp                               | moderate | CVE-2026-126346     | v3, v1            | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
 | basic-ftp                               | moderate | GHSA-5pm8-86m8-9m6r | v5, v4, v2        | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
 | basic-ftp                               | moderate | GHSA-r4jh-29pc-gfqr | v5, v4, v2        | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
+| basic-ftp                               | moderate | CVE-2026-126345     | v3                | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
+| basic-ftp                               | moderate | CVE-2026-126346     | v3                | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
 | brace-expansion                         | moderate | CVE-2026-102277     | v3                | brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU den |
 | css-what                                | moderate | CVE-2026-141401     | v3, v1            | css-what accepts and re-emits raw CSS structural delimiters in selectors (scope- |
 | css-what                                | moderate | CVE-2026-141400     | v3, v1            | css-what: Deeply nested selectors overflow the parser call stack                 |
@@ -313,8 +287,6 @@
 | react-router                            | moderate | CVE-2026-53669      | v1                | React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68 |
 | react-router                            | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
 | react-router                            | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
-| semver                                  | moderate | CVE-2026-137201     | v3, v1            | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
-| semver                                  | moderate | GHSA-rfgr-cjwv-66j6 | v2                | node-semver has Regular Expression Denial of Service (ReDoS) in range parsing    |
 | serialize-javascript                    | moderate | GHSA-qj8w-gfj5-8c6v | v5, v4, v2        | Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like |
 | serialize-javascript                    | moderate | GHSA-76p7-773f-r4q5 | v2                | Cross-site Scripting (XSS) in serialize-javascript                               |
 | serialize-javascript                    | moderate | CVE-2026-34043      | v3                | Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like |
@@ -364,7 +336,6 @@
 | diff                                    | low      | GHSA-73rr-hh4g-fpgx | v5, v4, v2        | jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch        |
 | diff                                    | low      | CVE-2026-24001      | v3                | jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch        |
 | hono                                    | low      | GHSA-fchq-xxfc-3c5m | v2                | Hono: AWS Lambda adapters put the `Host` header into the request URL without a c |
-| hono                                    | low      | CVE-2026-154431     | v3                | Hono: AWS Lambda adapters put the `Host` header into the request URL without a c |
 | serialize-javascript                    | low      | GHSA-m5mm-p8h7-m29v | v5, v4, v2        | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
 | serialize-javascript                    | low      | CVE-2026-115897     | v3                | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
 | undici                                  | low      | GHSA-r53p-7pc4-xj5r | v2                | undici vulnerable to downstream response splitting via retry interceptor         |
