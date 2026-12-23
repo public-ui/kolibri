@@ -1,0 +1,2 @@
+import{E as e,T as t}from"./base-web-component-C9E6CuUj-4XRoRNtv.js";var n=/^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/,r=e=>typeof e==`string`&&n.test(e),i=e,a=e=>e===``||t(e),o=e=>e===``||i(e);export{a as i,i as n,o as r,r as t};
+//# sourceMappingURL=validators-duGFCtoX-U8atKYFC.js.map

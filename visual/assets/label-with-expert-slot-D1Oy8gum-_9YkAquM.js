@@ -1,0 +1,2 @@
+import{N as e,f as t}from"./base-web-component-C9E6CuUj-4XRoRNtv.js";import{i as n}from"./validators-duGFCtoX-U8atKYFC.js";import{t as r}from"./label-hints-DfjJSTVg-BvZV9mGG.js";var i=t(`label`,``,e,n,{hints:r});export{i as t};
+//# sourceMappingURL=label-with-expert-slot-D1Oy8gum-_9YkAquM.js.map

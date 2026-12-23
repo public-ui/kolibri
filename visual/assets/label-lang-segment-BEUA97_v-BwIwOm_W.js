@@ -1,0 +1,2 @@
+import{N as e,T as t,f as n}from"./base-web-component-C9E6CuUj-4XRoRNtv.js";import{t as r}from"./label-hints-DfjJSTVg-BvZV9mGG.js";var i=n(`label`,void 0,e,t,{hints:r});export{i as t};
+//# sourceMappingURL=label-lang-segment-BEUA97_v-BwIwOm_W.js.map
