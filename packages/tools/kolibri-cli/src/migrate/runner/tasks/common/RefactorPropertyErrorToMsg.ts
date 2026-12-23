@@ -1,7 +1,16 @@
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
-import { editTags, findAttributes, replaceAttribute, Tag, TagAttribute } from '../../../shares/tags';
+import { editTags, findAttributes, removeAttribute, replaceAttribute, Tag, TagAttribute } from '../../../shares/tags';
 import { AbstractTask } from '../../abstract-task';
+
+/**
+ * The components ignore a message with an empty description and keep the one before, so an error without a text
+ * has to reset the message.
+ */
+const toMsgExpression = (error: string, quotationMark: string): string => {
+	const condition = /^[\w$.?]+$/.test(error) ? error : `(${error})`;
+	return `${condition} ? { _type: ${quotationMark}error${quotationMark}, _description: ${error} } : undefined`;
+};
 
 const quote = (text: string): string => `'${text.replace(/['\\]/g, '\\$&')}'`;
 
@@ -30,6 +39,9 @@ export class RefactorPropertyErrorToMsg extends AbstractTask {
 	public run(baseDir: string): void {
 		editTags(baseDir, this.tag, (tag) =>
 			findAttributes(tag, '_error').flatMap((error) => {
+				if (error.text === '') {
+					return [removeAttribute(error)];
+				}
 				const msg = this.getMsg(tag, error);
 				return msg === undefined ? [] : [replaceAttribute(error, `_msg=${msg}`)];
 			}),
@@ -41,10 +53,10 @@ export class RefactorPropertyErrorToMsg extends AbstractTask {
 			return undefined;
 		}
 		if (jsx && isComponent) {
-			return `{{ _type: 'error', _description: ${text === undefined ? value : quote(text)} }}`;
+			return text === undefined ? `{${toMsgExpression(value, "'")}}` : `{{ _type: 'error', _description: ${quote(text)} }}`;
 		}
 		if (isBinding) {
-			return value.includes('"') ? `'{ _type: "error", _description: ${value} }'` : `"{ _type: 'error', _description: ${value} }"`;
+			return value.includes('"') ? `'${toMsgExpression(value, '"')}'` : `"${toMsgExpression(value, "'")}"`;
 		}
 		return text === undefined ? undefined : `'${JSON.stringify({ _type: 'error', _description: text }).replace(/'/g, '&#39;')}'`;
 	}
