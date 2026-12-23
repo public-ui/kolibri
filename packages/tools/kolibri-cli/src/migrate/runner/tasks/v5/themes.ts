@@ -59,7 +59,6 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 		const packages = new Set<string>();
 		forEachScript(baseDir, THEMES_PACKAGE, (source, file) => {
 			const edits: Edit[] = [];
-			const lists: ts.ArrayLiteralExpression[] = [];
 			const removedOfFile: ts.ImportSpecifier[] = [];
 			source.statements.forEach((statement) => {
 				if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || statement.moduleSpecifier.text !== THEMES_PACKAGE) {
@@ -75,10 +74,7 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 						this.findReferences(source, specifier).every((reference) => ts.isArrayLiteralExpression(reference.parent)),
 				);
 				removedOfFile.push(...removed);
-				const listsOfStatement = this.findLists(source, removed);
-				lists.push(...listsOfStatement);
 				removed.forEach((specifier) => this.removedThemes.add(getImportedName(specifier)));
-				edits.push(...listsOfStatement.map((list) => this.removeFromList(list, removed)));
 				const specifiersByPackage = new Map<string, string[]>();
 				bindings.elements.forEach((specifier) => {
 					if (removed.includes(specifier)) {
@@ -95,6 +91,9 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 				specifiersByPackage.forEach((_, name) => packages.add(name));
 				edits.push(text === '' ? { ...statementRange(statement), text } : { start: statement.getStart(), end: statement.getEnd(), text });
 			});
+			// One edit per list, as a list can contain themes of several imports.
+			const lists = this.findLists(source, removedOfFile);
+			edits.push(...lists.map((list) => this.removeFromList(list, removedOfFile)));
 			applyEdits(file, edits);
 			this.changedLists.push(...lists.map((list) => ({ elements: this.getRemainingElements(list, removedOfFile), file })));
 		});
@@ -106,11 +105,12 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 
 	public report(baseDir: string): void {
 		if (this.removedThemes.size > 0) {
+			const lists = this.findChangedLists();
 			POST_MESSAGES.add({
 				docs: getBreakingChangesUrl(5),
 				message: [
-					`These themes have no successor in version 5 and were removed from the imports and lists: ${Array.from(this.removedThemes).join(', ')}. Check that the application does not offer them anymore, e.g. in a theme selection. Changed lists:`,
-					...this.findChangedLists().map((position) => `    ${position}`),
+					`These themes have no successor in version 5 and were removed from the imports${lists.length > 0 ? ' and lists' : ''}: ${Array.from(this.removedThemes).join(', ')}. Check that the application does not offer them anymore, e.g. in a theme selection.${lists.length > 0 ? ' Changed lists:' : ''}`,
+					...lists.map((position) => `    ${position}`),
 				].join('\n'),
 				type: 'warn',
 			});

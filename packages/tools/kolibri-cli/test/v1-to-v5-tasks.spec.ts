@@ -78,14 +78,15 @@ describe('migration from version 1 to version 5', () => {
 	});
 
 	it('keeps the import of a theme without a successor that is used outside of lists', () => {
-		const source = `import { BMF, ITZBund } from '@public-ui/themes';
+		const source = `import { BMF } from '@public-ui/themes';
+import { Custom, ITZBund } from '@public-ui/themes';
 
-register([BMF, ITZBund]);
-setTheme(ITZBund);
+register([BMF, Custom, ITZBund]);
+setTheme(Custom);
 `;
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], { 'main.ts': source });
-		assert.strictEqual(files['main.ts'], `import { ITZBund } from '@public-ui/themes';\n\nregister([ITZBund]);\nsetTheme(ITZBund);\n`);
-		assert.match(messages, /removed from the imports and lists: BMF\./);
+		assert.strictEqual(files['main.ts'], `import { Custom } from '@public-ui/themes';\n\nregister([Custom]);\nsetTheme(Custom);\n`);
+		assert.match(messages, /removed from the imports and lists: BMF, ITZBund\./);
 		assert.match(messages, / main\.ts:1$/m);
 	});
 
