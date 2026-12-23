@@ -6,6 +6,7 @@ import { AbstractTask } from '../../abstract-task';
 
 export class RefactorPropertyLabelReplaceFalse extends AbstractTask {
 	private readonly componentRegExp = /_label={false}/g;
+	private readonly bindingRegExp = /((?::|\[)_label\]?)="false"/g;
 	private readonly customElementRegExp = /_label="false"/g;
 
 	private constructor() {
@@ -43,6 +44,7 @@ export class RefactorPropertyLabelReplaceFalse extends AbstractTask {
 			const content = fs.readFileSync(file, 'utf8');
 			const newContent = content
 				// Replacements
+				.replace(this.bindingRegExp, `$1="''"`)
 				.replace(this.customElementRegExp, `_label=""`);
 			if (content !== newContent) {
 				MODIFIED_FILES.add(file);

@@ -1,8 +1,13 @@
 import fs from 'fs';
+import ts from 'typescript';
 
-import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
+import { COMPONENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
 import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
+import { editTags, Tag } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
+
+/** Whether the element is a value instead of a child of another element, so removing it leaves a gap in the code. */
+const isExpression = (jsx: Tag['jsx']): boolean => jsx !== undefined && !ts.isJsxElement(jsx.parent) && !ts.isJsxFragment(jsx.parent);
 
 /**
  * Removes every tag usage of a component that was removed without a replacement: paired and
@@ -16,10 +21,6 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 	private readonly componentImportStatementRegExp: RegExp;
 	private readonly componentRequireStatementRegExp: RegExp;
 	private readonly componentDefaultImportRegExp: RegExp;
-	private readonly componentPairedRegExp: RegExp;
-	private readonly componentSelfClosingRegExp: RegExp;
-	private readonly customElementPairedRegExp: RegExp;
-	private readonly customElementSelfClosingRegExp: RegExp;
 
 	private readonly oldTagNameInCamelCase: string;
 
@@ -60,24 +61,12 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 
 		// Default import.
 		this.componentDefaultImportRegExp = new RegExp(`import\\s+${this.oldTagNameInCamelCase}\\s+from\\s*['"\`][^'"\`]*['"\`];?\\r?\\n?`, 'g');
-
-		// Paired JSX element with its content.
-		this.componentPairedRegExp = new RegExp(`<${this.oldTagNameInCamelCase}\\b(\\s[^>]*)?>[\\s\\S]*?</${this.oldTagNameInCamelCase}\\s*>`, 'g');
-
-		// Self-closing JSX element.
-		this.componentSelfClosingRegExp = new RegExp(`<${this.oldTagNameInCamelCase}\\b(\\s[^>]*)?/>`, 'g');
-
-		// Paired custom element with its content.
-		this.customElementPairedRegExp = new RegExp(`<${oldTagName}(\\s[^>]*)?>[\\s\\S]*?</${oldTagName}\\s*>`, 'g');
-
-		// Self-closing custom element.
-		this.customElementSelfClosingRegExp = new RegExp(`<${oldTagName}(\\s[^>]*)?/>`, 'g');
 	}
 
 	public run(baseDir: string): void {
-		const modifiedFiles = this.removeComponentFileUsages(baseDir) + this.removeCustomElementFileUsages(baseDir);
+		const modifiedFiles = editTags(baseDir, this.oldTagName, ({ end, jsx, start }) => [{ start, end, text: isExpression(jsx) ? 'null' : '' }]);
 
-		if (modifiedFiles > 0) {
+		if (this.removeImports(baseDir) + modifiedFiles > 0) {
 			POST_MESSAGES.add({
 				message: `The "${this.oldTagName}" component was removed without a replacement, its usages and imports have been removed.${this.removalNotice ? ` ${this.removalNotice}` : ''}`,
 				type: 'warn',
@@ -85,7 +74,7 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 		}
 	}
 
-	private removeComponentFileUsages(baseDir: string): number {
+	private removeImports(baseDir: string): number {
 		let modifiedFiles = 0;
 		filterFilesByExt(baseDir, COMPONENT_FILE_EXTENSIONS).forEach((file) => {
 			const content = fs.readFileSync(file, 'utf8');
@@ -94,23 +83,7 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 				.replace(this.componentDefaultImportRegExp, '')
 				.replace(this.componentSoleRequireRegExp, '')
 				.replace(this.componentImportStatementRegExp, (statement: string) => this.removeImportMember(statement))
-				.replace(this.componentRequireStatementRegExp, (statement: string) => this.removeImportMember(statement))
-				.replace(this.componentPairedRegExp, '')
-				.replace(this.componentSelfClosingRegExp, '');
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-				modifiedFiles++;
-			}
-		});
-		return modifiedFiles;
-	}
-
-	private removeCustomElementFileUsages(baseDir: string): number {
-		let modifiedFiles = 0;
-		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content.replace(this.customElementPairedRegExp, '').replace(this.customElementSelfClosingRegExp, '');
+				.replace(this.componentRequireStatementRegExp, (statement: string) => this.removeImportMember(statement));
 			if (content !== newContent) {
 				MODIFIED_FILES.add(file);
 				fs.writeFileSync(file, newContent);

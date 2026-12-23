@@ -1,32 +1,47 @@
-import fs from 'fs';
+import ts from 'typescript';
 
-import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import {
-	filterFilesByExt,
-	isPropertyKebabCaseRegExp,
-	isTagKebabCaseRegExp,
-	kebabToCamelCase,
-	kebabToCapitalCase,
-	logAndCreateError,
-	MODIFIED_FILES,
-} from '../../../shares/reuse';
+import { MARKUP_EXTENSIONS } from '../../../../types';
+import { isPropertyKebabCaseRegExp, isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
+import { Edit, visit } from '../../../shares/script';
+import { editTags, findAttribute, isEmptyLabel, removeAttribute, Tag } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
-const removeLineBreaksAndSpaces = (match: string) => {
-	return match.replace(/\r?\n/g, ' ').replace(/>\s+/g, '>').replace(/\s+</g, '<');
-};
+const collapseWhiteSpace = (text: string): string => text.replace(/\s+/g, ' ');
+
+function containsJsx(node: ts.Node): boolean {
+	let result = false;
+	visit(node, (child) => {
+		result ||= ts.isJsxElement(child) || ts.isJsxSelfClosingElement(child) || ts.isJsxFragment(child);
+	});
+	return result;
+}
+
+/** Value of the attribute for the text within the tag. Missing if there is no text or if it contains markup. */
+function getInnerText({ content, jsx }: Tag): string | undefined {
+	if (jsx === undefined) {
+		// An interpolation of a template is no valid value of an attribute.
+		return content.trim() === '' || /<|{{/.test(content) ? undefined : `"${collapseWhiteSpace(content).trim().replace(/"/g, '&quot;')}"`;
+	}
+	if (ts.isJsxSelfClosingElement(jsx) || jsx.children.some(containsJsx)) {
+		return undefined;
+	}
+	const text = jsx.children
+		.map((child) => {
+			if (ts.isJsxText(child)) {
+				return collapseWhiteSpace(child.text).replace(/[\\`]/g, '\\$&');
+			}
+			return ts.isJsxExpression(child) && child.expression ? `\${${child.expression.getText()}}` : '';
+		})
+		.join('')
+		.trim();
+	return text === '' ? undefined : `{\`${text}\`}`;
+}
 
 export class LabelExpertSlot extends AbstractTask {
-	private readonly componentRegExp: RegExp;
-	private readonly componentNoLabelPropRegExp: RegExp;
-	private readonly customElementRegExp: RegExp;
-	private readonly customElementNoLabelPropRegExp: RegExp;
-	private readonly propertyInCamelCase: string;
-
 	private constructor(
 		identifier: string,
 		private readonly tag: string,
-		readonly property: string,
+		private readonly property: string,
 		versionRange: string,
 		dependentTasks: AbstractTask[],
 		options: TaskOptions,
@@ -39,20 +54,6 @@ export class LabelExpertSlot extends AbstractTask {
 		if (!isPropertyKebabCaseRegExp.test(property)) {
 			throw logAndCreateError(`Property "${property}" is not in kebab case.`);
 		}
-
-		const tagCapitalCase = kebabToCapitalCase(tag);
-		this.propertyInCamelCase = kebabToCamelCase(property);
-
-		// https://regex101.com/r/WkEKxu/1
-
-		this.componentRegExp = new RegExp(`(<${tagCapitalCase}[^>]*)>([^<]+(\\n\\s*)*)(<\\/${tagCapitalCase}>)`, 'g');
-		this.customElementRegExp = new RegExp(`(<${tag}[^>]*)>([^<]+(\\n\\s*)*)(<\\/${tag}>)`, 'g');
-
-		this.componentRegExp = new RegExp(`<(${tagCapitalCase}[^>]*)>([^<>]+)(<\\/${tagCapitalCase}>)`, 'g');
-		this.customElementRegExp = new RegExp(`<(${tag}[^>]*)>([^<>]+)(<\\/${tag}>)`, 'g');
-
-		this.componentNoLabelPropRegExp = new RegExp(`<${tagCapitalCase}[^>]*>`, 'g');
-		this.customElementNoLabelPropRegExp = new RegExp(`<${tag}[^>]*>`, 'g');
 	}
 
 	public static getInstance(
@@ -70,54 +71,17 @@ export class LabelExpertSlot extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		this.transpileComponentFileDelete(baseDir);
-		this.transpileCustomElementFileDelete(baseDir);
+		editTags(baseDir, this.tag, (tag) => this.getEdits(tag));
 	}
 
-	private addMissingEmptyLabelToActivateExpertSlot(substring: string): string {
-		if (!substring.endsWith('=>') && !substring.includes(`_label`)) {
-			return substring.replace(/(\/?>)/, ` _label=""$1`);
+	private getEdits(tag: Tag): Edit[] {
+		const label = findAttribute(tag, this.property);
+		const innerText = getInnerText(tag);
+		if (innerText !== undefined && isEmptyLabel(label)) {
+			const closing = tag.isComponent ? ' />' : `></${tag.name}>`;
+			return [...(label ? [removeAttribute(label)] : []), { start: tag.attributesEnd, end: tag.end, text: ` ${this.property}=${innerText}${closing}` }];
 		}
-		return substring;
-	}
-
-	private transpileComponentFileDelete(baseDir: string): void {
-		filterFilesByExt(baseDir, COMPONENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content
-				// Replacements
-				.replace(this.componentRegExp, removeLineBreaksAndSpaces)
-				.replace(this.componentRegExp, (...args) => {
-					if (typeof args[2] === 'string' && args[2].includes('{')) {
-						args[2] = args[2].replace(/\{/g, '${');
-					}
-					return `<${args[1]} ${this.propertyInCamelCase}={\`${args[2]}\`}/>`;
-				})
-				.replace(this.componentNoLabelPropRegExp, this.addMissingEmptyLabelToActivateExpertSlot.bind(this));
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
-	}
-
-	private transpileCustomElementFileDelete(baseDir: string): void {
-		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content
-				// Replacements
-				.replace(this.customElementRegExp, removeLineBreaksAndSpaces)
-				.replace(this.customElementRegExp, (...args) => {
-					if (typeof args[2] === 'string' && args[2].includes('{')) {
-						args[2] = args[2].replace(/\{/g, '${');
-					}
-					return `<${args[1]} ${this.propertyInCamelCase}="${args[2]}"></${this.tag}>`;
-				})
-				.replace(this.customElementNoLabelPropRegExp, this.addMissingEmptyLabelToActivateExpertSlot.bind(this));
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
+		// The empty label activates the expert slot. A spread may already set the label.
+		return label || tag.hasSpread ? [] : [{ start: tag.attributesEnd, end: tag.attributesEnd, text: ` ${this.property}=""` }];
 	}
 }

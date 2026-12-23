@@ -14,7 +14,9 @@ describe('v1 tasks with target version 5', () => {
 		const file = path.join(tmpDir, 'component.tsx');
 		fs.writeFileSync(
 			file,
-			`<KolInputCheckbox _label="A" _type="checkbox" />
+			`<KolButton _ariaLabel={close} _label="" />
+<KolButton _ariaLabel="A" _label=""><img slot="expert" /></KolButton>
+<KolInputCheckbox _label="A" _type="checkbox" />
 <KolInputColor _label="A" _list={colors} />
 <KolInputDate _label="A" _list={dates} />
 <KolLink _label="A" _ariaControls="nav" _disabled />
@@ -26,6 +28,11 @@ describe('v1 tasks with target version 5', () => {
 		runner.registerTasks(v1Tasks);
 		runner.run();
 		output = fs.readFileSync(file, 'utf8');
+	});
+
+	it('moves the aria label to an empty label, but keeps an expert slot', () => {
+		assert.ok(output.includes('<KolButton _label={close} />'), output);
+		assert.ok(output.includes('<KolButton data-removed-_ariaLabel="A" _label=""><img slot="expert" /></KolButton>'), output);
 	});
 
 	it('renames the properties of the kol-input-* components', () => {

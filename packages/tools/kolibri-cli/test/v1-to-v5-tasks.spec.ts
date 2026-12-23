@@ -6,6 +6,7 @@ import { AbstractTask } from '../src/migrate/runner/abstract-task';
 import { TaskRunner } from '../src/migrate/runner/task-runner';
 import { removedComponentTasks } from '../src/migrate/runner/tasks/common/removed-components';
 import { v1Tasks } from '../src/migrate/runner/tasks/v1';
+import { v3Tasks } from '../src/migrate/runner/tasks/v3';
 import { SelectSingleValue } from '../src/migrate/runner/tasks/v3/select-value';
 import { TableSortToCompareFn } from '../src/migrate/runner/tasks/v3/table-sort';
 import { v4Tasks } from '../src/migrate/runner/tasks/v4';
@@ -180,5 +181,16 @@ const logo = <KolLogo _org="BMF" />;`;
 <KolTableStateless _label="A" _minWidth="1px" /></>`,
 		});
 		assert.strictEqual(files['component.tsx'].match(/data-removed-_(ariaCurrentValue|orientation|variant|minWidth)=/g)?.length, 5, files['component.tsx']);
+	});
+
+	it('migrates the bindings of Angular templates', () => {
+		const { files } = migrate([...v1Tasks, ...v3Tasks], {
+			'button.html': '<kol-button [_ariaCurrent]="a > b" [_icon]="icon" [_iconOnly]="true" [_label]="label"></kol-button>',
+			'input.html': '<kol-input-text [_error]="error" [_label]="label"></kol-input-text>',
+		});
+		assert.deepStrictEqual(files, {
+			'button.html': '<kol-button [attr.data-removed-_ariaCurrent]="a > b" [_icons]="icon" [_hideLabel]="true" [_label]="label"></kol-button>',
+			'input.html': `<kol-input-text [_msg]="error ? { _type: 'error', _description: error } : undefined" [_label]="label"></kol-input-text>`,
+		});
 	});
 });
