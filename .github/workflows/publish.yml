@@ -3,7 +3,7 @@ name: 01 - Publish
 env:
   # Stays empty on develop. A release/<n> branch sets 'v<n>-' once major n+1 is released, so that it
   # publishes to v<n>-latest and v<n>-next instead of moving latest and next.
-  prefix:
+  prefix: 'v4-'
 
 on:
   workflow_dispatch:
