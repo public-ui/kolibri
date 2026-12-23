@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Replaces `lerna version` for bumping all non-private workspace packages to the same version.
+ * Replaces `lerna version` for bumping all workspace packages, including the private ones, to the same version.
  *
  * Usage:
  *   node scripts/version.mjs <increment> [--preid=<label>] [--no-push]
@@ -40,7 +40,7 @@ if (!VALID_INCREMENTS.has(increment)) {
 // --- find workspace packages ---
 
 /**
- * Reads pnpm-workspace.yaml and returns all non-private workspace packages
+ * Reads pnpm-workspace.yaml and returns all workspace packages
  * directly from the file system, without requiring an installed node_modules.
  */
 function getWorkspacePackages() {
@@ -51,7 +51,7 @@ function getWorkspacePackages() {
 		const pkgJsonPaths = globSync(join(ROOT, pattern, 'package.json'));
 		for (const pkgJsonPath of pkgJsonPaths) {
 			const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf8'));
-			if (pkgJson.name && !pkgJson.private) {
+			if (pkgJson.name) {
 				packages.push({ name: pkgJson.name, version: pkgJson.version, path: dirname(pkgJsonPath) });
 			}
 		}
@@ -59,16 +59,16 @@ function getWorkspacePackages() {
 	return packages;
 }
 
-const publicPkgs = getWorkspacePackages();
+const workspacePkgs = getWorkspacePackages();
 
-if (publicPkgs.length === 0) {
-	console.error('No public workspace packages found.');
+if (workspacePkgs.length === 0) {
+	console.error('No workspace packages found.');
 	process.exit(1);
 }
 
-// All public packages must match the root version (fixed versioning, root is SSOT)
+// All packages must match the root version (fixed versioning, root is SSOT)
 const rootVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
-const drifted = publicPkgs.filter((p) => p.version !== rootVersion);
+const drifted = workspacePkgs.filter((p) => p.version !== rootVersion);
 if (drifted.length > 0) {
 	console.error(`Package version drift detected (root is ${rootVersion}):`);
 	for (const p of drifted) console.error(`  ${p.name}: ${p.version}`);
@@ -83,11 +83,11 @@ if (preid) versionArgs.push(`--preid=${preid}`);
 execSync(`pnpm ${versionArgs.join(' ')}`, { cwd: ROOT, stdio: 'inherit' });
 
 const newVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
-console.log(`Bumped ${rootVersion} → ${newVersion} across ${publicPkgs.length} packages`);
+console.log(`Bumped ${rootVersion} → ${newVersion} across ${workspacePkgs.length} packages`);
 
 // --- update package.json files ---
 
-for (const pkg of publicPkgs) {
+for (const pkg of workspacePkgs) {
 	const pkgJsonPath = join(pkg.path, 'package.json');
 	const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf8'));
 	pkgJson.version = newVersion;
