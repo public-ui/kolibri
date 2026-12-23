@@ -75,6 +75,7 @@
 		"lint": "pnpm lint:eslint && pnpm lint:tsc",
 		"lint:eslint": "eslint src scripts",
 		"lint:tsc": "tsc --noemit",
+		"link-local-packages": "node scripts/link-local-packages.mjs",
 		"sync-shared": "node scripts/sync-shared.mjs",
 		"sync-shared:check": "node scripts/sync-shared.mjs --check",
 		"pretest": "pnpm build",
