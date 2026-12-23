@@ -687,3 +687,84 @@ from contents that should keep their characters, or escape the syntax markers wi
 
 The `@public-ui/kolibri-cli` migration tool removes remaining `_allowMarkdown` usages in v4 projects
 (`npx @public-ui/kolibri-cli migrate src`).
+
+## Custom lint rules are active by default
+
+The custom rules of `@public-ui/eslint-config` (the `kolibri` plugin) and of `@public-ui/stylelint-rules`
+were disabled by default, and every package enabled the rules it wanted in its own configuration. Rules
+that nobody enabled silently never ran. Installing the plugin is a deliberate act, so from version 5 the
+full rule set is active immediately; switching a rule off in the project's own configuration is the
+explicit opt-out.
+
+### ESLint
+
+Every preset of `@public-ui/eslint-config` (`nodeConfig`, `typescriptConfig`, `themeConfig`,
+`reactConfig`) registers the `kolibri` plugin and activates all six rules. A preset consumer that does
+not want a rule switches it off explicitly:
+
+**Before (v4):**
+
+```js
+import { kolibriPlugin, typescriptConfig } from '@public-ui/eslint-config';
+
+export default [
+	...typescriptConfig({ tsconfigRootDir: import.meta.dirname }),
+	{
+		files: ['src/**/*.ts'],
+		plugins: { kolibri: kolibriPlugin },
+		rules: { 'kolibri/decorator-on-own-line': 'error' },
+	},
+];
+```
+
+**After (v5):**
+
+```js
+import { typescriptConfig } from '@public-ui/eslint-config';
+
+export default typescriptConfig({
+	tsconfigRootDir: import.meta.dirname,
+	rules: {
+		'kolibri/decorator-on-own-line': 'off',
+	},
+});
+```
+
+### Stylelint
+
+The plugin package exports a shareable recommended config that registers the plugin and activates every
+rule. A project extends it with one line and keeps only its opt-outs:
+
+**Before (v4):**
+
+```json
+{
+	"plugins": ["@public-ui/stylelint-rules"],
+	"rules": {
+		"kolibri/common-no-at-root": true,
+		"kolibri/common-require-to-rem": true
+	}
+}
+```
+
+**After (v5):**
+
+```json
+{
+	"extends": ["@public-ui/stylelint-rules/recommended"]
+}
+```
+
+### Changed default contexts
+
+Three rules changed their default application so that the recommended config stays safe to extend from
+any package:
+
+| Rule                                     | Before (v4)                                           | After (v5)                                                                                                                                       |
+| ---------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `kolibri/common-require-component-layer` | Inert without `layerName` and `pathPattern` options.  | Derives the layer from the file path (`/themes/` → `kol-theme-component`, otherwise `kol-component`) and matches `/src/components/`.             |
+| `kolibri/common-layer-name-convention`   | Applies to every `.scss` file below a `/src/` folder. | Applies to theme files, marked by `pathPattern` (default `/packages/themes/`).                                                                   |
+| `kolibri/common-no-root-selector`        | Applies to every `.scss` file below a `/src/` folder. | Applies to theme files, marked by `pathPattern` (default `/packages/themes/`), so page stylesheets outside themes keep their legitimate `:root`. |
+
+Applications that relied on the rules being off get findings for every rule they did not enable
+explicitly. The READMEs of both packages document the model.

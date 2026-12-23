@@ -26,7 +26,8 @@
 	],
 	"type": "module",
 	"exports": {
-		".": "./src/index.js"
+		".": "./src/index.js",
+		"./recommended": "./src/recommended.js"
 	},
 	"files": [
 		"src",

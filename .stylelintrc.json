@@ -1,6 +1,6 @@
 {
-	"extends": ["stylelint-config-standard", "stylelint-config-recommended-scss"],
-	"plugins": ["stylelint-scss", "stylelint-order", "@public-ui/stylelint-rules"],
+	"extends": ["stylelint-config-standard", "stylelint-config-recommended-scss", "@public-ui/stylelint-rules/recommended"],
+	"plugins": ["stylelint-scss", "stylelint-order"],
 	"rules": {
 		"block-no-empty": true,
 		"color-no-invalid-hex": true,
@@ -9,8 +9,6 @@
 		"declaration-property-value-no-unknown": null,
 		"selector-class-pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:__(?:[a-z0-9]+(?:-[a-z0-9]+)*))?(?:--(?:[a-z0-9]+(?:-[a-z0-9]+)*))?$",
 
-		"kolibri/common-no-at-root": true,
-		"kolibri/common-require-to-rem": true,
 		"scss/load-no-partial-leading-underscore": true,
 
 		"comment-empty-line-before": null,
