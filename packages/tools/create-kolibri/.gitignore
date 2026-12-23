@@ -13,3 +13,4 @@ templates/*/.react-router
 templates/*/assets
 templates/*/public
 templates/*/.angular
+!templates/pnpm-lock.yaml
