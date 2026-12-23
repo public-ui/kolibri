@@ -1,13 +1,13 @@
 {
 	"schema": 1,
 	"pr": 12002,
-	"head": "d44899cc1d48d601ca1b8dd35c2513d04ae0be23",
+	"head": "9feb89253d1853956f387e50a09b914a4dff6425",
 	"repository": "public-ui/kolibri",
-	"runId": 51328099740,
-	"generatedAt": "2026-12-23T12:23:20.621Z",
+	"runId": 51354523138,
+	"generatedAt": "2026-12-23T14:33:51.318Z",
 	"digest": "sha256:5d78fc91df15eb24de79f78f98f12c5271cb873acccdd363e0fd3a3162b821c2",
 	"baseline": {
-		"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+		"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 		"ref": "develop",
 		"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 		"playwright": "1.65.1",
@@ -17,8 +17,8 @@
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2702,
-		"changed": 1,
+		"unchanged": 2703,
+		"changed": 0,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -30,12 +30,12 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:34:25.393Z",
+					"createdAt": "2026-12-23T13:39:19.991Z",
 					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
 					"fallback": null,
 					"distance": 0,
@@ -67,12 +67,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:33:46.082Z",
+					"createdAt": "2026-12-23T13:40:32.202Z",
 					"digest": "sha256:953e405c6ec98c82d37d6a28eb5c00a0952bb7406adc66bb7df3e333876906f9",
 					"fallback": null,
 					"distance": 0,
@@ -2786,12 +2786,12 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:34:25.393Z",
+					"createdAt": "2026-12-23T13:39:19.991Z",
 					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
 					"fallback": null,
 					"distance": 0,
@@ -5583,12 +5583,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:34:58.504Z",
+					"createdAt": "2026-12-23T13:40:04.923Z",
 					"digest": "sha256:59950e48e6f54ed9d534eb49073377153d08071e414c07d98c78cd9d7135b68a",
 					"fallback": null,
 					"distance": 0,
@@ -8302,12 +8302,12 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:34:19.129Z",
+					"createdAt": "2026-12-23T13:40:41.683Z",
 					"digest": "sha256:4f52a0efd9810cf99f283367667f1f9261a06e8228bb8022a9df02d7eadb8198",
 					"fallback": null,
 					"distance": 0,
@@ -11021,12 +11021,12 @@
 			"baseline": {
 				"files": 449,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:35:10.943Z",
+					"createdAt": "2026-12-23T13:41:07.785Z",
 					"digest": "sha256:293dd23acfa46cd3e27ba47f561111567d74e978af33ab8603a73fe16ad40809",
 					"fallback": null,
 					"distance": 0,
@@ -13746,21 +13746,21 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "3a78d459a3aeec7c1d51c9f5491d87c03253841e",
+					"sha": "01e0f730954db35c8b6806d6b55b08dbafd355cf",
 					"ref": "develop",
-					"runId": 51276249615,
+					"runId": 51345061803,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-23T07:35:08.054Z",
-					"digest": "sha256:2d046fc52b027e0d2adb274ff3ae9d7479e65caa94c5a8bb201491b980398c19",
+					"createdAt": "2026-12-23T13:40:09.237Z",
+					"digest": "sha256:46d49b43472f53827806f62e23c77f4dfefa70dd91ca255e3404550e510d495f",
 					"fallback": null,
 					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 447,
-				"changed": 1,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
@@ -16253,14 +16253,9 @@
 				},
 				{
 					"name": "table-stateless-with-single-selection-selected-AAA1002--single-selection",
-					"route": "table/stateless-with-single-selection?selected=AAA1002",
-					"status": "changed",
-					"hash": "sha256:6d5dffadf4cfbe8e6f25affd12ce37539071ce900c52d30ceb20ed5f79a012d2",
-					"diffPixels": 291,
-					"diffRatio": 0.001988,
-					"expected": "unstyled/table-stateless-with-single-selection-selected-AAA1002--single-selection.expected.png",
-					"actual": "unstyled/table-stateless-with-single-selection-selected-AAA1002--single-selection.actual.png",
-					"diff": "unstyled/table-stateless-with-single-selection-selected-AAA1002--single-selection.diff.png"
+					"route": "table-stateless-with-single-selection-selected-AAA1002",
+					"status": "unchanged",
+					"hash": "sha256:6d5dffadf4cfbe8e6f25affd12ce37539071ce900c52d30ceb20ed5f79a012d2"
 				},
 				{
 					"name": "table-sticky-cols--sticky-cols",
