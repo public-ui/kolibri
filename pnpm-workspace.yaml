@@ -22,6 +22,7 @@ overrides:
   immutable@>=5.0.0-beta.1 <5.1.8: '>=5.1.8'
   nanoid@<3.3.18: '>=3.3.18'
   playwright: '1.60.0'
+  semver@>=7.0.0 <7.8.6: '>=7.8.6'
   shell-quote@<=1.8.4: '>=1.9.0'
 
 # pnpm fails an install on a dependency build script missing from this list. These dependencies
