@@ -19,6 +19,8 @@ packages:
   - packages/tools/visual-tests
 overrides:
   esbuild@>=0.27.3 <0.28.1: '>=0.28.1'
+  hono@<4.13.26: '>=4.13.26'
   ip-address@<=10.1.0: '>=10.1.1'
   protobufjs@<=7.6.0: '>=7.6.1'
   protobufjs@<=7.6.2: '>=7.6.3'
+  semver@>=7.0.0 <7.8.6: '>=7.8.6'
