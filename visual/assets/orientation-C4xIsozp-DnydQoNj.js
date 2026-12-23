@@ -1,0 +1,2 @@
+import{L as e,f as t}from"./base-web-component-nVxXgMNd-D_-VCaIY.js";var n=[`horizontal`,`vertical`];function r(t){let r=e(t);if(n.includes(r))return r;throw Error(`Invalid orientation: ${r}`)}var i=t(`orientation`,`horizontal`,r);export{i as n,r as t};
+//# sourceMappingURL=orientation-C4xIsozp-DnydQoNj.js.map
