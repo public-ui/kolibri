@@ -40,7 +40,7 @@ Error:`),
 	return new Error();
 }
 
-const IGNORED_DIRECTORIES = ['.git', 'node_modules'];
+export const IGNORED_DIRECTORIES = ['.git', 'node_modules'];
 
 /**
  * Recursively searches for files with the specified extension in the specified directory.
@@ -247,15 +247,32 @@ export const findIndexHtml = (baseDir: string) => {
 	return INDEX_HTML_LOCATIONS.find(existsIndexHtml);
 };
 
-type PostMessage = {
+export type PostMessage = {
+	/** Link to the documentation. */
+	docs?: string;
 	message: string;
+	/** Positions in the code the message refers to, as `file:line`. */
+	positions?: string[];
 	type: 'log' | 'warn' | 'error';
 };
 export const POST_MESSAGES = new Set<PostMessage>();
 
 /** Reports the positions the migration leaves to the developer. */
-export function reportPositions(message: string, positions: string[]): void {
+export function reportPositions(message: string, positions: string[], docs: string): void {
 	if (positions.length > 0) {
-		POST_MESSAGES.add({ message: `${message}\n${positions.map((position) => `    ${position}`).join('\n')}`, type: 'warn' });
+		POST_MESSAGES.add({ docs, message, positions, type: 'warn' });
 	}
+}
+
+export const formatPostMessage = ({ message, positions = [] }: PostMessage): string => [message, ...positions.map((position) => `    ${position}`)].join('\n');
+
+let DRY_RUN = false;
+
+/** In a dry run, the tasks work on a copy of the project and do not execute commands. */
+export function setDryRun(dryRun: boolean): void {
+	DRY_RUN = dryRun;
+}
+
+export function isDryRun(): boolean {
+	return DRY_RUN;
 }

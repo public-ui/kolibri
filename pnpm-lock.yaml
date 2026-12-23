@@ -1515,15 +1515,36 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
     devDependencies:
+      '@fortawesome/fontawesome-free':
+        specifier: 6.7.2
+        version: 6.7.2
       '@public-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@public-ui/react-legacy':
+        specifier: workspace:*
+        version: link:../../adapters/react-legacy
+      '@public-ui/theme-default':
+        specifier: workspace:*
+        version: link:../../themes/default
+      '@public-ui/theme-ecl':
+        specifier: workspace:*
+        version: link:../../themes/ecl
       '@types/node':
         specifier: 26.4.0
         version: 26.4.0
+      '@types/react':
+        specifier: 18.3.31
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: 18.3.7
+        version: 18.3.7(@types/react@18.3.31)
       '@types/semver':
         specifier: 7.8.0
         version: 7.8.0
+      '@vscode/codicons':
+        specifier: 0.0.46-24
+        version: 0.0.46-24
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -1539,9 +1560,18 @@ importers:
       nodemon:
         specifier: 3.1.14
         version: 3.1.14
+      react:
+        specifier: 18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: 18.3.1
+        version: 18.3.1(react@18.3.1)
       ts-node:
         specifier: 10.9.2
         version: 10.9.2(@swc/core@1.16.32)(@types/node@26.4.0)(typescript@5.9.3)
+      vite:
+        specifier: 8.3.7
+        version: 8.3.7(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
   packages/tools/mcp:
     dependencies:

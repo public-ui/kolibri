@@ -1,0 +1,89 @@
+import fs from 'fs';
+import assert from 'node:assert';
+import os from 'os';
+import path from 'path';
+
+import { getPreflightHints } from '../src/migrate/preflight';
+import { createReport } from '../src/migrate/report';
+import { POST_MESSAGES } from '../src/migrate/shares/reuse';
+
+const COMPONENTS = {
+	'node_modules/@public-ui/components/dist/types/components.d.ts': `declare namespace LocalJSX {
+	interface KolInputText { "_hideLabel"?: boolean; "_label": string; "_on"?: object }
+	interface KolInputTextAttributes { "_label": string }
+}`,
+	'node_modules/@public-ui/components/package.json': '{ "version": "5.0.0" }',
+};
+
+describe('migration report and preflight', () => {
+	const cwd = process.cwd();
+
+	const createProject = (files: Record<string, string>): void => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
+		Object.entries(files).forEach(([name, content]) => {
+			fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+			fs.writeFileSync(path.join(dir, name), content);
+		});
+		process.chdir(dir);
+	};
+
+	const getReport = (): string => createReport({ baseDir: 'src', currentVersion: '3.0.0', targetVersion: '5.0.0' });
+
+	beforeEach(() => POST_MESSAGES.clear());
+
+	afterEach(() => {
+		process.chdir(cwd);
+		POST_MESSAGES.clear();
+	});
+
+	it('lists the positions the API of the target version does not cover', () => {
+		createProject({
+			...COMPONENTS,
+			'src/a.tsx': `import { KolGone, KolInputText as Input } from '@public-ui/react';
+import { KolOwn } from './own';
+const a = [<Input _label="A" _hideLabel />, <Input {...props} />, <KolOwn _any />];
+const b = <Input _label="B" _hide-label data-removed-_id="b" _on={{ onInput: () => {} }} _old />;
+const c = <Input />;
+const d = <KolGone />;`,
+			'src/b.html': `<!-- <kol-gone></kol-gone> -->
+<kol-input-text _label="a > b" _hide-label></kol-input-text>
+<kol-input-text [_label]="label" _old></kol-input-text>`,
+			'src/c.vue': '<template>\n<KolInputText :_label="label" />\n<kol-input-text v-bind="props" />\n<kol-input-text />\n</template>',
+		});
+		POST_MESSAGES.add({ message: 'The command "x" failed', type: 'error' });
+		const report = getReport();
+
+		assert.deepStrictEqual(report.match(/^## .*/gm), [
+			'## Errors (1)',
+			'## Unknown components (1)',
+			'## Unknown properties (3)',
+			'## Missing required properties (2)',
+			'## Marked code (1)',
+		]);
+		assert.deepStrictEqual(
+			Array.from(report.matchAll(/^- `(.*?)`: `(.*?)`.*?(?:`(_.*?)`|\.)/gm), ([, position, name, property]) => [position, name, property]),
+			[
+				['src/a.tsx:6', 'KolGone', undefined],
+				['src/a.tsx:4', 'KolInputText', '_hide-label'],
+				['src/a.tsx:4', 'KolInputText', '_old'],
+				['src/b.html:3', 'kol-input-text', '_old'],
+				['src/a.tsx:5', 'KolInputText', '_label'],
+				['src/c.vue:4', 'kol-input-text', '_label'],
+				['src/a.tsx:4', 'data-removed-_id', undefined],
+			],
+		);
+		assert.ok(report.includes('https://public-ui.github.io/docs/components/input-text'));
+		assert.ok(report.includes('BREAKING_CHANGES.v4.md'));
+	});
+
+	it('names the React adapter and the font loaders of Webpack before the migration', () => {
+		const getHints = (react: string, devDependencies = {}) => {
+			createProject({ 'package-lock.json': '{}', 'package.json': JSON.stringify({ dependencies: { react }, devDependencies }) });
+			return getPreflightHints('5.0.0').join('\n');
+		};
+		assert.match(getHints('^18.2.0'), /@public-ui\/react-legacy/);
+		assert.match(getHints('17.0.2'), /React 17 is not supported/);
+		assert.strictEqual(getHints('19.0.0'), 'React 19 needs "@public-ui/react".');
+		assert.match(getHints('19.0.0', { 'file-loader': '6.2.0' }), /asset\/resource/);
+	});
+});

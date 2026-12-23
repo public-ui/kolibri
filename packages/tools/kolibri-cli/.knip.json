@@ -1,6 +1,19 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
-	"ignoreDependencies": ["@public-ui/components", "loglevel"],
+	"ignoreDependencies": [
+		"@fortawesome/fontawesome-free",
+		"@public-ui/components",
+		"@public-ui/react-legacy",
+		"@public-ui/theme-default",
+		"@public-ui/theme-ecl",
+		"@types/react",
+		"@types/react-dom",
+		"@vscode/codicons",
+		"loglevel",
+		"react",
+		"react-dom",
+		"vite"
+	],
 	"project": ["src/**/*.ts"],
 	"entry": ["test/**/*.ts"]
 }

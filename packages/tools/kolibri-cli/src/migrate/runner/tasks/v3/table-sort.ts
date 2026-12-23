@@ -1,5 +1,6 @@
 import ts from 'typescript';
 
+import { getBreakingChangesUrl } from '../../../shares/docs';
 import { reportPositions } from '../../../shares/reuse';
 import { applyEdits, Edit, forEachScript, getPosition, SCRIPT_FILE_EXTENSIONS, visit } from '../../../shares/script';
 import { AbstractTask } from '../../abstract-task';
@@ -44,7 +45,11 @@ class TableSortToCompareFnTask extends AbstractTask {
 	public report(baseDir: string): void {
 		const positions: string[] = [];
 		forEachScript(baseDir, 'sort', (source) => this.visitHeaderCellSorts(source, (property) => positions.push(getPosition(property))));
-		reportPositions('Table header cells sort with "compareFn(a, b)" and a "key" instead of "sort(data)". Replace the functions:', positions);
+		reportPositions(
+			'Table header cells sort with "compareFn(a, b)" and a "key" instead of "sort(data)". Replace the functions:',
+			positions,
+			getBreakingChangesUrl(3),
+		);
 	}
 
 	private visitHeaderCellSorts(source: ts.SourceFile, callback: (property: ts.ObjectLiteralElementLike, hasKey: boolean) => void): void {

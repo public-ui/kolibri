@@ -1,0 +1,24 @@
+{
+	"name": "kolibri-v1-react",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"build": "vite build",
+		"prepare": "npm-run-all prepare:*",
+		"prepare:components": "cpy \"node_modules/@public-ui/components/assets/**/*\" public/assets --dot",
+		"prepare:themes": "cpy \"node_modules/@public-ui/themes/assets/**/*\" public/assets --dot"
+	},
+	"dependencies": {
+		"@public-ui/components": "1.7.31",
+		"@public-ui/react": "1.7.31",
+		"@public-ui/themes": "1.7.31",
+		"react": "18.3.1",
+		"react-dom": "18.3.1"
+	},
+	"devDependencies": {
+		"@types/react": "18.3.31",
+		"@types/react-dom": "18.3.7",
+		"typescript": "5.9.3",
+		"vite": "8.3.7"
+	}
+}
