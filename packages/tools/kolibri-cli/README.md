@@ -175,8 +175,9 @@ previously deactivated one for better migratability, set the corresponding flag 
   - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
     remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
   - Icon fonts: import the CSS of the fonts the used themes need in the file that calls `register` or `bootstrap`; add the font
-    packages to the `package.json`; remove the links in the `index.html` and the `cpy` commands they replace; report other links to
-    KoliBri fonts. Angular applications only get the list of the CSS files (**`^4`**, target version 5 and above).
+    packages to the `package.json`; remove the `cpy` commands they replace and the links in the `index.html` to fonts KoliBri 5 does
+    not publish as assets anymore, unless a script still copies their folder; report the links that stay. Angular applications only
+    get the list of the CSS files (**`^4`**, target version 5 and above).
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.

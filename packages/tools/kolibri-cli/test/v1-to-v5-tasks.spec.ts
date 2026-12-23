@@ -88,7 +88,7 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		assert.strictEqual(run('@public-ui/vue'), MAIN);
 	});
 
-	it('imports the icon fonts and removes the replaced links and copy scripts', () => {
+	it('imports the icon fonts and removes the links and copy scripts of the fonts KoliBri does not publish', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage, ImportIconFonts], {
 			'main.ts': MAIN,
 			'package.json': createPackageJson(
@@ -96,10 +96,17 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 				{
 					prepare: 'npm-run-all prepare:*',
 					'prepare:components': 'cpy "node_modules/@public-ui/components/assets/**/*" public/assets',
+					'prepare:roboto': 'cpy "node_modules/@fontsource/roboto/**/*" public/assets/roboto',
 					'prepare:themes': 'cpy "node_modules/@public-ui/themes/assets/**/*" public/assets',
 				},
 			),
-			'public/index.html': `<link rel="stylesheet" href="assets/codicons/codicon.css" />\n<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n`,
+			'public/index.html': [
+				'<link rel="stylesheet" href="assets/codicons/codicon.css" />',
+				'<link rel="stylesheet" href="assets/icofont/icofont.min.css" />',
+				'<link rel="stylesheet" href="assets/roboto/roboto.css" />',
+				'<link rel="stylesheet" href="assets/custom/style.css" />',
+				'',
+			].join('\n'),
 			'webpack.config.js': '',
 		});
 		const json = JSON.parse(files['package.json']) as Json;
@@ -113,9 +120,14 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 			'@fortawesome/fontawesome-free',
 			'@vscode/codicons',
 		]);
-		assert.deepStrictEqual(Object.keys(json.scripts ?? {}), ['prepare', 'prepare:components']);
-		assert.strictEqual(files['public/index.html'], '<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n');
+		assert.deepStrictEqual(Object.keys(json.scripts ?? {}), ['prepare', 'prepare:components', 'prepare:roboto']);
+		assert.strictEqual(
+			files['public/index.html'],
+			'<link rel="stylesheet" href="assets/roboto/roboto.css" />\n<link rel="stylesheet" href="assets/custom/style.css" />\n',
+		);
+		assert.match(messages, /removed from "public\/index\.html": codicons, icofont\./);
 		assert.match(messages, / public\/index\.html:1$/m);
+		assert.doesNotMatch(messages, / public\/index\.html:2$/m);
 		assert.match(messages, /"file-loader"/);
 	});
 
