@@ -221,4 +221,17 @@ const style = { width: '20px' };
 		const { messages } = migrate(v3Tasks, { 'app.module.ts': `import { KoliBriModule } from '@public-ui/angular-v17';\n` });
 		assert.match(messages, /"KoliBriModule"[^]*?app\.module\.ts:1/);
 	});
+
+	it('renames the events and the slots in templates', () => {
+		const { files } = migrate([...v1Tasks, ...v4Tasks], {
+			'a.html':
+				'<kol-card _label="A"><br><div slot="content"><my-card><p slot="content"></p></my-card></div></kol-card>\n<kol-button _label="A" (kolClick)="open()"></kol-button>',
+			'b.vue': '<template><kol-button _label="A" @kolClick="open" v-on:kolFocus.once="focus" /></template>',
+		});
+		assert.deepStrictEqual(files, {
+			'a.html':
+				'<kol-card _label="A"><br><div slot=""><my-card><p slot="content"></p></my-card></div></kol-card>\n<kol-button _label="A" (click)="open()"></kol-button>',
+			'b.vue': '<template><kol-button _label="A" @click="open" v-on:focus.once="focus" /></template>',
+		});
+	});
 });
