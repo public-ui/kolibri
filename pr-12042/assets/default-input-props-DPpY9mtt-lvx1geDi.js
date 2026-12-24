@@ -1,1 +1,0 @@
-import{z as e}from"./base-web-component-Dwg4p4CV-BNy482Lr.js";function t({ariaDescribedBy:t,hideLabel:n,label:r}){return{title:``,autoCapitalize:`off`,autoCorrect:`off`,"aria-describedby":t?.length?t.join(` `):void 0,"aria-label":n&&r?e(r):void 0}}export{t};
