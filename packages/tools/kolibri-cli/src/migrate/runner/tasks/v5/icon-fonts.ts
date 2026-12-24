@@ -1,4 +1,5 @@
 import fs from 'fs';
+import child_process from 'node:child_process';
 import path from 'path';
 import ts from 'typescript';
 
@@ -71,11 +72,13 @@ const createLinkRegExp = (folders: string[]): RegExp =>
 
 /**
  * Loads the icon fonts with CSS imports next to the registration of KoliBri. The packages of KoliBri 5 contain neither
- * the third-party fonts nor the assets of `@public-ui/themes`, so the links and copy scripts of the replaced fonts are removed.
+ * the third-party fonts nor the assets of `@public-ui/themes`, so the links and copy scripts of these fonts are removed.
+ * A link stays if a script of the project still copies its folder or the project keeps the folder itself.
  */
 class ImportIconFontsTask extends AbstractTask {
 	private hasNewImports = false;
 	private pendingImports: string[] = [];
+	private removedLinks: string[] = [];
 
 	private constructor(identifier: string) {
 		super(identifier, 'Import the CSS of the icon fonts', SCRIPT_FILE_EXTENSIONS, '^4', [ReplaceThemesMetaPackage], { appliesSinceMajor: 5 });
@@ -90,6 +93,7 @@ class ImportIconFontsTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
+		this.removedLinks = [];
 		const packageJson = readProjectPackageJson();
 		if (!packageJson) {
 			return;
@@ -110,16 +114,24 @@ class ImportIconFontsTask extends AbstractTask {
 
 		this.hasNewImports = imports.length > 0;
 
-		if (indexHtml) {
-			const newHtml = html.replace(createLinkRegExp(fonts.flatMap(({ folders }) => folders)), '');
-			if (newHtml !== html) {
-				fs.writeFileSync(indexHtml, newHtml);
-				MODIFIED_FILES.add(indexHtml);
-			}
-		}
 		const hasNewDependencies = this.addDependencies(packageJson, fonts);
-		if (this.removeCopyScripts(packageJson) || hasNewDependencies) {
+		const hasRemovedScripts = this.removeCopyScripts(packageJson);
+		if (hasRemovedScripts || hasNewDependencies) {
 			writeProjectPackageJson(packageJson);
+		}
+
+		if (indexHtml) {
+			const scripts = Object.values(packageJson.scripts ?? {}).join('\n');
+			const unshipped = [...UNSHIPPED_FOLDERS, ...FONTS.flatMap(({ folders }) => folders)].filter(
+				(folder) => !scripts.includes(folder) && !this.isOwnFolder(path.join(path.dirname(indexHtml), 'assets', folder)),
+			);
+			const folders = Array.from(new Set([...fonts.flatMap(({ folders }) => folders), ...unshipped]));
+			const links = html.match(createLinkRegExp(folders)) ?? [];
+			if (links.length > 0) {
+				fs.writeFileSync(indexHtml, html.replace(createLinkRegExp(folders), ''));
+				MODIFIED_FILES.add(indexHtml);
+				this.removedLinks = links.map((link) => /assets\/([^/"']+)\//.exec(link)?.[1] ?? link.trim());
+			}
 		}
 	}
 
@@ -138,6 +150,13 @@ class ImportIconFontsTask extends AbstractTask {
 			});
 		}
 		const indexHtml = this.getIndexHtml(baseDir);
+		if (indexHtml && this.removedLinks.length > 0) {
+			POST_MESSAGES.add({
+				docs: ICON_FONTS_URL,
+				message: `KoliBri does not publish these fonts as assets anymore. Their links were removed from "${path.relative(process.cwd(), indexHtml).split(path.sep).join('/')}": ${this.removedLinks.join(', ')}. Delete the assets copied before the migration and copy them again, e.g. "rm -rf public/assets && npm run prepare". If the application uses one of these fonts itself, load it from its own package.`,
+				type: 'warn',
+			});
+		}
 		if (indexHtml) {
 			const folders = [...UNSHIPPED_FOLDERS, ...FONTS.flatMap((font) => font.folders)];
 			reportPositions(
@@ -145,6 +164,20 @@ class ImportIconFontsTask extends AbstractTask {
 				findLines(indexHtml, new RegExp(`<link\\b.*assets/(${folders.join('|')})/`)),
 				ICON_FONTS_URL,
 			);
+		}
+	}
+
+	/** Whether the folder exists and Git does not ignore it, i.e. it is no copy of former assets. */
+	private isOwnFolder(folder: string): boolean {
+		if (!fs.existsSync(folder)) {
+			return false;
+		}
+		try {
+			child_process.execFileSync('git', ['check-ignore', '--quiet', '--no-index', folder], { cwd: path.dirname(folder), stdio: 'ignore' });
+			return false;
+		} catch {
+			// Exit code 1 means not ignored; without Git the folder counts as part of the project, too.
+			return true;
 		}
 	}
 
