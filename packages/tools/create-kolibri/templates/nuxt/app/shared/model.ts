@@ -291,8 +291,8 @@ export type ColorScheme = 'dark' | 'light';
 export const COLOR_SCHEME_STORAGE_KEY = 'kolibri-color-scheme';
 
 /**
- * Returns the scheme the page starts with: the stored choice, otherwise the operating system
- * preference, otherwise light. Server rendering without a window starts with light.
+ * Returns the scheme the page starts with: the stored choice, otherwise light. Server
+ * rendering without a window starts with light.
  */
 export const getInitialColorScheme = (): ColorScheme => {
 	if (typeof window === 'undefined') {
@@ -304,9 +304,9 @@ export const getInitialColorScheme = (): ColorScheme => {
 			return stored;
 		}
 	} catch {
-		// The storage can be unavailable, the system preference still applies.
+		// The storage can be unavailable, the default still applies.
 	}
-	return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	return 'light';
 };
 
 /**

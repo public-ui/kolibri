@@ -33,6 +33,7 @@ export class ContactFormComponent {
 			Object.assign(values, readFormValues(this.formHost().nativeElement, FIELDS));
 			const fieldErrors = validateForm(values);
 			this.errors.set(fieldErrors);
+			void (this.formHost().nativeElement as HTMLElement & { focusErrorList?: () => Promise<void> }).focusErrorList?.();
 			this.errorList.set(fieldErrors.map((error) => ({ message: error.message, selector: `#field-${error.name}` })));
 			if (fieldErrors.length === 0) {
 				this.dialogRows.set(createDialogRows(values));

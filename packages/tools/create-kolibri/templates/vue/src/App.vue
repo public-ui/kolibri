@@ -1,5 +1,4 @@
 <template>
-	<Header />
 	<main>
 		<div class="app-container">
 			<Hero />

@@ -1,20 +1,41 @@
 <template>
 	<section class="app-hero">
-		<h1 class="app-hero-title">{{ 'Accessible forms without the busywork.' }}</h1>
+		<div class="app-hero-badges">
+			<span class="app-hero-badge">{{ 'KoliBri 5' }}</span>
+			<span class="app-hero-badge">{{ '14 templates' }}</span>
+			<span class="app-hero-badge">{{ 'WCAG 2.2 + BITV 2.0' }}</span>
+		</div>
+		<label class="app-hero-switch">
+			<KolInputCheckbox id="dark-switch" :_checked="dark" _label="Dark mode" :_on="{ onChange: switchDark }" _variant="switch" />
+		</label>
+		<h1 class="app-hero-title">
+			{{ 'KoliBri ' }}
+			<span class="app-hero-heart-mark">{{ '♥' }}</span>
+			{{ ' your framework.' }}
+		</h1>
 		<p>{{ intro }}</p>
 		<div class="app-hero-actions">
-			<KolButton _icons="kolicon-chevron-down" _label="Open the contact form" :_on="{ onClick: scrollToForm }" _variant="primary" />
-			<KolLinkButton _href="https://public-ui.github.io" _icons="kolicon-link-external" _label="Read the documentation" _target="_blank" _variant="secondary" />
+			<KolButton _icons="kolicon-chevron-down" _label="Go to the form" :_on="{ onClick: scrollToForm }" _variant="primary" />
+			<code class="app-hero-chip">{{ 'npm create kolibri@latest -- --template vue' }}</code>
 		</div>
 	</section>
 </template>
 
 <script setup lang="ts">
-import { KolButton, KolLinkButton } from '@public-ui/vue';
+import { KolButton, KolInputCheckbox } from '@public-ui/vue';
+import { ref } from 'vue';
 
-import { FIELD_COUNT } from '../shared/model';
+import { applyColorScheme, getInitialColorScheme } from '../shared/model';
 
-const intro = `This app is a starting point built with KoliBri — ${FIELD_COUNT} fields, client-side validation and an accessible confirmation dialog, in your framework of choice.`;
+const intro =
+	'Accessible web components as native elements: 16 fields, client-side validation and an accessible confirmation dialog — props, events and bindings work like with plain HTML.';
+
+const dark = ref<boolean>(getInitialColorScheme() === 'dark');
+
+const switchDark = (event: unknown, value: boolean) => {
+	applyColorScheme(value === true ? 'dark' : 'light');
+	dark.value = value === true;
+};
 
 const scrollToForm = () => document.querySelector('#form')?.scrollIntoView({ behavior: 'smooth' });
 </script>

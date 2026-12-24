@@ -7,47 +7,47 @@ settings:
 catalogs:
   default:
     '@public-ui/components':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/eslint-config':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/hydrate':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/preact':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/react':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/react-hook-form-adapter':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/react-legacy':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/sample-react':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/solid':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/stylelint-rules':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/svelte':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/theme-default':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/visual-tests':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
     '@public-ui/vue':
-      specifier: 5.0.0-rc.8
-      version: 5.0.0-rc.8
+      specifier: 5.0.0-rc.9
+      version: 5.0.0-rc.9
 
 importers:
 
@@ -67,10 +67,10 @@ importers:
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.3))
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       rxjs:
         specifier: 7.8.2
         version: 7.8.2
@@ -104,10 +104,10 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.58.2)(db0@0.3.4)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -126,13 +126,13 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/hydrate':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8
+        version: 5.0.0-rc.9
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       express:
         specifier: 5.3.0
         version: 5.3.0(supports-color@10.2.2)
@@ -157,10 +157,10 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
     devDependencies:
       prettier:
         specifier: 3.9.10
@@ -173,16 +173,16 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@8.1.0)(@playwright/test@1.65.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
@@ -216,13 +216,13 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@public-ui/vue':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       nuxt:
         specifier: 4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21(supports-color@10.2.2)))(@oxc-project/types@0.163.0)(@parcel/watcher@2.6.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(giget@3.3.2)(lightningcss@1.33.0)(meow@14.1.0)(mlly@1.8.2)(optionator@0.9.4)(oxc-parser@0.158.0)(rolldown@1.5.1)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.1)(rollup@4.71.1))(rollup@4.71.1)(sass-embedded@1.108.2)(sass@1.108.2)(serve@14.2.8(supports-color@10.2.2))(srvx@1.0.11)(stylelint@17.16.0(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(yaml@2.9.1)
@@ -241,16 +241,16 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/preact':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/react-legacy@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(preact@10.29.8)
+        version: 5.0.0-rc.9(@public-ui/react-legacy@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(preact@10.29.8)
       '@public-ui/react-legacy':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       preact:
         specifier: 10.29.8
         version: 10.29.8
@@ -275,16 +275,16 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -324,16 +324,16 @@ importers:
         version: 7.0.26(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@3.25.76)
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -373,16 +373,16 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/react-hook-form-adapter':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@react-router/node':
         specifier: 8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)
@@ -431,13 +431,13 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/solid':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(solid-js@1.9.21)
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(solid-js@1.9.21)
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       solid-js:
         specifier: 1.9.21
         version: 1.9.21
@@ -462,13 +462,13 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/svelte':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(svelte@5.63.0(@typescript-eslint/types@8.58.2))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(svelte@5.63.0(@typescript-eslint/types@8.58.2))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       svelte:
         specifier: 5.63.0
         version: 5.63.0(@typescript-eslint/types@8.58.2)
@@ -490,19 +490,19 @@ importers:
     devDependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
       '@public-ui/eslint-config':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
+        version: 5.0.0-rc.9(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
       '@public-ui/sample-react':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))
       '@public-ui/stylelint-rules':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))
+        version: 5.0.0-rc.9(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))
       '@public-ui/visual-tests':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@playwright/test@1.65.1)(@stencil/core@4.45.3)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.20.0)(axe-core@4.14.1)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(playwright-core@1.66.1)(postcss@8.5.31)(sass-embedded@1.105.2)(sass@1.108.2)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(valibot@1.6.0(typescript@5.9.3))(yaml@2.9.1)
+        version: 5.0.0-rc.9(@playwright/test@1.65.1)(@stencil/core@4.45.3)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.20.0)(axe-core@4.14.1)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(playwright-core@1.66.1)(postcss@8.5.31)(sass-embedded@1.105.2)(sass@1.108.2)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(valibot@1.6.0(typescript@5.9.3))(yaml@2.9.1)
       '@rollup/plugin-commonjs':
         specifier: 29.0.3
         version: 29.0.3(rollup@4.64.12)
@@ -568,13 +568,13 @@ importers:
     dependencies:
       '@public-ui/components':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        version: 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/theme-default':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       '@public-ui/vue':
         specifier: 'catalog:'
-        version: 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
+        version: 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: 3.5.48
         version: 3.5.48(typescript@5.9.3)
@@ -2977,78 +2977,78 @@ packages:
       preact: ^10.4.0 || ^11.0.0-0
       vite: '>=2.0.0'
 
-  '@public-ui/components@5.0.0-rc.8':
-    resolution: {integrity: sha512-nnJJgvRIXF4UsEKaxPRYCMwav6EwAp/55/PinrqiJM76YZUpl3JXbwx4mFPG7E4E3bAp/LV8mPQQtIV8eL3mQw==}
+  '@public-ui/components@5.0.0-rc.9':
+    resolution: {integrity: sha512-dg/4qMZ6fvf6U/fMcpsKlnZQoHbVzWxq+QbDg84NIMpNdXs4KeStMEtQo2ywdhIEIDSlmqL31DCHh81jdjQdrw==}
     hasBin: true
     peerDependencies:
       adopted-style-sheets: 1.2.0-rc.9
 
-  '@public-ui/eslint-config@5.0.0-rc.8':
-    resolution: {integrity: sha512-5cRcX5dGVLF8KVjFqNnUqHLhgV4qZX4yT46ck5zvKZT1RHWN10OfzZHAIHKKTteYJ2zVy71SOX5w8hZ4s8f6FA==}
+  '@public-ui/eslint-config@5.0.0-rc.9':
+    resolution: {integrity: sha512-sgnK7aC+uNUzfdIBA+3bsQ/fYWNxtDCF+RtJVdt1nAouz1TXsZsPrxp2pNaC98IanvNgqAjF8m0z0q+YX1rbtg==}
     peerDependencies:
       eslint: '>=9'
 
-  '@public-ui/hydrate@5.0.0-rc.8':
-    resolution: {integrity: sha512-V1W4SYA96Z8pAt+7NvW7tLCtkBwn9cmK27YnROG5OJ3sAS0406Dds5um2CezBXUgnZUaxa/jNOV2pFNBhyug1g==}
+  '@public-ui/hydrate@5.0.0-rc.9':
+    resolution: {integrity: sha512-MrKBj2YOAUra73XF8BjOZm/qZPQfJMjrLzyRpXnZa9vBMGpr7EiOItxMwPFa1r+vY/3WBc6iPbL1FclsCX41qg==}
 
-  '@public-ui/preact@5.0.0-rc.8':
-    resolution: {integrity: sha512-v1A8BEHbjRY+JbqWV7BX80DbIxP6zSryL/Iu+RitlKS7indP+jnuEKuGsJetjCTCZxPiAh3FsNwIS2nMdD/jsw==}
+  '@public-ui/preact@5.0.0-rc.9':
+    resolution: {integrity: sha512-zoqYGHc/Vw0+rutsd/tFCwByYN4IYp3FIoOLPj3PW4promgTFEmYGQUdhfUN8EHkoTajCu4uU5lBCZV3pC/9LQ==}
     peerDependencies:
-      '@public-ui/react-legacy': 5.0.0-rc.8
+      '@public-ui/react-legacy': 5.0.0-rc.9
       preact: 10.x
 
-  '@public-ui/react-hook-form-adapter@5.0.0-rc.8':
-    resolution: {integrity: sha512-w9NzqCSRQo/ziFxTB5n4yZCS0kiea4WFA2Dx7lSqC1v1gsVjW7Xedm9glwZm2r693+wZya0aJGwGs97rqUkhNQ==}
+  '@public-ui/react-hook-form-adapter@5.0.0-rc.9':
+    resolution: {integrity: sha512-dLXwEWj21GEW5jtYoO81t1HKHXXuCA9W1xISzq7wCAFV4Snl/hTbi3TseAuGAVj5oD9GYh2+6ODTGFyTOa/MYw==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
-      '@public-ui/react': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
+      '@public-ui/react': 5.0.0-rc.9
       react: 19.x
       react-hook-form: 7.x
 
-  '@public-ui/react-legacy@5.0.0-rc.8':
-    resolution: {integrity: sha512-8aPaK1tK9xKEnKfHaSxx51si6Qac+T45yGsvnLD2IxdAHAhxXg6GHq5vyGeJrBvI4l45lqacMn3aBQ2BVcWiNg==}
+  '@public-ui/react-legacy@5.0.0-rc.9':
+    resolution: {integrity: sha512-xxgIGUBJjceKaobyEMKG26Cyqj2xoOu3KVjcmFqZbD75dI5ma3EBdrih8dJ4X0PqbOie1C43Hw9TWCBdYYRdPw==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       react: 18.x
       react-dom: 18.x
 
-  '@public-ui/react@5.0.0-rc.8':
-    resolution: {integrity: sha512-dqIlU2yIu2zSskzhjEAX/Gf7/OgKMoCNvreqJDzyvNyxQEIi45uScl0liTk3Cz72aYscStCxhlpj7OzO5X3xrQ==}
+  '@public-ui/react@5.0.0-rc.9':
+    resolution: {integrity: sha512-+DDZVfllfrpUE+2u6GMOYyAPZOdoJB6uc+6Fx8Tbnh4flXMbWGE62/LBDX/LeswKjitw97BzZVp9zXEMdF5uOA==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       react: 19.x
       react-dom: 19.x
 
-  '@public-ui/sample-react@5.0.0-rc.8':
-    resolution: {integrity: sha512-eAXgmLIsNwRKO2y1W231qsoVPy6WbgxZL7ha0vU51GdGq0bfyrA0iJhsMNnLmuAzIGQ4qe8e70zhFONh73q3BQ==}
+  '@public-ui/sample-react@5.0.0-rc.9':
+    resolution: {integrity: sha512-Ksg6EDeLf2gCvJScVlnySQ+pe2VL2Hh2BLrqG/4+RVMWesY3TPfNoXJB5S/6h+sI2HJkQas5tFlVbuvhVOye8Q==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       react: 19.2.8
       react-dom: 19.2.8
       react-router: 8.5.3
 
-  '@public-ui/solid@5.0.0-rc.8':
-    resolution: {integrity: sha512-+0hxbXQiRXY63IHEN5k77G9zru09O4jSzNpW8BAXN1Zph3JkhKa6kvXOH0UL4L7w0hFQ6kGRRGCote4DzZwa/w==}
+  '@public-ui/solid@5.0.0-rc.9':
+    resolution: {integrity: sha512-mhAwiGFUkxJwiIHLGhIShgu8TeVeY4FQUpgTlVhiVsvZdGQe8HsBhWTz/IZvuQ7AUizn4E/357eckntn39HzLQ==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       solid-js: 1.x
 
-  '@public-ui/stylelint-rules@5.0.0-rc.8':
-    resolution: {integrity: sha512-Q3Ygo4DlP9GVg/mM9GXI+DkdGAUl60Va5qMRaKtSsakM32LyEOu7wHBu81hEaxdsT+MGKrF/Zsnw7Ogyvpdqsw==}
+  '@public-ui/stylelint-rules@5.0.0-rc.9':
+    resolution: {integrity: sha512-FrOkJCpLT75l+z+u9vRf6A+4cc1sT7kzxHyBKDapd0elaFssU3cXsF5xhqa3mJ5W92nHXNFsLvU6GUSyOh3WJQ==}
     peerDependencies:
       stylelint: '>=17'
 
-  '@public-ui/svelte@5.0.0-rc.8':
-    resolution: {integrity: sha512-olbiMD9q+N8ZdWfPj5G847FbgOvRrjwRElanmUdmASOKuXYi3uSf+UGfwamenN1dOUrlL8hwhRExXa6xIcNQ+w==}
+  '@public-ui/svelte@5.0.0-rc.9':
+    resolution: {integrity: sha512-7tgm8246iZCpcggBwv4g7NbcZ9dzhgH2OfPULtoLNc903+nWVYrXOhbxWbVEKgj3dZVNz6EUmhWMUfSQccxHwQ==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       svelte: 5.x
 
-  '@public-ui/theme-default@5.0.0-rc.8':
-    resolution: {integrity: sha512-0eA3DPlsvFqFWGxdyh72plbCYX4OkWw66I69R49Q0KJkuiCPYMcjXeLNisLuC7WDGe7FI3NuJ9OGnZNsdzrfAQ==}
+  '@public-ui/theme-default@5.0.0-rc.9':
+    resolution: {integrity: sha512-zNP6/ylNCE0xLZK2GMOfee9BDNaOCIQfvPFXCkBD4L2GB00Imxm1+ValVGlkUXsGfKj1EOxpcDVT7ahf7sjRfA==}
     peerDependencies:
       '@fortawesome/fontawesome-free': 6.7.2
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       '@vscode/codicons': 0.0.46-24
     peerDependenciesMeta:
       '@fortawesome/fontawesome-free':
@@ -3056,16 +3056,16 @@ packages:
       '@vscode/codicons':
         optional: true
 
-  '@public-ui/visual-tests@5.0.0-rc.8':
-    resolution: {integrity: sha512-5Ghjr7+5tj516Lrv/J2iii2B3RGWnXao0LdYWGvFkjA2SCh4XxHKJEHH57rbZKLoVS1TqZCSb8Xlw+ggctHkkQ==}
+  '@public-ui/visual-tests@5.0.0-rc.9':
+    resolution: {integrity: sha512-1BhEVo0ceqxjYiPT7/MkWHXlZMqAq3HVBi49cQ6GGzdEsmf6rDRn700AF5LtH91vRc9d5uY9grTKjaMupVjpfg==}
     hasBin: true
     peerDependencies:
       '@playwright/test': 1.65.1
 
-  '@public-ui/vue@5.0.0-rc.8':
-    resolution: {integrity: sha512-m/tjHFXaSmG1Ou/e3XCeyf6n7On7mKA871bdbgPP6v/bDcy0dinG0Xw0g/BDS/4Am1pZSwROiTfMDbpYFVZKPg==}
+  '@public-ui/vue@5.0.0-rc.9':
+    resolution: {integrity: sha512-3JQDXlmxo/jlIi2MPey7KLE3DcWqIqlXfAIkrXq5wkR+PXvlpwjGYPezHklPIuRCQDM4yWRNLiz1TY+KTjxtog==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.8
+      '@public-ui/components': 5.0.0-rc.9
       vue: ^3.4.38
 
   '@quansync/fs@1.1.0':
@@ -11884,7 +11884,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))':
+  '@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       adopted-style-sheets: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
@@ -11894,7 +11894,7 @@ snapshots:
       typed-bem: 1.0.2
       wcag-contrast: 3.0.0
 
-  '@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))':
+  '@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       adopted-style-sheets: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)
@@ -11904,7 +11904,7 @@ snapshots:
       typed-bem: 1.0.2
       wcag-contrast: 3.0.0
 
-  '@public-ui/eslint-config@5.0.0-rc.8(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
+  '@public-ui/eslint-config@5.0.0-rc.9(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 9.39.5
       '@stencil-community/eslint-plugin': 0.10.0(@typescript-eslint/eslint-plugin@8.58.2(@typescript-eslint/parser@8.58.2(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(@typescript-eslint/parser@8.58.2(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint-plugin-react@7.37.5(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2)))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
@@ -11926,30 +11926,30 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@public-ui/hydrate@5.0.0-rc.8': {}
+  '@public-ui/hydrate@5.0.0-rc.9': {}
 
-  '@public-ui/preact@5.0.0-rc.8(@public-ui/react-legacy@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(preact@10.29.8)':
+  '@public-ui/preact@5.0.0-rc.9(@public-ui/react-legacy@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(preact@10.29.8)':
     dependencies:
-      '@public-ui/react-legacy': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@public-ui/react-legacy': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       preact: 10.29.8
 
-  '@public-ui/react-hook-form-adapter@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.4)(react@19.2.8))(react@19.2.8)':
+  '@public-ui/react-hook-form-adapter@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.4)(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
-      '@public-ui/react': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
+      '@public-ui/react': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
       react-hook-form: 7.89.0(@types/react@19.3.4)(react@19.2.8)
 
-  '@public-ui/react-hook-form-adapter@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
+  '@public-ui/react-hook-form-adapter@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
-      '@public-ui/react': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/react': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
 
-  '@public-ui/react-legacy@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@public-ui/react-legacy@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -11957,9 +11957,9 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
@@ -11967,9 +11967,9 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -11977,12 +11977,12 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/sample-react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))':
+  '@public-ui/sample-react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))':
     dependencies:
       '@hookform/resolvers': 5.9.2(ajv@8.20.0)(react-hook-form@7.89.0(@types/react@19.3.4)(react@19.2.8))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
-      '@public-ui/react': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@public-ui/react-hook-form-adapter': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@public-ui/react@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.4)(react@19.2.8))(react@19.2.8)
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
+      '@public-ui/react': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@public-ui/react-hook-form-adapter': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@public-ui/react@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.4)(react@19.2.8))(react@19.2.8)
       '@stencil/core': 4.45.3
       '@types/node': 26.4.0
       '@types/papaparse': 5.5.2
@@ -12022,31 +12022,31 @@ snapshots:
       - vest
       - yup
 
-  '@public-ui/solid@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(solid-js@1.9.21)':
+  '@public-ui/solid@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(solid-js@1.9.21)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       solid-js: 1.9.21
 
-  '@public-ui/stylelint-rules@5.0.0-rc.8(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))':
+  '@public-ui/stylelint-rules@5.0.0-rc.9(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))':
     dependencies:
       stylelint: 17.16.0(supports-color@10.2.2)(typescript@5.9.3)
 
-  '@public-ui/svelte@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(svelte@5.63.0(@typescript-eslint/types@8.58.2))':
+  '@public-ui/svelte@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(svelte@5.63.0(@typescript-eslint/types@8.58.2))':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       svelte: 5.63.0(@typescript-eslint/types@8.58.2)
 
-  '@public-ui/theme-default@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))':
+  '@public-ui/theme-default@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
 
-  '@public-ui/visual-tests@5.0.0-rc.8(@playwright/test@1.65.1)(@stencil/core@4.45.3)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.20.0)(axe-core@4.14.1)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(playwright-core@1.66.1)(postcss@8.5.31)(sass-embedded@1.105.2)(sass@1.108.2)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(valibot@1.6.0(typescript@5.9.3))(yaml@2.9.1)':
+  '@public-ui/visual-tests@5.0.0-rc.9(@playwright/test@1.65.1)(@stencil/core@4.45.3)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(ajv@8.20.0)(axe-core@4.14.1)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(playwright-core@1.66.1)(postcss@8.5.31)(sass-embedded@1.105.2)(sass@1.108.2)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(valibot@1.6.0(typescript@5.9.3))(yaml@2.9.1)':
     dependencies:
       '@axe-core/playwright': 4.14.0(playwright-core@1.66.1)
       '@playwright/test': 1.65.1
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
-      '@public-ui/react': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@public-ui/sample-react': 5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31))
+      '@public-ui/react': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@stencil/core@4.45.3)(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@public-ui/sample-react': 5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)))(@types/react@19.3.4)(ajv@8.20.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(valibot@1.6.0(typescript@5.9.3))
       '@unocss/preset-mini': 66.8.1
       '@unocss/vite': 66.8.1(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.105.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@vitejs/plugin-react-swc': 4.3.3(@swc/helpers@0.5.24)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.105.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
@@ -12106,18 +12106,18 @@ snapshots:
       - yaml
       - yup
 
-  '@public-ui/vue@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@public-ui/vue@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@stencil/vue-output-target': 0.15.0(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
     transitivePeerDependencies:
       - '@stencil/core'
       - vue-router
 
-  '@public-ui/vue@5.0.0-rc.8(@public-ui/components@5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
+  '@public-ui/vue@5.0.0-rc.9(@public-ui/components@5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.8(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.9(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@stencil/vue-output-target': 0.15.0(@stencil/core@4.45.3)(vue-router@5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       vue: 3.5.48(typescript@5.9.3)
     transitivePeerDependencies:

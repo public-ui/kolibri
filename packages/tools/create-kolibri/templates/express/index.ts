@@ -93,10 +93,10 @@ app.use('/app', express.static('app'));
 copyBrowserModules();
 
 const metrics = [
-	{ label: 'Accessible components', value: '68' },
-	{ label: 'Standards covered', value: 'WCAG 2.2 AA' },
-	{ label: 'German regulation', value: 'BITV 2.0' },
-	{ label: 'Color schemes', value: '2' },
+	{ icon: 'kolicon-kolibri', label: 'Accessible components', value: '68' },
+	{ icon: 'kolicon-check', label: 'Standards covered', value: 'WCAG 2.2 AA' },
+	{ icon: 'kolicon-settings', label: 'German regulation', value: 'BITV 2.0' },
+	{ icon: 'kolicon-link', label: 'Integrations', value: '14' },
 ];
 
 const features = [
@@ -123,13 +123,8 @@ const features = [
 ];
 
 void (async () => {
-	const [brand, navLinks, heroButtons, heroHeading, formFields, formButtons, table, dialogButtons, footerLinks] = await Promise.all([
-		ssr('<kol-kolibri _labeled="false"></kol-kolibri>'),
-		ssr('<kol-link _href="#features" _label="Features"></kol-link><kol-link _href="#form" _label="Contact form"></kol-link>'),
-		ssr(
-			'<kol-button _icons="kolicon-chevron-down" _label="Open the contact form" _variant="primary"></kol-button><kol-link-button _href="https://public-ui.github.io" _icons="kolicon-link-external" _label="Read the documentation" _target="_blank" _variant="secondary"></kol-link-button>',
-		),
-		ssr('<kol-heading _label="Accessible forms without the busywork."></kol-heading>'),
+	const [heroButtons, formFields, formButtons, table, dialogButtons, footerLinks] = await Promise.all([
+		ssr('<kol-button _icons="kolicon-chevron-down" _label="Go to the form" _variant="primary"></kol-button>'),
 		ssr(FIELDS.map(fieldMarkup).join('')),
 		ssr(
 			'<kol-button _label="Send message" _type="submit" _variant="primary"></kol-button><kol-button _label="Reset form" _type="reset" _variant="secondary"></kol-button>',
@@ -152,25 +147,25 @@ void (async () => {
 	<link rel="stylesheet" href="app/showcase.css" />
 </head>
 <body>
-	<header class="app-header">
-		<div class="app-container app-header-inner">
-			<a class="app-brand" href="./">${brand}<span>KoliBri</span></a>
-			<nav class="app-header-nav">${navLinks}<kol-button _label="Switch color scheme" _variant="ghost"></kol-button></nav>
-		</div>
-	</header>
 	<main>
 		<section class="app-hero app-container">
-			${heroHeading}
+			<div class="app-hero-badges">
+				<span class="app-hero-badge">KoliBri 5</span>
+				<span class="app-hero-badge">14 templates</span>
+				<span class="app-hero-badge">WCAG 2.2 + BITV 2.0</span>
+			</div>
+			<label class="app-hero-switch"><kol-input-checkbox id="dark-switch" _label="Dark mode" _variant="switch"></kol-input-checkbox></label>
+			<h1 class="app-hero-title">KoliBri <span class="app-hero-heart-mark">&#9829;</span> your framework.</h1>
 			<p>This app is a starting point built with KoliBri — ${FIELD_COUNT} fields, server-rendered markup and an accessible confirmation dialog.</p>
-			<div class="app-hero-actions">${heroButtons}</div>
+			<div class="app-hero-actions">${heroButtons}<code class="app-hero-chip">npm create kolibri@latest -- --template express</code></div>
 		</section>
 		<div class="app-metrics app-container">
-			${metrics.map((metric) => `<div class="app-metric"><span class="app-metric-value">${metric.value}</span><span class="app-metric-label">${metric.label}</span></div>`).join('')}
+			${metrics.map((metric) => `<div class="app-metric"><span class="app-metric-label">${metric.label}<kol-icon _icons="${metric.icon}" _label="${metric.label} icon" class="app-metric-icon"></kol-icon></span><span class="app-metric-value">${metric.value}</span></div>`).join('')}
 		</div>
 		<section id="features" class="app-section app-container">
 			<h2 class="app-section-title">What KoliBri brings with it</h2>
 			<div class="app-features">
-				${features.map((feature) => `<article class="app-feature"><kol-icon _icons="${feature.icon}" _label="${feature.title} icon" class="app-feature-icon"></kol-icon><h3>${feature.title}</h3><p>${feature.description}</p></article>`).join('')}
+				${features.map((feature) => `<article class="app-feature" ><kol-icon _icons="${feature.icon}" _label="${feature.title} icon" class="app-feature-icon"></kol-icon><h3>${feature.title}</h3><p>${feature.description}</p></article>`).join('')}
 			</div>
 		</section>
 		<section id="form" class="app-section app-container">

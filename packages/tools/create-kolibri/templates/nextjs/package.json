@@ -9,8 +9,8 @@
 		"format": "prettier --check app",
 		"lint": "tsc --noemit",
 		"start": "next start",
-		"predev": "node scripts/copy-assets.mjs public",
-		"prebuild": "node scripts/copy-assets.mjs public"
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs"
 	},
 	"dependencies": {
 		"@public-ui/components": "catalog:",
@@ -31,5 +31,12 @@
 	},
 	"engines": {
 		"node": ">=22.0.0"
-	}
+	},
+	"browserslist": [
+		"chrome >= 120",
+		"edge >= 120",
+		"firefox >= 121",
+		"safari >= 17.2",
+		"opera >= 106"
+	]
 }
