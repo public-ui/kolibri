@@ -15,6 +15,20 @@ Command line utilities to help maintain and migrate KoliBri projects.
 The `KoliBri` CLI-Tools are a collection of tools to support the development with `KoliBri` components.
 They also help migrating projects when new components or design tokens are introduced.
 
+## Principle: migrate the technology, keep the content
+
+The migration knows neither your application nor its business domain. It therefore works generically:
+
+- It migrates as much as it can, so that the project builds and runs without errors.
+- It never deletes content of your application, such as texts, entries of lists and selections, routes, usages of components or styles.
+  Where the target version has no equivalent, the migration marks the code, comments it out or lists it in the report.
+- It removes only references to KoliBri itself that the target version no longer has, such as imports of removed components,
+  options without effect like `_allowMarkdown`, or links and copy scripts for assets that KoliBri no longer ships.
+- Only on request, with `--remove-mode delete`, does it delete removed properties together with their values.
+- For a feature that KoliBri removed, your team decides on the alternative and migrates the application manually.
+  The [migration guide](https://public-ui.github.io/en/docs/migration) and the
+  [breaking changes of version 5](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md) describe the alternatives.
+
 ## Installation
 
 You can install the `KoliBri` CLI-Tools with `npm`, `pnpm` or `yarn`.
@@ -88,6 +102,9 @@ previously deactivated one for better migratability, set the corresponding flag 
 `migrate.tasks` to `false` or `true`.
 
 #### Migration tasks and version ranges
+
+"Remove" a property means: the migration marks it with the prefix `data-removed-`, so its value stays and the report lists
+it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does it delete the property together with its value.
 
 - **Common tasks (`*`)**
   - Add `.kolibri.migrate.json` to `.gitignore`.
@@ -169,12 +186,12 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-table-stateful` and `kol-table-stateless`: remove `_min-width`.
   - Remove `_id` from `kol-button`, `kol-button-link`, `kol-combobox`, `kol-input-*`, `kol-popover-button`, `kol-select`,
     `kol-single-select`, `kol-split-button`, `kol-textarea`, `kol-tooltip`.
-  - Remove `_label` and `_variant` keys from `_msg` objects.
+  - Remove the `_variant` key from `_msg` objects; keep the text of `_label` as a comment, in JSON attributes as it is.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
 - **Version 5 tasks (`^5`, unless noted)**
   - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
-    remove themes without a successor such as `BMF` and `ITZBund` from the imports and lists if the lists are their only usages,
+    comment out themes without a successor such as `BMF` and `ITZBund` in the imports and lists if the lists are their only usages,
     report them and the imports that stay (**`^4`**, target version 5 and above).
   - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
     remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
@@ -186,7 +203,7 @@ previously deactivated one for better migratability, set the corresponding flag 
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
-  - `kol-tooltip-wc`: remove the tag.
+  - `kol-tooltip-wc`: comment out the tag, remove its imports.
 - **Reports of removed components**
   - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
     `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and

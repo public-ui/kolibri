@@ -3,15 +3,29 @@ import ts from 'typescript';
 
 import { COMPONENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
 import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
+import { Edit } from '../../../shares/script';
 import { editTags, Tag } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
-/** Whether the element is a value instead of a child of another element, so removing it leaves a gap in the code. */
+/** Whether the element is a value instead of a child of another element, so a comment alone would leave a gap in the code. */
 const isExpression = (jsx: Tag['jsx']): boolean => jsx !== undefined && !ts.isJsxElement(jsx.parent) && !ts.isJsxFragment(jsx.parent);
 
+/** Turns the element into a comment, so its content stays in the code. A `*\/` in the element would end the comment early. */
+function commentOut({ end, jsx, start }: Tag): Edit[] {
+	if (jsx) {
+		const comment = `/* ${jsx.getText().replace(/\*\//g, '*\\/')} */`;
+		return [{ start, end, text: isExpression(jsx) ? `null ${comment}` : `{${comment}}` }];
+	}
+	return [
+		{ start, end: start, text: '<!-- ' },
+		{ start: end, end, text: ' -->' },
+	];
+}
+
 /**
- * Removes every tag usage of a component that was removed without a replacement: paired and
- * self-closing JSX elements, custom-element tags in markup and the component's imports. Other
+ * Comments out every tag usage of a component that was removed without a replacement, so the content of the
+ * application stays: paired and self-closing JSX elements and custom-element tags in markup. The component's imports
+ * are removed, because the target version does not export it anymore. Other
  * references, such as manual instantiations or aliased declarations, are not rewritten — the
  * compiler points them out and they have to be migrated manually.
  */
@@ -64,11 +78,11 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		const modifiedFiles = editTags(baseDir, this.oldTagName, ({ end, jsx, start }) => [{ start, end, text: isExpression(jsx) ? 'null' : '' }]);
+		const modifiedFiles = editTags(baseDir, this.oldTagName, commentOut);
 
 		if (this.removeImports(baseDir) + modifiedFiles > 0) {
 			POST_MESSAGES.add({
-				message: `The "${this.oldTagName}" component was removed without a replacement, its usages and imports have been removed.${this.removalNotice ? ` ${this.removalNotice}` : ''}`,
+				message: `The "${this.oldTagName}" component was removed without a replacement. Its usages were commented out and its imports removed; decide how the application replaces them and delete the comments.${this.removalNotice ? ` ${this.removalNotice}` : ''}`,
 				type: 'warn',
 			});
 		}

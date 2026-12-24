@@ -68,6 +68,10 @@ Replace the meta package with the individual theme packages you actually use:
 | `ECL_EU`    | `@public-ui/theme-ecl`     |
 | `KERN_V2`   | `@public-ui/theme-kern`    |
 
+The themes `BMF` and `ITZBund` have no successor package. Use one of the themes above or a theme of
+your own. `kolibri migrate` comments them out in the imports and in lists such as a theme selection,
+so the application still builds, and lists them in its report.
+
 ### Imports
 
 **Before (v4):**
@@ -276,8 +280,8 @@ element.
 
 There is no standalone replacement. If your application rendered `<kol-tooltip-wc>` on its own,
 migrate to an application-provided tooltip, such as the native `title` attribute or a self-built
-popover. The `@public-ui/kolibri-cli` migration tool removes remaining usages and imports
-automatically (`npx @public-ui/kolibri-cli migrate src`).
+popover. The `@public-ui/kolibri-cli` migration tool comments out remaining usages, so their texts
+stay, removes the imports and reports them (see [Migration tool](#migration-tool)).
 
 **Before (v4):**
 
@@ -290,8 +294,8 @@ import { KolTooltipWc } from '@public-ui/components';
 **After (v5):**
 
 ```tsx
-// The element and its exports no longer exist. Remove the usage; tooltips of
-// KoliBri components keep working without it.
+// The element and its exports no longer exist. Replace the usage by a tooltip of your
+// application; tooltips of KoliBri components keep working without it.
 ```
 
 ## Unified header types of `kol-table-stateless` and `kol-table-stateful`

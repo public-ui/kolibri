@@ -21,6 +21,7 @@ import {
 import { AbstractTask } from '../../abstract-task';
 
 const THEMES_PACKAGE = '@public-ui/themes';
+const NO_SUCCESSOR_COMMENT = '// No successor in KoliBri 5:';
 
 const PACKAGE_BY_THEME: Record<string, string> = {
 	BWSt: '@public-ui/theme-bwst',
@@ -33,11 +34,11 @@ const PACKAGE_BY_THEME: Record<string, string> = {
 
 /**
  * Replaces the meta package `@public-ui/themes` by the theme packages the application imports. A theme without a
- * successor is removed from its import and from the lists it is part of, if these lists are its only usages. Otherwise it
- * keeps its import, so the compiler points to the usages as well.
+ * successor is commented out in its import and in the lists it is part of, if these lists are its only usages, so the
+ * application keeps its content and still builds. Otherwise it keeps its import, so the compiler points to the usages.
  */
 class ReplaceThemesMetaPackageTask extends AbstractTask {
-	private removedThemes = new Set<string>();
+	private commentedThemes = new Set<string>();
 	/** Files with the elements of the lists that remain, to find the lists after all tasks changed the files. */
 	private changedLists: { elements: string; file: string }[] = [];
 
@@ -54,12 +55,12 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		this.removedThemes.clear();
+		this.commentedThemes.clear();
 		this.changedLists = [];
 		const packages = new Set<string>();
 		forEachScript(baseDir, THEMES_PACKAGE, (source, file) => {
 			const edits: Edit[] = [];
-			const removedOfFile: ts.ImportSpecifier[] = [];
+			const commentedOfFile: ts.ImportSpecifier[] = [];
 			source.statements.forEach((statement) => {
 				if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || statement.moduleSpecifier.text !== THEMES_PACKAGE) {
 					return;
@@ -68,16 +69,16 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 				if (statement.importClause?.name || !bindings || !ts.isNamedImports(bindings)) {
 					return;
 				}
-				const removed = bindings.elements.filter(
+				const commented = bindings.elements.filter(
 					(specifier) =>
 						!PACKAGE_BY_THEME[getImportedName(specifier)] &&
 						this.findReferences(source, specifier).every((reference) => ts.isArrayLiteralExpression(reference.parent)),
 				);
-				removedOfFile.push(...removed);
-				removed.forEach((specifier) => this.removedThemes.add(getImportedName(specifier)));
+				commentedOfFile.push(...commented);
+				commented.forEach((specifier) => this.commentedThemes.add(getImportedName(specifier)));
 				const specifiersByPackage = new Map<string, string[]>();
 				bindings.elements.forEach((specifier) => {
-					if (removed.includes(specifier)) {
+					if (commented.includes(specifier)) {
 						return;
 					}
 					const name = PACKAGE_BY_THEME[getImportedName(specifier)] ?? THEMES_PACKAGE;
@@ -85,17 +86,20 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 				});
 				const quote = statement.moduleSpecifier.getText()[0];
 				const keyword = statement.importClause.isTypeOnly ? 'import type' : 'import';
-				const text = Array.from(specifiersByPackage)
-					.map(([name, specifiers]) => `${keyword} { ${specifiers.join(', ')} } from ${quote}${name}${quote};`)
-					.join('\n');
+				const text = [
+					...Array.from(specifiersByPackage).map(([name, specifiers]) => `${keyword} { ${specifiers.join(', ')} } from ${quote}${name}${quote};`),
+					...(commented.length > 0
+						? [`${NO_SUCCESSOR_COMMENT} ${keyword} { ${commented.map((specifier) => specifier.getText()).join(', ')} } from ${quote}${THEMES_PACKAGE}${quote};`]
+						: []),
+				].join('\n');
 				specifiersByPackage.forEach((_, name) => packages.add(name));
 				edits.push(text === '' ? { ...statementRange(statement), text } : { start: statement.getStart(), end: statement.getEnd(), text });
 			});
 			// One edit per list, as a list can contain themes of several imports.
-			const lists = this.findLists(source, removedOfFile);
-			edits.push(...lists.map((list) => this.removeFromList(list, removedOfFile)));
+			const lists = this.findLists(source, commentedOfFile);
+			edits.push(...lists.map((list) => this.commentOutOfList(list, commentedOfFile)));
 			applyEdits(file, edits);
-			this.changedLists.push(...lists.map((list) => ({ elements: this.getRemainingElements(list, removedOfFile), file })));
+			this.changedLists.push(...lists.map((list) => ({ elements: this.getRemainingElements(list, commentedOfFile), file })));
 		});
 		packages.delete(THEMES_PACKAGE);
 		if (packages.size > 0) {
@@ -104,12 +108,12 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 	}
 
 	public report(baseDir: string): void {
-		if (this.removedThemes.size > 0) {
+		if (this.commentedThemes.size > 0) {
 			const lists = this.findChangedLists();
 			POST_MESSAGES.add({
 				docs: getBreakingChangesUrl(5),
 				message: [
-					`These themes have no successor in version 5 and were removed from the imports${lists.length > 0 ? ' and lists' : ''}: ${Array.from(this.removedThemes).join(', ')}. Check that the application does not offer them anymore, e.g. in a theme selection.${lists.length > 0 ? ' Changed lists:' : ''}`,
+					`These themes have no successor in version 5 and were commented out in the imports${lists.length > 0 ? ' and lists' : ''}: ${Array.from(this.commentedThemes).join(', ')}. Decide how the application replaces them, e.g. in a theme selection, and delete the comments.${lists.length > 0 ? ' Changed lists:' : ''}`,
 					...lists.map((position) => `    ${position}`),
 				].join('\n'),
 				type: 'warn',
@@ -118,7 +122,7 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 		const extensions: FileExtension[] = [...SCRIPT_FILE_EXTENSIONS, 'css', 'html', 'sass', 'scss', 'vue'];
 		const positions = filterFilesByExt(path.resolve(process.cwd(), baseDir), extensions)
 			.filter((file) => fs.readFileSync(file, 'utf8').includes(THEMES_PACKAGE))
-			.flatMap((file) => findLines(file, new RegExp(`${THEMES_PACKAGE}(?![\\w-])`)));
+			.flatMap((file) => findLines(file, new RegExp(`^(?![ \\t]*${NO_SUCCESSOR_COMMENT}).*?${THEMES_PACKAGE}(?![\\w-])`, 'm')));
 		reportPositions(
 			`"${THEMES_PACKAGE}" is empty since version 5. Themes such as "BMF" and "ITZBund" are not part of KoliBri anymore; import other themes from their "@public-ui/theme-*" package:`,
 			positions,
@@ -150,16 +154,24 @@ class ReplaceThemesMetaPackageTask extends AbstractTask {
 		return Array.from(lists);
 	}
 
-	private removeFromList(list: ts.ArrayLiteralExpression, specifiers: readonly ts.ImportSpecifier[]): Edit {
-		return { start: list.getStart(), end: list.getEnd(), text: `[${this.getRemainingElements(list, specifiers)}]` };
+	/** Turns the themes into comments, e.g. `[BMF, DEFAULT]` into `[/* BMF, *\/ DEFAULT]`. The comma stays in the comment, so no hole remains in the list. */
+	private commentOutOfList(list: ts.ArrayLiteralExpression, specifiers: readonly ts.ImportSpecifier[]): Edit {
+		const lastKept = list.elements.reduce((last, element, index) => (this.isTheme(element, specifiers) ? last : index), -1);
+		const text = list.elements
+			.map((element, index) => (this.isTheme(element, specifiers) ? `/* ${element.getText()}, */` : `${element.getText()}${index < lastKept ? ',' : ''}`))
+			.join(' ');
+		return { start: list.getStart(), end: list.getEnd(), text: `[${text}]` };
 	}
 
 	private getRemainingElements(list: ts.ArrayLiteralExpression, specifiers: readonly ts.ImportSpecifier[]): string {
-		const names = specifiers.map((specifier) => specifier.name.text);
 		return list.elements
-			.filter((element) => !(ts.isIdentifier(element) && names.includes(element.text)))
+			.filter((element) => !this.isTheme(element, specifiers))
 			.map((element) => element.getText())
 			.join(', ');
+	}
+
+	private isTheme(element: ts.Expression, specifiers: readonly ts.ImportSpecifier[]): boolean {
+		return ts.isIdentifier(element) && specifiers.some((specifier) => specifier.name.text === element.text);
 	}
 
 	/** Positions of the changed lists in the files as they are after all tasks. */
