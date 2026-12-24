@@ -356,6 +356,42 @@ columns, so a table without them renders no columns and logs a development warni
 <KolTableStateless _label="Orders" _headers={headers} _data={data} />
 ```
 
+## Removal of the deprecated `_customClass` property
+
+The `_customClass` property (attribute `_custom-class`) of `kol-button`, `kol-link-button`, `kol-pagination`,
+`kol-popover-button` and `kol-split-button` is **removed**, also in objects with button properties such as
+`_smartButton`. It was deprecated in v4. The `CustomClassPropType` and `PropCustomClass` types are removed as well.
+
+Pass the name to `_variant` instead. `_variant` accepts any class name, several names are separated by a space, e.g.
+`_variant="primary cta"`.
+
+**Before (v4):**
+
+```tsx
+<KolButton _label="Order" _variant="custom" _customClass="cta" />
+```
+
+**After (v5):**
+
+```tsx
+<KolButton _label="Order" _variant="cta" />
+```
+
+The class in the shadow DOM has a prefix now. Rename the selectors in your theme:
+
+| Component                                              | Before (v4) | After (v5)         |
+| ------------------------------------------------------ | ----------- | ------------------ |
+| `kol-button`, `kol-popover-button`, `kol-split-button` | `.cta`      | `.kol-button--cta` |
+| `kol-link-button`                                      | `.cta`      | `.kol-link--cta`   |
+
+The box around the primary button of `kol-split-button` keeps the name without a prefix.
+
+`kol-pagination` has no `_variant` and therefore no replacement. Style its buttons in the theme of `kol-pagination`.
+
+The `@public-ui/kolibri-cli` migration tool moves `_customClass` to `_variant` where `_variant="custom"` is set and lists
+the selectors to rename. It marks all other usages and reports `_customClass` in objects (see
+[Migration tool](#migration-tool)).
+
 ## Framework adapters are generated with the official Stencil output targets
 
 KoliBri 4 generated the React, Angular and Vue adapters through own forks of the Stencil output
