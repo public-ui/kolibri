@@ -92,6 +92,8 @@ previously deactivated one for better migratability, set the corresponding flag 
 - **Common tasks (`*`)**
   - Add `.kolibri.migrate.json` to `.gitignore`.
   - Add `save-exact=true` to `.npmrc`.
+  - pnpm projects: set `saveExact: true` in `pnpm-workspace.yaml`, because pnpm 11 and later ignore the setting in `.npmrc`. A value of
+    the project stays; a missing file is created from pnpm 10 on.
   - Configure `html.customData` in `.vscode/settings.json` to point to `@public-ui/components/vscode-custom-data.json`.
 - **Version 1 tasks (`^1`, unless noted)**
   - `kol-abbr`: rename `_align` → `_tooltip-align`; rename `_title` → `_label`.
@@ -307,6 +309,7 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 		"tasks": {
 			".gitignore-add-rule-.kolibri.migrate.json": true,
 			".npmrc-add-rule-save-exact=true": true,
+			"pnpm-workspace-save-exact": true,
 			"add--cpy-cli,rimraf": true,
 			"exec-npx cpy \"node_modules/@public-ui/components/assets/**/*\" \"public/assets\" --dot": true,
 			"kol-abbr-remove-property-_tooltip-align": true,
