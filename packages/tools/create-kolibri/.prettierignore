@@ -10,6 +10,9 @@ templates/*/.react-router
 templates/*/assets
 templates/*/public
 
+# Written by pnpm, e.g. by the release script
+templates/pnpm-lock.yaml
+
 # Transpiled by sync-shared from shared/*.ts
 templates/html/app/model.js
 templates/html/app/showcase.js
