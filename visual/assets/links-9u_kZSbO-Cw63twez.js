@@ -1,2 +1,0 @@
-import{D as e,V as t,f as n}from"./base-web-component-eB0VRIv5-HBgJMDYi.js";function r(r){return n(`links`,[],t=>e(t),e=>e.every(e=>typeof e==`object`&&!!e&&(typeof e._href==`string`||typeof e._label==`string`)),{hints:(e,n)=>t(r,n.length)})}export{r as t};
-//# sourceMappingURL=links-9u_kZSbO-Cw63twez.js.map
