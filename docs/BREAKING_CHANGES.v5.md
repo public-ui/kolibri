@@ -281,7 +281,8 @@ element.
 There is no standalone replacement. If your application rendered `<kol-tooltip-wc>` on its own,
 migrate to an application-provided tooltip, such as the native `title` attribute or a self-built
 popover. The `@public-ui/kolibri-cli` migration tool comments out remaining usages, so their texts
-stay, removes the imports and reports them (see [Migration tool](#migration-tool)).
+stay, removes the imports and reports them (see [Migration tool](#migration-tool)). It reports the tag as a text,
+e.g. `const KolTooltip = 'kol-tooltip-wc'`, without changing it, because the code around it decides how it renders.
 
 **Before (v4):**
 

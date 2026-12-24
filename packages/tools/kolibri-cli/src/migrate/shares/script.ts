@@ -96,6 +96,27 @@ export function getPosition(node: ts.Node): string {
 	return formatPosition(source.fileName, source.getLineAndCharacterOfPosition(node.getStart()).line + 1);
 }
 
+/**
+ * Positions of the texts in script files that equal the value, e.g. the tag of a custom element that the code binds to an
+ * alias or passes to `document.createElement`. Module names of imports and exports are left out.
+ */
+export function findStringLiterals(baseDir: string, value: string): string[] {
+	const positions: string[] = [];
+	forEachScript(baseDir, value, (source) => {
+		visit(source, (node) => {
+			if (
+				(ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
+				node.text === value &&
+				!ts.isImportDeclaration(node.parent) &&
+				!ts.isExportDeclaration(node.parent)
+			) {
+				positions.push(getPosition(node));
+			}
+		});
+	});
+	return positions;
+}
+
 export function formatPosition(file: string, line: number): string {
 	return `${path.relative(process.cwd(), file).split(path.sep).join('/')}:${line}`;
 }
