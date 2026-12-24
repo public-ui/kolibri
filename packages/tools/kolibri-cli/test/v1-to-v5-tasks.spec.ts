@@ -147,6 +147,70 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		assert.doesNotMatch(messages, /select\.tsx:2/);
 	});
 
+	it('unwraps the casts of the value to a list in the callbacks of a single kol-select', () => {
+		const { files, messages } = migrate([SelectSingleValue], {
+			'callbacks.tsx': `const handleChange = (_event: Event, value: unknown) => {
+	setTheme((value as [string])[0]);
+	setLength((value as [string])[0].length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const [district] = values as [District];
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const [item] = values as [Item]; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		});
+		assert.strictEqual(
+			files['callbacks.tsx'],
+			`const handleChange = (_event: Event, value: unknown) => {
+	setTheme(value as string);
+	setLength((value as string).length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const district = values as District;
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const item = values as Item; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		);
+		assert.deepStrictEqual(messages.match(/ callbacks\.tsx:\d+$/gm), [' callbacks.tsx:13', ' callbacks.tsx:14', ' callbacks.tsx:15']);
+	});
+
+	it('keeps the callbacks a kol-select with _multiple shares and resolves names in the scope of the tag', () => {
+		const source = `const handleShared = (_event: Event, value: unknown) => setShared((value as [string])[0]);
+export const First = () => {
+	const handleChange = (_event: Event, value: unknown) => setFirst((value as [string])[0]);
+	return <KolSelect _on={{ onChange: handleChange }} />;
+};
+export const Second = () => {
+	const handleChange = (_event: Event, value: unknown) => setSecond(value as string[]);
+	return (
+		<>
+			<KolSelect _on={{ onChange: handleChange }} />
+			<KolSelect _on={{ onChange: handleShared }} />
+			<KolSelect _multiple _on={{ onChange: handleShared }} />
+		</>
+	);
+};`;
+		const { files, messages } = migrate([SelectSingleValue], { 'scopes.tsx': source });
+		assert.strictEqual(files['scopes.tsx'], source.replace('setFirst((value as [string])[0])', 'setFirst(value as string)'));
+		assert.deepStrictEqual(messages.match(/ scopes\.tsx:\d+$/gm), [' scopes.tsx:10', ' scopes.tsx:11']);
+	});
+
 	it('converts sort to compareFn and reports the functions it cannot convert', () => {
 		const { files, messages } = migrate([TableSortToCompareFn], {
 			'table.tsx': `const HEADERS: KoliBriTableHeaders = { horizontal: [[

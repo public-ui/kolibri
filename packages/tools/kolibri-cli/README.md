@@ -155,7 +155,8 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-input-file`: remove `_value`.
   - `kol-modal`: remove `_active-element`.
   - `kol-select` without `_multiple` (JSX only): replace a list with one entry in `_value` by the entry (`_value={[a]}` → `_value={a}`);
-    report other lists and all callbacks, because they receive a single value (**`<3`**).
+    in the callbacks of `_on`, replace `(value as [T])[0]` by `value as T` and `const [a] = value as [T]` by `const a = value as T`;
+    report other lists and the callbacks that still use the value as a list or are not defined in the file (**`<3`**).
   - Table header cells: replace `sort: (data) => data.sort(fn)` by `compareFn: fn`; report all other `sort` functions (**`<3`**).
   - `kol-textarea`: `_resize="both"` → `_resize="vertical"`; `_resize="horizontal"` → `_resize="none"`.
   - `kol-toaster`: rename `alertVariant` → `variant`; rename `defaultAlertType` → `defaultVariant`.
