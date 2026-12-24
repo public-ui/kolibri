@@ -1,7 +1,7 @@
 {
 	"name": "@public-ui/visual-review",
 	"private": true,
-	"version": "5.0.0-rc.10",
+	"version": "5.0.0-rc.11",
 	"license": "EUPL-1.2",
 	"description": "Review page of the visual regression tests, deployed to GitHub Pages under visual/.",
 	"type": "module",
