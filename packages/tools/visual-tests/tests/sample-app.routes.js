@@ -33,6 +33,20 @@ const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
  * 320 px viewport width opt in where they are defined, via SampleBlock's `narrow` prop.
  */
 
+/**
+ * Selects a table row and closes the tooltip of its selection input. The tooltip opens with a delay
+ * after the click, so without this a screenshot shows it or not depending on the timing. Escape only
+ * closes an open tooltip, and it stays closed while the input keeps the focus.
+ */
+const selectTableRow = async (page, tableTag, inputId) => {
+	const selection = page.locator(`${tableTag} .kol-table__selection:has(input#${inputId})`);
+	const tooltip = selection.locator('.kol-tooltip__floating');
+	await selection.locator('label').click();
+	await tooltip.and(page.locator('.show')).waitFor({ state: 'visible' });
+	await page.keyboard.press('Escape');
+	await tooltip.waitFor({ state: 'hidden' });
+};
+
 ROUTES.set('abbr/basic');
 ROUTES.set('accordion/basic');
 ROUTES.set('accordion/headlines');
@@ -586,7 +600,7 @@ ROUTES.set('table/stateful-with-selection?selected=T-02', {
 		/* Selects a second row beside the sample's initial selection, so the snapshot covers the
 		   interactive selection state instead of only the state the sample renders by itself. */
 		interact: async (page) => {
-			await page.locator('kol-table-stateful label:has(input#T-02)').click();
+			await selectTableRow(page, 'kol-table-stateful', 'T-02');
 		},
 	},
 });
@@ -607,7 +621,7 @@ ROUTES.set('table/stateful-with-single-selection?selected=T-02', {
 		/* Moves the sample's initial selection to another row, so the snapshot covers the interactive
 		   selection state instead of only the state the sample renders by itself. */
 		interact: async (page) => {
-			await page.locator('kol-table-stateful label:has(input#T-02)').click();
+			await selectTableRow(page, 'kol-table-stateful', 'T-02');
 		},
 	},
 });
@@ -628,7 +642,7 @@ ROUTES.set('table/stateless-with-selection?selected=AAA1001', {
 		/* Selects a row beside the sample's initial selection, so the snapshot covers the interactive
 		   selection state instead of only the state the sample renders by itself. */
 		interact: async (page) => {
-			await page.locator('kol-table-stateless label:has(input#AAA1001)').click();
+			await selectTableRow(page, 'kol-table-stateless', 'AAA1001');
 		},
 	},
 });
@@ -649,7 +663,7 @@ ROUTES.set('table/stateless-with-single-selection?selected=AAA1002', {
 		/* Selects a row, so the snapshot covers the interactive selection state instead of only the
 		   state the sample renders by itself. */
 		interact: async (page) => {
-			await page.locator('kol-table-stateless label:has(input#AAA1002)').click();
+			await selectTableRow(page, 'kol-table-stateless', 'AAA1002');
 		},
 	},
 });
