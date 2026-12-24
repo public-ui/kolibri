@@ -20,12 +20,16 @@ We have simplified the modularization of KoliBri in version 1 and for version 2.
 
 ## Removed Components
 
-The following components have been removed entirely:
+The following components have been removed entirely. `kolibri migrate` lists their usages in its report; your team
+replaces them:
 
-- kol-icon-font-awesome
-- kol-icon-icofont
-- kol-input-adapter-leanup
-- kol-input-radio-group
+| Component                  | Alternative                                                           |
+| -------------------------- | --------------------------------------------------------------------- |
+| `kol-icon-font-awesome`    | `kol-icon` with the Font Awesome classes                              |
+| `kol-icon-icofont`         | `kol-icon` with the classes of your icon font                         |
+| `kol-input-adapter-leanup` | Bind the values with the callbacks of the input components.           |
+| `kol-input-radio-group`    | `kol-input-radio`                                                     |
+| `kol-toast`                | `kol-alert` (the `ToasterService` of versions 2 to 4 is removed in 5) |
 
 ## Removed Slots
 
