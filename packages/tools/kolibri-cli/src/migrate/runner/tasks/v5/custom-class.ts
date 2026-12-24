@@ -1,20 +1,17 @@
-import ts from 'typescript';
-
 import { MARKUP_EXTENSIONS } from '../../../../types';
 import { getBreakingChangesUrl } from '../../../shares/docs';
-import { POST_MESSAGES } from '../../../shares/reuse';
-import { Edit, visit } from '../../../shares/script';
+import { filterFilesByExt, POST_MESSAGES, reportPositions } from '../../../shares/reuse';
+import { Edit, findLines, SCRIPT_FILE_EXTENSIONS } from '../../../shares/script';
 import { editTags, findAttribute, removeAttribute, renameAttribute, Tag } from '../../../shares/tags';
 import { AbstractTask } from '../../abstract-task';
 import { RemovePropertyNameTask } from '../common/RemovePropertyNameTask';
-import { ReportCodeTask } from '../common/ReportCodeTask';
 
 /**
  * Moves the value of `_custom-class` to `_variant` where `_variant="custom"` activates it. The class of the variant has
  * a prefix, so the task lists the selectors a theme has to rename.
  */
 class MoveCustomClassToVariantTask extends AbstractTask {
-	private readonly classNames = new Set<string>();
+	private readonly selectors = new Set<string>();
 
 	private constructor(
 		identifier: string,
@@ -34,7 +31,7 @@ class MoveCustomClassToVariantTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		this.classNames.clear();
+		this.selectors.clear();
 		editTags(baseDir, this.tag, (tag) => this.getEdits(tag));
 	}
 
@@ -44,22 +41,50 @@ class MoveCustomClassToVariantTask extends AbstractTask {
 		if (!customClass?.value || customClass.text === '' || variant?.text !== 'custom') {
 			return [];
 		}
-		customClass.text
-			?.split(/\s+/)
-			.filter(Boolean)
-			.forEach((className) => this.classNames.add(className));
+		this.selectors.add(
+			customClass.text === undefined
+				? `the values of "${customClass.value}" get the prefix "${this.classPrefix}"`
+				: `".${customClass.text}" → ".${this.classPrefix}${customClass.text}"`,
+		);
 		return [removeAttribute(variant), renameAttribute(tag, customClass, '_variant')];
 	}
 
 	public report(): void {
-		if (this.classNames.size > 0) {
-			const selectors = Array.from(this.classNames, (className) => `".${className}" → ".${this.classPrefix}${className}"`);
+		if (this.selectors.size > 0) {
 			POST_MESSAGES.add({
 				docs: getBreakingChangesUrl(5),
-				message: `"_customClass" of "${this.tag}" was moved to "_variant". Rename the selectors in your theme: ${selectors.join(', ')}`,
+				message: `"_customClass" of "${this.tag}" was moved to "_variant". Rename the selectors in your theme: ${Array.from(this.selectors).join(', ')}`,
 				type: 'warn',
 			});
 		}
+	}
+}
+
+/** Reports `_customClass` in objects, e.g. of `_smartButton`, in scripts as well as in templates. */
+class ReportCustomClassOfObjectsTask extends AbstractTask {
+	private constructor(identifier: string) {
+		super(identifier, 'Report "_customClass" of objects with button properties', [...MARKUP_EXTENSIONS, ...SCRIPT_FILE_EXTENSIONS], '<5', [], {
+			appliesSinceMajor: 5,
+		});
+	}
+
+	public static getInstance(): ReportCustomClassOfObjectsTask {
+		const identifier = 'report-custom-class-of-objects';
+		if (!this.instances.has(identifier)) {
+			this.instances.set(identifier, new ReportCustomClassOfObjectsTask(identifier));
+		}
+		return this.instances.get(identifier) as ReportCustomClassOfObjectsTask;
+	}
+
+	public run(): void {}
+
+	public report(baseDir: string): void {
+		const files = new Set(filterFilesByExt(baseDir, this.extensions));
+		reportPositions(
+			'Objects do not support "_customClass" anymore. Use "_variant" with the name of the class for a button; the "_pagination" of a table has no replacement:',
+			Array.from(files).flatMap((file) => findLines(file, /(?<![\w.-])_customClass['"]?\s*[:,}]/)),
+			getBreakingChangesUrl(5),
+		);
 	}
 }
 
@@ -74,20 +99,4 @@ const RemoveCustomClassTasks = ['kol-button', 'kol-link-button', 'kol-pagination
 	RemovePropertyNameTask.getInstance(tag, '_custom-class', '^5', MoveCustomClassTasks),
 );
 
-const ReportCustomClassOfObjects = ReportCodeTask.getInstance('report-custom-class-of-objects', {
-	find: (source) => {
-		const properties: ts.Node[] = [];
-		visit(source, (node) => {
-			if ((ts.isPropertyAssignment(node) || ts.isShorthandPropertyAssignment(node)) && /^['"]?_customClass['"]?$/.test(node.name.getText())) {
-				properties.push(node);
-			}
-		});
-		return properties;
-	},
-	keyword: '_customClass',
-	message: 'Objects with button properties do not support "_customClass" anymore. Use "_variant" with the name of the class:',
-	removedInMajor: 5,
-	title: 'Report "_customClass" of objects with button properties',
-});
-
-export const ReplaceCustomClassTasks: AbstractTask[] = [...MoveCustomClassTasks, ...RemoveCustomClassTasks, ReportCustomClassOfObjects];
+export const ReplaceCustomClassTasks: AbstractTask[] = [...MoveCustomClassTasks, ...RemoveCustomClassTasks, ReportCustomClassOfObjectsTask.getInstance()];

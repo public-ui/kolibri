@@ -27,7 +27,11 @@ describe('ReplaceCustomClassTasks', () => {
 			].join('\n'),
 		);
 		const htmlPath = path.join(tmpDir, 'sample.html');
-		fs.writeFileSync(htmlPath, '<kol-split-button _label="F" _variant="custom" _custom-class="cta"></kol-split-button>');
+		fs.writeFileSync(
+			htmlPath,
+			`<kol-split-button _label="F" _variant="custom" _custom-class="cta"></kol-split-button>
+<kol-input-text _label="G" _smart-button='{"_label":"H","_customClass":"cta"}'></kol-input-text>`,
+		);
 
 		POST_MESSAGES.clear();
 		const runner = new TaskRunner(tmpDir, '5.0.0', '4.8.0', { migrate: { tasks: {} } });
@@ -43,8 +47,12 @@ describe('ReplaceCustomClassTasks', () => {
 			'<KolButton _label="C" _variant="primary" data-removed-_customClass="cta" />',
 			'<KolPagination _max={9} data-removed-_customClass="cta" />',
 		]);
-		assert.equal(fs.readFileSync(htmlPath, 'utf8'), '<kol-split-button _label="F" _variant="cta"></kol-split-button>');
+		assert.equal(fs.readFileSync(htmlPath, 'utf8').split('\n')[0], '<kol-split-button _label="F" _variant="cta"></kol-split-button>');
 		assert.ok(messages.some(({ message }) => message.includes('".cta" → ".kol-button--cta"')));
-		assert.ok(messages.some(({ positions }) => positions?.length === 1 && positions[0].endsWith('component.tsx:6')));
+		assert.ok(messages.some(({ message }) => message.includes('the values of "name" get the prefix "kol-link--"')));
+		assert.deepEqual(
+			messages.flatMap(({ positions = [] }) => positions.map((position) => path.basename(position))),
+			['component.tsx:6', 'sample.html:2'],
+		);
 	});
 });

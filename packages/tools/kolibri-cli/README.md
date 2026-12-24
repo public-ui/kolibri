@@ -205,7 +205,7 @@ it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does 
   - `kol-button`, `kol-link-button`, `kol-popover-button`, `kol-split-button`: move `_custom-class` to `_variant` if `_variant` is
     `custom` and report the selectors a theme has to rename (`.cta` → `.kol-button--cta`); otherwise remove `_custom-class`.
   - `kol-pagination`: remove `_custom-class`.
-  - Objects with button properties, e.g. in `_smartButton`: report `_customClass` (**`<5`**).
+  - Objects, e.g. of `_smartButton` or `_pagination`: report `_customClass` (**`<5`**).
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
   - `kol-tooltip-wc`: comment out the tag, remove its imports, report the tag as a text (e.g. `'kol-tooltip-wc'` as the tag of a component alias).
 - **Reports of removed components**

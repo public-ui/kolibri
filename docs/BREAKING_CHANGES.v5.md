@@ -384,9 +384,13 @@ The class in the shadow DOM has a prefix now. Rename the selectors in your theme
 | `kol-button`, `kol-popover-button`, `kol-split-button` | `.cta`      | `.kol-button--cta` |
 | `kol-link-button`                                      | `.cta`      | `.kol-link--cta`   |
 
-The box around the primary button of `kol-split-button` keeps the name without a prefix.
+The box around the primary button of `kol-split-button` (`.kol-split-button__button`) keeps the name without a prefix.
 
-`kol-pagination` has no `_variant` and therefore no replacement. Style its buttons in the theme of `kol-pagination`.
+`_variant="custom"` also rendered the class `.kol-button--custom` or `.kol-link--custom`. If your theme uses it, keep
+`custom` in the list: `_variant="custom cta"`.
+
+`kol-pagination` and the `_pagination` property of `kol-table-stateful` have no `_variant` and therefore no replacement.
+Style the buttons in your theme with `.kol-pagination__button`.
 
 The `@public-ui/kolibri-cli` migration tool moves `_customClass` to `_variant` where `_variant="custom"` is set and lists
 the selectors to rename. It marks all other usages and reports `_customClass` in objects (see
