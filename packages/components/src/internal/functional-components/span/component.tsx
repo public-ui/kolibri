@@ -70,7 +70,8 @@ export function renderLabelWithLang(label: LabelLangSegmentsPropType | undefined
 	);
 }
 
-function renderLabel(label: LabelLangSegmentsPropType, hideLabel: boolean, allowMarkdown: boolean | undefined, badgeText: string | undefined) {
+/** The label is missing while a component renders before the framework sets its props. */
+function renderLabel(label: LabelLangSegmentsPropType | undefined, hideLabel: boolean, allowMarkdown: boolean | undefined, badgeText: string | undefined) {
 	if (hideLabel) {
 		return null;
 	}
@@ -85,10 +86,10 @@ function renderLabel(label: LabelLangSegmentsPropType, hideLabel: boolean, allow
 		);
 	} else {
 		if (allowMarkdown) {
-			return <span class={spanBem('label')} innerHTML={md(label)} />;
+			return <span class={spanBem('label')} innerHTML={md(label ?? '')} />;
 		}
 		if (badgeText) {
-			return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label, badgeText)}</span>;
+			return <span class={spanBem('label')}>{renderUnderlinedBadgeText(label ?? '', badgeText)}</span>;
 		}
 		return <span class={spanBem('label')}>{label}</span>;
 	}

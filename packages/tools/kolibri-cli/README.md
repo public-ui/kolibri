@@ -202,6 +202,10 @@ it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does 
     get the list of the CSS files (**`^4`**, target version 5 and above).
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
+  - `kol-button`, `kol-link-button`, `kol-popover-button`, `kol-split-button`: move `_custom-class` to `_variant` if `_variant` is
+    `custom` and report the selectors a theme has to rename (`.cta` → `.kol-button--cta`); otherwise remove `_custom-class`.
+  - `kol-pagination`: remove `_custom-class`.
+  - Objects, e.g. of `_smartButton` or `_pagination`: report `_customClass` (**`<5`**).
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
   - `kol-tooltip-wc`: comment out the tag, remove its imports, report the tag as a text (e.g. `'kol-tooltip-wc'` as the tag of a component alias).
 - **Reports of removed components**
