@@ -6,6 +6,24 @@ New major versions of KoliBri are developed with the goal of simplifying mainten
 
 For more information, see the [KoliBri Maintenance and Support Strategy](https://github.com/public-ui/kolibri/blob/develop/MIGRATION.md).
 
+### Migration tool
+
+Run the migration tool in the root folder of the project, in the version you upgrade to. It also migrates projects on
+version 1, 2 or 3 directly to version 5.
+
+```bash
+npx @public-ui/kolibri-cli@<version> migrate . --dry-run
+npx @public-ui/kolibri-cli@<version> migrate .
+```
+
+`<version>` is the version of `@public-ui/components` you upgrade to, e.g. `5.0.0`. The first command only shows the
+changes. The second one changes the project and writes the report `kolibri-migration.md`, which lists what is left to do.
+The tool leaves out `node_modules` and the files Git ignores.
+
+The tool migrates as much as it can, but it never deletes content of the application. Where version 5 has no
+equivalent, it marks the code, comments it out or lists it in the report. For a removed feature, your team chooses the
+alternative described in this document. The [README of the tool](https://github.com/public-ui/kolibri/blob/develop/packages/tools/kolibri-cli/README.md) lists all tasks.
+
 ## Removal of the `@public-ui/themes` meta package
 
 The `@public-ui/themes` meta package only ever re-exported and bundled the individual theme packages.
@@ -316,7 +334,7 @@ const headers: KoliBriTableHeaders = { horizontal: [[{ key: 'name', label: 'Name
 
 The `_headerCells` property (attribute `_header-cells`) of `kol-table-stateless` is **removed**. Use
 `_headers`, which takes the same value. The `@public-ui/kolibri-cli` migration tool renames remaining
-usages in v4 projects and in projects on a v5 prerelease (`npx @public-ui/kolibri-cli migrate src`).
+usages in v4 projects and in projects on a v5 prerelease (see [Migration tool](#migration-tool)).
 
 `_headers` is **required**, as it is for `kol-table-stateful`. The header cells define the data
 columns, so a table without them renders no columns and logs a development warning.
@@ -478,15 +496,15 @@ applications replace their peer dependency `@public-ui/react` with `@public-ui/r
 | React 18                         | `@public-ui/react`     | `@public-ui/react-legacy` (deprecated) |
 
 The `@public-ui/kolibri-cli` migration tool renames the packages in the `package.json` and in the
-imports of the source folder automatically (`npx @public-ui/kolibri-cli migrate src`). It renames
+imports of the project automatically (see [Migration tool](#migration-tool)). It renames
 `@public-ui/react` to `@public-ui/react-legacy` unless the React version installed in `node_modules`
 is 19 or newer (without an installed React, the range declared in the `package.json` decides), and
 then `@public-ui/react-v19` to `@public-ui/react`. A project whose installed `@public-ui/react` is
 already the React 19 adapter keeps it, so later migrations within version 5 leave it unchanged.
 Upgrade React before running the migration if the application switches to React 19 together with
 KoliBri 5. The tool migrates script and Vue files (`.cjs`, `.cts`, `.js`, `.jsx`, `.mjs`, `.mts`,
-`.ts`, `.tsx`, `.vue`) in the source folder. Imports in other files, such as MDX documents, and
-outside the source folder, such as in `vite.config.ts`, are not migrated.
+`.ts`, `.tsx`, `.vue`) in the folder it runs in, e.g. `vite.config.ts` in the root folder. Imports in other
+files, such as MDX documents, are not migrated.
 
 ### React 19 applications
 
@@ -658,7 +676,37 @@ runtime data such as bound objects or JSON attributes.
 
 ## Toaster is removed
 
-The Toaster Component and the ToasterService got removed as announced. For more information please read [the discussion issue](https://github.com/public-ui/kolibri/issues/8372).
+The `ToasterService` and its `kol-toast-container` element are removed, as announced in version 4
+([discussion](https://github.com/public-ui/kolibri/issues/8372)). KoliBri no longer shows notifications on its own.
+
+Use `kol-alert` for a notification in the page and `kol-dialog` for a message that needs an interaction. The
+application decides where a notification appears and when it disappears.
+
+**Before (v4):**
+
+```ts
+import { ToasterService } from '@public-ui/components';
+
+const toaster = ToasterService.getInstance(document);
+void toaster.enqueue({ description: 'The form was saved.', label: 'Saved', type: 'success' });
+```
+
+**After (v5):**
+
+```tsx
+import { KolAlert } from '@public-ui/react';
+
+// The application renders the notice after saving and removes it on close.
+export const SavedNotice = ({ onClose }: { onClose: () => void }) => (
+	<KolAlert _alert _hasCloser _label="Saved" _type="success" _variant="card" _on={{ onClose }}>
+		The form was saved.
+	</KolAlert>
+);
+```
+
+`_alert` announces the notification to screen readers. `kolibri migrate` lists the usages of `ToasterService` and
+`kol-toast-container` in its report. It does not replace them, because the place and the lifetime of a notification
+belong to the application.
 
 ## Removal of the `_allowMarkdown` property, the info popover content renders as markdown
 
@@ -686,7 +734,7 @@ from contents that should keep their characters, or escape the syntax markers wi
 ```
 
 The `@public-ui/kolibri-cli` migration tool removes remaining `_allowMarkdown` usages in v4 projects
-(`npx @public-ui/kolibri-cli migrate src`).
+(see [Migration tool](#migration-tool)).
 
 ## Custom lint rules are active by default
 
