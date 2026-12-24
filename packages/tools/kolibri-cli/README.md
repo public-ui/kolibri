@@ -203,11 +203,11 @@ it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does 
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
-  - `kol-tooltip-wc`: comment out the tag, remove its imports.
+  - `kol-tooltip-wc`: comment out the tag, remove its imports, report the tag as a text (e.g. `'kol-tooltip-wc'` as the tag of a component alias).
 - **Reports of removed components**
   - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
     `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and
-    `kol-toast-container` (with `ToasterService`) as `file:line`. The code stays unchanged.
+    `kol-toast-container` (with `ToasterService`) as `file:line`, also the tag as a text. The code stays unchanged.
 - **Asset tasks (`^1`, target version below 4)**
   - Add `cpy-cli` and `rimraf` to the `devDependencies` if the project does not declare them.
   - Add `scripts.prepare` to copy component assets into the project, unless the project defines a `prepare` script of its own.

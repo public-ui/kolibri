@@ -1,9 +1,19 @@
 import fs from 'fs';
+import semver from 'semver';
 import ts from 'typescript';
 
 import { COMPONENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
-import { Edit } from '../../../shares/script';
+import { getBreakingChangesUrl } from '../../../shares/docs';
+import {
+	filterFilesByExt,
+	isTagKebabCaseRegExp,
+	kebabToCapitalCase,
+	logAndCreateError,
+	MODIFIED_FILES,
+	POST_MESSAGES,
+	reportPositions,
+} from '../../../shares/reuse';
+import { Edit, findStringLiterals } from '../../../shares/script';
 import { editTags, Tag } from '../../../shares/tags';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
@@ -25,9 +35,9 @@ function commentOut({ end, jsx, start }: Tag): Edit[] {
 /**
  * Comments out every tag usage of a component that was removed without a replacement, so the content of the
  * application stays: paired and self-closing JSX elements and custom-element tags in markup. The component's imports
- * are removed, because the target version does not export it anymore. Other
- * references, such as manual instantiations or aliased declarations, are not rewritten — the
- * compiler points them out and they have to be migrated manually.
+ * are removed, because the target version does not export it anymore. The tag as a text, e.g. in an aliased
+ * declaration, stays unchanged and appears in the report; other references, such as manual instantiations, are pointed
+ * out by the compiler.
  */
 export class GenericRemoveTagNameTask extends AbstractTask {
 	private readonly componentSoleImportRegExp: RegExp;
@@ -86,6 +96,14 @@ export class GenericRemoveTagNameTask extends AbstractTask {
 				type: 'warn',
 			});
 		}
+	}
+
+	public report(baseDir: string): void {
+		reportPositions(
+			`"${this.oldTagName}" is used as a text, e.g. as the tag of a component alias. The migration did not change these usages, because the code around them decides how they render; replace them.`,
+			findStringLiterals(baseDir, this.oldTagName),
+			getBreakingChangesUrl(semver.minVersion(this.getVersionRange())?.major ?? 5),
+		);
 	}
 
 	private removeImports(baseDir: string): number {

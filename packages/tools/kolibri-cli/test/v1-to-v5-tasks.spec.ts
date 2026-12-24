@@ -65,6 +65,7 @@ describe('migration from version 1 to version 5', () => {
 export const Help = () => <div><KolTooltipWc _label="Help" /></div>;
 export const More = (show: boolean) => show && <KolTooltipWc _label="More" />;
 `,
+			'alias.tsx': `const KolTooltip = 'kol-tooltip-wc' as unknown as React.FC<{ _label: string }>;\n`,
 			'index.html': `<p><kol-tooltip-wc _label="Help"></kol-tooltip-wc></p>\n`,
 		});
 		assert.strictEqual(
@@ -77,6 +78,8 @@ export const More = (show: boolean) => show && null /* <KolTooltipWc _label="Mor
 		);
 		assert.strictEqual(files['index.html'], `<p><!-- <kol-tooltip-wc _label="Help"></kol-tooltip-wc> --></p>\n`);
 		assert.match(messages, /Its usages were commented out/);
+		assert.strictEqual(files['alias.tsx'], `const KolTooltip = 'kol-tooltip-wc' as unknown as React.FC<{ _label: string }>;\n`);
+		assert.match(messages, /"kol-tooltip-wc" is used as a text[^\n]*\n\s+alias\.tsx:1/);
 	});
 	it('replaces the themes meta package and comments out the themes without a successor in imports and lists', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], {
