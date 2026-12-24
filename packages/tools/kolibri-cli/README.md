@@ -178,7 +178,7 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-table-stateful` and `kol-table-stateless`: remove `_min-width`.
   - Remove `_id` from `kol-button`, `kol-button-link`, `kol-combobox`, `kol-input-*`, `kol-popover-button`, `kol-select`,
     `kol-single-select`, `kol-split-button`, `kol-textarea`, `kol-tooltip`.
-  - Remove `_label` and `_variant` keys from `_msg` objects.
+  - Remove the `_variant` key from `_msg` objects; keep the text of `_label` as a comment, in JSON attributes as it is.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
 - **Version 5 tasks (`^5`, unless noted)**
@@ -195,7 +195,7 @@ previously deactivated one for better migratability, set the corresponding flag 
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
-  - `kol-tooltip-wc`: remove the tag.
+  - `kol-tooltip-wc`: comment out the tag, remove its imports.
 - **Reports of removed components**
   - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
     `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and

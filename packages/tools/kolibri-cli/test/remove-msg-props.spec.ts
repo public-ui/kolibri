@@ -5,7 +5,7 @@ import path from 'path';
 import { RemoveMsgPropsTask } from '../src/migrate/runner/tasks/common/RemoveMsgPropsTask';
 
 describe('RemoveMsgPropsTask', () => {
-	it('removes _label and _variant from _msg', () => {
+	it('removes _variant from _msg and keeps the text of _label', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const tsxPath = path.join(tmpDir, 'component.tsx');
 		fs.writeFileSync(tsxPath, `<KolInputText _msg={{ _type: 'error', _description: 'Oops', _label: 'Headline', _variant: 'custom' }}></KolInputText>`);
@@ -17,11 +17,11 @@ describe('RemoveMsgPropsTask', () => {
 
 		const tsxContent = fs.readFileSync(tsxPath, 'utf8');
 		const htmlContent = fs.readFileSync(htmlPath, 'utf8');
-		assert.ok(!tsxContent.includes('_label'));
-		assert.ok(!tsxContent.includes('_variant'));
-		assert.match(tsxContent, /_msg=\{\{\s*_type:\s*'error',\s*_description:\s*'Oops'\s*\}\}/);
-		assert.ok(!htmlContent.includes('_label'));
-		assert.ok(!htmlContent.includes('_variant'));
-		assert.match(htmlContent, /_msg='\{"_type":"error","_description":"Oops"\}'/);
+		assert.strictEqual(tsxContent, `<KolInputText _msg={{ _type: 'error', _description: 'Oops', /* _label: 'Headline', */ }}></KolInputText>`);
+		assert.strictEqual(htmlContent, `<kol-input-text _msg='{"_type":"error","_description":"Oops","_label":"Headline"}'></kol-input-text>`);
+
+		// A second run leaves the comment as it is.
+		task.run(tmpDir);
+		assert.strictEqual(fs.readFileSync(tsxPath, 'utf8'), tsxContent);
 	});
 });

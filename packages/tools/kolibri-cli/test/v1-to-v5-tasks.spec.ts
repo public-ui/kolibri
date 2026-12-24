@@ -14,6 +14,7 @@ import { v4Tasks } from '../src/migrate/runner/tasks/v4';
 import { FONTS, ImportIconFonts } from '../src/migrate/runner/tasks/v5/icon-fonts';
 import { RemoveReactLoader } from '../src/migrate/runner/tasks/v5/react-loader';
 import { ReplaceThemesMetaPackage } from '../src/migrate/runner/tasks/v5/themes';
+import { RemoveTagNameKolTooltipWc } from '../src/migrate/runner/tasks/v5/tooltip';
 import { formatPostMessage, POST_MESSAGES } from '../src/migrate/shares/reuse';
 
 type Files = Record<string, string>;
@@ -57,6 +58,26 @@ describe('migration from version 1 to version 5', () => {
 	};
 	const createPackageJson = (dependencies: Record<string, string>, scripts?: Record<string, string>) => JSON.stringify({ dependencies, scripts }, null, '\t');
 
+	it('comments out the usages of the removed kol-tooltip-wc, so their texts stay', () => {
+		const { files, messages } = migrate([RemoveTagNameKolTooltipWc], {
+			'app.tsx': `import { KolButton, KolTooltipWc } from '@public-ui/react';
+
+export const Help = () => <div><KolTooltipWc _label="Help" /></div>;
+export const More = (show: boolean) => show && <KolTooltipWc _label="More" />;
+`,
+			'index.html': `<p><kol-tooltip-wc _label="Help"></kol-tooltip-wc></p>\n`,
+		});
+		assert.strictEqual(
+			files['app.tsx'],
+			`import { KolButton } from '@public-ui/react';
+
+export const Help = () => <div>{/* <KolTooltipWc _label="Help" /> */}</div>;
+export const More = (show: boolean) => show && null /* <KolTooltipWc _label="More" /> */;
+`,
+		);
+		assert.strictEqual(files['index.html'], `<p><!-- <kol-tooltip-wc _label="Help"></kol-tooltip-wc> --></p>\n`);
+		assert.match(messages, /Its usages were commented out/);
+	});
 	it('replaces the themes meta package and comments out the themes without a successor in imports and lists', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], {
 			'main.ts': MAIN,
