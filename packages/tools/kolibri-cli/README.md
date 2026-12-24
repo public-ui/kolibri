@@ -31,7 +31,7 @@ yarn add -g @public-ui/kolibri-cli
 
 1. Install the CLI version that matches your target `@public-ui/components` release (see above).
 2. Preview the changes in your project root: `kolibri migrate . --dry-run`.
-3. Run the migration: `kolibri migrate .`.
+3. Run the migration: `kolibri migrate .`. The migration leaves out `node_modules` and the files Git ignores, e.g. `dist`.
 4. Work through the report `kolibri-migration.md`.
 5. Review the changes: `git status` and `git diff`.
 6. Format updated files: `pnpm format`.
