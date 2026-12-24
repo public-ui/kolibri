@@ -57,7 +57,7 @@ describe('migration from version 1 to version 5', () => {
 	};
 	const createPackageJson = (dependencies: Record<string, string>, scripts?: Record<string, string>) => JSON.stringify({ dependencies, scripts }, null, '\t');
 
-	it('replaces the themes meta package and removes the themes without a successor from imports and lists', () => {
+	it('replaces the themes meta package and comments out the themes without a successor in imports and lists', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], {
 			'main.ts': MAIN,
 			'package.json': createPackageJson({ '@public-ui/themes': '1.7.31' }),
@@ -66,15 +66,15 @@ describe('migration from version 1 to version 5', () => {
 			files['main.ts'],
 			MAIN.replace(
 				`import { BMF, DEFAULT, ECL_EC as EC, ECL_EU } from '@public-ui/themes';`,
-				`import { DEFAULT } from '@public-ui/theme-default';\nimport { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`,
-			).replace('[BMF, DEFAULT, EC, ECL_EU]', '[DEFAULT, EC, ECL_EU]'),
+				`import { DEFAULT } from '@public-ui/theme-default';\nimport { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';\n// No successor in KoliBri 5: import { BMF } from '@public-ui/themes';`,
+			).replace('[BMF, DEFAULT, EC, ECL_EU]', '[/* BMF, */ DEFAULT, EC, ECL_EU]'),
 		);
 		assert.deepStrictEqual((JSON.parse(files['package.json']) as Json).dependencies, {
 			'@public-ui/theme-default': '1.7.31',
 			'@public-ui/theme-ecl': '1.7.31',
 		});
-		assert.match(messages, /removed from the imports and lists: BMF\./);
-		assert.match(messages, /^ {4}main\.ts:6$/m);
+		assert.match(messages, /commented out in the imports and lists: BMF\./);
+		assert.match(messages, /^ {4}main\.ts:7$/m);
 		assert.doesNotMatch(messages, /"@public-ui\/themes" is empty/);
 	});
 
@@ -86,9 +86,19 @@ register([BMF, Custom, ITZBund]);
 setTheme(Custom);
 `;
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], { 'main.ts': source });
-		assert.strictEqual(files['main.ts'], `import { Custom } from '@public-ui/themes';\n\nregister([Custom]);\nsetTheme(Custom);\n`);
-		assert.match(messages, /removed from the imports and lists: BMF, ITZBund\./);
-		assert.match(messages, / main\.ts:1$/m);
+		assert.strictEqual(
+			files['main.ts'],
+			`// No successor in KoliBri 5: import { BMF } from '@public-ui/themes';
+import { Custom } from '@public-ui/themes';
+// No successor in KoliBri 5: import { ITZBund } from '@public-ui/themes';
+
+register([/* BMF, */ Custom /* ITZBund, */]);
+setTheme(Custom);
+`,
+		);
+		assert.match(messages, /commented out in the imports and lists: BMF, ITZBund\./);
+		assert.match(messages, / main\.ts:2$/m);
+		assert.doesNotMatch(messages, / main\.ts:[13]$/m);
 	});
 
 	it('keeps the themes meta package for a target version below 5', () => {

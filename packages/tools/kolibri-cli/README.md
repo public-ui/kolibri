@@ -15,6 +15,17 @@ Command line utilities to help maintain and migrate KoliBri projects.
 The `KoliBri` CLI-Tools are a collection of tools to support the development with `KoliBri` components.
 They also help migrating projects when new components or design tokens are introduced.
 
+## Principle: migrate the technology, keep the content
+
+The migration knows neither your application nor its business domain. It therefore works generically:
+
+- It migrates as much as it can, so that the project builds and runs without errors.
+- It never deletes content of your application, such as texts, options, list entries, routes, usages of components or styles.
+  Where the target version has no equivalent, the migration marks the code, comments it out or lists it in the report.
+- For a feature that KoliBri removed, your team decides on the alternative and migrates the application manually.
+  The [migration guide](https://public-ui.github.io/en/docs/migration) and the
+  [breaking changes of version 5](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md) describe the alternatives.
+
 ## Installation
 
 You can install the `KoliBri` CLI-Tools with `npm`, `pnpm` or `yarn`.
@@ -172,7 +183,7 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
 - **Version 5 tasks (`^5`, unless noted)**
   - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
-    remove themes without a successor such as `BMF` and `ITZBund` from the imports and lists if the lists are their only usages,
+    comment out themes without a successor such as `BMF` and `ITZBund` in the imports and lists if the lists are their only usages,
     report them and the imports that stay (**`^4`**, target version 5 and above).
   - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
     remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
