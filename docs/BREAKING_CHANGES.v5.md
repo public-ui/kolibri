@@ -263,7 +263,7 @@ element.
 There is no standalone replacement. If your application rendered `<kol-tooltip-wc>` on its own,
 migrate to an application-provided tooltip, such as the native `title` attribute or a self-built
 popover. The `@public-ui/kolibri-cli` migration tool comments out remaining usages, so their texts
-stay, removes the imports and reports them (`npx @public-ui/kolibri-cli migrate src`).
+stay, removes the imports and reports them (see [Migration tool](#migration-tool)).
 
 **Before (v4):**
 
