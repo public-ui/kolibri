@@ -20,7 +20,7 @@ They also help migrating projects when new components or design tokens are intro
 The migration knows neither your application nor its business domain. It therefore works generically:
 
 - It migrates as much as it can, so that the project builds and runs without errors.
-- It never deletes content of your application, such as texts, options, list entries, routes, usages of components or styles.
+- It never deletes content of your application, such as texts, entries of lists and selections, routes, usages of components or styles.
   Where the target version has no equivalent, the migration marks the code, comments it out or lists it in the report.
 - It removes only references to KoliBri itself that the target version no longer has, such as imports of removed components,
   options without effect like `_allowMarkdown`, or links and copy scripts for assets that KoliBri no longer ships.
