@@ -80,7 +80,15 @@ You can find more information about Breaking Changes in the documentation [BREAK
 ## Perform migration
 
 > [!TIP]
-> We recommend carrying out the migration with the migration tool. This tool is able to migrate most breaking changes automatically. Further information can be found in the [Tool-Dokumentation (EN)](https://www.npmjs.com/package/@public-ui/kolibri-cli).
+> We recommend carrying out the migration with the migration tool. It migrates most breaking changes automatically, also directly from version 1, 2 or 3 to version 5. Further information can be found in the [tool documentation](https://www.npmjs.com/package/@public-ui/kolibri-cli).
+
+### Principle of the migration tool
+
+The migration tool knows neither your application nor its business domain. It therefore works generically:
+
+- It migrates as much as it can, so that the project builds and runs without errors.
+- It never deletes content of your application, such as texts, entries of lists, routes or usages of components. Where version 5 has no equivalent, it marks the code, comments it out or lists it in the report.
+- For a removed feature, your team chooses the alternative and migrates the application manually. The alternatives are described in [BREAKING_CHANGES.v5.md](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md).
 
 ### Migration with migration tool
 
@@ -88,13 +96,25 @@ You can find more information about Breaking Changes in the documentation [BREAK
 
    The project is on an earlier version, all dependencies are installed, the project is executable and all changes are checked in and safely pushed.
 
-2. **Execute migration:**
+2. **Dry run:**
 
-   Execute the following command to perform the migration: `npx @public-ui/kolibri-cli migrate src`
+   Run the dry run in the root folder of the project first. It shows the changes without changing the project: `npx @public-ui/kolibri-cli@<version> migrate . --dry-run`
 
-3. **Check migration:**
+   `<version>` is the version of `@public-ui/components` you upgrade to, e.g. `5.0.0`.
 
-   Check the changes and run the application to make sure everything works as expected.
+3. **Execute migration:**
+
+   `npx @public-ui/kolibri-cli@<version> migrate .`
+
+   The tool leaves out `node_modules` and the files Git ignores.
+
+4. **Work through the report:**
+
+   The file `kolibri-migration.md` in the root folder lists what is left to do by hand, each with file, line and a link to the documentation.
+
+5. **Check migration:**
+
+   Check the changes with `git diff` and run the application to make sure everything works as expected.
 
 ### Perform migration manually
 
@@ -104,4 +124,4 @@ You can find more information about Breaking Changes in the documentation [BREAK
 
 2. **Perform migration:**
 
-   Carry out the migration by making the breaking changes in the respective documentation.
+   Carry out the breaking changes described in the respective documentation.
