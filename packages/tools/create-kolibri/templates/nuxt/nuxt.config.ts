@@ -1,8 +1,10 @@
 export default defineNuxtConfig({
 	app: {
 		head: {
-			link: [{ href: '/assets/fontawesome-free/css/all.min.css', rel: 'stylesheet' }],
+			htmlAttrs: { lang: 'en' },
+			title: 'KoliBri Showcase | Nuxt',
 		},
+		link: [{ href: '/assets/kolicons/style.css', rel: 'stylesheet' }],
 	},
 	compatibilityDate: '2026-12-01',
 	devtools: { enabled: false },

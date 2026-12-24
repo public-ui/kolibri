@@ -101,6 +101,7 @@ const TABLE_HEADERS = {
 export const ContactFormSection: FC = () => {
 	const { control, handleSubmit } = useForm<FormValues>({ defaultValues: { priority: 5 } });
 	const dialogRef = useRef<HTMLKolDialogElement>(null);
+	const formRef = useRef<HTMLKolFormElement>(null);
 	const [errorList, setErrorList] = useState<ErrorListPropType[]>([]);
 	const [dialogRows, setDialogRows] = useState<DialogRow[]>([]);
 
@@ -117,6 +118,10 @@ export const ContactFormSection: FC = () => {
 				.filter((entry): entry is { field: Field; message: string } => typeof entry.message === 'string')
 				.map((entry) => ({ message: entry.message, selector: `#field-${entry.field.name}` })),
 		);
+		// Move the focus to the error list, like the KoliBri form sample does.
+		void formRef.current?.focusErrorList?.();
+		// Move the focus to the error list, like the KoliBri form sample does.
+		void formRef.current?.focusErrorList?.();
 	};
 
 	return (
@@ -127,6 +132,7 @@ export const ContactFormSection: FC = () => {
 			</p>
 			<div className="app-form-panel">
 				<KolForm
+					ref={formRef}
 					_errorList={errorList}
 					_on={{
 						onSubmit: (event: Event) => {

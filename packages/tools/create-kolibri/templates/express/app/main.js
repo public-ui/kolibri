@@ -14,16 +14,17 @@ import { applyColorScheme, createDialogRows, FIELDS, initColorScheme, validateFo
 void register(DEFAULT, defineCustomElements, { reflectInputValues: true }).then(() => {
 	const kolibriForm = document.querySelector('#kolibri-form');
 	const dialog = document.querySelector('#kolibri-dialog');
-	const toggleButton = document.querySelector('.app-header-nav kol-button');
 	const heroButton = document.querySelector('.app-hero-actions kol-button');
 	const closeButton = dialog?.querySelector('kol-button');
 
 	initColorScheme();
-	if (toggleButton) {
-		toggleButton._on = {
-			onClick: () => {
-				const next = document.documentElement.style.colorScheme === 'dark' ? 'light' : 'dark';
-				applyColorScheme(next);
+	// The dark switch is server-rendered without a callback; wire it here.
+	const darkSwitch = document.querySelector('#dark-switch');
+	if (darkSwitch) {
+		darkSwitch._checked = initColorScheme() === 'dark';
+		darkSwitch._on = {
+			onChange: (event, value) => {
+				applyColorScheme(value === true ? 'dark' : 'light');
 			},
 		};
 	}
@@ -63,6 +64,10 @@ void register(DEFAULT, defineCustomElements, { reflectInputValues: true }).then(
 						const error = fieldErrors.find((entry) => entry.name === field.name);
 						input._msg = error ? { _type: 'error', _description: error.message } : '';
 					}
+				}
+				if (fieldErrors.length > 0) {
+					// Move the focus to the error list, like the KoliBri form sample does.
+					void kolibriForm.focusErrorList?.();
 				}
 				if (fieldErrors.length === 0 && dialog) {
 					// The server-rendered output can contain a second table copy; every instance gets the data.

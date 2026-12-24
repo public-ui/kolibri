@@ -5,7 +5,7 @@
 			{{ 'Every field is a real KoliBri component. Submitting validates all fields, shows an accessible error list and opens the confirmation dialog.' }}
 		</p>
 		<div class="app-form-panel">
-			<KolForm :_errorList="errorList" :_on="{ onSubmit }">
+			<KolForm ref="kolibriForm" :_errorList="errorList" :_on="{ onSubmit }">
 				<div class="app-form-grid">
 					<div v-for="(field, index) in FIELDS" :key="field.name" :class="index >= 12 ? 'app-form-wide' : undefined">
 						<component
@@ -78,6 +78,7 @@ const TABLE_HEADERS = {
 const values = reactive<FieldValues>({});
 const fieldErrors = ref<FieldError[]>([]);
 const dialogRows = ref<{ label: string; value: string }[]>([]);
+const kolibriForm = ref<HTMLKolFormElement>(null);
 const dialogComponent = ref<{ $el?: HTMLElement & { showModal: () => Promise<void>; close: () => Promise<void> } } | null>(null);
 const dialogElement = () => dialogComponent.value?.$el;
 
@@ -138,6 +139,10 @@ const propsFor = (field: Field): Record<string, unknown> => {
 const onSubmit = () => {
 	// The values object is already kept up to date by the onInput bindings of every field.
 	fieldErrors.value = validateForm(values);
+	if (fieldErrors.value.length > 0) {
+		// Move the focus to the error list, like the KoliBri form sample does.
+		void kolibriForm.value?.focusErrorList?.();
+	}
 	if (fieldErrors.value.length === 0) {
 		dialogRows.value = createDialogRows(values);
 		void dialogElement()?.showModal();

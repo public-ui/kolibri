@@ -3,7 +3,6 @@ import type { Component } from 'solid-js';
 import { ContactForm } from './showcase/ContactForm';
 import { Features } from './showcase/Features';
 import { Footer } from './showcase/Footer';
-import { Header } from './showcase/Header';
 import { Hero } from './showcase/Hero';
 import { Metrics } from './showcase/Metrics';
 
@@ -13,7 +12,6 @@ import { Metrics } from './showcase/Metrics';
  */
 export const App: Component = () => (
 	<>
-		<Header />
 		<main>
 			<div class="app-container">
 				<Hero />

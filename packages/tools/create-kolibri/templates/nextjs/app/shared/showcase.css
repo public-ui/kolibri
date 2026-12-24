@@ -8,17 +8,19 @@
 :root {
 	color-scheme: light dark;
 
-	--app-background: light-dark(#f4f7fb, #0f141a);
-	--app-surface: light-dark(#ffffff, #171e27);
-	--app-surface-raised: light-dark(#ffffff, #1d2530);
-	--app-text: light-dark(#1c2430, #e8edf3);
-	--app-text-muted: light-dark(#5a6b7d, #9fb0c0);
-	--app-accent: light-dark(#005eb8, #6ab0e8);
-	--app-accent-strong: light-dark(#003b6f, #3d7fbf);
-	--app-accent-contrast: light-dark(#ffffff, #0f141a);
-	--app-border: light-dark(#d5dde6, #2a3441);
-	--app-hero-gradient: linear-gradient(140deg, var(--app-accent-strong) 0%, var(--app-accent) 65%, light-dark(#2e9e7a, #2e9e7a) 100%);
-	--app-shadow: 0 1px 2px rgb(28 36 48 / 0.08), 0 8px 24px rgb(28 36 48 / 0.06);
+	--app-background: light-dark(#f7f8fa, #0a0d12);
+	--app-surface: light-dark(#ffffff, #141a22);
+	--app-surface-raised: light-dark(#ffffff, #1a212b);
+	--app-text: light-dark(#1b2430, #e9eef4);
+	--app-text-muted: light-dark(#5b6b7c, #9aaabe);
+	--app-accent: light-dark(#2f5cd8, #7aa7f7);
+	--app-accent-strong: light-dark(#1e3fa8, #4d7de0);
+	--app-accent-contrast: light-dark(#ffffff, #0a0d12);
+	--app-border: light-dark(#e2e6ec, #262f3a);
+	--app-chip: light-dark(rgba(10, 16, 28, 0.82), rgba(2, 6, 10, 0.86));
+	--app-hero-gradient: linear-gradient(135deg, #4338ca 0%, #2f5cd8 42%, #0e9888 100%);
+	--app-hero-accent: #ff8fab;
+	--app-shadow: light-dark(0 1px 2px rgb(20 30 48 / 0.06), 0 8px 24px rgb(0 0 0 / 0.35), none);
 	--app-radius: 12px;
 	--app-font: Verdana, Arial, Calibri, Helvetica, sans-serif;
 }
@@ -35,110 +37,144 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
+/*
+ * The component hosts must not paint their own background: the page, the hero gradient and
+ * the cards provide it, and the components draw their surfaces on their inner elements.
+ */
+kol-alert,
+kol-badge,
+kol-button,
+kol-card,
+kol-combobox,
+kol-dialog,
+kol-form,
+kol-heading,
+kol-icon,
+kol-input-checkbox,
+kol-input-color,
+kol-input-date,
+kol-input-email,
+kol-input-file,
+kol-input-number,
+kol-input-password,
+kol-input-radio,
+kol-input-range,
+kol-input-text,
+kol-kolibri,
+kol-link,
+kol-link-button,
+kol-modal,
+kol-nav,
+kol-select,
+kol-single-select,
+kol-table-stateful,
+kol-table-stateless,
+kol-textarea,
+kol-toolbar {
+	background-color: transparent;
+}
+
 .app-container {
 	max-width: 72rem;
 	margin: 0 auto;
 	padding: 0 1.25rem;
 }
 
-/* Header ---------------------------------------------------------------- */
-
-.app-header {
-	position: sticky;
-	top: 0;
-	z-index: 10;
-	background-color: light-dark(rgb(255 255 255 / 0.92), rgb(15 20 26 / 0.92));
-	backdrop-filter: blur(8px);
-	border-bottom: 1px solid var(--app-border);
-}
-
-.app-header-inner {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-	min-height: 4rem;
-}
-
-.app-brand {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-weight: bold;
-	font-size: 1.125rem;
-	text-decoration: none;
-	color: var(--app-text);
-}
-
-.app-brand .kol-kolibri,
-.app-brand kol-kolibri {
-	width: 2.5rem;
-}
-
-.app-header-nav {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-left: auto;
-}
-
 /* Hero ------------------------------------------------------------------ */
 
 .app-hero {
+	position: relative;
+	overflow: hidden;
 	background: var(--app-hero-gradient);
 	border-radius: calc(var(--app-radius) * 1.5);
-	color: light-dark(#ffffff, #f4f7fb);
-	padding: 3.5rem 2.5rem;
-	margin: 1.5rem 0 2.5rem;
+	color: #ffffff;
+	padding: 1.5rem 2rem 2.75rem;
+	margin-top: 1.25rem;
 	box-shadow: var(--app-shadow);
+}
+
+.app-hero-badges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0 0 3.5rem;
+	padding-right: 13rem;
+}
+
+.app-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	background-color: var(--app-chip);
+	color: #ffffff;
+	border-radius: 999px;
+	padding: 0.25rem 0.75rem;
+	font-size: 0.8125rem;
+	font-weight: bold;
+}
+
+.app-hero-heart {
+	color: var(--app-hero-accent);
+}
+
+.app-hero-switch {
+	position: absolute;
+	top: 1.25rem;
+	right: 1.75rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: #ffffff;
+	font-size: 0.875rem;
+}
+
+.app-hero-switch kol-input-checkbox {
+	min-width: 4.5rem;
 }
 
 .app-hero h1,
 .app-hero .app-hero-title {
-	font-size: 2.5rem;
-	line-height: 1.15;
-	margin: 0 0 1rem;
-	max-width: 46ch;
-	letter-spacing: -0.01em;
+	font-size: 3.25rem;
+	font-weight: bold;
+	line-height: 1.1;
+	margin: 0 0 1.25rem;
+	letter-spacing: -0.02em;
+}
+
+.app-hero-heart-mark {
+	color: var(--app-hero-accent);
 }
 
 .app-hero p {
 	font-size: 1.125rem;
 	line-height: 1.6;
-	max-width: 60ch;
-	margin: 0 0 2rem;
-	color: light-dark(rgb(255 255 255 / 0.92), rgb(244 247 251 / 0.92));
+	max-width: 44ch;
+	margin: 0 0 1.75rem;
+	color: rgb(255 255 255 / 0.92);
 }
 
 .app-hero-actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1rem;
 	align-items: center;
+	gap: 1rem;
 }
 
-/* Sections -------------------------------------------------------------- */
-
-.app-section {
-	margin-block: 3rem;
-}
-
-.app-section-title {
-	font-size: 1.75rem;
-	margin: 0 0 0.5rem;
-}
-
-.app-section-intro {
-	color: var(--app-text-muted);
-	margin: 0 0 1.5rem;
-	max-width: 65ch;
-	line-height: 1.6;
+.app-hero-chip {
+	display: inline-block;
+	background-color: var(--app-chip);
+	color: #ffffff;
+	border-radius: 8px;
+	padding: 0.55rem 1rem;
+	font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Menlo, monospace;
+	font-size: 0.875rem;
 }
 
 /* Metrics ---------------------------------------------------------------- */
 
 .app-metrics {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 	gap: 1rem;
 	margin-block: 2rem;
 }
@@ -147,47 +183,52 @@ body {
 	background-color: var(--app-surface);
 	border: 1px solid var(--app-border);
 	border-radius: var(--app-radius);
-	padding: 1.5rem;
+	padding: 1.25rem 1.5rem 1rem;
 	box-shadow: var(--app-shadow);
+}
+
+.app-metric-label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--app-text-muted);
+	font-size: 0.875rem;
+	min-height: 2rem;
+}
+
+.app-metric-icon {
+	color: var(--app-accent);
+	font-size: 1.125rem;
 }
 
 .app-metric-value {
 	display: block;
-	font-size: 2rem;
+	font-size: 2.25rem;
 	font-weight: bold;
-	color: var(--app-accent);
 	line-height: 1.2;
-}
-
-.app-metric-label {
-	color: var(--app-text-muted);
-	font-size: 0.9375rem;
+	margin-top: 0.25rem;
 }
 
 /* Features ---------------------------------------------------------------- */
 
 .app-features {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 	gap: 1rem;
 }
 
 .app-feature {
 	background-color: var(--app-surface);
 	border: 1px solid var(--app-border);
+	border-top: 3px solid var(--feature-accent, var(--app-accent));
 	border-radius: var(--app-radius);
-	padding: 1.5rem;
-	box-shadow: var(--app-shadow);
-}
-
-.app-feature-icon {
-	color: var(--app-accent);
-	font-size: 1.5rem;
+	padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .app-feature h3 {
-	margin: 0.75rem 0 0.5rem;
+	margin: 0 0 0.5rem;
 	font-size: 1.0625rem;
+	color: var(--feature-accent, var(--app-accent));
 }
 
 .app-feature p {
@@ -195,6 +236,24 @@ body {
 	color: var(--app-text-muted);
 	font-size: 0.9375rem;
 	line-height: 1.55;
+}
+
+/* Sections ---------------------------------------------------------------- */
+
+.app-section {
+	margin-block: 3rem;
+}
+
+.app-section-title {
+	font-size: 1.5rem;
+	margin: 0 0 1.25rem;
+}
+
+.app-section-intro {
+	color: var(--app-text-muted);
+	margin: -0.75rem 0 1.5rem;
+	max-width: 65ch;
+	line-height: 1.6;
 }
 
 /* Form panel -------------------------------------------------------------- */
@@ -252,15 +311,41 @@ body {
 
 @media (width < 40rem) {
 	.app-hero {
-		padding: 2.25rem 1.5rem;
+		padding: 1.25rem 1.5rem 2rem;
 	}
 
 	.app-hero h1,
 	.app-hero .app-hero-title {
-		font-size: 1.75rem;
+		font-size: 2.25rem;
 	}
 
 	.app-form-panel {
 		padding: 1.25rem;
 	}
+
+	.app-hero-switch {
+		position: static;
+		margin: 0 0 0.75rem;
+	}
+}
+
+.app-hero-heart-mark {
+	color: var(--app-hero-accent);
+}
+
+/* One accent color per card, in the order of the grid. */
+.app-features .app-feature:nth-child(4n + 1) {
+	--feature-accent: light-dark(#2f5cd8, #8ab9f8);
+}
+
+.app-features .app-feature:nth-child(4n + 2) {
+	--feature-accent: light-dark(#0b7265, #6fd8c8);
+}
+
+.app-features .app-feature:nth-child(4n + 3) {
+	--feature-accent: light-dark(#6d28d9, #c4a8f8);
+}
+
+.app-features .app-feature:nth-child(4n + 4) {
+	--feature-accent: light-dark(#92500a, #f8c078);
 }

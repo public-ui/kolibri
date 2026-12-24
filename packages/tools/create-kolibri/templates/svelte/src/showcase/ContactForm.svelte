@@ -109,6 +109,10 @@
 	const onSubmit = () => {
 		// The values object is already kept up to date by the onInput bindings of every field.
 		fieldErrors = validateForm(values);
+		if (fieldErrors.length > 0) {
+			// Move the focus to the error list, like the KoliBri form sample does.
+			void document.querySelector('kol-form')?.focusErrorList?.();
+		}
 		if (fieldErrors.length === 0) {
 			dialogRows = createDialogRows(values);
 			void dialogElement()?.showModal();

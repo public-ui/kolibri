@@ -108,6 +108,10 @@ export const ContactFormSection = () => {
 				input._msg = error ? { _type: 'error', _description: error.message } : '';
 			}
 		}
+		if (fieldErrors.length > 0) {
+			// Move the focus to the error list, like the KoliBri form sample does.
+			void document.querySelector<HTMLKolFormElement>('kol-form')?.focusErrorList?.();
+		}
 		if (fieldErrors.length === 0) {
 			const rows = createDialogRows(values);
 			setDialogRows(rows);

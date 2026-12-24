@@ -1,5 +1,4 @@
 <template>
-	<Header />
 	<main>
 		<div class="app-container">
 			<Hero />
@@ -17,7 +16,6 @@
 import ContactForm from './showcase/ContactForm.vue';
 import Features from './showcase/Features.vue';
 import Footer from './showcase/Footer.vue';
-import Header from './showcase/Header.vue';
 import Hero from './showcase/Hero.vue';
 import Metrics from './showcase/Metrics.vue';
 

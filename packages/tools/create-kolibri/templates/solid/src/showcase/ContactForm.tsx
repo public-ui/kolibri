@@ -117,6 +117,10 @@ export const ContactForm: Component = () => {
 				message: error.message,
 				selector: `#field-${error.name}`,
 			}));
+			if (errors.length > 0) {
+				// Move the focus to the error list, like the KoliBri form sample does.
+				void form.focusErrorList?.();
+			}
 			for (const field of FIELDS) {
 				const input = form.querySelector<HTMLElement & { _msg?: unknown }>(`#field-${field.name}`);
 				if (input) {

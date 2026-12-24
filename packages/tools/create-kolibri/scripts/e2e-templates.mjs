@@ -169,6 +169,33 @@ const runChecks = async (browser, name, template) => {
 	};
 	const submitForm = () => page.evaluate(() => document.querySelector('kol-form')?.shadowRoot?.querySelector('form')?.requestSubmit());
 
+	/**
+	 * Runs axe-core over the whole document (deep shadow DOM included) and fails on
+	 * critical or serious violations; moderate and minor ones are reported in the message.
+	 */
+	const runAxe = async (state) => {
+		const axePath = path.join(packageRoot, '..', '..', '..', 'node_modules', 'axe-core', 'axe.min.js');
+		await page.addScriptTag({ path: axePath });
+		const result = await page.evaluate(() =>
+			window.axe.run(document, {
+				resultTypes: ['violations'],
+			}),
+		);
+		const blocking = result.violations.filter((violation) => violation.impact === 'critical' || violation.impact === 'serious');
+		const minor = result.violations.filter((violation) => violation.impact !== 'critical' && violation.impact !== 'serious');
+		const describe = (violations) =>
+			violations
+				.map((violation) => `${violation.id} (${violation.nodes.length}×)`)
+				.join(', ')
+				.slice(0, 200);
+		if (blocking.length > 0) {
+			throw new Error(`${name}: axe found blocking violations in state "${state}": ${describe(blocking)} | minor: ${describe(minor) || '—'}`);
+		}
+		if (minor.length > 0) {
+			console.log(`    [${name}] axe minor violations in state "${state}": ${describe(minor)}`);
+		}
+	};
+
 	console.log(`    [${name}] step: empty submit`);
 	// An empty submit shows the accessible error list with per-field messages.
 	await submitForm();
@@ -177,6 +204,8 @@ const runChecks = async (browser, name, template) => {
 	if (!errorText.includes('is required.')) {
 		throw new Error(`${name}: the error list does not contain the required message`);
 	}
+	console.log(`    [${name}] step: axe (error state)`);
+	await runAxe('error state');
 
 	console.log(`    [${name}] step: valid submit`);
 	await setRadio('#field-salutation', 'mrs');
@@ -221,6 +250,8 @@ const runChecks = async (browser, name, template) => {
 	if (!hasSubmittedData) {
 		throw new Error(`${name}: the confirmation dialog misses the submitted data (tables=${JSON.stringify(tableState)})`);
 	}
+	console.log(`    [${name}] step: axe (dialog state)`);
+	await runAxe('dialog state');
 
 	console.log(`    [${name}] step: close dialog`);
 	await page.evaluate(() => {
@@ -238,11 +269,18 @@ const runChecks = async (browser, name, template) => {
 	});
 
 	console.log(`    [${name}] step: scheme toggle`);
-	await page.locator('.app-header-nav kol-button').first().click();
+	// The dark mode switch lives in the hero of every template; click the native input
+	// inside the component's shadow root so the change event reaches the app state.
+	// Playwright pierces shadow DOM: the dark switch's internal control carries the id in
+	// some frameworks, the host in others.
+	await page.locator('#dark-switch kol-input-checkbox input, #dark-switch input, #dark-switch').first().click();
+	await page.waitForTimeout(400);
 	const scheme = await page.evaluate(() => document.documentElement.style.colorScheme);
 	if (scheme !== 'dark' && scheme !== 'light') {
 		throw new Error(`${name}: the color scheme toggle did not switch (scheme=${scheme})`);
 	}
+	console.log(`    [${name}] step: axe (${scheme} scheme)`);
+	await runAxe(`${scheme} scheme`);
 
 	if (pageErrors.length > 0) {
 		throw new Error(`${name}: page errors during the run: ${pageErrors.join(' | ')}`);
