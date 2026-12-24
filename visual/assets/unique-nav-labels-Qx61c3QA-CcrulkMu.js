@@ -1,0 +1,2 @@
+import{z as e}from"./base-web-component-BUsIrtMh-CBE9gLaF.js";import{n as t}from"./bem-registry-D-s84g04-C_P5ocOy.js";var n=new Set;function r(r){let i=e(r);n.has(i)?t.warn(`There already is a nav element with the label "${i}"`):n.add(i)}function i(t){let r=e(t);n.delete(r)}export{i as n,r as t};
+//# sourceMappingURL=unique-nav-labels-Qx61c3QA-CcrulkMu.js.map
