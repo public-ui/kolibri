@@ -8,9 +8,9 @@ import { AbstractTask } from '../../abstract-task';
 const WORKSPACE_FILE = 'pnpm-workspace.yaml';
 
 /**
- * Sets `saveExact: true` in the `pnpm-workspace.yaml` of a pnpm project, because pnpm reads the setting from this file
- * and, since version 11, no longer from the `.npmrc`. A value of the project stays. A missing file is only created from
- * pnpm 10 on, because pnpm 9 rejects a `pnpm-workspace.yaml` without `packages`.
+ * Sets `saveExact: true` in the `pnpm-workspace.yaml` of a pnpm project, because pnpm 11 and later read the setting only
+ * from this file, not from the `.npmrc`. A value of the project stays. A missing file is only created from pnpm 10 on,
+ * because pnpm 9 rejects a `pnpm-workspace.yaml` without `packages`.
  */
 export class PnpmWorkspaceSaveExactTask extends AbstractTask {
 	private constructor(identifier: string, versionRange: string) {
