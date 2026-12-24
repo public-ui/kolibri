@@ -1,0 +1,33 @@
+---
+
+import '../shared/showcase.css';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+	<head>
+		<title>KoliBri Showcase | Astro</title>
+		<meta charset="UTF-8" />
+		<meta name="description" content="KoliBri seed project with Astro, client scripts and DOM events." />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="/assets/kolicons/style.css" />
+	</head>
+	<body>
+		<div id="app"></div>
+		<noscript>This website requires JavaScript to render the showcase.</noscript>
+		<script>
+			import { register } from '@public-ui/components';
+			import { defineCustomElements } from '@public-ui/components/loader';
+			import { DEFAULT } from '@public-ui/theme-default';
+
+			import { buildShowcase } from '../shared/showcase';
+
+			void register(DEFAULT, defineCustomElements, { reflectInputValues: true }).then(() => {
+				const root = document.querySelector<HTMLElement>('#app');
+				if (root) {
+					buildShowcase(root);
+				}
+			});
+		</script>
+	</body>
+</html>

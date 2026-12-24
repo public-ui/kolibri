@@ -1390,6 +1390,21 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/tools/create-kolibri:
+    devDependencies:
+      '@public-ui/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@types/node':
+        specifier: 26.4.0
+        version: 26.4.0
+      eslint:
+        specifier: 9.39.5
+        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/tools/eslint-config:
     dependencies:
       '@eslint/js':

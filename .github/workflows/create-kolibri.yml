@@ -1,0 +1,68 @@
+name: Create KoliBri
+
+on:
+  pull_request:
+    paths:
+      - 'packages/tools/create-kolibri/**'
+      - '.github/workflows/create-kolibri.yml'
+  push:
+    branches:
+      - develop
+      - 'release/*'
+    paths:
+      - 'packages/tools/create-kolibri/**'
+      - '.github/workflows/create-kolibri.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: 'workflow-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}'
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  create-kolibri:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/pnpm-setup
+
+      - name: Lint and test the CLI
+        run: pnpm --filter create-kolibri lint && pnpm --filter create-kolibri test
+
+      - name: Verify the shared showcase is in sync
+        run: pnpm --filter create-kolibri sync-shared:check
+
+      - name: Build the local KoliBri packages
+        run: >-
+          pnpm --filter "@public-ui/components..."
+          --filter "@public-ui/theme-default..."
+          --filter "@public-ui/react..."
+          --filter "@public-ui/react-legacy..."
+          --filter "@public-ui/react-hook-form-adapter..."
+          --filter "@public-ui/vue..."
+          --filter "@public-ui/preact..."
+          --filter "@public-ui/solid..."
+          --filter "@public-ui/svelte..."
+          --filter "@public-ui/hydrate..."
+          --filter "@public-ui/eslint-config..."
+          --filter "@public-ui/stylelint-rules..."
+          --filter "@public-ui/visual-tests..."
+          build
+      - name: Install template dependencies
+        run: pnpm -C packages/tools/create-kolibri/templates ci
+
+      - name: Link the local packages into the templates
+        run: pnpm --filter create-kolibri link-local-packages
+
+      - name: Build all templates
+        run: pnpm -C packages/tools/create-kolibri/templates -r build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end test every template in the browser
+        run: pnpm --filter create-kolibri test:e2e

@@ -1,0 +1,95 @@
+{
+	"name": "create-kolibri",
+	"version": "5.0.0-rc.5",
+	"license": "EUPL-1.2",
+	"homepage": "https://public-ui.github.io",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/public-ui/kolibri",
+		"directory": "packages/tools/create-kolibri"
+	},
+	"bugs": {
+		"url": "https://github.com/public-ui/kolibri/issues",
+		"email": "kolibri@itzbund.de"
+	},
+	"author": {
+		"name": "Informationstechnikzentrum Bund",
+		"email": "kolibri@itzbund.de"
+	},
+	"contributors": [
+		{
+			"name": "Martin Oppitz",
+			"email": "martin.oppitz@itzbund.de"
+		}
+	],
+	"description": "The CLI can be used to create various projects based on the KoliBri (@public-ui) accessible web component library.",
+	"keywords": [
+		"accessibility",
+		"accessible",
+		"bitv",
+		"framework",
+		"library",
+		"designsystem",
+		"design",
+		"system",
+		"web components",
+		"webcomponents",
+		"aria",
+		"wai",
+		"axe",
+		"custom elements",
+		"styleguide",
+		"style",
+		"guide",
+		"ui",
+		"html",
+		"css",
+		"web",
+		"a11y",
+		"w3c",
+		"webstandard",
+		"wcag",
+		"kolibri",
+		"create",
+		"template",
+		"react",
+		"vue",
+		"angular",
+		"nextjs",
+		"nuxt",
+		"astro"
+	],
+	"bin": {
+		"create-kolibri": "dist/index.js"
+	},
+	"type": "module",
+	"main": "dist/index.js",
+	"files": [
+		"dist",
+		"shared",
+		"templates"
+	],
+	"scripts": {
+		"build": "tsc",
+		"format": "prettier --check src scripts shared templates *.json *.cjs *.mjs",
+		"lint": "pnpm lint:eslint && pnpm lint:tsc",
+		"lint:eslint": "eslint src scripts",
+		"lint:tsc": "tsc --noemit",
+		"link-local-packages": "node scripts/link-local-packages.mjs",
+		"sync-shared": "node scripts/sync-shared.mjs",
+		"sync-shared:check": "node scripts/sync-shared.mjs --check",
+		"pretest": "pnpm build",
+		"test": "node scripts/create-app.test.mjs",
+		"test:e2e": "node scripts/e2e-templates.mjs",
+		"start": "node dist/index.js"
+	},
+	"devDependencies": {
+		"@public-ui/eslint-config": "workspace:*",
+		"@types/node": "26.4.0",
+		"eslint": "9.39.5",
+		"typescript": "5.9.3"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

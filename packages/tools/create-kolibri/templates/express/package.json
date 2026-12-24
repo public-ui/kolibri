@@ -1,0 +1,31 @@
+{
+	"name": "create-kolibri-template-express",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: Express 5 with server-rendered KoliBri markup via hydrate.",
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsx index.ts",
+		"format": "prettier --check index.ts public",
+		"lint": "tsc --noemit",
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs",
+		"start": "npm run dev"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/hydrate": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"express": "5.3.0"
+	},
+	"devDependencies": {
+		"@types/express": "5.0.6",
+		"@types/node": "26.6.12",
+		"prettier": "3.9.10",
+		"tsx": "4.23.16",
+		"typescript": "5.9.3"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

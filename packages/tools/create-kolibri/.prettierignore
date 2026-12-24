@@ -1,0 +1,20 @@
+node_modules
+dist
+templates/*/build
+templates/*/dist
+templates/*/.nuxt
+templates/*/.output
+templates/*/.astro
+templates/*/.next
+templates/*/.react-router
+templates/*/assets
+templates/*/public
+
+# Transpiled by sync-shared from shared/*.ts
+templates/html/app/model.js
+templates/html/app/showcase.js
+templates/html/app/form-values.js
+
+# Transpiled by sync-shared from shared/*.ts
+templates/express/app/model.js
+templates/express/app/form-values.js

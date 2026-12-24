@@ -37,6 +37,7 @@
 			"import": "./loader/index.mjs",
 			"require": "./dist/loader/index.cjs.js"
 		},
+		"./dist/loader": "./dist/loader/index.js",
 		"./package.json": "./package.json"
 	},
 	"customElements": "custom-elements.json",

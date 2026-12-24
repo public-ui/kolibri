@@ -1,0 +1,5 @@
+{
+	"ignoreDependencies": ["@public-ui/sample-react"],
+	"ignore": ["src/components/button-group.scss", "src/components/indented-text.scss"],
+	"project": ["src/**/*.ts", "src/**/*.scss"]
+}

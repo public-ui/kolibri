@@ -1,0 +1,30 @@
+{
+	"name": "create-kolibri-template-svelte",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: Svelte 5 with Vite and rune-based bindings.",
+	"scripts": {
+		"build": "vite build",
+		"dev": "vite",
+		"format": "prettier --check src index.html",
+		"preview": "vite preview",
+		"start": "npm run dev",
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/svelte": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"svelte": "5.63.0"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"@types/node": "26.6.12",
+		"prettier": "3.9.10",
+		"vite": "8.4.5"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"name": "create-kolibri-template-nuxt",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "KoliBri seed project: Nuxt 4 with client plugin and v-model style bindings.",
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"format": "prettier --check app nuxt.config.ts",
+		"postinstall": "nuxt prepare",
+		"preview": "nuxt preview",
+		"start": "npm run dev",
+		"predev": "node scripts/copy-assets.mjs public",
+		"prebuild": "node scripts/copy-assets.mjs public"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"@public-ui/vue": "catalog:",
+		"nuxt": "4.7.1",
+		"vue": "3.5.48"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"prettier": "3.9.10"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

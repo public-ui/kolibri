@@ -1,0 +1,266 @@
+/*
+ * Design of the KoliBri showcase. The application owns the color scheme: every color is a
+ * `light-dark()` token resolved against the `color-scheme` the page (or the toggle) sets on
+ * the document root. All KoliBri components keep their theme-default look and inherit the
+ * scheme the same way.
+ */
+
+:root {
+	color-scheme: light dark;
+
+	--app-background: light-dark(#f4f7fb, #0f141a);
+	--app-surface: light-dark(#ffffff, #171e27);
+	--app-surface-raised: light-dark(#ffffff, #1d2530);
+	--app-text: light-dark(#1c2430, #e8edf3);
+	--app-text-muted: light-dark(#5a6b7d, #9fb0c0);
+	--app-accent: light-dark(#005eb8, #6ab0e8);
+	--app-accent-strong: light-dark(#003b6f, #3d7fbf);
+	--app-accent-contrast: light-dark(#ffffff, #0f141a);
+	--app-border: light-dark(#d5dde6, #2a3441);
+	--app-hero-gradient: linear-gradient(140deg, var(--app-accent-strong) 0%, var(--app-accent) 65%, light-dark(#2e9e7a, #2e9e7a) 100%);
+	--app-shadow: 0 1px 2px rgb(28 36 48 / 0.08), 0 8px 24px rgb(28 36 48 / 0.06);
+	--app-radius: 12px;
+	--app-font: Verdana, Arial, Calibri, Helvetica, sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--app-background);
+	color: var(--app-text);
+	font-family: var(--app-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.app-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background-color: light-dark(rgb(255 255 255 / 0.92), rgb(15 20 26 / 0.92));
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--app-border);
+}
+
+.app-header-inner {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	min-height: 4rem;
+}
+
+.app-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: bold;
+	font-size: 1.125rem;
+	text-decoration: none;
+	color: var(--app-text);
+}
+
+.app-brand .kol-kolibri,
+.app-brand kol-kolibri {
+	width: 2.5rem;
+}
+
+.app-header-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-left: auto;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+.app-hero {
+	background: var(--app-hero-gradient);
+	border-radius: calc(var(--app-radius) * 1.5);
+	color: light-dark(#ffffff, #f4f7fb);
+	padding: 3.5rem 2.5rem;
+	margin: 1.5rem 0 2.5rem;
+	box-shadow: var(--app-shadow);
+}
+
+.app-hero h1,
+.app-hero .app-hero-title {
+	font-size: 2.5rem;
+	line-height: 1.15;
+	margin: 0 0 1rem;
+	max-width: 46ch;
+	letter-spacing: -0.01em;
+}
+
+.app-hero p {
+	font-size: 1.125rem;
+	line-height: 1.6;
+	max-width: 60ch;
+	margin: 0 0 2rem;
+	color: light-dark(rgb(255 255 255 / 0.92), rgb(244 247 251 / 0.92));
+}
+
+.app-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+}
+
+/* Sections -------------------------------------------------------------- */
+
+.app-section {
+	margin-block: 3rem;
+}
+
+.app-section-title {
+	font-size: 1.75rem;
+	margin: 0 0 0.5rem;
+}
+
+.app-section-intro {
+	color: var(--app-text-muted);
+	margin: 0 0 1.5rem;
+	max-width: 65ch;
+	line-height: 1.6;
+}
+
+/* Metrics ---------------------------------------------------------------- */
+
+.app-metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 1rem;
+	margin-block: 2rem;
+}
+
+.app-metric {
+	background-color: var(--app-surface);
+	border: 1px solid var(--app-border);
+	border-radius: var(--app-radius);
+	padding: 1.5rem;
+	box-shadow: var(--app-shadow);
+}
+
+.app-metric-value {
+	display: block;
+	font-size: 2rem;
+	font-weight: bold;
+	color: var(--app-accent);
+	line-height: 1.2;
+}
+
+.app-metric-label {
+	color: var(--app-text-muted);
+	font-size: 0.9375rem;
+}
+
+/* Features ---------------------------------------------------------------- */
+
+.app-features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 1rem;
+}
+
+.app-feature {
+	background-color: var(--app-surface);
+	border: 1px solid var(--app-border);
+	border-radius: var(--app-radius);
+	padding: 1.5rem;
+	box-shadow: var(--app-shadow);
+}
+
+.app-feature-icon {
+	color: var(--app-accent);
+	font-size: 1.5rem;
+}
+
+.app-feature h3 {
+	margin: 0.75rem 0 0.5rem;
+	font-size: 1.0625rem;
+}
+
+.app-feature p {
+	margin: 0;
+	color: var(--app-text-muted);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+/* Form panel -------------------------------------------------------------- */
+
+.app-form-panel {
+	background-color: var(--app-surface);
+	border: 1px solid var(--app-border);
+	border-radius: var(--app-radius);
+	padding: 2rem;
+	box-shadow: var(--app-shadow);
+	max-width: 52rem;
+}
+
+.app-form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1.25rem;
+	margin-block: 1.5rem;
+}
+
+.app-form-grid .app-form-wide {
+	grid-column: 1 / -1;
+}
+
+.app-form-actions {
+	display: flex;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+/* Dialog ------------------------------------------------------------------ */
+
+.app-dialog-body {
+	display: grid;
+	gap: 1rem;
+	padding: 0.25rem;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.app-footer {
+	border-top: 1px solid var(--app-border);
+	margin-top: 4rem;
+	padding: 2rem 0 3rem;
+	color: var(--app-text-muted);
+}
+
+.app-footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+@media (width < 40rem) {
+	.app-hero {
+		padding: 2.25rem 1.5rem;
+	}
+
+	.app-hero h1,
+	.app-hero .app-hero-title {
+		font-size: 1.75rem;
+	}
+
+	.app-form-panel {
+		padding: 1.25rem;
+	}
+}
