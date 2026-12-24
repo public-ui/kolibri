@@ -103,6 +103,9 @@ previously deactivated one for better migratability, set the corresponding flag 
 
 #### Migration tasks and version ranges
 
+"Remove" a property means: the migration marks it with the prefix `data-removed-`, so its value stays and the report lists
+it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does it delete the property together with its value.
+
 - **Common tasks (`*`)**
   - Add `.kolibri.migrate.json` to `.gitignore`.
   - Add `save-exact=true` to `.npmrc`.
