@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -104,6 +104,24 @@ test('unpacking into a non-empty directory requires --force', () => {
 	const forced = spawnSync(process.execPath, [cli, 'app', '--template', 'html', '--force'], { cwd: workspace, encoding: 'utf8' });
 	assert.equal(forced.status, 0);
 	assert.ok(existsSync(path.join(target, 'app', 'main.js')));
+	rmSync(workspace, { recursive: true, force: true });
+});
+
+test('unpacking works from an installed package inside node_modules', () => {
+	// Only a CLI run from a simulated install exercises the installed template path:
+	// unpackTemplate resolves the template beside this checkout.
+	const workspace = createWorkspace();
+	const installed = path.join(workspace, 'node_modules', 'create-kolibri');
+	mkdirSync(path.join(installed, 'templates'), { recursive: true });
+	const packageRoot = new URL('..', import.meta.url).pathname;
+	cpSync(path.join(packageRoot, 'dist'), path.join(installed, 'dist'), { recursive: true });
+	cpSync(path.join(packageRoot, 'templates', 'astro'), path.join(installed, 'templates', 'astro'), { recursive: true });
+	cpSync(path.join(packageRoot, 'package.json'), path.join(installed, 'package.json'));
+
+	const result = spawnSync(process.execPath, [path.join(installed, 'dist', 'index.js'), 'app', '--template', 'astro'], { cwd: workspace, encoding: 'utf8' });
+	assert.equal(result.status, 0, result.stderr);
+	assert.ok(existsSync(path.join(workspace, 'app', 'src', 'pages', 'index.astro')), 'the template files are copied');
+	assert.ok(existsSync(path.join(workspace, 'app', '.gitignore')), 'the dotfiles are restored');
 	rmSync(workspace, { recursive: true, force: true });
 });
 

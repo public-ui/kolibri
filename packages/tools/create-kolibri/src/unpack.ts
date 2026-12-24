@@ -21,9 +21,11 @@ const slugifyProjectName = (value: string): string =>
 
 /**
  * Excludes build output and dependencies from the copy: the nested template workspace keeps
- * both locally, while the published package never carries them.
+ * both locally, while the published package never carries them. The rule matches against the
+ * path relative to the template root, because an installed package resolves its templates
+ * from inside a `node_modules` directory.
  */
-const skipBuildOutput = (source: string): boolean => !/(^|[\\/])(node_modules|dist)([\\/]|$)/.test(source);
+const skipBuildOutput = (templateRoot: string, source: string): boolean => !/(^|[\\/])(node_modules|dist)([\\/]|$)/.test(path.relative(templateRoot, source));
 
 /**
  * Copies the template into the target directory, restores dotfiles and pins every KoliBri
@@ -35,8 +37,9 @@ export const unpackTemplate = (templateName: string, targetDir: string, version:
 		throw new Error(`Unknown template "${templateName}".`);
 	}
 
+	const templateRoot = path.join(templatesRoot(), templateName);
 	mkdirSync(path.dirname(targetDir), { recursive: true });
-	cpSync(path.join(templatesRoot(), templateName), targetDir, { recursive: true, filter: skipBuildOutput });
+	cpSync(templateRoot, targetDir, { recursive: true, filter: (source) => skipBuildOutput(templateRoot, source) });
 
 	for (const entry of readdirSync(targetDir)) {
 		const target = renames[entry];
