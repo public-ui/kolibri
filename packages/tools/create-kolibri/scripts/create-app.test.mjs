@@ -108,9 +108,8 @@ test('unpacking into a non-empty directory requires --force', () => {
 });
 
 test('unpacking works from an installed package inside node_modules', () => {
-	// The installed CLI resolves its templates inside the node_modules directory it lives in:
-	// the build-output filter must match against the template-relative path, otherwise every
-	// file is excluded and the target stays empty.
+	// Only a CLI run from a simulated install exercises the installed template path:
+	// unpackTemplate resolves the template beside this checkout.
 	const workspace = createWorkspace();
 	const installed = path.join(workspace, 'node_modules', 'create-kolibri');
 	mkdirSync(path.join(installed, 'templates'), { recursive: true });
