@@ -1,0 +1,128 @@
+name: Manage NPM Tags
+
+env:
+  prefix: 'v1-'
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        description: 'Action to perform'
+        required: true
+        options:
+          - add
+          - remove
+      tag:
+        type: choice
+        description: 'NPM tag name'
+        required: true
+        options:
+          - beta
+          - dev
+          - latest
+          - lts
+          - next
+      version:
+        type: string
+        description: 'Version to tag (required for add, e.g., 2.3.0)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  manage-tags:
+    if: github.repository == 'public-ui/kolibri'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - '@public-ui/components'
+          - '@public-ui/core'
+          - '@public-ui/hydrate'
+          - '@public-ui/kolibri-cli'
+          - '@public-ui/preact'
+          - '@public-ui/react'
+          - '@public-ui/react-standalone'
+          - '@public-ui/sample-react'
+          - '@public-ui/schema'
+          - '@public-ui/solid'
+          - '@public-ui/theme-default'
+          - '@public-ui/themes'
+          - '@public-ui/visual-tests'
+          - '@public-ui/vue'
+    steps:
+      - name: Validate inputs
+        if: github.event.inputs.action == 'add' && github.event.inputs.version == ''
+        run: |
+          echo "❌ Error: Version is required when adding a tag"
+          exit 1
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: ${{ github.event.inputs.action }} tag "${{ github.event.inputs.tag }}" for ${{ matrix.package }}
+        # Not every package exists in every version (e.g. @public-ui/react-legacy, renamed packages, removed
+        # packages), and not every package carries every tag: such a package is skipped. An E404 means that the
+        # package itself is not published; every other npm error fails the job.
+        run: |
+          if [ "$ACTION" == "add" ]; then
+            # @public-ui/components is part of every release, so a version it lacks is a wrong input.
+            if [ -z "$(npm view "@public-ui/components@${VERSION}" version)" ]; then
+              echo "::error::@public-ui/components@${VERSION} is not published"
+              exit 1
+            fi
+            if ! PUBLISHED="$(npm view "${PACKAGE}@${VERSION}" version 2> npm.log)"; then
+              if ! grep -q E404 npm.log; then
+                cat npm.log
+                exit 1
+              fi
+              PUBLISHED=''
+            fi
+            if [ -z "$PUBLISHED" ]; then
+              echo "::notice::${PACKAGE}@${VERSION} is not published, skipping"
+              exit 0
+            fi
+            npm dist-tag add "${PACKAGE}@${VERSION}" "$TAG"
+          else
+            if ! TAGS="$(npm dist-tag ls "$PACKAGE" 2> npm.log)"; then
+              if ! grep -q E404 npm.log; then
+                cat npm.log
+                exit 1
+              fi
+              TAGS=''
+            fi
+            if ! grep -q "^${TAG}:" <<< "$TAGS"; then
+              echo "::notice::${PACKAGE} has no tag ${TAG}, skipping"
+              exit 0
+            fi
+            npm dist-tag rm "$PACKAGE" "$TAG"
+          fi
+        env:
+          ACTION: ${{ github.event.inputs.action }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPMJS_GRANULAR_TOKEN }}
+          PACKAGE: ${{ matrix.package }}
+          TAG: ${{ env.prefix }}${{ github.event.inputs.tag }}
+          VERSION: ${{ github.event.inputs.version }}
+
+  summary:
+    if: github.repository == 'public-ui/kolibri'
+    needs: manage-tags
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summary
+        run: |
+          echo "## NPM Tag Management Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Action:** ${{ github.event.inputs.action }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Tag:** ${{ env.prefix }}${{ github.event.inputs.tag }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ github.event.inputs.action }}" == "add" ]; then
+            echo "**Version:** ${{ github.event.inputs.version }}" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "All packages processed successfully." >> $GITHUB_STEP_SUMMARY
