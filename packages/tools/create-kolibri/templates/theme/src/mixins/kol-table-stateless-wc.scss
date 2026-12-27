@@ -1,0 +1,160 @@
+@use './rem' as *;
+
+@mixin kol-table-stateless-wc {
+	:host,
+	.kol-table-stateless-wc * {
+		font-family: var(--font-family);
+		line-height: var(--line-height);
+	}
+
+	:host > div,
+	kol-table-stateless-wc > div {
+		overflow: auto hidden;
+	}
+
+	caption {
+		padding: rem(8);
+	}
+
+	th {
+		font-weight: normal;
+		color: var(--color-primary);
+	}
+
+	tr.foot-spacer,
+	tr.head-spacer {
+		display: table-row;
+		height: rem(24);
+
+		td {
+			border-width: 0;
+			border-color: var(--color-primary-variant);
+			border-style: solid;
+		}
+	}
+
+	tr.foot-spacer {
+		td {
+			border-bottom-width: calc(var(--border-width) * 2);
+		}
+	}
+
+	tr.head-spacer {
+		td {
+			border-top-width: calc(var(--border-width) * 2);
+		}
+	}
+
+	.table {
+		padding: rem(8);
+
+		&:has(.focus-element:focus) {
+			outline: var(--color-primary-variant) solid 3px;
+			outline-offset: 2px;
+			transition: outline-offset 0.2s linear;
+		}
+	}
+
+	table,
+	table caption {
+		border-width: 0;
+		border-bottom-width: calc(var(--border-width) * 2);
+		border-color: var(--color-primary-variant);
+		border-style: solid;
+	}
+
+	table {
+		width: 100%;
+		border-spacing: 0;
+	}
+
+	th {
+		background-color: var(--color-light);
+	}
+
+	th[aria-sort='ascending'] .button,
+	th[aria-sort='descending'] .button {
+		font-weight: 700;
+	}
+
+	th div {
+		display: flex;
+		gap: rem(8);
+		grid-template-columns: 1fr auto;
+		align-items: center;
+	}
+
+	table tbody tr:nth-child(even) {
+		background-color: var(--color-mute);
+	}
+
+	th,
+	td {
+		padding: rem(8);
+	}
+
+	th[aria-sort='ascending'],
+	th[aria-sort='descending'] {
+		font-weight: 700;
+	}
+
+	.input {
+		input {
+			&:hover {
+				border-color: var(--color-primary);
+				box-shadow: 0 2px 8px 2px rgb(8 35 48 / 24%);
+			}
+
+			&:focus {
+				border-color: var(--color-primary);
+				outline: var(--color-primary-variant) solid 3px;
+				outline-offset: 2px;
+			}
+
+			&:focus:hover {
+				box-shadow: none;
+			}
+		}
+
+		// CHECKBOX
+		input[type='checkbox'] {
+			border-color: var(--color-subtle);
+			border-radius: 5px;
+
+			&:checked {
+				background-color: var(--color-primary);
+				border-color: var(--color-primary);
+			}
+		}
+
+		.icon {
+			color: var(--color-light);
+		}
+
+		&.indeterminate {
+			input {
+				background-color: var(--color-primary);
+				border-color: var(--color-primary);
+			}
+		}
+
+		kol-icon:hover ~ input[type='checkbox'],
+		input[type='checkbox']:hover {
+			border-color: var(--color-primary);
+		}
+
+		// RADIO
+		input[type='radio'] {
+			display: flex;
+			border-color: var(--color-subtle);
+
+			&:checked {
+				border-color: var(--color-primary);
+
+				&::before {
+					background-color: var(--color-primary);
+				}
+			}
+		}
+	}
+}

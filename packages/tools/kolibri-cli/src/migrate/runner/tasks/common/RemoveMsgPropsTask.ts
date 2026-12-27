@@ -1,12 +1,16 @@
 import fs from 'fs';
 
 import { MARKUP_EXTENSIONS } from '../../../../types';
-import { filterFilesByExt, MODIFIED_FILES } from '../../../shares/reuse';
+import { filterFilesByExt, MODIFIED_FILES, POST_MESSAGES } from '../../../shares/reuse';
 import { AbstractTask } from '../../abstract-task';
 
+/**
+ * Removes `_variant` from `_msg` and keeps the text of `_label`, which the target version does not show anymore: in
+ * script files as a comment, in a JSON attribute as it is, because JSON has no comments and the component ignores the key.
+ */
 export class RemoveMsgPropsTask extends AbstractTask {
 	private constructor(identifier: string, versionRange: string) {
-		super(identifier, 'Remove _label and _variant from _msg', MARKUP_EXTENSIONS, versionRange);
+		super(identifier, 'Remove _variant and comment out _label in _msg', MARKUP_EXTENSIONS, versionRange);
 	}
 
 	public static getInstance(versionRange: string): RemoveMsgPropsTask {
@@ -18,16 +22,20 @@ export class RemoveMsgPropsTask extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
+		let hasLabels = false;
 		filterFilesByExt(baseDir, MARKUP_EXTENSIONS).forEach((file) => {
 			const content = fs.readFileSync(file, 'utf8');
 			let newContent = content;
 
 			newContent = newContent.replace(/_msg=\{\{([\s\S]*?)\}\}/g, (_match: string, body: string) => {
 				const updated: string = String(body)
-					.replace(/,?\s*_label:\s*[^,}]+/g, '')
 					.replace(/,?\s*_variant:\s*[^,}]+/g, '')
 					.replace(/,\s*}/g, ' }')
-					.replace(/\{\s*,/g, '{ ');
+					.replace(/\{\s*,/g, '{ ')
+					.replace(/(?<!\/\* )(_label:\s*[^,}]*[^,}\s])\s*,?\s*/g, (_match: string, label: string) => {
+						hasLabels = true;
+						return `/* ${label}, */ `;
+					});
 				return `_msg={{${updated}}}`;
 			});
 
@@ -36,7 +44,7 @@ export class RemoveMsgPropsTask extends AbstractTask {
 				const json = single ?? dbl;
 				try {
 					const obj = JSON.parse(json) as Record<string, unknown>;
-					delete (obj as { _label?: unknown })._label;
+					hasLabels ||= '_label' in obj;
 					delete (obj as { _variant?: unknown })._variant;
 					return `_msg=${quote}${JSON.stringify(obj)}${quote}`;
 				} catch {
@@ -49,5 +57,12 @@ export class RemoveMsgPropsTask extends AbstractTask {
 				MODIFIED_FILES.add(file);
 			}
 		});
+		if (hasLabels) {
+			POST_MESSAGES.add({
+				message:
+					'The "_label" of "_msg" is not shown since version 4. It was kept as a comment or, in JSON attributes, as it is. Decide where the application shows the text and delete it from "_msg".',
+				type: 'warn',
+			});
+		}
 	}
 }
