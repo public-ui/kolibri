@@ -1,11 +1,11 @@
   @font-face {
     font-family: "kolicons";
-    src: url('kolicons.eot?t=1798058905743'); /* IE9*/
-    src: url('kolicons.eot?t=1798058905743#iefix') format('embedded-opentype'), /* IE6-IE8 */
-    url("kolicons.woff2?t=1798058905743") format("woff2"),
-    url("kolicons.woff?t=1798058905743") format("woff"),
-    url('kolicons.ttf?t=1798058905743') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
-    url('kolicons.svg?t=1798058905743#kolicons') format('svg'); /* iOS 4.1- */
+    src: url('kolicons.eot?t=1798352506445'); /* IE9*/
+    src: url('kolicons.eot?t=1798352506445#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url("kolicons.woff2?t=1798352506445") format("woff2"),
+    url("kolicons.woff?t=1798352506445") format("woff"),
+    url('kolicons.ttf?t=1798352506445') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/
+    url('kolicons.svg?t=1798352506445#kolicons') format('svg'); /* iOS 4.1- */
   }
 
 @layer kol-component {
