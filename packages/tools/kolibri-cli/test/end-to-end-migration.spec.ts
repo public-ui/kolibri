@@ -52,6 +52,10 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 			.filter((name) => !name.startsWith('.'))
 			.forEach((name) => fs.symlinkSync(path.join(MODULES, name), path.join(modules, name), 'junction'));
 		child_process.execFileSync('git', ['init', '--quiet'], { cwd: project });
+		// Generated code that Git ignores, which the migration must leave alone.
+		fs.writeFileSync(path.join(project, '.gitignore'), '/src/generated/\n');
+		fs.mkdirSync(path.join(project, 'src/generated'));
+		fs.copyFileSync(path.join(project, 'src/Form.tsx'), path.join(project, 'src/generated/Form.tsx'));
 
 		const bin = path.join(root, 'bin');
 		fs.mkdirSync(bin);
@@ -79,6 +83,7 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 		assert.match(output, /^\+.*<KolTableStateful/m);
 		assert.match(output, /Modified files have been formatted/);
 		assert.match(output, /^# KoliBri migration report$/m);
+		assert.doesNotMatch(output, /generated\/Form\.tsx/);
 	});
 
 	it('migrates the project, which then compiles and builds', () => {
@@ -88,6 +93,8 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 		const report = fs.readFileSync(path.join(project, 'kolibri-migration.md'), 'utf8');
 		assert.ok(report.includes(`were checked against version ${version}.`), report);
 		assert.doesNotMatch(report, /^## (Errors|Unknown|Missing)/m, report);
+		assert.strictEqual(fs.readFileSync(path.join(project, 'src/generated/Form.tsx'), 'utf8'), fs.readFileSync(path.join(FIXTURE, 'src/Form.tsx'), 'utf8'));
+		fs.rmSync(path.join(project, 'src/generated'), { recursive: true });
 
 		run(project, [path.join(MODULES, 'typescript/bin/tsc'), '--project', project]);
 		run(project, [path.join(MODULES, 'vite/bin/vite.js'), 'build']);

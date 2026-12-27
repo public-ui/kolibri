@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/components",
-	"version": "5.0.0-rc.8",
+	"version": "5.0.0",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -37,6 +37,7 @@
 			"import": "./loader/index.mjs",
 			"require": "./dist/loader/index.cjs.js"
 		},
+		"./dist/loader": "./dist/loader/index.js",
 		"./package.json": "./package.json"
 	},
 	"customElements": "custom-elements.json",

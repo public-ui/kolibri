@@ -1,4 +1,5 @@
 import { AbstractTask } from '../../abstract-task';
+import { ReplaceCustomClassTasks } from './custom-class';
 import { ImportIconFonts } from './icon-fonts';
 import { RenameReactAdapterPackages } from './react-adapter';
 import { RemoveReactLoader } from './react-loader';
@@ -16,3 +17,4 @@ v5Tasks.push(ReplaceThemesMetaPackage);
 v5Tasks.push(ImportIconFonts);
 v5Tasks.push(RemoveTagNameKolTooltipWc);
 v5Tasks.push(...RenameTableStatelessHeaderCellsToHeaders);
+v5Tasks.push(...ReplaceCustomClassTasks);

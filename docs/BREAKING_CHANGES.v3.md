@@ -8,14 +8,17 @@ For more information, see the [KoliBri Maintenance and Support Strategy](https:/
 
 ## Removed Components
 
-The following components have been removed:
+The following components have been removed. `kolibri migrate` renames `kol-table` and lists the usages of the other
+components in its report; your team replaces them:
 
-- kol-button-group
-- kol-indented-text
-- kol-link-group
-- kol-logo
-- kol-symbol
-- kol-table
+| Component           | Alternative                                                           |
+| ------------------- | --------------------------------------------------------------------- |
+| `kol-button-group`  | An element of your own that groups the buttons, e.g. a flex container |
+| `kol-indented-text` | An element with a style of your own                                   |
+| `kol-link-group`    | `kol-nav` or a list of `kol-link`                                     |
+| `kol-logo`          | `kol-image` or an image of your own                                   |
+| `kol-symbol`        | `kol-icon` or text                                                    |
+| `kol-table`         | `kol-table-stateful`, which `kolibri migrate` puts in its place       |
 
 ## Changed Components
 
