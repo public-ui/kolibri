@@ -4,7 +4,7 @@ import ts from 'typescript';
 import { FileExtension, MARKUP_EXTENSIONS } from '../../../../types';
 import { getBreakingChangesUrl } from '../../../shares/docs';
 import { filterFilesByExt, kebabToCapitalCase, reportPositions } from '../../../shares/reuse';
-import { findLines, forEachScript, getImportedName, getNamedImports, getPosition, visit } from '../../../shares/script';
+import { findLines, findStringLiterals, forEachScript, getImportedName, getNamedImports, getPosition, visit } from '../../../shares/script';
 import { AbstractTask } from '../../abstract-task';
 
 /**
@@ -62,6 +62,7 @@ export class ReportRemovedComponentTask extends AbstractTask {
 				});
 			});
 		});
+		findStringLiterals(baseDir, this.tag).forEach((position) => positions.add(position));
 		const templates: FileExtension[] = ['html', 'ts', 'vue', 'xhtml'];
 		filterFilesByExt(path.resolve(process.cwd(), baseDir), templates).forEach((file) => {
 			findLines(file, new RegExp(`<(${component}|${this.tag})(?![\\w-])`)).forEach((position) => positions.add(position));
