@@ -20,6 +20,7 @@ packages:
   - packages/themes/kern
   - packages/themes
   - packages/tools/benchmark-tests
+  - packages/tools/create-kolibri
   - packages/tools/eslint-config
   - packages/tools/kolibri-cli
   - packages/tools/hydrate-server
@@ -29,6 +30,10 @@ packages:
   - packages/tools/visual-review
   - packages/tools/visual-tests
   - packages/unstyled
+
+overrides:
+  htmlparser2@10.1.0: 12.0.0
+  jsdom@^25.0.0: 31.3.0
 
 allowBuilds:
   '@evilmartians/lefthook': true

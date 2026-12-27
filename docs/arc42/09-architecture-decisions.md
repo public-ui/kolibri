@@ -517,6 +517,35 @@ The Stylelint rule `kolibri/common-z-index-layers` enforces the layers and the c
 - ❌ Applications place their own overlays between 11 and 1000.
 - ❌ A component that needs a new layer has to fit into the reserved ranges.
 
+### ADR-020: Forced-Colors Styling Layers
+
+**Status:** Accepted
+
+**Context:**
+Web Components must stay readable when the operating system runs in forced-colors mode (Windows High Contrast). Styling that hard-codes author colors breaks in this mode: borders disappear, state indicators vanish, and form controls lose their appearance. The five-layer styling architecture (ADR-008) has no dedicated home for forced-colors rules — putting them into the base or theme layers would mix system-driven color requirements with brand styling, and neither layer owns the system color keywords.
+
+**Decision:**
+Two styling layers extend the layer order and are reserved for forced-colors styling:
+
+- `kol-forced-colors` (in `@public-ui/components`): accessibility baseline under `forced-colors: active` with system color keywords — borders, highlights and state indicators the browser must not recolor.
+- `kol-theme-forced-colors` (in `@public-ui/theme-*`): theme-specific additions for forced colors, so a theme can fine-tune how its components respond without touching the base layer.
+
+Rules:
+
+- Both layers only apply under `forced-colors: active`.
+- Dark mode stays out of these layers — forced colors is not dark mode (see the separation in the theming concept).
+- Themes without forced-colors additions simply leave the theme layer empty.
+
+The layer order is defined in `packages/components/src/components/_layer-order.scss`: `kol-a11y, kol-global, kol-component, kol-theme-global, kol-theme-component, kol-forced-colors, kol-theme-forced-colors`.
+
+**Consequences:**
+
+- ✅ Components stay readable in forced-colors mode without applications adding their own overrides.
+- ✅ Forced-colors styling is standardized per layer; themes and components follow the same structure.
+- ✅ The full layer order (7 layers) is documented and reproducible in `_layer-order.scss`.
+- ❌ Two more layers are two more places to check when styling changes.
+- ❌ Themes without forced-colors additions ship the baseline behavior only.
+
 ---
 
 ## 9.2 Open Decisions

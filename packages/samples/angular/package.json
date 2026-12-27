@@ -1,6 +1,7 @@
 {
 	"name": "@public-ui/sample-angular",
 	"private": true,
+	"version": "5.0.0",
 	"scripts": {
 		"build": "cross-env NG_FORCE_AUTOCOMPLETE=false ng build",
 		"build:deps": "pnpm --filter @public-ui/sample-angular^... build",
@@ -32,7 +33,7 @@
 		"@tailwindcss/postcss": "4.3.5",
 		"adopted-style-sheets": "1.2.0-rc.9",
 		"cross-env": "10.1.0",
-		"hono": "4.13.23",
+		"hono": "4.13.26",
 		"karma-jasmine": "5.1.0",
 		"karma-chrome-launcher": "3.2.0",
 		"karma-jasmine-html-reporter": "2.3.0",

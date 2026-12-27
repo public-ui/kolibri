@@ -97,6 +97,7 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 				}
 			}
 		} else if (isOpen) {
+			const hasFocusInside = this.popoverContainsFocus();
 			try {
 				this.popoverElement.hidePopover();
 				this.cleanupAutoUpdate?.();
@@ -104,7 +105,46 @@ export class PopoverBehavior extends BaseBehavior<PopoverApi> implements Behavio
 			} catch {
 				// Ignore DOMException if already closed
 			}
+			// The popover is shown without a `source`, so it has no invoker the browser could restore
+			// the focus to and the focus would fall back to the body. Send it to the trigger instead.
+			if (hasFocusInside && this.triggerElement) {
+				this.triggerElement.focus();
+			}
 		}
+	}
+
+	private getDeepActiveElement(): Element | null {
+		let element: Element | null = document.activeElement;
+		while (element?.shadowRoot?.activeElement) {
+			element = element.shadowRoot.activeElement;
+		}
+		return element;
+	}
+
+	private composedParent(element: Element): Element | null {
+		// Slotted content is rendered inside the popover through its slot, so the assigned slot is
+		// the parent in the flattened tree — not the light-DOM parent.
+		const slot = element.assignedSlot;
+		if (slot) {
+			return slot;
+		}
+		if (element.parentElement) {
+			return element.parentElement;
+		}
+		const rootNode = element.getRootNode();
+		return rootNode instanceof ShadowRoot ? rootNode.host : null;
+	}
+
+	/** Whether the focus lies in the popover itself or in content slotted into it. */
+	private popoverContainsFocus(): boolean {
+		let element: Element | null = this.getDeepActiveElement();
+		while (element) {
+			if (element === this.popoverElement) {
+				return true;
+			}
+			element = this.composedParent(element);
+		}
+		return false;
 	}
 
 	private alignPopover = async (): Promise<void> => {

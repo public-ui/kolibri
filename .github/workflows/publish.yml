@@ -53,6 +53,7 @@ jobs:
         packages/adapters/preact
         packages/adapters/hydrate
         packages/adapters/react-hook-form-adapter
+        packages/tools/create-kolibri
         packages/tools/eslint-config
         packages/tools/hydrate-server
         packages/tools/kolibri-cli
@@ -63,7 +64,6 @@ jobs:
         packages/themes/desy
         packages/themes/ecl
         packages/themes/kern
-        packages/themes
         packages/samples/react
         packages/tools/visual-tests
     permissions:

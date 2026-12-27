@@ -5,6 +5,7 @@ import noAtRoot from './no-at-root.js';
 import noLayerInReuseFiles from './no-layer-in-reuse-files.js';
 import noRootSelector from './no-root-selector.js';
 import requireComponentLayer from './require-component-layer.js';
+import requireToRem from './require-to-rem.js';
 import zIndexLayers from './z-index-layers.js';
 
-export default [cssMustBeInLayer, layerNameConvention, noAtRoot, noLayerInReuseFiles, noRootSelector, requireComponentLayer, zIndexLayers];
+export default [cssMustBeInLayer, layerNameConvention, noAtRoot, noLayerInReuseFiles, noRootSelector, requireComponentLayer, requireToRem, zIndexLayers];

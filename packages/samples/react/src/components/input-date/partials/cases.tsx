@@ -22,9 +22,6 @@ export const InputDateCases = forwardRef<HTMLKolInputDateElement, InputDateCases
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputDate {...props} _type="date" _label="Date input (Black background test)" _required />
-			</SampleBlock>
 			<SampleBlock {...block('datetime-local')}>
 				<KolInputDate {...props} _type="datetime-local" _label="Local-Datetime (Standard)" _required />
 			</SampleBlock>
@@ -42,7 +39,6 @@ export const InputDateCases = forwardRef<HTMLKolInputDateElement, InputDateCases
 						_label: 'hint',
 						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
 						_icons: 'kolicon-alert-info',
-						_allowMarkdown: true,
 					}}
 				/>
 			</SampleBlock>

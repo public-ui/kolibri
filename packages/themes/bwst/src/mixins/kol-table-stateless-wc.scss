@@ -237,7 +237,8 @@
 			line-height: 1;
 		}
 
-		tbody tr:nth-child(odd) {
+		// the hidden loader row counts as the first child (as the loader did before), but takes no stripe
+		tbody tr:nth-child(odd):not(.kol-table__loader) {
 			background-color: var(--color-mute);
 		}
 

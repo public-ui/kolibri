@@ -41,6 +41,13 @@ type SampleBlockProps = PropsWithChildren<
 		 */
 		narrow?: boolean;
 		/**
+		 * Captures the open overlay of the block (a `<dialog open>` or an element with `:popover-open`)
+		 * instead of the block itself, because an overlay lies in the top layer outside the block's box.
+		 * An open modal dialog is captured alone; a popover is captured together with the block that
+		 * anchors it. Triggers and controls stand outside the block, so they stay out of the snapshot.
+		 */
+		overlay?: boolean;
+		/**
 		 * Excludes this block from the visual tests without turning it back into a plain `div`:
 		 * heading, layout and the debug outline stay, only `data-visual-block` is dropped so no
 		 * screenshot is taken. Use it for samples that can't be captured deterministically
@@ -62,7 +69,7 @@ const FIT_CONTENT_STYLE: CSSProperties = { width: 'fit-content' };
  * see `shares/visualBlockOutline`.
  * See packages/tools/visual-tests/README.md.
  */
-export const SampleBlock: FC<SampleBlockProps> = ({ id, heading, level = 2, className, fitContent, narrow, skipSnapshot, children, ...rest }) => (
+export const SampleBlock: FC<SampleBlockProps> = ({ id, heading, level = 2, className, fitContent, narrow, overlay, skipSnapshot, children, ...rest }) => (
 	<section {...rest}>
 		{/* The heading is sample chrome, not component content: it stays outside the captured block so heading changes never invalidate snapshots. */}
 		{heading ? <KolHeading _level={level} _label={heading} /> : null}
@@ -72,6 +79,7 @@ export const SampleBlock: FC<SampleBlockProps> = ({ id, heading, level = 2, clas
 			data-visual-block={skipSnapshot ? undefined : id}
 			data-visual-block-skipped={skipSnapshot ? id : undefined}
 			data-visual-narrow={narrow && !skipSnapshot ? '' : undefined}
+			data-visual-overlay={overlay && !skipSnapshot ? '' : undefined}
 			className={className ?? 'grid gap-4'}
 			style={fitContent ? FIT_CONTENT_STYLE : undefined}
 		>

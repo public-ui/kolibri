@@ -314,7 +314,6 @@ test.describe(COMPONENT_NAME, () => {
 						_label: 'hint',
 						_content: 'Details on [our website](https://public-ui.github.io).',
 						_icons: 'kolicon-alert-info',
-						_allowMarkdown: true,
 					};
 				})
 				.then(() => page.waitForChanges());

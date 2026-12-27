@@ -6,6 +6,14 @@ $duration: 0.4s;
 @layer kol-theme-component {
 	@include kol-card($border-radius: 0);
 
+	.kol-drawer__wrapper .kol-card {
+		/*
+		 * The base layer hardcodes `color: black` on the drawer card (contrast fallback for unstyled
+		 * themes), which has to follow the color scheme.
+		 */
+		color: var(--color-text);
+	}
+
 	.kol-drawer {
 		&__wrapper {
 			/*

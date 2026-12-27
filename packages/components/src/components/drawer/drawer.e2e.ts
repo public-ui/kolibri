@@ -133,6 +133,21 @@ test.describe('kol-drawer', () => {
 		});
 	});
 
+	test.describe('stacking', () => {
+		test('should paint above later positioned page content when opened non-modal', async ({ page }) => {
+			await page.setContent(
+				'<kol-drawer _label="Details"><div class="drawer-content">Drawer content</div></kol-drawer><div id="page-content" style="position: relative; z-index: 500;">Page content</div>',
+			);
+			const kolDrawer = page.locator('kol-drawer');
+
+			await kolDrawer.evaluate((element: HTMLKolDrawerElement) => element.show());
+			await page.waitForChanges();
+
+			const topmost = await page.evaluate(() => document.elementFromPoint(10, 10)?.tagName.toLowerCase());
+			await expect(topmost).toBe('kol-drawer');
+		});
+	});
+
 	test.describe('DOM events', () => {
 		test(`should emit 'close' when drawer is closed`, async ({ page }) => {
 			await page.setContent('<kol-drawer _label="Details" >Drawer content</kol-drawer>');

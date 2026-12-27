@@ -39,4 +39,13 @@ describe('kolibri/no-root-selector', () => {
 		});
 		assert.equal(result.results[0].warnings.length, 0);
 	});
+
+	it('ignores non-theme sources where a :root page stylesheet is legitimate', async () => {
+		const result = await stylelint.lint({
+			code: ':root { --color: red; }',
+			config,
+			codeFilename: '/repo/packages/samples/presentation/src/style.scss',
+		});
+		assert.equal(result.results[0].warnings.length, 0);
+	});
 });

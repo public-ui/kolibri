@@ -26,10 +26,9 @@ export type SplitButtonApi = ApiFromConfig<
 			/** Fully resolved props for the primary `ButtonFC`. */
 			buttonProps: FunctionalComponentProps<ButtonApi>;
 			/**
-			 * Extra classes on the box around the primary button — the raw variant name, or the
-			 * custom class when `_variant="custom"`. Resolved by the web component because it is
-			 * the raw prop value that ends up in the class list here, not the normalized variant
-			 * array `ButtonFC` renders as `kol-button--<variant>`.
+			 * Extra classes on the box around the primary button: the raw variant name. Resolved by
+			 * the web component because it is the raw prop value that ends up in the class list here,
+			 * not the normalized variant array `ButtonFC` renders as `kol-button--<variant>`.
 			 */
 			buttonWrapperClass: string;
 			/** Fully resolved props for the dropdown `PopoverButtonFC`, built by `createPopoverButtonItem`. */

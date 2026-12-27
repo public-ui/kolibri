@@ -27,9 +27,6 @@ export const InputNumberCases = forwardRef<HTMLKolInputNumberElement, InputNumbe
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputNumber {...props} _required _touched _value={123} _label="Number input (Black background test)" />
-			</SampleBlock>
 			<SampleBlock {...block('icons-error')}>
 				<KolInputNumber
 					{...props}
@@ -50,7 +47,6 @@ export const InputNumberCases = forwardRef<HTMLKolInputNumberElement, InputNumbe
 						_label: 'hint',
 						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
 						_icons: 'kolicon-alert-info',
-						_allowMarkdown: true,
 					}}
 				/>
 			</SampleBlock>

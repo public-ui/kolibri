@@ -25,24 +25,6 @@ export const InputRangeCases = forwardRef<HTMLKolInputRangeElement, InputRangeCa
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputRange
-					{...props}
-					_min={0}
-					_max={50}
-					_msg={{ _type: 'error', _description: ERROR_MSG }}
-					_label="Slider (Black background test)"
-					_icons={{
-						left: {
-							icon: 'kolicon-chevron-left',
-						},
-						right: {
-							icon: 'kolicon-chevron-right',
-						},
-					}}
-					_touched
-				/>
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolInputRange
 					{...props}
@@ -59,7 +41,6 @@ export const InputRangeCases = forwardRef<HTMLKolInputRangeElement, InputRangeCa
 						_label: 'hint',
 						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
 						_icons: 'kolicon-alert-info',
-						_allowMarkdown: true,
 					}}
 				/>
 			</SampleBlock>

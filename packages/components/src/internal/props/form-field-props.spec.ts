@@ -39,8 +39,8 @@ const PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; unset: un
 		name: 'infoPopoverProp',
 		definition: infoPopoverProp,
 		unset: undefined,
-		valid: { _label: 'Info', _allowMarkdown: true },
-		normalized: { _label: 'Info', _allowMarkdown: true },
+		valid: { _label: 'Info', _content: 'Info' },
+		normalized: { _label: 'Info', _content: 'Info' },
 		invalid: 'Info',
 	},
 	{
@@ -81,10 +81,6 @@ describe('infoPopoverProp', () => {
 	it('accepts a label with language segments', () => {
 		const value = { _label: [{ text: 'Info', lang: 'en' }], _content: 'Info' };
 		expect(applied(infoPopoverProp, value)).toEqual([value]);
-	});
-
-	it('rejects a non-boolean _allowMarkdown with the whole object', () => {
-		expect(applied(infoPopoverProp, { _label: 'Info', _allowMarkdown: 'yes' })).toEqual([]);
 	});
 });
 

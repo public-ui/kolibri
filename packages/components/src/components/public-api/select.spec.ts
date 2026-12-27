@@ -91,7 +91,7 @@ const KOL_SELECT_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'MultiplePropType',
 		required: false,
-		doc: 'Makes the input accept multiple inputs.',
+		doc: 'Makes the input accept multiple inputs. Native multi-select rendering has significant accessibility limitations: screen readers often announce only the last selected option, and neither the number nor the identity of the selected options is perceivable without navigating all options. For accessible multiple selection, prefer a group of checkboxes. Behavior and screen reader support: see KNOWN_ISSUES.md.',
 		default: 'false',
 	},
 	_name: {

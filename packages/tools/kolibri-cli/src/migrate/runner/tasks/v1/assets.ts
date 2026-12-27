@@ -1,3 +1,5 @@
+import semver from 'semver';
+
 import { POST_MESSAGES, findIndexHtml, resolveIndexHtmlPath } from '../../../shares/reuse';
 import { AbstractTask } from '../../abstract-task';
 import { ExecTask } from '../common/ExecTask';
@@ -6,29 +8,40 @@ import { JsonTask } from '../common/JsonTask';
 import { MergeHtmlTask } from '../common/MergeHtmlTask';
 import { RemoveTask } from '../common/RemoveTask';
 
-export const getAssetTasks = (baseDir: string) => {
-	const assetTasks: AbstractTask[] = [];
+/**
+ * Applications up to KoliBri 3 copy the assets of `@public-ui/components` and link the Codicons in their `index.html`.
+ * Since KoliBri 4 the components use the KolIcons, which an application loads itself.
+ */
+const FIRST_MAJOR_WITH_KOLICONS = 4;
+
+export const getAssetTasks = (baseDir: string, currentVersion: string, targetVersion: string): AbstractTask[] => {
+	if (semver.major(targetVersion) >= FIRST_MAJOR_WITH_KOLICONS) {
+		if (semver.major(currentVersion) < FIRST_MAJOR_WITH_KOLICONS && semver.major(targetVersion) === FIRST_MAJOR_WITH_KOLICONS) {
+			POST_MESSAGES.add({
+				message: `The components use the "KolIcons" icon font instead of the Codicons. Load it as described in BREAKING_CHANGES.v4.md.`,
+				type: 'warn',
+			});
+		}
+		return [];
+	}
+
 	const indexHtml = findIndexHtml(baseDir);
 
-	const removeDeps = HandleDependencyTask.getInstance(
-		'remove',
-		{},
-		{
-			'cpy-cli': '5.0.0',
-			rimraf: '3.0.2',
-		},
-		'^1',
-	);
+	if (!indexHtml) {
+		POST_MESSAGES.add({
+			message: `We could not find your index.html file. Please integrate the assets manually to your project.`,
+			type: 'warn',
+		});
+		return [];
+	}
 
 	const installDeps = HandleDependencyTask.getInstance(
-		'add',
 		{},
 		{
 			'cpy-cli': '5.0.0',
 			rimraf: '3.0.2',
 		},
 		'^1',
-		[removeDeps],
 	);
 
 	const addScript = JsonTask.getInstance(
@@ -45,23 +58,14 @@ export const getAssetTasks = (baseDir: string) => {
 	const removeTask = RemoveTask.getInstance('public/assets/codicons', '^1', [addScript]);
 	const execTask = ExecTask.getInstance(`npx cpy "node_modules/@public-ui/components/assets/**/*" "${indexHtml}/assets" --dot`, '^1', [removeTask]);
 
-	if (indexHtml) {
-		const htmlTask = MergeHtmlTask.getInstance(
+	return [
+		MergeHtmlTask.getInstance(
 			'codicon',
 			resolveIndexHtmlPath([indexHtml]),
 			'index.html',
 			'<link rel="stylesheet" href="assets/codicons/codicon.css" />',
 			'^1',
 			[execTask],
-		);
-		assetTasks.push(htmlTask);
-	} else {
-		POST_MESSAGES.add({
-			message: `We could not find your index.html file. Please integrate the assets manually to your project.`,
-			type: 'warn',
-		});
-		assetTasks.push(execTask);
-	}
-
-	return assetTasks;
+		),
+	];
 };
