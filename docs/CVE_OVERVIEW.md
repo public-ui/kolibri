@@ -38,7 +38,7 @@
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   4 |   3 |   3 |
 | high     |  30 |  30 |  78 |  65 |  53 |
-| moderate |  18 |  18 |  42 |  51 |  48 |
+| moderate |  19 |  19 |  43 |  52 |  48 |
 | low      |   2 |   2 |   4 |  12 |   3 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
@@ -228,11 +228,13 @@
 | @opentelemetry/instrumentation-pg       | moderate | CVE-2026-104872     | v1                | Multiple @opentelemetry/instrumentation-* packages expose database username via  |
 | @opentelemetry/instrumentation-tedious  | moderate | CVE-2026-104872     | v1                | Multiple @opentelemetry/instrumentation-* packages expose database username via  |
 | @sigstore/core                          | moderate | CVE-2026-48758      | v1                | @sigstore/core has DSSE payloadType type-binding failure                         |
+| axios                                   | moderate | GHSA-26pv-57r2-4g6r | v5, v4, v2        | Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL  |
 | axios                                   | moderate | CVE-2026-101908     | v3                | Axios: Prototype pollution gadget in fetch adapter can alter outbound requests   |
 | axios                                   | moderate | CVE-2026-101902     | v3                | Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Objec |
 | axios                                   | moderate | CVE-2026-101904     | v3                | Axios: Header Injection via Inherited headers After Minimal Interceptor          |
 | axios                                   | moderate | CVE-2026-101900     | v3                | Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders          |
 | axios                                   | moderate | CVE-2026-101899     | v3                | Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass fo |
+| axios                                   | moderate | CVE-2026-144616     | v3                | Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL  |
 | basic-ftp                               | moderate | GHSA-5pm8-86m8-9m6r | v5, v4, v2        | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |
 | basic-ftp                               | moderate | GHSA-r4jh-29pc-gfqr | v5, v4, v2        | basic-ftp: Uncaught exception crashes the Node.js process when a password (or re |
 | basic-ftp                               | moderate | CVE-2026-126345     | v3                | basic-ftp: Uncaught TypeError in MLSD directory-listing parser via **proto** fac |

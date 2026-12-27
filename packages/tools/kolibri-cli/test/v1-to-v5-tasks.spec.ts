@@ -1,5 +1,6 @@
 import fs from 'fs';
 import assert from 'node:assert';
+import child_process from 'node:child_process';
 import os from 'os';
 import path from 'path';
 import { AbstractTask } from '../src/migrate/runner/abstract-task';
@@ -13,6 +14,7 @@ import { v4Tasks } from '../src/migrate/runner/tasks/v4';
 import { FONTS, ImportIconFonts } from '../src/migrate/runner/tasks/v5/icon-fonts';
 import { RemoveReactLoader } from '../src/migrate/runner/tasks/v5/react-loader';
 import { ReplaceThemesMetaPackage } from '../src/migrate/runner/tasks/v5/themes';
+import { RemoveTagNameKolTooltipWc } from '../src/migrate/runner/tasks/v5/tooltip';
 import { formatPostMessage, POST_MESSAGES } from '../src/migrate/shares/reuse';
 
 type Files = Record<string, string>;
@@ -56,22 +58,71 @@ describe('migration from version 1 to version 5', () => {
 	};
 	const createPackageJson = (dependencies: Record<string, string>, scripts?: Record<string, string>) => JSON.stringify({ dependencies, scripts }, null, '\t');
 
-	it('replaces the themes meta package and reports the themes without a successor', () => {
+	it('comments out the usages of the removed kol-tooltip-wc, so their texts stay', () => {
+		const { files, messages } = migrate([RemoveTagNameKolTooltipWc], {
+			'app.tsx': `import { KolButton, KolTooltipWc } from '@public-ui/react';
+
+export const Help = () => <div><KolTooltipWc _label="Help" /></div>;
+export const More = (show: boolean) => show && <KolTooltipWc _label="More" />;
+`,
+			'alias.tsx': `const KolTooltip = 'kol-tooltip-wc' as unknown as React.FC<{ _label: string }>;\n`,
+			'index.html': `<p><kol-tooltip-wc _label="Help"></kol-tooltip-wc></p>\n`,
+		});
+		assert.strictEqual(
+			files['app.tsx'],
+			`import { KolButton } from '@public-ui/react';
+
+export const Help = () => <div>{/* <KolTooltipWc _label="Help" /> */}</div>;
+export const More = (show: boolean) => show && null /* <KolTooltipWc _label="More" /> */;
+`,
+		);
+		assert.strictEqual(files['index.html'], `<p><!-- <kol-tooltip-wc _label="Help"></kol-tooltip-wc> --></p>\n`);
+		assert.match(messages, /Its usages were commented out/);
+		assert.strictEqual(files['alias.tsx'], `const KolTooltip = 'kol-tooltip-wc' as unknown as React.FC<{ _label: string }>;\n`);
+		assert.match(messages, /"kol-tooltip-wc" is used as a text[^\n]*\n\s+alias\.tsx:1/);
+	});
+	it('replaces the themes meta package and comments out the themes without a successor in imports and lists', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage], {
 			'main.ts': MAIN,
 			'package.json': createPackageJson({ '@public-ui/themes': '1.7.31' }),
 		});
-		assert.ok(
-			files['main.ts'].includes(`import { BMF } from '@public-ui/themes';
-import { DEFAULT } from '@public-ui/theme-default';
-import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
+		assert.strictEqual(
 			files['main.ts'],
+			MAIN.replace(
+				`import { BMF, DEFAULT, ECL_EC as EC, ECL_EU } from '@public-ui/themes';`,
+				`import { DEFAULT } from '@public-ui/theme-default';\nimport { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';\n// No successor in KoliBri 5: import { BMF } from '@public-ui/themes';`,
+			).replace('[BMF, DEFAULT, EC, ECL_EU]', '[/* BMF, */ DEFAULT, EC, ECL_EU]'),
 		);
 		assert.deepStrictEqual((JSON.parse(files['package.json']) as Json).dependencies, {
 			'@public-ui/theme-default': '1.7.31',
 			'@public-ui/theme-ecl': '1.7.31',
 		});
-		assert.match(messages, / main\.ts:3$/m);
+		assert.match(messages, /commented out in the imports and lists: BMF\./);
+		assert.match(messages, /^ {4}main\.ts:7$/m);
+		assert.doesNotMatch(messages, /"@public-ui\/themes" is empty/);
+	});
+
+	it('keeps the import of a theme without a successor that is used outside of lists', () => {
+		const source = `import { BMF } from '@public-ui/themes';
+import { Custom, ITZBund } from '@public-ui/themes';
+
+register([BMF, Custom, ITZBund]);
+setTheme(Custom);
+`;
+		const { files, messages } = migrate([ReplaceThemesMetaPackage], { 'main.ts': source });
+		assert.strictEqual(
+			files['main.ts'],
+			`// No successor in KoliBri 5: import { BMF } from '@public-ui/themes';
+import { Custom } from '@public-ui/themes';
+// No successor in KoliBri 5: import { ITZBund } from '@public-ui/themes';
+
+register([/* BMF, */ Custom /* ITZBund, */]);
+setTheme(Custom);
+`,
+		);
+		assert.match(messages, /commented out in the imports and lists: BMF, ITZBund\./);
+		assert.match(messages, / main\.ts:2$/m);
+		assert.doesNotMatch(messages, / main\.ts:[13]$/m);
 	});
 
 	it('keeps the themes meta package for a target version below 5', () => {
@@ -88,7 +139,7 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		assert.strictEqual(run('@public-ui/vue'), MAIN);
 	});
 
-	it('imports the icon fonts and removes the replaced links and copy scripts', () => {
+	it('imports the icon fonts and removes the links and copy scripts of the fonts KoliBri does not publish', () => {
 		const { files, messages } = migrate([ReplaceThemesMetaPackage, ImportIconFonts], {
 			'main.ts': MAIN,
 			'package.json': createPackageJson(
@@ -96,10 +147,17 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 				{
 					prepare: 'npm-run-all prepare:*',
 					'prepare:components': 'cpy "node_modules/@public-ui/components/assets/**/*" public/assets',
+					'prepare:roboto': 'cpy "node_modules/@fontsource/roboto/**/*" public/assets/roboto',
 					'prepare:themes': 'cpy "node_modules/@public-ui/themes/assets/**/*" public/assets',
 				},
 			),
-			'public/index.html': `<link rel="stylesheet" href="assets/codicons/codicon.css" />\n<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n`,
+			'public/index.html': [
+				'<link rel="stylesheet" href="assets/codicons/codicon.css" />',
+				'<link rel="stylesheet" href="assets/icofont/icofont.min.css" />',
+				'<link rel="stylesheet" href="assets/roboto/roboto.css" />',
+				'<link rel="stylesheet" href="assets/custom/style.css" />',
+				'',
+			].join('\n'),
 			'webpack.config.js': '',
 		});
 		const json = JSON.parse(files['package.json']) as Json;
@@ -113,10 +171,33 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 			'@fortawesome/fontawesome-free',
 			'@vscode/codicons',
 		]);
-		assert.deepStrictEqual(Object.keys(json.scripts ?? {}), ['prepare', 'prepare:components']);
-		assert.strictEqual(files['public/index.html'], '<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n');
+		assert.deepStrictEqual(Object.keys(json.scripts ?? {}), ['prepare', 'prepare:components', 'prepare:roboto']);
+		assert.strictEqual(
+			files['public/index.html'],
+			'<link rel="stylesheet" href="assets/roboto/roboto.css" />\n<link rel="stylesheet" href="assets/custom/style.css" />\n',
+		);
+		assert.match(messages, /removed from "public\/index\.html": codicons, icofont\./);
 		assert.match(messages, / public\/index\.html:1$/m);
+		assert.doesNotMatch(messages, / public\/index\.html:2$/m);
 		assert.match(messages, /"file-loader"/);
+	});
+
+	it('keeps the links to font folders the project keeps itself', () => {
+		child_process.execFileSync('git', ['init', '--quiet']);
+		const { files } = migrate([ImportIconFonts], {
+			'.gitignore': '/public/assets/icofont/\n',
+			'main.ts': MAIN,
+			'package.json': createPackageJson({ '@public-ui/components': '1.7.31' }),
+			'public/assets/icofont/icofont.min.css': '',
+			'public/assets/roboto/roboto.css': '',
+			'public/index.html': '<link rel="stylesheet" href="assets/icofont/icofont.min.css" />\n<link rel="stylesheet" href="assets/roboto/roboto.css" />\n',
+		});
+		assert.strictEqual(files['public/index.html'], '<link rel="stylesheet" href="assets/roboto/roboto.css" />\n');
+
+		// The task is a singleton; a second run without removed links must not repeat the note of the first one.
+		POST_MESSAGES.clear();
+		const { messages } = migrate([ImportIconFonts], { 'public/index.html': files['public/index.html'] });
+		assert.doesNotMatch(messages, /Their links were removed/);
 	});
 
 	it('installs the font versions the theme packages require', () => {
@@ -145,6 +226,70 @@ import { ECL_EC as EC, ECL_EU } from '@public-ui/theme-ecl';`),
 		);
 		assert.strictEqual(messages.match(/ select\.tsx:3$/gm)?.length, 2);
 		assert.doesNotMatch(messages, /select\.tsx:2/);
+	});
+
+	it('unwraps the casts of the value to a list in the callbacks of a single kol-select', () => {
+		const { files, messages } = migrate([SelectSingleValue], {
+			'callbacks.tsx': `const handleChange = (_event: Event, value: unknown) => {
+	setTheme((value as [string])[0]);
+	setLength((value as [string])[0].length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const [district] = values as [District];
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const [item] = values as [Item]; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		});
+		assert.strictEqual(
+			files['callbacks.tsx'],
+			`const handleChange = (_event: Event, value: unknown) => {
+	setTheme(value as string);
+	setLength((value as string).length);
+};
+function handleInput(_event: Event, values: unknown) {
+	const district = values as District;
+	setDistrict(district);
+}
+export const Form = () => (
+	<>
+		<KolSelect _on={{ onChange: handleChange, onInput: handleInput }} />
+		<KolSelect _on={{ onBlur: () => setTouched(true), onChange: (_event, values: unknown) => { const item = values as Item; setItem(item); } }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setList(value as string[]) }} />
+		<KolSelect _on={{ onChange: (_event, value: unknown) => setRaw(value) }} />
+		<KolSelect _on={{ onChange: imported }} />
+	</>
+);`,
+		);
+		assert.deepStrictEqual(messages.match(/ callbacks\.tsx:\d+$/gm), [' callbacks.tsx:13', ' callbacks.tsx:14', ' callbacks.tsx:15']);
+	});
+
+	it('keeps the callbacks a kol-select with _multiple shares and resolves names in the scope of the tag', () => {
+		const source = `const handleShared = (_event: Event, value: unknown) => setShared((value as [string])[0]);
+export const First = () => {
+	const handleChange = (_event: Event, value: unknown) => setFirst((value as [string])[0]);
+	return <KolSelect _on={{ onChange: handleChange }} />;
+};
+export const Second = () => {
+	const handleChange = (_event: Event, value: unknown) => setSecond(value as string[]);
+	return (
+		<>
+			<KolSelect _on={{ onChange: handleChange }} />
+			<KolSelect _on={{ onChange: handleShared }} />
+			<KolSelect _multiple _on={{ onChange: handleShared }} />
+		</>
+	);
+};`;
+		const { files, messages } = migrate([SelectSingleValue], { 'scopes.tsx': source });
+		assert.strictEqual(files['scopes.tsx'], source.replace('setFirst((value as [string])[0])', 'setFirst(value as string)'));
+		assert.deepStrictEqual(messages.match(/ scopes\.tsx:\d+$/gm), [' scopes.tsx:10', ' scopes.tsx:11']);
 	});
 
 	it('converts sort to compareFn and reports the functions it cannot convert', () => {

@@ -15,6 +15,20 @@ Command line utilities to help maintain and migrate KoliBri projects.
 The `KoliBri` CLI-Tools are a collection of tools to support the development with `KoliBri` components.
 They also help migrating projects when new components or design tokens are introduced.
 
+## Principle: migrate the technology, keep the content
+
+The migration knows neither your application nor its business domain. It therefore works generically:
+
+- It migrates as much as it can, so that the project builds and runs without errors.
+- It never deletes content of your application, such as texts, entries of lists and selections, routes, usages of components or styles.
+  Where the target version has no equivalent, the migration marks the code, comments it out or lists it in the report.
+- It removes only references to KoliBri itself that the target version no longer has, such as imports of removed components,
+  options without effect like `_allowMarkdown`, or links and copy scripts for assets that KoliBri no longer ships.
+- Only on request, with `--remove-mode delete`, does it delete removed properties together with their values.
+- For a feature that KoliBri removed, your team decides on the alternative and migrates the application manually.
+  The [migration guide](https://public-ui.github.io/en/docs/migration) and the
+  [breaking changes of version 5](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md) describe the alternatives.
+
 ## Installation
 
 You can install the `KoliBri` CLI-Tools with `npm`, `pnpm` or `yarn`.
@@ -31,7 +45,7 @@ yarn add -g @public-ui/kolibri-cli
 
 1. Install the CLI version that matches your target `@public-ui/components` release (see above).
 2. Preview the changes in your project root: `kolibri migrate . --dry-run`.
-3. Run the migration: `kolibri migrate .`.
+3. Run the migration: `kolibri migrate .`. The migration leaves out `node_modules` and the files Git ignores, e.g. `dist`.
 4. Work through the report `kolibri-migration.md`.
 5. Review the changes: `git status` and `git diff`.
 6. Format updated files: `pnpm format`.
@@ -89,9 +103,14 @@ previously deactivated one for better migratability, set the corresponding flag 
 
 #### Migration tasks and version ranges
 
+"Remove" a property means: the migration marks it with the prefix `data-removed-`, so its value stays and the report lists
+it (`--remove-mode prefix`, the default). Only with `--remove-mode delete` does it delete the property together with its value.
+
 - **Common tasks (`*`)**
   - Add `.kolibri.migrate.json` to `.gitignore`.
   - Add `save-exact=true` to `.npmrc`.
+  - pnpm projects: set `saveExact: true` in `pnpm-workspace.yaml`, because pnpm 11 and later ignore the setting in `.npmrc`. A value of
+    the project stays; a missing file is created from pnpm 10 on.
   - Configure `html.customData` in `.vscode/settings.json` to point to `@public-ui/components/vscode-custom-data.json`.
 - **Version 1 tasks (`^1`, unless noted)**
   - `kol-abbr`: rename `_align` → `_tooltip-align`; rename `_title` → `_label`.
@@ -155,7 +174,8 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-input-file`: remove `_value`.
   - `kol-modal`: remove `_active-element`.
   - `kol-select` without `_multiple` (JSX only): replace a list with one entry in `_value` by the entry (`_value={[a]}` → `_value={a}`);
-    report other lists and all callbacks, because they receive a single value (**`<3`**).
+    in the callbacks of `_on`, replace `(value as [T])[0]` by `value as T` and `const [a] = value as [T]` by `const a = value as T`;
+    report other lists and the callbacks that still use the value as a list or are not defined in the file (**`<3`**).
   - Table header cells: replace `sort: (data) => data.sort(fn)` by `compareFn: fn`; report all other `sort` functions (**`<3`**).
   - `kol-textarea`: `_resize="both"` → `_resize="vertical"`; `_resize="horizontal"` → `_resize="none"`.
   - `kol-toaster`: rename `alertVariant` → `variant`; rename `defaultAlertType` → `defaultVariant`.
@@ -166,25 +186,32 @@ previously deactivated one for better migratability, set the corresponding flag 
   - `kol-table-stateful` and `kol-table-stateless`: remove `_min-width`.
   - Remove `_id` from `kol-button`, `kol-button-link`, `kol-combobox`, `kol-input-*`, `kol-popover-button`, `kol-select`,
     `kol-single-select`, `kol-split-button`, `kol-textarea`, `kol-tooltip`.
-  - Remove `_label` and `_variant` keys from `_msg` objects.
+  - Remove the `_variant` key from `_msg` objects; keep the text of `_label` as a comment, in JSON attributes as it is.
   - `kol-toast`: remove `variant` from `enqueue()` calls.
   - `kol-toaster`: remove `defaultVariant` option from `getInstance()` calls.
 - **Version 5 tasks (`^5`, unless noted)**
   - Themes: replace `@public-ui/themes` by the imported `@public-ui/theme-*` packages, in the `package.json` and in the imports;
-    report imports without a successor such as `BMF` and `ITZBund` (**`^4`**, target version 5 and above).
+    comment out themes without a successor such as `BMF` and `ITZBund` in the imports and lists if the lists are their only usages,
+    report them and the imports that stay (**`^4`**, target version 5 and above).
   - React applications: remove `defineCustomElements` from `register` and `bootstrap` and keep its `transformTagName` option; report
     remaining loaders and custom element tags in JSX (**`^4`**, target version 5 and above).
   - Icon fonts: import the CSS of the fonts the used themes need in the file that calls `register` or `bootstrap`; add the font
-    packages to the `package.json`; remove the links in the `index.html` and the `cpy` commands they replace; report other links to
-    KoliBri fonts. Angular applications only get the list of the CSS files (**`^4`**, target version 5 and above).
+    packages to the `package.json`; remove the `cpy` commands they replace and the links in the `index.html` to fonts KoliBri 5 does
+    not publish as assets anymore, unless a script still copies their folder or the project keeps the folder itself, i.e. Git does
+    not ignore it; report the links that stay. Angular applications only
+    get the list of the CSS files (**`^4`**, target version 5 and above).
   - React adapters, in the `package.json` and in the imports: rename `@public-ui/react` → `@public-ui/react-legacy` unless the
     project uses React 19 or the React 19 adapter already; then rename `@public-ui/react-v19` → `@public-ui/react`.
+  - `kol-button`, `kol-link-button`, `kol-popover-button`, `kol-split-button`: move `_custom-class` to `_variant` if `_variant` is
+    `custom` and report the selectors a theme has to rename (`.cta` → `.kol-button--cta`); otherwise remove `_custom-class`.
+  - `kol-pagination`: remove `_custom-class`.
+  - Objects, e.g. of `_smartButton` or `_pagination`: report `_customClass` (**`<5`**).
   - `kol-table-stateless`: rename `_header-cells` → `_headers`; remove `_header-cells`.
-  - `kol-tooltip-wc`: remove the tag.
+  - `kol-tooltip-wc`: comment out the tag, remove its imports, report the tag as a text (e.g. `'kol-tooltip-wc'` as the tag of a component alias).
 - **Reports of removed components**
   - List every usage of `kol-button-group`, `kol-icon-font-awesome`, `kol-icon-icofont`, `kol-indented-text`,
     `kol-input-adapter-leanup`, `kol-input-radio-group`, `kol-link-group`, `kol-logo`, `kol-symbol`, `kol-toast` and
-    `kol-toast-container` (with `ToasterService`) as `file:line`. The code stays unchanged.
+    `kol-toast-container` (with `ToasterService`) as `file:line`, also the tag as a text. The code stays unchanged.
 - **Asset tasks (`^1`, target version below 4)**
   - Add `cpy-cli` and `rimraf` to the `devDependencies` if the project does not declare them.
   - Add `scripts.prepare` to copy component assets into the project, unless the project defines a `prepare` script of its own.
@@ -303,6 +330,7 @@ You can configure the migration with the `.kolibri.config.json` file in your pro
 		"tasks": {
 			".gitignore-add-rule-.kolibri.migrate.json": true,
 			".npmrc-add-rule-save-exact=true": true,
+			"pnpm-workspace-save-exact": true,
 			"add--cpy-cli,rimraf": true,
 			"exec-npx cpy \"node_modules/@public-ui/components/assets/**/*\" \"public/assets\" --dot": true,
 			"kol-abbr-remove-property-_tooltip-align": true,

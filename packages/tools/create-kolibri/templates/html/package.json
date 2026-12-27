@@ -1,0 +1,23 @@
+{
+	"name": "create-kolibri-template-html",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: plain HTML and JavaScript without a framework or bundler.",
+	"scripts": {
+		"build": "node scripts/copy-assets.mjs && node scripts/build.mjs",
+		"dev": "node scripts/copy-assets.mjs && serve -l 3303 .",
+		"format": "prettier --check app scripts index.html",
+		"start": "npm run dev"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:"
+	},
+	"devDependencies": {
+		"prettier": "3.9.10",
+		"serve": "14.2.8"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}
