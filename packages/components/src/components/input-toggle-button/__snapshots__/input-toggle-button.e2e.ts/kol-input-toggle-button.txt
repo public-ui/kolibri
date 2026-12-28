@@ -1,0 +1,1212 @@
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _accessKey="V"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input accesskey="V" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                V
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _shortKey="S"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-keyshortcuts="S" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                S
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _alert=true
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _readOnly=true
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _disabled=true
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--disabled">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-checkbox__input visually-hidden" disabled="" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
+<kol-input-toggle-button _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _hint="Hint"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-hint-nonce" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <span class="kol-form-field__hint" id="input-toggle-button-hint-nonce">
+      Hint
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _touched=true
+<kol-input-toggle-button _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"left":{"icon":"codicon codicon-arrow-left"}}
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                <span lang="en">
+                  partly english
+                <span>
+                  Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _hideLabel=true
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-label="Label" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <div class="kol-form-field__tooltip">
+          <div class="kol-tooltip__floating">
+            <div class="kol-tooltip__arrow">
+            <span class="kol-span kol-tooltip__content" id="input-toggle-button-label-nonce">
+              <span class="kol-span__container">
+                <span class="kol-span__label">
+                  Label
+                <span aria-hidden="true" class="kol-span__slot" hidden="">
+        <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="input-toggle-button-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+          <span>
+            <div class="kol-popover-button kol-popover-button--inline">
+              <div class="kol-button kol-button--hide-label kol-button--inline kol-button--ghost">
+                <button aria-controls="popover-nonce" aria-expanded="false" aria-label="Info" class="kol-button__interactive-element" type="button">
+                  <span class="kol-span kol-span--hide-label kol-button__text">
+                    <span class="kol-span__container">
+                      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-info kol-span__icon kol-span__icon--left" role="presentation">
+                      <span aria-hidden="true" class="kol-span__slot" hidden="">
+                        <slot name="expert" slot="expert">
+                <div class="kol-button__tooltip">
+                  <div class="kol-tooltip__floating">
+                    <div class="kol-tooltip__arrow">
+                    <span class="kol-span kol-tooltip__content">
+                      <span class="kol-span__container">
+                        <span class="kol-span__label">
+                          Info
+                        <span aria-hidden="true" class="kol-span__slot" hidden="">
+              <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
+                <div class="kol-popover__arrow kol-popover__arrow--right">
+                <div class="kol-popover-button__popover--styled">
+                  Ich bin ein Hinweis.
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
+<kol-input-toggle-button _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _variant="custom"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _accessKey="V"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input accesskey="V" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                V
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _shortKey="S"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-keyshortcuts="S" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                S
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _alert=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _readOnly=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _disabled=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--disabled">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-checkbox__input visually-hidden" disabled="" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _hint="Hint"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-hint-nonce" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <span class="kol-form-field__hint" id="input-toggle-button-hint-nonce">
+      Hint
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"left":{"icon":"codicon codicon-arrow-left"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                <span lang="en">
+                  partly english
+                <span>
+                  Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _hideLabel=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-label="Label" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <div class="kol-form-field__tooltip">
+          <div class="kol-tooltip__floating">
+            <div class="kol-tooltip__arrow">
+            <span class="kol-span kol-tooltip__content" id="input-toggle-button-label-nonce">
+              <span class="kol-span__container">
+                <span class="kol-span__label">
+                  Label
+                <span aria-hidden="true" class="kol-span__slot" hidden="">
+        <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="input-toggle-button-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+          <span>
+            <div class="kol-popover-button kol-popover-button--inline">
+              <div class="kol-button kol-button--hide-label kol-button--inline kol-button--ghost">
+                <button aria-controls="popover-nonce" aria-expanded="false" aria-label="Info" class="kol-button__interactive-element" type="button">
+                  <span class="kol-span kol-span--hide-label kol-button__text">
+                    <span class="kol-span__container">
+                      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-info kol-span__icon kol-span__icon--left" role="presentation">
+                      <span aria-hidden="true" class="kol-span__slot" hidden="">
+                        <slot name="expert" slot="expert">
+                <div class="kol-button__tooltip">
+                  <div class="kol-tooltip__floating">
+                    <div class="kol-tooltip__arrow">
+                    <span class="kol-span kol-tooltip__content">
+                      <span class="kol-span__container">
+                        <span class="kol-span__label">
+                          Info
+                        <span aria-hidden="true" class="kol-span__slot" hidden="">
+              <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
+                <div class="kol-popover__arrow kol-popover__arrow--right">
+                <div class="kol-popover-button__popover--styled">
+                  Ich bin ein Hinweis.
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _variant="custom"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _accessKey="V"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                V
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input accesskey="V" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _shortKey="S"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-span--has-badge kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+              <kbd aria-hidden="true" class="badge-text-hint">
+                S
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-keyshortcuts="S" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _alert=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _readOnly=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _disabled=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--disabled">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-checkbox__input visually-hidden" disabled="" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg visually-hidden">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _hint="Hint"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-hint-nonce" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+    <span class="kol-form-field__hint" id="input-toggle-button-hint-nonce">
+      Hint
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"left":{"icon":"codicon codicon-arrow-left"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                <span lang="en">
+                  partly english
+                <span>
+                  Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _hideLabel=true
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="input-toggle-button-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-label="Label" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <div class="kol-form-field__tooltip">
+          <div class="kol-tooltip__floating">
+            <div class="kol-tooltip__arrow">
+            <span class="kol-span kol-tooltip__content" id="input-toggle-button-label-nonce">
+              <span class="kol-span__container">
+                <span class="kol-span__label">
+                  Label
+                <span aria-hidden="true" class="kol-span__slot" hidden="">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+          <span>
+            <div class="kol-popover-button kol-popover-button--inline">
+              <div class="kol-button kol-button--hide-label kol-button--inline kol-button--ghost">
+                <button aria-controls="popover-nonce" aria-expanded="false" aria-label="Info" class="kol-button__interactive-element" type="button">
+                  <span class="kol-span kol-span--hide-label kol-button__text">
+                    <span class="kol-span__container">
+                      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-info kol-span__icon kol-span__icon--left" role="presentation">
+                      <span aria-hidden="true" class="kol-span__slot" hidden="">
+                        <slot name="expert" slot="expert">
+                <div class="kol-button__tooltip">
+                  <div class="kol-tooltip__floating">
+                    <div class="kol-tooltip__arrow">
+                    <span class="kol-span kol-tooltip__content">
+                      <span class="kol-span__container">
+                        <span class="kol-span__label">
+                          Info
+                        <span aria-hidden="true" class="kol-span__slot" hidden="">
+              <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
+                <div class="kol-popover__arrow kol-popover__arrow--right">
+                <div class="kol-popover-button__popover--styled">
+                  Ich bin ein Hinweis.
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
+<kol-input-toggle-button _checked="" _touched="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input aria-describedby="input-toggle-button-msg-nonce" aria-invalid="true" autocapitalize="off" autocorrect="off" class="kol-input kol-input--touched kol-input--error kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+    <div class="kol-alert kol-alert--type-error kol-alert--variant-msg kol-form-field__msg" role="alert">
+      <span class="visually-hidden">
+        Fehler
+      <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-alert-error kol-alert__icon" role="presentation">
+      <div class="kol-alert__content">
+        <span class="visually-hidden">
+          in Feld Label:
+        <span id="input-toggle-button-msg-nonce">
+          Es ist ein Fehler aufgetreten
+
+# _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _variant="custom"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+
+# _label="Label"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _label="Label" _name="field" _required=true
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-form-field--required kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--required kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--required">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--required kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" required="" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _checked=true _label="Label" _name="field" _value="yes"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="yes">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _checked=true _label="Label" _name="field" _value={"id":1}
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="[object Object]">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _checked=true _icons={"checked":"codicon codicon-check"} _label="Label" _name="field"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon codicon codicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _checked=true _disabled=true _label="Label" _name="field"
+<kol-input-toggle-button _checked="" data-themed="" style="">
+  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--disabled">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
+            <input autocapitalize="off" autocorrect="off" class="kol-input kol-input--disabled kol-checkbox__input visually-hidden" disabled="" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <label class="kol-field-control__label" for="input-toggle-button-nonce" id="input-toggle-button-label-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+
+# _hideLabel=true _label="Label" _labelAlign="left" _name="field"
+<kol-input-toggle-button data-themed="" style="">
+  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+    <div class="kol-form-field__input">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+        <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="input-toggle-button-nonce">
+          <span class="kol-span kol-field-control__label-text">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert">
+        <div class="kol-field-control__input">
+          <label class="kol-checkbox kol-checkbox--variant-button">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
+            <input aria-label="Label" autocapitalize="off" autocorrect="off" class="kol-input kol-checkbox__input visually-hidden" id="input-toggle-button-nonce" name="field" title="" type="checkbox" value="true">
+        <div class="kol-form-field__tooltip">
+          <div class="kol-tooltip__floating">
+            <div class="kol-tooltip__arrow">
+            <span class="kol-span kol-tooltip__content" id="input-toggle-button-label-nonce">
+              <span class="kol-span__container">
+                <span class="kol-span__label">
+                  Label
+                <span aria-hidden="true" class="kol-span__slot" hidden="">

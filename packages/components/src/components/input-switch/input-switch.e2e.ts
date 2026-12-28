@@ -1,8 +1,10 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { testDomSnapshots } from '../../e2e/dom-snapshot';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
+import { inputPropVariants } from '../../e2e/input-prop-variants';
 import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
@@ -252,3 +254,23 @@ test.describe(COMPONENT_NAME, () => {
 		},
 	});
 });
+
+testDomSnapshots('kol-input-switch', [
+	...inputPropVariants({
+		_checked: false,
+	}),
+	...inputPropVariants({
+		_checked: true,
+	}),
+	...inputPropVariants({
+		_checked: true,
+		_labelAlign: 'left',
+	}),
+	{ _label: 'Label' },
+	{ _label: 'Label', _name: 'field', _required: true },
+	{ _checked: true, _label: 'Label', _name: 'field', _value: 'yes' },
+	{ _checked: true, _label: 'Label', _name: 'field', _value: { id: 1 } },
+	{ _checked: true, _icons: { checked: 'codicon codicon-check' }, _label: 'Label', _name: 'field' },
+	{ _checked: true, _disabled: true, _label: 'Label', _name: 'field' },
+	{ _hideLabel: true, _label: 'Label', _labelAlign: 'left', _name: 'field' },
+]);
