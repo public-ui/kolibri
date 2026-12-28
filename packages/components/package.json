@@ -101,13 +101,14 @@
 		"lint:stylelint:components": "stylelint src/components/**/*.{css,scss}",
 		"lint:tsc": "tsc --noemit",
 		"dev": "cross-env NODE_ENV=development stencil build --prod --watch",
+		"prepare": "node scripts/copy-to-rem.mjs",
 		"prod": "stencil build --prod",
 		"test": "pnpm test:unit && pnpm test:e2e",
 		"test:e2e": "playwright test",
 		"test:unit": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\" && cross-env NODE_ENV=test stencil test --spec --json --outputFile dist/jest-test-results.json",
 		"test:update:unit": "pnpm test:unit -u",
 		"test:watch": "cross-env NODE_ENV=test stencil test --spec --watchAll",
-		"prebuild:light": "pnpm clear",
+		"prebuild:light": "pnpm clear && node scripts/copy-to-rem.mjs",
 		"pretest:e2e": "pnpm assets:kolicons",
 		"unused": "knip",
 		"build:size": "cross-env KOLIBRI_SOURCE_MAP=true pnpm build",
@@ -117,7 +118,6 @@
 	},
 	"dependencies": {
 		"@floating-ui/dom": "1.8.0",
-		"@public-ui/to-rem": "workspace:*",
 		"color-convert": "3.1.3",
 		"lodash-es": "4.18.1",
 		"rgba-convert": "0.3.0",
@@ -132,6 +132,7 @@
 		"@public-ui/size-gate": "workspace:*",
 		"@public-ui/stencil-solid-output-target": "0.2.0",
 		"@public-ui/stylelint-rules": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"@revolist/svelte-output-target": "0.0.7",
 		"@stencil-community/postcss": "2.2.0",
 		"@stencil/angular-output-target": "1.6.0",
@@ -174,6 +175,7 @@
 		"custom-elements.json",
 		"index.scss",
 		"loader",
+		"to-rem.scss",
 		"vscode-custom-data.json"
 	]
 }

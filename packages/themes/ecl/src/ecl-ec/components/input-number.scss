@@ -1,5 +1,5 @@
 @use '../mixins/input-text' as *;
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
 
 @layer kol-theme-component {
 	@include input-text;
@@ -16,7 +16,7 @@
 				outline: 0;
 			}
 
-			@include kol-enabled-wrapper {
+			@include components.kol-enabled-wrapper {
 				&:hover {
 					color: var(--ecl-color-white);
 					background-color: var(--ecl-color-primary-140);

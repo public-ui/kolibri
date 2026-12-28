@@ -1,5 +1,5 @@
 @use '../../mixins/to-rem' as *;
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
 
 /*
  * Badge theme styles for every shadow root that renders `BadgeFC` - `kol-badge` and `kol-version`.
@@ -26,7 +26,7 @@
 					content: '\ea0e';
 				}
 
-				@include kol-enabled-wrapper {
+				@include components.kol-enabled-wrapper {
 					&:hover {
 						color: var(--ecl-color-white);
 						background-color: var(--ecl-color-primary);
