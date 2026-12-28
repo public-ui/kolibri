@@ -1,1 +1,0 @@
-import{T as e,c as t}from"./props-from-config-BxRomDjv-CXvYLBTS.js";var n=t(`rows`,void 0,e,e=>e>=1);export{n as t};
