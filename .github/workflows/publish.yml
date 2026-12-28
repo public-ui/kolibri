@@ -8,23 +8,26 @@ env:
 on:
   workflow_dispatch:
     inputs:
-      release:
+      stage:
         type: choice
-        description: What do you want to publish?
+        description: 'Stage (npm tag): alpha (alpha), beta (beta), rc (next), stable (latest), dev (snapshot without git push)'
+        required: true
         options:
-          - 'beta-new-major: first beta of the next major (4.5.x -> 5.0.0-beta.0), tag beta'
-          - 'beta-next: next beta of the current pre-release (5.0.0-beta.0 -> 5.0.0-beta.1), tag beta'
-          - 'rc-from-beta: first RC of the current beta (5.0.0-beta.8 -> 5.0.0-rc.0), tag next'
-          - 'rc-next: next RC of the current pre-release (4.5.0-rc.0 -> 4.5.0-rc.1), tag next'
-          - 'rc-new-minor: first RC of the next minor (4.5.x -> 4.6.0-rc.0), tag next'
-          - 'rc-new-patch: first RC of the next patch (4.5.0 -> 4.5.1-rc.0), tag next'
-          - 'stable-from-rc: finalize the current RC (4.5.0-rc.3 -> 4.5.0), tag latest'
-          - 'stable-patch: next patch (4.5.0 -> 4.5.1), tag latest'
-          - 'stable-minor: next minor (4.5.x -> 4.6.0), tag latest'
-          - 'dev: snapshot of the current commit without git push, tag dev'
-          - 'republish-beta: publish the current version as is, tag beta'
-          - 'republish-next: publish the current version as is, tag next'
-          - 'republish-latest: publish the current version as is, tag latest'
+          - alpha
+          - beta
+          - rc
+          - stable
+          - dev
+      version:
+        type: choice
+        description: 'Version: continue the current pre-release, start the next patch/minor/major, or republish the current version as is'
+        required: true
+        options:
+          - continue
+          - patch
+          - minor
+          - major
+          - republish
       dry-run:
         type: boolean
         description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
@@ -93,6 +96,82 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
 
+      # stage  = maturity of the published version, version = how it follows from the current one:
+      #   continue           5.0.0-beta.1 -> beta: 5.0.0-beta.2 | rc: 5.0.0-rc.0 | stable: 5.0.0
+      #   patch|minor|major  5.0.0 + minor -> alpha: 5.1.0-alpha.0 | rc: 5.1.0-rc.0 | stable: 5.1.0
+      #   republish          publishes the current version unchanged
+      - name: Resolve release
+        id: release
+        env:
+          STAGE: ${{ github.event.inputs.stage }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+
+          CURRENT=$(node -p "require('./package.json').version")
+          STAGES="alpha beta rc stable"
+          BUMP=""
+          PREID="$STAGE"
+          NO_PUSH="false"
+
+          case "$STAGE" in
+            alpha|beta) TAG="$STAGE" ;;
+            rc)         TAG=next ;;
+            stable)     TAG=latest; PREID="" ;;
+            dev)        TAG=dev; PREID="$GITHUB_SHA"; NO_PUSH="true" ;;
+            *) fail "Unknown stage '$STAGE'." ;;
+          esac
+
+          # CURRENT_LEVEL is the kind of release a pre-release leads to: 5.0.0-rc.1 major, 5.1.0-rc.1 minor, 5.1.1-rc.1 patch.
+          CURRENT_STAGE=stable
+          CURRENT_LEVEL=""
+          if [[ "$CURRENT" == *-* ]]; then
+            CURRENT_STAGE="${CURRENT#*-}"
+            CURRENT_STAGE="${CURRENT_STAGE%%.*}"
+            case "${CURRENT%%-*}" in
+              *.0.0) CURRENT_LEVEL=major ;;
+              *.0)   CURRENT_LEVEL=minor ;;
+              *)     CURRENT_LEVEL=patch ;;
+            esac
+          fi
+
+          case "$STAGE:$VERSION" in
+            dev:continue)
+              BUMP=prerelease
+              ;;
+            dev:*)
+              fail "Stage dev is a snapshot of the current commit. Use it with version 'continue'."
+              ;;
+            *:continue)
+              [ "$CURRENT_STAGE" != "stable" ] || fail "There is no pre-release to continue, the repository is at $CURRENT. Choose patch, minor or major."
+              # The stage may stay or advance (alpha -> beta -> rc -> stable), but never go back.
+              [[ " ${STAGES#*"$CURRENT_STAGE"} " == *" $STAGE "* || "$STAGE" == "$CURRENT_STAGE" ]] || fail "$CURRENT cannot go back to stage $STAGE."
+              [ "$STAGE" = "stable" ] && BUMP=patch || BUMP=prerelease
+              ;;
+            *:patch|*:minor|*:major)
+              # Within a pre-release, only a higher level starts a new version: 5.1.0-rc.1 + major -> 6.0.0.
+              case "$CURRENT_LEVEL:$VERSION" in
+                :*|patch:minor|patch:major|minor:major) ;;
+                *) fail "$CURRENT already is a pre-release of a $CURRENT_LEVEL version. Use version 'continue'." ;;
+              esac
+              [ "$STAGE" = "stable" ] && BUMP="$VERSION" || BUMP="pre$VERSION"
+              ;;
+            *:republish)
+              [ "$STAGE" = "$CURRENT_STAGE" ] || fail "The current version $CURRENT has stage $CURRENT_STAGE, not $STAGE."
+              ;;
+            *)
+              fail "Unknown version option '$VERSION'."
+              ;;
+          esac
+
+          {
+            echo "bump=$BUMP"
+            echo "preid=$PREID"
+            echo "tag=$TAG"
+            echo "no-push=$NO_PUSH"
+            echo "current=$CURRENT"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         id: pnpm-install
@@ -120,69 +199,6 @@ jobs:
           git config --local user.email "${{ steps.get-user-id.outputs.user-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com"
           git config --local user.name "${{ steps.app-token.outputs.app-slug }}[bot]"
 
-      - name: Resolve release
-        id: release
-        env:
-          RELEASE_INPUT: ${{ github.event.inputs.release }}
-        run: |
-          RELEASE="${RELEASE_INPUT%%:*}"
-          CURRENT=$(node -p "require('./package.json').version")
-          BUMP=""
-          PREID=""
-          TAG=""
-          NO_PUSH="false"
-
-          case "$RELEASE" in
-            beta-new-major) BUMP=premajor;   PREID=beta; TAG=beta ;;
-            beta-next)      BUMP=prerelease; PREID=beta; TAG=beta ;;
-            rc-from-beta)   BUMP=prerelease; PREID=rc; TAG=next ;;
-            rc-next)        BUMP=prerelease; PREID=rc; TAG=next ;;
-            rc-new-minor)   BUMP=preminor;   PREID=rc; TAG=next ;;
-            rc-new-patch)   BUMP=prepatch;   PREID=rc; TAG=next ;;
-            stable-from-rc) BUMP=patch;      TAG=latest ;;
-            stable-patch)   BUMP=patch;      TAG=latest ;;
-            stable-minor)   BUMP=minor;      TAG=latest ;;
-            dev)            BUMP=prerelease; PREID="$GITHUB_SHA"; TAG=dev; NO_PUSH="true" ;;
-            republish-beta)   TAG=beta ;;
-            republish-next)   TAG=next ;;
-            republish-latest) TAG=latest ;;
-            *) echo "::error::Unknown release option '$RELEASE'"; exit 1 ;;
-          esac
-
-          case "$RELEASE" in
-            beta-new-major)
-              [[ "$CURRENT" != *-* ]] || { echo "::error::beta-new-major would start a new major from the pre-release $CURRENT. Use beta-next."; exit 1; }
-              ;;
-            beta-next)
-              [[ "$CURRENT" == *-beta.* ]] || { echo "::error::beta-next requires a current beta version, but the repository is at $CURRENT. Use beta-new-major to start a new beta line."; exit 1; }
-              ;;
-            rc-from-beta)
-              [[ "$CURRENT" == *-beta.* ]] || { echo "::error::rc-from-beta requires a current beta version, but the repository is at $CURRENT. Use rc-next to continue an RC line."; exit 1; }
-              ;;
-            rc-next)
-              [[ "$CURRENT" == *-rc.* ]] || { echo "::error::rc-next requires a current RC version, but the repository is at $CURRENT. Use rc-from-beta to leave a beta line, or rc-new-minor or rc-new-patch to start a new RC line."; exit 1; }
-              ;;
-            stable-from-rc)
-              [[ "$CURRENT" == *-* ]] || { echo "::error::stable-from-rc requires a current pre-release version, but the repository is at $CURRENT. Use stable-patch or stable-minor."; exit 1; }
-              ;;
-            stable-patch|stable-minor)
-              [[ "$CURRENT" != *-* ]] || { echo "::error::$RELEASE would only finalize the current pre-release $CURRENT. Use stable-from-rc."; exit 1; }
-              ;;
-          esac
-
-          if [ "$TAG" = "latest" ] && [ -z "$BUMP" ] && [[ "$CURRENT" == *-* ]]; then
-            echo "::error::Refusing to publish the pre-release $CURRENT with tag latest."
-            exit 1
-          fi
-
-          {
-            echo "bump=$BUMP"
-            echo "preid=$PREID"
-            echo "tag=$TAG"
-            echo "no-push=$NO_PUSH"
-            echo "current=$CURRENT"
-          } >> "$GITHUB_OUTPUT"
-
       - name: Bump versions
         if: steps.release.outputs.bump != ''
         env:
@@ -209,7 +225,7 @@ jobs:
 
       - name: Summary
         env:
-          RELEASE: ${{ github.event.inputs.release }}
+          SELECTION: ${{ github.event.inputs.stage }} / ${{ github.event.inputs.version }}
           CURRENT: ${{ steps.release.outputs.current }}
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.release.outputs.tag }}
@@ -217,7 +233,7 @@ jobs:
         run: |
           {
             echo "### Publish"
-            echo "- **Release:** ${RELEASE%%:*}"
+            echo "- **Selection:** $SELECTION"
             echo "- **Version:** \`$CURRENT\` → \`$VERSION\`"
             echo "- **npm tag:** \`${{ env.prefix }}$TAG\`"
             echo "- **Dry run:** $DRY_RUN"
