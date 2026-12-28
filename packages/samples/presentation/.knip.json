@@ -1,6 +1,6 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
 	"entry": ["src/react.main.tsx", "unocss.config.ts"],
-	"ignoreDependencies": ["@public-ui/react", "uno.css"],
+	"ignoreDependencies": ["@public-ui/react", "@public-ui/to-rem", "uno.css"],
 	"project": ["**/*.ts", "**/*.tsx"]
 }
