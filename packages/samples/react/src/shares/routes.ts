@@ -25,9 +25,7 @@ import { INPUT_NUMBER_ROUTES } from '../components/input-number/routes';
 import { INPUT_PASSWORD_ROUTES } from '../components/input-password/routes';
 import { INPUT_RADIO_ROUTES } from '../components/input-radio/routes';
 import { INPUT_RANGE_ROUTES } from '../components/input-range/routes';
-import { INPUT_SWITCH_ROUTES } from '../components/input-switch/routes';
 import { INPUT_TEXT_ROUTES } from '../components/input-text/routes';
-import { INPUT_TOGGLE_BUTTON_ROUTES } from '../components/input-toggle-button/routes';
 import { KOLIBRI_ROUTES } from '../components/kolibri/routes';
 import { LINK_BUTTON_ROUTES } from '../components/link-button/routes';
 import { LINK_ROUTES } from '../components/link/routes';
@@ -43,9 +41,11 @@ import { SINGLE_SELECT_ROUTES } from '../components/single-select/routes';
 import { SKIP_NAV_ROUTES } from '../components/skip-nav/routes';
 import { SPIN_ROUTES } from '../components/spin/routes';
 import { SPLIT_BUTTON_ROUTES } from '../components/split-button/routes';
+import { SWITCH_ROUTES } from '../components/switch/routes';
 import { TABLE_ROUTES } from '../components/table/routes';
 import { TABS_ROUTES } from '../components/tabs/routes';
 import { TEXTAREA_ROUTES } from '../components/textarea/routes';
+import { TOGGLE_BUTTON_ROUTES } from '../components/toggle-button/routes';
 import { TOOLBAR_ROUTES } from '../components/toolbar/routes';
 import { TREE_ROUTES } from '../components/tree/routes';
 import { VERSION_ROUTES } from '../components/version/routes';
@@ -80,9 +80,9 @@ export const ROUTES: Routes = {
 	...INPUT_PASSWORD_ROUTES,
 	...INPUT_RADIO_ROUTES,
 	...INPUT_RANGE_ROUTES,
-	...INPUT_SWITCH_ROUTES,
+	...SWITCH_ROUTES,
 	...INPUT_TEXT_ROUTES,
-	...INPUT_TOGGLE_BUTTON_ROUTES,
+	...TOGGLE_BUTTON_ROUTES,
 	...KOLIBRI_ROUTES,
 	...LINK_BUTTON_ROUTES,
 	...LINK_ROUTES,

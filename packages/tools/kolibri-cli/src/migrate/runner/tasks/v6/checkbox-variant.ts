@@ -14,8 +14,8 @@ type VariantRewrite = {
 };
 
 const VARIANT_REWRITES: VariantRewrite[] = [
-	{ variant: 'switch', newTagKebabCase: 'kol-input-switch', newTagCapitalCase: 'KolInputSwitch' },
-	{ variant: 'button', newTagKebabCase: 'kol-input-toggle-button', newTagCapitalCase: 'KolInputToggleButton' },
+	{ variant: 'switch', newTagKebabCase: 'kol-switch', newTagCapitalCase: 'KolSwitch' },
+	{ variant: 'button', newTagKebabCase: 'kol-toggle-button', newTagCapitalCase: 'KolToggleButton' },
 ];
 
 /** The mapped `_variant` attribute; it is removed from the renamed tags only. */
@@ -23,7 +23,7 @@ const REMOVE_VARIANT_ATTRIBUTE_REG_EXP = /\s+_variant=(?:"(?:button|switch)"|'(?
 
 /**
  * Rewrites `<kol-input-checkbox _variant="switch">` and `_variant="button"` into the dedicated
- * component tags `kol-input-switch` and `kol-input-toggle-button`, in markup and in JSX. Bound
+ * component tags `kol-switch` and `kol-toggle-button`, in markup and in JSX. Bound
  * `_variant={expression}` values are not covered.
  */
 export class RenameCheckboxVariantToTagNameTask extends AbstractTask {

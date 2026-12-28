@@ -99,9 +99,12 @@ describe('FormAssociationBehavior.setFormAssociatedValue', () => {
 		 */
 		const toTagName = (tag: string): string => `KOL-${tag.toUpperCase()}`;
 
-		it.each(Object.keys(TagEnum).filter((tag) => tag.startsWith('input-')))('reflects the value of %s', (tag) => {
-			expect(ASSOCIATED_TAG_NAMES.has(toTagName(tag))).toBe(true);
-		});
+		it.each(Object.keys(TagEnum).filter((tag) => tag.startsWith('input-') || tag === 'switch' || tag === 'toggle-button'))(
+			'reflects the value of %s',
+			(tag) => {
+				expect(ASSOCIATED_TAG_NAMES.has(toTagName(tag))).toBe(true);
+			},
+		);
 
 		it.each([...ASSOCIATED_TAG_NAMES])('%s is a known tag', (tagName) => {
 			expect(tagName).toMatch(/^KOL-[A-Z-]+$/);

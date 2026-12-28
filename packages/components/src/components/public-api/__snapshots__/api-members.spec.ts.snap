@@ -341,11 +341,7 @@ exports[`input-radio pins the members of the *Api type (callbacks, methods, refs
 
 exports[`input-range pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
-exports[`input-switch pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
-
 exports[`input-text pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
-
-exports[`input-toggle-button pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
 exports[`kolibri pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 

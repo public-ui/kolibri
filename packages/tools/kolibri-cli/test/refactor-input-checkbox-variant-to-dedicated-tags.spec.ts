@@ -5,7 +5,7 @@ import path from 'path';
 import { RenameCheckboxVariantToTagNameTask } from '../src/migrate/runner/tasks/v6/checkbox-variant';
 
 describe('RenameCheckboxVariantToTagNameTask', () => {
-	it('renames the switch variant to kol-input-switch in component files and drops the variant attribute', () => {
+	it('renames the switch variant to kol-switch in component files and drops the variant attribute', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const tsxPath = path.join(tmpDir, 'component.tsx');
 		fs.writeFileSync(tsxPath, '<KolInputCheckbox _label="Label" _variant="switch" />');
@@ -13,11 +13,11 @@ describe('RenameCheckboxVariantToTagNameTask', () => {
 		RenameCheckboxVariantToTagNameTask.getInstance('^4').run(tmpDir);
 
 		const content = fs.readFileSync(tsxPath, 'utf8');
-		assert.ok(content.includes('<KolInputSwitch _label="Label" />'));
+		assert.ok(content.includes('<KolSwitch _label="Label" />'));
 		assert.ok(!content.includes('_variant'));
 	});
 
-	it('renames the button variant to kol-input-toggle-button in component files', () => {
+	it('renames the button variant to kol-toggle-button in component files', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const tsxPath = path.join(tmpDir, 'component.tsx');
 		fs.writeFileSync(tsxPath, '<KolInputCheckbox _label="Label" _variant="button" />');
@@ -25,11 +25,11 @@ describe('RenameCheckboxVariantToTagNameTask', () => {
 		RenameCheckboxVariantToTagNameTask.getInstance('^4').run(tmpDir);
 
 		const content = fs.readFileSync(tsxPath, 'utf8');
-		assert.ok(content.includes('<KolInputToggleButton _label="Label" />'));
+		assert.ok(content.includes('<KolToggleButton _label="Label" />'));
 		assert.ok(!content.includes('_variant'));
 	});
 
-	it('renames the switch variant to kol-input-switch in markup files', () => {
+	it('renames the switch variant to kol-switch in markup files', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const htmlPath = path.join(tmpDir, 'component.html');
 		fs.writeFileSync(htmlPath, '<kol-input-checkbox _label="Label" _variant="switch"></kol-input-checkbox>');
@@ -37,7 +37,7 @@ describe('RenameCheckboxVariantToTagNameTask', () => {
 		RenameCheckboxVariantToTagNameTask.getInstance('^4').run(tmpDir);
 
 		const content = fs.readFileSync(htmlPath, 'utf8');
-		assert.ok(content.includes('<kol-input-switch _label="Label"></kol-input-switch>'));
+		assert.ok(content.includes('<kol-switch _label="Label"></kol-switch>'));
 		assert.ok(!content.includes('_variant'));
 	});
 

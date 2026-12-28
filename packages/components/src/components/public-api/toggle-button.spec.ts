@@ -2,9 +2,9 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-switch` (22 props, 4 methods).
+ * Pinned public API of `kol-toggle-button` (22 props, 4 methods).
  */
-const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
+const KOL_TOGGLE_BUTTON_PUBLIC_API: PublicApiContract = {
 	click: {
 		kind: 'method',
 		type: '',
@@ -39,7 +39,7 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AriaControlsPropType',
 		required: false,
-		doc: 'References the element the switch controls (e.g. a region revealed by activating the switch) as an ID or ID list. The reference is pushed to the native input as `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. Pair with `_ariaExpanded` to announce whether the controlled region is currently shown.',
+		doc: 'References the element the checkbox controls (e.g. a region revealed by activating the checkbox) as an ID or ID list. The reference is pushed to the native input as `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. Pair with `_ariaExpanded` to announce whether the controlled region is currently shown.',
 	},
 	_ariaDetails: {
 		kind: 'prop',
@@ -51,13 +51,13 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AriaExpandedPropType',
 		required: false,
-		doc: 'Indicates whether the region referenced by `_ariaControls` is currently expanded. The state belongs on the disclosing element — here the switch — not on the target region, which communicates its own visibility. Kept unset by default so that a switch that does not disclose anything does not announce a collapsed state.',
+		doc: 'Indicates whether the region referenced by `_ariaControls` is currently expanded. The state belongs on the disclosing element — here the checkbox — not on the target region, which communicates its own visibility. Kept unset by default so that a checkbox that does not disclose anything does not announce a collapsed state.',
 	},
 	_checked: {
 		kind: 'prop',
 		type: 'CheckedPropType',
 		required: false,
-		doc: 'Defines whether the switch is switched on or not. Can be read and written.',
+		doc: 'Defines whether the checkbox is checked or not. Can be read and written.',
 		default: 'false',
 	},
 	_disabled: {
@@ -174,7 +174,7 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 };
 
 describePublicApiContract({
-	tag: 'kol-input-switch',
-	component: 'input-switch',
-	pinnedApi: KOL_INPUT_SWITCH_PUBLIC_API,
+	tag: 'kol-toggle-button',
+	component: 'toggle-button',
+	pinnedApi: KOL_TOGGLE_BUTTON_PUBLIC_API,
 });

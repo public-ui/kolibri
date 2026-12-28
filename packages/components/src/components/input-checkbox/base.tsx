@@ -1,5 +1,5 @@
 import type { JSX } from '@stencil/core';
-import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+import { h, Method, Prop, State, Watch } from '@stencil/core';
 
 import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
 import { CheckboxFC } from '../../internal/functional-components/form-field/checkbox';
@@ -7,9 +7,9 @@ import { FormFieldFC } from '../../internal/functional-components/form-field/com
 import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
 import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputToggleButtonApi } from '../../internal/functional-components/input-toggle-button/api';
-import { inputToggleButtonPropsConfig } from '../../internal/functional-components/input-toggle-button/api';
+import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
+import type { InputCheckboxApi } from '../../internal/functional-components/input-checkbox/api';
+import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
 import {
 	accessKeyProp,
 	ariaExpandedProp,
@@ -50,43 +50,24 @@ import type {
 	ValidityStateSnapshot,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
+import type { InputCheckboxVariantPropType } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
+import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { submitFormOnEnter } from '../form/controller';
 
 const checkboxBem = bem.forBlock('kol-input-checkbox');
 
-/** The toggle button is the toggle button family with the fixed visual variant `button`; there is no `_variant` prop. */
-const VARIANT = 'button' as const;
-
 /**
- * The **ToggleButton** component toggles a single state between pressed and not pressed. It is
- * semantically a checkbox whose native input is visually hidden, and it renders visually as a
- * button showing the icon of the current state.
- *
- * It reuses the rendering and styling of the toggle button family: the DOM and the classes match
- * `kol-input-checkbox` with the variant `button`, so themes style the family once.
- *
- * @slot - The label of the input field.
- * @slot expert - Custom label content, e.g. for rich text or icons. https://public-ui.github.io/docs/concepts/expert-slot
+ * Decorated base of `kol-input-checkbox`, `kol-switch` and `kol-toggle-button`. All three render the
+ * checkbox DOM, so this class declares their shared Stencil surface and lifecycle once; Stencil merges
+ * the decorated members of a base class into each extending component.
  */
-@Component({
-	tag: 'kol-input-toggle-button',
-	styleUrls: {
-		default: './style.scss',
-	},
-	shadow: true,
-})
-export class KolInputToggleButton
-	extends BaseFormFieldWebComponent<InputToggleButtonApi>
-	implements ClickableElement, FocusableElement, WebComponentInterface<InputToggleButtonApi>
-{
-	@Element()
-	protected readonly host?: HTMLKolInputToggleButtonElement;
-
+export abstract class BaseCheckboxWebComponent extends BaseFormFieldWebComponent<InputCheckboxApi> implements ClickableElement, FocusableElement {
+	/** Created in `componentWillLoad`, because an initializer of the base cannot read `idPrefix`. */
 	@State()
-	public id = createUniqueId('input-toggle-button');
+	public id: string = '';
 
 	/** Whether the info popover of the label is open. */
 	@State()
@@ -97,12 +78,9 @@ export class KolInputToggleButton
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
 
-	protected readonly propsConfig: PropsConfigShape = inputToggleButtonPropsConfig;
+	protected abstract readonly host?: HTMLElement;
 
-	public constructor() {
-		super();
-		this.initFormAssociation('checkbox', this._name);
-	}
+	protected readonly propsConfig: PropsConfigShape = inputCheckboxPropsConfig;
 
 	/**
 	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
@@ -117,8 +95,8 @@ export class KolInputToggleButton
 	}
 
 	/**
-	 * References the element the toggle button controls (e.g. a region revealed by activating the
-	 * toggle button) as an ID or ID list. The reference is pushed to the native input as
+	 * References the element the checkbox controls (e.g. a region revealed by activating the
+	 * checkbox) as an ID or ID list. The reference is pushed to the native input as
 	 * `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. Pair with
 	 * `_ariaExpanded` to announce whether the controlled region is currently shown.
 	 */
@@ -145,8 +123,8 @@ export class KolInputToggleButton
 
 	/**
 	 * Indicates whether the region referenced by `_ariaControls` is currently expanded. The state
-	 * belongs on the disclosing element — here the toggle button — not on the target region, which
-	 * communicates its own visibility. Kept unset by default so that a toggle button that does not
+	 * belongs on the disclosing element — here the checkbox — not on the target region, which
+	 * communicates its own visibility. Kept unset by default so that a checkbox that does not
 	 * disclose anything does not announce a collapsed state.
 	 */
 	@Prop()
@@ -158,7 +136,7 @@ export class KolInputToggleButton
 	}
 
 	/**
-	 * Defines whether the toggle button is pressed or not. Can be read and written.
+	 * Defines whether the checkbox is checked or not. Can be read and written.
 	 */
 	@Prop({ mutable: true, reflect: true })
 	public _checked?: CheckedPropType = false;
@@ -357,7 +335,7 @@ export class KolInputToggleButton
 
 	/**
 	 * `null` and `undefined` are kept as value instead of falling back to the default `true`: the
-	 * pressed toggle button then reports and submits no value.
+	 * checked checkbox then reports and submits no value.
 	 */
 	@Watch('_value')
 	public watchValue(value: StencilUnknown): void {
@@ -407,6 +385,7 @@ export class KolInputToggleButton
 	}
 
 	public componentWillLoad(): void {
+		this.id = createUniqueId(this.idPrefix);
 		this._touched = this._touched === true;
 		this.watchAccessKey(this._accessKey);
 		this.watchAriaControls(this._ariaControls);
@@ -454,6 +433,7 @@ export class KolInputToggleButton
 
 	private readonly handleCheckboxInput = (event: Event): void => {
 		this._checked = !this._checked;
+		this.resetIndeterminate();
 		this.handleInput(event, this.getModelValue());
 	};
 
@@ -467,7 +447,7 @@ export class KolInputToggleButton
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 	};
 
-	/** A disabled toggle button keeps `inputHasFocus` on blur. */
+	/** A disabled checkbox keeps `inputHasFocus` on blur. */
 	private readonly handleCheckboxBlur = (event: FocusEvent): void => {
 		if (this._disabled) {
 			return;
@@ -476,7 +456,7 @@ export class KolInputToggleButton
 	};
 
 	/**
-	 * Keeps the focus on the toggle button while its label text is pressed. Without it, the focus would
+	 * Keeps the focus on the checkbox while its label text is pressed. Without it, the focus would
 	 * leave and return to the input (Shadow DOM `for` label), which sends blur and focus.
 	 */
 	private readonly handleLabelMouseDown = (event: MouseEvent): void => {
@@ -485,15 +465,34 @@ export class KolInputToggleButton
 		}
 	};
 
-	/** Same as `handleLabelMouseDown` for the icon area of the toggle button; the input itself stays clickable. */
+	/** Same as `handleLabelMouseDown` for the icon area of the checkbox; the input itself stays clickable. */
 	private readonly handleCheckboxMouseDown = (event: MouseEvent): void => {
 		if (this.inputHasFocus && !(event.target instanceof HTMLInputElement)) {
 			event.preventDefault();
 		}
 	};
 
+	/** Prefixes the ids of the element. */
+	protected abstract get idPrefix(): string;
+
+	/** The ARIA role of the native input where it differs from `checkbox`. */
+	protected get inputRole(): 'switch' | undefined {
+		return undefined;
+	}
+
+	/** The visual variant of the field family. */
+	protected abstract getVariant(): InputCheckboxVariantPropType;
+
+	/** Only an element with an `_indeterminate` prop overrides this and `resetIndeterminate`. */
+	protected isIndeterminate(): boolean | undefined {
+		return undefined;
+	}
+
+	protected resetIndeterminate(): void {}
+
 	private getIcon(): string {
 		const icons = this.getRenderProp('icons');
+		if (this.isIndeterminate()) return icons.indeterminate as string;
 		if (this.getRenderProp('checked')) return icons.checked as string;
 		return icons.unchecked as string;
 	}
@@ -514,11 +513,14 @@ export class KolInputToggleButton
 			ariaDescribedBy,
 			required: this.getRenderProp('required'),
 			checked: this.getRenderProp('checked'),
+			indeterminate: this.isIndeterminate(),
 			touched: this.getRenderProp('touched'),
 			msg: this.getRenderProp('msg'),
 			...(shortKey ? { 'aria-keyshortcuts': shortKey } : {}),
-			// The pressed state is conveyed by the visible icon and the checked state, not by the input.
-			class: 'visually-hidden',
+			class: clsx({
+				'visually-hidden': this.getVariant() === 'button',
+			}),
+			...(this.inputRole ? { role: this.inputRole } : {}),
 			ref: this.ctaRef,
 			onBlur: this.handleCheckboxBlur,
 			onChange: this.handleCheckboxChange,
@@ -530,54 +532,56 @@ export class KolInputToggleButton
 		};
 	}
 
-	public render(): JSX.Element {
+	protected renderCheckboxField(): JSX.Element {
 		const checked = this.getRenderProp('checked');
+		const indeterminate = this.isIndeterminate();
+		const variant = this.getVariant();
 		const accessKey = this.getRenderProp('accessKey') || undefined;
 		const shortKey = this.getRenderProp('shortKey') || undefined;
 		const required = this.getRenderProp('required');
 
 		return (
-			<Host>
-				<FormFieldFC
-					{...this.getFormFieldProps({
-						class: checkboxBem({
-							checked,
-							[`variant-${VARIANT}`]: true,
-							[`label-align-${this.getRenderProp('labelAlign')}`]: true,
-						}),
-						accessKey,
-						shortKey,
-						required,
-						renderNoLabel: true,
-						renderNoTooltip: true,
+			<FormFieldFC
+				{...this.getFormFieldProps({
+					class: checkboxBem({
+						checked,
+						indeterminate,
+						[`variant-${variant}`]: true,
+						[`label-align-${this.getRenderProp('labelAlign')}`]: true,
+					}),
+					accessKey,
+					shortKey,
+					required,
+					renderNoLabel: true,
+					renderNoTooltip: true,
+				})}
+			>
+				<FieldControlFC
+					class={checkboxBem('field-control', {
+						checked,
+						indeterminate,
+						[`variant-${variant}`]: true,
 					})}
+					id={this.id}
+					label={this.getRenderProp('label')}
+					hint={this.getRenderProp('hint')}
+					hideLabel={this.getRenderProp('hideLabel')}
+					labelAlign={this.getRenderProp('labelAlign')}
+					infoPopover={this.getInfoPopover()}
+					accessKey={accessKey}
+					shortKey={shortKey}
+					tooltipAlign={this.getRenderProp('tooltipAlign')}
+					disabled={this.getRenderProp('disabled')}
+					msg={this.getRenderProp('msg')}
+					touched={this.getRenderProp('touched')}
+					required={required}
+					renderNoHint
+					labelProps={{ onMouseDown: this.handleLabelMouseDown }}
+					{...this.getLabelTooltipRefs()}
 				>
-					<FieldControlFC
-						class={checkboxBem('field-control', {
-							checked,
-							[`variant-${VARIANT}`]: true,
-						})}
-						id={this.id}
-						label={this.getRenderProp('label')}
-						hint={this.getRenderProp('hint')}
-						hideLabel={this.getRenderProp('hideLabel')}
-						labelAlign={this.getRenderProp('labelAlign')}
-						infoPopover={this.getInfoPopover()}
-						accessKey={accessKey}
-						shortKey={shortKey}
-						tooltipAlign={this.getRenderProp('tooltipAlign')}
-						disabled={this.getRenderProp('disabled')}
-						msg={this.getRenderProp('msg')}
-						touched={this.getRenderProp('touched')}
-						required={required}
-						renderNoHint
-						labelProps={{ onMouseDown: this.handleLabelMouseDown }}
-						{...this.getLabelTooltipRefs()}
-					>
-						<CheckboxFC variant={VARIANT} icon={this.getIcon()} onMouseDown={this.handleCheckboxMouseDown} inputProps={this.getInputProps()} />
-					</FieldControlFC>
-				</FormFieldFC>
-			</Host>
+					<CheckboxFC variant={variant} icon={this.getIcon()} onMouseDown={this.handleCheckboxMouseDown} inputProps={this.getInputProps()} />
+				</FieldControlFC>
+			</FormFieldFC>
 		);
 	}
 }

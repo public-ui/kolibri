@@ -21,9 +21,7 @@ import inputNumberCss from './components/input-number.scss';
 import inputPasswordCss from './components/input-password.scss';
 import inputRadioCss from './components/input-radio.scss';
 import inputRangeCss from './components/input-range.scss';
-import inputSwitchCss from './components/input-switch.scss';
 import inputTextCss from './components/input-text.scss';
-import inputToggleButtonCss from './components/input-toggle-button.scss';
 import linkButtonCss from './components/link-button.scss';
 import linkCss from './components/link.scss';
 import navCss from './components/nav.scss';
@@ -36,10 +34,12 @@ import singleSelectCss from './components/single-select.scss';
 import skipNavCss from './components/skip-nav.scss';
 import spinCss from './components/spin.scss';
 import splitButtonCss from './components/split-button.scss';
+import switch_Css from './components/switch.scss';
 import tableStatefulCss from './components/table-stateful.scss';
 import tableStatelessCss from './components/table-stateless.scss';
 import tabsCss from './components/tabs.scss';
 import textareaCss from './components/textarea.scss';
+import toggleButtonCss from './components/toggle-button.scss';
 import toolbarCss from './components/toolbar.scss';
 import treeItemCss from './components/tree-item.scss';
 import treeCss from './components/tree.scss';
@@ -72,9 +72,9 @@ export const ECL_EC = KoliBri.createTheme(
 		'KOL-INPUT-PASSWORD': inputPasswordCss,
 		'KOL-INPUT-RADIO': inputRadioCss,
 		'KOL-INPUT-RANGE': inputRangeCss,
-		'KOL-INPUT-SWITCH': inputSwitchCss,
+		'KOL-SWITCH': switch_Css,
 		'KOL-INPUT-TEXT': inputTextCss,
-		'KOL-INPUT-TOGGLE-BUTTON': inputToggleButtonCss,
+		'KOL-TOGGLE-BUTTON': toggleButtonCss,
 		'KOL-LINK': linkCss,
 		'KOL-LINK-BUTTON': linkButtonCss,
 		'KOL-DIALOG': dialogCss,

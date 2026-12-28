@@ -4,19 +4,19 @@ import React from 'react';
 import { SampleColumns } from '../SampleColumns';
 import { SampleDescription } from '../SampleDescription';
 import { SampleGroup } from '../SampleGroup';
-import { InputSwitchCases } from './cases';
+import { SwitchCases } from './cases';
 
-export const InputSwitchBasic: FC = () => (
+export const SwitchBasic: FC = () => (
 	<>
 		<SampleDescription>
 			<p>
-				KolInputSwitch renders a switch that is semantically a checkbox and carries the ARIA role <code>switch</code>. The sample shows the component with all
+				KolSwitch renders a switch that is semantically a checkbox and carries the ARIA role <code>switch</code>. The sample shows the component with all
 				states.
 			</p>
 		</SampleDescription>
 		<SampleColumns>
 			<SampleGroup heading="Switch">
-				<InputSwitchCases blockIdPrefix="switch" />
+				<SwitchCases blockIdPrefix="switch" />
 			</SampleGroup>
 		</SampleColumns>
 	</>

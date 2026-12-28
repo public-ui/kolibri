@@ -335,7 +335,7 @@ ROUTES.set('input-range/basic?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-switch/basic?noColumns', {
+ROUTES.set('switch/basic?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -436,7 +436,7 @@ ROUTES.set('input-text/variant?noColumns', {
 ROUTES.set('input-text/clear-button?noColumns', {
 	snapshot: {},
 });
-ROUTES.set('input-toggle-button/basic?noColumns', {
+ROUTES.set('toggle-button/basic?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,

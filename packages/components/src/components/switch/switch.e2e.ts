@@ -8,12 +8,10 @@ import { inputPropVariants } from '../../e2e/input-prop-variants';
 import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
-const COMPONENT_NAME = 'kol-input-toggle-button';
+const COMPONENT_NAME = 'kol-switch';
 const TEST_VALUE = true;
 const fillAction: FillAction = async (page) => {
-	// The native input is visually hidden, so a Playwright click misses its hit target; the
-	// JS-dispatched native click toggles the checkbox and fires its events like a label click.
-	await page.locator('input').evaluate((el: HTMLInputElement) => el.click());
+	await page.locator('input').check();
 };
 
 test.describe(COMPONENT_NAME, () => {
@@ -23,7 +21,7 @@ test.describe(COMPONENT_NAME, () => {
 			const component = page.locator(COMPONENT_NAME);
 			const input = page.locator('input');
 
-			await component.evaluate((element: HTMLKolInputToggleButtonElement) => {
+			await component.evaluate((element: HTMLKolSwitchElement) => {
 				element._on = { onFocus: () => ((window as unknown as Record<string, unknown>).focusCallback = true) };
 				element.addEventListener('focus', () => ((window as unknown as Record<string, unknown>).focusEvent = true));
 			});
@@ -41,7 +39,7 @@ test.describe(COMPONENT_NAME, () => {
 			const input = page.locator('input');
 			const nextButton = page.locator('#next');
 
-			await component.evaluate((element: HTMLKolInputToggleButtonElement) => {
+			await component.evaluate((element: HTMLKolSwitchElement) => {
 				element._on = { onBlur: () => ((window as unknown as Record<string, unknown>).blurCallback = true) };
 				element.addEventListener('blur', () => ((window as unknown as Record<string, unknown>).blurEvent = true));
 			});
@@ -55,11 +53,11 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).blurEvent)).toBe(true);
 		});
 
-		test('should call onInput callback and emit input event with value when toggle button is pressed', async ({ page }) => {
+		test('should call onInput callback and emit input event with value when switch is switched on', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
 			const component = page.locator(COMPONENT_NAME);
 
-			await component.evaluate((element: HTMLKolInputToggleButtonElement) => {
+			await component.evaluate((element: HTMLKolSwitchElement) => {
 				element._on = { onInput: (_event: Event, value?: unknown) => ((window as unknown as Record<string, unknown>).inputValue = value) };
 				element.addEventListener('input', (event: Event) => ((window as unknown as Record<string, unknown>).inputDetail = (event as CustomEvent).detail));
 			});
@@ -71,11 +69,11 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).inputDetail)).toBe(TEST_VALUE);
 		});
 
-		test('should call onChange callback and emit change event with value when toggle button is pressed', async ({ page }) => {
+		test('should call onChange callback and emit change event with value when switch is switched on', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
 			const component = page.locator(COMPONENT_NAME);
 
-			await component.evaluate((element: HTMLKolInputToggleButtonElement) => {
+			await component.evaluate((element: HTMLKolSwitchElement) => {
 				element._on = { onChange: (_event: Event, value?: unknown) => ((window as unknown as Record<string, unknown>).changeValue = value) };
 				element.addEventListener('change', (event: Event) => ((window as unknown as Record<string, unknown>).changeDetail = (event as CustomEvent).detail));
 			});
@@ -88,45 +86,39 @@ test.describe(COMPONENT_NAME, () => {
 		});
 	});
 
-	testInputMessage<HTMLKolInputToggleButtonElement>(COMPONENT_NAME);
+	testInputMessage<HTMLKolSwitchElement>(COMPONENT_NAME);
 
 	test.describe('Value', () => {
-		test('getValue() returns the value when pressed and null when not pressed', async ({ page }) => {
+		test('getValue() returns the value when switched on and null when switched off', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _value="yes" _checked></${COMPONENT_NAME}>`);
 			const component = page.locator(COMPONENT_NAME);
-			expect(await component.evaluate((element: HTMLKolInputToggleButtonElement) => element.getValue())).toBe('yes');
+			expect(await component.evaluate((element: HTMLKolSwitchElement) => element.getValue())).toBe('yes');
 
-			await page.locator('input').evaluate((el: HTMLInputElement) => el.click());
+			await page.locator('input').click();
 			await page.waitForChanges();
 
-			expect(await component.evaluate((element: HTMLKolInputToggleButtonElement) => element.getValue())).toBeNull();
+			expect(await component.evaluate((element: HTMLKolSwitchElement) => element.getValue())).toBeNull();
 		});
 
 		test('clears _checked on click', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _checked></${COMPONENT_NAME}>`);
 			const component = page.locator(COMPONENT_NAME);
 
-			await page.locator('input').evaluate((el: HTMLInputElement) => el.click());
+			await page.locator('input').click();
 			await page.waitForChanges();
 
-			expect(await component.evaluate((element: HTMLKolInputToggleButtonElement) => element._checked)).toBe(false);
+			expect(await component.evaluate((element: HTMLKolSwitchElement) => element._checked)).toBe(false);
 		});
 	});
 
-	test('should hide the native input visually while it stays focusable and clickable', async ({ page }) => {
+	test('should render the native input with the ARIA role switch', async ({ page }) => {
 		await page.setContent(`<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
 
-		const input = page.locator('input');
-		expect(await input.getAttribute('class')).toContain('visually-hidden');
-
-		// A hidden input stays in the a11y tree and remains operable: the JS click toggles it.
-		await input.evaluate((el: HTMLInputElement) => el.click());
-		await page.waitForChanges();
-		expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputToggleButtonElement) => element._checked)).toBe(true);
+		expect(await page.locator('input').getAttribute('role')).toBe('switch');
 	});
 
 	test(`should reflect the _checked property on the web component`, async ({ page }) => {
-		const getCheckedProperty = () => page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputToggleButtonElement) => element._checked);
+		const getCheckedProperty = () => page.locator(COMPONENT_NAME).evaluate((element: HTMLKolSwitchElement) => element._checked);
 		await page.setContent(`<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
 
 		expect(await getCheckedProperty()).toBe(false);
@@ -135,13 +127,13 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	test(`should set focus on the internal input element via focus() method`, async ({ page }) => {
-		await page.setContent(`<${COMPONENT_NAME} _label="Toggle Button"></${COMPONENT_NAME}>`);
+		await page.setContent(`<${COMPONENT_NAME} _label="Switch"></${COMPONENT_NAME}>`);
 
 		const component = page.locator(COMPONENT_NAME);
 		const input = page.locator('input');
 
 		// Call the focus() method on the component
-		await component.evaluate((element: HTMLKolInputToggleButtonElement) => element.focus());
+		await component.evaluate((element: HTMLKolSwitchElement) => element.focus());
 
 		// Verify the input element has focus
 		const isFocused = await input.evaluate((el) => el === document.activeElement || (el.getRootNode() as ShadowRoot | Document).activeElement === el);
@@ -149,7 +141,7 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	test(`should allow Tab navigation to reach internal input`, async ({ page }) => {
-		await page.setContent(`<button>Before</button><${COMPONENT_NAME} _label="Toggle Button"></${COMPONENT_NAME}><button>After</button>`);
+		await page.setContent(`<button>Before</button><${COMPONENT_NAME} _label="Switch"></${COMPONENT_NAME}><button>After</button>`);
 
 		const beforeButton = page.locator('button').first();
 		const input = page.locator('input');
@@ -158,7 +150,7 @@ test.describe(COMPONENT_NAME, () => {
 		await beforeButton.focus();
 		await page.waitForChanges();
 
-		// Press Tab to move to the toggle button
+		// Press Tab to move to switch
 		await page.keyboard.press('Tab');
 		await page.waitForChanges();
 
@@ -167,20 +159,20 @@ test.describe(COMPONENT_NAME, () => {
 		expect(isFocused).toBe(true);
 	});
 
-	test(`should not fire blur when clicking label text while toggle button is already focused`, async ({ page }) => {
-		await page.setContent(`<${COMPONENT_NAME} _label="Toggle Button"></${COMPONENT_NAME}>`);
+	test(`should not fire blur when clicking label text while switch is already focused`, async ({ page }) => {
+		await page.setContent(`<${COMPONENT_NAME} _label="Switch"></${COMPONENT_NAME}>`);
 
 		const component = page.locator(COMPONENT_NAME);
 
-		// Focus the toggle button
-		await component.evaluate((el: HTMLKolInputToggleButtonElement) => el.focus());
+		// Focus the switch
+		await component.evaluate((el: HTMLKolSwitchElement) => el.focus());
 		await page.waitForChanges();
 
 		// Dispatch mousedown directly on the shadow-DOM text label and verify that
 		// preventDefault() is called. This prevents the browser from triggering the
 		// blur→focus cycle that would occur when the label's htmlFor target is already focused.
 		const defaultPrevented = await page.evaluate(() => {
-			const host = document.querySelector('kol-input-toggle-button');
+			const host = document.querySelector('kol-switch');
 			const label = host?.shadowRoot?.querySelector('label.kol-field-control__label');
 			if (!label) return null;
 			const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
@@ -199,7 +191,7 @@ test.describe(COMPONENT_NAME, () => {
 			`);
 			await page.waitForChanges();
 
-			const value = await page.locator(COMPONENT_NAME).evaluate((el: HTMLKolInputToggleButtonElement) => el._ariaDetails);
+			const value = await page.locator(COMPONENT_NAME).evaluate((el: HTMLKolSwitchElement) => el._ariaDetails);
 			expect(value).toBe('terms-details');
 		});
 
@@ -212,29 +204,21 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 
 			const host = page.locator(COMPONENT_NAME);
-			expect(await host.evaluate((el: HTMLKolInputToggleButtonElement) => el._ariaDetails)).toBe('details-1');
+			expect(await host.evaluate((el: HTMLKolSwitchElement) => el._ariaDetails)).toBe('details-1');
 
-			await host.evaluate((el: HTMLKolInputToggleButtonElement) => {
+			await host.evaluate((el: HTMLKolSwitchElement) => {
 				el._ariaDetails = 'details-2';
 			});
 			await page.waitForChanges();
 
-			expect(await host.evaluate((el: HTMLKolInputToggleButtonElement) => el._ariaDetails)).toBe('details-2');
+			expect(await host.evaluate((el: HTMLKolSwitchElement) => el._ariaDetails)).toBe('details-2');
 		});
 	});
 
-	testInputBehaviorContract<HTMLKolInputToggleButtonElement>({
+	testInputBehaviorContract<HTMLKolSwitchElement>({
 		componentName: COMPONENT_NAME,
-		clickAction: async (input) => {
-			// The input is visually hidden, so a pointer click misses its hit target. Focus comes
-			// first: a real pointer click focuses the input before it fires the click event.
-			await input.evaluate((el: HTMLInputElement) => {
-				el.focus();
-				el.click();
-			});
-		},
 		fillAction: async (input) => {
-			await input.evaluate((el: HTMLInputElement) => el.click());
+			await input.check();
 		},
 		inputSelector: 'input.kol-checkbox__input',
 		pinned: {
@@ -271,7 +255,7 @@ test.describe(COMPONENT_NAME, () => {
 	});
 });
 
-testDomSnapshots('kol-input-toggle-button', [
+testDomSnapshots('kol-switch', [
 	...inputPropVariants({
 		_checked: false,
 	}),

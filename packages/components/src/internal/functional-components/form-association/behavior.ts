@@ -21,8 +21,8 @@ const NODE_TYPE_DOCUMENT_FRAGMENT = 11;
  * button contributes nothing to the form data.
  */
 /**
- * Every `kol-input-*` component reflects its value into a hidden form element. The list is pinned
- * by a spec so a newly added input component cannot silently miss it.
+ * Every `kol-input-*` component, `kol-switch` and `kol-toggle-button` reflect their value into a hidden
+ * form element. A spec pins the list against the tag registry.
  */
 export const ASSOCIATED_TAG_NAMES = new Set([
 	'KOL-COMBOBOX',
@@ -35,12 +35,12 @@ export const ASSOCIATED_TAG_NAMES = new Set([
 	'KOL-INPUT-PASSWORD',
 	'KOL-INPUT-RADIO',
 	'KOL-INPUT-RANGE',
-	'KOL-INPUT-SWITCH',
 	'KOL-INPUT-TEXT',
-	'KOL-INPUT-TOGGLE-BUTTON',
 	'KOL-SELECT',
 	'KOL-SINGLE-SELECT',
+	'KOL-SWITCH',
 	'KOL-TEXTAREA',
+	'KOL-TOGGLE-BUTTON',
 ]);
 
 /** Tells the developer that a form field without a name cannot take part in autocomplete and static submission. */

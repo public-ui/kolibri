@@ -3,8 +3,8 @@
 @use '../mixins/checkbox' as *;
 @use '../mixins/popover-button' as *;
 
-// Theme styles of the checkbox family: `kol-input-checkbox`, `kol-input-switch` and
-// `kol-input-toggle-button` render the same `kol-input-checkbox` DOM and classes as their
+// Theme styles of the checkbox family: `kol-input-checkbox`, `kol-switch` and
+// `kol-toggle-button` render the same `kol-input-checkbox` DOM and classes as their
 // theming contract, so every member adopts this mixin into its own shadow root.
 // Line comments keep the emitted CSS free of the mixin documentation.
 @mixin kol-input-checkbox-theme {
