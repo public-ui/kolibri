@@ -24,7 +24,7 @@ import {
 	KolToolbar,
 	KolTree,
 	KolTreeItem,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import { SampleBlock } from '../components/SampleBlock';
 import { SampleDescription } from '../components/SampleDescription';
 
@@ -32,7 +32,12 @@ import type { KoliBriTableHeaders } from '@public-ui/components';
 import type { FC } from 'react';
 
 export const LabelLang: FC = () => {
-	const defaultLabel = (component: string) => [{ text: component }, { text: 'partly english', lang: 'en' }, { text: ' Label', lang: 'de' }];
+	const defaultLabel = (component: string) => [
+		{ text: 'Bezeichnung für ', lang: 'de' },
+		{ text: 'Component ', lang: 'en' },
+		{ text: component, lang: 'en' },
+		{ text: ' mit unterschiedlichen Sprachauszeichnungen' },
+	];
 
 	const navLinks = [
 		{

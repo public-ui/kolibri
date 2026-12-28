@@ -1,4 +1,13 @@
-import { accessKeyProp, checkboxValueProp, checkedProp, iconsInputCheckboxProp, labelAlignProp, requiredProp, shortKeyProp } from '../../props';
+import {
+	accessKeyProp,
+	ariaExpandedProp,
+	checkboxValueProp,
+	checkedProp,
+	iconsInputCheckboxProp,
+	labelAlignProp,
+	requiredProp,
+	shortKeyProp,
+} from '../../props';
 import type { FormFieldBaseStates } from '../form-field/api';
 import { formFieldBasePropsConfig } from '../form-field/api';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
@@ -8,6 +17,7 @@ export const inputSwitchPropsConfig = {
 	optional: [
 		...formFieldBasePropsConfig.optional,
 		accessKeyProp,
+		ariaExpandedProp,
 		checkboxValueProp,
 		checkedProp,
 		iconsInputCheckboxProp,

@@ -2,10 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-number` (27 props, 3 methods),
- * extracted from the legacy `shadow.tsx` ahead of its skeleton migration (G0 of
- * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`). The migration points the pin to `component.tsx`
- * and adds the schema interface check; the pinned contract stays unchanged.
+ * Pinned public API of `kol-input-number` (27 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -19,6 +16,12 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. The snapshot does not update itself; it is `undefined` before the native control is rendered.',
 	},
 	getValue: {
 		kind: 'method',
@@ -93,13 +96,13 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	},
 	_max: {
 		kind: 'prop',
-		type: 'number | NumberString',
+		type: 'number',
 		required: false,
 		doc: 'Defines the maximum value of the element.',
 	},
 	_min: {
 		kind: 'prop',
-		type: 'number | NumberString',
+		type: 'number',
 		required: false,
 		doc: 'Defines the smallest possible input value.',
 	},
@@ -155,7 +158,7 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	},
 	_step: {
 		kind: 'prop',
-		type: 'number | NumberString',
+		type: 'number',
 		required: false,
 		doc: 'Defines the step size for value changes.',
 	},
@@ -187,7 +190,7 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	},
 	_value: {
 		kind: 'prop',
-		type: 'number | NumberString | null',
+		type: 'number | null',
 		required: false,
 		doc: 'Defines the value of the element.',
 	},
@@ -199,4 +202,4 @@ const KOL_INPUT_NUMBER_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-input-number', component: 'input-number', pinnedApi: KOL_INPUT_NUMBER_PUBLIC_API, schemaInterface: 'InputNumberProps' });
+describePublicApiContract({ tag: 'kol-input-number', component: 'input-number', pinnedApi: KOL_INPUT_NUMBER_PUBLIC_API });

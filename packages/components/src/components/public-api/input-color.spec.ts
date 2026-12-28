@@ -2,10 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-color` (21 props, 3 methods),
- * extracted from the legacy `shadow.tsx` ahead of its skeleton migration (G0 of
- * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`). The migration points the pin to `component.tsx`
- * and adds the schema interface check; the pinned contract stays unchanged.
+ * Pinned public API of `kol-input-color` (21 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_COLOR_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -19,6 +16,12 @@ const KOL_INPUT_COLOR_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. The snapshot does not update itself; it is `undefined` before the native control is rendered.',
 	},
 	getValue: {
 		kind: 'method',
@@ -161,4 +164,4 @@ const KOL_INPUT_COLOR_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-input-color', component: 'input-color', pinnedApi: KOL_INPUT_COLOR_PUBLIC_API, schemaInterface: 'InputColorProps' });
+describePublicApiContract({ tag: 'kol-input-color', component: 'input-color', pinnedApi: KOL_INPUT_COLOR_PUBLIC_API });

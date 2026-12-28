@@ -2,10 +2,8 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-button-link` — byte-identical to the predecessor `shadow.tsx` on the
- * develop branch (19 props + getValue/focus/click), except `_on`'s JSDoc, translated from German
- * to English to match every other prop's documentation (doc-only, no behavior change). `_role`
- * stays declared but, as before, is not forwarded to the inner element.
+ * Pinned public API of `kol-button-link` (20 props plus `getValue()`, `focus()` and `click()`). `_role`
+ * stays declared but is not forwarded to the inner element.
  */
 const KOL_BUTTON_LINK_PUBLIC_API: PublicApiContract = {
 	getValue: {
@@ -49,6 +47,12 @@ const KOL_BUTTON_LINK_PUBLIC_API: PublicApiContract = {
 		type: 'AriaExpandedPropType',
 		required: false,
 		doc: 'Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)',
+	},
+	_ariaLabel: {
+		kind: 'prop',
+		type: 'AriaLabelPropType',
+		required: false,
+		doc: 'Defines the accessible name, decoupled from the visible label. A set value must contain the visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is ignored. Unset, the accessible name falls back to the visible label.',
 	},
 	_ariaSelected: {
 		kind: 'prop',
@@ -147,4 +151,4 @@ const KOL_BUTTON_LINK_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-button-link', component: 'button-link', pinnedApi: KOL_BUTTON_LINK_PUBLIC_API, schemaInterface: 'ButtonLinkProps' });
+describePublicApiContract({ tag: 'kol-button-link', component: 'button-link', pinnedApi: KOL_BUTTON_LINK_PUBLIC_API });

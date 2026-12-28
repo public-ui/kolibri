@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 
-import { KolForm, KolInputPassword } from '@public-ui/react-v19';
+import { KolForm, KolInputPassword } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
@@ -12,13 +12,12 @@ export const InputPasswordShowPassword: FC = () => {
 		<>
 			<SampleDescription>
 				<p>
-					This sample shows KolInputPassword in the variant &quot;visibility-toggle&quot;. It features a button to toggle between a visible and hidden password
-					input.
+					This sample shows KolInputPassword with the &quot;visibility-toggle&quot;. It features a button to toggle between a visible and hidden password input.
 				</p>
 			</SampleDescription>
 
-			<SampleBlock id="show-password">
-				<KolForm className="w-full">
+			<KolForm className="w-full">
+				<SampleBlock id="show-password">
 					<KolInputPassword _placeholder="With 'Show password' button" _label="Password" ref={passwordRef} className="block" _visibilityToggle={true} />
 					<KolInputPassword
 						_placeholder="With 'Show password' button"
@@ -36,8 +35,8 @@ export const InputPasswordShowPassword: FC = () => {
 						_disabled
 						_visibilityToggle={true}
 					/>
-				</KolForm>
-			</SampleBlock>
+				</SampleBlock>
+			</KolForm>
 		</>
 	);
 };

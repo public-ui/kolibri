@@ -1,5 +1,7 @@
 # Known Issues
 
+Known issues that stem from the platform — browser, screen reader and operating system behavior — rather than from KoliBri itself. The German version of this document lives in [KNOWN_ISSUES.de.md](./KNOWN_ISSUES.de.md); both files carry the same content.
+
 ## General
 
 ### Limited support for `aria-description` (WAI-ARIA 1.2)
@@ -12,6 +14,7 @@
 
 - **Fallback:** `_label` and `_hint` work with every screen reader.
 - **Verify with:** NVDA or JAWS on Chromium, where element references are followed.
+- **Same pattern:** the checkbox `_ariaControls` (#11840) pushes `ariaControlsElements` onto the native input the same way — the VoiceOver gap applies there as well.
 - **Reproduce:** Sample route `input-text/aria-details` stacks the control group from plain native markup over `demo-input-light`/`demo-input-shadow` (native web components, see [demo-input-wc.ts](./packages/samples/react/src/@shared/demo-input-wc.ts)) to the KoliBri fields; `table/aria-labelledby` is the equivalent for the table.
 
 [Chromium issue 41469336](https://issues.chromium.org/issues/41469336),
@@ -42,13 +45,17 @@ The browsers mostly feed the attribute into the accessibility tree correctly; th
 [Scott O'Hara: aria-details](https://www.scottohara.me/blog/2018/11/08/aria-details.html),
 [MDN: aria-details](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-details)
 
-## select
-
-### All text inputs
+### Chrome on Windows: empty text inputs do not receive focus
 
 In Chrome on Windows, clicking outside an HTML input but inside a Web Component does not give focus to the input when it is empty. This issue sometimes does not occur if the input already contains a value. We suspect a focus propagation problem related to Web Component behavior.
 
 [🐞 GitHub issue #7713](https://github.com/public-ui/kolibri/issues/7713)
+
+### Auto Complete / Auto Fill: NVDA does not always read out the suggestions
+
+When an input offers autocomplete or autofill suggestions (for example from the browser or a password manager), NVDA does not always read the available options aloud.
+
+[NVDA issue #17360](https://github.com/nvaccess/nvda/issues/17360)
 
 ### NVDA spells out certain words instead of reading them
 
@@ -68,12 +75,28 @@ In Firefox, text selection when using Web Components does not work as expected. 
 
 ## Components
 
-### kol-select
+### kol-dialog
 
-- Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
+KoliBri uses the native `<dialog>` element. The following behavior must be taken into account:
 
-[🐞 GitHub issue #7453](https://github.com/public-ui/kolibri/pull/7453)
-[🐞 GitHub issue #7920](https://github.com/public-ui/kolibri/pull/7920)
+- The `cancel` event is fired when the user aborts the dialog (for example via the ESC key).
+- The `close` event always fires when the dialog is finally closed, regardless of whether it was closed via the API, a form, or after an abort.
+- Calling `event.preventDefault()` in the `cancel` event keeps the dialog open on the first press of the ESC key. However, if the user presses ESC a second time without interacting with the document in the meantime (for example a click), the dialog is force-closed anyway — the user must not be locked in. (This behavior is still quite new and not consistently implemented in all browsers.)
+
+### kol-icon
+
+#### Firefox does not apply `aria-label` and `aria-labelledby`
+
+The use of `aria-label` or `aria-labelledby` on `<kol-icon>` or its nested elements does not work reliably in Firefox. Even applying these attributes directly to `<kol-icon>` has no effect, which points to a browser-specific issue with ARIA support in custom elements or shadow DOM contexts.
+
+- The issue lies in Firefox's handling of ARIA attributes on custom web components or deeply nested elements.
+- This is not related to dynamic announcements (`aria-live`) but specifically to the inability of Firefox to process `aria-label` or `aria-labelledby` correctly in these cases.
+- The issue is browser-specific and does not consistently occur in Chrome, Edge, or Safari.
+
+This is a limitation in Firefox's ARIA implementation. Until it is resolved, alternative strategies like visually hidden text near the element or redundant error messages should be used to ensure accessibility.
+
+[🐞 GitHub issue #7076](https://github.com/public-ui/kolibri/issues/7076),
+[🐞 GitHub issue #7119](https://github.com/public-ui/kolibri/issues/7119)
 
 ### kol-input-color
 
@@ -95,6 +118,100 @@ For full accessibility, consider using predefined colors lists, e.g. using KolSe
 [🐞 GitHub issue #5549](https://github.com/public-ui/kolibri/issues/5549),
 [🐞 GitHub issue #7455](https://github.com/public-ui/kolibri/pull/7455)
 
+### kol-input-date
+
+#### VoiceOver reads date inputs with percentage in Google Chrome
+
+In Google Chrome, when using VoiceOver with empty `date` input fields (no initial value), an unexpected percentage value is read aloud alongside the usual prompt.
+
+Notably, this issue does not occur with Windows Narrator, which handles empty date inputs correctly.
+
+There is a bug report for this issue:
+
+[VoiceOver reads negative percent values for month, day, and year steppers in `<input type="date">`](https://issuetracker.google.com/issues/361250561?pli=1)
+
+#### Firefox: month/year selection in the date picker leaves an incomplete date
+
+The date picker is the native one of the browser. In Firefox, choosing a month or a year in the picker of an empty field fills only that segment, without a day being clicked. The field then shows an incomplete date, in a German locale for example `TT.MM.2024` or `TT.09.JJJJ`, and the user can leave the field without a message. The date picker of Chrome does not fill single segments and always sets a complete date.
+
+As long as the date is incomplete, the native element reports an empty value and marks the input as invalid (`validity.badInput`). KolInputDate passes the empty value on: `_on.onInput`/`onChange`, `getValue()` and the form value deliver `null` or an empty value. No wrong date is taken over. To distinguish an incomplete date from an empty field, the application can read the native validity state via the `getValidity` method.
+
+- **Validation:** KoliBri does not surface native validity messages; messages are set by the application via `_msg` (see [🐞 GitHub issue #10271](https://github.com/public-ui/kolibri/issues/10271)).
+- **Required fields:** with `_required`, the application validation detects the missing value.
+- **Optional fields:** an incomplete date is treated as empty. Tell users the expected format and the requirement in `_label` or `_hint`. The application can detect the state via `getValidity()`: the value stays empty while `badInput` is `true`.
+
+[🐞 GitHub issue #11664](https://github.com/public-ui/kolibri/issues/11664),
+[🐞 GitHub issue #10271](https://github.com/public-ui/kolibri/issues/10271),
+[🐞 GitHub issue #10542](https://github.com/public-ui/kolibri/issues/10542),
+[MDN: `ValidityState.badInput`](https://developer.mozilla.org/en-US/docs/Web/API/ValidityState/badInput)
+
+#### Screen readers announce empty date fields with unexpected role labels
+
+The native HTML element `<input type="date">` consists internally of three spin button segments for day, month, and year (ARIA role `spinbutton`). When the field is empty, the browser assigns these segments the value `0`. Screen readers announce this value together with their respective translation of the role, resulting in unexpected announcements:
+
+- **NVDA in Chrome**: Each segment is announced as "spin button 0".
+- **NVDA in Firefox**: Each segment is announced as "spin button" (without a value).
+- **VoiceOver in Safari**: Each segment is announced as "stepper".
+
+Since the internal segments of the native date input are rendered by the browser and are not accessible via the DOM, KoliBri cannot adjust the announced output.
+
+[🐞 GitHub issue (documentation) #427](https://github.com/public-ui/public-ui.github.io/issues/427)
+
+#### Screen readers announce the year field as "Baujahr" in Google Chrome
+
+In Google Chrome, the screen reader announces the year segment of the date input as "Baujahr" (German for "year of construction") instead of "year". This behavior matches the native `<input type="date">`.
+
+#### The date icon is not 44px × 44px
+
+The native date picker and therefore the native icon is used; its size is determined by the browser.
+
+### kol-input-number and kol-input-date
+
+#### `readonly` not announced in NVDA
+
+The components InputNumber and InputDate render their respective native HTML elements `<input type="number">` and `<input type="date">` which both support the attribute `readonly`. When focusing the element, it's expected that the `readonly` attribute is announced as part of the element description. This isn't the case for NVDA.
+
+[🐞 GitHub issue #5554](https://github.com/public-ui/kolibri/issues/5554) (for number),
+[🐞 GitHub issue #5749](https://github.com/public-ui/kolibri/issues/5749) (for date),
+[🐞 NVDA issue #13672](https://github.com/nvaccess/nvda/issues/13672)
+
+### kol-input-text
+
+The `search` of this component is highly browser-dependent. For example, the close button is either shown or hidden depending on the browser. Accessibility is therefore not achieved.
+
+[🐞 GitHub issue #6307](https://github.com/public-ui/kolibri/issues/6307)
+
+### kol-select
+
+Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
+
+[🐞 GitHub issue #7453](https://github.com/public-ui/kolibri/pull/7453),
+[🐞 GitHub issue #7920](https://github.com/public-ui/kolibri/pull/7920)
+
+#### Screen reader only reads last selected option
+
+KolSelect is using native HTML `<select>`.
+
+When using KolSelect with the `multiple` property, the native HTML `<select>` may cause problems with screen readers. Often the entire selection is not read out, but only the last one. Users can neither perceive how many options are selected nor which ones — finding out requires navigating through all options with the keyboard. Selecting several options also requires a complex key combination (Ctrl plus arrow keys). Reducing the component to a single visible row (CSS `size`) improves the behavior in Chrome, but worsens it in Firefox and Safari. Therefore, the KolSelect has no full accessibility.
+
+**Recommendation:** for multiple selection, prefer a group of checkboxes over the native multi-select.
+
+[🐞 GitHub issue #10789](https://github.com/public-ui/kolibri/issues/10789)
+
+#### Limited styling capabilities for `<select>` and `<option>` elements
+
+[Stackblitz example](https://stackblitz.com/edit/vitejs-vite-nthnce?file=src%2Fstyle.css)
+
+The `<select>` element and its `<option>` tags offer limited styling options. Specifically, states such as "selected", "focus" or "active" cannot be reliably customized using CSS. This leads to challenges in meeting accessibility standards, especially in ensuring sufficient contrast ratios.
+
+**Impact**:
+
+- **Limited customization**: The visual state of dropdown options (e.g., on focus or selection) cannot be consistently customized across all browsers. This makes it difficult to create an accessible visual experience for all users.
+- **Browser-dependent rendering**: The appearance of the `<select>` element varies across browsers and operating systems, resulting in inconsistent user experiences.
+  - Chromium-based browsers [now offer](https://developer.chrome.com/blog/a-customizable-select) the possibility to style `<select>` elements via the CSS property `appearance: base-select`. This also partially changes the [keyboard behavior](https://open-ui.org/components/customizable-select.explainer/#keyboard-behavior). It is possible that the browsers will still make some adjustments in the coming months until the new standard and its accompanying UX have stabilized and become established.
+- **Multiple with `rows=1`**: Browsers also differ greatly here. Chromium browsers display this as a multi-select with a dropdown. Firefox renders a single-line multi-select container — see [🐞 GitHub issue #10453](https://github.com/public-ui/kolibri/issues/10453).
+- **Contrast issues**: Since the contrast of the default dropdown rendering is controlled by the browser, it's not always possible to ensure WCAG-compliant contrast ratios, which may hinder readability for users with visual impairments.
+
 ### kol-table-stateful and kol-table-stateless
 
 #### `aria-sort` changes sometimes not announced in NVDA
@@ -113,76 +230,19 @@ Sticky headers in tables are not supported at the moment, because `position: sti
 [CSSWG Drafts issue](https://github.com/w3c/csswg-drafts/issues/865),
 [Code sample (StackBlitz)](https://stackblitz.com/edit/stackblitz-starters-umfg2y7m)
 
-### kol-input-number and kol-input-date
+### kol-tabs
 
-#### `readonly` not announced in NVDA
+#### NVDA reads newly focused tabs twice
 
-The components InputNumber and InputDate render their respective native HTML elements `<input type="number">` and `<input type="date">` which both support the attribute `readonly`. When focusing the element, it's expected that the `readonly` attribute is announced as part of the element description. This isn't the case for NVDA.
+When the tab elements receive focus via <kbd>Tab</kbd>, NVDA announces the newly focused element twice.
 
-[🐞 GitHub issue #5554](https://github.com/public-ui/kolibri/issues/5554) (For number),
-[🐞 GitHub issue #5749](https://github.com/public-ui/kolibri/issues/5749) (For date),
-[🐞 NVDA issue #13672](https://github.com/nvaccess/nvda/issues/13672)
-
-### kol-input-date
-
-#### VoiceOver reads date inputs with percentage in Google Chrome
-
-In Google Chrome, when using VoiceOver with empty `date` input fields (no initial value), an unexpected percentage value is read aloud alongside the usual prompt.
-
-Notably, this issue does not occur with Windows Narrator, which handles empty date inputs correctly.
-
-There is a bug report for this issue:
-
-[VoiceOver reads negative percent values for month, day, and year steppers in `<input type="date">`](https://issuetracker.google.com/issues/361250561?pli=1)
-
-### kol-input-text
-
-The `search` of this component is highly browser-dependent. For example, the close button is either shown or hidden depending on the browser. Accessibility is therefore not achieved.
-
-[🐞 GitHub issue #6307](https://github.com/public-ui/kolibri/issues/6307)
-
-### kol-select
-
-#### Screen reader only reads last selected option
-
-KolSelect is using native HTML `<select>`.
-
-When using KolSelect with the `multiple` property, the native HTML `<select>` may cause problems with screen readers. Often the entire selection is not read out, but only the last one. Therefore, the KolSelect has no full accessibility.
-
-#### Limited styling capabilities for `<select>` and `<option>` elements
-
-[Stackblitz example](https://stackblitz.com/edit/vitejs-vite-nthnce?file=src%2Fstyle.css)
-
-The `<select>` element and its `<option>` tags offer limited styling options. Specifically, states such as "selected", "focus" or "active" cannot be reliably customized using CSS. This leads to challenges in meeting accessibility standards, especially in ensuring sufficient contrast ratios.
-
-**Impact**:
-
-- **Limited customization**: The visual state of dropdown options (e.g., on focus or selection) cannot be consistently customized across all browsers. This makes it difficult to create an accessible visual experience for all users.
-- **Browser-dependent rendering**: The appearance of the `<select>` element varies across browsers and operating systems, resulting in inconsistent user experiences.
-- **Contrast issues**: Since the contrast of the default dropdown rendering is controlled by the browser, it's not always possible to ensure WCAG-compliant contrast ratios, which may hinder readability for users with visual impairments.
-
-### kol-icon
-
-#### Firefox accessibility issue with `aria-label`
-
-The use of `aria-label` or `aria-labelledby` on `<kol-icon>` or its nested elements does not work reliably in Firefox. Even applying these attributes directly to `<kol-icon>` has no effect, which points to a browser-specific issue with ARIA support in custom elements or shadow DOM contexts.
-
-##### Key points
-
-- The issue lies in Firefox's handling of ARIA attributes on custom web components or deeply nested elements.
-- This is not related to dynamic announcements (`aria-live`) but specifically to the inability of Firefox to process `aria-label` or `aria-labelledby` correctly in these cases.
-- The issue is browser-specific and does not consistently occur in Chrome, Edge, or Safari.
-
-##### Conclusion
-
-This is a limitation in Firefox’s ARIA implementation. Until it is resolved, alternative strategies like visually hidden text near the element or redundant error messages should be used to ensure accessibility.
-
-[🐞 GitHub issue #7076](https://github.com/public-ui/kolibri/issues/7076),
-[🐞 GitHub issue #7119](https://github.com/public-ui/kolibri/issues/7119)
+[NVDA issue #21166](https://github.com/nvaccess/nvda/issues/21166)
 
 ### Toaster
 
 > **Deprecated** — The `kol-toast-container` component and `ToasterService` are deprecated and will be removed in the next major version. See [#8372](https://github.com/public-ui/kolibri/issues/8372) and [#9110](https://github.com/public-ui/kolibri/issues/9110). Use [`kol-alert`](./packages/components/src/components/alert) for inline notifications and [`kol-dialog`](./packages/components/src/components/dialog) for interactive messages instead.
+
+Toasts are rendered in a container that is appended as the first element of `<body>` and elevated with a high `z-index`. When [modal dialogs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) are used, they are rendered above toasts on the [top layer](https://developer.mozilla.org/en-US/docs/Glossary/Top_layer). Toast messages are therefore always blocked by modal dialogs. We recommend avoiding toasts in modals entirely and giving feedback directly within the modal.
 
 #### Why toast notifications are fundamentally inaccessible
 

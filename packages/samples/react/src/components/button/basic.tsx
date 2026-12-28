@@ -1,4 +1,4 @@
-import { KolButton } from '@public-ui/react-v19';
+import { KolButton } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
@@ -63,6 +63,13 @@ export const ButtonBasic: FC = () => {
 								return <KolButton _hideLabel _icons="kolicon-settings" _label={`${element}`} _variant={element} key={element} _on={dummyEventHandler} />;
 							})
 						)}
+					</div>
+				</SampleBlock>
+
+				<SampleBlock id="aria-label" heading="Decoupled accessible name" fitContent>
+					<div className="flex flex-wrap gap-4 items-center">
+						<KolButton _icons="kolicon-cross" _hideLabel _label="Entferne Filter" _ariaLabel="Entferne Filter Name" _on={dummyEventHandler} />
+						<KolButton _label="Save" _ariaLabel="Save Rechnung 4711" _on={dummyEventHandler} />
 					</div>
 				</SampleBlock>
 

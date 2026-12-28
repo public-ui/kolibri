@@ -31,7 +31,7 @@ import {
 	KolTabs,
 	KolTextarea,
 	KolVersion,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import type { ComponentProps, FC } from 'react';
 import React from 'react';
 
@@ -242,7 +242,7 @@ export const HandoutBasic: FC = () => {
 				<KolCard className="col-span-6 sm:col-span-6 md:col-span-3 xl:col-span-2" _label="Abbreviation and Progress" _level={2}>
 					<div slot="" className="grid gap-2 p-2">
 						<p>
-							I am <KolAbbr>e.g.</KolAbbr> an abbreviation.
+							The <KolAbbr _label="Web Content Accessibility Guidelines">WCAG</KolAbbr> describe accessible web content.
 						</p>
 						<KolProgress _variant="bar" _max={100} _value={33} _label="Progress" />
 						<KolProgress _variant="cycle" _max={100} _value={66} _label="Progress" />

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { KolBadge } from '@public-ui/react-v19';
+import { KolBadge } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 

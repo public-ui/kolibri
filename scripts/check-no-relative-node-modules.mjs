@@ -13,8 +13,11 @@ import path from 'node:path';
 const FORBIDDEN = /node_modules\/(@[\w.-]+\/)?[\w.-]+\//;
 
 // Legitimate exceptions: internal, private (never published) build-only packages,
-// whose scripts only ever run inside the workspace where the relative path resolves.
+// whose scripts only ever run inside the workspace where the relative path resolves,
+// and the KoliBri 1 project the CLI migrates in its end-to-end test.
 const ALLOW = [
+	{ pkg: 'kolibri-v1-react', script: 'prepare:components' },
+	{ pkg: 'kolibri-v1-react', script: 'prepare:themes' },
 	{ pkg: '@public-ui/icons', script: 'svg-fixer' },
 	{ pkg: '@public-ui/ecl-icons', script: 'svg-fixer' },
 ];

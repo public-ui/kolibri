@@ -1,5 +1,5 @@
 import type { KoliBriTableCell, KoliBriTableSelection, KoliBriTableSelectionKeys } from '@public-ui/components';
-import { createReactRenderElement, KolButton, KolTableStateless } from '@public-ui/react-v19';
+import { createReactRenderElement, KolButton, KolTableStateless } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
 import { useAlert } from '../../hooks/useAlert';

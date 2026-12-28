@@ -1,7 +1,7 @@
 // DrawerScrolled Class
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react-v19';
+import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 import { SampleDescription } from '../SampleDescription';
@@ -126,7 +126,7 @@ export const DrawerScrolled: FC = () => {
 					)}
 				</KolDrawer>
 
-				<KolButton _label="Open scrollable drawer" _on={{ onClick: () => drawerElement.current?.open() }} />
+				<KolButton _label="Open scrollable drawer" _on={{ onClick: () => drawerElement.current?.showModal() }} />
 			</div>
 		</>
 	);

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { KolDetails } from '@public-ui/react-v19';
+import { KolDetails } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { SampleBlock } from '../SampleBlock';

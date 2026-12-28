@@ -14,9 +14,18 @@
 				border: 2px solid ButtonBorder;
 			}
 
+			&--disabled {
+				opacity: 0.7;
+			}
+
 			&--disabled &__text {
 				color: GrayText;
 				border-color: GrayText;
+			}
+
+			&__interactive-element:focus-visible {
+				outline: 2px solid CanvasText;
+				outline-offset: 2px;
 			}
 		}
 
@@ -41,6 +50,60 @@
 		textarea:disabled {
 			color: GrayText;
 			border-color: GrayText;
+		}
+
+		.kol-form-field--disabled {
+			opacity: 0.7;
+
+			.kol-form-field__label,
+			.kol-input-container__filename {
+				color: GrayText;
+			}
+
+			.kol-input-container {
+				color: GrayText;
+				border-color: GrayText;
+			}
+		}
+
+		.kol-field-control--disabled .kol-field-control__label {
+			color: GrayText;
+		}
+
+		.kol-checkbox {
+			&--checked &__input,
+			&--indeterminate &__input {
+				color: SelectedItem;
+
+				&.kol-input--disabled {
+					color: GrayText;
+					border-color: GrayText;
+
+					&::after {
+						color: GrayText;
+					}
+				}
+			}
+		}
+
+		.kol-input-range {
+			&__input {
+				border: 1px solid CanvasText;
+
+				&::-webkit-slider-thumb {
+					background-color: CanvasText;
+					border: 1px solid CanvasText;
+				}
+			}
+
+			.kol-input--disabled {
+				border: 1px solid GrayText;
+
+				&::-webkit-slider-thumb {
+					background-color: GrayText;
+					border: 1px solid GrayText;
+				}
+			}
 		}
 
 		.kol-card,
@@ -91,12 +154,15 @@
 			}
 		}
 
-		/* focus styles */
-		.kol-button__interactive-element,
-		.kol-link__interactive-element {
-			&:focus-visible {
-				outline: 2px solid Highlight;
-				outline-offset: 2px;
+		.kol-tabs__button-group .kol-button__interactive-element[aria-selected='true'] {
+			outline: 3px solid Highlight;
+			outline-offset: -3px;
+
+			/* The outline sits on the wrapper, but only the inner button can receive focus.
+						   Matching `:focus-visible` on the wrapper itself would never fire, so the
+						   focused state has to be detected through the interactive element. */
+			&:has(.kol-button__interactive-element:focus-visible) {
+				outline-style: dashed;
 			}
 		}
 	}

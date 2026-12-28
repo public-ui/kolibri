@@ -19,7 +19,7 @@
  * status workflow counts only the newest one per reviewer (review-status.mjs). A dismissed review
  * does not count (update-review.mjs).
  *
- * The review page (packages/tools/visual-tests/review-ui) writes this format; the status workflow
+ * The review page (packages/tools/visual-review) writes this format; the status workflow
  * reads it. Keep both in sync.
  */
 export const MARKER = 'visual-review:v1';

@@ -18,6 +18,7 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import applyPassesRequired from './rules/apply-passes-required.js';
+import decoratorOnOwnLine from './rules/decorator-on-own-line.js';
 import noTranslateCastOrConcat from './rules/no-translate-cast-or-concat.js';
 import propOptionalRequiresInitializer from './rules/prop-optional-requires-initializer.js';
 import propRequiredNoInitializer from './rules/prop-required-no-initializer.js';
@@ -29,6 +30,7 @@ import requireBarrelImport from './rules/require-barrel-import.js';
 export const kolibriPlugin = {
 	rules: {
 		'apply-passes-required': applyPassesRequired,
+		'decorator-on-own-line': decoratorOnOwnLine,
 		'prop-required-no-initializer': propRequiredNoInitializer,
 		'prop-optional-requires-initializer': propOptionalRequiresInitializer,
 		'require-barrel-import': requireBarrelImport,
@@ -47,6 +49,51 @@ export const defaultIgnores = ['dist/**', 'node_modules/**', '**/assets/**'];
 export const baseRules = {
 	eqeqeq: 'error',
 };
+
+/**
+ * All custom KoliBri rules are on by default: a package that uses the shared
+ * presets gets every rule activated, and switching a rule off in its own
+ * `rules` block is the explicit opt-out.
+ */
+export const kolibriGlobalRules = {
+	'kolibri/decorator-on-own-line': 'error',
+	'kolibri/no-translate-cast-or-concat': 'error',
+};
+
+/**
+ * Config blocks for the custom rules that follow the component package layout.
+ * The file patterns only match inside @public-ui/components, so the rules stay
+ * inert in every other package without further configuration.
+ *
+ * @returns {import('eslint').Linter.Config[]}
+ */
+export function kolibriComponentConfigs() {
+	return [
+		// Requiredness must be threaded into apply — scoped to the web component layer. Appliers
+		// outside a component config (items, behaviors, resolve-props) deliberately omit it.
+		{
+			files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/form-field/base-web-component.tsx'],
+			plugins: {
+				kolibri: kolibriPlugin,
+			},
+			rules: {
+				'kolibri/apply-passes-required': 'error',
+				'kolibri/prop-required-no-initializer': 'error',
+				'kolibri/prop-optional-requires-initializer': 'error',
+			},
+		},
+		// Barrel import rule – keep the existing non-Skeleton scope separate from the Skeleton boundary rules.
+		{
+			files: ['src/internals/**/*.{ts,tsx}', 'src/components/avatar/*.tsx'],
+			plugins: {
+				kolibri: kolibriPlugin,
+			},
+			rules: {
+				'kolibri/require-barrel-import': 'error',
+			},
+		},
+	];
+}
 
 /**
  * Recommended rule sets of @typescript-eslint. The plugin exposes its presets in
@@ -86,8 +133,12 @@ export function nodeConfig({ files = ['src/**/*.{js,mjs}'], ignores = [], rules 
 					sourceType: 'module',
 				},
 			},
+			plugins: {
+				kolibri: kolibriPlugin,
+			},
 			rules: {
 				...js.configs.recommended.rules,
+				...kolibriGlobalRules,
 				...baseRules,
 				...rules,
 			},
@@ -140,6 +191,7 @@ export function typescriptConfig({
 			},
 			plugins: {
 				'@typescript-eslint': tsPlugin,
+				kolibri: kolibriPlugin,
 			},
 			rules: {
 				// Standard recommended rules apply to every TypeScript package.
@@ -152,9 +204,13 @@ export function typescriptConfig({
 				// Monorepo-wide convention: ignore underscore-prefixed args and intentionally unused caught errors.
 				'@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', caughtErrors: 'none', ignoreRestSiblings: true }],
 				...baseRules,
+				...kolibriGlobalRules,
 				...rules,
 			},
 		},
+		// The component-scoped custom rules ride along with every TypeScript preset; their
+		// file patterns keep them inert outside @public-ui/components.
+		...kolibriComponentConfigs(),
 	];
 }
 

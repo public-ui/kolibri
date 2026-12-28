@@ -2,10 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-date` (27 props, 4 methods),
- * extracted from the legacy `shadow.tsx` ahead of its skeleton migration (G0 of
- * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`). The migration points the pin to `component.tsx`
- * and adds the schema interface check; the pinned contract stays unchanged.
+ * Pinned public API of `kol-input-date` (27 props, 5 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_INPUT_DATE_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -19,6 +16,12 @@ const KOL_INPUT_DATE_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. It is `undefined` before the native control is rendered. While a date is incomplete, the value stays empty and `badInput` is `true`, so the application can distinguish both states and set its own message.',
 	},
 	getValue: {
 		kind: 'method',
@@ -155,7 +158,7 @@ const KOL_INPUT_DATE_PUBLIC_API: PublicApiContract = {
 	},
 	_step: {
 		kind: 'prop',
-		type: 'number | NumberString',
+		type: 'number',
 		required: false,
 		doc: 'Defines the step size for value changes.',
 	},
@@ -206,4 +209,4 @@ const KOL_INPUT_DATE_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-input-date', component: 'input-date', pinnedApi: KOL_INPUT_DATE_PUBLIC_API, schemaInterface: 'InputDateProps' });
+describePublicApiContract({ tag: 'kol-input-date', component: 'input-date', pinnedApi: KOL_INPUT_DATE_PUBLIC_API });

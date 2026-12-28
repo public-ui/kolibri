@@ -1,7 +1,8 @@
-import { Buffer } from 'buffer';
-
 import { expect, type Page } from '@playwright/test';
 import { type E2EPage, test } from '@stencil/playwright';
+import { Buffer } from 'buffer';
+
+import { testGetValidity } from '../../e2e/get-validity';
 import {
 	callback,
 	EXPERIMENTAL_MODE_HEAD,
@@ -29,6 +30,7 @@ const fillAction: FillAction = async (page) => {
 
 test.describe(COMPONENT_NAME, () => {
 	testInputMessage<HTMLKolInputFileElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputFileElement>(COMPONENT_NAME);
 
 	test.describe('Callbacks and Events', () => {
 		test('should call onFocus callback and emit focus event when input receives focus', async ({ page }) => {
@@ -259,7 +261,7 @@ test.describe(COMPONENT_NAME, () => {
 		});
 
 		/* A drop sets the filename but not the `--has-file` modifier, and emits `change` before `input` — unlike a
-		   selection in the native dialog (#10865). The tests pin that state through the skeleton migration. */
+		   selection in the native dialog (#10865). The tests pin that state. */
 		test('shows the name of a dropped file without marking it as selected', async ({ page }) => {
 			await page.setContent('<kol-input-file _label="File"></kol-input-file>');
 

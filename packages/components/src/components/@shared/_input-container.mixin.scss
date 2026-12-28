@@ -17,6 +17,8 @@
 
 		&__container {
 			position: relative;
+			// The container is a click area above the adornments and a stacking context for the tooltips
+			// of its text. Themes anchor absolutely positioned descendants on it, e.g. the select chevron.
 			z-index: 1;
 		}
 
@@ -28,6 +30,12 @@
 				display: grid;
 				place-items: center;
 			}
+		}
+
+		&__smart-button {
+			position: relative;
+			// the smart button lies above the container
+			z-index: 2;
 		}
 	}
 }

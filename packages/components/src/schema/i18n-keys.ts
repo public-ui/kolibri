@@ -18,8 +18,10 @@ export enum KeyEnum {
 	error,
 	'error-list',
 	'error-list-message',
+	filter,
 	'filename-text',
 	'form-description',
+	'form-field-error-addon',
 	'hide-password',
 	info,
 	'kolibri-logo',
@@ -69,7 +71,6 @@ export enum KeyEnum {
 	'table-settings-not-move',
 	'table-sort-order',
 	'table-visible-range',
-	'toast-close-all',
 	version,
 	warning,
 }

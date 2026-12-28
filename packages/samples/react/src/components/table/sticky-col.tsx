@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React from 'react';
 
 import type { KoliBriTableHeaders, KoliBriTableSelection } from '@public-ui/components';
-import { KolTableStateful } from '@public-ui/react-v19';
+import { KolTableStateful } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 import { COMPLEX_DATA } from './test-complex-data';
@@ -46,6 +46,7 @@ export const TableStickyCol: FC = () => (
 				className="block"
 				_selection={selection}
 				_fixedCols={[2, 1]}
+				style={{ maxWidth: '70vw' }}
 			/>
 		</SampleBlock>
 	</>

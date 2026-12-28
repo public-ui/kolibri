@@ -8,7 +8,6 @@ import type {
 	KoliBriTableHeaders,
 	KoliBriTableSelection,
 	KoliBriTableSelectionKeys,
-	TableHeaderCells,
 } from '../../../schema';
 
 /** One sorted column; the order of the entries is the sort priority. */
@@ -53,10 +52,11 @@ export function changeCellSort(sortData: SortData[], headerCell: KoliBriTableHea
 }
 
 /**
- * Reads the initial sort from the `sortDirection` of the header cells. Each header row starts the sort
- * anew, so the last row with a sortable cell defines it. Without `allowMultiSort` only the first sorted
- * cell of that row counts. `hasSortedCells` reports whether any row has a sorted cell; `missingKey`
- * reports whether a sortable cell lacks its `key`.
+ * Reads the initial sort from the `sortDirection` of the header cells. Each header row that contains a
+ * sortable cell starts the sort anew, so the last such row defines it; a row without a sortable cell keeps
+ * the sort of the rows before it. Without `allowMultiSort` only the first sorted cell of that row counts.
+ * `hasSortedCells` reports whether any row has a sorted cell; `missingKey` reports whether a sortable cell
+ * lacks its `key`.
  */
 export function initializeSortFromHeaders(
 	headers: KoliBriTableHeaders,
@@ -66,7 +66,8 @@ export function initializeSortFromHeaders(
 	let hasSortedCells = false;
 	let missingKey = false;
 	const applySort = (cells: KoliBriTableHeaderCellWithLogic[]) => {
-		sortData = [];
+		const rowSort: SortData[] = [];
+		let hasSortableCell = false;
 		cells.forEach((cell) => {
 			if (!isDefaultCell(cell)) {
 				return;
@@ -75,18 +76,21 @@ export function initializeSortFromHeaders(
 				missingKey = true;
 				return;
 			}
-			const key = cell.key;
-			if (!key) {
+			if (!cell.key || typeof cell.compareFn !== 'function') {
 				return;
 			}
+			hasSortableCell = true;
 			const direction = cell.sortDirection;
-			if ((direction === 'ASC' || direction === 'DESC') && typeof cell.compareFn === 'function') {
-				if (allowMultiSort || sortData.length === 0) {
-					sortData.push({ label: cell.label, key, compareFn: cell.compareFn, direction });
-				}
+			if (direction === 'ASC' || direction === 'DESC') {
 				hasSortedCells = true;
+				if (allowMultiSort || rowSort.length === 0) {
+					rowSort.push({ label: cell.label, key: cell.key, compareFn: cell.compareFn, direction });
+				}
 			}
 		});
+		if (hasSortableCell) {
+			sortData = rowSort;
+		}
 	};
 	headers.horizontal?.forEach(applySort);
 	headers.vertical?.forEach(applySort);
@@ -195,6 +199,26 @@ export function headerKeysChanged(previous: KoliBriTableHeaders, next: KoliBriTa
 	return previousKeys.length !== nextKeys.length || previousKeys.some((key, index) => key !== nextKeys[index]);
 }
 
+/** Whether any header cell declares a sort direction. */
+export function hasDeclaredSort(headers: KoliBriTableHeaders): boolean {
+	return [headers.horizontal, headers.vertical].some((directions) => directions?.some((row) => row.some((cell) => cell.sortDirection !== undefined)));
+}
+
+/**
+ * Whether a non-structural re-set re-declares the direction of the currently sorted column — only
+ * then does the re-set replace that direction instead of leaving the active sort untouched. An
+ * empty active sort makes any declared sort active.
+ */
+export function redeclaresActiveSort(next: KoliBriTableHeaders, sortData: SortData[]): boolean {
+	const active = sortData.find((entry) => entry.direction);
+	if (!active) {
+		return hasDeclaredSort(next);
+	}
+	return [next.horizontal, next.vertical].some((directions) =>
+		directions?.some((row) => row.some((cell) => cell?.key === active.key && cell.sortDirection !== undefined)),
+	);
+}
+
 /**
  * Lays the header cells adjusted in the settings menu (order, visibility, width, …) over the horizontal
  * header cells of `_headers`, matched by `key`. The logic fields such as `compareFn` always come from
@@ -214,7 +238,7 @@ export function mergeAdjustedHeaderCells(headers: KoliBriTableHeaders, adjusted:
 		row.map((cell) => {
 			const original = cell?.key ? originalByKey.get(cell.key) : undefined;
 			if (!original) {
-				return cell as KoliBriTableHeaderCellWithLogic;
+				return cell;
 			}
 			const merged = { ...original };
 			if (cell.visible !== undefined) merged.visible = cell.visible;
@@ -233,11 +257,11 @@ export function mergeAdjustedHeaderCells(headers: KoliBriTableHeaders, adjusted:
  */
 export function buildHeaderCells(
 	headers: KoliBriTableHeaders,
-	adjustedHeaderCells: TableHeaderCells | undefined,
+	adjustedHeaderCells: KoliBriTableHeaders | undefined,
 	sortData: SortData[],
 	disableSort: boolean,
 	allowMultiSort: boolean,
-): TableHeaderCells {
+): KoliBriTableHeaders {
 	const overlaySortState = (cell: KoliBriTableHeaderCellWithLogic) =>
 		cell
 			? {

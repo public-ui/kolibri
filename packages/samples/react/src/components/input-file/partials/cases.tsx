@@ -1,5 +1,5 @@
 import type { Components } from '@public-ui/components';
-import { KolInputFile } from '@public-ui/react-v19';
+import { KolInputFile } from '@public-ui/react';
 import React, { forwardRef } from 'react';
 
 import { ERROR_MSG, HINT_MSG } from '../../../shares/constants';
@@ -28,19 +28,6 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputFile
-					{...props}
-					_label="Upload file (Black background test)"
-					_icons={{
-						left: {
-							icon: 'kolicon-up',
-						},
-					}}
-					_touched
-					_on={handleOn}
-				/>
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolInputFile
 					{...props}
@@ -54,7 +41,12 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 						},
 					}}
 					_touched
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
+					_on={handleOn}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>
@@ -80,6 +72,26 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 			</SampleBlock>
 			<SampleBlock {...block('short-key')}>
 				<KolInputFile {...props} _label="With short key" _shortKey="s" />
+			</SampleBlock>
+		</div>
+	);
+});
+
+export const InputFileCasesDragnDrop = forwardRef<HTMLKolInputFileElement, InputFileCasesProps>(function InputFileCases({ blockIdPrefix, ...props }) {
+	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}` });
+	return (
+		<div className="grid gap-4">
+			<SampleBlock {...block('accept')}>
+				<KolInputFile {...props} _label="Accept" _touched />
+			</SampleBlock>
+			<SampleBlock {...block('accept-multiple')}>
+				<KolInputFile {...props} _label="Accept multiple" _multiple _touched />
+			</SampleBlock>
+			<SampleBlock {...block('accept-disabled')}>
+				<KolInputFile {...props} _label="Accept disabled" _disabled _touched />
+			</SampleBlock>
+			<SampleBlock {...block('accept-multiple-disabled')}>
+				<KolInputFile {...props} _label="Accept multiple disabled" _multiple _disabled _touched />
 			</SampleBlock>
 		</div>
 	);

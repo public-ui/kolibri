@@ -2,10 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-textarea` (28 props, 3 methods),
- * extracted from the legacy `shadow.tsx` ahead of its skeleton migration (G0 of
- * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`). The migration points the pin to `component.tsx`
- * and adds the schema interface check; the pinned contract stays unchanged.
+ * Pinned public API of `kol-textarea` (28 props, 4 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -19,6 +16,12 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		type: '',
 		required: false,
 		doc: 'Sets focus on the internal element.',
+	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. The snapshot does not update itself; it is `undefined` before the native control is rendered.',
 	},
 	getValue: {
 		kind: 'method',
@@ -36,7 +39,7 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'AdjustHeightPropType',
 		required: false,
-		doc: 'Adjusts the height of the element to its content. @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved',
+		doc: 'Adjusts the height of the element to its content. The native resize grip is mouse-only, so keyboard users cannot resize the textarea with it — this option grows the textarea with the input instead. @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved',
 		default: 'false',
 	},
 	_ariaDetails: {
@@ -49,7 +52,7 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 		kind: 'prop',
 		type: 'DisabledPropType',
 		required: false,
-		doc: 'Makes the element not focusable and ignore all events.',
+		doc: 'Makes the element not focusable and ignore all events. A disabled field is skipped when tabbing through the form, so screen readers do not announce it while tabbing — use `_readOnly` instead when its content must stay readable for everyone.',
 		default: 'false',
 	},
 	_hasCounter: {
@@ -208,4 +211,4 @@ const KOL_TEXTAREA_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-textarea', component: 'textarea', pinnedApi: KOL_TEXTAREA_PUBLIC_API, schemaInterface: 'TextareaProps' });
+describePublicApiContract({ tag: 'kol-textarea', component: 'textarea', pinnedApi: KOL_TEXTAREA_PUBLIC_API });

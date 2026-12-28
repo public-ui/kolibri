@@ -2,8 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-pagination` (11 props, 0 methods), extracted from the legacy `shadow.tsx`
- * before its skeleton migration (#9590); the pin checks `component.tsx` against `PaginationProps`.
+ * Pinned public API of `kol-pagination` (11 props, 0 methods), #9590.
  */
 const KOL_PAGINATION_PUBLIC_API: PublicApiContract = {
 	_boundaryCount: {
@@ -12,12 +11,6 @@ const KOL_PAGINATION_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: 'Defines the amount of pages to show next to the outer arrow buttons.',
 		default: '1',
-	},
-	_customClass: {
-		kind: 'prop',
-		type: 'CustomClassPropType',
-		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set.',
 	},
 	_hasButtons: {
 		kind: 'prop',
@@ -80,4 +73,4 @@ const KOL_PAGINATION_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-pagination', component: 'pagination', pinnedApi: KOL_PAGINATION_PUBLIC_API, schemaInterface: 'PaginationProps' });
+describePublicApiContract({ tag: 'kol-pagination', component: 'pagination', pinnedApi: KOL_PAGINATION_PUBLIC_API });

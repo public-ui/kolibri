@@ -1,7 +1,7 @@
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import type { AlignPropType, IconsPropType, InternalButtonProps, LabelWithExpertSlotPropType, PopoverButtonProps } from '../../../schema';
-import { createUniqueId, nonce } from '../../../utils/dev.utils';
+import type { AlignPropType, IconsPropType, InternalButtonProps, LabelPropType, PopoverButtonProps } from '../../../schema';
+import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
@@ -9,7 +9,7 @@ import {
 	disabledProp,
 	hideLabelProp,
 	inlineProp,
-	labelWithExpertSlotProp,
+	labelProp,
 	popoverAlignProp,
 	spanIconsProp,
 	tooltipAlignProp,
@@ -30,7 +30,7 @@ import type { PopoverButtonFCProps } from './component';
  *
  * It exists because `PopoverButtonFC` is stateless while the popover is not — the toggle
  * behavior, the open state, the tooltip behavior and three element refs have to live somewhere.
- * `BasePopoverButtonWebComponent` owns exactly that for the `kol-popover-button` elements, but a
+ * `KolPopoverButton` owns exactly that for its own button, but a
  * component that embeds the popover button *next to* its own button (`kol-split-button`) needs a
  * second, independent set of them and cannot inherit it. The item is a plain object with closures,
  * like `breadcrumb/link-item.ts`, so the embedding component composes it instead of inheriting it.
@@ -73,7 +73,7 @@ export type PopoverButtonItemOptions = {
 	/** Icon classnames of the toggle button. */
 	icons?: IconsPropType;
 	/** Visible or semantic label of the toggle button. */
-	label?: LabelWithExpertSlotPropType;
+	label?: LabelPropType;
 	/** Where to show the popover preferably. */
 	popoverAlign?: AlignPropType;
 	/** Writes the embedding component's reactive open state. */
@@ -118,7 +118,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 	buttonTypeProp.apply('button', (v) => {
 		props.type = v;
 	});
-	labelWithExpertSlotProp.apply(options.label, (v) => {
+	labelProp.apply(options.label, (v) => {
 		props.label = v;
 	});
 	// An invalid `popoverAlign` is ignored, so the behavior loads with the default then.
@@ -132,7 +132,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		props.variant = v;
 	});
 
-	props.ariaDescriptionId = nonce();
+	props.ariaDescriptionId = createUniqueId('aria-description');
 	props.popoverId = createUniqueId('popover');
 
 	const dispatch = (event: KolEvent): void => {
@@ -188,7 +188,6 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		);
 		props.accessKey = resolved.accessKey;
 		props.ariaDescription = resolved.ariaDescription;
-		props.customClass = resolved.customClass;
 		props.disabled = resolved.disabled;
 		props.hideLabel = resolved.hideLabel;
 		props.icons = resolved.icons;
@@ -201,7 +200,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		props.tooltipAlign = resolved.tooltipAlign;
 		props.type = resolved.type;
 		props.variant = resolved.variant;
-		popoverAlignProp.apply(popoverButtonProps._popoverAlign ?? 'bottom', (v) => {
+		popoverAlignProp.apply(popoverButtonProps._popoverAlign ?? popoverAlignProp.getDefaultValue(), (v) => {
 			props.popoverAlign = v;
 			popoverBehavior.watchAlign(v);
 		});

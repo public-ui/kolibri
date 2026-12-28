@@ -25,9 +25,9 @@ describe('GenericRenameTagNameTask', () => {
 		assert.ok(htmlContent.includes('kol-button'));
 	});
 
-	it('renames react component tags (PascalCase) and imports for react, react-v19, and vue', () => {
+	it('renames react component tags (PascalCase) and imports for react, react-legacy, react-v19, and vue', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
-		const packages = ['react', 'react-v19', 'vue'];
+		const packages = ['react', 'react-legacy', 'react-v19', 'vue'];
 
 		packages.forEach((pkg) => {
 			const tsxPath = path.join(tmpDir, `component-${pkg}.tsx`);

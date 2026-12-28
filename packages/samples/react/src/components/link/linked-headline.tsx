@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React from 'react';
 
-import { KolHeading, KolLink } from '@public-ui/react-v19';
+import { KolHeading, KolLink } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 export const LinkHeadline: FC = () => (

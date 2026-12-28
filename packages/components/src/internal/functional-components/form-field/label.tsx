@@ -1,10 +1,12 @@
 import { h, type FunctionalComponent as FC } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
+
 import { translate } from '../../../i18n';
 import type { LabelLangSegmentsPropType } from '../../../schema';
 import { buildBadgeTextString } from '../../../schema';
 import clsx from '../../../utils/clsx';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
+import { md } from '../../../utils/markdown';
 import type { PopoverButtonFCProps } from '../popover-button/component';
 import { PopoverButtonFC } from '../popover-button/component';
 import { SpanFC } from '../span/component';
@@ -77,7 +79,7 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 				   line box, which sets the height of the label row. */
 				<span>
 					<PopoverButtonFC {...infoPopover.popoverButton}>
-						<div class="kol-popover-button__popover--styled">{infoPopover.content}</div>
+						<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
 					</PopoverButtonFC>
 				</span>
 			)}

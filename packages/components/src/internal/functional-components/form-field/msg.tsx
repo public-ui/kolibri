@@ -1,31 +1,34 @@
 import { type FunctionalComponent as FC, h } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
-import type { AlertPropType, IdPropType, MsgPropType, Stringified } from '../../../schema';
-import { normalizeMsg } from '../../../schema';
+
+import { translate } from '../../../i18n';
+import type { AlertPropType, IdPropType, LabelLangSegmentsPropType, MsgPropType, Stringified } from '../../../schema';
+import { normalizeMsg, trimLabel } from '../../../schema';
 import clsx from '../../../utils/clsx';
-import { createRelatedUniqueId, createUniqueId, nonce } from '../../../utils/dev.utils';
+import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { AlertFC } from '../alert/component';
 
 export type FormFieldMsgFCProps = JSXBase.HTMLAttributes<HTMLElement> & {
 	alert?: AlertPropType;
 	hideMsg?: boolean;
+	label?: LabelLangSegmentsPropType;
 	msg?: Stringified<MsgPropType>;
 	id: IdPropType;
 };
 
 /** Validation message of a form field, rendered as an inline alert. */
-export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, msg, id, class: classNames, ...other }) => {
+export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, label, msg, id, class: classNames, ...other }) => {
 	const message = normalizeMsg(msg);
+	const msgAddon = translate('kol-form-field-error-addon', { placeholders: { label: trimLabel(label) } });
 
 	return (
 		<AlertFC
 			alert={hideMsg ? false : (message?._alert ?? alert === true)}
 			class={clsx('kol-form-field__msg', hideMsg && 'visually-hidden', classNames)}
-			closerAriaDescriptionId={nonce()}
+			closerAriaDescriptionId={createRelatedUniqueId(id, 'msg-closer-description')}
 			handleCloserClick={() => undefined}
 			hasCloser={false}
-			headingId={createUniqueId('alert-heading')}
-			id={createRelatedUniqueId(id, 'msg')}
+			headingId={createRelatedUniqueId(id, 'msg-heading')}
 			label=""
 			level={0}
 			refCloserButton={() => undefined}
@@ -34,7 +37,8 @@ export const FormFieldMsgFC: FC<FormFieldMsgFCProps> = ({ alert, hideMsg, msg, i
 			variant="msg"
 			{...other}
 		>
-			{message?._description || undefined}
+			<span class="visually-hidden">{msgAddon}</span>
+			<span id={createRelatedUniqueId(id, 'msg')}>{message?._description || undefined}</span>
 		</AlertFC>
 	);
 };

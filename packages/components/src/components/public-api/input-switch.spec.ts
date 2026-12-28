@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-input-switch` (20 props, 3 methods).
+ * Pinned public API of `kol-input-switch` (22 props, 4 methods).
  */
 const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 	click: {
@@ -17,6 +17,12 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: 'Sets focus on the internal element.',
 	},
+	getValidity: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Returns a plain snapshot of the validity state of the native control. The snapshot does not update itself; it is `undefined` before the native control is rendered.',
+	},
 	getValue: {
 		kind: 'method',
 		type: '',
@@ -29,11 +35,23 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: "Defines the key combination that can be used to trigger or focus the component's interactive element.",
 	},
+	_ariaControls: {
+		kind: 'prop',
+		type: 'AriaControlsPropType',
+		required: false,
+		doc: 'References the element the switch controls (e.g. a region revealed by activating the switch) as an ID or ID list. The reference is pushed to the native input as `ariaControlsElements` — IDREF attributes cannot cross the shadow boundary. Pair with `_ariaExpanded` to announce whether the controlled region is currently shown.',
+	},
 	_ariaDetails: {
 		kind: 'prop',
 		type: 'AriaDetailsPropType',
 		required: false,
 		doc: 'References an external element by ID that provides accessible details for this input. Behavior and screen reader support: see `AriaDetailsPropType` and KNOWN_ISSUES.md.',
+	},
+	_ariaExpanded: {
+		kind: 'prop',
+		type: 'AriaExpandedPropType',
+		required: false,
+		doc: 'Indicates whether the region referenced by `_ariaControls` is currently expanded. The state belongs on the disclosing element — here the switch — not on the target region, which communicates its own visibility. Kept unset by default so that a switch that does not disclose anything does not announce a collapsed state.',
 	},
 	_checked: {
 		kind: 'prop',
@@ -155,4 +173,8 @@ const KOL_INPUT_SWITCH_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-input-switch', component: 'input-switch', pinnedApi: KOL_INPUT_SWITCH_PUBLIC_API, schemaInterface: 'InputSwitchProps' });
+describePublicApiContract({
+	tag: 'kol-input-switch',
+	component: 'input-switch',
+	pinnedApi: KOL_INPUT_SWITCH_PUBLIC_API,
+});

@@ -2,9 +2,8 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-split-button` — byte-identical to the predecessor `shadow.tsx` on the
- * develop branch (19 props + getValue/focus/click/closePopup). `_role` stays declared but, as
- * before, is not forwarded to the inner element.
+ * Pinned public API of `kol-split-button` (20 props plus `getValue()`, `focus()`, `click()` and
+ * `closePopup()`). `_role` stays declared but is not forwarded to the inner element.
  */
 const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
 	getValue: {
@@ -55,17 +54,17 @@ const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: 'Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)',
 	},
+	_ariaLabel: {
+		kind: 'prop',
+		type: 'AriaLabelPropType',
+		required: false,
+		doc: 'Defines the accessible name, decoupled from the visible label. A set value must contain the visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is ignored. Unset, the accessible name falls back to the visible label.',
+	},
 	_ariaSelected: {
 		kind: 'prop',
 		type: 'AriaSelectedPropType',
 		required: false,
 		doc: 'Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)',
-	},
-	_customClass: {
-		kind: 'prop',
-		type: 'CustomClassPropType',
-		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set.',
 	},
 	_disabled: {
 		kind: 'prop',
@@ -152,4 +151,4 @@ const KOL_SPLIT_BUTTON_PUBLIC_API: PublicApiContract = {
 	},
 };
 
-describePublicApiContract({ tag: 'kol-split-button', component: 'split-button', pinnedApi: KOL_SPLIT_BUTTON_PUBLIC_API, schemaInterface: 'SplitButtonProps' });
+describePublicApiContract({ tag: 'kol-split-button', component: 'split-button', pinnedApi: KOL_SPLIT_BUTTON_PUBLIC_API });

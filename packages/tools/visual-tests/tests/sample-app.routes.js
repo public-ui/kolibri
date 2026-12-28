@@ -1,5 +1,7 @@
 export const ROUTES = new Map();
 
+const themeName = (process.env.THEME_EXPORT || 'default').toLocaleLowerCase();
+
 /**
  * Actually we support the following options:
  *
@@ -17,19 +19,37 @@ export const ROUTES = new Map();
  *   - skip: boolean (Default: false)
  *   - forceFullPage: boolean (Default: false) – capture the route as one full-page screenshot instead
  *     of one element screenshot per `data-visual-block` container. Required for routes without blocks:
- *     overlays that extend beyond any block (dialog, drawer, toast, open popover), focus-dependent
+ *     overlays that extend beyond any block (dialog, drawer, open popover), focus-dependent
  *     content (skip-nav) and deliberate composition tests (scenarios/*, form/basic).
  *   - viewportSize:
  *     - width (Default: 800)
  *     - height (Default: 400)
  *   - waitForTimeout: number (Default: 15000)
+ *   - interact: function(page) – runs an interaction on the loaded page (e.g. selecting a table row)
+ *     after viewport and media emulation are applied, before any screenshot is captured. Only runs
+ *     for the snapshot spec, not for the axe check.
  *
  * There is no per-route option for the reflow pass: blocks that should additionally be captured at
  * 320 px viewport width opt in where they are defined, via SampleBlock's `narrow` prop.
  */
 
+/**
+ * Selects a table row and closes the tooltip of its selection input. The tooltip opens with a delay
+ * after the click, so without this a screenshot shows it or not depending on the timing. Escape only
+ * closes an open tooltip, and it stays closed while the input keeps the focus.
+ */
+const selectTableRow = async (page, tableTag, inputId) => {
+	const selection = page.locator(`${tableTag} .kol-table__selection:has(input#${inputId})`);
+	const tooltip = selection.locator('.kol-tooltip__floating');
+	await selection.locator('label').click();
+	await tooltip.and(page.locator('.show')).waitFor({ state: 'visible' });
+	await page.keyboard.press('Escape');
+	await tooltip.waitFor({ state: 'hidden' });
+};
+
 ROUTES.set('abbr/basic');
 ROUTES.set('accordion/basic');
+ROUTES.set('accordion/headlines');
 ROUTES.set('alert/basic');
 ROUTES.set('alert/card-msg');
 ROUTES.set('alert/html', {
@@ -55,11 +75,24 @@ ROUTES.set('button/short-key');
 ROUTES.set('card/basic');
 ROUTES.set('card/linked');
 ROUTES.set('card/headlines');
+ROUTES.set('card/image');
 ROUTES.set('combobox/basic?noColumns');
-ROUTES.set('details/basic');
-ROUTES.set('dialog/basic?show-dialog=true', {
+ROUTES.set('combobox/open-listbox?open-listbox=true', {
 	snapshot: {
 		forceFullPage: true,
+	},
+});
+ROUTES.set('details/basic');
+ROUTES.set('dialog/basic?show-dialog=blank', {
+	snapshot: {
+		viewportSize: {
+			width: 1920,
+			height: 600,
+		},
+	},
+});
+ROUTES.set('dialog/basic?show-dialog=card', {
+	snapshot: {
 		viewportSize: {
 			width: 1920,
 			height: 600,
@@ -68,7 +101,6 @@ ROUTES.set('dialog/basic?show-dialog=true', {
 });
 ROUTES.set('drawer/basic?align=left', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -77,7 +109,6 @@ ROUTES.set('drawer/basic?align=left', {
 });
 ROUTES.set('drawer/basic?align=top', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -86,19 +117,16 @@ ROUTES.set('drawer/basic?align=top', {
 });
 ROUTES.set('drawer/basic?align=right', {
 	snapshot: {
-		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('drawer/basic?align=bottom', {
 	snapshot: {
-		forceFullPage: true,
 		skip: true,
 	},
 });
 ROUTES.set('drawer/basic?align=left&closer=true', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 600,
 			height: 400,
@@ -113,14 +141,34 @@ ROUTES.set('form/basic', {
 		},
 	},
 });
-ROUTES.set('form/error-list', {
+/* The viewport is taller than the block with the rendered error list: Firefox captures blocks taller
+   than the viewport by scrolling and stitching, which smears the 1px edges of the error list box. */
+ROUTES.set('form/error-list?submitted=true', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
-			height: 600,
+			height: 800,
 		},
 	},
 });
+ROUTES.set('form/result?submitted=true', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 500,
+		},
+	},
+});
+// theme-default captures the handout as one page: it is the reference for the tag name transformer
+// package (packages/test-tag-name-transformer), which renders the same page with transformed tag names
+// and compares. The other themes leave the showcase page out.
+if (themeName === 'default') {
+	ROUTES.set('handout/basic', {
+		snapshot: {
+			forceFullPage: true,
+		},
+	});
+}
 ROUTES.set('heading/basic', {
 	snapshot: {
 		viewportSize: {
@@ -209,6 +257,14 @@ ROUTES.set('input-file/basic?noColumns', {
 		},
 	},
 });
+ROUTES.set('input-file/with-file?noColumns', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 0,
+		},
+	},
+});
 ROUTES.set('input-number/basic?noColumns', {
 	snapshot: {
 		viewportSize: {
@@ -219,10 +275,8 @@ ROUTES.set('input-number/basic?noColumns', {
 });
 ROUTES.set('input-number/number-formatter', {
 	snapshot: {
-		viewportSize: {
-			width: 500,
-			height: 0,
-		},
+		// The sample shows input filtering, which a still image cannot capture; input-number/basic covers the appearance.
+		skip: true,
 	},
 });
 ROUTES.set('input-password/basic?noColumns', {
@@ -408,7 +462,8 @@ ROUTES.set('link/target');
 ROUTES.set('link/link-variant');
 ROUTES.set('modal/basic?show-dialog=true', {
 	snapshot: {
-		forceFullPage: true,
+		// The deprecated route wraps the dialog sample, so its snapshot would be identical to `dialog/basic`.
+		skip: true,
 		viewportSize: {
 			width: 1920,
 			height: 600,
@@ -426,7 +481,6 @@ ROUTES.set('pagination/button-visibility');
 ROUTES.set('pagination/sibling-boundary');
 ROUTES.set('popover-button/basic', {
 	snapshot: {
-		forceFullPage: true,
 		viewportSize: {
 			width: 200,
 			height: 220,
@@ -467,6 +521,11 @@ ROUTES.set('single-select/basic?noColumns', {
 			width: 500,
 			height: 0,
 		},
+	},
+});
+ROUTES.set('single-select/open-listbox?open-listbox=true', {
+	snapshot: {
+		forceFullPage: true,
 	},
 });
 ROUTES.set('split-button/basic', {
@@ -567,11 +626,37 @@ ROUTES.set('table/stateful-with-selection', {
 		},
 	},
 });
+ROUTES.set('table/stateful-with-selection?selected=T-02', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 509,
+		},
+		/* Selects a second row beside the sample's initial selection, so the snapshot covers the
+		   interactive selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await selectTableRow(page, 'kol-table-stateful', 'T-02');
+		},
+	},
+});
 ROUTES.set('table/stateful-with-single-selection', {
 	snapshot: {
 		viewportSize: {
 			width: 800,
 			height: 370,
+		},
+	},
+});
+ROUTES.set('table/stateful-with-single-selection?selected=T-02', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 370,
+		},
+		/* Moves the sample's initial selection to another row, so the snapshot covers the interactive
+		   selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await selectTableRow(page, 'kol-table-stateful', 'T-02');
 		},
 	},
 });
@@ -583,11 +668,37 @@ ROUTES.set('table/stateless-with-selection', {
 		},
 	},
 });
+ROUTES.set('table/stateless-with-selection?selected=AAA1001', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 495,
+		},
+		/* Selects a row beside the sample's initial selection, so the snapshot covers the interactive
+		   selection state instead of only the state the sample renders by itself. */
+		interact: async (page) => {
+			await selectTableRow(page, 'kol-table-stateless', 'AAA1001');
+		},
+	},
+});
 ROUTES.set('table/stateless-with-single-selection', {
 	snapshot: {
 		viewportSize: {
 			width: 800,
 			height: 370,
+		},
+	},
+});
+ROUTES.set('table/stateless-with-single-selection?selected=AAA1002', {
+	snapshot: {
+		viewportSize: {
+			width: 800,
+			height: 370,
+		},
+		/* Selects a row, so the snapshot covers the interactive selection state instead of only the
+		   state the sample renders by itself. */
+		interact: async (page) => {
+			await selectTableRow(page, 'kol-table-stateless', 'AAA1002');
 		},
 	},
 });
@@ -598,14 +709,6 @@ ROUTES.set('table/stateless', {
 			height: 400,
 		},
 		skip: true,
-	},
-});
-ROUTES.set('table/sticky-header', {
-	snapshot: {
-		viewportSize: {
-			width: 1300,
-			height: 1000,
-		},
 	},
 });
 ROUTES.set('table/sticky-cols', {
@@ -685,15 +788,6 @@ ROUTES.set('textarea/with-counter', {
 		viewportSize: {
 			width: 200,
 			height: 0,
-		},
-	},
-});
-ROUTES.set('toast/configurator', {
-	snapshot: {
-		forceFullPage: true,
-		viewportSize: {
-			width: 600,
-			height: 750,
 		},
 	},
 });

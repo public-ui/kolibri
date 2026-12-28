@@ -6,6 +6,14 @@ $duration: 0.4s;
 @layer kol-theme-component {
 	@include kol-card($border-radius: 0);
 
+	.kol-drawer__wrapper .kol-card {
+		/*
+		 * The base layer hardcodes `color: black` on the drawer card (contrast fallback for unstyled
+		 * themes), which has to follow the color scheme.
+		 */
+		color: var(--color-text);
+	}
+
 	.kol-drawer {
 		&__wrapper {
 			/*
@@ -13,7 +21,7 @@ $duration: 0.4s;
 			 * blurred shadow — see `mixins/elevation.scss`. The light branch is unchanged.
 			 */
 			box-shadow:
-				0 0 4px light-dark(var(--color-subtle), transparent),
+				0 0 4px var(--color-shadow-subtle),
 				0 0 0 var(--border-width) var(--color-edge);
 
 			&--left {
@@ -45,6 +53,19 @@ $duration: 0.4s;
 
 				&.kol-drawer__wrapper--is-closing {
 					animation: slideOutBottom $duration forwards;
+				}
+			}
+
+			/* Without the slide animation, the drawer opens in place and closes at once (see `closeDrawer`). */
+			@media (prefers-reduced-motion: reduce) {
+				&--left,
+				&--right,
+				&--top,
+				&--bottom {
+					&,
+					&.kol-drawer__wrapper--is-closing {
+						animation: none;
+					}
 				}
 			}
 		}

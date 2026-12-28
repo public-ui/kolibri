@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React from 'react';
 
-import { KolSingleSelect } from '@public-ui/react-v19';
+import { KolSingleSelect } from '@public-ui/react';
 
 import type { Option, StencilUnknown } from '@public-ui/components';
 import { SampleBlock } from '../SampleBlock';

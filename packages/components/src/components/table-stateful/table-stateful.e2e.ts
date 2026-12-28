@@ -1,11 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 import type { E2EPage } from '@stencil/playwright';
 import { test } from '@stencil/playwright';
-import type { KoliBriTableDataType, KoliBriTableHeaders, TableHeaderCells } from '../../schema';
+
+import type { KoliBriTableDataType, KoliBriTableHeaders, SortChangeEventPayload } from '../../schema';
 
 const DATA = [{ id: '1001' }, { id: '1002' }];
 const DATA_NUM = [{ id: 1001 }, { id: 1002 }];
-const HEADERS: TableHeaderCells = {
+const HEADERS: KoliBriTableHeaders = {
 	horizontal: [
 		[
 			{
@@ -54,6 +55,59 @@ test.describe('kol-table-stateful', () => {
 				await kolTableStateful.getByLabel(`Selection for ${DATA[0].id}`).check();
 
 				await expect(callbackPromise).resolves.toEqual([DATA[0]]);
+			});
+
+			test('it calls the onSortChange callback when the sort changes', async ({ page }) => {
+				await page.setContent(`<kol-table-stateful
+								_label="Table Stateful"
+								_data='${JSON.stringify(SORTABLE_DATA)}'
+						/>`);
+
+				await page.locator('kol-table-stateful').evaluate((element: HTMLKolTableStatefulElement) => {
+					const HEADERS_SORTABLE: KoliBriTableHeaders = {
+						horizontal: [
+							[
+								{
+									key: 'id',
+									label: 'ID',
+									compareFn: (a, b) => String(a.id).localeCompare(String(b.id)),
+									sortDirection: 'ASC',
+								},
+							],
+						],
+					};
+					element._headers = HEADERS_SORTABLE as unknown as string;
+				});
+
+				await page.waitForChanges();
+
+				const kolTableStateful = page.locator('kol-table-stateful');
+				const callbackPromise = kolTableStateful.evaluate((element: HTMLKolTableStatefulElement) => {
+					return new Promise<SortChangeEventPayload>((resolve) => {
+						element._on = {
+							onSortChange: (_event, payload) => {
+								resolve(payload);
+							},
+						};
+					});
+				});
+
+				await kolTableStateful.getByRole('button', { name: 'ID' }).click();
+
+				const payload = await callbackPromise;
+
+				expect(payload.sortedData).toEqual([{ id: '1002' }, { id: '1001' }]);
+				expect(payload.headers).toMatchObject({
+					horizontal: [
+						[
+							{
+								key: 'id',
+								label: 'ID',
+								sortDirection: 'DESC',
+							},
+						],
+					],
+				});
 			});
 		});
 
@@ -135,6 +189,44 @@ test.describe('kol-table-stateful', () => {
 			await expect(table.locator('caption')).toHaveText('Internal Fallback');
 			expect(await externalStillReferenced()).toBe(false);
 		}
+	});
+
+	test.describe('sort persistence (#11645)', () => {
+		test('keeps the manual sort when the headers are re-set with the same columns', async ({ page }) => {
+			await page.setContent(`<kol-table-stateful
+					_label="Table Stateful"
+					_data='${JSON.stringify(SORTABLE_DATA)}'
+				/>`);
+
+			// Set headers with a compareFn via evaluate (functions cannot be serialized to JSON)
+			const setHeaders = () =>
+				page.locator('kol-table-stateful').evaluate((element: HTMLKolTableStatefulElement) => {
+					const headers: KoliBriTableHeaders = {
+						horizontal: [[{ key: 'id', label: 'ID', compareFn: (a, b) => String(a.id).localeCompare(String(b.id)) }]],
+					};
+					element._headers = headers as unknown as string;
+				});
+			await setHeaders();
+			await page.waitForChanges();
+
+			// Sort descending by clicking the visible header sort button (ASC -> DESC)
+			const idSortButton = page.locator('kol-table-stateful').getByRole('button', { name: 'ID' });
+			await idSortButton.click();
+			await idSortButton.click();
+			await page.waitForChanges();
+			await expect(getFirstBodyCell(page)).toHaveText('3');
+
+			// Re-set the same headers as a new object: the manual sort must survive it
+			await setHeaders();
+			// The header cells are derived on every render, so force one to see the survived sort state.
+			await page.locator('kol-table-stateful').evaluate((element: HTMLKolTableStatefulElement) => {
+				element._data = [{ id: '3' }, { id: '1' }, { id: '2' }];
+			});
+			await page.waitForChanges();
+
+			await expect(page.locator('kol-table-stateful').locator('th[aria-sort="descending"]')).toHaveCount(1);
+			await expect(getFirstBodyCell(page)).toHaveText('3');
+		});
 	});
 
 	test.describe('resetSort()', () => {
@@ -294,7 +386,7 @@ test.describe('kol-table-stateful behavior', () => {
 	/** The ids of the displayed rows, in order. */
 	const rowIds = (page: Page) =>
 		table(page)
-			.locator('tbody tr')
+			.locator('tbody tr.kol-table__row--body')
 			.evaluateAll((rows) => rows.map((row) => row.querySelector('td.kol-table__cell--body:not(.kol-table__cell--checkbox)')?.textContent ?? ''));
 
 	const sortStates = (page: Page) =>

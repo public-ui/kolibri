@@ -2,7 +2,7 @@ import fs from 'fs';
 import assert from 'node:assert';
 import os from 'os';
 import path from 'path';
-import { RenameCheckboxVariantToTagNameTask } from '../src/migrate/runner/tasks/v4/checkbox-variant';
+import { RenameCheckboxVariantToTagNameTask } from '../src/migrate/runner/tasks/v6/checkbox-variant';
 
 describe('RenameCheckboxVariantToTagNameTask', () => {
 	it('renames the switch variant to kol-input-switch in component files and drops the variant attribute', () => {

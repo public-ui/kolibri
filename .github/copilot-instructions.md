@@ -23,11 +23,11 @@ export PATH="/tmp/node-v22.13.0-linux-x64/bin:$PATH"
 node --version  # Should show v22.x.x
 ```
 
-### 2. Enable pnpm
+### 2. Install pnpm
 
 ```bash
-corepack enable pnpm
-pnpm --version  # Should show 10.x.x
+npm install -g pnpm@12
+pnpm --version  # Should show 12.x.x
 ```
 
 ### 3. Install Dependencies
@@ -108,10 +108,10 @@ The core Stencil web component library that generates all framework adapters.
 
 **Available Adapters:**
 
-- `react/` – React 18+ integration
+- `react/` – React 19 integration
+- `react-legacy/` – React 18 integration (deprecated, removed with v6)
 - `react-standalone/` – Standalone React build
-- `react-v19/` – React 19 integration
-- `angular/v20/`, `angular/v21/` – Angular version-specific adapters
+- `angular/v20/`, `angular/v21/`, `angular/v22/` – Angular version-specific adapters
 - `vue/` – Vue.js integration
 - `solid/` – SolidJS integration
 - `svelte/` – Svelte integration
@@ -145,6 +145,7 @@ Development and migration utilities.
 
 - `kolibri-cli/` – Migration and project management CLI
 - `visual-tests/` – Visual regression testing framework
+- `visual-review/` – Review page of the visual regression tests (built from KoliBri components)
 - `benchmark-tests/` – Performance testing tools
 
 #### Sample Applications (`packages/samples/`)
@@ -317,7 +318,7 @@ pnpm dev
 pnpm --filter @public-ui/components build
 
 # Build specific adapter
-pnpm --filter @public-ui/angular-v21 build
+pnpm --filter @public-ui/angular-v22 build
 pnpm --filter @public-ui/react build
 pnpm --filter @public-ui/svelte build
 pnpm --filter @public-ui/vue build

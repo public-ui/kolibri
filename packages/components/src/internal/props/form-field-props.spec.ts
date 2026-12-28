@@ -1,4 +1,5 @@
 import { describe, expect, it, jest } from '@jest/globals';
+
 import { ariaDetailsProp } from './aria-details';
 import { autoCompleteProp } from './auto-complete';
 import { hideMsgProp } from './hide-msg';
@@ -15,8 +16,8 @@ import { touchedProp } from './touched';
 import { stringValueProp } from './value-string';
 
 /**
- * Pins the shared form field props against the legacy validators in `schema/props/*` they replace
- * (G1.1 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`): same defaults, same accepted values.
+ * Pins the defaults and the accepted values of the shared form field props (G1.1 of
+ * `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 type PropDefinition = {
 	readonly propName: string;
@@ -34,7 +35,14 @@ const PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; unset: un
 	{ name: 'autoCompleteProp', definition: autoCompleteProp, unset: 'off', valid: 'email', normalized: 'email', invalid: '' },
 	{ name: 'hideMsgProp', definition: hideMsgProp, unset: false, valid: true, normalized: true, invalid: {} },
 	{ name: 'hintProp', definition: hintProp, unset: '', valid: 'Hint', normalized: 'Hint', invalid: {} },
-	{ name: 'infoPopoverProp', definition: infoPopoverProp, unset: undefined, valid: { _label: 'Info' }, normalized: { _label: 'Info' }, invalid: 'Info' },
+	{
+		name: 'infoPopoverProp',
+		definition: infoPopoverProp,
+		unset: undefined,
+		valid: { _label: 'Info', _content: 'Info' },
+		normalized: { _label: 'Info', _content: 'Info' },
+		invalid: 'Info',
+	},
 	{
 		name: 'msgProp',
 		definition: msgProp,
@@ -62,6 +70,17 @@ describe.each(PROPS)('$name', ({ definition, unset, valid, normalized, invalid }
 
 	it('ignores an invalid value', () => {
 		expect(applied(definition, invalid)).toEqual([]);
+	});
+});
+
+describe('infoPopoverProp', () => {
+	it('ignores an empty label, because the embedded popover button renders no expert slot', () => {
+		expect(applied(infoPopoverProp, { _label: '', _content: 'Info' })).toEqual([]);
+	});
+
+	it('accepts a label with language segments', () => {
+		const value = { _label: [{ text: 'Info', lang: 'en' }], _content: 'Info' };
+		expect(applied(infoPopoverProp, value)).toEqual([value]);
 	});
 });
 

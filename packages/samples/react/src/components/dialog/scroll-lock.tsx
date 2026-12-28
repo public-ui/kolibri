@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useRef } from 'react';
 
-import { KolButton, KolDialog, KolDrawer } from '@public-ui/react-v19';
+import { KolButton, KolDialog, KolDrawer } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 export const DialogScrollLock: FC = () => {

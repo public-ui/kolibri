@@ -5,7 +5,7 @@
 @use '../mixins/input-text.scss' as *;
 
 @layer kol-theme-component {
-	@include kol-input-text();
+	@include kol-input-text('kol-textarea');
 	@include kol-form-field-order-textarea-theme;
 
 	.kol-textarea {

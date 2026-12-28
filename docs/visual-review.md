@@ -40,14 +40,18 @@ Nothing has to be committed: the baseline is regenerated from `develop` after th
 ## What a reviewer does
 
 1. Open the review page from the bot comment (or the status link).
-2. Walk through the changed, added and removed snapshots (`j`/`k` or the list). Compare with
-   _side by side_, _slider_, _onion skin_, _diff_ or _blink_; zoom in for subpixel changes.
-3. Approve (`a`), reject (`r`) or annotate each one – or **Approve all open changes** for an intentional
-   sweep such as a browser upgrade. `a` and `r` move on to the next snapshot.
+2. Walk through the changed, added and removed snapshots (`j`/`k`, the arrow buttons or the list, which
+   scrolls on its own). Compare with _side by side_, _slider_, _onion skin_, _diff_ or _blink_. A
+   snapshot is shown at its actual size; _Shrink to fit_ scales a wider one down to the view, and the
+   zoom factor enlarges either for subpixel changes.
+3. Approve (`a`) or reject (`r`) each one in the bar above the images and add a note below them – or
+   **Approve all open changes** for an intentional sweep such as a browser upgrade. `a` and `r` move
+   on to the next snapshot.
 4. Save the review:
-   - **with a token**: enter a fine-grained personal access token with _Pull requests: read and write_
-     for `public-ui/kolibri` at the bottom of the page. The page posts (and later edits) one comment
-     in your name. The token stays in this browser session unless you tick "remember".
+   - **with a token**: open _Save directly with a GitHub token_ at the bottom of the page and enter a
+     fine-grained personal access token with _Pull requests: read and write_ for `public-ui/kolibri`.
+     The page posts (and later edits) one comment in your name. The token stays in this browser
+     session unless you tick "remember".
    - **without a token**: click _Copy comment for the pull request_ and paste it on the pull request –
      as a comment or as the text of a review (_Comment_, _Approve_ or _Request changes_; inline
      comments on the diff are not read). To change your verdict later, edit it or post a new one – only
@@ -68,9 +72,8 @@ approved screenshot untouched keeps its approval, a push that changes it again r
 one. `approveAll` binds to the digest of the whole report and therefore expires with the next change.
 
 A rejected (or approved) screenshot that a later push fixes back to the baseline turns `unchanged` and
-drops out of what the commit status checks – nothing is left to approve. The review page still lists it
-(marked `↺`, even with the `unchanged` filter off) so you can confirm it is fixed and clear the now-stale
-verdict from your draft; it otherwise keeps piling up unseen in your local review comment.
+drops out of what the commit status checks – nothing is left to approve. The review page treats it like
+any other unchanged screenshot and leaves its verdict out of the draft it shows, saves and copies.
 
 Only comments and review texts of users with write access count. Bots are ignored, and so are pending
 and dismissed reviews. A rejection wins over an approval. The GitHub verdict of a review (_Approve_,
@@ -86,7 +89,7 @@ review, and saves as a comment: a verdict from a review is superseded by a new c
 | Report per package (CI artifact) | `visual-review-<package>` – `report.json` + PNGs of changed items, 14 days                                       |
 | Baseline per base commit         | `visual-baseline-<package>` – snapshots + `meta.json`, 90 days                                                   |
 | Published review data            | `gh-pages`: `visual/pr-<n>/report.json`, `status.json`, `<package>/<name>.<kind>.png`                            |
-| Review page                      | `gh-pages`: `visual/` (built from `packages/tools/visual-tests/review-ui`)                                       |
+| Review page                      | `gh-pages`: `visual/` (built from `packages/tools/visual-review`)                                                |
 | Reporter                         | `packages/tools/visual-tests/src/visual-reporter.js`                                                             |
 | Workflow scripts                 | `scripts/visual-review/` (see `scripts/README.md`)                                                               |
 | Workflows                        | `visual-baseline.yml`, `visual-review.yml`, `visual-review-trigger.yml`, `visual-review-ui.yml`, job in `ci.yml` |
@@ -133,7 +136,8 @@ replace code review.
 ```bash
 pnpm snapshots:pull                        # fetch the current develop baseline into the snapshot folders
 pnpm --filter @public-ui/theme-default test
-pnpm --filter @public-ui/visual-tests review-ui:dev   # the review page against a local report: ?src=<folder>
+pnpm --filter "@public-ui/visual-review^..." build   # once: the components and the theme the review page is built from
+pnpm --filter @public-ui/visual-review serve          # the review page against a local report: ?src=<folder>
 ```
 
 `pnpm test:update:docker <theme>` regenerates a baseline locally in the pinned Playwright container.

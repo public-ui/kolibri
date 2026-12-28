@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
+
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { SpinApi } from '../../internal/functional-components/spin/api';
@@ -19,17 +20,6 @@ export class KolSpin extends BaseWebComponent<SpinApi> implements WebComponentIn
 	protected readonly propsConfig: PropsConfigShape = spinPropsConfig;
 
 	/**
-	 * Makes the element show up.
-	 */
-	@Prop()
-	public _show?: ShowPropType = undefined;
-
-	@Watch('_show')
-	public watchShow(value?: ShowPropType): void {
-		showProp.apply(value, (v) => this.setRenderProp('show', v));
-	}
-
-	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.).
 	 */
 	@Prop()
@@ -37,7 +27,18 @@ export class KolSpin extends BaseWebComponent<SpinApi> implements WebComponentIn
 
 	@Watch('_label')
 	public watchLabel(value?: LabelPropType): void {
-		labelProp.apply(value, (v) => this.setRenderProp('label', v), this.isRequired('label'));
+		this.applyProp(labelProp, value);
+	}
+
+	/**
+	 * Makes the element show up.
+	 */
+	@Prop()
+	public _show?: ShowPropType = undefined;
+
+	@Watch('_show')
+	public watchShow(value?: ShowPropType): void {
+		this.applyProp(showProp, value);
 	}
 
 	/**
@@ -48,13 +49,13 @@ export class KolSpin extends BaseWebComponent<SpinApi> implements WebComponentIn
 
 	@Watch('_variant')
 	public watchVariant(value?: SpinVariantType): void {
-		variantSpinProp.apply(value, (v) => this.setRenderProp('variant', v));
+		this.applyProp(variantSpinProp, value);
 	}
 
 	public componentWillLoad(): void {
-		showProp.apply(this._show, (v) => this.setRenderProp('show', v));
-		labelProp.apply(this._label, (v) => this.setRenderProp('label', v), this.isRequired('label'));
-		variantSpinProp.apply(this._variant, (v) => this.setRenderProp('variant', v));
+		this.watchLabel(this._label);
+		this.watchShow(this._show);
+		this.watchVariant(this._variant);
 	}
 
 	public render(): JSX.Element {

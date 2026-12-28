@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { KolButton, KolCard } from '@public-ui/react-v19';
+import { KolButton, KolCard } from '@public-ui/react';
 
 import type { FC } from 'react';
 import { SampleBlock } from '../SampleBlock';

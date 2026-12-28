@@ -56,7 +56,7 @@ graph TB
 | -------------------- | -------------------------------- | ------------------------------------ |
 | **Operating System** | Windows 10+, macOS 11+, or Linux | Platform-independent development     |
 | **Node.js**          | Version 22.x (required)          | Runtime for build tools              |
-| **pnpm**             | Version 10.x                     | Package manager                      |
+| **pnpm**             | Version 12.x                     | Package manager                      |
 | **Git**              | Version 2.30+                    | Version control                      |
 | **IDE**              | VS Code (recommended)            | Code editing with TypeScript support |
 | **Browser**          | Chrome/Edge (for testing)        | Development and testing              |
@@ -71,8 +71,8 @@ cd kolibri
 # Install Node.js 22
 # (platform-specific installation)
 
-# Enable pnpm
-corepack enable pnpm
+# Install pnpm
+npm install -g pnpm@12
 
 # Install dependencies
 pnpm i --ignore-scripts
@@ -142,7 +142,7 @@ graph LR
 | Workflow                 | Trigger                      | Purpose                                 |
 | ------------------------ | ---------------------------- | --------------------------------------- |
 | **ci.yml**               | Push, Pull Request           | Run tests, linting, builds              |
-| **publish.yml**          | Tag creation                 | Publish packages to npm with provenance |
+| **publish.yml**          | Manual trigger               | Publish packages to npm with provenance |
 | **update-pnpm-lock.yml** | Manual trigger               | Refresh `pnpm-lock.yaml` for a branch   |
 | **update-snapshots.yml** | Manual trigger               | Update visual regression test snapshots |
 | **codeql.yml**           | Push, Pull Request, Schedule | Security scanning with CodeQL           |
@@ -171,7 +171,7 @@ graph TB
         DefaultTheme["@public-ui/theme-default"]
         ECLTheme["@public-ui/theme-ecl"]
         ReactAdapter["@public-ui/react"]
-        AngularAdapter["@public-ui/angular-v21"]
+        AngularAdapter["@public-ui/angular-v20 / v21 / v22"]
         VueAdapter["@public-ui/vue"]
         CLI["@public-ui/kolibri-cli"]
     end

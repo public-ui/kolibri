@@ -1,6 +1,5 @@
-import type { ApiFromConfig, FunctionalComponentProps, PropsConfigShape } from '../generic-types';
-
 import type { ButtonApi } from '../button/api';
+import type { ApiFromConfig, FunctionalComponentProps, PropsConfigShape } from '../generic-types';
 import type { PopoverButtonApi } from '../popover-button/api';
 
 /**
@@ -18,9 +17,8 @@ export type SplitButtonApi = ApiFromConfig<
 	{
 		Refs: {
 			/**
-			 * The box around the dropdown. It carries the consumer class the predecessor put on its
-			 * `kol-popover-button-wc` element, and is the element the popover button's synthetic
-			 * `KolEvent` DOM events are dispatched on.
+			 * The box around the dropdown. It carries the consumer class of the popover button and is
+			 * the element the popover button's synthetic `KolEvent` DOM events are dispatched on.
 			 */
 			dropdown: HTMLDivElement;
 		};
@@ -28,10 +26,9 @@ export type SplitButtonApi = ApiFromConfig<
 			/** Fully resolved props for the primary `ButtonFC`. */
 			buttonProps: FunctionalComponentProps<ButtonApi>;
 			/**
-			 * Extra classes on the box around the primary button — the raw variant name, or the
-			 * custom class when `_variant="custom"`. Resolved by the web component because it is
-			 * the raw prop value that ends up in the class list here, not the normalized variant
-			 * array `ButtonFC` renders as `kol-button--<variant>`.
+			 * Extra classes on the box around the primary button: the raw variant name. Resolved by
+			 * the web component because it is the raw prop value that ends up in the class list here,
+			 * not the normalized variant array `ButtonFC` renders as `kol-button--<variant>`.
 			 */
 			buttonWrapperClass: string;
 			/** Fully resolved props for the dropdown `PopoverButtonFC`, built by `createPopoverButtonItem`. */

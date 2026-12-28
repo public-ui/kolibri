@@ -1,13 +1,17 @@
 import merge from 'deepmerge';
 import fs from 'fs';
 import path from 'path';
-import { MODIFIED_FILES, logAndCreateError } from '../../../shares/reuse';
+import { isDeepStrictEqual } from 'util';
+import { MODIFIED_FILES, POST_MESSAGES, logAndCreateError } from '../../../shares/reuse';
 import { AbstractTask, TaskOptions } from '../../abstract-task';
 
+/**
+ * Adds values to the `package.json` of the project. A value the project already defines is kept.
+ */
 export class JsonTask extends AbstractTask {
 	private constructor(
 		identifier: string,
-		key: string,
+		private readonly key: string,
 		private readonly json: Record<string, unknown>,
 		versionRange: string,
 		dependentTasks: AbstractTask[] = [],
@@ -44,9 +48,18 @@ export class JsonTask extends AbstractTask {
 		const configPath = path.join(process.cwd(), 'package.json');
 		if (fs.existsSync(configPath)) {
 			try {
-				const fileContent = merge(JSON.parse(fs.readFileSync(configPath, 'utf8')) as Record<string, unknown>, this.json);
-				fs.writeFileSync(configPath, JSON.stringify(fileContent, null, 2));
-				MODIFIED_FILES.add(configPath);
+				const project = JSON.parse(fs.readFileSync(configPath, 'utf8')) as Record<string, unknown>;
+				const fileContent = merge(this.json, project);
+				if (!isDeepStrictEqual(fileContent, merge(project, this.json))) {
+					POST_MESSAGES.add({
+						message: `Your package.json already defines "${this.key}", it was kept. Check whether it covers: ${JSON.stringify(this.json)}`,
+						type: 'warn',
+					});
+				}
+				if (!isDeepStrictEqual(fileContent, project)) {
+					fs.writeFileSync(configPath, JSON.stringify(merge(project, fileContent, { arrayMerge: (_, source: unknown[]) => source }), null, 2));
+					MODIFIED_FILES.add(configPath);
+				}
 			} catch (e) {
 				// empty
 			}

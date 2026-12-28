@@ -8,9 +8,9 @@ import type {
 	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	AriaLabelPropType,
 	AriaSelectedPropType,
 	ButtonCallbacksPropType,
-	ButtonLinkProps,
 	ButtonTypePropType,
 	ClickableElement,
 	DisabledPropType,
@@ -27,7 +27,7 @@ import type {
 	TooltipAlignPropType,
 	VariantClassNamePropType,
 } from '../../schema';
-import { nonce } from '../../utils/dev.utils';
+import { createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { BaseButtonWebComponent } from '../button/base';
 
@@ -40,8 +40,6 @@ import { BaseButtonWebComponent } from '../button/base';
  *
  * A link has the `target` property which optionally opens the link in a new window/tab. This behavior is not yet implemented.
  *
- * Since a link, unlike a button, is not offered in multiple variants (`primary`, `secondary`, etc.), the `_variant` property only accepts custom class names here and the `_customClass` property is not available.
- *
  * @slot expert - Custom label content, e.g. for rich text or icons.
  */
 @Component({
@@ -51,10 +49,12 @@ import { BaseButtonWebComponent } from '../button/base';
 	},
 	shadow: true,
 })
-export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkProps, ButtonLinkWebComponentInterface, ClickableElement, FocusableElement {
-	@Element() protected readonly host?: HTMLKolButtonLinkElement;
+export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkWebComponentInterface, ClickableElement, FocusableElement {
+	@Element()
+	protected readonly host?: HTMLKolButtonLinkElement;
 
-	@State() public ariaDescriptionId: string = nonce();
+	@State()
+	public ariaDescriptionId: string = createUniqueId('aria-description');
 
 	public constructor() {
 		super();
@@ -64,7 +64,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the key combination that can be used to trigger or focus the component's interactive element.
 	 */
-	@Prop() public _accessKey?: AccessKeyPropType = undefined;
+	@Prop()
+	public _accessKey?: AccessKeyPropType = undefined;
 
 	@Watch('_accessKey')
 	public watchAccessKey(value?: AccessKeyPropType): void {
@@ -74,7 +75,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines which elements are controlled by this component. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls)
 	 */
-	@Prop() public _ariaControls?: AriaControlsPropType = undefined;
+	@Prop()
+	public _ariaControls?: AriaControlsPropType = undefined;
 
 	@Watch('_ariaControls')
 	public watchAriaControls(value?: AriaControlsPropType): void {
@@ -84,7 +86,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the value for the aria-description attribute.
 	 */
-	@Prop() public _ariaDescription?: AriaDescriptionPropType = undefined;
+	@Prop()
+	public _ariaDescription?: AriaDescriptionPropType = undefined;
 
 	@Watch('_ariaDescription')
 	public watchAriaDescription(value?: AriaDescriptionPropType): void {
@@ -94,7 +97,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines whether the interactive element of the component expanded something. (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded)
 	 */
-	@Prop() public _ariaExpanded?: AriaExpandedPropType = undefined;
+	@Prop()
+	public _ariaExpanded?: AriaExpandedPropType = undefined;
 
 	@Watch('_ariaExpanded')
 	public watchAriaExpanded(value?: AriaExpandedPropType): void {
@@ -102,9 +106,23 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	}
 
 	/**
+	 * Defines the accessible name, decoupled from the visible label. A set value must contain the
+	 * visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is
+	 * ignored. Unset, the accessible name falls back to the visible label.
+	 */
+	@Prop()
+	public _ariaLabel?: AriaLabelPropType = undefined;
+
+	@Watch('_ariaLabel')
+	public watchAriaLabel(value?: AriaLabelPropType): void {
+		this.applyAriaLabel(value, this._label);
+	}
+
+	/**
 	 * Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)
 	 */
-	@Prop() public _ariaSelected?: AriaSelectedPropType = undefined;
+	@Prop()
+	public _ariaSelected?: AriaSelectedPropType = undefined;
 
 	@Watch('_ariaSelected')
 	public watchAriaSelected(value?: AriaSelectedPropType): void {
@@ -114,7 +132,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Makes the element not focusable and ignore all events.
 	 */
-	@Prop() public _disabled?: DisabledPropType = false;
+	@Prop()
+	public _disabled?: DisabledPropType = false;
 
 	@Watch('_disabled')
 	public watchDisabled(value?: DisabledPropType): void {
@@ -125,7 +144,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	 * Hides the caption by default and displays the caption text with a tooltip when the
 	 * interactive element is focused or the mouse is over it.
 	 */
-	@Prop() public _hideLabel?: HideLabelPropType = false;
+	@Prop()
+	public _hideLabel?: HideLabelPropType = false;
 
 	@Watch('_hideLabel')
 	public watchHideLabel(value?: HideLabelPropType): void {
@@ -135,7 +155,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the icon classnames.
 	 */
-	@Prop() public _icons?: IconsPropType = undefined;
+	@Prop()
+	public _icons?: IconsPropType = undefined;
 
 	@Watch('_icons')
 	public watchIcons(value?: IconsPropType): void {
@@ -145,7 +166,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines whether the component is displayed as a standalone block or inline without enforcing a minimum size of 44px.
 	 */
-	@Prop() public _inline?: InlinePropType = true;
+	@Prop()
+	public _inline?: InlinePropType = true;
 
 	@Watch('_inline')
 	public watchInline(value?: InlinePropType): void {
@@ -155,7 +177,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the visible or semantic label of the component (e.g. aria-label, label, headline, caption, summary, etc.). Set to `''` to enable the expert slot.
 	 */
-	@Prop() public _label!: LabelWithExpertSlotPropType;
+	@Prop()
+	public _label!: LabelWithExpertSlotPropType;
 
 	@Watch('_label')
 	public watchLabel(value?: LabelWithExpertSlotPropType): void {
@@ -165,7 +188,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the technical name of an input field.
 	 */
-	@Prop() public _name?: NamePropType = undefined;
+	@Prop()
+	public _name?: NamePropType = undefined;
 
 	@Watch('_name')
 	public watchName(value?: NamePropType): void {
@@ -175,7 +199,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the callback functions for button events.
 	 */
-	@Prop() public _on?: ButtonCallbacksPropType<StencilUnknown> = undefined;
+	@Prop()
+	public _on?: ButtonCallbacksPropType<StencilUnknown> = undefined;
 
 	@Watch('_on')
 	public watchOn(value?: ButtonCallbacksPropType<StencilUnknown>): void {
@@ -187,7 +212,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	 *
 	 * @deprecated We prefer the semantic role of the HTML element and do not allow for customization. We will remove this prop in the future.
 	 */
-	@Prop() public _role?: AlternativeButtonLinkRolePropType = undefined;
+	@Prop()
+	public _role?: AlternativeButtonLinkRolePropType = undefined;
 
 	@Watch('_role')
 	public watchRole(): void {
@@ -198,7 +224,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Adds a visual shortcut hint after the label and instructs the screen reader to read the shortcut aloud.
 	 */
-	@Prop() public _shortKey?: ShortKeyPropType = undefined;
+	@Prop()
+	public _shortKey?: ShortKeyPropType = undefined;
 
 	@Watch('_shortKey')
 	public watchShortKey(value?: ShortKeyPropType): void {
@@ -209,7 +236,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	 * Selector for synchronizing the value with another input element.
 	 * @internal
 	 */
-	@Prop() public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
+	@Prop()
+	public _syncValueBySelector?: SyncValueBySelectorPropType = undefined;
 
 	@Watch('_syncValueBySelector')
 	public watchSyncValueBySelector(value?: SyncValueBySelectorPropType): void {
@@ -219,7 +247,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines where to show the Tooltip preferably: top, right, bottom or left.
 	 */
-	@Prop() public _tooltipAlign?: TooltipAlignPropType = 'top';
+	@Prop()
+	public _tooltipAlign?: TooltipAlignPropType = 'top';
 
 	@Watch('_tooltipAlign')
 	public watchTooltipAlign(value?: TooltipAlignPropType): void {
@@ -229,7 +258,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines either the type of the component or of the components interactive element.
 	 */
-	@Prop() public _type?: ButtonTypePropType = 'button';
+	@Prop()
+	public _type?: ButtonTypePropType = 'button';
 
 	@Watch('_type')
 	public watchType(value?: ButtonTypePropType): void {
@@ -239,7 +269,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines the value of the element.
 	 */
-	@Prop() public _value?: StencilUnknown = undefined;
+	@Prop()
+	public _value?: StencilUnknown = undefined;
 
 	@Watch('_value')
 	public watchValue(value?: StencilUnknown): void {
@@ -249,7 +280,8 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 	/**
 	 * Defines which variant should be used for presentation.
 	 */
-	@Prop() public _variant?: VariantClassNamePropType = undefined;
+	@Prop()
+	public _variant?: VariantClassNamePropType = undefined;
 
 	@Watch('_variant')
 	public watchVariant(value?: VariantClassNamePropType): void {
@@ -291,6 +323,7 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkP
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaLabel(this._ariaLabel);
 		this.watchAriaSelected(this._ariaSelected);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);

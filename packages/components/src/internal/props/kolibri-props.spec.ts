@@ -1,9 +1,10 @@
 import { describe, expect, it, jest } from '@jest/globals';
+
 import { kolibriColorProp } from './kolibri-color';
 import { labeledProp } from './labeled';
 
 /**
- * Pins the props of `kol-kolibri` against the legacy `validateColor` and `watchBoolean` they replace.
+ * Pins the props of `kol-kolibri`: `kolibriColorProp` and `labeledProp`.
  */
 type PropDefinition = {
 	apply: (value: unknown, callback: (normalized: unknown) => void) => void;
@@ -31,7 +32,15 @@ describe('kolibriColorProp', () => {
 		},
 	);
 
-	it.each(['red', '#12', '', 3, '{"backgroundColor":"#ff0000"}', { backgroundColor: '#ff0000', foregroundColor: 'nonsense' }])('ignores %j', (value) => {
+	it.each([
+		'red',
+		'#12',
+		'',
+		3,
+		'{"backgroundColor":"#ff0000"}',
+		{ backgroundColor: '#ff0000', foregroundColor: 'nonsense' },
+		{ backgroundColor: '#ff0000', foregroundColor: 'white' },
+	])('ignores %j', (value) => {
 		expect(applied(kolibriColorProp, value)).toEqual([]);
 	});
 

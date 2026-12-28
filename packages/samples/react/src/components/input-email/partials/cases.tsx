@@ -1,5 +1,5 @@
 import type { Components } from '@public-ui/components';
-import { KolInputEmail } from '@public-ui/react-v19';
+import { KolInputEmail } from '@public-ui/react';
 import React, { forwardRef } from 'react';
 
 import { ERROR_MSG, HINT_MSG } from '../../../shares/constants';
@@ -25,9 +25,6 @@ export const InputEmailCases = forwardRef<HTMLKolInputEmailElement, InputEmailCa
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputEmail {...props} _required _value="test@mail.de" _msg={{ _type: 'error', _description: ERROR_MSG }} _label="E-Mail (Black background test)" />
-			</SampleBlock>
 			<SampleBlock {...block('suggestions')}>
 				<KolInputEmail
 					{...props}
@@ -50,7 +47,16 @@ export const InputEmailCases = forwardRef<HTMLKolInputEmailElement, InputEmailCa
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('info-popover')}>
-				<KolInputEmail {...props} _required _label="E-Mail" _infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }} />
+				<KolInputEmail
+					{...props}
+					_required
+					_label="E-Mail"
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
+				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>
 				<KolInputEmail {...props} _msg={{ _type: 'info', _description: 'Just a hint' }} _label="E-Mail" _touched />

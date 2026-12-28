@@ -33,9 +33,9 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 		ariaDescriptionId,
 		ariaExpanded,
 		ariaHasPopup,
+		ariaLabel,
 		ariaSelected,
 		class: hostClass,
-		customClass,
 		disabled,
 		handleBlur,
 		handleClick,
@@ -79,7 +79,6 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				hostClass,
 				{
 					[classNameFromVariant(variant, 'button')]: variant.length > 0,
-					[customClass]: customClass.length > 0,
 				},
 			)}
 			modifiers={{
@@ -98,7 +97,7 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				aria-expanded={ariaExpanded || undefined}
 				aria-haspopup={ariaHasPopup || undefined}
 				aria-keyshortcuts={shortKey || undefined}
-				aria-label={hideLabel && hasLabelText ? trimLabel(label) : undefined}
+				aria-label={ariaLabel || (hideLabel && hasLabelText ? trimLabel(label) : undefined)}
 				aria-selected={ariaSelected || undefined}
 				class={BEM_CLASS_BUTTON__INTERACTIVE_ELEMENT}
 				disabled={disabled}

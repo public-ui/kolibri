@@ -1,5 +1,7 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
+
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
@@ -84,6 +86,7 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	testInputMessage<HTMLKolInputCheckboxElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputCheckboxElement>(COMPONENT_NAME);
 
 	test.describe('Value', () => {
 		test('getValue() returns the value when checked and null when unchecked', async ({ page }) => {
@@ -144,6 +147,25 @@ test.describe(COMPONENT_NAME, () => {
 		// Verify the input element has focus
 		const isFocused = await input.evaluate((el) => el === document.activeElement || (el.getRootNode() as ShadowRoot | Document).activeElement === el);
 		expect(isFocused).toBe(true);
+	});
+
+	test(`should push the aria-controls target as an element reference onto the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-controls="more-details"></kol-input-checkbox><div id="more-details">Details</div>`);
+		await expect
+			.poll(() =>
+				page.locator('input').evaluate((el) => ((el as HTMLElement & { ariaControlsElements?: HTMLElement[] }).ariaControlsElements ?? []).map((el) => el.id)),
+			)
+			.toEqual(['more-details']);
+	});
+
+	test(`should not render aria-expanded on the native input without _aria-expanded`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe(null);
+	});
+
+	test(`should render the given aria-expanded state on the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-expanded="true"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe('true');
 	});
 
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
@@ -279,6 +301,30 @@ test.describe(COMPONENT_NAME, () => {
 
 			const value = await page.locator(COMPONENT_NAME).evaluate((el: HTMLKolInputCheckboxElement) => el._ariaDetails);
 			expect(value).toBe('id1 id2');
+		});
+	});
+
+	test.describe('_infoPopover', () => {
+		test('renders a markdown link as kol-link with a resolved anchor in the popover content', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Checkbox"></${COMPONENT_NAME}>`);
+			await page
+				.locator(COMPONENT_NAME)
+				.evaluate((element: HTMLKolInputCheckboxElement) => {
+					element._infoPopover = {
+						_label: 'hint',
+						_content: 'Details on [our website](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					};
+				})
+				.then(() => page.waitForChanges());
+
+			await page.locator('kol-input-checkbox .kol-popover-button button').click();
+			await page.waitForChanges();
+
+			const link = page.locator('kol-link');
+			await expect(link).toBeVisible();
+			await expect(link).toContainText('our website');
+			await expect(link.getByRole('link')).toHaveAttribute('href', 'https://public-ui.github.io');
 		});
 	});
 
