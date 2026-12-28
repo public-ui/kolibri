@@ -1,1 +1,0 @@
-import{k as e,l as t}from"./props-from-config-DwdSxRuR-lDZ_NCMA.js";import{n}from"./validators-dCNF-SW5-BIOIdF-E.js";import{t as r}from"./label-hints-CJk5_807-CHJMLfsS.js";var i=t(`label`,void 0,e,n,{hints:r});export{i as t};
