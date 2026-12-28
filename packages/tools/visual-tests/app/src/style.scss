@@ -1,6 +1,10 @@
 @use './@shared/mixins' as *;
 
 :root {
+	/* Deliberate stress test, do not reset to the browser default: with 1rem = 100px, every length of
+	   a theme that is written in `rem` instead of `to-rem()` is far too large and shows up in the
+	   snapshots. Applications embedded in a page with another root font size depend on this, see
+	   packages/tools/to-rem/README.md. Both values belong together. */
 	--kolibri-root-font-size: 100;
 	font-size: 625%;
 

@@ -87,6 +87,40 @@ Beispiel für Variante 2a im globalen Theme-Layer:
 
 Kontrastanforderungen (mindestens 4,5:1 für Text, 3:1 für UI-Komponenten, siehe arc42 [Kapitel 8](./arc42/08-cross-cutting-concepts.md)) gelten für jedes Scheme einzeln und werden vom Theme nachgewiesen.
 
+### 4.3 Längen: `to-rem()` in Basis und Theme
+
+Color Schemes gehören nur ins Theme, die Regel für Längen gilt dagegen in allen Schichten: Eine Länge, die mit der Schriftgröße wachsen soll, wird mit der Sass-Funktion `to-rem()` geschrieben, nie direkt in `rem`.
+
+```scss
+// Falsch: stimmt nur, wenn 1rem = 16px ist.
+padding: 0.5rem;
+
+// Richtig: 8px bei jeder Wurzelschriftgröße.
+padding: to-rem(8);
+```
+
+`to-rem()` überlässt die Division dem Browser: `calc(8 * 1rem / var(--kolibri-root-font-size, 16))`. Wird eine KoliBri-Anwendung in eine fremde Rahmenseite eingebettet, nennt sie nur deren Wurzelschriftgröße in Pixeln, und alle Längen passen wieder:
+
+```css
+/* Fremde Rahmenseite: 1rem = 10px */
+html {
+	font-size: 62.5%;
+}
+
+/* Eingebettete KoliBri-Anwendung */
+#my-app {
+	--kolibri-root-font-size: 10;
+}
+```
+
+Die Custom Property wird in den Shadow DOM vererbt. Ein Theme setzt sie nicht selbst, denn nur die Anwendung kennt ihre Rahmenseite.
+
+- Ausgenommen sind Rahmen, Radien, Outlines, Schatten und Media-Queries (siehe [`CODE_STYLE_AND_CONVENTIONS.md`](./CODE_STYLE_AND_CONVENTIONS.md#units)).
+- Die Stylelint-Regel `kolibri/common-require-to-rem` meldet Längen ohne `to-rem()`.
+- Die Test-App der visuellen Tests läuft absichtlich mit `font-size: 625%` und `--kolibri-root-font-size: 100` (1rem = 100px). Eine direkt in `rem` geschriebene Länge wird dort viel zu groß und fällt in den Snapshots sofort auf. Diese Werte dürfen nicht auf den Browser-Standard zurückgesetzt werden.
+
+Die Funktion steht als eigenes Paket [`@public-ui/to-rem`](../packages/tools/to-rem/README.md) auch Projekten ohne KoliBri-Komponenten zur Verfügung.
+
 ## 5. Abgrenzung: Forced Colors ist kein Dark Mode
 
 `packages/components/src/components/forced-colors.scss` (Layer `kol-forced-colors`) reagiert auf `@media (forced-colors: active)` und verwendet System-Farbschlüsselwörter wie `Canvas`, `CanvasText`, `ButtonText` oder `Highlight`. Das ist ein Barrierefreiheitsmechanismus für Hochkontrast-Modi des Betriebssystems, keine Gestaltung: Das System liefert die Farben, die Basis stellt nur sicher, dass Struktur und Zustände sichtbar bleiben.
