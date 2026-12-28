@@ -455,6 +455,9 @@ importers:
       '@floating-ui/dom':
         specifier: 1.8.0
         version: 1.8.0
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../tools/to-rem
       color-convert:
         specifier: 3.1.3
         version: 3.1.3
@@ -1697,6 +1700,24 @@ importers:
       prettier-plugin-organize-imports:
         specifier: 4.3.0
         version: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+      stylelint:
+        specifier: 17.16.0
+        version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
+
+  packages/tools/to-rem:
+    devDependencies:
+      '@public-ui/stylelint-rules':
+        specifier: workspace:*
+        version: link:../stylelint-rules
+      prettier:
+        specifier: 3.9.10
+        version: 3.9.10
+      prettier-plugin-organize-imports:
+        specifier: 4.3.0
+        version: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+      sass-embedded:
+        specifier: 1.105.2
+        version: 1.105.2
       stylelint:
         specifier: 17.16.0
         version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)

@@ -1,0 +1,6 @@
+// Converts a unitless pixel size to `rem`, so that it follows the root font size of the page. The
+// page tells its root font size in pixels through `--kolibri-root-font-size`; without it, the
+// browser default of 16 applies.
+@function to-rem($size) {
+	@return calc(#{$size} * 1rem / var(--kolibri-root-font-size, 16));
+}
