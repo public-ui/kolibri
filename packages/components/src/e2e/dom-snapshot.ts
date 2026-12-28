@@ -26,7 +26,9 @@ const serializeHost = (page: E2EPage, tag: string): Promise<string> =>
 			}
 		};
 		walk(host, 0);
-		return `${lines.join('\n').replace(/\b(control|heading)-[0-9a-z]+\b/g, '$1-nonce')}\n`;
+		const html = lines.join('\n');
+		const nonces = new Set(Array.from(html.matchAll(/ (?:id|for)="[^"]*-([0-9a-f]+)"/g), (match) => match[1]));
+		return Array.from(nonces).reduce((result, nonce) => result.replace(new RegExp(`-${nonce}\\b`, 'g'), '-nonce'), html);
 	});
 
 const propsToLabel = (props: object): string =>
@@ -35,39 +37,46 @@ const propsToLabel = (props: object): string =>
 		.join(' ');
 
 /**
- * Pins the rendered DOM of a component per prop variant. Each variant is rendered twice: with the props
- * assigned before the element is attached, and right after it (before its first render). Both must
- * produce the same DOM without a console error (#11449).
+ * Pins the rendered DOM of a component in one snapshot file, one section per prop variant. Each variant
+ * is rendered twice: with the props assigned before the element is attached, and right after it (before
+ * its first render). Both must produce the same DOM without a console error (#11449).
  *
  * Update the snapshots with `playwright test --update-snapshots`.
  */
 export const testDomSnapshots = (tag: string, propVariants: object[]): void => {
 	test.describe(`${tag} DOM snapshot`, () => {
-		propVariants.forEach((props, index) => {
-			for (const assign of ['before attaching', 'before the first render'] as const) {
-				test(`renders ${propsToLabel(props)}, props assigned ${assign}`, async ({ page }) => {
-					const errors: string[] = [];
-					page.on('console', (message) => {
-						if (message.type() === 'error') errors.push(message.text());
-					});
-					await setContentWithRetry(page, '<div></div>');
+		test(`renders ${propVariants.length} prop variants`, async ({ page }) => {
+			test.setTimeout(propVariants.length * 5000);
+			const errors: string[] = [];
+			page.on('console', (message) => {
+				if (message.type() === 'error') errors.push(message.text());
+			});
+			await setContentWithRetry(page, '<div></div>');
 
-					await page.evaluate(
-						({ assignFirst, props, tag }) => {
-							const element = document.createElement(tag);
-							if (assignFirst) Object.assign(element, props);
-							document.body.appendChild(element);
-							if (!assignFirst) Object.assign(element, props);
-						},
-						{ assignFirst: assign === 'before attaching', props, tag },
-					);
-					await page.waitForChanges();
+			const render = async (props: object, assignFirst: boolean): Promise<string> => {
+				await page.evaluate(
+					({ assignFirst, props, tag }) => {
+						const element = document.createElement(tag);
+						if (assignFirst) Object.assign(element, props);
+						document.body.replaceChildren(element);
+						if (!assignFirst) Object.assign(element, props);
+					},
+					{ assignFirst, props, tag },
+				);
+				await page.waitForChanges();
+				await expect.poll(() => page.locator(tag).evaluate((element) => element.shadowRoot !== null)).toBe(true);
+				return serializeHost(page, tag);
+			};
 
-					await expect.poll(() => page.locator(tag).evaluate((element) => element.shadowRoot !== null)).toBe(true);
-					expect(await serializeHost(page, tag)).toMatchSnapshot(`variant-${index + 1}.txt`);
-					expect(errors).toEqual([]);
-				});
+			const sections: string[] = [];
+			for (const props of propVariants) {
+				const dom = await render(props, true);
+				expect.soft(await render(props, false), `${propsToLabel(props)}, assigned before the first render`).toBe(dom);
+				sections.push(`# ${propsToLabel(props)}\n${dom}\n`);
 			}
+
+			expect(sections.join('\n')).toMatchSnapshot(`${tag}.txt`);
+			expect(errors).toEqual([]);
 		});
 	});
 };
