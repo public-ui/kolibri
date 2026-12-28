@@ -1,0 +1,14 @@
+<kol-details data-themed="" style="">
+  <details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+    <summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+      <strong class="kol-headline kol-headline--strong kol-headline--single">
+        <span class="kol-span">
+          <span class="kol-span__container">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+            <span class="kol-span__label">
+              Zusammenfassung
+            <span aria-hidden="true" class="kol-span__slot" hidden="">
+    <div class="kol-details__wrapper">
+      <div class="kol-details__wrapper-animation">
+        <div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+          <slot>

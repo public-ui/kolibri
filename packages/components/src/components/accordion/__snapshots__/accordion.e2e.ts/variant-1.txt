@@ -1,0 +1,14 @@
+<kol-accordion data-themed="" style="">
+  <details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+    <summary aria-controls="accordion-control-nonce" class="kol-accordion__heading" id="accordion-heading-nonce">
+      <strong class="kol-headline kol-headline--strong kol-headline--single">
+        <span class="kol-span">
+          <span class="kol-span__container">
+            <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+            <span class="kol-span__label">
+              Überschrift
+            <span aria-hidden="true" class="kol-span__slot" hidden="">
+    <div class="kol-accordion__wrapper">
+      <div class="kol-accordion__wrapper-animation">
+        <div aria-hidden="true" aria-labelledby="accordion-heading-nonce" class="kol-accordion__content" id="accordion-control-nonce" role="region">
+          <slot>

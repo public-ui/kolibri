@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
+import { testDomSnapshots } from '../../e2e/dom-snapshot';
+
 test.describe('kol-accordion', () => {
 	test.describe('when accordion is enabled', () => {
 		test.beforeEach(async ({ page }) => {
@@ -194,3 +196,15 @@ test.describe('kol-accordion', () => {
 		});
 	});
 });
+
+const baseObject = { _label: 'Überschrift' };
+
+testDomSnapshots('kol-accordion', [
+	{ ...baseObject },
+	{ ...baseObject, _level: 3 },
+	{ ...baseObject, _open: false, _disabled: false },
+	{ ...baseObject, _open: false, _disabled: true },
+	{ ...baseObject, _open: true, _disabled: true },
+	{ ...baseObject, _open: true, _disabled: false },
+	{ _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }] },
+]);
