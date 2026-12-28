@@ -6,10 +6,10 @@ import {
 	buttonTypeProp,
 	disabledProp,
 	hideLabelProp,
+	iconsProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	popoverAlignProp,
-	spanIconsProp,
 	tooltipAlignProp,
 	variantProp,
 } from '../../schema/props';
@@ -103,7 +103,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 	hideLabelProp.apply(options.hideLabel, (v) => {
 		props.hideLabel = v;
 	});
-	spanIconsProp.apply(options.icons, (v) => {
+	iconsProp.apply(options.icons, (v) => {
 		props.icons = v;
 	});
 	// `inlineProp` defaults to `true`, `tooltipAlignProp` to `'right'` — both are shared with the

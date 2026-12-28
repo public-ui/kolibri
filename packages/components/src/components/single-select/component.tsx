@@ -54,11 +54,11 @@ import {
 	accessKeyProp,
 	hasClearButtonProp,
 	horizontalIconsProp,
+	optionsProp,
 	placeholderProp,
 	requiredProp,
 	rowsProp,
 	shortKeyProp,
-	singleSelectOptionsProp,
 	variantProp,
 } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
@@ -767,7 +767,7 @@ export class KolSingleSelect extends BaseListboxWebComponent<SingleSelectApi> im
 	}
 
 	private applyOptions(value?: OptionsPropType): void {
-		this.applyProp(singleSelectOptionsProp, value);
+		this.applyProp(optionsProp, value);
 	}
 
 	public render(): JSX.Element {

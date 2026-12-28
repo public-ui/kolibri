@@ -3,7 +3,7 @@ import { isObject, isString, isStyle } from '../../validators/common';
 import type { AlignPropType } from '../align-options';
 import type { SimpleProp } from '../helpers/factory';
 import { createPropDefinition } from '../helpers/factory';
-import { normalizeString } from '../helpers/normalizers';
+import { normalizeObject, normalizeString } from '../helpers/normalizers';
 
 export type AnyIconFontClass = string;
 
@@ -77,24 +77,53 @@ export const isIcon = (value?: unknown): boolean =>
 	isString((value as KoliBriCustomIcon).icon, 1);
 
 /**
- * Icons prop for icon class names
+ * Icons prop for multi-directional icon display
  *
  * Description:
- * Specifies the icon(s) to display via CSS class names (e.g., icon fonts). Icons are
- * visual indicators that supplement or replace text content.
+ * Specifies icons to display in one or more directions (top, right, bottom, left).
+ * Can accept either a single icon class or an object with directional icon specifications.
  *
- * Usage (according to WCAG 2.1 and WAI-ARIA):
- * - Decorative icons: Must be hidden from assistive technologies (aria-hidden="true")
- * - Informative icons: Must have a text alternative (WCAG 1.1.1 Non-text Content)
- *   - Use the label prop or aria-label to provide an accessible name
- * - Icons must not be the sole means of conveying information (WCAG 1.3.3 Sensory Characteristics)
- * - Icon colors must have sufficient contrast against their background (WCAG 1.4.11 Non-text Contrast, 3:1 ratio)
- * - Icons used in interactive elements must meet minimum target size (WCAG 2.5.8 Target Size)
+ * Usage:
+ * - String: A single icon class name (displayed on the left by default)
+ * - Object: Directional icons (e.g., { top: 'icon-class', left: 'icon-class' })
+ * - Default: empty object (no icons)
+ *
+ * Accessibility:
+ * - Icons must have descriptive labels to meet WCAG 1.1.1
+ * - Use the label prop to provide text alternatives
+ * - Icons should not be the sole means of conveying information (WCAG 1.3.3)
  *
  * @see https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html
- * @see https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html
- * @see https://www.w3.org/WAI/WCAG21/Understanding/sensory-characteristics.html
- * @see https://www.w3.org/TR/wai-aria-1.2/#aria-hidden
  */
-export type IconsProp = SimpleProp<'icons', string>;
-export const iconsProp = createPropDefinition<IconsProp>('icons', 'kolicon-logo', normalizeString);
+export type IconsProp = SimpleProp<'icons', KoliBriIconsProp>;
+
+function normalizeIcons(value: unknown): KoliBriIconsProp | never {
+	if (!value || (typeof value === 'string' && value === '')) {
+		return {};
+	}
+	// A directional icon object arrives as a JSON string whenever it is set through an HTML
+	// attribute rather than a JS property — the prop is declared `Stringified<KoliBriIconsProp>`.
+	if (typeof value === 'string' && /^[{[]/.test(value.trim())) {
+		return normalizeObject(value) as KoliBriIconsProp;
+	}
+	// If it's a string, return it as-is
+	if (typeof value === 'string') {
+		return normalizeString(value);
+	}
+	// If it's an object, normalize it
+	if (typeof value === 'object') {
+		return normalizeObject(value) as KoliBriIconsProp;
+	}
+	throw new Error(`Invalid icons: ${typeof value}`);
+}
+
+function validateIcons(value: KoliBriIconsProp): boolean {
+	// String is valid if it's non-empty
+	if (typeof value === 'string') {
+		return value.length > 0;
+	}
+	// Object is always valid (even if empty)
+	return typeof value === 'object' && value !== null;
+}
+
+export const iconsProp = createPropDefinition<IconsProp>('icons', {} as KoliBriIconsProp, normalizeIcons, validateIcons);

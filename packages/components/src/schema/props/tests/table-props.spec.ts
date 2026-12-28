@@ -1,8 +1,8 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
+import { dataProp } from '../data';
 import { fixedColsProp } from '../fixed-cols';
 import { tableHeadersProp } from '../headers/table';
-import { tableDataProp } from '../table-data';
 import { tableSelectionProp } from '../table-selection';
 
 /**
@@ -17,14 +17,14 @@ const applied = <T>(definition: { apply: (value: unknown, callback: (normalized:
 	return result;
 };
 
-describe('tableDataProp', () => {
+describe('dataProp', () => {
 	it('parses single-quoted JSON from an HTML attribute', () => {
-		expect(applied(tableDataProp, "[{'id': 1}]")).toEqual([{ id: 1 }]);
+		expect(applied(dataProp, "[{'id': 1}]")).toEqual([{ id: 1 }]);
 	});
 
 	it('ignores a list with a non-object row', () => {
 		const callback = jest.fn();
-		tableDataProp.apply([{ id: 1 }, 'row'], callback);
+		dataProp.apply([{ id: 1 }, 'row'], callback);
 		expect(callback).not.toHaveBeenCalled();
 	});
 });

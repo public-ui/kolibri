@@ -34,7 +34,7 @@ export type PaginationHasButton = {
  * that sets single buttons. The normalized value holds only the buttons the value sets; the
  * pagination merges it into the current buttons.
  */
-export type PaginationHasButtonsProp = Prop<'hasButtons', boolean | Stringified<PaginationHasButton>, Partial<PaginationHasButton>>;
+export type HasButtonsProp = Prop<'hasButtons', boolean | Stringified<PaginationHasButton>, Partial<PaginationHasButton>>;
 
 const BUTTONS = ['first', 'last', 'next', 'previous'] as const;
 
@@ -62,4 +62,4 @@ function normalizeHasButtons(value: unknown): Partial<PaginationHasButton> | nev
 	throw new Error('Invalid pagination buttons');
 }
 
-export const paginationHasButtonsProp = createPropDefinition<PaginationHasButtonsProp>('hasButtons', allButtons(true), normalizeHasButtons);
+export const hasButtonsProp = createPropDefinition<HasButtonsProp>('hasButtons', allButtons(true), normalizeHasButtons);

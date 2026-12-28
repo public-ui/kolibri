@@ -1,10 +1,10 @@
 import { afterAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { Log } from '../../utils/dev.utils';
+import { dataFootProp } from '../data-foot';
 import { errorListProp } from '../error-list';
 import { breadcrumbLinksProp } from '../links/breadcrumb';
 import { skipNavLinksProp } from '../links/skip-nav';
-import { tableDataFootProp } from '../table-data-foot';
 import { tabsProp } from '../tabs';
 import { toolbarItemsProp } from '../toolbar-items';
 
@@ -76,8 +76,8 @@ const LIST_PROPS: ReadonlyArray<{
 		invalidLists: [[{ _href: 1 }], [1], [{ _label: 'Main' }, null]],
 	},
 	{
-		name: 'tableDataFootProp',
-		definition: tableDataFootProp,
+		name: 'dataFootProp',
+		definition: dataFootProp,
 		validItems: [{ sum: 1 }, {}],
 		invalidLists: [[1], ['row'], [{ sum: 1 }, null]],
 	},
@@ -138,13 +138,13 @@ describe('errorListProp', () => {
 	});
 });
 
-describe('tableDataFootProp', () => {
+describe('dataFootProp', () => {
 	it('parses a single-quoted JSON string', () => {
-		expect(applied(tableDataFootProp, "[{'sum':1}]")).toEqual([[{ sum: 1 }]]);
+		expect(applied(dataFootProp, "[{'sum':1}]")).toEqual([[{ sum: 1 }]]);
 	});
 
 	it('ignores a JSON object string with a developer warning', () => {
-		expect(applied(tableDataFootProp, '{"sum":1}')).toEqual([]);
+		expect(applied(dataFootProp, '{"sum":1}')).toEqual([]);
 		expect(warnings()).toEqual([expect.stringContaining(`for 'dataFoot' is not valid (Invalid table data: expected an array of row objects.)`)]);
 	});
 });

@@ -15,13 +15,13 @@ import {
 	customClassProp,
 	disabledProp,
 	hideLabelProp,
+	iconsProp,
 	idProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	nameProp,
 	roleProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
@@ -86,7 +86,7 @@ export function resolveButtonProps(props: InternalButtonProps, host?: HTMLElemen
 	roleProp.apply(props._role, set('role'));
 	nameProp.apply(props._name, set('name'));
 	shortKeyProp.apply(props._shortKey, set('shortKey'));
-	spanIconsProp.apply(props._icons, set('icons'));
+	iconsProp.apply(props._icons, set('icons'));
 	tooltipAlignProp.apply(props._tooltipAlign ?? BUTTON_ELEMENT_DEFAULTS.tooltipAlign, set('tooltipAlign'));
 
 	// An unset tabindex must not render as `tabindex="0"` — buttons are natively tabbable and the

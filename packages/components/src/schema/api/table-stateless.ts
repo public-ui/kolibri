@@ -1,14 +1,14 @@
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 import type { KoliBriTableCell, KoliBriTableDataType, KoliBriTableHeaderCell, SelectionChangeEventPayload, SortEventPayload } from '../props';
 import {
+	dataFootProp,
+	dataProp,
 	fixedColsProp,
 	hasSettingsMenuProp,
 	labelLangSegmentsProp,
+	loadingStateProp,
 	tableCallbacksProp,
-	tableDataFootProp,
-	tableDataProp,
 	tableHeadersProp,
-	tableLoadingProp,
 	tableSelectionProp,
 	variantProp,
 } from '../props';
@@ -17,12 +17,12 @@ import {
  * Props configuration for the stateless table.
  *
  * Notes on prop choices:
- * - `tableLoadingProp`, not `loadingProp`: both use the key `loading`, but `loadingProp` is the
+ * - `loadingStateProp`, not `loadingProp`: both use the key `loading`, but `loadingProp` is the
  *   lazy-loading hint of embedded content.
  */
 export const tableStatelessPropsConfig = {
-	required: [labelLangSegmentsProp, tableDataProp],
-	optional: [fixedColsProp, hasSettingsMenuProp, tableCallbacksProp, tableDataFootProp, tableHeadersProp, tableLoadingProp, tableSelectionProp, variantProp],
+	required: [dataProp, labelLangSegmentsProp],
+	optional: [dataFootProp, fixedColsProp, hasSettingsMenuProp, loadingStateProp, tableCallbacksProp, tableHeadersProp, tableSelectionProp, variantProp],
 } as const satisfies PropsConfigShape;
 
 export type TableStatelessApi = ApiFromConfig<

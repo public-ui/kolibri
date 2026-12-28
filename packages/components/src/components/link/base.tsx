@@ -45,13 +45,13 @@ import {
 	downloadProp,
 	hideLabelProp,
 	hrefProp,
+	iconsProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	linkCallbacksProp,
 	linkTargetProp,
 	roleProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
@@ -214,7 +214,7 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	}
 
 	protected applyIcons(value?: Stringified<KoliBriIconsProp>): void {
-		this.applyProp(spanIconsProp, value);
+		this.applyProp(iconsProp, value);
 	}
 
 	protected applyInline(value?: InlinePropType): void {

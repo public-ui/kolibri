@@ -1,8 +1,8 @@
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
-import { iconsProp, labelDecorativeProp } from '../props';
+import { iconClassProp, labelDecorativeProp } from '../props';
 
 export const iconPropsConfig = {
-	required: [iconsProp, labelDecorativeProp],
+	required: [iconClassProp, labelDecorativeProp],
 } as const satisfies PropsConfigShape;
 
 export type IconApi = ApiFromConfig<typeof iconPropsConfig>;

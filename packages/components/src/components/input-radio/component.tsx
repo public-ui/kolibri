@@ -39,7 +39,7 @@ import type { InputRadioApi } from '../../schema/api/input-radio';
 import { inputRadioPropsConfig } from '../../schema/api/input-radio';
 import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { OrientationPropType } from '../../schema/props';
-import { radioOptionsProp, radioOrientationProp, radioValueProp, requiredProp, variantProp } from '../../schema/props';
+import { radioOptionsProp, radioOrientationProp, requiredProp, singleValueProp, variantProp } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
@@ -292,7 +292,7 @@ export class KolInputRadio
 		if (value === null || value === undefined) {
 			this.setRenderProp('value', value as unknown as NonNullable<StencilUnknown>);
 		} else {
-			this.applyProp(radioValueProp, value);
+			this.applyProp(singleValueProp, value);
 		}
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value'));
 	}

@@ -9,7 +9,7 @@ import { ariaOwnsProp } from '../aria-owns';
 import { badgeTextProp } from '../badge-text';
 import { downloadProp } from '../download';
 import { hrefProp } from '../href';
-import { iconsProp } from '../icons/icons';
+import { iconClassProp } from '../icons/class';
 import { idProp } from '../id';
 import { labelDecorativeProp } from '../label/decorative';
 import { labelProp } from '../label/label';
@@ -67,7 +67,7 @@ const STRING_PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; de
 	{ name: 'ariaOwnsProp', definition: ariaOwnsProp, defaultValue: '' },
 	{ name: 'badgeTextProp', definition: badgeTextProp, defaultValue: '' },
 	{ name: 'downloadProp', definition: downloadProp, defaultValue: undefined },
-	{ name: 'iconsProp', definition: iconsProp, defaultValue: 'kolicon-logo' },
+	{ name: 'iconClassProp', definition: iconClassProp, defaultValue: 'kolicon-logo' },
 	{ name: 'idProp', definition: idProp, defaultValue: '' },
 	{ name: 'linkTargetProp', definition: linkTargetProp, defaultValue: '' },
 	{ name: 'nameProp', definition: nameProp, defaultValue: '' },

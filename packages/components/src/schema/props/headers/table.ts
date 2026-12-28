@@ -2,13 +2,13 @@ import type { ComponentPropsOptional, ComponentPropsRequired } from '../../gener
 import type { Stringified } from '../../types/common';
 import { parseJson } from '../../utils/prop.validators';
 import type { PropColor } from '../color/color';
+import type { KoliBriTableDataType } from '../data';
 import type { Prop } from '../helpers/factory';
 import { createPropDefinition } from '../helpers/factory';
 import type { KoliBriIconsProp } from '../icons/icons';
 import type { PropLabelLangSegments } from '../label/label';
 import type { LinkProps } from '../links/link';
 import type { InternalButtonProps } from '../smart-button';
-import type { KoliBriTableDataType } from '../table-data';
 import type { KoliBriSortDirection, KoliBriTableHeaderCell, TableHeaderCells } from './cells';
 
 /**

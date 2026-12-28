@@ -1,5 +1,7 @@
 import type { Stringified } from '../../types/common';
 import type { StencilUnknown } from '../../types/unknown';
+import type { Prop } from '../helpers/factory';
+import { createOptionsPropDefinition } from '../helpers/options';
 
 // https://html.spec.whatwg.org/multipage/form-elements.html#the-option-element
 export type Option<T> = {
@@ -30,3 +32,8 @@ export type OptionsPropType = Stringified<Option<StencilUnknown>[]>;
  */
 export type OptionsWithOptgroupPropType = Stringified<(Option<StencilUnknown> | Optgroup<StencilUnknown>)[]>;
 export type RadioOptionsPropType = Stringified<RadioOption<StencilUnknown>[]>;
+
+/** A flat list of options whose `value` may be of any type. */
+export type OptionsProp = Prop<'options', OptionsPropType, Option<StencilUnknown>[]>;
+
+export const optionsProp = createOptionsPropDefinition<OptionsProp>();

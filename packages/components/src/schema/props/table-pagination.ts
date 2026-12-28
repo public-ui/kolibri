@@ -3,11 +3,11 @@ import type { Stringified } from '../types/common';
 import { parseJson } from '../utils/prop.validators';
 import type { KoliBriPaginationButtonCallbacks } from './callbacks/pagination';
 import type { PropCustomClass } from './custom-class';
+import type { PaginationHasButton } from './has-buttons';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import type { PropLabel } from './label/label';
 import type { PropMax } from './max/max';
-import type { PaginationHasButton } from './pagination-has-buttons';
 import type { PropTooltipAlign } from './tooltip-align';
 
 export type KoliBriTablePaginationProps = ComponentPropsRequired<{

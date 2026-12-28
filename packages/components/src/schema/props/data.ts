@@ -16,7 +16,7 @@ export type TableDataPropType = Stringified<KoliBriTableDataType[]>;
  * Declared `Stringified<…>`, so the rows also arrive as a JSON string whenever they are set through
  * an HTML attribute. `parseJson` also accepts single-quoted JSON.
  */
-export type TableDataProp = Prop<'data', Stringified<KoliBriTableDataType[]>, KoliBriTableDataType[]>;
+export type DataProp = Prop<'data', Stringified<KoliBriTableDataType[]>, KoliBriTableDataType[]>;
 
 /** Parses and verifies a list of table rows; shared by the body and the footer data. */
 export function normalizeTableRows(value: unknown): KoliBriTableDataType[] {
@@ -32,4 +32,4 @@ export function isTableRows(rows: KoliBriTableDataType[]): boolean {
 	return rows.every((row) => typeof row === 'object' && row !== null);
 }
 
-export const tableDataProp = createPropDefinition<TableDataProp>('data', [], normalizeTableRows, isTableRows);
+export const dataProp = createPropDefinition<DataProp>('data', [], normalizeTableRows, isTableRows);

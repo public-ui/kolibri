@@ -1,8 +1,8 @@
 import type { Stringified } from '../types/common';
 import { parseJson } from '../utils/prop.validators';
+import type { KoliBriTableDataType } from './data';
 import type { Prop } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
-import type { KoliBriTableDataType } from './table-data';
 
 export type KoliBriTableSelectionKey = string | number;
 

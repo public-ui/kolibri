@@ -48,10 +48,10 @@ import type { WebComponentInterface } from '../../schema/generic-types';
 import type { TablePagination } from '../../schema/props';
 import {
 	allowMultiSortProp,
+	dataFootProp,
+	dataProp,
 	isTablePaginationShown,
 	paginationPositionProp,
-	tableDataFootProp,
-	tableDataProp,
 	tablePaginationProp,
 	tableStatefulCallbacksProp,
 	tableStatefulHeadersProp,
@@ -215,7 +215,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 
 	@Watch('_data')
 	public watchData(value?: TableDataPropType): void {
-		this.applyProp(tableDataProp, value, (rows) => {
+		this.applyProp(dataProp, value, (rows) => {
 			this.data = rows;
 			setTimeout(this.updateSortedData);
 		});
@@ -229,7 +229,7 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 
 	@Watch('_dataFoot')
 	public watchDataFoot(value?: TableDataFootPropType): void {
-		this.applyProp(tableDataFootProp, value, (rows) => {
+		this.applyProp(dataFootProp, value, (rows) => {
 			this.setRenderProp('dataFoot', rows);
 			setTimeout(this.updateSortedData);
 		});

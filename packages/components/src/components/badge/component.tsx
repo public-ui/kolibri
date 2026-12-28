@@ -19,7 +19,7 @@ import { featureHint, objectObjectHandler, setEventTarget } from '../../schema';
 import type { BadgeApi } from '../../schema/api/badge';
 import { badgePropsConfig } from '../../schema/api/badge';
 import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
-import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../schema/props';
+import { colorProp, iconsProp, labelWithExpertSlotProp, smartButtonProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
@@ -86,7 +86,7 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 
 	@Watch('_icons')
 	public watchIcons(value?: Stringified<KoliBriIconsProp>): void {
-		this.applyProp(spanIconsProp, value);
+		this.applyProp(iconsProp, value);
 	}
 
 	/**

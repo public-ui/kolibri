@@ -15,11 +15,11 @@ import type { SelectApi } from '../../schema/api/select';
 import {
 	accessKeyProp,
 	horizontalIconsProp,
+	listValueProp,
 	multipleProp,
 	optionsWithOptgroupProp,
 	requiredProp,
 	rowsProp,
-	selectValueProp,
 	shortKeyProp,
 	tabIndexProp,
 	variantProp,
@@ -125,7 +125,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 		if (value === null) {
 			setValue([null]);
 		} else {
-			this.applyProp(selectValueProp, value, setValue);
+			this.applyProp(listValueProp, value, setValue);
 		}
 	}
 

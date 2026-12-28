@@ -1,5 +1,5 @@
 import type { Stringified } from '../../types/common';
-import type { KoliBriTableDataType } from '../table-data';
+import type { KoliBriTableDataType } from '../data';
 
 export type KoliBriTableRender = <T>(domNode: HTMLElement, cell: KoliBriTableCell, tupel: T, data: T[]) => string | void;
 

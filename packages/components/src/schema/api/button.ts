@@ -13,13 +13,13 @@ import {
 	customClassProp,
 	disabledProp,
 	hideLabelProp,
+	iconsProp,
 	idProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	nameProp,
 	roleProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
@@ -33,7 +33,7 @@ import {
  * Notes on prop choices:
  * - `labelWithExpertSlotProp`: same validation as `labelProp` (at least 2 characters, numbers-only
  *   labels exempt) and its label hints; the empty string additionally enables the expert slot.
- * - `spanIconsProp` (not `iconsProp`): icons are `KoliBriIconsProp` (a string or a per-direction
+ * - `iconsProp` (not `iconClassProp`): icons are `KoliBriIconsProp` (a string or a per-direction
  *   object), not a plain icon class string.
  * - `roleProp`: the button shares the `'tab' | 'treeitem'` role union with the link
  *   (`AlternativeButtonLinkRolePropType`), so it reuses the same definition.
@@ -57,12 +57,12 @@ export const buttonPropsConfig = {
 		customClassProp,
 		disabledProp,
 		hideLabelProp,
+		iconsProp,
 		idProp,
 		inlineProp,
 		nameProp,
 		roleProp,
 		shortKeyProp,
-		spanIconsProp,
 		tabIndexProp,
 		tooltipAlignProp,
 		variantProp,

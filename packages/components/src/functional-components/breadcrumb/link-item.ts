@@ -12,12 +12,12 @@ import {
 	downloadProp,
 	hideLabelProp,
 	hrefProp,
+	iconsProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	linkCallbacksProp,
 	linkTargetProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 } from '../../schema/props';
@@ -72,7 +72,7 @@ export const createBreadcrumbLinkItem = (link: BreadcrumbLinkProps, getHost: () 
 	apply(downloadProp, link._download);
 	apply(hideLabelProp, link._hideLabel);
 	apply(hrefProp, link._href);
-	apply(spanIconsProp, link._icons);
+	apply(iconsProp, link._icons);
 	// Breadcrumb links are not inline by default; an entry's own `_inline` wins.
 	apply(inlineProp, link._inline ?? false);
 	apply(labelWithExpertSlotProp, link._label);

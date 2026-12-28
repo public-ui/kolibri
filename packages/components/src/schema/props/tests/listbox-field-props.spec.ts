@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { hasClearButtonProp } from '../has-clear-button';
-import { singleSelectOptionsProp } from '../options/single-select';
+import { optionsProp } from '../options/options';
 
 /**
  * Pins the props of `kol-combobox` and `kol-single-select`: the clear button and the options.
@@ -30,7 +30,7 @@ describe('hasClearButtonProp', () => {
 	});
 });
 
-describe('singleSelectOptionsProp', () => {
+describe('optionsProp', () => {
 	const options = [
 		{ label: 'A', value: 'a' },
 		{ label: 'B', value: false, disabled: true },
@@ -38,22 +38,22 @@ describe('singleSelectOptionsProp', () => {
 	];
 
 	it.each([undefined, null])('applies the default [] for %s', (value) => {
-		expect(applied(singleSelectOptionsProp, value)).toEqual([[]]);
+		expect(applied(optionsProp, value)).toEqual([[]]);
 	});
 
 	it('accepts an array of options', () => {
-		expect(applied(singleSelectOptionsProp, options)).toEqual([options]);
+		expect(applied(optionsProp, options)).toEqual([options]);
 	});
 
 	it('parses a JSON string', () => {
-		expect(applied(singleSelectOptionsProp, JSON.stringify(options))).toEqual([options]);
+		expect(applied(optionsProp, JSON.stringify(options))).toEqual([options]);
 	});
 
 	it('converts a number label to a string', () => {
-		expect(applied(singleSelectOptionsProp, [{ label: 1, value: 1 }])).toEqual([[{ label: '1', value: 1 }]]);
+		expect(applied(optionsProp, [{ label: 1, value: 1 }])).toEqual([[{ label: '1', value: 1 }]]);
 	});
 
 	it.each([[[{ label: '' }]], [[{ value: 'a' }]], [[options[0], 'a']], [{}], ['{']])('ignores %j', (value) => {
-		expect(applied(singleSelectOptionsProp, value)).toEqual([]);
+		expect(applied(optionsProp, value)).toEqual([]);
 	});
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { optionsWithOptgroupProp } from '../options/with-optgroup';
-import { selectValueProp } from '../value/select';
+import { listValueProp } from '../value/list';
 
 /**
  * Pins the props of `kol-select`: the options with optgroups and the value handling (G5.1 of
@@ -54,9 +54,9 @@ describe('optionsWithOptgroupProp', () => {
 	});
 });
 
-describe('selectValueProp', () => {
+describe('listValueProp', () => {
 	it.each([undefined, null])('applies the default [] for %s', (value) => {
-		expect(applied(selectValueProp, value)).toEqual([[]]);
+		expect(applied(listValueProp, value)).toEqual([[]]);
 	});
 
 	it.each([
@@ -65,6 +65,6 @@ describe('selectValueProp', () => {
 		['a JSON string as a value of its own', '["a"]', ['["a"]']],
 		['false', false, [false]],
 	])('accepts %s', (_name, value, expected) => {
-		expect(applied(selectValueProp, value)).toEqual([expected]);
+		expect(applied(listValueProp, value)).toEqual([expected]);
 	});
 });

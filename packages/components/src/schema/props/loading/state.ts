@@ -8,10 +8,10 @@ import { normalizeBoolean } from '../helpers/normalizers';
 export type TableLoadingPropType = boolean;
 
 /**
- * Whether a table shows its loading spinner.
+ * Whether a component shows its loading state.
  *
  * Shares the key `loading` with `loadingProp`, which is the unrelated lazy-loading hint of embedded
  * content (`'eager' | 'lazy'`) — hence a definition of its own.
  */
-export type TableLoadingProp = SimpleProp<'loading', TableLoadingPropType>;
-export const tableLoadingProp = createPropDefinition<TableLoadingProp>('loading', false, normalizeBoolean);
+export type LoadingStateProp = SimpleProp<'loading', TableLoadingPropType>;
+export const loadingStateProp = createPropDefinition<LoadingStateProp>('loading', false, normalizeBoolean);

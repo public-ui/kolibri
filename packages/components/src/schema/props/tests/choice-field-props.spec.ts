@@ -2,7 +2,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { radioOptionsProp } from '../options/radio';
 import { radioOrientationProp } from '../orientation/radio';
-import { radioValueProp } from '../value/radio';
+import { singleValueProp } from '../value/single';
 
 /**
  * Pins the props of `kol-input-radio`: the options, the orientation and the value handling.
@@ -67,9 +67,9 @@ describe('radioOrientationProp', () => {
 	});
 });
 
-describe('radioValueProp', () => {
+describe('singleValueProp', () => {
 	it.each([undefined, null])('applies the default null for %s', (value) => {
-		expect(applied(radioValueProp, value)).toEqual([null]);
+		expect(applied(singleValueProp, value)).toEqual([null]);
 	});
 
 	it.each([
@@ -78,10 +78,10 @@ describe('radioValueProp', () => {
 		['false', false],
 		['an object', { id: 1 }],
 	])('accepts %s', (_name, value) => {
-		expect(applied(radioValueProp, value)).toEqual([value]);
+		expect(applied(singleValueProp, value)).toEqual([value]);
 	});
 
 	it('reduces an array to its first entry', () => {
-		expect(applied(radioValueProp, ['a', 'b'])).toEqual(['a']);
+		expect(applied(singleValueProp, ['a', 'b'])).toEqual(['a']);
 	});
 });

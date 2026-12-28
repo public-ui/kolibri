@@ -11,13 +11,13 @@ import {
 	downloadProp,
 	hideLabelProp,
 	hrefProp,
+	iconsProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	linkCallbacksProp,
 	linkTargetProp,
 	roleProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
@@ -31,7 +31,7 @@ import {
  * Notes on prop choices:
  * - `labelWithExpertSlotProp`: same validation as `labelProp` (at least 2 characters, numbers-only
  *   labels exempt) and its label hints; the empty string additionally enables the expert slot.
- * - `spanIconsProp` (not `iconsProp`): icons are `KoliBriIconsProp` (object), not a plain string.
+ * - `iconsProp` (not `iconClassProp`): icons are `KoliBriIconsProp` (object), not a plain string.
  * - `tooltipAlignProp`: same valid values as `alignProp` but defaults to `'right'`.
  */
 export const linkPropsConfig = {
@@ -47,13 +47,13 @@ export const linkPropsConfig = {
 		disabledProp,
 		downloadProp,
 		hideLabelProp,
+		iconsProp,
 		inlineProp,
 		labelWithExpertSlotProp,
 		linkCallbacksProp,
 		linkTargetProp,
 		roleProp,
 		shortKeyProp,
-		spanIconsProp,
 		tabIndexProp,
 		tooltipAlignProp,
 		variantProp,

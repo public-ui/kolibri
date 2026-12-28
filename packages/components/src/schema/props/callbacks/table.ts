@@ -1,8 +1,8 @@
 import type { Callback } from '../../enums/callback';
 import type { EventValueOrEventCallback } from '../../types/callbacks';
+import type { KoliBriTableDataType } from '../data';
 import type { KoliBriSortDirection, TableHeaderCells } from '../headers/cells';
 import { createCallbacksPropDefinition } from '../helpers/factory';
-import type { KoliBriTableDataType } from '../table-data';
 import type { KoliBriTableSelectionKeys } from '../table-selection';
 
 export type SortEventPayload = {

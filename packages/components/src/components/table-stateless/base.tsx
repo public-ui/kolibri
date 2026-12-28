@@ -39,14 +39,14 @@ import { Callback } from '../../schema/enums';
 import type { PropsConfigShape } from '../../schema/generic-types';
 import type { TableHeaders } from '../../schema/props';
 import {
+	dataFootProp,
+	dataProp,
 	fixedColsProp,
 	hasSettingsMenuProp,
 	labelLangSegmentsProp,
+	loadingStateProp,
 	tableCallbacksProp,
-	tableDataFootProp,
-	tableDataProp,
 	tableHeadersProp,
-	tableLoadingProp,
 	tableSelectionProp,
 	variantProp,
 } from '../../schema/props';
@@ -158,14 +158,14 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 	// --- Prop application ---
 
 	protected applyData(value?: TableDataPropType): void {
-		this.applyProp(tableDataProp, value, (rows) => {
+		this.applyProp(dataProp, value, (rows) => {
 			this.setRenderProp('data', rows);
 			this.setState('rowKeys', createRowKeys(rows, this.getState('rowKeys')));
 		});
 	}
 
 	protected applyDataFoot(value?: TableDataFootPropType): void {
-		this.applyProp(tableDataFootProp, value);
+		this.applyProp(dataFootProp, value);
 	}
 
 	protected applyFixedCols(value?: FixedColsPropType): void {
@@ -186,7 +186,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 	}
 
 	protected applyLoading(value?: TableLoadingPropType): void {
-		this.applyProp(tableLoadingProp, value);
+		this.applyProp(loadingStateProp, value);
 	}
 
 	protected applyOn(value?: TableCallbacksPropType): void {

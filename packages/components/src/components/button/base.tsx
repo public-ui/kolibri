@@ -47,13 +47,13 @@ import {
 	customClassProp,
 	disabledProp,
 	hideLabelProp,
+	iconsProp,
 	idProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	nameProp,
 	roleProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 	variantProp,
@@ -255,7 +255,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	}
 
 	protected applyIcons(value?: IconsPropType): void {
-		this.applyProp(spanIconsProp, value);
+		this.applyProp(iconsProp, value);
 	}
 
 	protected applyId(value?: IdPropType): void {

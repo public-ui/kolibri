@@ -2,13 +2,13 @@ import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 import type { KoliBriTableDataType, KoliBriTableHeaderCell } from '../props';
 import {
 	allowMultiSortProp,
+	dataFootProp,
+	dataProp,
 	fixedColsProp,
 	hasSettingsMenuProp,
 	labelLangSegmentsProp,
+	loadingStateProp,
 	paginationPositionProp,
-	tableDataFootProp,
-	tableDataProp,
-	tableLoadingProp,
 	tablePaginationProp,
 	tableSelectionProp,
 	tableStatefulCallbacksProp,
@@ -22,14 +22,14 @@ import {
  * header cells with their sort state).
  */
 export const tableStatefulPropsConfig = {
-	required: [labelLangSegmentsProp, tableDataProp, tableStatefulHeadersProp],
+	required: [dataProp, labelLangSegmentsProp, tableStatefulHeadersProp],
 	optional: [
 		allowMultiSortProp,
+		dataFootProp,
 		fixedColsProp,
 		hasSettingsMenuProp,
+		loadingStateProp,
 		paginationPositionProp,
-		tableDataFootProp,
-		tableLoadingProp,
 		tablePaginationProp,
 		tableSelectionProp,
 		tableStatefulCallbacksProp,

@@ -10,7 +10,7 @@ import { hasCreateButtonProp } from '../has-create-button';
 import { hasSettingsMenuProp } from '../has-settings-menu';
 import { hideLabelProp } from '../hide-label';
 import { inlineProp } from '../inline';
-import { tableLoadingProp } from '../loading/table';
+import { loadingStateProp } from '../loading/state';
 import { openProp } from '../open';
 import { requiredTextProp } from '../required-text';
 import { showProp } from '../show';
@@ -57,7 +57,7 @@ const BOOLEAN_PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; d
 	{ name: 'inlineProp', definition: inlineProp, defaultValue: true },
 	{ name: 'openProp', definition: openProp, defaultValue: false },
 	{ name: 'showProp', definition: showProp, defaultValue: false },
-	{ name: 'tableLoadingProp', definition: tableLoadingProp, defaultValue: false },
+	{ name: 'loadingStateProp', definition: loadingStateProp, defaultValue: false },
 ];
 
 describe.each(BOOLEAN_PROPS)('$name', ({ definition, defaultValue }) => {

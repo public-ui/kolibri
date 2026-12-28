@@ -1,6 +1,6 @@
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
 import type { KolFocusOptions } from '../interfaces/FocusableElement';
-import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../props';
+import { colorProp, iconsProp, labelWithExpertSlotProp, smartButtonProp } from '../props';
 
 /**
  * Props configuration for the badge component.
@@ -9,14 +9,14 @@ import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } fr
  * - `labelWithExpertSlotProp`: the badge renders its label through the span, which provides the
  *   expert slot (the empty string enables it); single-digit counters ("1") are valid through
  *   the numbers-only exemption.
- * - `spanIconsProp`, not `iconsProp`: icons are `KoliBriIconsProp` — a string or a per-direction
+ * - `iconsProp`, not `iconClassProp`: icons are `KoliBriIconsProp` — a string or a per-direction
  *   object, not a plain icon class string.
  * - `smartButtonProp` has no meaningful default: the web component clears the render prop when no
  *   smart button is configured, so the functional component receives `undefined` and renders none.
  */
 export const badgePropsConfig = {
 	required: [labelWithExpertSlotProp],
-	optional: [colorProp, smartButtonProp, spanIconsProp],
+	optional: [colorProp, iconsProp, smartButtonProp],
 } as const satisfies PropsConfigShape;
 
 export type BadgeApi = ApiFromConfig<

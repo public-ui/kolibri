@@ -16,8 +16,8 @@ const VARIANTS: Record<string, { definitions: string[]; reason: string }> = {
 		reason: 'the stateful table derives the sort from the headers as given and passes them to the stateless table, which checks them',
 	},
 	icons: {
-		definitions: ['checkboxIconsProp', 'horizontalIconsProp', 'iconsProp', 'spanIconsProp'],
-		reason: 'icons of a form field (left/right state), checkbox state icons, a single icon class, icons of a span (raw)',
+		definitions: ['checkboxIconsProp', 'horizontalIconsProp', 'iconClassProp', 'iconsProp'],
+		reason: 'icons of a form field (left/right state), checkbox state icons, a single icon class, icons per direction as given',
 	},
 	label: {
 		definitions: ['labelDecorativeProp', 'labelLangSegmentsProp', 'labelProp', 'labelWithExpertSlotProp'],
@@ -28,7 +28,7 @@ const VARIANTS: Record<string, { definitions: string[]; reason: string }> = {
 		definitions: ['breadcrumbLinksProp', 'navLinksProp', 'skipNavLinksProp'],
 		reason: 'same factory (createLinksPropDefinition), typed per component entry and named in the hint',
 	},
-	loading: { definitions: ['loadingProp', 'tableLoadingProp'], reason: 'lazy/eager image loading vs. the busy state of a table' },
+	loading: { definitions: ['loadingProp', 'loadingStateProp'], reason: 'lazy/eager image loading vs. the busy state of a component' },
 	max: {
 		definitions: ['dateMaxProp', 'maxProp', 'numberMaxProp', 'paginationMaxProp'],
 		reason: 'ISO date bound, number field bound, meter/progress maximum, item count of the pagination',
@@ -54,8 +54,8 @@ const VARIANTS: Record<string, { definitions: string[]; reason: string }> = {
 		reason: 'typed per component callbacks; dialog, drawer and tabs keep only their known function callbacks',
 	},
 	options: {
-		definitions: ['optionsWithOptgroupProp', 'radioOptionsProp', 'singleSelectOptionsProp'],
-		reason: 'options with optgroups (select) vs. flat options of the same factory (createOptionsPropDefinition), where a radio option may carry a hint',
+		definitions: ['optionsProp', 'optionsWithOptgroupProp', 'radioOptionsProp'],
+		reason: 'options with optgroups vs. flat options of the same factory (createOptionsPropDefinition), where a radio option may carry a hint',
 	},
 	orientation: { definitions: ['orientationProp', 'radioOrientationProp'], reason: "documented default 'horizontal' vs. 'vertical' of the radio group" },
 	type: {
@@ -63,8 +63,8 @@ const VARIANTS: Record<string, { definitions: string[]; reason: string }> = {
 		reason: 'different value sets per component',
 	},
 	value: {
-		definitions: ['checkboxValueProp', 'clampedNumberValueProp', 'dateValueProp', 'numberValueProp', 'radioValueProp', 'selectValueProp', 'stringValueProp'],
-		reason: 'different value types per field: any value, clamped number, ISO date, number, single value, value list, text',
+		definitions: ['checkboxValueProp', 'clampedNumberValueProp', 'dateValueProp', 'listValueProp', 'numberValueProp', 'singleValueProp', 'stringValueProp'],
+		reason: 'different value types: any value with the default `true` (checkbox), clamped number, ISO date, value list, number, single value, text',
 	},
 	variant: {
 		definitions: ['alertVariantProp', 'checkboxVariantProp', 'dialogVariantProp', 'progressVariantProp', 'quoteVariantProp', 'spinVariantProp', 'variantProp'],

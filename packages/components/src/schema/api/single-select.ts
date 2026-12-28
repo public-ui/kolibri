@@ -3,11 +3,11 @@ import {
 	accessKeyProp,
 	hasClearButtonProp,
 	horizontalIconsProp,
+	optionsProp,
 	placeholderProp,
 	requiredProp,
 	rowsProp,
 	shortKeyProp,
-	singleSelectOptionsProp,
 	variantProp,
 } from '../props';
 import type { FormFieldBaseStates } from './form-field';
@@ -18,7 +18,7 @@ import { formFieldBasePropsConfig } from './form-field';
  * selection.
  */
 export const singleSelectPropsConfig = {
-	required: [...formFieldBasePropsConfig.required, singleSelectOptionsProp],
+	required: [...formFieldBasePropsConfig.required, optionsProp],
 	optional: [
 		...formFieldBasePropsConfig.optional,
 		accessKeyProp,

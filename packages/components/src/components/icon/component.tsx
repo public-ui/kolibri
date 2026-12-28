@@ -7,7 +7,7 @@ import type { LabelPropType } from '../../schema';
 import type { IconApi } from '../../schema/api/icon';
 import { iconPropsConfig } from '../../schema/api/icon';
 import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
-import { iconsProp, labelDecorativeProp } from '../../schema/props';
+import { iconClassProp, labelDecorativeProp } from '../../schema/props';
 
 /**
  * The **Icon** component allows icons from included icon fonts to be displayed at any position.
@@ -30,7 +30,7 @@ export class KolIcon extends BaseWebComponent<IconApi> implements WebComponentIn
 
 	@Watch('_icons')
 	public watchIcons(value?: string): void {
-		this.applyProp(iconsProp, value);
+		this.applyProp(iconClassProp, value);
 	}
 
 	/**

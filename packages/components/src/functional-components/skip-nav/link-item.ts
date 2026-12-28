@@ -12,12 +12,12 @@ import {
 	downloadProp,
 	hideLabelProp,
 	hrefProp,
+	iconsProp,
 	inlineProp,
 	labelWithExpertSlotProp,
 	linkCallbacksProp,
 	linkTargetProp,
 	shortKeyProp,
-	spanIconsProp,
 	tabIndexProp,
 	tooltipAlignProp,
 } from '../../schema/props';
@@ -72,7 +72,7 @@ export const createSkipNavLinkItem = (link: LinkProps, getHost: () => HTMLElemen
 	apply(downloadProp, link._download);
 	apply(hideLabelProp, link._hideLabel);
 	apply(hrefProp, link._href);
-	apply(spanIconsProp, link._icons);
+	apply(iconsProp, link._icons);
 	// Skip-nav links are inline by default (no standalone a11y min-size); an entry's own `_inline` wins.
 	apply(inlineProp, link._inline ?? true);
 	apply(labelWithExpertSlotProp, link._label);

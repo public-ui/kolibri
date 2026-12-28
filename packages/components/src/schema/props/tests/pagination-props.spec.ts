@@ -1,12 +1,12 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { boundaryCountProp } from '../boundary-count';
+import { hasButtonsProp } from '../has-buttons';
 import { normalizeNumberType } from '../helpers/normalizers';
 import { paginationMaxProp } from '../max/pagination';
 import { pageProp } from '../page';
 import { pageSizeProp } from '../page-size';
 import { pageSizeOptionsProp } from '../page-size-options';
-import { paginationHasButtonsProp } from '../pagination-has-buttons';
 import { siblingCountProp } from '../sibling-count';
 
 /**
@@ -90,24 +90,24 @@ describe('pageSizeOptionsProp', () => {
 	});
 });
 
-describe('paginationHasButtonsProp', () => {
+describe('hasButtonsProp', () => {
 	it.each([true, false])('sets all buttons for %s', (value) => {
-		expect(applied(paginationHasButtonsProp, value)).toEqual([{ first: value, last: value, next: value, previous: value }]);
+		expect(applied(hasButtonsProp, value)).toEqual([{ first: value, last: value, next: value, previous: value }]);
 	});
 
 	it('keeps only the boolean buttons of an object', () => {
-		expect(applied(paginationHasButtonsProp, { first: false, next: 'yes' })).toEqual([{ first: false }]);
+		expect(applied(hasButtonsProp, { first: false, next: 'yes' })).toEqual([{ first: false }]);
 	});
 
 	it('parses a JSON string', () => {
-		expect(applied(paginationHasButtonsProp, '{"last":false}')).toEqual([{ last: false }]);
+		expect(applied(hasButtonsProp, '{"last":false}')).toEqual([{ last: false }]);
 	});
 
 	it('hides all buttons for a JSON string that is no object', () => {
-		expect(applied(paginationHasButtonsProp, '5')).toEqual([{ first: false, last: false, next: false, previous: false }]);
+		expect(applied(hasButtonsProp, '5')).toEqual([{ first: false, last: false, next: false, previous: false }]);
 	});
 
 	it.each([5, '{'])('ignores %j', (value) => {
-		expect(applied(paginationHasButtonsProp, value)).toEqual([]);
+		expect(applied(hasButtonsProp, value)).toEqual([]);
 	});
 });

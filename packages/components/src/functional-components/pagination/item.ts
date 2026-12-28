@@ -14,12 +14,12 @@ import type { ResolvedFunctionalComponentProps } from '../../schema/generic-type
 import {
 	boundaryCountProp,
 	customClassProp,
+	hasButtonsProp,
 	labelProp,
 	pageProp,
 	pageSizeOptionsProp,
 	pageSizeProp,
 	paginationCallbacksProp,
-	paginationHasButtonsProp,
 	paginationMaxProp,
 	siblingCountProp,
 	tooltipAlignProp,
@@ -270,7 +270,7 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 	const item: PaginationItem = {
 		applyBoundaryCount: (value) => boundaryCountProp.apply(value, (v) => store.set('boundaryCount', v)),
 		applyCustomClass: (value) => customClassProp.apply(value, (v) => store.set('customClass', v)),
-		applyHasButtons: (value) => paginationHasButtonsProp.apply(value, (v) => store.set('hasButtons', { ...store.get('hasButtons'), ...v })),
+		applyHasButtons: (value) => hasButtonsProp.apply(value, (v) => store.set('hasButtons', { ...store.get('hasButtons'), ...v })),
 		applyLabel: (value, required) => applyLabel(value, false, required),
 		applyMax: (value, required) => {
 			if ((value === undefined || value === null) && !required) {

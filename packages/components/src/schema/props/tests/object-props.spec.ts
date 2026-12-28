@@ -2,12 +2,12 @@ import { afterAll, beforeEach, describe, expect, it, jest } from '@jest/globals'
 
 import { Log } from '../../utils/dev.utils';
 import { colorProp } from '../color/color';
-import { spanIconsProp } from '../icons/span';
+import { iconsProp } from '../icons/icons';
 import { smartButtonProp } from '../smart-button';
 
 /**
  * Pins the object prop definitions that also accept a JSON string (set through an HTML attribute)
- * and, for `colorProp` and `spanIconsProp`, a plain string shorthand.
+ * and, for `colorProp` and `iconsProp`, a plain string shorthand.
  */
 type PropDefinition = {
 	readonly propName: string;
@@ -95,31 +95,31 @@ describe('smartButtonProp', () => {
 });
 
 /**
- * `spanIconsProp` accepts an icon class string or a directional icons object. Every falsy value
+ * `iconsProp` accepts an icon class string or a directional icons object. Every falsy value
  * resets to `{}`.
  */
-describe('spanIconsProp', () => {
+describe('iconsProp', () => {
 	const icons = { left: 'kolicon-chevron-left', right: { icon: 'kolicon-chevron-right' } };
 
 	it.each([undefined, null])('applies the default {} for %p', (value) => {
-		expect(applied(spanIconsProp, value)).toEqual([{}]);
+		expect(applied(iconsProp, value)).toEqual([{}]);
 	});
 
 	it.each<unknown>(['', 0, false])('resets the falsy value %p to {}', (value) => {
-		expect(applied(spanIconsProp, value)).toEqual([{}]);
+		expect(applied(iconsProp, value)).toEqual([{}]);
 	});
 
 	it.each<string>(['kolicon-plus', ' ', 'kolicon-plus kolicon-minus', 'null'])('passes the icon class string %p through', (value) => {
-		expect(applied(spanIconsProp, value)).toEqual([value]);
+		expect(applied(iconsProp, value)).toEqual([value]);
 	});
 
 	it('accepts an object by reference', () => {
-		const [normalized] = applied(spanIconsProp, icons);
+		const [normalized] = applied(iconsProp, icons);
 		expect(normalized).toBe(icons);
 	});
 
 	it.each<string>([JSON.stringify(icons), ` ${JSON.stringify(icons)}`])('parses the JSON string %p', (value) => {
-		expect(applied(spanIconsProp, value)).toEqual([icons]);
+		expect(applied(iconsProp, value)).toEqual([icons]);
 	});
 
 	it.each<[unknown, string]>([
@@ -128,7 +128,7 @@ describe('spanIconsProp', () => {
 		[5, 'Invalid icons: number'],
 		[true, 'Invalid icons: boolean'],
 	])('ignores %p with a developer warning', (value, reason) => {
-		expect(applied(spanIconsProp, value)).toEqual([]);
+		expect(applied(iconsProp, value)).toEqual([]);
 		expect(warnings()).toEqual([expect.stringContaining(`for 'icons' is not valid (`)]);
 		expect(warnings()[0]).toContain(reason);
 	});
