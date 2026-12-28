@@ -1,16 +1,16 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { SkipNavApi } from '../../internal/functional-components/skip-nav/api';
-import { skipNavPropsConfig } from '../../internal/functional-components/skip-nav/api';
-import { SkipNavFC } from '../../internal/functional-components/skip-nav/component';
-import type { SkipNavLinkItem } from '../../internal/functional-components/skip-nav/link-item';
-import { createSkipNavLinkItem } from '../../internal/functional-components/skip-nav/link-item';
-import { labelProp, skipNavLinksProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { SkipNavFC } from '../../functional-components/skip-nav/component';
+import type { SkipNavLinkItem } from '../../functional-components/skip-nav/link-item';
+import { createSkipNavLinkItem } from '../../functional-components/skip-nav/link-item';
 import type { FocusableElement, KolFocusOptions, LabelPropType, LinkProps, Stringified } from '../../schema';
 import { a11yHintLabelingLandmarks } from '../../schema';
+import type { SkipNavApi } from '../../schema/api/skip-nav';
+import { skipNavPropsConfig } from '../../schema/api/skip-nav';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelProp, skipNavLinksProp } from '../../schema/props';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 

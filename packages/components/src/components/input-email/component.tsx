@@ -1,14 +1,10 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { InputFC } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputEmailApi } from '../../internal/functional-components/input-email/api';
-import { inputEmailPropsConfig } from '../../internal/functional-components/input-email/api';
-import { BaseTextInputWebComponent } from '../../internal/functional-components/text-input/base-web-component';
-import { multipleProp, suggestionsProp } from '../../internal/props';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { BaseTextInputWebComponent } from '../../functional-components/text-input/base-web-component';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -44,7 +40,11 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { InputEmailApi } from '../../schema/api/input-email';
+import { inputEmailPropsConfig } from '../../schema/api/input-email';
 import { bem } from '../../schema/bem-registry';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { multipleProp, suggestionsProp } from '../../schema/props';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, delegateFocus } from '../../utils/element-interaction';

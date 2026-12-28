@@ -1,20 +1,16 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
+import { ButtonFC } from '../../functional-components/button/component';
+import { createButtonItem } from '../../functional-components/button/item';
+import { getInputAdornments } from '../../functional-components/form-field/adornments';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC, type InputFCProps } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { BEM_CLASS_INPUT_CONTAINER__BUTTON, InputFileNameFC } from '../../functional-components/input-file/component';
+import { getFileNames } from '../../functional-components/input-file/value';
 import { translate } from '../../i18n';
-import { ButtonFC } from '../../internal/functional-components/button/component';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { getFileNames } from '../../internal/functional-components/form-field/file-value';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputFileApi } from '../../internal/functional-components/input-file/api';
-import { inputFilePropsConfig } from '../../internal/functional-components/input-file/api';
-import { BEM_CLASS_INPUT_CONTAINER__BUTTON, InputFileNameFC } from '../../internal/functional-components/input-file/component';
-import { acceptProp, accessKeyProp, horizontalIconsProp, multipleProp, requiredProp, shortKeyProp, smartButtonProp, variantProp } from '../../internal/props';
 import type {
 	AcceptPropType,
 	AccessKeyPropType,
@@ -42,7 +38,11 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { InputFileApi } from '../../schema/api/input-file';
+import { inputFilePropsConfig } from '../../schema/api/input-file';
 import { bem } from '../../schema/bem-registry';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { acceptProp, accessKeyProp, horizontalIconsProp, multipleProp, requiredProp, shortKeyProp, smartButtonProp, variantProp } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';

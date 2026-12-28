@@ -1,37 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { h } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
-import type { LinkApi } from '../../internal/functional-components/link/api';
-import { linkPropsConfig } from '../../internal/functional-components/link/api';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import { LinkFC } from '../../internal/functional-components/link/component';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import {
-	accessKeyProp,
-	ariaControlsProp,
-	ariaCurrentValueProp,
-	ariaDescriptionProp,
-	ariaExpandedProp,
-	ariaOwnsProp,
-	customClassProp,
-	disabledProp,
-	downloadProp,
-	hideLabelProp,
-	hrefProp,
-	inlineProp,
-	labelWithExpertSlotProp,
-	linkCallbacksProp,
-	linkRoleProp,
-	linkTargetProp,
-	shortKeyProp,
-	spanIconsProp,
-	tabIndexProp,
-	tooltipAlignProp,
-	variantProp,
-} from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { UnsubscribeFunction } from '../../functional-components/link/aria-current-service';
+import { onLocationChange } from '../../functional-components/link/aria-current-service';
+import { LinkFC } from '../../functional-components/link/component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -56,6 +30,32 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { setEventTarget } from '../../schema';
+import type { LinkApi } from '../../schema/api/link';
+import { linkPropsConfig } from '../../schema/api/link';
+import type { PropsConfigShape } from '../../schema/generic-types';
+import {
+	accessKeyProp,
+	ariaControlsProp,
+	ariaCurrentValueProp,
+	ariaDescriptionProp,
+	ariaExpandedProp,
+	ariaOwnsProp,
+	customClassProp,
+	disabledProp,
+	downloadProp,
+	hideLabelProp,
+	hrefProp,
+	iconsProp,
+	inlineProp,
+	labelWithExpertSlotProp,
+	linkCallbacksProp,
+	linkTargetProp,
+	roleProp,
+	shortKeyProp,
+	tabIndexProp,
+	tooltipAlignProp,
+	variantProp,
+} from '../../schema/props';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 
@@ -214,7 +214,7 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	}
 
 	protected applyIcons(value?: Stringified<KoliBriIconsProp>): void {
-		this.applyProp(spanIconsProp, value);
+		this.applyProp(iconsProp, value);
 	}
 
 	protected applyInline(value?: InlinePropType): void {
@@ -234,7 +234,7 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 	}
 
 	protected applyRole(value?: AlternativeButtonLinkRolePropType): void {
-		this.applyProp(linkRoleProp, value);
+		this.applyProp(roleProp, value);
 	}
 
 	protected applyShortKey(value?: ShortKeyPropType): void {

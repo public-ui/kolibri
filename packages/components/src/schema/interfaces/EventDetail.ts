@@ -1,4 +1,4 @@
-import type { StencilUnknown } from '../types';
+import type { StencilUnknown } from '../types/unknown';
 
 export interface EventDetail {
 	name: string;

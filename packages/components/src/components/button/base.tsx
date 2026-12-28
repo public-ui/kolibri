@@ -2,38 +2,11 @@ import type { JSX } from '@stencil/core';
 import { h } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ButtonApi } from '../../internal/functional-components/button/api';
-import { buttonPropsConfig } from '../../internal/functional-components/button/api';
-import { ButtonFC } from '../../internal/functional-components/button/component';
-import { FormAssociationBehavior } from '../../internal/functional-components/form-association/behavior';
-import { propagateResetEventToForm, propagateSubmitEventToForm } from '../../internal/functional-components/form/controller';
-import type { FunctionalComponentProps, PropsConfigShape } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import {
-	accessKeyProp,
-	ariaControlsProp,
-	ariaDescriptionProp,
-	ariaExpandedProp,
-	ariaHasPopupProp,
-	ariaLabelProp,
-	ariaSelectedProp,
-	buttonCallbacksProp,
-	buttonTypeProp,
-	customClassProp,
-	disabledProp,
-	hideLabelProp,
-	idProp,
-	inlineProp,
-	labelWithExpertSlotProp,
-	linkRoleProp,
-	nameProp,
-	shortKeyProp,
-	spanIconsProp,
-	tabIndexProp,
-	tooltipAlignProp,
-	variantProp,
-} from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { ButtonFC } from '../../functional-components/button/component';
+import { FormAssociationBehavior } from '../../functional-components/form-association/behavior';
+import { propagateResetEventToForm, propagateSubmitEventToForm } from '../../functional-components/form/controller';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type {
 	AccessKeyPropType,
 	AlternativeButtonLinkRolePropType,
@@ -57,7 +30,34 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { setEventTarget } from '../../schema';
+import type { ButtonApi } from '../../schema/api/button';
+import { buttonPropsConfig } from '../../schema/api/button';
+import type { FunctionalComponentProps, PropsConfigShape } from '../../schema/generic-types';
 import type { AriaHasPopupPropType, AriaLabelPropType } from '../../schema/props';
+import {
+	accessKeyProp,
+	ariaControlsProp,
+	ariaDescriptionProp,
+	ariaExpandedProp,
+	ariaHasPopupProp,
+	ariaLabelProp,
+	ariaSelectedProp,
+	buttonCallbacksProp,
+	buttonTypeProp,
+	customClassProp,
+	disabledProp,
+	hideLabelProp,
+	iconsProp,
+	idProp,
+	inlineProp,
+	labelWithExpertSlotProp,
+	nameProp,
+	roleProp,
+	shortKeyProp,
+	tabIndexProp,
+	tooltipAlignProp,
+	variantProp,
+} from '../../schema/props';
 import { devWarning } from '../../schema/utils/a11y.tipps';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createCtaRef } from '../../utils/element-interaction';
@@ -255,7 +255,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	}
 
 	protected applyIcons(value?: IconsPropType): void {
-		this.applyProp(spanIconsProp, value);
+		this.applyProp(iconsProp, value);
 	}
 
 	protected applyId(value?: IdPropType): void {
@@ -285,7 +285,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	}
 
 	protected applyRole(value?: AlternativeButtonLinkRolePropType): void {
-		this.applyProp(linkRoleProp, value);
+		this.applyProp(roleProp, value);
 	}
 
 	protected applyShortKey(value?: ShortKeyPropType, accessKey?: AccessKeyPropType): void {

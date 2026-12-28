@@ -1,13 +1,10 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { PaginationApi } from '../../internal/functional-components/pagination/api';
-import { paginationPropsConfig } from '../../internal/functional-components/pagination/api';
-import { PaginationFC } from '../../internal/functional-components/pagination/component';
-import type { PaginationRenderProps } from '../../internal/functional-components/pagination/item';
-import { createPaginationItem } from '../../internal/functional-components/pagination/item';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { PaginationFC } from '../../functional-components/pagination/component';
+import type { PaginationRenderProps } from '../../functional-components/pagination/item';
+import { createPaginationItem } from '../../functional-components/pagination/item';
 import type {
 	BoundaryCountPropType,
 	CustomClassPropType,
@@ -21,6 +18,9 @@ import type {
 	Stringified,
 	TooltipAlignPropType,
 } from '../../schema';
+import type { PaginationApi } from '../../schema/api/pagination';
+import { paginationPropsConfig } from '../../schema/api/pagination';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 
 @Component({
 	tag: 'kol-pagination',

@@ -2,14 +2,10 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { CollapsibleApi } from '../../internal/functional-components/collapsible/api';
-import { collapsiblePropsConfig } from '../../internal/functional-components/collapsible/api';
-import { CollapsibleFC } from '../../internal/functional-components/collapsible/component';
-import { createCollapsibleOpenAnimation, DEFAULT_COLLAPSIBLE_TRANSITION_MS } from '../../internal/functional-components/collapsible/open-animation';
-import { createCollapsibleToggleHandler } from '../../internal/functional-components/collapsible/toggle-handler';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { collapsibleCallbacksProp, disabledProp, labelLangSegmentsProp, levelProp, openProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { CollapsibleFC } from '../../functional-components/collapsible/component';
+import { createCollapsibleOpenAnimation, DEFAULT_COLLAPSIBLE_TRANSITION_MS } from '../../functional-components/collapsible/open-animation';
+import { createCollapsibleToggleHandler } from '../../functional-components/collapsible/toggle-handler';
 import type {
 	ClickableElement,
 	CollapsibleCallbacksPropType,
@@ -20,6 +16,10 @@ import type {
 	LabelLangSegmentsPropType,
 	OpenPropType,
 } from '../../schema';
+import type { CollapsibleApi } from '../../schema/api/collapsible';
+import { collapsiblePropsConfig } from '../../schema/api/collapsible';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { collapsibleCallbacksProp, disabledProp, labelLangSegmentsProp, levelProp, openProp } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 

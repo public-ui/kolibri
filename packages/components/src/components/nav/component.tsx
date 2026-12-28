@@ -1,21 +1,17 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, forceUpdate, h, Host, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ButtonItem, ButtonItemFcProps } from '../../internal/functional-components/button/item';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { createItemPool } from '../../internal/functional-components/item-pool';
-import type { LinkFCProps } from '../../internal/functional-components/link/component';
-import type { LinkItem } from '../../internal/functional-components/link/item';
-import { createLinkItem } from '../../internal/functional-components/link/item';
-import type { EmbeddedLinkProps } from '../../internal/functional-components/link/resolve-props';
-import type { NavApi } from '../../internal/functional-components/nav/api';
-import { navPropsConfig } from '../../internal/functional-components/nav/api';
-import { NavFC } from '../../internal/functional-components/nav/component';
-import type { NavChildren } from '../../internal/functional-components/nav/model';
-import { getInitiallyExpanded, toggleExpanded } from '../../internal/functional-components/nav/model';
-import { collapsibleProp, hasCompactButtonProp, hasIconsWhenExpandedProp, hideLabelProp, labelProp, navLinksProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ButtonItem, ButtonItemFcProps } from '../../functional-components/button/item';
+import { createButtonItem } from '../../functional-components/button/item';
+import { createItemPool } from '../../functional-components/item-pool';
+import type { LinkFCProps } from '../../functional-components/link/component';
+import type { LinkItem } from '../../functional-components/link/item';
+import { createLinkItem } from '../../functional-components/link/item';
+import type { EmbeddedLinkProps } from '../../functional-components/link/resolve-props';
+import { NavFC } from '../../functional-components/nav/component';
+import type { NavChildren } from '../../functional-components/nav/model';
+import { getInitiallyExpanded, toggleExpanded } from '../../functional-components/nav/model';
 import type {
 	ButtonOrLinkOrTextWithChildrenProps,
 	CollapsiblePropType,
@@ -27,6 +23,10 @@ import type {
 	Stringified,
 } from '../../schema';
 import { a11yHintLabelingLandmarks, devHint } from '../../schema';
+import type { NavApi } from '../../schema/api/nav';
+import { navPropsConfig } from '../../schema/api/nav';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { collapsibleProp, hasCompactButtonProp, hasIconsWhenExpandedProp, hideLabelProp, labelProp, navLinksProp } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 

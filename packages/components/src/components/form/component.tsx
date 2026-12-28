@@ -1,15 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { FormApi } from '../../internal/functional-components/form/api';
-import { formPropsConfig } from '../../internal/functional-components/form/api';
-import { FormFC } from '../../internal/functional-components/form/component';
-import type { FormErrorLinkItem } from '../../internal/functional-components/form/error-link-item';
-import { createFormErrorLinkItem } from '../../internal/functional-components/form/error-link-item';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { errorListProp, formCallbacksProp, requiredTextProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { FormFC } from '../../functional-components/form/component';
+import type { FormErrorLinkItem } from '../../functional-components/form/error-link-item';
+import { createFormErrorLinkItem } from '../../functional-components/form/error-link-item';
 import type { ErrorListPropType, KolFocusOptions, KoliBriFormCallbacks, Stringified } from '../../schema';
+import type { FormApi } from '../../schema/api/form';
+import { formPropsConfig } from '../../schema/api/form';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { errorListProp, formCallbacksProp, requiredTextProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 

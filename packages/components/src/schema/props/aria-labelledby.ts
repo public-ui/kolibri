@@ -2,7 +2,6 @@ import { resolveTargets } from '../../utils/aria-labelledby';
 import { devHint } from '../utils/a11y.tipps';
 import { isValidationEnabled } from '../utils/dev.utils';
 
-/* types */
 /**
  * An IDREF (space-separated) identifying external element(s) that label this component.
  *
@@ -13,10 +12,6 @@ import { isValidationEnabled } from '../utils/dev.utils';
  * use `_label` when their support is required.
  */
 export type AriaLabelledbyPropType = string;
-
-export type PropAriaLabelledby = {
-	ariaLabelledby: AriaLabelledbyPropType;
-};
 
 /* validator */
 export const validateAriaLabelledby = (component: unknown, host: HTMLElement | undefined, value?: AriaLabelledbyPropType): HTMLElement[] => {

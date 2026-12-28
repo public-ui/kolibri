@@ -1,0 +1,35 @@
+import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
+import {
+	accessKeyProp,
+	hasClearButtonProp,
+	horizontalIconsProp,
+	optionsProp,
+	placeholderProp,
+	requiredProp,
+	rowsProp,
+	shortKeyProp,
+	variantProp,
+} from '../props';
+import type { FormFieldBaseStates } from './form-field';
+import { formFieldBasePropsConfig } from './form-field';
+
+/**
+ * `_value` is no render prop: the field reads it as it is, any value (`undefined` too) is the
+ * selection.
+ */
+export const singleSelectPropsConfig = {
+	required: [...formFieldBasePropsConfig.required, optionsProp],
+	optional: [
+		...formFieldBasePropsConfig.optional,
+		accessKeyProp,
+		hasClearButtonProp,
+		horizontalIconsProp,
+		placeholderProp,
+		requiredProp,
+		rowsProp,
+		shortKeyProp,
+		variantProp,
+	],
+} as const satisfies PropsConfigShape;
+
+export type SingleSelectApi = ApiFromConfig<typeof singleSelectPropsConfig, { States: FormFieldBaseStates }>;

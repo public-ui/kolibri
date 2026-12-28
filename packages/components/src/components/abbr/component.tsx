@@ -1,15 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import type { AbbrApi } from '../../internal/functional-components/abbr/api';
-import { abbrPropsConfig } from '../../internal/functional-components/abbr/api';
-import { AbbrFC } from '../../internal/functional-components/abbr/component';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { labelLangSegmentsProp } from '../../internal/props';
+import { AbbrFC } from '../../functional-components/abbr/component';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type { LabelLangSegmentsPropType } from '../../schema';
 import { devWarning } from '../../schema';
+import type { AbbrApi } from '../../schema/api/abbr';
+import { abbrPropsConfig } from '../../schema/api/abbr';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelLangSegmentsProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 
 /**

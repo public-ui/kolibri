@@ -8,6 +8,8 @@ Always run a build before linting so the generated component typings exist for t
 > **E2E Testing**: You do not need to build before running `pnpm test:e2e`. The test command automatically handles the build in a prestep.
 > 🧹 **Formatting**: Follow the repo-wide “Format-first rule” in `/AGENTS.md`. Run `pnpm format` or `pnpm --filter @public-ui/components format` before committing—no extra flags are needed.
 
+> **Unused code**: `pnpm unused` runs in the CI and counts tests as consumers. `pnpm unused:production` runs `knip` on production code only: it also lists exports that only tests import, so it is an analysis for clean-ups and exits with an error while such exports exist.
+
 ## Structure
 
 - `src/components` – Each component lives in its own folder. The usual files are:
@@ -15,9 +17,9 @@ Always run a build before linting so the generated component typings exist for t
   - `shadow.tsx` – entry point registered with the `@Component` decorator.
   - `controller.ts` – helper functions used by the component (optional).
   - `style.scss` – SCSS styles for the component.
-  - `*.e2e.ts` – Playwright end-to-end tests.
-  - `test/` – Jest snapshot tests.
-- `src/schema` – shared enums, prop types and value types. `src/schema/components` holds only the types of prop values (e.g. `ButtonProps`, `LinkProps`); the API of a component is its `*Api` type in `src/internal/functional-components/<name>/api.tsx`.
+  - `tests/` – Jest tests (`*.spec.tsx`) and Playwright end-to-end tests (`*.e2e.ts`).
+- `src/functional-components` – functional components, behaviors and base classes the web components share.
+- `src/schema` – shared enums, prop types and value types. The types of prop values (e.g. `InternalButtonProps`, `LinkProps`) live next to the prop that uses them in `src/schema/props`; the API of a component is its `*Api` type in `src/schema/api/<name>.ts`.
 - other folders like `src/assets`, `src/locales` and `src/utils` contain shared assets, translations and helpers.
 
 ## Coding Rules
@@ -83,7 +85,7 @@ All form field components expose `_ariaDetails?: string` (space-separated elemen
 
 **How it works:**
 
-- `BaseFormFieldWebComponent` (`src/internal/functional-components/form-field/base-web-component.tsx`) owns the implementation. `applyAriaDetails(value)` stores the prop, and `syncAriaDetails()` resolves the IDs via `resolveTargets()` and assigns the result to `ariaDetailsElements` of the native control (`input`, `select` or `textarea`) in the shadow root.
+- `BaseFormFieldWebComponent` (`src/functional-components/form-field/base-web-component.tsx`) owns the implementation. `applyAriaDetails(value)` stores the prop, and `syncAriaDetails()` resolves the IDs via `resolveTargets()` and assigns the result to `ariaDetailsElements` of the native control (`input`, `select` or `textarea`) in the shadow root.
 - Each field's `@Watch('_ariaDetails')` delegates to `applyAriaDetails(value)`; `componentWillLoad()` calls the watcher once to initialize.
 - Every render re-resolves the IDs, because the control and the referenced elements may enter the tree after the prop was set. Only changed references are written.
 

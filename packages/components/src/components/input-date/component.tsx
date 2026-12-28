@@ -1,34 +1,15 @@
 import type { JSX, VNode } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import type { DateValueType } from '../../internal/functional-components/form-field/date-value';
-import { getDateValueType, remapDateValue } from '../../internal/functional-components/form-field/date-value';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputDateApi } from '../../internal/functional-components/input-date/api';
-import { inputDatePropsConfig } from '../../internal/functional-components/input-date/api';
-import {
-	accessKeyProp,
-	autoCompleteProp,
-	horizontalIconsProp,
-	inputDateMaxProp,
-	inputDateMinProp,
-	inputDateTypeProp,
-	inputDateValueProp,
-	readOnlyProp,
-	requiredProp,
-	shortKeyProp,
-	smartButtonProp,
-	stepProp,
-	suggestionsProp,
-	variantProp,
-} from '../../internal/props';
+import { getInputAdornments } from '../../functional-components/form-field/adornments';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC, type InputFCProps } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { SuggestionsFC } from '../../functional-components/form-field/suggestions';
+import { submitFormOnEnter } from '../../functional-components/form/controller';
+import type { DateValueType } from '../../functional-components/input-date/value';
+import { getDateValueType, remapDateValue } from '../../functional-components/input-date/value';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -62,7 +43,26 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { deprecatedHint } from '../../schema';
+import type { InputDateApi } from '../../schema/api/input-date';
+import { inputDatePropsConfig } from '../../schema/api/input-date';
 import { bem } from '../../schema/bem-registry';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import {
+	accessKeyProp,
+	autoCompleteProp,
+	dateMaxProp,
+	dateMinProp,
+	dateTypeProp,
+	dateValueProp,
+	horizontalIconsProp,
+	readOnlyProp,
+	requiredProp,
+	shortKeyProp,
+	smartButtonProp,
+	stepProp,
+	suggestionsProp,
+	variantProp,
+} from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
@@ -239,7 +239,7 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 
 	@Watch('_max')
 	public watchMax(value?: Iso8601 | Date): void {
-		inputDateMaxProp.apply(value, (v) => this.setRenderProp('max', v), this.dateDeps);
+		dateMaxProp.apply(value, (v) => this.setRenderProp('max', v), this.dateDeps);
 	}
 
 	/**
@@ -250,7 +250,7 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 
 	@Watch('_min')
 	public watchMin(value?: Iso8601 | Date): void {
-		inputDateMinProp.apply(value, (v) => this.setRenderProp('min', v), this.dateDeps);
+		dateMinProp.apply(value, (v) => this.setRenderProp('min', v), this.dateDeps);
 	}
 
 	/**
@@ -399,7 +399,7 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 
 	@Watch('_type')
 	public watchType(value?: InputDateTypePropType): void {
-		this.applyProp(inputDateTypeProp, value);
+		this.applyProp(dateTypeProp, value);
 	}
 
 	/**
@@ -414,7 +414,7 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 		if (value instanceof Date) {
 			deprecatedHint('Date type will be removed in v3. Use `Iso8601` instead.');
 		}
-		inputDateValueProp.apply(value, (v) => this.setRenderProp('value', v), this.dateDeps);
+		dateValueProp.apply(value, (v) => this.setRenderProp('value', v), this.dateDeps);
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
 		if (value !== undefined && value !== null) {
 			this.valueType = getDateValueType(value);

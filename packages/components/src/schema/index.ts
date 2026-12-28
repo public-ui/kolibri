@@ -1,7 +1,7 @@
 import { Theme } from 'adopted-style-sheets';
 
 import { KeyEnum } from './i18n-keys';
-import type { VariantClassNamePropType } from './props';
+import type { VariantClassNamePropType } from './props/variant/class-name';
 import { TagEnum } from './tag-names';
 
 /**
@@ -52,10 +52,10 @@ declare module 'adopted-style-sheets' {
 
 export const KoliBri = new Theme<'kol', keyof typeof KeyEnum, keyof typeof TagEnum>('kol', KeyEnum, TagEnum);
 
-export * from './components';
 // export * from './enums'; // only for internal use
 export * from './interfaces';
-export * from './props';
+// Types only: the prop definitions are created at import time and stay out of the public entry.
+export type * from './props';
 export * from './types';
 export * from './utils';
 export * from './validators';

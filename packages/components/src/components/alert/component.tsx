@@ -1,14 +1,10 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 
+import { AlertFC } from '../../functional-components/alert/component';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import { translate } from '../../i18n';
-import type { AlertApi } from '../../internal/functional-components/alert/api';
-import { alertPropsConfig } from '../../internal/functional-components/alert/api';
-import { AlertFC } from '../../internal/functional-components/alert/component';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { alertCallbacksProp, alertProp, alertTypeProp, alertVariantProp, hasCloserProp, labelLangSegmentsProp, levelProp } from '../../internal/props';
 import type {
 	AlertPropType,
 	AlertTypePropType,
@@ -18,6 +14,10 @@ import type {
 	KoliBriAlertEventCallbacks,
 	LabelLangSegmentsPropType,
 } from '../../schema';
+import type { AlertApi } from '../../schema/api/alert';
+import { alertPropsConfig } from '../../schema/api/alert';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { alertCallbacksProp, alertProp, alertTypeProp, alertVariantProp, hasCloserProp, labelLangSegmentsProp, levelProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';

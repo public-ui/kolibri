@@ -1,15 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ResolvedButtonProps } from '../../internal/functional-components/button/resolve-props';
-import type { CardApi } from '../../internal/functional-components/card/api';
-import { cardPropsConfig } from '../../internal/functional-components/card/api';
-import { resolveCardCloseButtonProps } from '../../internal/functional-components/card/close-button';
-import { CardFC } from '../../internal/functional-components/card/component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { cardCallbacksProp, hasCloserProp, hrefProp, labelLangSegmentsProp, levelProp, linkTargetProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ResolvedButtonProps } from '../../functional-components/button/resolve-props';
+import { resolveCardCloseButtonProps } from '../../functional-components/card/close-button';
+import { CardFC } from '../../functional-components/card/component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type {
 	ClickableElement,
 	FocusableElement,
@@ -21,6 +17,10 @@ import type {
 	LabelLangSegmentsPropType,
 	LinkTargetPropType,
 } from '../../schema';
+import type { CardApi } from '../../schema/api/card';
+import { cardPropsConfig } from '../../schema/api/card';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { cardCallbacksProp, hasCloserProp, hrefProp, labelLangSegmentsProp, levelProp, linkTargetProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';

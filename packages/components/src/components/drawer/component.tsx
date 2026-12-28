@@ -1,17 +1,17 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ResolvedButtonProps } from '../../internal/functional-components/button/resolve-props';
-import { resolveCardCloseButtonProps } from '../../internal/functional-components/card/close-button';
-import type { CardFCProps } from '../../internal/functional-components/card/component';
-import type { DrawerApi } from '../../internal/functional-components/drawer/api';
-import { drawerPropsConfig } from '../../internal/functional-components/drawer/api';
-import { DrawerFC } from '../../internal/functional-components/drawer/component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { alignProp, drawerCallbacksProp, hasCloserProp, labelLangSegmentsProp, levelProp, openProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ResolvedButtonProps } from '../../functional-components/button/resolve-props';
+import { resolveCardCloseButtonProps } from '../../functional-components/card/close-button';
+import type { CardFCProps } from '../../functional-components/card/component';
+import { DrawerFC } from '../../functional-components/drawer/component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type { AlignPropType, HasCloserPropType, HeadingLevel, KoliBriModalEventCallbacks, LabelLangSegmentsPropType, OpenPropType } from '../../schema';
+import type { DrawerApi } from '../../schema/api/drawer';
+import { drawerPropsConfig } from '../../schema/api/drawer';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { alignProp, drawerCallbacksProp, hasCloserProp, labelLangSegmentsProp, levelProp, openProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';

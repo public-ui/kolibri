@@ -183,7 +183,7 @@ Input-Elemente (z. B. `kol-input-text`, `kol-input-checkbox`) leiten Click-Event
 über den `_on`-Prop-Mechanismus weiter. Der `InputTypeOnClick`-Typ ist Teil des Standard-Event-Sets:
 
 ```typescript
-// packages/components/src/schema/types/input/types.ts
+// packages/components/src/schema/props/callbacks/field.ts
 type InputTypeOnClick = {
 	[Callback.onClick]?: EventCallback<Event>;
 };

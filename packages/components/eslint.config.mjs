@@ -165,7 +165,7 @@ export default [
 
 	// Skeleton blueprint import rules
 	{
-		files: ['src/components/**/*.{ts,tsx}', 'src/internal/**/*.{ts,tsx}'],
+		files: ['src/components/**/*.{ts,tsx}', 'src/functional-components/**/*.{ts,tsx}', 'src/schema/**/*.{ts,tsx}'],
 		plugins: {
 			boundaries: boundariesPlugin,
 		},
@@ -187,10 +187,7 @@ export default [
 				{ type: 'i18n', pattern: 'src/i18n.ts', mode: 'file' },
 				{ type: 'utils', pattern: 'src/utils', mode: 'folder' },
 				{ type: 'e2e-helpers', pattern: 'src/e2e', mode: 'folder' },
-				/* Pre-migration heritage: only deprecated components (kol-toast-container) import from here. */
-				{ type: 'legacy-functional-components', pattern: 'src/functional-components', mode: 'folder' },
-				{ type: 'internal-functional-components', pattern: 'src/internal/functional-components', mode: 'folder' },
-				{ type: 'internal-props', pattern: 'src/internal/props', mode: 'folder' },
+				{ type: 'functional-components', pattern: 'src/functional-components', mode: 'folder' },
 				{ type: 'schema', pattern: 'src/schema', mode: 'folder' },
 			],
 		},
@@ -210,38 +207,15 @@ export default [
 							from: { type: 'web-components' },
 							allow: {
 								to: {
-									type: [
-										'web-components',
-										'internal-functional-components',
-										'internal-props',
-										'focus-decorator-utils',
-										'schema',
-										'testing-utils',
-										'core',
-										'i18n',
-										'utils',
-										'e2e-helpers',
-										'legacy-functional-components',
-									],
+									type: ['web-components', 'functional-components', 'focus-decorator-utils', 'schema', 'testing-utils', 'core', 'i18n', 'utils', 'e2e-helpers'],
 								},
 							},
 						},
 						{
-							from: { type: ['internal-functional-components', 'internal-props'] },
+							from: { type: ['functional-components', 'schema'] },
 							allow: {
 								to: {
-									type: [
-										'internal-functional-components',
-										'internal-props',
-										'focus-decorator-utils',
-										'schema',
-										'testing-utils',
-										'core',
-										'i18n',
-										'utils',
-										'e2e-helpers',
-										'legacy-functional-components',
-									],
+									type: ['functional-components', 'focus-decorator-utils', 'schema', 'testing-utils', 'core', 'i18n', 'utils', 'e2e-helpers'],
 								},
 							},
 						},
@@ -251,10 +225,10 @@ export default [
 		},
 	},
 
-	// Barrel import rule: the web components and the shared internals import props only through the two
-	// prop barrels. The prop definitions in internal/props bind their schema type module by module.
+	// Barrel import rule: the web components and the shared internals import props only through the
+	// prop barrel. The modules in schema/props import each other module by module.
 	{
-		files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/**/*.{ts,tsx}'],
+		files: ['src/components/**/*.{ts,tsx}', 'src/functional-components/**/*.{ts,tsx}', 'src/schema/api/**/*.ts'],
 		plugins: {
 			kolibri: kolibriPlugin,
 		},
@@ -265,7 +239,7 @@ export default [
 			'kolibri/require-barrel-import': [
 				'error',
 				{
-					directories: ['internal/props', 'schema/props'],
+					directories: ['schema/props'],
 				},
 			],
 		},
@@ -274,7 +248,7 @@ export default [
 	// Requiredness must be threaded into apply — scoped to the web component layer. Appliers
 	// outside a component config (items, behaviors, resolve-props) deliberately omit it.
 	{
-		files: ['src/components/**/*.{ts,tsx}', 'src/internal/functional-components/form-field/base-web-component.tsx'],
+		files: ['src/components/**/*.{ts,tsx}', 'src/functional-components/form-field/base-web-component.tsx'],
 		plugins: {
 			kolibri: kolibriPlugin,
 		},

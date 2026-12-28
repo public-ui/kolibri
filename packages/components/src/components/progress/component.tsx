@@ -1,13 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { ProgressApi } from '../../internal/functional-components/progress/api';
-import { progressPropsConfig } from '../../internal/functional-components/progress/api';
-import { ProgressFC } from '../../internal/functional-components/progress/component';
-import { clampedNumberValueProp, labelLangSegmentsProp, maxProp, unitProp, variantProgressProp, type ProgressVariantType } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { ProgressFC } from '../../functional-components/progress/component';
 import type { ClampedNumberValuePropType, LabelLangSegmentsPropType, MaxPropType, UnitPropType } from '../../schema';
+import type { ProgressApi } from '../../schema/api/progress';
+import { progressPropsConfig } from '../../schema/api/progress';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { clampedNumberValueProp, labelLangSegmentsProp, maxProp, progressVariantProp, unitProp, type ProgressVariantType } from '../../schema/props';
 
 /**
  * The **Progress** component visualizes the completion status of a task or process. It supports both determinate (percentage-based) and indeterminate variants.
@@ -92,7 +92,7 @@ export class KolProgress extends BaseWebComponent<ProgressApi> implements WebCom
 
 	@Watch('_variant')
 	public watchVariant(value?: ProgressVariantType): void {
-		this.applyProp(variantProgressProp, value);
+		this.applyProp(progressVariantProp, value);
 	}
 
 	/** Runs on every (re)insertion into the DOM, so a moved element keeps announcing its value. */

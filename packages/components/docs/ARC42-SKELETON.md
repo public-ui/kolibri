@@ -7,9 +7,9 @@ The skeleton architecture describes how KoliBri web components are built in a hi
 The architecture is organized into **two layers** plus an optional reusable unit of logic:
 
 - **Web Component (WC)** — the orchestrator. It owns the Stencil lifecycle (`@Prop`/`@State`/`@Watch`/`@Method`), normalizes incoming props, manages reactive state, composes optional Behaviors, and feeds fully resolved render props to the Functional Component.
-- **[Behaviors](../src/internal/functional-components/base-behavior.ts)** — optional, composable logic modules (e.g. `TooltipBehavior`). A WC may compose zero or more Behaviors. They manage their own render props but receive state access from their host WC.
+- **[Behaviors](../src/functional-components/base-behavior.ts)** — optional, composable logic modules (e.g. `TooltipBehavior`). A WC may compose zero or more Behaviors. They manage their own render props but receive state access from their host WC.
 - **Functional Component (FC)** — a pure, stateless renderer. It renders solely from the props handed to it and never mutates state.
-- **[Schema helpers](../src/internal/props/)** — house prop types, normalization and validation helpers shared across layers.
+- **[Schema helpers](../src/schema/props/)** — house prop types, normalization and validation helpers shared across layers.
 
 Primary goals:
 
@@ -22,42 +22,49 @@ Primary goals:
 
 ### Blueprint Layout
 
-The skeleton mirrors the structure recommended for production-ready components. Every web component definition lives in its own folder under `src/components/`, while reusable internals (functional components, behaviors, prop schemas) reside in the shared `src/internal/` directory. Each folder holds a single responsibility to make the pipeline explicit:
+The skeleton mirrors the structure recommended for production-ready components. Every web component definition lives in its own folder under `src/components/`, while reusable internals (functional components, behaviors, prop schemas) reside in `src/functional-components/` and `src/schema/`. Each folder holds a single responsibility to make the pipeline explicit:
 
 ```text
 src/
 ├── components/
 │   └── <component>/                   # Web component folder — one folder per component
 │       ├── component.tsx              # Orchestrator: props, watchers, lifecycle, render
-│       ├── snapshot.spec.tsx          # Snapshot test (Jest) — co-located
-│       └── <component>.e2e.ts         # Interaction test (Playwright); further files <component>.<topic>.e2e.ts
-└── internal/                          # Shared internals
-    ├── functional-components/
-    │   ├── <component>/               # Component-specific logic
-    │   │   ├── api.tsx                # Type definitions + props config
-    │   │   └── component.tsx          # Stateless functional component
-    │   ├── tooltip/                   # Tooltip behavior + FC
-    │   │   ├── api.tsx
-    │   │   ├── behavior.ts            # TooltipBehavior
-    │   │   └── component.tsx
-    │   ├── bem-root-node/             # Single-root BEM wrapper FC
-    │   │   └── component.tsx
-    │   ├── base-behavior.ts           # Shared behavior base class
-    │   ├── base-web-component.ts      # Shared WC base class (orchestrator helpers)
-    │   └── generic-types.ts           # Interface contracts
-    └── props/                         # Prop types, normalisation and validation
-        ├── helpers/
-        │   ├── factory.ts             # Prop, SimpleProp, PropDefinition, apply()
-        │   └── normalizers.ts         # normalizeString, normalizeInteger, etc.
-        ├── label.ts                   # LabelProp
-        ├── name.ts                    # NameProp
-        ├── show.ts                    # ShowProp
-        └── index.ts                   # Re-exports
+│       └── tests/
+│           ├── snapshot.spec.tsx      # Snapshot test (Jest)
+│           └── <component>.e2e.ts     # Interaction test (Playwright); further files <component>.<topic>.e2e.ts
+├── functional-components/             # Shared internals
+│   ├── <component>/                   # Component-specific logic
+│   │   ├── component.tsx              # Stateless functional component
+│   │   └── tests/
+│   ├── tooltip/                       # Tooltip behavior + FC
+│   │   ├── behavior.ts                # TooltipBehavior
+│   │   └── component.tsx
+│   ├── bem-root-node/                 # Single-root BEM wrapper FC
+│   │   └── component.tsx
+│   ├── base-behavior.ts               # Shared behavior base class
+│   └── base-web-component.ts          # Shared WC base class (orchestrator helpers)
+├── schema/
+│   ├── api/
+│   │   └── <component>.ts             # Props config + `*Api` type of a component
+│   ├── props/                         # Schema type and prop definition of each prop, one file per prop
+│   │   ├── helpers/
+│   │   │   ├── factory.ts             # Prop, SimpleProp, PropDefinition, apply()
+│   │   │   ├── label.ts               # Predicates of label values
+│   │   │   └── normalizers.ts         # normalizeString, normalizeInteger, etc.
+│   │   ├── label/                     # A folder per render key with several definitions
+│   │   │   ├── label.ts               # labelProp
+│   │   │   └── with-expert-slot.ts    # labelWithExpertSlotProp
+│   │   ├── name.ts                    # nameProp
+│   │   └── index.ts                   # Re-exports
+│   ├── types/                         # Types that belong to no single prop
+│   └── generic-types.ts               # Interface contracts
+└── tests/                             # Tests across components: public API pins, structure and import rules
+    └── public-api/
 ```
 
 This modular layout is the backbone for the architectural patterns described in the following chapters.
 
-The dependencies point inwards: `src/components/` imports from `src/internal/`, never the other way round. A helper that more than one component uses (e.g. `internal/functional-components/form/controller.ts`, `internal/functional-components/link/aria-current-service.ts`) lives under `src/internal/`, next to the functional component of the component it belongs to. The `boundaries/dependencies` rule in `eslint.config.mjs` enforces this direction.
+The dependencies point inwards: `src/components/` imports from `src/functional-components/` and `src/schema/`, never the other way round. A helper that more than one component uses (e.g. `functional-components/form/controller.ts`, `functional-components/link/aria-current-service.ts`) lives under `src/functional-components/`, next to the functional component of the component it belongs to. The `boundaries/dependencies` rule in `eslint.config.mjs` enforces this direction.
 
 ## 2. Architecture Constraints
 
@@ -204,7 +211,7 @@ are fed from public props and which stay at their internal defaults. Never add a
 component did not expose them either.
 
 **The `*Api` type defines the API.** The props config and the `*Api` type in
-`internal/functional-components/<name>/api.tsx` define the API of the component in full:
+`schema/api/<name>.ts` define the API of the component in full:
 `WebComponentInterface<Api>` derives the `@Prop`s, `@Method`s, emitters and listeners of the WC
 from them, and the FC and the behaviors receive their render props, callbacks, refs and states from
 them. Every member is part of the API contract. Renaming, removing or retyping a member, a callback
@@ -221,9 +228,9 @@ schema-alias types of the props (`HrefPropType`, `LabelWithExpertSlotPropType`,
 `AlternativeButtonLinkRolePropType`, …) are held by the prop definitions — their external types
 travel in the phantom keys of the prop definitions into the `Props` of the `*Api` type and from
 there into the `@Prop` declarations (see _Explicit Schema Types per Prop_ and _API Definition with
-`PropsConfigShape` and `ApiFromConfig`_). `src/schema/components` holds no type that describes a
+`PropsConfigShape` and `ApiFromConfig`_). `src/schema` holds no further type that describes a
 component (no `<Name>Props`, `<Name>States`, `<Name>API` or `<Name>Watches`), only the types of prop
-values such as `ButtonProps` for the entries of `_items`; they map their keys with the same
+values such as `InternalButtonProps` for `_smartButton`, declared next to the prop that takes them; they map their keys with the same
 `ComponentPropsRequired`/`ComponentPropsOptional` as `WebComponentInterface<Api>`. Snapshot specs type
 their prop variants through the tag name (`ElementProps<typeof Kol<Name>Tag>`). The public-api contract tests pin every
 `@Prop`/`@Method` member with its type as written, so a type drift shows up in the pin. Legacy
@@ -236,7 +243,7 @@ and from the migrated file, and diff the two member lists. Any difference is a f
 an explicit justification in the PR description.
 
 This is enforced continuously by the contract tests in
-[`src/components/public-api/`](../src/components/public-api/contract.ts): one `<component>.spec.ts` per component folder
+[`src/tests/public-api/`](../src/tests/public-api/contract.ts): one `<component>.spec.ts` per component folder
 extracts the `@Prop`/`@Method` members (including JSDoc, types, defaults and requiredness) from the
 component sources and compares them against a pinned contract, using the helpers in `contract.ts`.
 **Pin every component before its migration** (against the legacy `shadow.tsx`) and point the pin to
@@ -389,7 +396,7 @@ Design principles:
 - **Minimal conversion**: Only obvious transformations (string numbers → numbers)
 - **Type guarantees**: Once validated, types are guaranteed throughout the component lifecycle
 - **Single source of truth for defaults**: Default values are defined explicitly in shared prop/schema helpers and consumed by components, avoiding duplicated or drifting defaults
-- **One definition per prop**: A public prop name has one definition in `internal/props` (e.g. `disabledProp` for every `_disabled`), reused by all components. A second definition for the same render key exists only where the props of different components differ functionally (other value type, value set or documented default), where a shared factory types the value per component (callbacks, links, options), or where the meaning of the prop differs (`labelWithExpertSlotProp` beside `labelProp`: its empty string enables the expert slot); `prop-keys.spec.ts` lists these variants with their reason. Definitions that share behavior share the implementation: under different keys `createAlignPropDefinition` (`_align`, `_popoverAlign`, `_tooltipAlign`), under one key the typed factories `createCallbacksPropDefinition`, `createLinksPropDefinition` and `createOptionsPropDefinition`
+- **One definition per prop**: A public prop name has one definition in `schema/props` (e.g. `disabledProp` for every `_disabled`), reused by all components. A second definition for the same render key exists only where the props of different components differ functionally (other value type, value set or documented default), where a shared factory types the value per component (callbacks, links, options), or where the meaning of the prop differs (`labelWithExpertSlotProp` beside `labelProp`: its empty string enables the expert slot); `prop-keys.spec.ts` lists these variants with their reason. Definitions that share behavior share the implementation: under different keys `createAlignPropDefinition` (`_align`, `_popoverAlign`, `_tooltipAlign`), under one key the typed factories `createCallbacksPropDefinition`, `createLinksPropDefinition` and `createOptionsPropDefinition`
 - **One explicit schema type per prop**: every prop value type is the named schema type from `src/schema/props`; as a rule, one readable PropType per functionality is shared by all of its property definitions, and prop bags, prop definitions, `@Prop` declarations, watchers and apply methods reference that name instead of inlining a native type (see _Explicit Schema Types per Prop_)
 - **As few special treatments per prop as possible**: a prop's validation, default and hints are the same for every component using it; a component-specific deviation is a documented exception with a reason (e.g. the `LabelWithExpertSlotPropType` empty-string sentinel), never a silent one-off (see §1 Primary Goals)
 
@@ -414,14 +421,14 @@ type NameProp = SimpleProp<'name', NamePropType>;
 Every prop has exactly one named **schema type** in `src/schema/props` (e.g. `DisabledPropType` in
 `schema/props/disabled.ts`). A schema type may be structurally as simple as a native type — naming it
 is the point, not making it complex. The name is the single spelling of the type: the prop bag, the
-prop definition in `internal/props`, the `@Prop` declaration, the watcher and the apply method all
+prop definition in `schema/props`, the `@Prop` declaration, the watcher and the apply method all
 reference it, and no layer inlines a native type instead:
 
 ```typescript
 // schema/props/disabled.ts — the named schema type (its structure does not change)
 export type DisabledPropType = boolean;
 
-// internal/props/disabled.ts — the definition references the schema type
+// the same file — the definition references the schema type
 export type DisabledProp = SimpleProp<'disabled', DisabledPropType>;
 export const disabledProp = createPropDefinition<DisabledProp>('disabled', false, normalizeBoolean);
 
@@ -448,8 +455,8 @@ and FC signatures carry the domain term, drift between the layers fails the comp
 surfacing in review, and an evolution of the schema type moves every layer at once.
 
 As a rule, one readable PropType is defined per functionality and shared by all of its property
-definitions — whether there is one (`disabledProp` for `_disabled`) or several (`inputDateMaxProp`,
-`inputMaxProp`, `maxProp` and `paginationMaxProp` for `_max`, each with its own normalizer,
+definitions — whether there is one (`disabledProp` for `_disabled`) or several (`dateMaxProp`,
+`maxProp`, `numberMaxProp` and `paginationMaxProp` for `_max`, each with its own normalizer,
 validator or default). The shared type — not only the prop key string — is what connects the
 definitions of a functionality. Only in individual cases, where the meaning of the value itself
 differs, is a special readable PropType variant introduced — e.g. `LabelWithExpertSlotPropType`
@@ -457,7 +464,7 @@ beside `LabelPropType`, or the distinct `_value` types of the checkbox, radio, s
 number inputs. `prop-keys.spec.ts` documents the variants per render key.
 
 Naming roles stay distinct: `XxxPropType` is the schema value type, `PropXxx` the schema prop bag
-and `XxxProp` the prop definition in `internal/props`.
+and `XxxProp` the prop definition in `schema/props`.
 
 Which variant a component uses follows its rendered markup: a `_label` that flows into the `span`
 expert slot (`<slot name="expert">`) is `LabelWithExpertSlotPropType` — the interactive elements,
@@ -529,7 +536,7 @@ Three rules separate the layers, so a fachliche validator never has to deal with
 The required slot of the props config states that a prop belongs to the working contract of the
 component. What an unset value then does at runtime is a per-prop decision the component makes when
 it applies the value. Three variants exist; the decision and its reason live in the props config
-documentation of the component (`api.tsx`) and in the apply wiring of its web component, this
+documentation of the component (`schema/api/<name>.ts`) and in the apply wiring of its web component, this
 section pins the variants themselves:
 
 1. **Warning with a working fallback.** The unset value warns and a substitute keeps the component
@@ -607,7 +614,7 @@ export type SkeletonApi = ApiFromConfig<
 
 `ApiFromConfig` automatically merges the phantom prop types from the config arrays into the `Props.Required` and `Props.Optional` fields. The WC declares the same config object as its `propsConfig` field, from which the base derives the initial render-prop defaults.
 
-The contracts between layers are formalized through TypeScript interfaces in [`generic-types.ts`](../../internal/functional-components/generic-types.ts). These generics (`WebComponentInterface`, `BehaviorInterface` and `FunctionalComponentProps`) guarantee that components share a consistent shape for props, callbacks, emitters and refs.
+The contracts between layers are formalized through TypeScript interfaces in [`generic-types.ts`](../src/schema/generic-types.ts). These generics (`WebComponentInterface`, `BehaviorInterface` and `FunctionalComponentProps`) guarantee that components share a consistent shape for props, callbacks, emitters and refs.
 
 ### Methods and Automatic Promise Wrapping
 
@@ -671,7 +678,8 @@ This ensures the renderer never works with raw, unvalidated data. Props must alw
 Incoming props are normalized in dedicated watchers directly inside the WC:
 
 ```ts
-// Prop definition (internal/props/name.ts); NamePropType is imported from schema/props/name.ts
+// Prop definition and its type (schema/props/name.ts)
+type NamePropType = string;
 type NameProp = SimpleProp<'name', NamePropType>;
 const nameProp = createPropDefinition<NameProp>('name', '', normalizeString);
 ```
@@ -865,10 +873,10 @@ The skeleton ships as part of the `@public-ui/components` package. During build 
     - _Pattern_: do not add `data-testid` attributes. Tests select elements via their BEM class names (`page.locator('.kol-component__element')`).
     - _Alternative_: add `data-testid` and use `getByTestId()`.
     - _Reason_: BEM class names are already present, stable, and semantically tied to the component. Using them keeps production markup clean of test-only concerns.
-14. **Test co-location — all tests live next to the component**
-    - _Pattern_: all test files sit directly alongside `component.tsx` — snapshot tests (`snapshot.spec.tsx`, Jest) and interaction tests (`<component>.e2e.ts`, further files `<component>.<topic>.e2e.ts`, Playwright). File names are uniform across components; `component-structure.spec.ts` pins the names of the interaction tests.
-    - _Alternative_: group tests into a dedicated `test/` subdirectory.
-    - _Reason_: co-located tests are easier to discover and keep related files visible side-by-side.
+14. **Tests live in the `tests/` subfolder of the folder they test**
+    - _Pattern_: snapshot tests (`snapshot.spec.tsx`, Jest), interaction tests (`<component>.e2e.ts`, further files `<component>.<topic>.e2e.ts`, Playwright) and the `__snapshots__` of a component live in `<component>/tests/`. The same holds for every other folder under `src`; tests across components live in `src/tests/`. File names are uniform across components; `component-structure.spec.ts` pins the names of the interaction tests.
+    - _Alternative_: place the test files directly alongside `component.tsx`.
+    - _Reason_: the component folder shows its production code at a glance, tests stay next to what they test, and tools tell both apart by one path pattern (e.g. `knip --production`).
 15. **Public API parity during migration — the FC face is not the public face**
     - _Pattern_: a skeleton migration keeps the WC's public `@Prop`/`@Method` set byte-identical to the predecessor: same members, same schema-alias types, same defaults, same JSDoc (including `@deprecated`). The WC implements only `WebComponentInterface<Api>`: the schema-alias types travel through the prop definitions, and the public-api contract tests pin the members, so drift fails the build. Internal FC props without a public predecessor prop stay internal (fed from defaults, no public `@Prop` added).
     - _Alternative_: expose every FC prop 1:1 as a public `@Prop` and declare props with the internal primitive types.
@@ -882,7 +890,7 @@ The skeleton ships as part of the `@public-ui/components` package. During build 
     - _Alternative_: treat every class or node change as a breaking change that waits for the next major release.
     - _Reason_: themes can be adapted to such a change largely automatically through their own visual snapshots and the zero-visual-delta workflow. Holding back structural cleanups (single BEM root, registered classes) until a major release would keep known non-conformities alive for a long time without protecting anyone more than the changelog entry does.
 18. **Explicit schema types per prop**
-    - _Pattern_: every prop's value type is the named schema type from `src/schema/props`; the prop bag, the prop definition in `internal/props`, the `@Prop` declaration, the watcher and the apply method all reference that name, and no layer inlines a native type. See [Explicit Schema Types per Prop](#explicit-schema-types-per-prop).
+    - _Pattern_: every prop's value type is the named schema type from `src/schema/props`; the prop bag, the prop definition in `schema/props`, the `@Prop` declaration, the watcher and the apply method all reference that name, and no layer inlines a native type. See [Explicit Schema Types per Prop](#explicit-schema-types-per-prop).
     - _Alternative_: type prop definitions and component signatures with bare natives (`SimpleProp<'disabled', boolean>`) and keep the schema name only on the prop bag.
     - _Reason_: the type is defined once and every layer points at the same name, so drift between the layers fails the compiler instead of surfacing in review; apply and watcher signatures carry the domain term; and the prop definitions binding one render key are connected by their shared schema type, not only by the key string. Naming a type never changes its structure, so adopting it is invisible to consumers. The pinned Stencil's un-coerced attribute parsing for imported aliases (stenciljs/core#4663) is a known test-toolchain caveat, not a reason to inline natives.
 19. **Form fields share the `kol-form-field` root**
@@ -911,19 +919,19 @@ The skeleton ships as part of the `@public-ui/components` package. During build 
 
 ## 12. Glossary
 
-| Term                     | Definition                                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **BEM**                  | Block Element Modifier naming convention for CSS class names.                                                                                                                                              |
-| **BemRootNodeFC**        | Single-root BEM wrapper FC. Renders one root node (`<div>` or the element named by `component`) with `class="kol-block kol-block--…"` from a type-checked `block` and `modifiers`.                         |
-| **Behavior**             | Optional, composable unit of reusable logic living inside a WC; extends `BaseBehavior`. Example: `TooltipBehavior`.                                                                                        |
-| **Orchestrator (WC)**    | The web component, which directly owns lifecycle, prop normalization, state management, Behavior composition and rendering.                                                                                |
-| **Functional Component** | Pure renderer without side effects that exclusively works with Props.                                                                                                                                      |
-| **Props**                | Normalized and validated props or internal state passed to functional components. Must always be initialized.                                                                                              |
-| **Render props**         | Validated, normalized prop values stored on the WC via `setRenderProp` and read via `getRenderProp` for rendering.                                                                                         |
-| **Schema Helper**        | Utility providing `normalize` (unknown → TInternal), `validate` (TInternal → boolean) and `apply` (normalize + validate + callback) for props.                                                             |
-| **Schema Type**          | Named value type of one prop in `src/schema/props` (e.g. `DisabledPropType`); the single spelling every layer references.                                                                                  |
-| **StateAccess**          | `{ setState, getState }` bundle a WC passes to a Behavior; `BaseWebComponent.stateLess` is the no-op sentinel for stateless Behaviors.                                                                     |
-| **Stencil**              | Compiler for building framework-agnostic web components.                                                                                                                                                   |
-| **Transitional WC**      | A `shadow:false` WC that renders an FC into the light DOM so legacy consumers can reach inner BEM classes; deleted once consumers migrate.                                                                 |
-| **Watch Decorator**      | Stencil decorator (`@Watch`) that observes prop changes.                                                                                                                                                   |
-| **`*Api` type**          | The complete API definition of a component: the props config plus the `ApiFromConfig` extras (`Callbacks`, `Methods`, `Refs`, `Emitters`, `Listeners`) in `internal/functional-components/<name>/api.tsx`. |
+| Term                     | Definition                                                                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **BEM**                  | Block Element Modifier naming convention for CSS class names.                                                                                                                      |
+| **BemRootNodeFC**        | Single-root BEM wrapper FC. Renders one root node (`<div>` or the element named by `component`) with `class="kol-block kol-block--…"` from a type-checked `block` and `modifiers`. |
+| **Behavior**             | Optional, composable unit of reusable logic living inside a WC; extends `BaseBehavior`. Example: `TooltipBehavior`.                                                                |
+| **Orchestrator (WC)**    | The web component, which directly owns lifecycle, prop normalization, state management, Behavior composition and rendering.                                                        |
+| **Functional Component** | Pure renderer without side effects that exclusively works with Props.                                                                                                              |
+| **Props**                | Normalized and validated props or internal state passed to functional components. Must always be initialized.                                                                      |
+| **Render props**         | Validated, normalized prop values stored on the WC via `setRenderProp` and read via `getRenderProp` for rendering.                                                                 |
+| **Schema Helper**        | Utility providing `normalize` (unknown → TInternal), `validate` (TInternal → boolean) and `apply` (normalize + validate + callback) for props.                                     |
+| **Schema Type**          | Named value type of one prop in `src/schema/props` (e.g. `DisabledPropType`); the single spelling every layer references.                                                          |
+| **StateAccess**          | `{ setState, getState }` bundle a WC passes to a Behavior; `BaseWebComponent.stateLess` is the no-op sentinel for stateless Behaviors.                                             |
+| **Stencil**              | Compiler for building framework-agnostic web components.                                                                                                                           |
+| **Transitional WC**      | A `shadow:false` WC that renders an FC into the light DOM so legacy consumers can reach inner BEM classes; deleted once consumers migrate.                                         |
+| **Watch Decorator**      | Stencil decorator (`@Watch`) that observes prop changes.                                                                                                                           |
+| **`*Api` type**          | The complete API definition of a component: the props config plus the `ApiFromConfig` extras (`Callbacks`, `Methods`, `Refs`, `Emitters`, `Listeners`) in `schema/api/<name>.ts`.  |

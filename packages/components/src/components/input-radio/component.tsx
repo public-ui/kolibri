@@ -1,19 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { FieldControlFC, isFieldControlLabelShownAsTooltip } from '../../internal/functional-components/form-field/field-control';
-import type { InputFCProps } from '../../internal/functional-components/form-field/input';
-import { fillKeyOptionMap, normalizeOptionValues } from '../../internal/functional-components/form-field/options';
-import { RadioFC } from '../../internal/functional-components/form-field/radio';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputRadioApi } from '../../internal/functional-components/input-radio/api';
-import { inputRadioPropsConfig } from '../../internal/functional-components/input-radio/api';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { radioOptionsProp, radioOrientationProp, radioValueProp, requiredProp, variantProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { FieldControlFC, isFieldControlLabelShownAsTooltip } from '../../functional-components/form-field/field-control';
+import type { InputFCProps } from '../../functional-components/form-field/input';
+import { fillKeyOptionMap, normalizeOptionValues } from '../../functional-components/form-field/options';
+import { submitFormOnEnter } from '../../functional-components/form/controller';
+import { RadioFC } from '../../functional-components/input-radio/component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type {
 	AriaDetailsPropType,
 	ClickableElement,
@@ -39,7 +35,11 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { InputRadioApi } from '../../schema/api/input-radio';
+import { inputRadioPropsConfig } from '../../schema/api/input-radio';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { OrientationPropType } from '../../schema/props';
+import { radioOptionsProp, radioOrientationProp, requiredProp, singleValueProp, variantProp } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
@@ -292,7 +292,7 @@ export class KolInputRadio
 		if (value === null || value === undefined) {
 			this.setRenderProp('value', value as unknown as NonNullable<StencilUnknown>);
 		} else {
-			this.applyProp(radioValueProp, value);
+			this.applyProp(singleValueProp, value);
 		}
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value'));
 	}

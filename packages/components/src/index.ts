@@ -2,8 +2,7 @@ export { getDefaultThemeName } from 'adopted-style-sheets';
 export * from './components.d';
 export { ToasterService } from './components/toaster/toaster';
 export { bootstrap, isInitialized, register } from './core/bootstrap';
-export * from './enums/bund';
-export { setCurrentLocation } from './internal/functional-components/link/aria-current-service';
+export { setCurrentLocation } from './functional-components/link/aria-current-service';
 export * from './kolibri';
 export { KoliBri, KoliBriDevHelper } from './schema';
 export type {
@@ -25,5 +24,6 @@ export type {
 	W3CInputValue,
 } from './schema';
 export { BEM } from './schema/bem-registry';
+export * from './schema/enums/bund';
 export { KolEvent } from './utils/events';
 export { isTooltipOpen } from './utils/tooltip-open-tracking';
