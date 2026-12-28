@@ -18,7 +18,7 @@ const VARIANT_REWRITES: VariantRewrite[] = [
 	{ variant: 'button', newTagKebabCase: 'kol-input-toggle-button', newTagCapitalCase: 'KolInputToggleButton' },
 ];
 
-/** Removes the mapped `_variant` attribute; only the renamed tags carry it after the rename pass. */
+/** The mapped `_variant` attribute; it is removed from the renamed tags only. */
 const REMOVE_VARIANT_ATTRIBUTE_REG_EXP = /\s+_variant=(?:"(?:button|switch)"|'(?:button|switch)')/g;
 
 /**
@@ -66,14 +66,15 @@ export class RenameCheckboxVariantToTagNameTask extends AbstractTask {
 				 */
 				newContent = newContent.replace(
 					new RegExp(`<kol-input-checkbox\\b([^>]*_variant=["']${variant}["'][^>]*?)(\\/>|>[\\s\\S]*?<\\/kol-input-checkbox>)`, 'g'),
-					(_match, attributes: string, rest: string) => `<${newTagKebabCase}${attributes}${rest.replace('kol-input-checkbox', newTagKebabCase)}`,
+					(_match, attributes: string, rest: string) =>
+						`<${newTagKebabCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('kol-input-checkbox', newTagKebabCase)}`,
 				);
 				newContent = newContent.replace(
 					new RegExp(`<KolInputCheckbox\\b([^>]*_variant=["']${variant}["'][^>]*?)(\\/>|>[\\s\\S]*?<\\/KolInputCheckbox>)`, 'g'),
-					(_match, attributes: string, rest: string) => `<${newTagCapitalCase}${attributes}${rest.replace('KolInputCheckbox', newTagCapitalCase)}`,
+					(_match, attributes: string, rest: string) =>
+						`<${newTagCapitalCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('KolInputCheckbox', newTagCapitalCase)}`,
 				);
 			}
-			newContent = newContent.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '');
 
 			if (content !== newContent) {
 				MODIFIED_FILES.add(file);
