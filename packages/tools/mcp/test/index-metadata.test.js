@@ -78,3 +78,11 @@ test('the generated index provides descriptions and tags for general search term
 	// Neither id, name nor group contain "accessibility"; only descriptions do, somewhere in the middle of their text.
 	assert.ok(searchEntries(entries, 'accessibility', { limit: 5 }).length > 0);
 });
+
+test('the generated index answers questions about to-rem() with its README first', () => {
+	const { entries } = JSON.parse(readFileSync(new URL('../shared/sample-index.json', import.meta.url), 'utf8'));
+
+	for (const query of ['to-rem', 'to-rem()', '--kolibri-root-font-size', 'root-font-size']) {
+		assert.equal(searchEntries(entries, query, { limit: 1 })[0]?.item.id, 'doc/to-rem/README', query);
+	}
+});
