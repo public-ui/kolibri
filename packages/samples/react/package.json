@@ -20,6 +20,7 @@
 		"@hookform/resolvers": "5.9.2",
 		"@public-ui/react": "workspace:*",
 		"@public-ui/react-hook-form-adapter": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"@stencil/core": "4.45.3",
 		"@types/node": "26.4.0",
 		"@types/papaparse": "5.5.2",

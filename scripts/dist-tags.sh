@@ -22,4 +22,5 @@ npm dist-tag $1 @public-ui/theme-ecl@$2 $3
 npm dist-tag $1 @public-ui/theme-kern@$2 $3
 npm dist-tag $1 @public-ui/stylelint-rules@$2 $3
 npm dist-tag $1 @public-ui/themes@$2 $3
+npm dist-tag $1 @public-ui/to-rem@$2 $3
 npm dist-tag $1 @public-ui/visual-tests@$2 $3

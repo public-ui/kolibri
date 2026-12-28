@@ -1,4 +1,4 @@
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/to-rem' as *;
 
 @mixin kol-custom-suggestions-toggle-theme {
 	.kol-custom-suggestions-toggle {

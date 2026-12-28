@@ -55,10 +55,12 @@ When a project uses a different root font-size than `16px`, this can be configur
 
 ```
 html {
-  font-size: 65.5%; /* Equals 10px */
+  font-size: 62.5%; /* Equals 10px */
   --kolibri-root-font-size: 10;
 }
 ```
+
+The function comes from the package [`@public-ui/to-rem`](../packages/tools/to-rem/README.md), whose README explains the calculation and the embedding in pages with a different root font size.
 
 [Background reading and code samples](https://github.com/public-ui/kolibri/issues/5517#issuecomment-1936385755)
 

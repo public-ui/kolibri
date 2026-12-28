@@ -1,4 +1,4 @@
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
 @use '../mixins/to-rem' as *;
 @use '../mixins/focus-outline' as *;
 @use '../mixins/button' as *;
@@ -68,7 +68,7 @@
 					font-weight: bold;
 				}
 
-				@include kol-enabled-wrapper {
+				@include components.kol-enabled-wrapper {
 					&:hover .kol-span__label {
 						text-decoration: underline;
 					}

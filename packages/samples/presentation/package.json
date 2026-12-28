@@ -34,6 +34,7 @@
 		"@public-ui/theme-desy": "workspace:*",
 		"@public-ui/theme-ecl": "workspace:*",
 		"@public-ui/theme-kern": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
 		"react-router": "8.5.3"

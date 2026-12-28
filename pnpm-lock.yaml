@@ -492,6 +492,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../tools/to-rem
       '@revolist/svelte-output-target':
         specifier: 0.0.7
         version: 0.0.7(@stencil/core@4.45.3)
@@ -736,6 +739,9 @@ importers:
       '@public-ui/theme-kern':
         specifier: workspace:*
         version: link:../../themes/kern
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -842,6 +848,9 @@ importers:
       '@public-ui/react-hook-form-adapter':
         specifier: workspace:*
         version: link:../../adapters/react-hook-form-adapter
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@stencil/core':
         specifier: 4.45.3
         version: 4.45.3
@@ -996,6 +1005,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1068,6 +1080,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1137,6 +1152,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1209,6 +1227,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1281,6 +1302,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1701,6 +1725,24 @@ importers:
         specifier: 17.16.0
         version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
 
+  packages/tools/to-rem:
+    devDependencies:
+      '@public-ui/stylelint-rules':
+        specifier: workspace:*
+        version: link:../stylelint-rules
+      prettier:
+        specifier: 3.9.10
+        version: 3.9.10
+      prettier-plugin-organize-imports:
+        specifier: 4.3.0
+        version: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+      sass-embedded:
+        specifier: 1.105.2
+        version: 1.105.2
+      stylelint:
+        specifier: 17.16.0
+        version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
+
   packages/tools/visual-review:
     devDependencies:
       '@public-ui/components':
@@ -1763,6 +1805,9 @@ importers:
       '@public-ui/sample-react':
         specifier: workspace:*
         version: link:../../samples/react
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../to-rem
       '@unocss/preset-mini':
         specifier: 66.8.1
         version: 66.8.1
