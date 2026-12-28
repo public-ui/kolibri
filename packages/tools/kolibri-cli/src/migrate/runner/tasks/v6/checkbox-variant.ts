@@ -22,6 +22,12 @@ const VARIANT_REWRITES: VariantRewrite[] = [
 const REMOVE_VARIANT_ATTRIBUTE_REG_EXP = /\s+_variant=(?:"(?:button|switch)"|'(?:button|switch)')/g;
 
 /**
+ * The attributes of an opening tag. Quoted values and JSX expressions (braces nested up to three deep)
+ * may contain `>`.
+ */
+const ATTRIBUTES = `(?:[^>"'{}]|"[^"]*"|'[^']*'|\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})*?`;
+
+/**
  * Rewrites `<kol-input-checkbox _variant="switch">` and `_variant="button"` into the dedicated
  * component tags `kol-switch` and `kol-toggle-button`, in markup and in JSX. Bound
  * `_variant={expression}` values are not covered.
@@ -65,14 +71,18 @@ export class RenameCheckboxVariantToTagNameTask extends AbstractTask {
 				 * so the lazy pair match is safe.
 				 */
 				newContent = newContent.replace(
-					new RegExp(`<kol-input-checkbox\\b([^>]*_variant=["']${variant}["'][^>]*?)(\\/>|>[\\s\\S]*?<\\/kol-input-checkbox>)`, 'g'),
-					(_match, attributes: string, rest: string) =>
-						`<${newTagKebabCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('kol-input-checkbox', newTagKebabCase)}`,
+					new RegExp(`<kol-input-checkbox\\b(${ATTRIBUTES})(\\/>|>[\\s\\S]*?<\\/kol-input-checkbox>)`, 'g'),
+					(match, attributes: string, rest: string) =>
+						new RegExp(`\\s_variant=["']${variant}["']`).test(attributes)
+							? `<${newTagKebabCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('kol-input-checkbox', newTagKebabCase)}`
+							: match,
 				);
 				newContent = newContent.replace(
-					new RegExp(`<KolInputCheckbox\\b([^>]*_variant=["']${variant}["'][^>]*?)(\\/>|>[\\s\\S]*?<\\/KolInputCheckbox>)`, 'g'),
-					(_match, attributes: string, rest: string) =>
-						`<${newTagCapitalCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('KolInputCheckbox', newTagCapitalCase)}`,
+					new RegExp(`<KolInputCheckbox\\b(${ATTRIBUTES})(\\/>|>[\\s\\S]*?<\\/KolInputCheckbox>)`, 'g'),
+					(match, attributes: string, rest: string) =>
+						new RegExp(`\\s_variant=["']${variant}["']`).test(attributes)
+							? `<${newTagCapitalCase}${attributes.replace(REMOVE_VARIANT_ATTRIBUTE_REG_EXP, '')}${rest.replace('KolInputCheckbox', newTagCapitalCase)}`
+							: match,
 				);
 			}
 

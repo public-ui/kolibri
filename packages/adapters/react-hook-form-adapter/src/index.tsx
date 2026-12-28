@@ -13,7 +13,9 @@ import {
 	KolInputText,
 	KolSelect,
 	KolSingleSelect,
+	KolSwitch,
 	KolTextarea,
+	KolToggleButton,
 } from '@public-ui/react';
 import React, { RefAttributes } from 'react';
 import { Control, Controller } from 'react-hook-form';
@@ -177,3 +179,5 @@ export const KolSelectController = withController(KolSelect, '_value');
 export const KolSingleSelectController = withController(KolSingleSelect, '_value');
 export const KolInputRadioController = withController(KolInputRadio, '_value');
 export const KolInputCheckboxController = withController(KolInputCheckbox, '_checked');
+export const KolSwitchController = withController(KolSwitch, '_checked');
+export const KolToggleButtonController = withController(KolToggleButton, '_checked');

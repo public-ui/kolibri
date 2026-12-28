@@ -16,3 +16,15 @@ Applications that support older browsers have to transpile `@public-ui/component
 
 Components share members through decorated base classes. A project that consumes the Stencil collection
 (`dist/collection`) needs a Stencil version that supports extending components.
+
+## Dedicated components for switch and toggle button
+
+The `_variant` values `switch` and `button` of `kol-input-checkbox` are deprecated:
+
+| Deprecated                               | Replacement           |
+| ---------------------------------------- | --------------------- |
+| `<kol-input-checkbox _variant="button">` | `<kol-toggle-button>` |
+| `<kol-input-checkbox _variant="switch">` | `<kol-switch>`        |
+
+The migration tool of `@public-ui/kolibri-cli` renames these tags. Bound values such as `_variant={variant}`
+have to be changed by hand.

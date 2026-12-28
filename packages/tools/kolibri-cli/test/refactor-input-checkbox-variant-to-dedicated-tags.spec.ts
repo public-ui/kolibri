@@ -55,11 +55,21 @@ describe('RenameCheckboxVariantToTagNameTask', () => {
 	it('keeps the variant attribute on tags it does not rename', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const tsxPath = path.join(tmpDir, 'component.tsx');
-		const source = '<MySwitch _variant="switch" /><KolInputCheckbox _on={{ onInput: () => save() }} _variant="switch" />';
+		const source = '<MySwitch _variant="switch" />';
 		fs.writeFileSync(tsxPath, source);
 
 		RenameCheckboxVariantToTagNameTask.getInstance('^5').run(tmpDir);
 
 		assert.strictEqual(fs.readFileSync(tsxPath, 'utf8'), source);
+	});
+
+	it('renames a tag with `>` in an attribute in front of the variant', () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
+		const tsxPath = path.join(tmpDir, 'component.tsx');
+		fs.writeFileSync(tsxPath, '<KolInputCheckbox _on={{ onInput: () => save() }} _variant="switch" />');
+
+		RenameCheckboxVariantToTagNameTask.getInstance('^5').run(tmpDir);
+
+		assert.strictEqual(fs.readFileSync(tsxPath, 'utf8'), '<KolSwitch _on={{ onInput: () => save() }} />');
 	});
 });
