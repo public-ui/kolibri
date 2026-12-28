@@ -1,1 +1,0 @@
-import{l as e,x as t}from"./props-from-config-B0y0Ouu5-UEWiWorq.js";var n=e(`hasCloser`,!1,t);export{n as t};
