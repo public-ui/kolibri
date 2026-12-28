@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/size-gate",
-	"version": "4.6.0-rc.3",
+	"version": "5.0.0",
 	"private": true,
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
@@ -15,9 +15,6 @@
 	"author": {
 		"name": "Informationstechnikzentrum Bund",
 		"email": "kolibri@itzbund.de"
-	},
-	"engines": {
-		"pnpm": "^10"
 	},
 	"type": "module",
 	"description": "Tracks the artifact size of the KoliBri components and themes, renders a treemap and gates size regressions against a committed baseline.",

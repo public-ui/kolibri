@@ -450,36 +450,9 @@ Use SASS variables exclusively for internal calculations and styling in the base
 
 ### ADR-017: Skeleton Component Architecture Pattern
 
-**Status:** Accepted
+**Status:** Superseded
 
-**Context:**
-Components in KoliBri follow different architectural patterns (legacy Schema-based vs. modern Skeleton). As components are modernized through skeleton migration, a clear pattern needs to be established to ensure consistency and maintainability across the codebase.
-
-**Decision:**
-All new and refactored components adopt the **Skeleton Architecture Pattern**:
-
-1. **Web Component** (`src/components/[name]/component.tsx`): Stencil component with lifecycle, property decorators, and event emission
-2. **Controller** (`src/internal/functional-components/[name]/controller.ts`): Pure logic layer, extends `BaseController<Api>`
-3. **Functional Component** (`src/internal/functional-components/[name]/component.tsx`): Stateless render function (`FC<FunctionalComponentProps<Api>>`)
-4. **API Definition** (`src/internal/functional-components/[name]/api.tsx`): Type-safe prop/event/callback contracts via `PropsConfigShape` and `ApiFromConfig`
-
-This provides:
-
-- Clear separation of concerns (presentation vs. logic)
-- Type-safe component boundaries
-- Reusable controller logic
-- Testable units at each layer
-
-**Consequences:**
-
-- ✅ Consistent architecture across all components
-- ✅ Type safety at compile time via `WebComponentInterface<Api>`
-- ✅ Predictable structure for new contributors
-- ✅ Easier testing (controllers independent of Stencil)
-- ✅ Clear contract enforcement (`PropsConfigShape` prevents missing validators/watchers)
-- ❌ Migration effort for legacy components
-- ❌ More boilerplate than legacy patterns
-- ❌ Larger codebase footprint per component
+The controller layer this decision described no longer exists. The skeleton architecture of the components is documented in [ARC42-SKELETON](../../packages/components/docs/ARC42-SKELETON.md).
 
 ### ADR-018: Color Schemes (Dark/Light) Live in Themes, Not in Base Styling
 
@@ -512,45 +485,66 @@ Details: [Base Styling vs. Theming Concept](../BASE_STYLING_VS_THEMING_CONCEPT.m
 - Color scheme as a component prop: Moves a design decision into the component API
 - Global CSS custom properties switched by the host page: Not encapsulated, conflicts with ADR-009
 
-**Related Practice: Dead Schema Detection**
+### ADR-019: Reserved Z-Index Layers
 
-When migrating components to Skeleton architecture, legacy Schemas in `packages/components/src/schema/components/*.ts` become obsolete. These must be identified and removed to prevent stale type definitions:
+**Status:** Accepted
 
-```bash
-# After skeleton migration, check if old schema is still imported:
-grep -r "from '../../schema/components/COMPONENT_NAME'" packages/components/src --include="*.ts*"
+**Context:**
+`z-index` decides which elements lie above or below others. Used without a plan, overlays such as tooltips, sticky table parts or buttons above click areas end up in the wrong order, and applications cannot tell which values the components already occupy.
 
-# If 0 results → schema is dead → remove from:
-# 1. packages/components/src/schema/components/COMPONENT_NAME.ts (delete file)
-# 2. packages/components/src/schema/index.ts (remove re-export)
-```
+**Decision:**
+KoliBri reserves two z-index layers and keeps all of its own values inside them:
 
-Removing dead schemas prevents:
+- **Low layer, 1 to 10:** stacking inside regular components, for example:
+  - the input container lies above its adornments and below its smart button,
+  - an open collapsible or an input container with open suggestions lies above its neighbours,
+  - sticky table columns and rows lie above the content of the table,
+  - the dots of `kol-spin` stack among each other.
+- **High layer, 1001 to 1010:** elements that lie above the application:
+  - the skip navigation lies highest (1010),
+  - tooltips follow (1007 and 1008),
+  - toasts lie above the application content (1001).
+- `0` keeps an element on the base layer; `auto` and the CSS-wide keywords set no layer.
+- A comment directly above every `z-index` names what the element lies above or below.
+- Themes use `z-index` as little as possible.
 
-- Type definition duplication
-- Accidental usage of outdated APIs
-- Confusion between legacy and modern prop patterns
-- Unnecessary compilation overhead
+The Stylelint rule `kolibri/common-z-index-layers` enforces the layers and the comment in the components and in every theme.
 
-**Alternatives Considered:**
+**Consequences:**
 
-- Flat legacy pattern: Less structure, harder to test and maintain
-- Schema-only definitions: No separation of presentation and logic
-- Incremental patterns: Inconsistency across codebase
-- No forced migration: Maintenance burden, inconsistent DX
+- ✅ Applications know which layers the components occupy: 11 to 1000 stay free for them.
+- ✅ Every `z-index` explains its purpose, which keeps the stacking order reviewable.
+- ❌ Applications place their own overlays between 11 and 1000.
+- ❌ A component that needs a new layer has to fit into the reserved ranges.
 
-**Migration Checklist:**
+### ADR-020: Forced-Colors Styling Layers
 
-- [ ] New API definition created with `PropsConfigShape` + `ApiFromConfig`
-- [ ] Controller extends `BaseController<Api>` and implements `componentWillLoad()`
-- [ ] Functional component is stateless and receives all state via props
-- [ ] Web component creates controller and manages Stencil lifecycle
-- [ ] Prop triangle complete (field + `@Prop()` + `@Watch()` + `componentWillLoad()` init)
-- [ ] Old schema file identified and dependency check run
-- [ ] Dead schema file deleted if no dependencies remain
-- [ ] Schema re-export removed from `schema/index.ts`
-- [ ] Tests updated to use new API
-- [ ] Migration documented in `MIGRATION.md` if consumer-facing
+**Status:** Accepted
+
+**Context:**
+Web Components must stay readable when the operating system runs in forced-colors mode (Windows High Contrast). Styling that hard-codes author colors breaks in this mode: borders disappear, state indicators vanish, and form controls lose their appearance. The five-layer styling architecture (ADR-008) has no dedicated home for forced-colors rules — putting them into the base or theme layers would mix system-driven color requirements with brand styling, and neither layer owns the system color keywords.
+
+**Decision:**
+Two styling layers extend the layer order and are reserved for forced-colors styling:
+
+- `kol-forced-colors` (in `@public-ui/components`): accessibility baseline under `forced-colors: active` with system color keywords — borders, highlights and state indicators the browser must not recolor.
+- `kol-theme-forced-colors` (in `@public-ui/theme-*`): theme-specific additions for forced colors, so a theme can fine-tune how its components respond without touching the base layer.
+
+Rules:
+
+- Both layers only apply under `forced-colors: active`.
+- Dark mode stays out of these layers — forced colors is not dark mode (see the separation in the theming concept).
+- Themes without forced-colors additions simply leave the theme layer empty.
+
+The layer order is defined in `packages/components/src/components/_layer-order.scss`: `kol-a11y, kol-global, kol-component, kol-theme-global, kol-theme-component, kol-forced-colors, kol-theme-forced-colors`.
+
+**Consequences:**
+
+- ✅ Components stay readable in forced-colors mode without applications adding their own overrides.
+- ✅ Forced-colors styling is standardized per layer; themes and components follow the same structure.
+- ✅ The full layer order (7 layers) is documented and reproducible in `_layer-order.scss`.
+- ❌ Two more layers are two more places to check when styling changes.
+- ❌ Themes without forced-colors additions ship the baseline behavior only.
 
 ---
 
@@ -573,3 +567,25 @@ SSR support for Web Components is complex. Current hydrate adapter is limited. F
 4. Document limitations and workarounds
 
 **Decision Timeline:** To be reviewed in upcoming quarterly planning sessions
+
+### ADR-020: ARIA relations across the shadow boundary use element references
+
+**Status:** Accepted
+
+**Context:**
+ARIA relations (`labelledby`, `describedby`, `details`, `controls`, `owns`, error message) connect an element inside a component's shadow root to a target element. String IDREF attributes are tree-scoped: an element inside the shadow root cannot resolve an ID that lives in the light DOM of the host page — the `_ariaControls` rollout on `kol-input-checkbox` rendered the attribute, and it stayed ineffective over the boundary (#11840, #11337). ARIA element references (`ariaControlsElements`, `ariaDetailsElements`, …) are JS object references, not tree-scoped, and cross shadow boundaries. Relations can exist on two sides at once: the component connects shadow-internal elements by string ID, and a consumer connects external elements to the same native control.
+
+**Decision:**
+
+- **Inside the shadow root:** relations to elements of the same tree use string IDREF attributes (`aria-labelledby="heading-id"`); the ids follow the readable nonce pattern (see the ARIA ID uniqueness concept in the architecture overview).
+- **Across the shadow boundary:** relations to light-DOM elements are pushed as element references (`aria*Elements`) onto the native control — never as string IDREF attributes. The pattern follows `_ariaDetails` (#11414): the watcher caches the raw value, every render re-resolves the ids against the host's tree (`resolveTargets`) and writes only changes, feature-detected.
+- **Collision rule: the external reference wins.** When an internal string relation and an external element reference target the same native control, the external reference takes precedence. Components therefore do not set an internal IDREF attribute for a relation a consumer can also target from outside (e.g. the checkbox `_ariaControls` renders no attribute — the element reference alone carries the relation).
+
+**Consequences:**
+
+- ✅ External relationships reach assistive technology across the shadow boundary.
+- ❌ The mechanism depends on element reference support (`ARIAMixin`); VoiceOver does not announce the references yet — the platform gaps and fallbacks are tracked in [`KNOWN_ISSUES.md`](../../KNOWN_ISSUES.md).
+- ❌ Consumers retarget these relations through the props (`_ariaControls`, `_ariaDetails`, …), not through attributes on the host element — the component resolves and pushes the references.
+- The dedicated pattern research for checkbox/radio state communication is tracked in #11841.
+
+---

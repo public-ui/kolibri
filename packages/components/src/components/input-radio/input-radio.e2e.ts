@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
+import { testGetValidity } from '../../e2e/get-validity';
 import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
@@ -109,6 +110,7 @@ test.describe(COMPONENT_NAME, () => {
 	});
 
 	testInputMessage<HTMLKolInputRadioElement>(COMPONENT_NAME);
+	testGetValidity<HTMLKolInputRadioElement>(COMPONENT_NAME, { additionalProperties: OPTIONS_ATTRIBUTE });
 
 	test.describe('Keyboard navigation', () => {
 		const ABC = `_options='${JSON.stringify([

@@ -8,6 +8,7 @@ import { BaseFormFieldWebComponent } from '../../internal/functional-components/
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
 import { TextAreaFC, type TextAreaFCProps } from '../../internal/functional-components/form-field/textarea';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { TextareaApi } from '../../internal/functional-components/textarea/api';
 import { textareaPropsConfig } from '../../internal/functional-components/textarea/api';
@@ -57,6 +58,7 @@ import type {
 	TextareaResizePropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
@@ -129,6 +131,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 
 	/**
 	 * Adjusts the height of the element to its content.
+	 *
+	 * The native resize grip is mouse-only, so keyboard users cannot resize the textarea with it —
+	 * this option grows the textarea with the input instead.
 	 * @TODO: change back to AdjustHeightPropType after stencil #4663 has been resolved
 	 */
 	@Prop()
@@ -153,7 +158,9 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	}
 
 	/**
-	 * Makes the element not focusable and ignore all events.
+	 * Makes the element not focusable and ignore all events. A disabled field is skipped when
+	 * tabbing through the form, so screen readers do not announce it while tabbing — use `_readOnly`
+	 * instead when its content must stay readable for everyone.
 	 */
 	@Prop()
 	public _disabled?: DisabledPropType = false;
@@ -446,6 +453,15 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	@Method()
 	public getValue(): Promise<string | undefined> {
 		return Promise.resolve(this.ctaRef.el?.value);
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**

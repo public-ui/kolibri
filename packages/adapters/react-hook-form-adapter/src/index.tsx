@@ -14,7 +14,7 @@ import {
 	KolSelect,
 	KolSingleSelect,
 	KolTextarea,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import React, { RefAttributes } from 'react';
 import { Control, Controller } from 'react-hook-form';
 

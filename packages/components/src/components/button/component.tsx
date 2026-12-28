@@ -8,11 +8,11 @@ import type {
 	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	AriaLabelPropType,
 	AriaSelectedPropType,
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
 	ClickableElement,
-	CustomClassPropType,
 	DisabledPropType,
 	FocusableElement,
 	HideLabelPropType,
@@ -100,6 +100,19 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 	}
 
 	/**
+	 * Defines the accessible name, decoupled from the visible label. A set value must contain the
+	 * visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is
+	 * ignored. Unset, the accessible name falls back to the visible label.
+	 */
+	@Prop()
+	public _ariaLabel?: AriaLabelPropType = undefined;
+
+	@Watch('_ariaLabel')
+	public watchAriaLabel(value?: AriaLabelPropType): void {
+		this.applyAriaLabel(value, this._label);
+	}
+
+	/**
 	 * Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)
 	 */
 	@Prop()
@@ -108,17 +121,6 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 	@Watch('_ariaSelected')
 	public watchAriaSelected(value?: AriaSelectedPropType): void {
 		this.applyAriaSelected(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.applyCustomClass(value);
 	}
 
 	/**
@@ -314,8 +316,8 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaLabel(this._ariaLabel);
 		this.watchAriaSelected(this._ariaSelected);
-		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
 		this.watchIcons(this._icons);

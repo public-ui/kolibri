@@ -5,10 +5,10 @@ import {
 	ariaDescriptionProp,
 	ariaExpandedProp,
 	ariaHasPopupProp,
+	ariaLabelProp,
 	ariaSelectedProp,
 	buttonCallbacksProp,
 	buttonTypeProp,
-	customClassProp,
 	disabledProp,
 	hideLabelProp,
 	idProp,
@@ -49,10 +49,10 @@ export const buttonPropsConfig = {
 		ariaDescriptionProp,
 		ariaExpandedProp,
 		ariaHasPopupProp,
+		ariaLabelProp,
 		ariaSelectedProp,
 		buttonCallbacksProp,
 		buttonTypeProp,
-		customClassProp,
 		disabledProp,
 		hideLabelProp,
 		idProp,
@@ -123,9 +123,9 @@ export type ButtonWebComponentInterface = Omit<WebComponentInterface<ButtonApi>,
 
 /**
  * Web component interface for `kol-button-link`: like `kol-button` it has no `_ariaHasPopup`,
- * `_id` and `_tabIndex`, and — a link having no variants to customise — no `_customClass` either.
+ * `_id` and `_tabIndex`.
  */
-export type ButtonLinkWebComponentInterface = Omit<WebComponentInterface<ButtonApi>, 'watchAriaHasPopup' | 'watchCustomClass' | 'watchId' | 'watchTabIndex'>;
+export type ButtonLinkWebComponentInterface = Omit<WebComponentInterface<ButtonApi>, 'watchAriaHasPopup' | 'watchId' | 'watchTabIndex'>;
 
 /**
  * Web component interface for `kol-split-button`: like `kol-button` it has no `_ariaHasPopup`,

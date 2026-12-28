@@ -8,7 +8,7 @@ import { FieldControlFC, isFieldControlLabelShownAsTooltip } from '../../interna
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
 import { fillKeyOptionMap, normalizeOptionValues } from '../../internal/functional-components/form-field/options';
 import { RadioFC } from '../../internal/functional-components/form-field/radio';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import type { InputRadioApi } from '../../internal/functional-components/input-radio/api';
 import { inputRadioPropsConfig } from '../../internal/functional-components/input-radio/api';
@@ -37,12 +37,14 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import type { OrientationPropType } from '../../schema/props';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
+import { submitFormOnEnter } from '../form/controller';
 
 /**
  * The **InputRadio** input type consists of a collection of radio elements, providing a choice between different values. Only a single value can be selected at a time. Selected radio elements are typically represented by a filled, visually highlighted circle.
@@ -317,12 +319,21 @@ export class KolInputRadio
 	}
 
 	/**
+	 * Returns a plain snapshot of the validity state of the input of the selected option,
+	 * otherwise of the first enabled option. The snapshot does not update itself; it is
+	 * `undefined` before the native controls are rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.getFocusableInput()));
+	}
+
+	/**
 	 * Sets focus on the internal element.
 	 */
 	@Method()
 	public async focus(options?: KolFocusOptions) {
-		const input = this.getFocusableInput();
-		return delegateFocus(this.host!, () => setFocus(input, options));
+		return delegateFocus(this.host!, () => setFocus(this.getFocusableInput(), options));
 	}
 
 	/**

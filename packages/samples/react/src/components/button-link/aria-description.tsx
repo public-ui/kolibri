@@ -1,4 +1,4 @@
-import { KolButtonLink } from '@public-ui/react-v19';
+import { KolButtonLink } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { SampleBlock } from '../SampleBlock';

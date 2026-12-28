@@ -9,8 +9,5 @@ test.describe('KolInputText Smart-Button', () => {
 		await expect(kolButton).toHaveCount(2);
 
 		await kolButton.first().getByRole('button').click();
-
-		const kolToast = page.locator('.kol-toast-item');
-		await expect(kolToast).toHaveCount(1);
 	});
 });

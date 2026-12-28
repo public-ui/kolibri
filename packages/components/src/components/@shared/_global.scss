@@ -12,6 +12,12 @@
 		max-width: 100%;
 
 		font-size: to-rem(16);
+
+		/*
+		* Most of our components set the line height to 1 to prevent it from cascading in. This way our components keep their theme controlled height.
+		* exceptions: abbr, icon, link, button-link
+		*/
+		line-height: 1;
 	}
 
 	* {
@@ -60,9 +66,5 @@
 	[aria-disabled='true']:focus .kol-span,
 	[disabled]:focus .kol-span {
 		outline: none !important;
-	}
-
-	.hastooltip {
-		z-index: 900 !important;
 	}
 }

@@ -8,6 +8,7 @@ import type {
 	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	AriaLabelPropType,
 	AriaSelectedPropType,
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
@@ -38,8 +39,6 @@ import { BaseButtonWebComponent } from '../button/base';
  * Instead of using `_href` as with a regular link, the **ButtonLink**'s behavior is controlled via a click callback using the `_on` property.
  *
  * A link has the `target` property which optionally opens the link in a new window/tab. This behavior is not yet implemented.
- *
- * Since a link, unlike a button, is not offered in multiple variants (`primary`, `secondary`, etc.), the `_variant` property only accepts custom class names here and the `_customClass` property is not available.
  *
  * @slot expert - Custom label content, e.g. for rich text or icons.
  */
@@ -104,6 +103,19 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkW
 	@Watch('_ariaExpanded')
 	public watchAriaExpanded(value?: AriaExpandedPropType): void {
 		this.applyAriaExpanded(value);
+	}
+
+	/**
+	 * Defines the accessible name, decoupled from the visible label. A set value must contain the
+	 * visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is
+	 * ignored. Unset, the accessible name falls back to the visible label.
+	 */
+	@Prop()
+	public _ariaLabel?: AriaLabelPropType = undefined;
+
+	@Watch('_ariaLabel')
+	public watchAriaLabel(value?: AriaLabelPropType): void {
+		this.applyAriaLabel(value, this._label);
 	}
 
 	/**
@@ -311,6 +323,7 @@ export class KolButtonLink extends BaseButtonWebComponent implements ButtonLinkW
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaLabel(this._ariaLabel);
 		this.watchAriaSelected(this._ariaSelected);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);

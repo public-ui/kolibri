@@ -9,7 +9,6 @@ import type {
 	AriaCurrentValuePropType,
 	AriaDescriptionPropType,
 	ClickableElement,
-	CustomClassPropType,
 	DisabledPropType,
 	DownloadPropType,
 	FocusableElement,
@@ -96,17 +95,6 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	@Watch('_ariaDescription')
 	public watchAriaDescription(value?: AriaDescriptionPropType): void {
 		this.applyAriaDescription(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.applyCustomClass(value);
 	}
 
 	/**
@@ -283,7 +271,6 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaCurrentValue(this._ariaCurrentValue);
 		this.watchAriaDescription(this._ariaDescription);
-		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
 		this.watchDownload(this._download);
 		this.watchHideLabel(this._hideLabel);

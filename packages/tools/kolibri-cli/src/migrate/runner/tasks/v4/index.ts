@@ -1,5 +1,4 @@
 import { AbstractTask } from '../../abstract-task';
-import { RemoveAbbrLabelPropTask } from './abbr';
 import { RenameClearButtonPropTasks } from './clear-button';
 import { RenameKolEventNamesTasks } from './events';
 import { RenameKolFocusMethodsTask } from './focus';
@@ -8,8 +7,10 @@ import { MapVariantStandaloneToInlineTasks } from './link';
 import { UpdateLoaderImportPathTask } from './loader';
 import { RenameTagNameKolModalToKolDialog } from './modal';
 import { RemoveMsgPropsTasks } from './msg';
+import { NavRemovePropertyOrientation } from './nav';
 import { RenamePasswordVariantToVisibilityToggleTasks } from './password-variant';
-import { RenameTableStatelessHeaderCellsToHeaders } from './table-stateless-headers';
+import { RemoveTableMinWidthTasks } from './table';
+import { TableWidthToNumber } from './table-width';
 import { RemoveToastVariantTask } from './toast';
 import { RemoveToasterGetInstanceOptionsTask } from './toaster';
 
@@ -25,6 +26,7 @@ v4Tasks.push(...RenameKolEventNamesTasks);
 v4Tasks.push(RemoveToastVariantTask.getInstance('^4'));
 v4Tasks.push(RemoveToasterGetInstanceOptionsTask.getInstance('^4'));
 v4Tasks.push(UpdateLoaderImportPathTask.getInstance('^4'));
+v4Tasks.push(NavRemovePropertyOrientation);
+v4Tasks.push(...RemoveTableMinWidthTasks);
+v4Tasks.push(TableWidthToNumber);
 v4Tasks.push(...RenamePasswordVariantToVisibilityToggleTasks);
-v4Tasks.push(RemoveAbbrLabelPropTask);
-v4Tasks.push(...RenameTableStatelessHeaderCellsToHeaders);

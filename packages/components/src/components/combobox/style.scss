@@ -24,6 +24,10 @@
 	.kol-combobox {
 		/* Scoped to the group that holds the clear button: the info popover in the label renders a `.kol-button` as well. */
 		&__group {
+			// The input, the clear button and the toggle share one row; themes restyle it, but the row exists in every theme.
+			display: flex;
+			align-items: center;
+
 			@include kol-button-styles('kol-button');
 		}
 

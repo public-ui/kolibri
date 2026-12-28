@@ -1,4 +1,4 @@
-import { KolPopoverButton } from '@public-ui/react-v19';
+import { KolPopoverButton } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 
@@ -21,7 +21,7 @@ export const PopoverButtonAlign: FC = () => (
 		<SampleBlock id="popover-align" className="grid grid-cols-2 gap-32 p-32 justify-items-center" skipSnapshot>
 			{ALIGNMENTS.map((align) => (
 				<KolPopoverButton key={align} _label={`Popover ${align}`} _popoverAlign={align}>
-					<p className="m-0 p-2 bg-white">
+					<p className="m-0 kol-popover-button__popover--styled">
 						Popover placed <strong>{align}</strong>.
 					</p>
 				</KolPopoverButton>

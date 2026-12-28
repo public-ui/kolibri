@@ -36,6 +36,8 @@
 	}
 
 	.kol-alert--variant-card {
+		--kol-focus-outline-color: var(--color-light);
+
 		background-color: var(--alert-accent-color);
 		filter: drop-shadow(0 to-rem(2) to-rem(4) rgb(8, 35, 48, 0.24));
 		border-radius: var(--border-radius);

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import type { ToolbarItemsPropType } from '@public-ui/components';
-import { KolSplitButton, KolToolbar } from '@public-ui/react-v19';
+import { KolSplitButton, KolToolbar } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 

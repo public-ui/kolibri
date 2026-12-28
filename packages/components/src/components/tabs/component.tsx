@@ -1,5 +1,6 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, Watch } from '@stencil/core';
+import { getFeatureFlag } from 'adopted-style-sheets';
 
 import { translate } from '../../i18n';
 import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
@@ -9,7 +10,7 @@ import { tabsPropsConfig } from '../../internal/functional-components/tabs/api';
 import type { TabsButton, TabsButtonItem } from '../../internal/functional-components/tabs/button-item';
 import { createTabsButtonItem } from '../../internal/functional-components/tabs/button-item';
 import { TabsFC } from '../../internal/functional-components/tabs/component';
-import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../internal/props';
+import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp, variantProp } from '../../internal/props';
 import type {
 	AlignPropType,
 	ButtonCallbacksPropType,
@@ -23,6 +24,7 @@ import type {
 	Stringified,
 	TabBehaviorPropType,
 	TabButtonProps,
+	VariantClassNamePropType,
 } from '../../schema';
 import { devHint, koliBriQuerySelector } from '../../schema';
 import { KeyboardKey } from '../../schema/enums';
@@ -50,7 +52,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	private tabPanelHost?: HTMLDivElement;
 
-	private readonly onCreateLabel = `${translate('kol-new')} …`;
+	private readonly onCreateLabel = `${translate('kol-new')}`;
 
 	private currentFocusIndex: number | undefined;
 
@@ -62,8 +64,10 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	 * `aria-labelledby`, `focusTabById` selector). Must not be derived from `_label`:
 	 * label characters (e.g. commas, which split CSS selector lists) would break the
 	 * `button#...` lookup, and identical labels on multiple `<kol-tabs>` would collide.
+	 * In the custom elements build the component is the host element, where a field named `id`
+	 * would write the host's `id` attribute.
 	 */
-	private readonly id = createUniqueId('tabs');
+	private readonly tabsId = createUniqueId('tabs');
 
 	/** One orchestrated button per tab, rebuilt whenever `_tabs` changes. */
 	private tabButtonItems: TabsButtonItem[] = [];
@@ -172,6 +176,17 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	}
 
 	/**
+	 * Defines which variant should be used for presentation.
+	 */
+	@Prop()
+	public _variant?: VariantClassNamePropType = undefined;
+
+	@Watch('_variant')
+	public watchVariant(value?: VariantClassNamePropType): void {
+		this.applyVariant(value);
+	}
+
+	/**
 	 * Sets focus on the current tab button.
 	 */
 	@Method()
@@ -199,6 +214,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.watchOn(this._on);
 		this.watchSelected(this._selected);
 		this.watchTabs(this._tabs);
+		this.watchVariant(this._variant);
 	}
 
 	public componentWillRender(): void {
@@ -217,54 +233,43 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.createButtonItem.destroy();
 	}
 
-	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset + step;
-		return this.selectNextNotDisabledTab(nextOffset, tabs, true);
-	};
+	private nextPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset + step, tabs, 1);
 
-	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => {
-		const nextOffset = offset - step;
-		return this.selectNextNotDisabledTab(nextOffset, tabs, false);
-	};
+	private prevPossibleTabIndex = (tabs: TabButtonProps[], offset: number, step = 1): number => this.findNextActiveTabIndex(offset - step, tabs, -1);
 
-	private selectNextNotDisabledTab = (selected: number, tabs: TabButtonProps[], upOrDown = true, initialSelected?: number): number => {
-		if (selected > tabs.length - 1) {
-			selected = 0;
+	/**
+	 * Keyboard search: finds the next active tab, starting at `startIndex` and moving in `direction`,
+	 * skipping disabled tabs and wrapping at the list bounds. The normalized `startIndex` itself is
+	 * the first candidate — an active target is returned as is, a disabled one is passed over.
+	 * Returns `startIndex` clamped into the list when every tab is disabled.
+	 */
+	private findNextActiveTabIndex = (startIndex: number, tabs: TabButtonProps[], direction: -1 | 1): number => {
+		const total = tabs.length;
+		if (total === 0) {
+			return 0;
 		}
-		if (selected < 0) {
-			selected = tabs.length - 1;
-		}
-
-		if (Array.isArray(tabs) && tabs[selected]) {
-			if (tabs[selected]._disabled) {
-				if (upOrDown === true) {
-					if (selected < tabs.length - 1) {
-						return this.selectNextNotDisabledTab(selected + 1, tabs, true, initialSelected || selected);
-					} else {
-						selected = initialSelected || selected;
-						upOrDown = false;
-					}
-				}
-				if (upOrDown === false) {
-					if (selected > 0) {
-						return this.selectNextNotDisabledTab(selected - 1, tabs, false, initialSelected || selected);
-					} else {
-						devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
-					}
-				}
+		const start = ((startIndex % total) + total) % total;
+		for (let step = 0; step < total; step++) {
+			const index = (((start + direction * step) % total) + total) % total;
+			if (!tabs[index]._disabled) {
+				return index;
 			}
 		}
-		return selected;
+		devHint(`[KolTabs] All tabs are disabled, and therefore no tab can be displayed.`);
+		return start;
 	};
 
 	/**
-	 * Moves the selection off a disabled or out-of-range tab. Runs after `_selected` and after
-	 * `_tabs`, because the result depends on both.
+	 * Clamps a set `_selected` into the list without wrapping and rotates forward past a disabled
+	 * target tab. Runs after `_selected` and after `_tabs`, because the result depends on both.
 	 */
 	private syncSelected(): void {
 		const tabs = this.getRenderProp('tabs');
 		if (tabs.length > 0) {
-			this.setRenderProp('selected', this.selectNextNotDisabledTab(this.getRenderProp('selected'), tabs));
+			const selected = Math.min(Math.max(this.getRenderProp('selected'), 0), tabs.length - 1);
+			const nextTab = tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected;
+			this.setRenderProp('selected', nextTab);
+			this.focusTabById(nextTab);
 		}
 	}
 
@@ -330,7 +335,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 
 	private focusTabById(index: number): void {
 		if (this.rootElement /* SSR instanceof HTMLElement */) {
-			const button: HTMLElement | null = koliBriQuerySelector(`button#${this.id}-tab-${index}`, this.rootElement);
+			const button: HTMLElement | null = koliBriQuerySelector(`button#${this.tabsId}-tab-${index}`, this.rootElement);
 			button?.focus();
 		}
 	}
@@ -372,8 +377,8 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		const tabs = this.getRenderProp('tabs');
 		for (let i = 0; i < tabs.length; i++) {
 			const div = document.createElement('div');
-			div.setAttribute('aria-labelledby', `${this.id}-tab-${i}`);
-			div.setAttribute('id', `${this.id}-panel-${i}`);
+			div.setAttribute('aria-labelledby', `${this.tabsId}-tab-${i}`);
+			div.setAttribute('id', `${this.tabsId}-panel-${i}`);
 			div.setAttribute('role', 'tabpanel');
 			div.setAttribute('hidden', '');
 			// Panels are not tabbable, see https://github.com/public-ui/kolibri/issues/10082
@@ -414,20 +419,18 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 			const isSelected = selected === index;
 			return item.getButton(
 				{
-					_ariaControls: `${this.id}-panel-${index}`,
+					_ariaControls: `${this.tabsId}-panel-${index}`,
 					_ariaSelected: isSelected,
-					_customClass: isSelected ? 'selected' : '',
 					_disabled: tab._disabled,
 					_hideLabel: tab._hideLabel,
 					_icons: tab._icons,
-					_id: `${this.id}-tab-${index}`,
+					_id: `${this.tabsId}-tab-${index}`,
 					_label: tab._label, // TODO: ariaLabel-Konzept prüfen
 					_on: this.tabButtonCallbacks as ButtonCallbacksPropType<StencilUnknown>,
 					_role: 'tab',
 					_tabIndex: isSelected ? 0 : -1,
 					_tooltipAlign: tab._tooltipAlign,
 					_value: index,
-					_variant: isSelected ? 'custom' : undefined,
 				},
 				this.host,
 			);
@@ -459,6 +462,14 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		});
 	}
 
+	protected applyVariant(value?: VariantClassNamePropType): void {
+		// Resolved here rather than as a `@Prop` default: a field initializer runs in the
+		// constructor, where `@Element()` is not yet populated for a `shadow: false` element under
+		// SSR, so the theme-scoped feature flag would silently be ignored there. Keeping it a
+		// fallback also leaves the public API unchanged.
+		variantProp.apply(value ?? getFeatureFlag('tabsVariantDefault', this.host) ?? '', (v) => this.setRenderProp('variant', v));
+	}
+
 	public render(): JSX.Element {
 		return (
 			<Host>
@@ -476,6 +487,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 					selected={this.getRenderProp('selected')}
 					tabButtons={this.tabButtons}
 					tabs={this.getRenderProp('tabs')}
+					variant={this.getRenderProp('variant')}
 				/>
 			</Host>
 		);

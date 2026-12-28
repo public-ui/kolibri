@@ -1,0 +1,32 @@
+{
+	"name": "create-kolibri-template-solid",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: SolidJS with Vite and signal-based bindings.",
+	"scripts": {
+		"build": "vite build",
+		"dev": "vite",
+		"format": "prettier --check src index.html",
+		"lint": "tsc --noemit",
+		"preview": "vite preview",
+		"start": "npm run dev",
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/solid": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"solid-js": "1.9.21"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"prettier": "3.9.10",
+		"typescript": "5.9.3",
+		"vite": "8.4.5",
+		"vite-plugin-solid": "2.11.17"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

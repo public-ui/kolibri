@@ -8,10 +8,7 @@
 
 	.#{$block-classname} {
 		&__group {
-			display: inline-flex;
-			width: 100%;
 			min-height: to-rem(36);
-			align-items: center;
 		}
 
 		&__input {

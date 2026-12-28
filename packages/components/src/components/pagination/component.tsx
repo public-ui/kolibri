@@ -6,11 +6,10 @@ import type { PropsConfigShape, WebComponentInterface } from '../../internal/fun
 import type { PaginationApi } from '../../internal/functional-components/pagination/api';
 import { paginationPropsConfig } from '../../internal/functional-components/pagination/api';
 import { PaginationFC } from '../../internal/functional-components/pagination/component';
-import type { PaginationItem, PaginationPropsStore, PaginationRenderProps } from '../../internal/functional-components/pagination/item';
+import type { PaginationRenderProps } from '../../internal/functional-components/pagination/item';
 import { createPaginationItem } from '../../internal/functional-components/pagination/item';
 import type {
 	BoundaryCountPropType,
-	CustomClassPropType,
 	KoliBriPaginationButtonCallbacks,
 	LabelPropType,
 	MaxPropType,
@@ -37,9 +36,18 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@State()
 	private renderCount = 0;
 
-	private item!: PaginationItem;
-
 	protected readonly propsConfig: PropsConfigShape = paginationPropsConfig;
+
+	private readonly item = createPaginationItem({
+		getEventTarget: () => this.host,
+		requestRender: () => {
+			this.renderCount++;
+		},
+		store: {
+			get: (key: keyof PaginationRenderProps) => this.getRenderProp(key as never),
+			set: (key: keyof PaginationRenderProps, value: unknown) => this.setRenderProp(key as never, value as never),
+		},
+	});
 
 	/**
 	 * Defines the amount of pages to show next to the outer arrow buttons.
@@ -50,17 +58,6 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@Watch('_boundaryCount')
 	public watchBoundaryCount(value?: BoundaryCountPropType): void {
 		this.item.applyBoundaryCount(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.item.applyCustomClass(value);
 	}
 
 	/**
@@ -164,21 +161,9 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	}
 
 	public componentWillLoad(): void {
-		const store = {
-			get: (key: keyof PaginationRenderProps) => this.getRenderProp(key as never),
-			set: (key: keyof PaginationRenderProps, value: unknown) => this.setRenderProp(key as never, value as never),
-		} as PaginationPropsStore;
-		this.item = createPaginationItem({
-			getEventTarget: () => this.host,
-			requestRender: () => {
-				this.renderCount++;
-			},
-			store,
-		});
 		this.item.load(
 			{
 				boundaryCount: this._boundaryCount,
-				customClass: this._customClass,
 				hasButtons: this._hasButtons,
 				label: this._label,
 				max: this._max,

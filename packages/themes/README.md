@@ -9,10 +9,10 @@
 ![contributors](https://img.shields.io/github/contributors/public-ui/kolibri)
 
 > [!WARNING]
-> **`@public-ui/themes` is deprecated and will be removed in version 5.**
+> **`@public-ui/themes` is not published since version 5.**
 >
-> This meta package only re-exports and bundles the individual theme packages. Depend on the
-> individual `@public-ui/theme-*` packages directly instead (for example `@public-ui/theme-default`,
+> Version 4 is the last major version of this meta package. Depend on the individual
+> `@public-ui/theme-*` packages directly instead (for example `@public-ui/theme-default`,
 > `@public-ui/theme-ecl`, …). If your application uses several themes, add each one as its own
 > dependency. See [docs/BREAKING_CHANGES.v5.md](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md)
 > for the full migration guide.
@@ -28,9 +28,9 @@ More about the **project** can be found in the [documentation](https://public-ui
 You can install the KoliBri themes with `npm`, `pnpm` or `yarn`:
 
 ```bash
-npm i @public-ui/themes
-pnpm i @public-ui/themes
-yarn add @public-ui/themes
+npm i @public-ui/theme-default @public-ui/theme-ecl
+pnpm i @public-ui/theme-default @public-ui/theme-ecl
+yarn add @public-ui/theme-default @public-ui/theme-ecl
 ```
 
 ## Usage
@@ -40,7 +40,8 @@ Register the themes like this:
 ```tsx
 import { register } from '@public-ui/components';
 import { defineCustomElements } from '@public-ui/components/loader';
-import { DEFAULT, ECL_EC, ECL_EU } from '@public-ui/themes';
+import { DEFAULT } from '@public-ui/theme-default';
+import { ECL_EC, ECL_EU } from '@public-ui/theme-ecl';
 
 register(
 	DEFAULT,

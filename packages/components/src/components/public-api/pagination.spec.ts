@@ -12,12 +12,6 @@ const KOL_PAGINATION_PUBLIC_API: PublicApiContract = {
 		doc: 'Defines the amount of pages to show next to the outer arrow buttons.',
 		default: '1',
 	},
-	_customClass: {
-		kind: 'prop',
-		type: 'CustomClassPropType',
-		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set.',
-	},
 	_hasButtons: {
 		kind: 'prop',
 		type: 'boolean | Stringified<PaginationHasButton>',

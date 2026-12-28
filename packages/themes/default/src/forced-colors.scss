@@ -1,0 +1,17 @@
+/*
+ * This file contains all rules for forced-colors and highcontrast modes
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color to see all color keywords the browsers are providing
+ */
+@layer kol-theme-forced-colors {
+	@media (forced-colors: active) {
+		.kol-input-container .kol-select {
+			border-color: Canvas;
+			// double has an inner transparent space in which the icons fit exactly. this is a hack but its just for design, as the icons are only decorativ
+			border-style: double;
+		}
+
+		kbd {
+			border: 1px solid CanvasText;
+		}
+	}
+}

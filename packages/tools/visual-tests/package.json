@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/visual-tests",
-	"version": "4.7.0-rc.3",
+	"version": "5.0.0",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -15,22 +15,16 @@
 		"name": "Informationstechnikzentrum Bund",
 		"email": "kolibri@itzbund.de"
 	},
-	"engines": {
-		"pnpm": "^10"
-	},
 	"type": "module",
 	"description": "Provides utility to run visual regression tests for themes.",
 	"scripts": {
 		"build": "vite build --config app/vite.config.ts",
 		"build:deps": "pnpm --filter @public-ui/visual-tests^... build",
-		"format": "prettier --check src app/src review-ui/src",
+		"format": "prettier --check src app/src",
 		"lint": "pnpm lint:eslint",
 		"lint:eslint": "eslint src",
-		"lint:tsc": "tsc -p review-ui/tsconfig.json",
 		"prebuild": "npm-run-all2 prebuild:*",
 		"prebuild:components": "kolibri-copy-assets --dest app/public/assets @public-ui/components @public-ui/sample-react",
-		"review-ui:build": "vite build --config review-ui/vite.config.ts",
-		"review-ui:dev": "vite --config review-ui/vite.config.ts",
 		"serve": "vite --config app/vite.config.ts",
 		"test:unit": "node --test test/*.test.mjs",
 		"unused": "knip"
@@ -41,20 +35,20 @@
 	"dependencies": {
 		"@axe-core/playwright": "4.14.0",
 		"@public-ui/components": "workspace:*",
-		"@public-ui/react-v19": "workspace:*",
+		"@public-ui/react": "workspace:*",
 		"@public-ui/sample-react": "workspace:*",
 		"@unocss/preset-mini": "66.8.1",
 		"@unocss/vite": "66.8.1",
 		"@vitejs/plugin-react-swc": "4.3.3",
-		"adopted-style-sheets": "1.2.0-rc.3",
+		"adopted-style-sheets": "1.2.0-rc.9",
 		"axe-html-reporter": "2.2.11",
 		"http-server": "14.1.1",
 		"npm-run-all2": "9.0.4",
 		"portfinder": "1.0.38",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
-		"react-router": "8.4.0",
-		"vite": "8.3.4"
+		"react-router": "8.5.3",
+		"vite": "8.3.7"
 	},
 	"devDependencies": {
 		"@public-ui/eslint-config": "workspace:*",
@@ -69,7 +63,7 @@
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
-		"@playwright/test": "1.63.0"
+		"@playwright/test": "1.65.1"
 	},
 	"files": [
 		"app",

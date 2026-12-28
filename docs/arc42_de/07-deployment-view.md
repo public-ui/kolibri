@@ -56,7 +56,7 @@ graph TB
 | ------------------ | --------------------------------- | --------------------------------------------- |
 | **Betriebssystem** | Windows 10+, macOS 11+ oder Linux | Plattformunabhängige Entwicklung              |
 | **Node.js**        | Version 22.x (erforderlich)       | Runtime für Build-Tools                       |
-| **pnpm**           | Version 10.x                      | Paketmanager                                  |
+| **pnpm**           | Version 12.x                      | Paketmanager                                  |
 | **Git**            | Version 2.30+                     | Versionskontrolle                             |
 | **IDE**            | VS Code (empfohlen)               | Code-Bearbeitung mit TypeScript-Unterstützung |
 | **Browser**        | Chrome/Edge (zum Testen)          | Entwicklung und Testing                       |
@@ -71,8 +71,8 @@ cd kolibri
 # Node.js 22 installieren
 # (plattformspezifische Installation)
 
-# pnpm aktivieren
-corepack enable pnpm
+# pnpm installieren
+npm install -g pnpm@12
 
 # Abhängigkeiten installieren
 pnpm i --ignore-scripts
@@ -142,7 +142,7 @@ graph LR
 | Workflow                 | Trigger                      | Zweck                                          |
 | ------------------------ | ---------------------------- | ---------------------------------------------- |
 | **ci.yml**               | Push, Pull Request           | Tests, Linting, Builds ausführen               |
-| **publish.yml**          | Tag-Erstellung               | Pakete zu npm mit Provenance veröffentlichen   |
+| **publish.yml**          | Manueller Trigger            | Pakete zu npm mit Provenance veröffentlichen   |
 | **update-pnpm-lock.yml** | Manueller Trigger            | `pnpm-lock.yaml` für einen Branch erneuern     |
 | **update-snapshots.yml** | Manueller Trigger            | Visual Regression Test Snapshots aktualisieren |
 | **codeql.yml**           | Push, Pull Request, Schedule | Sicherheits-Scanning mit CodeQL                |
@@ -171,7 +171,7 @@ graph TB
         DefaultTheme["@public-ui/theme-default"]
         ECLTheme["@public-ui/theme-ecl"]
         ReactAdapter["@public-ui/react"]
-        AngularAdapter["@public-ui/angular-v21"]
+        AngularAdapter["@public-ui/angular-v20 / v21 / v22"]
         VueAdapter["@public-ui/vue"]
         CLI["@public-ui/kolibri-cli"]
     end

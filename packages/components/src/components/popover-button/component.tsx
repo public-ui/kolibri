@@ -11,7 +11,6 @@ import type {
 	AriaDescriptionPropType,
 	ButtonTypePropType,
 	ClickableElement,
-	CustomClassPropType,
 	DisabledPropType,
 	FocusableElement,
 	HideLabelPropType,
@@ -95,17 +94,6 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 	@Watch('_ariaDescription')
 	public watchAriaDescription(value?: AriaDescriptionPropType): void {
 		this.applyAriaDescription(value);
-	}
-
-	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.applyCustomClass(value);
 	}
 
 	/**
@@ -314,7 +302,6 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 
 		this.watchAccessKey(this._accessKey);
 		this.watchAriaDescription(this._ariaDescription);
-		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
 		this.watchIcons(this._icons);
@@ -375,7 +362,6 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					ariaHasPopup={this.getRenderProp('ariaHasPopup')}
 					ariaSelected={this.getRenderProp('ariaSelected')}
-					customClass={this.getRenderProp('customClass')}
 					disabled={this.getRenderProp('disabled')}
 					handleBlur={this.handleBlur}
 					handleClick={this.handleClick}

@@ -72,8 +72,6 @@
 			"kol-table-rename-property-_caption-to-_label": true,
 			"kol-tabs-rename-property-_aria-label-to-_label": true,
 			"kol-tabs-rename-property-_tab-align-to-_align": true,
-			"kol-toast-remove-property-_show-duration": true,
-			"kol-toast-rename-property-_heading-to-_label": true,
 			"kol-version-rename-property-_version-to-_label": true,
 			"kol-heading-move-innerText-to-property-_label": true,
 			"kol-link-move-innerText-to-property-_label": true,

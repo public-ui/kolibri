@@ -9,6 +9,6 @@ export * from './link';
 export * from './pagination';
 export * from './popover-button';
 export * from './table';
+export * from './tableStateless';
 export * from './tabs';
 export * from './textarea';
-export * from './toaster';

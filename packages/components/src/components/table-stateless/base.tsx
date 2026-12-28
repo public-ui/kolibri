@@ -43,7 +43,7 @@ import type {
 	TableCallbacksPropType,
 	TableDataFootPropType,
 	TableDataPropType,
-	TableHeaderCellsPropType,
+	TableHeadersPropType,
 	TableLoadingPropType,
 	TableSelectionPropType,
 	VariantClassNamePropType,
@@ -177,7 +177,7 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 		this.applyProp(hasSettingsMenuProp, value);
 	}
 
-	protected applyHeaders(value?: TableHeaderCellsPropType): void {
+	protected applyHeaders(value?: TableHeadersPropType): void {
 		this.applyProp(tableHeadersProp, value, (headers) => this.setRenderProp('headers', withHeaderCellSettings(headers)));
 	}
 

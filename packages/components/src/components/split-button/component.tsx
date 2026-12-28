@@ -3,7 +3,6 @@ import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stenci
 
 import { translate } from '../../i18n';
 import type { SplitButtonWebComponentInterface } from '../../internal/functional-components/button/api';
-import type { PopoverButtonItem } from '../../internal/functional-components/popover-button/item';
 import { createPopoverButtonItem } from '../../internal/functional-components/popover-button/item';
 import { SplitButtonFC } from '../../internal/functional-components/split-button/component';
 import type {
@@ -12,11 +11,11 @@ import type {
 	AriaControlsPropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	AriaLabelPropType,
 	AriaSelectedPropType,
 	ButtonCallbacksPropType,
 	ButtonTypePropType,
 	ClickableElement,
-	CustomClassPropType,
 	DisabledPropType,
 	FocusableElement,
 	HideLabelPropType,
@@ -64,7 +63,18 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	 * refs and the fully resolved `PopoverButtonFC` props. The primary half is orchestrated by the
 	 * inherited button implementation, so the two halves never share a render-prop store.
 	 */
-	private dropdownItem!: PopoverButtonItem;
+	private readonly dropdownItem = createPopoverButtonItem({
+		getEventTarget: () => this.dropdownElement,
+		getFlagHost: () => this.host,
+		getOpen: () => this.dropdownOpen,
+		hideLabel: true,
+		icons: 'kolicon-chevron-down',
+		label: translate('kol-split-button-dropdown-label-open'),
+		popoverAlign: 'bottom',
+		setOpen: (open) => {
+			this.dropdownOpen = open;
+		},
+	});
 
 	private dropdownElement?: HTMLDivElement;
 
@@ -118,6 +128,19 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	}
 
 	/**
+	 * Defines the accessible name, decoupled from the visible label. A set value must contain the
+	 * visible label (https://github.com/public-ui/kolibri/discussions/9307); an invalid value is
+	 * ignored. Unset, the accessible name falls back to the visible label.
+	 */
+	@Prop()
+	public _ariaLabel?: AriaLabelPropType = undefined;
+
+	@Watch('_ariaLabel')
+	public watchAriaLabel(value?: AriaLabelPropType): void {
+		this.applyAriaLabel(value, this._label);
+	}
+
+	/**
 	 * Defines whether the interactive element of the component is selected (e.g. role=tab). (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-selected)
 	 */
 	@Prop()
@@ -129,17 +152,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	}
 
 	/**
-	 * Defines the custom class attribute if _variant="custom" is set.
-	 */
-	@Prop()
-	public _customClass?: CustomClassPropType = undefined;
-
-	@Watch('_customClass')
-	public watchCustomClass(value?: CustomClassPropType): void {
-		this.applyCustomClass(value);
-	}
-
-	/**
 	 * Makes the element not focusable and ignore all events.
 	 */
 	@Prop()
@@ -148,7 +160,7 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	@Watch('_disabled')
 	public watchDisabled(value?: DisabledPropType): void {
 		this.applyDisabled(value);
-		this.dropdownItem?.setDisabled(value);
+		this.dropdownItem.setDisabled(value);
 	}
 
 	/**
@@ -334,8 +346,8 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 		this.watchAriaControls(this._ariaControls);
 		this.watchAriaDescription(this._ariaDescription);
 		this.watchAriaExpanded(this._ariaExpanded);
+		this.watchAriaLabel(this._ariaLabel);
 		this.watchAriaSelected(this._ariaSelected);
-		this.watchCustomClass(this._customClass);
 		this.watchDisabled(this._disabled);
 		this.watchHideLabel(this._hideLabel);
 		this.watchIcons(this._icons);
@@ -352,20 +364,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 		this.watchVariant(this._variant);
 
 		this.initTooltipBehavior();
-
-		this.dropdownItem = createPopoverButtonItem({
-			disabled: this._disabled,
-			getEventTarget: () => this.dropdownElement,
-			getFlagHost: () => this.host,
-			getOpen: () => this.dropdownOpen,
-			hideLabel: true,
-			icons: 'kolicon-chevron-down',
-			label: translate('kol-split-button-dropdown-label-open'),
-			popoverAlign: 'bottom',
-			setOpen: (open) => {
-				this.dropdownOpen = open;
-			},
-		});
 	}
 
 	public componentDidRender(): void {
@@ -389,8 +387,7 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	 */
 	private getButtonWrapperClass(): string {
 		return clsx({
-			[this._variant as string]: this._variant !== 'custom',
-			[this._customClass as string]: this._variant === 'custom' && typeof this._customClass === 'string' && this._customClass.length > 0,
+			[this._variant as string]: !!this._variant,
 		});
 	}
 

@@ -1,5 +1,5 @@
 import type { SuggestionsPropType } from '@public-ui/components';
-import { KolCombobox, KolSpin } from '@public-ui/react-v19';
+import { KolCombobox, KolSpin } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { COUNTRY_SUGGESTIONS } from '../../shares/country';

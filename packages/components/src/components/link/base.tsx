@@ -16,7 +16,6 @@ import {
 	ariaDescriptionProp,
 	ariaExpandedProp,
 	ariaOwnsProp,
-	customClassProp,
 	disabledProp,
 	downloadProp,
 	hideLabelProp,
@@ -39,7 +38,6 @@ import type {
 	AriaCurrentValuePropType,
 	AriaDescriptionPropType,
 	AriaOwnsPropType,
-	CustomClassPropType,
 	DisabledPropType,
 	DownloadPropType,
 	HideLabelPropType,
@@ -193,10 +191,6 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 		this.applyProp(ariaOwnsProp, value);
 	}
 
-	protected applyCustomClass(value?: CustomClassPropType): void {
-		this.applyProp(customClassProp, value);
-	}
-
 	protected applyDisabled(value?: DisabledPropType): void {
 		this.applyProp(disabledProp, value);
 	}
@@ -287,7 +281,6 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 				ariaDescriptionId={this.getState('ariaDescriptionId')}
 				ariaExpanded={this.getRenderProp('ariaExpanded')}
 				ariaOwns={this.getRenderProp('ariaOwns')}
-				customClass={this.getRenderProp('customClass')}
 				disabled={this.getRenderProp('disabled')}
 				download={this.getRenderProp('download')}
 				handleAnchorClick={this.handleAnchorClick}

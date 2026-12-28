@@ -1,5 +1,5 @@
 import type { Components } from '@public-ui/components';
-import { KolInputDate } from '@public-ui/react-v19';
+import { KolInputDate } from '@public-ui/react';
 import React, { forwardRef } from 'react';
 
 import { ERROR_MSG, HINT_MSG } from '../../../shares/constants';
@@ -22,9 +22,6 @@ export const InputDateCases = forwardRef<HTMLKolInputDateElement, InputDateCases
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputDate {...props} _type="date" _label="Date input (Black background test)" _required />
-			</SampleBlock>
 			<SampleBlock {...block('datetime-local')}>
 				<KolInputDate {...props} _type="datetime-local" _label="Local-Datetime (Standard)" _required />
 			</SampleBlock>
@@ -38,7 +35,11 @@ export const InputDateCases = forwardRef<HTMLKolInputDateElement, InputDateCases
 					_label="Local datetime (with seconds)"
 					_required
 					_touched
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>

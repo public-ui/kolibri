@@ -42,12 +42,6 @@ const KOL_LINK_BUTTON_PUBLIC_API: PublicApiContract = {
 		required: false,
 		doc: 'Defines the value for the aria-description attribute.',
 	},
-	_customClass: {
-		kind: 'prop',
-		type: 'CustomClassPropType',
-		required: false,
-		doc: 'Defines the custom class attribute if _variant="custom" is set.',
-	},
 	_disabled: {
 		kind: 'prop',
 		type: 'DisabledPropType',

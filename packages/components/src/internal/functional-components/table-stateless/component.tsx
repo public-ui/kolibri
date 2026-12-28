@@ -1,7 +1,6 @@
 import type { FunctionalComponent as FC, JSX } from '@stencil/core';
 import { Fragment, h } from '@stencil/core';
 
-import { KolBadgeTag } from '../../../core/component-names';
 import { translate } from '../../../i18n';
 import type {
 	ActionColumnHeaderCell,
@@ -10,7 +9,6 @@ import type {
 	KoliBriTableCell,
 	KoliBriTableDataType,
 	KoliBriTableHeaderCell,
-	KoliBriTableHeaderCellWithLogic,
 	KoliBriTableRender,
 	StateColumnHeaderCell,
 	StateColumnPropType,
@@ -35,11 +33,11 @@ import type { FixedSide, PrimaryHeaders, SelectionModel, TableDataCell, TableDat
 import {
 	createDataField,
 	createSelectionModel,
-	getColumnHeaderForType,
 	getFixedOffsets,
 	getFixedSide,
 	getNumberOfCols,
 	getOffsetString,
+	getPrimaryHeaderCell,
 	getPrimaryHeaders,
 	getSelectableRows,
 	getSelectAllSelection,
@@ -394,7 +392,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
 		<div class={BEM_CLASS_TABLE__CELL_STATES}>
 			{states.map((state, stateIndex) => {
 				if (state.type === 'badge') {
-					return <KolBadgeTag key={`state-${key}-${stateIndex}`} {...state} />;
+					return <kol-badge key={`state-${key}-${stateIndex}`} {...state} />;
 				}
 				return null;
 			})}
@@ -408,7 +406,7 @@ const renderStateItems = (stateColumn: StateColumnHeaderCell, rowData: KoliBriTa
  * custom `render` function fills it after rendering.
  */
 const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: number, colIndex: number, isVertical: boolean): JSX.Element => {
-	if ((cell as KoliBriTableHeaderCell).visible === false) {
+	if (cell.visible === false) {
 		return '';
 	}
 
@@ -418,14 +416,15 @@ const renderTableCell = (context: RenderContext, cell: TableDataCell, rowIndex: 
 		key = dataKey ? `${dataKey}-${context.primaryHeaders.horizontal ? colIndex : rowIndex}` : key;
 	}
 
-	if ((cell as KoliBriTableHeaderCellWithLogic).headerCell) {
+	if (cell.headerCell) {
 		return renderHeadingCell(context, cell, rowIndex, colIndex, isVertical);
 	}
 
 	const isNoEntriesHintCell = typeof cell.render !== 'function' && cell.label === context.translateNoEntries;
-	const actionColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'action') as ActionColumnHeaderCell | undefined;
+	const columnHeader = getPrimaryHeaderCell(context.headers, context.primaryHeaders, colIndex);
+	const actionColumn = columnHeader?.type === 'action' ? columnHeader : undefined;
 	const isActionColumn = Boolean(actionColumn && cell.data);
-	const stateColumn = getColumnHeaderForType(context.headers, context.primaryHeaders, colIndex, 'state') as StateColumnHeaderCell | undefined;
+	const stateColumn = columnHeader?.type === 'state' ? columnHeader : undefined;
 	const isStateColumn = Boolean(stateColumn && cell.data);
 	const fixed = getFixedSideOf(context, colIndex);
 	const { left, right } = getOffsets(context, fixed, cell.colIndex);
@@ -480,6 +479,23 @@ const renderSpacer = (context: RenderContext, variant: 'foot' | 'head', cellDefs
 	return (
 		<tr aria-hidden="true" class={tableBem('spacer', { [variant]: true })}>
 			<td class={tableBem('spacer-line', { [variant]: true })} colSpan={colspan}></td>
+		</tr>
+	);
+};
+
+/**
+ * The visible loader: the first row of the table body, so that valid HTML keeps it inside the body and the overlay
+ * covers only the data rows. It stays in the DOM when hidden, so the position of the data rows does not change. Hidden
+ * from assistive technology like the spacer rows; the table announces the status outside the table.
+ */
+const renderLoader = (context: RenderContext, loading: boolean, label: string): JSX.Element => {
+	const colspan = context.headers.vertical.length + getVisibleColSpan(context.headers.horizontal?.[0]) + (context.selection ? 1 : 0);
+
+	return (
+		<tr aria-hidden="true" class={tableBem('loader', { shown: loading })}>
+			<td class={tableBem('loader-cell')} colSpan={colspan}>
+				{loading && <SpinFC label={label} show variant="cycle" />}
+			</td>
 		</tr>
 	);
 };
@@ -543,6 +559,7 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 	};
 	const dataField = createDataField({ data, dataFoot, headers, isFoot: false, noEntriesLabel: translateNoEntries, primaryHeaders });
 	const showInternalCaption = externalLabelElements.length === 0;
+	const loadingLabel = (loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label));
 
 	return (
 		<BemRootNodeFC block="kol-table" class={classNameFromVariant(variant, 'table')}>
@@ -553,6 +570,10 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 			 * When an external label is active the caption is not rendered — the scroll container becomes the keyboard stop instead.
 			 */}
 			<div ref={refScrollContainer} class={BEM_CLASS_TABLE__SCROLL_CONTAINER} tabindex={hasScrollbar ? (showInternalCaption ? '-1' : '0') : undefined}>
+				{/* The status message for assistive technology; the visible loader is a row of the table body (renderLoader). */}
+				<span aria-busy={loading ? 'true' : 'false'} class="visually-hidden" role="alert">
+					{loadingLabel}
+				</span>
 				<table
 					ref={refTable}
 					aria-labelledby={showInternalCaption ? TABLE_CAPTION_ID : undefined}
@@ -592,13 +613,7 @@ export const TableStatelessFC: FC<TableStatelessFCProps> = (props) => {
 						]}
 					</thead>
 					<tbody class={BEM_CLASS_TABLE__BODY}>
-						<div class={tableBem('loader', { shown: loading })}>
-							<SpinFC
-								label={(loading ? translate('kol-table-data-loading') : translate('kol-table-data-loaded')).replace('{{caption}}', trimLabel(label))}
-								show={loading}
-								variant="cycle"
-							/>
-						</div>
+						{renderLoader(context, loading, loadingLabel)}
 						{dataField.map((row, rowIndex) => renderTableRow(context, row, rowIndex, true))}
 					</tbody>
 					{renderFoot(context)}

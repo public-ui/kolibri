@@ -138,9 +138,9 @@ export CI=""                      # keine Retries + parallele Workers — für s
 ${workersEnv}
 mkdir -p "$HOME" "${CONTAINER_WORKSPACE}"
 
-if ! command -v pnpm >/dev/null 2>&1; then
-  echo "==> pnpm im Volume installieren (einmalig)"
-  npm install -g --prefix /work/npm-global pnpm@10 >/dev/null
+if ! command -v pnpm >/dev/null 2>&1 || [ "$(pnpm --version | cut -d. -f1)" != "12" ]; then
+  echo "==> pnpm 12 im Volume installieren (einmalig)"
+  npm install -g --prefix /work/npm-global pnpm@12 >/dev/null
 fi
 
 echo "==> Workspace /src -> ${CONTAINER_WORKSPACE} spiegeln"

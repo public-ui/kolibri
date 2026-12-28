@@ -1,4 +1,4 @@
-import { KolButton, KolTree, KolTreeItem } from '@public-ui/react-v19';
+import { KolButton, KolTree, KolTreeItem } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useContext, useState } from 'react';
 import { useParams } from 'react-router';

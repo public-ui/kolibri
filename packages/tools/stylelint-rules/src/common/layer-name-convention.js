@@ -13,12 +13,14 @@ const meta = {
 };
 
 /**
- * Custom stylelint rule to warn about non-standard layer names:
+ * Custom stylelint rule to warn about non-standard theme layer names:
  * - Warns if layer names don't follow the convention 'kol-theme-global', 'kol-theme-component' or 'kol-theme-forced-colors'
- * - Only applies to SCSS files in src/ directory
+ * - Only applies to SCSS files of theme packages, marked by `pathPattern` (default "/packages/themes/")
  * - Provides warnings, not errors
  */
-const ruleFunction = (primaryOption) => {
+const defaultPathPattern = '/packages/themes/';
+
+const ruleFunction = (primaryOption, secondaryOptions) => {
 	return (root, result) => {
 		if (!primaryOption) return;
 
@@ -29,9 +31,9 @@ const ruleFunction = (primaryOption) => {
 		const normalizedPath = filePath.replace(/\\/g, '/');
 		const fileName = path.basename(filePath);
 
-		// Only apply to SCSS files in src directory
-		const isInSrc = normalizedPath.includes('/src/') && fileName.endsWith('.scss');
-		if (!isInSrc) return;
+		// Only apply to SCSS files of the theme sources
+		const isThemeSource = normalizedPath.includes(secondaryOptions?.pathPattern ?? defaultPathPattern) && fileName.endsWith('.scss');
+		if (!isThemeSource) return;
 
 		const allowedLayerNames = ['kol-theme-component', 'kol-theme-forced-colors', 'kol-theme-global'];
 

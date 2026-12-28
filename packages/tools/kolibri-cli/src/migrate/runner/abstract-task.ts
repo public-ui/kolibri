@@ -7,18 +7,20 @@ import { TaskStatus } from './types';
 export type TaskOptions = {
 	taskDependencies?: AbstractTask[];
 	description?: string;
+	/** First major target version the task runs for, e.g. because older versions need the code the task removes. */
+	appliesSinceMajor?: number;
+	/** First major target version the task must not run for, e.g. because the component supports a removed property again. */
+	obsoleteSinceMajor?: number;
 };
-
-export type ExecutionMode = 'batch' | 'immediate';
 
 export abstract class AbstractTask {
 	private status: TaskStatus = 'pending';
-	protected executionMode: ExecutionMode = 'immediate';
-	protected pendingExecutables: string[] = [];
 
 	protected static readonly instances: Map<string, AbstractTask> = new Map();
 
 	protected readonly description?: string;
+	protected readonly appliesSinceMajor?: number;
+	protected readonly obsoleteSinceMajor?: number;
 
 	protected constructor(
 		protected readonly identifier: string,
@@ -29,6 +31,8 @@ export abstract class AbstractTask {
 		options: TaskOptions = {},
 	) {
 		this.description = options.description;
+		this.appliesSinceMajor = options.appliesSinceMajor;
+		this.obsoleteSinceMajor = options.obsoleteSinceMajor;
 		this.extensions = this.extensions.filter((ext) => FILE_EXTENSIONS.includes(ext));
 
 		if (!semver.validRange(this.versionRange)) {
@@ -64,21 +68,20 @@ export abstract class AbstractTask {
 		return this.versionRange;
 	}
 
-	public setExecutionMode(mode: ExecutionMode): void {
-		this.executionMode = mode;
+	public getAppliesSinceMajor(): number | undefined {
+		return this.appliesSinceMajor;
 	}
 
-	public getExecutionMode(): ExecutionMode {
-		return this.executionMode;
-	}
-
-	public getPendingExecutables(): string[] {
-		return this.pendingExecutables;
-	}
-
-	public clearPendingExecutables(): void {
-		this.pendingExecutables = [];
+	public getObsoleteSinceMajor(): number | undefined {
+		return this.obsoleteSinceMajor;
 	}
 
 	public abstract run(baseDir: string): void;
+
+	/**
+	 * Reports what the task leaves to the developer. Runs after all tasks and the formatting, so the positions match the files.
+	 */
+	public report(baseDir: string): void {
+		void baseDir;
+	}
 }

@@ -7,10 +7,8 @@ import { BaseFormFieldWebComponent } from '../../internal/functional-components/
 import { FormFieldFC } from '../../internal/functional-components/form-field/component';
 import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
 import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { NumberValueType } from '../../internal/functional-components/form-field/number-value';
-import { getNumberValueType, parseInputNumberValue, remapNumberValue } from '../../internal/functional-components/form-field/number-value';
 import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
+import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
 import { IconFC } from '../../internal/functional-components/icon/component';
 import type { InputNumberApi } from '../../internal/functional-components/input-number/api';
@@ -49,7 +47,6 @@ import type {
 	LabelWithExpertSlotPropType,
 	MsgPropType,
 	NamePropType,
-	NumberString,
 	PlaceholderPropType,
 	ReadOnlyPropType,
 	RequiredPropType,
@@ -59,6 +56,7 @@ import type {
 	SyncValueBySelectorPropType,
 	TooltipAlignPropType,
 	TouchedPropType,
+	ValidityStateSnapshot,
 	VariantClassNamePropType,
 } from '../../schema';
 import { bem } from '../../schema/bem-registry';
@@ -66,6 +64,7 @@ import { validateAccessAndShortKey } from '../../schema/validators/access-and-sh
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { submitFormOnEnter } from '../form/controller';
 
 const numberBem = bem.forBlock('kol-input-number');
 const STEP_BUTTON_CLASS = numberBem('step-button');
@@ -104,9 +103,6 @@ export class KolInputNumber
 	public inputHasFocus = false;
 
 	protected readonly ctaRef = createCtaRef<HTMLInputElement>();
-
-	/** Type in which `_value` was set; `getValue()` and the events return the value in this type. */
-	private valueType: NumberValueType = 'null';
 
 	/**
 	 * Whether the field has a value, rendered as the root class `has-value`. It is a plain field, not
@@ -240,10 +236,10 @@ export class KolInputNumber
 	 * Defines the maximum value of the element.
 	 */
 	@Prop()
-	public _max?: number | NumberString = undefined;
+	public _max?: number = undefined;
 
 	@Watch('_max')
-	public watchMax(value?: number | NumberString): void {
+	public watchMax(value?: number): void {
 		this.applyProp(inputMaxProp, value);
 	}
 
@@ -251,10 +247,10 @@ export class KolInputNumber
 	 * Defines the smallest possible input value.
 	 */
 	@Prop()
-	public _min?: number | NumberString = undefined;
+	public _min?: number = undefined;
 
 	@Watch('_min')
-	public watchMin(value?: number | NumberString): void {
+	public watchMin(value?: number): void {
 		this.applyProp(inputMinProp, value);
 	}
 
@@ -355,10 +351,10 @@ export class KolInputNumber
 	 * Defines the step size for value changes.
 	 */
 	@Prop()
-	public _step?: number | NumberString = undefined;
+	public _step?: number = undefined;
 
 	@Watch('_step')
-	public watchStep(value?: number | NumberString): void {
+	public watchStep(value?: number): void {
 		this.applyProp(stepProp, value);
 	}
 
@@ -411,16 +407,13 @@ export class KolInputNumber
 	 * Defines the value of the element.
 	 */
 	@Prop({ mutable: true, reflect: true })
-	public _value?: number | NumberString | null = undefined;
+	public _value?: number | null = undefined;
 
 	/** A value reset to `null` keeps the remembered type. */
 	@Watch('_value')
-	public watchValue(value?: number | NumberString | null): void {
+	public watchValue(value?: number | null): void {
 		this.applyProp(inputNumberValueProp, value);
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
-		if (value !== undefined && value !== null) {
-			this.valueType = getNumberValueType(value);
-		}
 	}
 
 	/**
@@ -438,8 +431,21 @@ export class KolInputNumber
 	 * Returns the current value.
 	 */
 	@Method()
-	public getValue(): Promise<number | NumberString | null> {
-		return Promise.resolve(this.remapValue(this.getRenderProp('value')));
+	public getValue(): Promise<number | null> {
+		const value = this.getRenderProp('value');
+		if (Number.isNaN(value) || value === null || value === undefined) {
+			return Promise.resolve(null);
+		}
+		return Promise.resolve(this.getRenderProp('value'));
+	}
+
+	/**
+	 * Returns a plain snapshot of the validity state of the native control. The snapshot does not
+	 * update itself; it is `undefined` before the native control is rendered.
+	 */
+	@Method()
+	public getValidity(): Promise<ValidityStateSnapshot | undefined> {
+		return Promise.resolve(getValiditySnapshot(this.ctaRef.el));
 	}
 
 	/**
@@ -506,13 +512,13 @@ export class KolInputNumber
 		this.destroyFormField();
 	}
 
-	private remapValue(value?: number | null): number | NumberString | null {
-		return remapNumberValue(value, this.valueType);
-	}
-
-	/** The value of the native input in the type in which `_value` was set. */
-	private readInputValue(): number | NumberString | null {
-		return this.remapValue(parseInputNumberValue(this.ctaRef.el?.value));
+	/** The value of the native input as a number */
+	private readInputValue(): number | null {
+		const value = this.ctaRef.el?.valueAsNumber;
+		if (Number.isNaN(value) || value === null || value === undefined) {
+			return null;
+		}
+		return value;
 	}
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */

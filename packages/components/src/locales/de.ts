@@ -18,8 +18,10 @@ export default {
 	error: 'Fehler',
 	'error-list': 'Fehlerliste',
 	'error-list-message': 'Bitte korrigieren Sie folgende Fehler:',
+	filter: 'Filter',
 	'filename-text': 'Datei auswählen oder hier ablegen',
 	'form-description': 'Formular-Felder, die mit einem Sternchen (*) gekennzeichnet sind, sind Pflichtangaben.',
+	'form-field-error-addon': 'in Feld {{label}}: ',
 	'hide-password': 'Passwort verbergen',
 	info: 'Hinweis',
 	'kolibri-logo': 'Logo von KoliBri',
@@ -69,7 +71,6 @@ export default {
 	'table-settings-not-move': 'Spalte "{{column}}" kann nicht verschoben werden.',
 	'table-sort-order': 'Priorität {{order}}',
 	'table-visible-range': 'Einträge {{start}} bis {{end}} von {{total}}',
-	'toast-close-all': 'Alle Benachrichtigungen schließen',
 	version: 'Versionsnummer',
 	warning: 'Warnung',
 };

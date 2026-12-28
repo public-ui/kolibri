@@ -12,12 +12,13 @@ import type {
 	TableCallbacksPropType,
 	TableDataFootPropType,
 	TableDataPropType,
-	TableHeaderCellsPropType,
+	TableHeadersPropType,
 	TableLoadingPropType,
 	TableSelectionPropType,
+	TableStatelessProps,
 	VariantClassNamePropType,
 } from '../../schema';
-import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props';
+import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props/aria-labelledby';
 import { BaseTableStatelessWebComponent } from './base';
 
 @Component({
@@ -27,7 +28,7 @@ import { BaseTableStatelessWebComponent } from './base';
 	},
 	shadow: true,
 })
-export class KolTableStateless extends BaseTableStatelessWebComponent implements WebComponentInterface<TableStatelessApi> {
+export class KolTableStateless extends BaseTableStatelessWebComponent implements TableStatelessProps, WebComponentInterface<TableStatelessApi> {
 	@Element()
 	protected readonly host?: HTMLKolTableStatelessElement;
 
@@ -106,26 +107,14 @@ export class KolTableStateless extends BaseTableStatelessWebComponent implements
 	}
 
 	/**
-	 * @deprecated Will be removed in the future. Use _headers instead.
 	 * Defines the horizontal and vertical table headers.
 	 */
 	@Prop()
-	public _headerCells?: TableHeaderCellsPropType = undefined;
-
-	@Watch('_headerCells')
-	public watchHeaderCells(value?: TableHeaderCellsPropType): void {
-		this.applyHeaders(this._headers ? this._headers : value);
-	}
-
-	/**
-	 * Defines the horizontal and vertical table headers.
-	 */
-	@Prop()
-	public _headers?: TableHeaderCellsPropType = undefined;
+	public _headers!: TableHeadersPropType;
 
 	@Watch('_headers')
-	public watchHeaders(value?: TableHeaderCellsPropType): void {
-		this.applyHeaders(value ? value : this._headerCells);
+	public watchHeaders(value?: TableHeadersPropType): void {
+		this.applyHeaders(value);
 	}
 
 	/**
@@ -184,6 +173,10 @@ export class KolTableStateless extends BaseTableStatelessWebComponent implements
 	}
 
 	public componentWillLoad(): void {
+		// The watchers apply the props. If the external label element is already in the DOM (common
+		// when the label element is rendered before this component), the first render already uses
+		// it, so the AT sees the correct name from the start.
+		this.watchAriaLabelledby(this._ariaLabelledby);
 		this.watchData(this._data);
 		this.watchDataFoot(this._dataFoot);
 		this.watchFixedCols(this._fixedCols);
@@ -194,11 +187,6 @@ export class KolTableStateless extends BaseTableStatelessWebComponent implements
 		this.watchOn(this._on);
 		this.watchSelection(this._selection);
 		this.watchVariant(this._variant);
-
-		// Early resolution: if the external element is already in the DOM (common when the
-		// label element is rendered before this component), the first render already uses
-		// it, so the AT sees the correct name from the start.
-		this.watchAriaLabelledby(this._ariaLabelledby);
 	}
 
 	public componentDidLoad(): void {

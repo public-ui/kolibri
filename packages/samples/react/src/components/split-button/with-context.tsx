@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { KolButton, KolInputText, KolSplitButton } from '@public-ui/react-v19';
+import { KolButton, KolInputText, KolSplitButton } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 import type { FC } from 'react';

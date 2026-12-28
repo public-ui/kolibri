@@ -1,5 +1,5 @@
 import type { SelectOption } from '@public-ui/components';
-import { KolAlert, KolInputCheckbox, KolInputText, KolSelect } from '@public-ui/react-v19';
+import { KolAlert, KolInputCheckbox, KolInputText, KolSelect } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { SampleDescription } from '../components/SampleDescription';

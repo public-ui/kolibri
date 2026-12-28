@@ -20,14 +20,20 @@ packages:
   - packages/themes/kern
   - packages/themes
   - packages/tools/benchmark-tests
+  - packages/tools/create-kolibri
   - packages/tools/eslint-config
   - packages/tools/kolibri-cli
   - packages/tools/hydrate-server
   - packages/tools/mcp
   - packages/tools/size-gate
   - packages/tools/stylelint-rules
+  - packages/tools/visual-review
   - packages/tools/visual-tests
   - packages/unstyled
+
+overrides:
+  htmlparser2@10.1.0: 12.0.0
+  jsdom@^25.0.0: 31.3.0
 
 allowBuilds:
   '@evilmartians/lefthook': true
@@ -44,3 +50,9 @@ allowBuilds:
   protobufjs: true
   ttf2woff2: true
   unrs-resolver: true
+
+# pnpm reads its settings from this file only; a project `.npmrc` holds registry and auth settings.
+engineStrict: true
+saveExact: true
+shamefullyHoist: true
+workspaceConcurrency: 1

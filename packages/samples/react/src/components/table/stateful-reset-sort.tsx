@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import React, { useRef } from 'react';
 
 import type { KoliBriTableDataType, KoliBriTableHeaders } from '@public-ui/components';
-import { KolButton, KolTableStateful } from '@public-ui/react-v19';
+import { KolButton, KolTableStateful } from '@public-ui/react';
 import { SampleDescription } from '../SampleDescription';
 
 type Item = { name: string; score: number };
@@ -57,7 +57,16 @@ export const TableStatefulResetSort: FC = () => {
 
 			<section className="w-full grid gap-4">
 				<KolButton _label="Reset Sort" _on={{ onClick: handleResetSort }} />
-				<KolTableStateful ref={tableRef} _label="Table with resettable sort" _data={DATA} _headers={HEADERS} className="block" />
+				<KolTableStateful
+					ref={tableRef}
+					_label="Table with resettable sort"
+					_data={DATA}
+					_headers={HEADERS}
+					className="block"
+					_on={{
+						onSortChange: (_e, payload) => console.log('sort changed', payload),
+					}}
+				/>
 			</section>
 		</>
 	);

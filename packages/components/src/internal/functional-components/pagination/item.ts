@@ -1,6 +1,5 @@
 import { translate } from '../../../i18n';
 import type {
-	CustomClassPropType,
 	InternalButtonProps,
 	KoliBriPaginationButtonCallbacks,
 	LabelPropType,
@@ -13,7 +12,6 @@ import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { addNavLabel, removeNavLabel } from '../../../utils/unique-nav-labels';
 import {
 	boundaryCountProp,
-	customClassProp,
 	labelProp,
 	pageProp,
 	pageSizeOptionsProp,
@@ -32,13 +30,14 @@ import { buildDefaultPropsFromConfig } from '../props-from-config';
 import { paginationPropsConfig, type PaginationApi } from './api';
 import type { PaginationFCProps } from './component';
 import { clampPage, getPageCount, resolvePageSize } from './model';
-import { PageSizeSelect } from './select-item';
+import type { PageSizeSelect } from './page-size-select';
+import { createPageSizeSelect } from './page-size-select';
 
 /** The render props of the pagination, as the item keeps them: config defaults applied. */
 export type PaginationRenderProps = ResolvedFunctionalComponentProps<PaginationApi>;
 
 /** Where the item keeps its render props; `kol-pagination` passes its own render props. */
-export type PaginationPropsStore = {
+type PaginationPropsStore = {
 	get<K extends keyof PaginationRenderProps>(key: K): PaginationRenderProps[K];
 	set<K extends keyof PaginationRenderProps>(key: K, value: PaginationRenderProps[K]): void;
 };
@@ -46,7 +45,6 @@ export type PaginationPropsStore = {
 /** The `_`-props of a pagination, without the underscore. */
 export type PaginationInput = {
 	boundaryCount?: number;
-	customClass?: CustomClassPropType;
 	hasButtons?: boolean | Stringified<PaginationHasButton>;
 	label?: LabelPropType;
 	max?: number;
@@ -64,7 +62,6 @@ export type PaginationInput = {
  */
 const UPDATE_ORDER: (keyof PaginationInput)[] = [
 	'boundaryCount',
-	'customClass',
 	'hasButtons',
 	'on',
 	'page',
@@ -78,7 +75,6 @@ const UPDATE_ORDER: (keyof PaginationInput)[] = [
 
 export type PaginationItem = {
 	applyBoundaryCount: (value?: number) => void;
-	applyCustomClass: (value?: CustomClassPropType) => void;
 	/** An object sets single buttons and keeps the others. */
 	applyHasButtons: (value?: boolean | Stringified<PaginationHasButton>) => void;
 	/**
@@ -161,7 +157,7 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 	const getButtonFcProps = (key: string, props: InternalButtonProps, rootAttributes?: ButtonItemRootAttributes): ButtonItemFcProps =>
 		buttons.get(key).getFcProps(props, rootAttributes);
 	const pageSizeSelects = createItemPool<PageSizeSelect>(
-		() => new PageSizeSelect(options.getEventTarget, options.requestRender),
+		() => createPageSizeSelect(options.getEventTarget, options.requestRender),
 		(select) => select.sync(),
 		(select) => select.destroy(),
 	);
@@ -269,7 +265,6 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 
 	const item: PaginationItem = {
 		applyBoundaryCount: (value) => boundaryCountProp.apply(value, (v) => store.set('boundaryCount', v)),
-		applyCustomClass: (value) => customClassProp.apply(value, (v) => store.set('customClass', v)),
 		applyHasButtons: (value) => paginationHasButtonsProp.apply(value, (v) => store.set('hasButtons', { ...store.get('hasButtons'), ...v })),
 		applyLabel: (value, required) => applyLabel(value, false, required),
 		applyMax: (value, required) => {
@@ -316,7 +311,6 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 		load: (input, required) => {
 			applied = { ...input };
 			item.applyBoundaryCount(input.boundaryCount);
-			item.applyCustomClass(input.customClass);
 			item.applyHasButtons(input.hasButtons);
 			applyLabel(input.label, true, required?.label);
 			item.applyOn(input.on);
@@ -344,7 +338,6 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 			pageSizeSelects.beginRender();
 			return {
 				boundaryCount: store.get('boundaryCount'),
-				customClass: store.get('customClass'),
 				getButtonFcProps,
 				handlePageClick,
 				handlePageSizeChange,
@@ -375,7 +368,6 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 
 	const appliers: { [K in keyof PaginationInput]-?: (value: PaginationInput[K]) => void } = {
 		boundaryCount: item.applyBoundaryCount,
-		customClass: item.applyCustomClass,
 		hasButtons: item.applyHasButtons,
 		label: item.applyLabel,
 		max: item.applyMax,

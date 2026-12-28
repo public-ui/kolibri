@@ -1,6 +1,11 @@
 @use '../../../assets/kolicons/style' as *;
 
 @mixin kol-icon-styles() {
+	:host {
+		// overrides global lineheight so component is really inline
+		line-height: inherit;
+	}
+
 	.kol-icon {
 		color: inherit;
 		display: inline-block;

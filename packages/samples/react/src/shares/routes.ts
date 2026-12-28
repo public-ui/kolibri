@@ -44,7 +44,6 @@ import { SPLIT_BUTTON_ROUTES } from '../components/split-button/routes';
 import { TABLE_ROUTES } from '../components/table/routes';
 import { TABS_ROUTES } from '../components/tabs/routes';
 import { TEXTAREA_ROUTES } from '../components/textarea/routes';
-import { TOAST_ROUTES } from '../components/toast/routes';
 import { TOOLBAR_ROUTES } from '../components/toolbar/routes';
 import { TREE_ROUTES } from '../components/tree/routes';
 import { VERSION_ROUTES } from '../components/version/routes';
@@ -98,7 +97,6 @@ export const ROUTES: Routes = {
 	...TABLE_ROUTES,
 	...TABS_ROUTES,
 	...TEXTAREA_ROUTES,
-	...TOAST_ROUTES,
 	...TOOLBAR_ROUTES,
 	...TREE_ROUTES,
 	...VERSION_ROUTES,

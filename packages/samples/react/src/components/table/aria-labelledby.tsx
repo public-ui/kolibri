@@ -1,4 +1,4 @@
-import { KolTableStateful, KolTableStateless } from '@public-ui/react-v19';
+import { KolTableStateful, KolTableStateless } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import '../../@shared/demo-table-wc';

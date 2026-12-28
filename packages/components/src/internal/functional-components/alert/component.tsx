@@ -37,7 +37,7 @@ const UNSET_BUTTON_PROP = undefined as never;
  * to sync the listeners in.
  *
  * All remaining HTML attributes (`id`, `role`, `aria-*`, `ref`, …) are forwarded onto the root
- * node — internal consumers (form, form-field-msg, toast-item) rely on that passthrough.
+ * node — internal consumers (form, form-field-msg) rely on that passthrough.
  */
 /** The consumer's callbacks stay with the web component, which invokes them in its closer handler. */
 export type AlertFCProps = Omit<FunctionalComponentProps<AlertApi>, 'on'>;
@@ -95,7 +95,6 @@ export const AlertFC: FC<AlertFCProps> = (props, children) => {
 					ariaHasPopup=""
 					ariaSelected={UNSET_BUTTON_PROP}
 					class={clsx(BEM_CLASS_ALERT__CLOSER, BEM_CLASS_CLOSE_BUTTON)}
-					customClass=""
 					disabled={false}
 					handleBlur={() => undefined}
 					handleClick={handleCloserClick}

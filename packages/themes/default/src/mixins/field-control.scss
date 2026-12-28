@@ -8,6 +8,8 @@
 
 			display: flex;
 			gap: to-rem(4);
+			/* Integer line height for the label text and the access-key badge, see `.kol-form-field__label`. */
+			line-height: to-rem(24);
 		}
 
 		&__label-text {
