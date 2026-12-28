@@ -1,7 +1,8 @@
 name: Manage NPM Tags
 
 env:
-  prefix: ''
+  # lts names one version across all majors, so it carries no prefix.
+  prefix: ${{ github.event.inputs.tag != 'lts' && 'v4-' || '' }}
 
 on:
   workflow_dispatch:
