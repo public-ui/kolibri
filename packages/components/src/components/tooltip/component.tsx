@@ -1,11 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { TooltipFC } from '../../internal/functional-components/tooltip/component';
-import { alignProp, badgeTextProp, idProp, labelLangSegmentsProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
+import { TooltipFC } from '../../functional-components/tooltip/component';
 import type { AlignPropType, BadgeTextPropType, IdPropType, LabelPropType } from '../../schema';
+import { alignProp, badgeTextProp, idProp, labelLangSegmentsProp } from '../../schema/props';
 
 /**
  * @deprecated The tooltip element is deprecated. It is kept only for DESYBRI; do not use it in new code.

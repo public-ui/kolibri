@@ -1,11 +1,21 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { MeterApi } from '../../internal/functional-components/meter/api';
-import { meterPropsConfig } from '../../internal/functional-components/meter/api';
-import { MeterFC } from '../../internal/functional-components/meter/component';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { MeterFC } from '../../functional-components/meter/component';
+import type {
+	ClampedNumberValuePropType,
+	HighPropType,
+	LabelLangSegmentsPropType,
+	LowPropType,
+	MaxPropType,
+	MinPropType,
+	OptimumPropType,
+	UnitPropType,
+} from '../../schema';
+import type { MeterApi } from '../../schema/api/meter';
+import { meterPropsConfig } from '../../schema/api/meter';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import {
 	clampedNumberValueProp,
 	highProp,
@@ -17,17 +27,7 @@ import {
 	orientationProp,
 	unitProp,
 	type OrientationPropType,
-} from '../../internal/props';
-import type {
-	ClampedNumberValuePropType,
-	HighPropType,
-	LabelLangSegmentsPropType,
-	LowPropType,
-	MaxPropType,
-	MinPropType,
-	OptimumPropType,
-	UnitPropType,
-} from '../../schema';
+} from '../../schema/props';
 
 @Component({
 	tag: 'kol-meter',

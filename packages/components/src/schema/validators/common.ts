@@ -1,4 +1,4 @@
-import type { NumberString } from '../types/input/numberString';
+import type { NumberString } from '../props/value/number';
 
 const NUMBER_STRING_PATTERN = /^[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?$/;
 

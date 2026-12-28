@@ -1,6 +1,7 @@
-import { containsOnlyNumbers, hasEnoughReadableChars } from '../props';
-import type { Optgroup, SelectOption } from '../types';
-import { a11yHint } from '../utils';
+import { containsOnlyNumbers, hasEnoughReadableChars } from '../props/helpers/label';
+import type { Optgroup, SelectOption } from '../props/options/options';
+import { a11yHint } from '../utils/a11y.tipps';
+
 export const validateInputSelectOptions = <T>(option: SelectOption<T>): boolean => {
 	if (typeof option === 'object' && option !== null) {
 		if (typeof option.label === 'string' && option.label.length > 0) {

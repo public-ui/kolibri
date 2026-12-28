@@ -1,13 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { SpinApi } from '../../internal/functional-components/spin/api';
-import { spinPropsConfig } from '../../internal/functional-components/spin/api';
-import { SpinFC } from '../../internal/functional-components/spin/component';
-import { labelProp, showProp, variantSpinProp, type SpinVariantType } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { SpinFC } from '../../functional-components/spin/component';
 import type { LabelPropType, ShowPropType } from '../../schema';
+import type { SpinApi } from '../../schema/api/spin';
+import { spinPropsConfig } from '../../schema/api/spin';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelProp, showProp, spinVariantProp, type SpinVariantType } from '../../schema/props';
 
 @Component({
 	tag: 'kol-spin',
@@ -49,7 +49,7 @@ export class KolSpin extends BaseWebComponent<SpinApi> implements WebComponentIn
 
 	@Watch('_variant')
 	public watchVariant(value?: SpinVariantType): void {
-		this.applyProp(variantSpinProp, value);
+		this.applyProp(spinVariantProp, value);
 	}
 
 	public componentWillLoad(): void {

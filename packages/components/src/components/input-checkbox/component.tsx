@@ -1,26 +1,12 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { CheckboxFC } from '../../internal/functional-components/form-field/checkbox';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
-import type { InputFCProps } from '../../internal/functional-components/form-field/input';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputCheckboxApi } from '../../internal/functional-components/input-checkbox/api';
-import { inputCheckboxPropsConfig } from '../../internal/functional-components/input-checkbox/api';
-import {
-	accessKeyProp,
-	checkboxValueProp,
-	checkedProp,
-	iconsInputCheckboxProp,
-	indeterminateProp,
-	labelAlignProp,
-	requiredProp,
-	shortKeyProp,
-	variantInputCheckboxProp,
-} from '../../internal/props';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { FieldControlFC } from '../../functional-components/form-field/field-control';
+import type { InputFCProps } from '../../functional-components/form-field/input';
+import { submitFormOnEnter } from '../../functional-components/form/controller';
+import { CheckboxFC } from '../../functional-components/input-checkbox/component';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -48,8 +34,22 @@ import type {
 	TooltipAlignPropType,
 	TouchedPropType,
 } from '../../schema';
+import type { InputCheckboxApi } from '../../schema/api/input-checkbox';
+import { inputCheckboxPropsConfig } from '../../schema/api/input-checkbox';
 import { bem } from '../../schema/bem-registry';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { InputCheckboxVariantPropType } from '../../schema/props';
+import {
+	accessKeyProp,
+	checkboxIconsProp,
+	checkboxValueProp,
+	checkboxVariantProp,
+	checkedProp,
+	indeterminateProp,
+	labelAlignProp,
+	requiredProp,
+	shortKeyProp,
+} from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
@@ -187,7 +187,7 @@ export class KolInputCheckbox
 	/** Merges the given icons into the current ones, so the other states keep their icons. */
 	@Watch('_icons')
 	public watchIcons(value?: Stringified<InputCheckboxIconsProp>): void {
-		this.applyProp(iconsInputCheckboxProp, value, (v) => this.setRenderProp('icons', { ...this.getRenderProp('icons'), ...v }));
+		this.applyProp(checkboxIconsProp, value, (v) => this.setRenderProp('icons', { ...this.getRenderProp('icons'), ...v }));
 	}
 
 	/**
@@ -352,7 +352,7 @@ export class KolInputCheckbox
 
 	@Watch('_variant')
 	public watchVariant(value?: InputCheckboxVariantPropType): void {
-		this.applyProp(variantInputCheckboxProp, value);
+		this.applyProp(checkboxVariantProp, value);
 	}
 
 	/**

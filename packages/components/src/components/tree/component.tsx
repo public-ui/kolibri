@@ -2,14 +2,14 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stencil/core';
 
 import { KolTreeItemTag, KolTreeTag } from '../../core/component-names';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { TreeApi } from '../../internal/functional-components/tree/api';
-import { treePropsConfig } from '../../internal/functional-components/tree/api';
-import { TreeFC } from '../../internal/functional-components/tree/component';
-import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
-import { labelProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { TreeFC } from '../../functional-components/tree/component';
+import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../functional-components/tree/open-items-cache';
 import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import type { TreeApi } from '../../schema/api/tree';
+import { treePropsConfig } from '../../schema/api/tree';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelProp } from '../../schema/props';
 import { delegateFocus } from '../../utils/element-focus';
 
 const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemElement =>

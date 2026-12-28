@@ -8,19 +8,12 @@ export const getWindow = (): Window => {
 	return {} as Window;
 };
 
-export const setWindow = (value: Window): void => {
-	WINDOW = value;
-};
-
 export const getDocument = (): Document => {
 	if (DOCUMENT) return DOCUMENT;
 	const win = getWindow();
 	if (win && typeof win.document !== 'undefined') return win.document;
 	// For SSR/test environments, return a minimal mock instead of unsafe null casting
 	return {} as Document;
-};
-export const setDocument = (value: Document): void => {
-	DOCUMENT = value;
 };
 
 const MODES = ['development', 'production', 'test'] as const;
@@ -62,7 +55,6 @@ let COLOR_CONTRAST_ANALYSIS: boolean = false;
 
 export const isDevMode = (): boolean => runtimeMode === 'development';
 export const isTestMode = (): boolean => runtimeMode === 'test';
-export const isProdMode = (): boolean => runtimeMode === 'production';
 
 /**
  * Whether the prop validation should run. Validation is a development aid and is only skipped

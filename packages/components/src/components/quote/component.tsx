@@ -1,13 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { QuoteApi } from '../../internal/functional-components/quote/api';
-import { quotePropsConfig } from '../../internal/functional-components/quote/api';
-import { QuoteFC } from '../../internal/functional-components/quote/component';
-import { hrefProp, labelLangSegmentsProp, quoteProp, variantQuoteProp, type QuoteVariantType } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { QuoteFC } from '../../functional-components/quote/component';
 import type { HrefPropType, LabelLangSegmentsPropType, QuotePropType } from '../../schema';
+import type { QuoteApi } from '../../schema/api/quote';
+import { quotePropsConfig } from '../../schema/api/quote';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { hrefProp, labelLangSegmentsProp, quoteProp, quoteVariantProp, type QuoteVariantType } from '../../schema/props';
 
 /**
  * The **Quote** component has two variants: a short inline (`inline`) and an indented block (`block`) variant. Both variants include a link to the source of the quote.
@@ -63,7 +63,7 @@ export class KolQuote extends BaseWebComponent<QuoteApi> implements WebComponent
 
 	@Watch('_variant')
 	public watchVariant(value?: QuoteVariantType): void {
-		this.applyProp(variantQuoteProp, value);
+		this.applyProp(quoteVariantProp, value);
 	}
 
 	public componentWillLoad(): void {

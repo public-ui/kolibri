@@ -1,20 +1,19 @@
 import type { JSX } from '@stencil/core';
 import { h } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ResolvedButtonProps } from '../../internal/functional-components/button/resolve-props';
-import { resolveCardCloseButtonProps } from '../../internal/functional-components/card/close-button';
-import type { CardFCProps } from '../../internal/functional-components/card/component';
-import { CardFC } from '../../internal/functional-components/card/component';
-import type { DialogApi } from '../../internal/functional-components/dialog/api';
-import { dialogPropsConfig } from '../../internal/functional-components/dialog/api';
-import { DialogFC } from '../../internal/functional-components/dialog/component';
-import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ResolvedButtonProps } from '../../functional-components/button/resolve-props';
+import { resolveCardCloseButtonProps } from '../../functional-components/card/close-button';
+import type { CardFCProps } from '../../functional-components/card/component';
+import { CardFC } from '../../functional-components/card/component';
+import { DialogFC } from '../../functional-components/dialog/component';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type { HeadingLevel, KoliBriDialogEventCallbacks, LabelLangSegmentsPropType, WidthPropType } from '../../schema';
-import { trimLabel } from '../../schema';
+import type { DialogApi } from '../../schema/api/dialog';
+import { dialogPropsConfig } from '../../schema/api/dialog';
+import type { PropsConfigShape } from '../../schema/generic-types';
 import type { ModalVariantPropType } from '../../schema/props';
+import { dialogCallbacksProp, dialogVariantProp, labelLangSegmentsProp, levelProp, trimLabel, widthProp } from '../../schema/props';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 import { lockScroll, unlockScroll } from '../../utils/scroll-lock';
@@ -80,7 +79,7 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 	}
 
 	protected applyVariant(value?: ModalVariantPropType): void {
-		this.applyProp(variantDialogProp, value);
+		this.applyProp(dialogVariantProp, value);
 	}
 
 	protected applyWidth(value?: WidthPropType): void {

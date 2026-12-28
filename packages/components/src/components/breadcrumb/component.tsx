@@ -2,18 +2,18 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { BreadcrumbApi } from '../../internal/functional-components/breadcrumb/api';
-import { breadcrumbPropsConfig } from '../../internal/functional-components/breadcrumb/api';
-import { BreadcrumbFC } from '../../internal/functional-components/breadcrumb/component';
-import type { BreadcrumbLinkItem } from '../../internal/functional-components/breadcrumb/link-item';
-import { createBreadcrumbLinkItem } from '../../internal/functional-components/breadcrumb/link-item';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import { breadcrumbLinksProp, labelProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { BreadcrumbFC } from '../../functional-components/breadcrumb/component';
+import type { BreadcrumbLinkItem } from '../../functional-components/breadcrumb/link-item';
+import { createBreadcrumbLinkItem } from '../../functional-components/breadcrumb/link-item';
+import type { UnsubscribeFunction } from '../../functional-components/link/aria-current-service';
+import { onLocationChange } from '../../functional-components/link/aria-current-service';
 import type { BreadcrumbLinkProps, LabelPropType, Stringified } from '../../schema';
 import { a11yHintLabelingLandmarks } from '../../schema';
+import type { BreadcrumbApi } from '../../schema/api/breadcrumb';
+import { breadcrumbPropsConfig } from '../../schema/api/breadcrumb';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { breadcrumbLinksProp, labelProp } from '../../schema/props';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 
 /**

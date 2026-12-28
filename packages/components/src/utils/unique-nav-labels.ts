@@ -1,5 +1,6 @@
 import type { LabelPropType } from '../schema';
-import { Log, trimLabel } from '../schema';
+import { Log } from '../schema';
+import { trimLabel } from '../schema/props';
 
 /**
  * There can be several navigations on one page (e.g. main navigation, subnavigation, breadcrumbs, pagination).

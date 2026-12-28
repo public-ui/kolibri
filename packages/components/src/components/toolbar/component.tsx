@@ -1,19 +1,19 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { UnsubscribeFunction } from '../../internal/functional-components/link/aria-current-service';
-import { onLocationChange } from '../../internal/functional-components/link/aria-current-service';
-import type { ToolbarApi } from '../../internal/functional-components/toolbar/api';
-import { toolbarPropsConfig } from '../../internal/functional-components/toolbar/api';
-import { ToolbarFC } from '../../internal/functional-components/toolbar/component';
-import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../internal/functional-components/toolbar/entry-item';
-import { createToolbarEntryItem } from '../../internal/functional-components/toolbar/entry-item';
-import { labelProp, orientationProp, toolbarItemsProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { UnsubscribeFunction } from '../../functional-components/link/aria-current-service';
+import { onLocationChange } from '../../functional-components/link/aria-current-service';
+import { ToolbarFC } from '../../functional-components/toolbar/component';
+import type { ToolbarButtonItem, ToolbarHRItem, ToolbarLinkItem } from '../../functional-components/toolbar/entry-item';
+import { createToolbarEntryItem } from '../../functional-components/toolbar/entry-item';
 import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, ToolbarItemsPropType } from '../../schema';
+import type { ToolbarApi } from '../../schema/api/toolbar';
+import { toolbarPropsConfig } from '../../schema/api/toolbar';
 import { KeyboardKey } from '../../schema/enums';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { OrientationPropType } from '../../schema/props';
+import { labelProp, orientationProp, toolbarItemsProp } from '../../schema/props';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
 

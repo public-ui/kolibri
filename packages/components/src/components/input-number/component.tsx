@@ -2,35 +2,16 @@ import type { JSX, VNode } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { getFeatureFlag } from 'adopted-style-sheets';
 
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { NumberValueType } from '../../internal/functional-components/form-field/number-value';
-import { getNumberValueType, parseInputNumberValue, remapNumberValue } from '../../internal/functional-components/form-field/number-value';
-import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { IconFC } from '../../internal/functional-components/icon/component';
-import type { InputNumberApi } from '../../internal/functional-components/input-number/api';
-import { inputNumberPropsConfig } from '../../internal/functional-components/input-number/api';
-import {
-	accessKeyProp,
-	autoCompleteProp,
-	horizontalIconsProp,
-	inputMaxProp,
-	inputMinProp,
-	inputNumberValueProp,
-	placeholderProp,
-	readOnlyProp,
-	requiredProp,
-	shortKeyProp,
-	smartButtonProp,
-	stepProp,
-	suggestionsProp,
-	variantProp,
-} from '../../internal/props';
+import { getInputAdornments } from '../../functional-components/form-field/adornments';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC, type InputFCProps } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { SuggestionsFC } from '../../functional-components/form-field/suggestions';
+import { submitFormOnEnter } from '../../functional-components/form/controller';
+import { IconFC } from '../../functional-components/icon/component';
+import type { NumberValueType } from '../../functional-components/input-number/value';
+import { getNumberValueType, parseInputNumberValue, remapNumberValue } from '../../functional-components/input-number/value';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -61,7 +42,26 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { InputNumberApi } from '../../schema/api/input-number';
+import { inputNumberPropsConfig } from '../../schema/api/input-number';
 import { bem } from '../../schema/bem-registry';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import {
+	accessKeyProp,
+	autoCompleteProp,
+	horizontalIconsProp,
+	numberMaxProp,
+	numberMinProp,
+	numberValueProp,
+	placeholderProp,
+	readOnlyProp,
+	requiredProp,
+	shortKeyProp,
+	smartButtonProp,
+	stepProp,
+	suggestionsProp,
+	variantProp,
+} from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
@@ -244,7 +244,7 @@ export class KolInputNumber
 
 	@Watch('_max')
 	public watchMax(value?: number | NumberString): void {
-		this.applyProp(inputMaxProp, value);
+		this.applyProp(numberMaxProp, value);
 	}
 
 	/**
@@ -255,7 +255,7 @@ export class KolInputNumber
 
 	@Watch('_min')
 	public watchMin(value?: number | NumberString): void {
-		this.applyProp(inputMinProp, value);
+		this.applyProp(numberMinProp, value);
 	}
 
 	/**
@@ -416,7 +416,7 @@ export class KolInputNumber
 	/** A value reset to `null` keeps the remembered type. */
 	@Watch('_value')
 	public watchValue(value?: number | NumberString | null): void {
-		this.applyProp(inputNumberValueProp, value);
+		this.applyProp(numberValueProp, value);
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
 		if (value !== undefined && value !== null) {
 			this.valueType = getNumberValueType(value);

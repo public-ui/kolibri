@@ -1,11 +1,9 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PopoverButtonWebComponentInterface } from '../../internal/functional-components/popover-button/api';
-import { PopoverButtonFC } from '../../internal/functional-components/popover-button/component';
-import { PopoverBehavior } from '../../internal/functional-components/popover/behavior';
-import { popoverAlignProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { PopoverButtonFC } from '../../functional-components/popover-button/component';
+import { PopoverBehavior } from '../../functional-components/popover/behavior';
 import type {
 	AccessKeyPropType,
 	AriaDescriptionPropType,
@@ -28,6 +26,8 @@ import type {
 	TooltipAlignPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { PopoverButtonWebComponentInterface } from '../../schema/api/popover-button';
+import { popoverAlignProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { BaseButtonWebComponent } from '../button/base';

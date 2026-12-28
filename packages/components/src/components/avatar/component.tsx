@@ -1,14 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, State, Watch } from '@stencil/core';
 
-import type { AvatarApi } from '../../internal/functional-components/avatar/api';
-import { avatarPropsConfig } from '../../internal/functional-components/avatar/api';
-import { AvatarFC } from '../../internal/functional-components/avatar/component';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { colorProp, labelProp, srcProp } from '../../internal/props';
+import { AvatarFC } from '../../functional-components/avatar/component';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
 import type { ColorPair, LabelPropType, SrcPropType } from '../../schema';
-import { trimLabel } from '../../schema';
+import type { AvatarApi } from '../../schema/api/avatar';
+import { avatarPropsConfig } from '../../schema/api/avatar';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { colorProp, labelProp, srcProp, trimLabel } from '../../schema/props';
 
 /**
  * Formats a single name as an initial by taking the first character and converting it to uppercase.

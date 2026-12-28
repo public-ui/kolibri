@@ -1,34 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import { clampRangeValue, getNumberValueType, remapNumberValue } from '../../internal/functional-components/form-field/number-value';
-import { SuggestionsFC } from '../../internal/functional-components/form-field/suggestions';
-import { submitFormOnEnter } from '../../internal/functional-components/form/controller';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { InputRangeApi } from '../../internal/functional-components/input-range/api';
-import { inputRangePropsConfig } from '../../internal/functional-components/input-range/api';
-import {
-	BEM_CLASS_INPUT_RANGE__INPUT_NUMBER,
-	BEM_CLASS_INPUT_RANGE__INPUT_RANGE,
-	InputRangeInputsFC,
-} from '../../internal/functional-components/input-range/component';
-import {
-	accessKeyProp,
-	autoCompleteProp,
-	horizontalIconsProp,
-	inputMaxProp,
-	inputMinProp,
-	inputNumberValueProp,
-	shortKeyProp,
-	stepProp,
-	suggestionsProp,
-	variantProp,
-} from '../../internal/props';
+import { getInputAdornments } from '../../functional-components/form-field/adornments';
+import { BaseFormFieldWebComponent } from '../../functional-components/form-field/base-web-component';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC, type InputFCProps } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { SuggestionsFC } from '../../functional-components/form-field/suggestions';
+import { submitFormOnEnter } from '../../functional-components/form/controller';
+import { clampRangeValue, getNumberValueType, remapNumberValue } from '../../functional-components/input-number/value';
+import { BEM_CLASS_INPUT_RANGE__INPUT_NUMBER, BEM_CLASS_INPUT_RANGE__INPUT_RANGE, InputRangeInputsFC } from '../../functional-components/input-range/component';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -55,6 +36,21 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { InputRangeApi } from '../../schema/api/input-range';
+import { inputRangePropsConfig } from '../../schema/api/input-range';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import {
+	accessKeyProp,
+	autoCompleteProp,
+	horizontalIconsProp,
+	numberMaxProp,
+	numberMinProp,
+	numberValueProp,
+	shortKeyProp,
+	stepProp,
+	suggestionsProp,
+	variantProp,
+} from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
@@ -228,7 +224,7 @@ export class KolInputRange
 
 	@Watch('_max')
 	public watchMax(value?: number | NumberString): void {
-		this.applyProp(inputMaxProp, value);
+		this.applyProp(numberMaxProp, value);
 	}
 
 	/**
@@ -239,7 +235,7 @@ export class KolInputRange
 
 	@Watch('_min')
 	public watchMin(value?: number | NumberString): void {
-		this.applyProp(inputMinProp, value);
+		this.applyProp(numberMinProp, value);
 	}
 
 	/**
@@ -351,7 +347,7 @@ export class KolInputRange
 
 	@Watch('_value')
 	public watchValue(value?: number | NumberString | null): void {
-		this.applyProp(inputNumberValueProp, value);
+		this.applyProp(numberValueProp, value);
 		this.formAssociation.setFormAssociatedValue(this.getRenderProp('value') ?? null);
 		if (value !== undefined) {
 			this.valueIsNumberString = getNumberValueType(value) === 'NumberString';

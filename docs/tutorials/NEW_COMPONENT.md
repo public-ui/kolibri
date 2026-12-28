@@ -8,7 +8,7 @@
 - Die [ARC42.md](../../packages/components/docs/ARC42-SKELETON.md) ist die führende Architektur-Spezifikation — lies sie vollständig, bevor du eine neue Komponente erstellst
 - **2-Schichten-Architektur**: Die Web Component ist der Orchestrator — es gibt keine separate Controller/Aspect-Schicht. Nur wirklich wiederverwendbare Logik wird als Behavior (`BaseBehavior`, z.B. `TooltipBehavior`) ausgegliedert
 - Alle Web Components verwenden `shadow: true` — Komponenten ohne Shadow DOM werden als Functional Components implementiert
-- Props leben in `src/internal/props/` mit eigenem `PropDefinition` pro Prop
+- Props leben in `src/schema/props/` mit eigenem `PropDefinition` pro Prop
 - Kein toter Code, keine Barrel-Files, keine `types.ts`
 
 ## Checkliste
@@ -17,11 +17,11 @@
 | :-----: | ------------------------------------------------------------------------------------------------------------- |
 |    0    | Projekt starten                                                                                               |
 |    1    | Tag-Name in Stencil-Konfiguration registrieren                                                                |
-|    2    | Props erstellen oder vorhandene wiederverwenden (`src/internal/props/`)                                       |
-|    3    | API-Definition erstellen (`api.tsx`) mit `PropsConfigShape` und `ApiFromConfig`                               |
+|    2    | Props erstellen oder vorhandene wiederverwenden (`src/schema/props/`)                                         |
+|    3    | API-Definition erstellen (`schema/api/<component>.ts`) mit `PropsConfigShape` und `ApiFromConfig`             |
 |    4    | Functional Component erstellen (`component.tsx`) — stateless Renderer mit `BemRootNodeFC`                     |
 |    5    | Web Component erstellen (`component.tsx`) — erweitert `BaseWebComponent<Api>`, orchestriert alle Logik selbst |
-|    6    | Tests co-lokalisiert neben `component.tsx` erstellen                                                          |
+|    6    | Tests im Unterordner `tests/` der Komponente erstellen                                                        |
 |    7    | Beispiel in React-Sample-App anlegen                                                                          |
 |    8    | Validierung: `pnpm format && pnpm lint && pnpm --filter @public-ui/components test:unit`                      |
 
@@ -37,10 +37,10 @@ Den Tag-Namen der neuen Komponente in `packages/components/stencil.config.ts` re
 
 **Bevor die Komponente implementiert wird, müssen alle Props definiert sein.**
 
-Pro Prop eine Datei unter `src/internal/props/`:
+Pro Prop eine Datei unter `src/schema/props/`:
 
 ```typescript
-// src/internal/props/name.ts
+// src/schema/props/name.ts
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
@@ -51,18 +51,18 @@ export const nameProp = createPropDefinition<NameProp>('name', '', normalizeStri
 
 - `SimpleProp<K, T>` wenn externer und interner Typ identisch sind
 - `Prop<K, TExternal, TInternal>` wenn sich die Typen unterscheiden (z.B. `ColorProp`)
-- Export in `src/internal/props/index.ts` hinzufügen
+- Export in `src/schema/props/index.ts` hinzufügen
 - Bestehende Props aus `index.ts` wiederverwenden, wenn möglich
 
 Details: [ARC42 §4 — Schema Helper Layer](../../packages/components/docs/ARC42-SKELETON.md#schema-helper-layer)
 
 ## Schritt 3 — API-Definition
 
-Datei: `src/internal/functional-components/<component>/api.tsx`
+Datei: `src/schema/api/<component>.ts`
 
 ```typescript
-import { nameProp } from '../../props';
 import type { ApiFromConfig, PropsConfigShape } from '../generic-types';
+import { nameProp } from '../props';
 
 export const myComponentPropsConfig = {
 	required: [nameProp],
@@ -87,14 +87,14 @@ Details: [ARC42 §4 — API Definition with PropsConfigShape](../../packages/com
 
 ## Schritt 4 — Functional Component
 
-Datei: `src/internal/functional-components/<component>/component.tsx`
+Datei: `src/functional-components/<component>/component.tsx`
 
 ```tsx
 import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 import { BemRootNodeFC } from '../bem-root-node/component';
-import type { FunctionalComponentProps } from '../generic-types';
-import type { MyComponentApi } from './api';
+import type { FunctionalComponentProps } from '../../schema/generic-types';
+import type { MyComponentApi } from '../../schema/api/my-component';
 
 export const MyComponentFC: FC<FunctionalComponentProps<MyComponentApi>> = ({ name }) => {
 	return (
@@ -120,12 +120,12 @@ Die Web Component ist der **Orchestrator**: Sie erweitert `BaseWebComponent<Api>
 ```tsx
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { MyComponentApi } from '../../internal/functional-components/my-component/api';
-import { myComponentPropsConfig } from '../../internal/functional-components/my-component/api';
-import { MyComponentFC } from '../../internal/functional-components/my-component/component';
-import { nameProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import type { MyComponentApi } from '../../schema/api/my-component';
+import { myComponentPropsConfig } from '../../schema/api/my-component';
+import { MyComponentFC } from '../../functional-components/my-component/component';
+import { nameProp } from '../../schema/props';
 
 @Component({
 	tag: 'kol-my-component',
@@ -172,13 +172,13 @@ private readonly myBehavior = new MyBehavior(BaseWebComponent.stateLess);
 
 ## Schritt 6 — Tests
 
-Tests liegen **direkt neben** `component.tsx` — kein `test/`-Unterordner.
+Tests liegen im Unterordner `tests/` der Komponente.
 
 **Snapshot-Test** (`snapshot.spec.tsx`):
 
 ```tsx
-import { executeSnapshotTests } from '../../utils/testing';
-import { KolMyComponent } from './component';
+import { executeSnapshotTests } from '../../../utils/testing';
+import { KolMyComponent } from '../component';
 
 const TAG = 'kol-my-component';
 

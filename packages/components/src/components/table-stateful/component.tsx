@@ -1,13 +1,10 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
-import { translate } from '../../i18n';
-import type { WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { PaginationInput, PaginationItem } from '../../internal/functional-components/pagination/item';
-import { createPaginationItem } from '../../internal/functional-components/pagination/item';
-import type { TableStatefulApi } from '../../internal/functional-components/table-stateful/api';
-import { TableStatefulFC } from '../../internal/functional-components/table-stateful/component';
-import type { SortData } from '../../internal/functional-components/table-stateful/model';
+import type { PaginationInput, PaginationItem } from '../../functional-components/pagination/item';
+import { createPaginationItem } from '../../functional-components/pagination/item';
+import { TableStatefulFC } from '../../functional-components/table-stateful/component';
+import type { SortData } from '../../functional-components/table-stateful/model';
 import {
 	buildHeaderCells,
 	changeCellSort,
@@ -18,18 +15,8 @@ import {
 	initializeSortFromHeaders,
 	selectDisplayedData,
 	sortRows,
-} from '../../internal/functional-components/table-stateful/model';
-import type { TablePagination } from '../../internal/props';
-import {
-	allowMultiSortProp,
-	isTablePaginationShown,
-	paginationPositionProp,
-	tableDataFootProp,
-	tableDataProp,
-	tablePaginationProp,
-	tableStatefulCallbacksProp,
-	tableStatefulHeadersProp,
-} from '../../internal/props';
+} from '../../functional-components/table-stateful/model';
+import { translate } from '../../i18n';
 import type {
 	AllowMultiSortPropType,
 	ChangeHeaderCellsEventPayload,
@@ -54,9 +41,24 @@ import type {
 	TableStatefulCallbacksPropType,
 	VariantClassNamePropType,
 } from '../../schema';
-import { devHint, trimLabel } from '../../schema';
+import { devHint } from '../../schema';
+import type { TableStatefulApi } from '../../schema/api/table-stateful';
 import { Callback } from '../../schema/enums';
-import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props';
+import type { WebComponentInterface } from '../../schema/generic-types';
+import type { TablePagination } from '../../schema/props';
+import {
+	allowMultiSortProp,
+	isTablePaginationShown,
+	paginationPositionProp,
+	tableDataFootProp,
+	tableDataProp,
+	tablePaginationProp,
+	tableStatefulCallbacksProp,
+	tableStatefulHeadersProp,
+	trimLabel,
+	validateAriaLabelledby,
+	type AriaLabelledbyPropType,
+} from '../../schema/props';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 import { BaseTableStatelessWebComponent } from '../table-stateless/base';
 

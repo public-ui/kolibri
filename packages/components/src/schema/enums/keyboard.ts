@@ -3,6 +3,4 @@ export enum KeyboardKey {
 	ArrowLeft = 'ArrowLeft',
 	ArrowRight = 'ArrowRight',
 	ArrowUp = 'ArrowUp',
-	Enter = 'Enter',
-	Space = ' ',
 }

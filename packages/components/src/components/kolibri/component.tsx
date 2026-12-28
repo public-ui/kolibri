@@ -1,14 +1,14 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { KolibriFC } from '../../functional-components/kolibri/component';
 import { translate } from '../../i18n';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { KolibriApi } from '../../internal/functional-components/kolibri/api';
-import { kolibriPropsConfig } from '../../internal/functional-components/kolibri/api';
-import { KolibriFC } from '../../internal/functional-components/kolibri/component';
-import { kolibriColorProp, labeledProp } from '../../internal/props';
 import type { LabeledPropType, PropColor, Stringified } from '../../schema';
+import type { KolibriApi } from '../../schema/api/kolibri';
+import { kolibriPropsConfig } from '../../schema/api/kolibri';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { kolibriColorProp, labeledProp } from '../../schema/props';
 
 @Component({
 	tag: 'kol-kolibri',

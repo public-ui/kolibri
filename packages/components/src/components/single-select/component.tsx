@@ -1,36 +1,22 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 
-import { translate } from '../../i18n';
-import { ButtonFC } from '../../internal/functional-components/button/component';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import { getInputAdornments } from '../../internal/functional-components/form-field/adornments';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { CustomSuggestionsOptionFC, CustomSuggestionsOptionsGroupFC } from '../../internal/functional-components/form-field/custom-suggestions';
-import { InputFC, type InputFCProps } from '../../internal/functional-components/form-field/input';
-import { InputContainerFC } from '../../internal/functional-components/form-field/input-container';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { BaseListboxWebComponent } from '../../internal/functional-components/listbox/base-web-component';
-import { ListboxGroupFC } from '../../internal/functional-components/listbox/group';
-import type { SingleSelectApi } from '../../internal/functional-components/single-select/api';
-import { singleSelectPropsConfig } from '../../internal/functional-components/single-select/api';
+import { ButtonFC } from '../../functional-components/button/component';
+import { createButtonItem } from '../../functional-components/button/item';
+import { getInputAdornments } from '../../functional-components/form-field/adornments';
+import { FormFieldFC } from '../../functional-components/form-field/component';
+import { InputFC, type InputFCProps } from '../../functional-components/form-field/input';
+import { InputContainerFC } from '../../functional-components/form-field/input-container';
+import { BaseListboxWebComponent } from '../../functional-components/listbox/base-web-component';
+import { CustomSuggestionsOptionFC, CustomSuggestionsOptionsGroupFC } from '../../functional-components/listbox/custom-suggestions';
+import { ListboxGroupFC } from '../../functional-components/listbox/group';
 import {
 	BEM_CLASS_SINGLE_SELECT__DELETE,
 	SingleSelectNoResultsFC,
 	SingleSelectNoResultsStatusFC,
 	SingleSelectToggleFC,
-} from '../../internal/functional-components/single-select/component';
-import {
-	accessKeyProp,
-	hasClearButtonProp,
-	horizontalIconsProp,
-	placeholderProp,
-	requiredProp,
-	rowsProp,
-	shortKeyProp,
-	singleSelectOptionsProp,
-	variantProp,
-} from '../../internal/props';
+} from '../../functional-components/single-select/component';
+import { translate } from '../../i18n';
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
@@ -60,7 +46,21 @@ import type {
 	TouchedPropType,
 	VariantClassNamePropType,
 } from '../../schema';
+import type { SingleSelectApi } from '../../schema/api/single-select';
+import { singleSelectPropsConfig } from '../../schema/api/single-select';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { EventDetail } from '../../schema/interfaces/EventDetail';
+import {
+	accessKeyProp,
+	hasClearButtonProp,
+	horizontalIconsProp,
+	placeholderProp,
+	requiredProp,
+	rowsProp,
+	shortKeyProp,
+	singleSelectOptionsProp,
+	variantProp,
+} from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';

@@ -1,13 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { HeadingApi } from '../../internal/functional-components/heading/api';
-import { headingPropsConfig } from '../../internal/functional-components/heading/api';
-import { HeadingFC } from '../../internal/functional-components/heading/component';
-import { labelWithExpertSlotProp, levelProp, secondaryHeadlineProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { HeadingFC } from '../../functional-components/heading/component';
 import type { HeadingLevel, LabelWithExpertSlotPropType, SecondaryHeadlinePropType } from '../../schema';
+import type { HeadingApi } from '../../schema/api/heading';
+import { headingPropsConfig } from '../../schema/api/heading';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelWithExpertSlotProp, levelProp, secondaryHeadlineProp } from '../../schema/props';
 
 /**
  *

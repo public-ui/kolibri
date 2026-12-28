@@ -1,35 +1,19 @@
 import type { JSX } from '@stencil/core';
 import { forceUpdate, h } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ButtonItem, ButtonItemFcProps, ButtonItemRootAttributes } from '../../internal/functional-components/button/item';
-import { createButtonItem } from '../../internal/functional-components/button/item';
-import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
-import { createItemPool } from '../../internal/functional-components/item-pool';
-import type { LinkFCProps } from '../../internal/functional-components/link/component';
-import type { LinkItem } from '../../internal/functional-components/link/item';
-import { createLinkItem } from '../../internal/functional-components/link/item';
-import type { EmbeddedLinkProps } from '../../internal/functional-components/link/resolve-props';
-import type { TableStatelessApi } from '../../internal/functional-components/table-stateless/api';
-import { tableStatelessPropsConfig } from '../../internal/functional-components/table-stateless/api';
-import { TABLE_CAPTION_ID, TableStatelessFC } from '../../internal/functional-components/table-stateless/component';
-import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
-import { createTableStatelessSelectionTooltipItem } from '../../internal/functional-components/table-stateless/selection-tooltip-item';
-import { createTableSettings } from '../../internal/functional-components/table-stateless/settings';
-import { getNumberOfCols, getPrimaryHeaders } from '../../internal/functional-components/table-stateless/table-model';
-import type { TableHeaders } from '../../internal/props';
-import {
-	fixedColsProp,
-	hasSettingsMenuProp,
-	labelLangSegmentsProp,
-	tableCallbacksProp,
-	tableDataFootProp,
-	tableDataProp,
-	tableHeadersProp,
-	tableLoadingProp,
-	tableSelectionProp,
-	variantProp,
-} from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ButtonItem, ButtonItemFcProps, ButtonItemRootAttributes } from '../../functional-components/button/item';
+import { createButtonItem } from '../../functional-components/button/item';
+import { createItemPool } from '../../functional-components/item-pool';
+import type { LinkFCProps } from '../../functional-components/link/component';
+import type { LinkItem } from '../../functional-components/link/item';
+import { createLinkItem } from '../../functional-components/link/item';
+import type { EmbeddedLinkProps } from '../../functional-components/link/resolve-props';
+import { TABLE_CAPTION_ID, TableStatelessFC } from '../../functional-components/table-stateless/component';
+import type { SelectionTooltipItem, SelectionTooltipRefs } from '../../functional-components/table-stateless/selection-tooltip-item';
+import { createTableStatelessSelectionTooltipItem } from '../../functional-components/table-stateless/selection-tooltip-item';
+import { createTableSettings } from '../../functional-components/table-stateless/settings';
+import { getNumberOfCols, getPrimaryHeaders } from '../../functional-components/table-stateless/table-model';
 import type {
 	FixedColsPropType,
 	HasSettingsMenuPropType,
@@ -49,7 +33,23 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { Log } from '../../schema';
+import type { TableStatelessApi } from '../../schema/api/table-stateless';
+import { tableStatelessPropsConfig } from '../../schema/api/table-stateless';
 import { Callback } from '../../schema/enums';
+import type { PropsConfigShape } from '../../schema/generic-types';
+import type { TableHeaders } from '../../schema/props';
+import {
+	fixedColsProp,
+	hasSettingsMenuProp,
+	labelLangSegmentsProp,
+	tableCallbacksProp,
+	tableDataFootProp,
+	tableDataProp,
+	tableHeadersProp,
+	tableLoadingProp,
+	tableSelectionProp,
+	variantProp,
+} from '../../schema/props';
 import { nonce } from '../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
 

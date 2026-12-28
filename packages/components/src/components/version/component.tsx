@@ -1,15 +1,15 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { VersionFC } from '../../functional-components/version/component';
 import { translate } from '../../i18n';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { VersionApi } from '../../internal/functional-components/version/api';
-import { versionPropsConfig } from '../../internal/functional-components/version/api';
-import { VersionFC } from '../../internal/functional-components/version/component';
-import { labelProp } from '../../internal/props';
 import type { ColorPair, KoliBriIconsProp, LabelPropType } from '../../schema';
 import { createContrastColorPair } from '../../schema';
+import type { VersionApi } from '../../schema/api/version';
+import { versionPropsConfig } from '../../schema/api/version';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { labelProp } from '../../schema/props';
 
 /**
  * Fixed background color of the version badge, paired with the contrast-safe foreground the badge

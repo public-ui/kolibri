@@ -1,15 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, Watch } from '@stencil/core';
 
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { TabsButton, TabsButtonItem } from '../../functional-components/tabs/button-item';
+import { createTabsButtonItem } from '../../functional-components/tabs/button-item';
+import { TabsFC } from '../../functional-components/tabs/component';
 import { translate } from '../../i18n';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { TabsApi } from '../../internal/functional-components/tabs/api';
-import { tabsPropsConfig } from '../../internal/functional-components/tabs/api';
-import type { TabsButton, TabsButtonItem } from '../../internal/functional-components/tabs/button-item';
-import { createTabsButtonItem } from '../../internal/functional-components/tabs/button-item';
-import { TabsFC } from '../../internal/functional-components/tabs/component';
-import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../internal/props';
 import type {
 	AlignPropType,
 	ButtonCallbacksPropType,
@@ -25,8 +21,12 @@ import type {
 	TabButtonProps,
 } from '../../schema';
 import { devHint, koliBriQuerySelector } from '../../schema';
+import type { TabsApi } from '../../schema/api/tabs';
+import { tabsPropsConfig } from '../../schema/api/tabs';
 import { KeyboardKey } from '../../schema/enums';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
 import type { HasCreateButtonPropType } from '../../schema/props';
+import { alignProp, hasCreateButtonProp, labelProp, selectedProp, tabBehaviorProp, tabsCallbacksProp, tabsProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';

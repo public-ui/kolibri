@@ -1,13 +1,13 @@
 import type { JSX } from '@stencil/core';
 import { Component, h, Host, Prop, Watch } from '@stencil/core';
 
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import type { IconApi } from '../../internal/functional-components/icon/api';
-import { iconPropsConfig } from '../../internal/functional-components/icon/api';
-import { IconFC } from '../../internal/functional-components/icon/component';
-import { iconsProp, labelDecorativeProp } from '../../internal/props';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import { IconFC } from '../../functional-components/icon/component';
 import type { LabelPropType } from '../../schema';
+import type { IconApi } from '../../schema/api/icon';
+import { iconPropsConfig } from '../../schema/api/icon';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { iconsProp, labelDecorativeProp } from '../../schema/props';
 
 /**
  * The **Icon** component allows icons from included icon fonts to be displayed at any position.

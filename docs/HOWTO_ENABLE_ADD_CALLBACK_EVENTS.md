@@ -5,14 +5,14 @@ For this HowTo we will take the dialog-component as example.
 
 ## Adding the Callback Event to Component Props
 
-The callback events available for the component are defined within [dialog.ts](../packages/components/src/schema/types/dialog.ts) or in our case more precisely [modal.ts](../packages/components/src/schema/types/modal.ts).
+The callback events available for the component are defined within [dialog.ts](../packages/components/src/schema/props/callbacks/dialog.ts).
 If the event you wish to add is not among the existing entries in [KolEvent](../packages/components/src/utils/events.ts), you need to define it there.
 If your desired event already exists here you can move on.
 
 ## Enable the Component to be able to trigger the callback
 
 The triggerable events for each component are defined within its own callback file. So to enable the possibility of triggering the event for that specific component that event needs to be added here.
-E.g. [dialog-callbacks.ts](../packages/components/src/internal/props/dialog-callbacks.ts)
+E.g. [callbacks/dialog.ts](../packages/components/src/schema/props/callbacks/dialog.ts)
 
 ## Ensure Quality through adding/adjusting tests
 
@@ -20,13 +20,13 @@ E.g. [dialog-callbacks.ts](../packages/components/src/internal/props/dialog-call
 
 To ensure there are neither more nor fewer callback events than desired, the existence of each component's callback events is tested.
 Consequently any new callback events need to be added within these tests.
-[callback-props.spec.ts](../packages/components/src/internal/props/callback-props.spec.ts).
+[callback-props.spec.ts](../packages/components/src/schema/props/tests/callback-props.spec.ts).
 
 ### Adding e2e test for the component
 
 In addition, e2e tests are performed to verify that the behavior of each individual event functions as intended.
 Therefore, these tests must be adjusted if the behavior changes.
-E.g. [dialog.e2e.ts](../packages/components/src/components/dialog/dialog.e2e.ts)
+E.g. [dialog.e2e.ts](../packages/components/src/components/dialog/tests/dialog.e2e.ts)
 
 ## Adjusting the component itself
 

@@ -2,7 +2,7 @@ import { getCssStyle, patchTheme, patchThemeTag } from 'adopted-style-sheets';
 import rgba from 'rgba-convert';
 import { hex, score } from 'wcag-contrast';
 
-import { getDocument, getExperimentalMode, Log } from './dev.utils';
+import { Log, getDocument, getExperimentalMode } from './dev.utils';
 
 // https://regex101.com/r/lSYLO9/1
 /**

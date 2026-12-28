@@ -1,15 +1,11 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 
-import type { BadgeApi } from '../../internal/functional-components/badge/api';
-import { badgePropsConfig } from '../../internal/functional-components/badge/api';
-import { BadgeFC } from '../../internal/functional-components/badge/component';
-import { BaseWebComponent } from '../../internal/functional-components/base-web-component';
-import type { ResolvedButtonProps } from '../../internal/functional-components/button/resolve-props';
-import { resolveButtonProps } from '../../internal/functional-components/button/resolve-props';
-import type { PropsConfigShape, WebComponentInterface } from '../../internal/functional-components/generic-types';
-import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
-import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../internal/props';
+import { BadgeFC } from '../../functional-components/badge/component';
+import { BaseWebComponent } from '../../functional-components/base-web-component';
+import type { ResolvedButtonProps } from '../../functional-components/button/resolve-props';
+import { resolveButtonProps } from '../../functional-components/button/resolve-props';
+import { TooltipBehavior } from '../../functional-components/tooltip/behavior';
 import type {
 	FocusableElement,
 	InternalButtonProps,
@@ -20,6 +16,10 @@ import type {
 	Stringified,
 } from '../../schema';
 import { featureHint, objectObjectHandler, setEventTarget } from '../../schema';
+import type { BadgeApi } from '../../schema/api/badge';
+import { badgePropsConfig } from '../../schema/api/badge';
+import type { PropsConfigShape, WebComponentInterface } from '../../schema/generic-types';
+import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';

@@ -1,9 +1,11 @@
 {
-	"$schema": "https://unpkg.com/knip@5/schema.json",
-	"entry": ["src/index.ts", "src/global/devtools.ts", "src/**/*.e2e.ts"],
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": ["src/index.ts!", "src/global/devtools.ts!", "src/**/*.e2e.ts"],
 	"exclude": ["duplicates"],
-	"ignore": ["src/schema/**"],
 	"ignoreDependencies": ["@public-ui/icons", "@public-ui/stylelint-rules", "jest", "jest-cli"],
 	"ignoreUnresolved": ["./components.d"],
-	"project": ["src/**/*.ts"]
+	"project": ["src/**/*.{ts,tsx}!", "!src/**/tests/**!", "!src/e2e/**!", "!src/utils/testing/**!"],
+	"ignoreIssues": {
+		"src/schema/api/*.ts": ["exports"]
+	}
 }
