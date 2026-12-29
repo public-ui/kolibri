@@ -1,10 +1,10 @@
 {
 	"schema": 1,
 	"pr": 12074,
-	"head": "6954a8356dc4ddd7fa3bfad13a2eda7024b1d5fe",
+	"head": "065cfbd4d4759d4be39f0d93925856d70a643906",
 	"repository": "public-ui/kolibri",
-	"runId": 52471745038,
-	"generatedAt": "2026-12-29T07:35:46.833Z",
+	"runId": 52487272940,
+	"generatedAt": "2026-12-29T09:33:46.471Z",
 	"digest": "sha256:1cb7effb213aa8c9d92348557e2078e5e074013df2acba9ada6e23bba85bf441",
 	"baseline": {
 		"sha": "d269c42b11755a0573ee82084732df39ab550079",
@@ -12,7 +12,7 @@
 		"image": "mcr.microsoft.com/playwright:v1.63.0-noble",
 		"playwright": "1.63.0",
 		"fallback": "ancestor",
-		"distance": 7,
+		"distance": 9,
 		"imageMismatch": false,
 		"consistent": true
 	},
@@ -38,7 +38,7 @@
 					"createdAt": "2026-12-28T11:11:42.174Z",
 					"digest": "sha256:9f8371a6e37ea4c63e51e34f384f752f80d8c6d076e92ee5ebff263c7cc01728",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -75,7 +75,7 @@
 					"createdAt": "2026-12-28T11:10:00.185Z",
 					"digest": "sha256:1a25816ce4bf1f49ff2ca48ed415e95cbb182f3a713094e0431b4dd7a3a87bb4",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -2782,7 +2782,7 @@
 					"createdAt": "2026-12-28T11:11:42.174Z",
 					"digest": "sha256:9f8371a6e37ea4c63e51e34f384f752f80d8c6d076e92ee5ebff263c7cc01728",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -5567,7 +5567,7 @@
 					"createdAt": "2026-12-28T11:10:11.893Z",
 					"digest": "sha256:bc16a8dc9d51f20c8c2e8d7d49a62f224f215507ec6176072865badb59331ce0",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -8274,7 +8274,7 @@
 					"createdAt": "2026-12-28T11:10:25.587Z",
 					"digest": "sha256:9f04ed09c9e9093612f4f313bcb48b7ed5360cfc859bc4062915c1fcd551c181",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -10981,7 +10981,7 @@
 					"createdAt": "2026-12-28T11:11:05.622Z",
 					"digest": "sha256:c8a233cf1e429753855429f945fc76eff0b11a1ca35a93e5c7898eb168d52bf1",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
@@ -13694,7 +13694,7 @@
 					"createdAt": "2026-12-28T11:11:35.726Z",
 					"digest": "sha256:2a6da2e7ba8bf8b1bab865acb7118be2e62c109b31ee29b4dd934c894ed71dfa",
 					"fallback": "ancestor",
-					"distance": 7,
+					"distance": 9,
 					"imageMismatch": false
 				}
 			},
