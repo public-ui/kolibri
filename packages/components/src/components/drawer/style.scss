@@ -46,9 +46,17 @@
 
 			&--bottom,
 			&--top {
+				/* Bounds the card to the wrapper, so that its content scrolls below a fixed heading. */
+				display: flex;
 				left: 0;
 				width: 100vw;
 				max-height: 100vh;
+				flex-direction: column;
+
+				.kol-card {
+					min-height: 0;
+					grid-template-rows: min-content minmax(var(--a11y-min-size), 1fr);
+				}
 
 				.kol-drawer__content {
 					width: 100%;

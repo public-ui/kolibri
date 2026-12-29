@@ -21,4 +21,24 @@
 		/* Prevent scroll chaining from scrollable dialog content to the page. */
 		overscroll-behavior: contain;
 	}
+
+	/*
+	 * The card variant keeps heading and close button in place and scrolls the content alone. The
+	 * content keeps a minimum height, below which the dialog itself scrolls.
+	 */
+	.kol-dialog__card[open] {
+		display: flex;
+		flex-direction: column;
+
+		> .kol-card {
+			min-height: 0;
+			grid-template-rows: min-content minmax(var(--a11y-min-size), 1fr);
+
+			> .kol-card__content {
+				min-height: 0;
+				overflow-y: auto;
+				overscroll-behavior: contain;
+			}
+		}
+	}
 }
