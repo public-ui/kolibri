@@ -398,4 +398,46 @@ test.describe('kol-input-text', () => {
 			syncedValue: TEST_VALUE,
 		},
 	});
+
+	test.describe('Tooltip with late _hideLabel', () => {
+		const tooltip = '.kol-form-field__tooltip .kol-tooltip__floating';
+
+		test('shows the label as tooltip after _hideLabel was set after the first render', async ({ page }) => {
+			await page.setContent(`<kol-input-text _label="Name"></kol-input-text><button id="outside">Outside</button>`);
+			const kolInput = page.locator('kol-input-text');
+			await page.locator('input.kol-input').focus();
+			await expect(page.locator(tooltip)).not.toBeVisible();
+			await page.locator('#outside').focus();
+
+			await kolInput.evaluate((el: HTMLKolInputTextElement) => {
+				el._hideLabel = true;
+			});
+			await page.waitForChanges();
+
+			await page.locator('input.kol-input').focus();
+			await expect(page.locator(tooltip)).toBeVisible();
+			await expect(page.locator(tooltip)).toContainText('Name');
+
+			await page.locator('#outside').focus();
+			await expect(page.locator(tooltip)).not.toBeVisible();
+		});
+
+		test('shows the label as tooltip after a later _hideLabel when the input is hovered', async ({ page }) => {
+			await page.setContent(`<kol-input-text _label="Name"></kol-input-text><button id="outside">Outside</button>`);
+			const kolInput = page.locator('kol-input-text');
+			await page.locator('#outside').focus();
+
+			await kolInput.evaluate((el: HTMLKolInputTextElement) => {
+				el._hideLabel = true;
+			});
+			await page.waitForChanges();
+
+			await page.locator('input.kol-input').hover();
+			await expect(page.locator(tooltip)).toBeVisible();
+			await expect(page.locator(tooltip)).toContainText('Name');
+
+			await page.locator('#outside').hover();
+			await expect(page.locator(tooltip)).not.toBeVisible();
+		});
+	});
 });
