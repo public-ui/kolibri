@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 const TABS = [
@@ -431,6 +431,30 @@ test.describe('kol-tabs', () => {
 				await expect(kolTabs.getByRole('tab', { name: 'Second Tab' })).toHaveAttribute('aria-selected', 'true');
 				await expect(kolTabs.getByRole('tab', { name: 'First tab' })).toHaveAttribute('aria-selected', 'false');
 			});
+		});
+	});
+	test.describe('Forced colors', () => {
+		test.beforeEach(async ({ page }) => {
+			await page.emulateMedia({ forcedColors: 'active' });
+		});
+
+		const outlineOf = (page: Page): Promise<string> =>
+			page.locator('.kol-button__interactive-element[aria-selected="true"]').evaluate((el) => {
+				const style = getComputedStyle(el);
+				return `${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}`;
+			});
+
+		test('keeps the focus outline on the selected tab distinguishable from the selected outline', async ({ page }) => {
+			await page.setContent(`<kol-tabs _label="Tabs" _tabs='${JSON.stringify([{ _label: 'One' }, { _label: 'Two' }])}' _selected="0"></kol-tabs>`);
+			await expect(page.locator('.kol-button__interactive-element[aria-selected="true"]')).toBeVisible();
+
+			// Without focus the selected tab shows the solid Highlight outline.
+			await expect.poll(() => outlineOf(page)).toContain('solid');
+
+			// With the keyboard focus the outline changes (WCAG 2.4.7 focus visible).
+			await page.keyboard.press('Tab');
+			await expect(page.locator('.kol-button__interactive-element[aria-selected="true"]')).toBeFocused();
+			await expect.poll(() => outlineOf(page)).toContain('dashed');
 		});
 	});
 });
