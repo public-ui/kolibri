@@ -106,6 +106,7 @@ Jede Komponente besteht aus:
 
 ```
 components/
+├── @base/             # Gemeinsame Basisklassen der Web Components
 ├── @deprecated/        # Veraltete Komponenten (für Kompatibilität gepflegt)
 ├── @else/             # Utility-Komponenten
 ├── @shared/           # Geteilte Utilities und Mixins

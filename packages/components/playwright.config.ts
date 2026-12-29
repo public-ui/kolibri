@@ -10,8 +10,6 @@ const TEST_URL = `http://localhost:${TEST_PORT}`;
 export default createConfig({
 	testMatch: /.*\.e2e\.ts$/,
 	fullyParallel: true,
-	/* Text snapshots only, rendered by one browser: the path carries no platform suffix. */
-	snapshotPathTemplate: '{testFileDir}/__snapshots__/{testFileName}/{arg}{ext}',
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 2 : 0,
 	workers: process.env.CI ? 1 : undefined,

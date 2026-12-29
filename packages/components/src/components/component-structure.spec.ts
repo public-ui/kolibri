@@ -291,8 +291,8 @@ const WEB_COMPONENT_BASES = (() => {
 })();
 
 describe('Shared orchestrator bases', () => {
-	/** ARC42 § 9, decision 16: the `base.tsx` of a component folder is shared by at least two elements. */
-	const bases = SOURCES.filter(({ file }) => /components[\\/][^\\/]+[\\/]base\.tsx$/.test(file)).flatMap(({ file, source }) =>
+	/** ARC42 § 9, decision 16: a class in `@base` or in the `base.tsx` of a component folder is shared by at least two elements. */
+	const bases = SOURCES.filter(({ file }) => /components[\\/](@base[\\/][^\\/]+|[^\\/]+[\\/]base)\.tsx$/.test(file)).flatMap(({ file, source }) =>
 		classesOf(source)
 			.filter((cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && cls.name !== undefined)
 			.map((cls) => ({ file: path.relative(SRC, file), name: cls.name?.text ?? '' })),
@@ -305,71 +305,16 @@ describe('Shared orchestrator bases', () => {
 	it.each(bases.map(({ file, name }) => [`${file} ${name}`, name]))('%s is extended by at least two elements', (_label, name) => {
 		expect(elementsExtending(name)).toBeGreaterThanOrEqual(2);
 	});
-});
 
-describe('Tag variants of one functional component', () => {
-	/**
-	 * ARC42 § Web Component Layer, decision 16: elements that render the same root FC share an
-	 * orchestrator base below `BaseWebComponent`, so their orchestration exists once.
-	 */
-	const classes = new Map(
-		SOURCES.flatMap(({ source }) => classesOf(source))
-			.filter((cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && cls.name !== undefined)
-			.map((cls) => [cls.name?.text ?? '', cls] as const),
-	);
-	const ancestors = (cls: ts.ClassDeclaration | undefined): string[] => {
-		const base = cls ? baseName(cls) : undefined;
-		return base === undefined || base === 'BaseWebComponent' ? [] : [base, ...ancestors(classes.get(base))];
-	};
-	const findMethod = (cls: ts.ClassDeclaration | undefined, name: string): ts.MethodDeclaration | undefined => {
-		if (!cls) return undefined;
-		const own = cls.members.find((member): member is ts.MethodDeclaration => ts.isMethodDeclaration(member) && memberName(member) === name);
-		const base = baseName(cls);
-		return own ?? (base ? findMethod(classes.get(base), name) : undefined);
-	};
-	const unwrap = (node: ts.Node | undefined): ts.Node | undefined => (node && ts.isParenthesizedExpression(node) ? unwrap(node.expression) : node);
-	const lastReturn = (method: ts.MethodDeclaration | undefined): ts.Node | undefined =>
-		unwrap(method?.body?.statements.filter(ts.isReturnStatement).pop()?.expression);
-	const tagOf = (node: ts.Node | undefined): string | undefined =>
-		node && (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node))
-			? (ts.isJsxElement(node) ? node.openingElement.tagName : node.tagName).getText()
-			: undefined;
-	/** The FC that `render()` places into `<Host>`, directly or through a render helper. */
-	const rootFc = (cls: ts.ClassDeclaration): string | undefined => {
-		const host = lastReturn(findMethod(cls, 'render'));
-		const child = host && ts.isJsxElement(host) ? host.children.find((node) => !(ts.isJsxText(node) && node.containsOnlyTriviaWhiteSpaces)) : undefined;
-		if (
-			child &&
-			ts.isJsxExpression(child) &&
-			child.expression &&
-			ts.isCallExpression(child.expression) &&
-			ts.isPropertyAccessExpression(child.expression.expression)
-		) {
-			return tagOf(lastReturn(findMethod(cls, child.expression.expression.name.text)));
-		}
-		return tagOf(child);
-	};
-	const variants = new Map<string, ts.ClassDeclaration[]>();
-	[...classes.values()]
-		.filter((cls) => decoratorNames(cls).includes('Component'))
-		.forEach((cls) => {
-			const fc = rootFc(cls);
-			if (fc?.endsWith('FC')) variants.set(fc, [...(variants.get(fc) ?? []), cls]);
-		});
-	const shared = [...variants.entries()].filter(([, elements]) => elements.length > 1);
-
-	it('finds tag variants', () => {
-		expect(shared.length).toBeGreaterThan(0);
+	it('elements without a shared base each render a functional component of their own', () => {
+		const rootFcs = SOURCES.flatMap(({ source }) => classesOf(source))
+			.filter(
+				(cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && decoratorNames(cls).includes('Component') && baseName(cls) === 'BaseWebComponent',
+			)
+			.flatMap((cls) => cls.getText().match(/<Host[^>]*>\s*<(\w+FC)\b/)?.[1] ?? []);
+		expect(rootFcs.length).toBeGreaterThan(0);
+		expect(rootFcs.filter((fc, index) => rootFcs.indexOf(fc) !== index)).toEqual([]);
 	});
-
-	it.each(shared.map(([fc, elements]) => [`${fc} (${elements.map((cls) => cls.name?.text).join(', ')})`, elements]))(
-		'the elements rendering %s share a base',
-		(_fc, elements) => {
-			const [first, ...others] = elements.map(ancestors);
-			const common = first.filter((base) => others.every((chain) => chain.includes(base)));
-			expect(common.length).toBeGreaterThan(0);
-		},
-	);
 });
 
 describe('Web component base class member order', () => {

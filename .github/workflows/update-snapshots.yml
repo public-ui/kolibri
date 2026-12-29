@@ -1,7 +1,6 @@
 name: 03 - Update Snapshots
 
 # Regenerates the text snapshots of the unit tests (__snapshots__) on a branch and commits them.
-# The references of the e2e tests (__snapshots__/*.e2e.ts/) are not regenerated here and stay untouched.
 # The visual screenshots are no longer part of git: they come from the "Visual Baseline" workflow
 # and are reviewed per pull request – see docs/visual-review.md.
 on:
@@ -37,7 +36,7 @@ jobs:
         run: pnpm --filter @public-ui/${{ matrix.name }}^... build
 
       - name: Purge existing snapshots
-        run: find ${{ matrix.path }} \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' ! -path '*.e2e.ts/*' -type f -print | xargs --no-run-if-empty rm -f
+        run: find ${{ matrix.path }} \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' -type f -print | xargs --no-run-if-empty rm -f
 
       - name: Run snapshot update
         run: pnpm --filter @public-ui/${{ matrix.name }} test:update:unit
@@ -46,7 +45,7 @@ jobs:
         run: |
           # All snapshots were purged and regenerated from scratch – capture every file on disk,
           # including those whose content is identical to HEAD (git diff would miss those).
-          find ${{ matrix.path }} \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' ! -path '*.e2e.ts/*' -type f -print \
+          find ${{ matrix.path }} \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' -type f -print \
             | tar cf snapshots.tar -T - 2>/dev/null || tar cf snapshots.tar --files-from /dev/null
 
       - name: Upload snapshot artifacts
@@ -80,7 +79,7 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Purge existing snapshots
-        run: find packages \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' ! -path '*.e2e.ts/*' -type f -print | xargs --no-run-if-empty rm -f
+        run: find packages \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' -type f -print | xargs --no-run-if-empty rm -f
 
       - name: Download snapshot artifacts
         uses: actions/download-artifact@v8
@@ -100,12 +99,12 @@ jobs:
       - name: Stage snapshot changes
         run: |
           # Stage updated/new snapshot files (skip gitignored paths)
-          find packages \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' ! -path '*.e2e.ts/*' -type f -print \
+          find packages \( -path '*/node_modules' -prune \) -o -path '*/__snapshots__/*' -type f -print \
             | (git check-ignore --stdin --non-matching --verbose || test $? = 1) \
             | { grep '^::' || true; } | cut -f2 \
             | xargs --no-run-if-empty git add --
           # Also stage deletions (e.g. snapshots for removed tests)
-          { git diff --name-only --diff-filter=D HEAD || true; } | grep -E '__snapshots__/' | grep -v '\.e2e\.ts/' | xargs --no-run-if-empty git add --
+          { git diff --name-only --diff-filter=D HEAD || true; } | grep -E '__snapshots__/' | xargs --no-run-if-empty git add --
 
       - name: Git status after staging
         run: git status

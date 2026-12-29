@@ -1,8 +1,7 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
-import type { CollapsibleBlock } from '../../internal/functional-components/collapsible/api';
-import { BaseCollapsibleWebComponent } from './base';
+import { BaseCollapsibleWebComponent } from '../@base/collapsible';
 
 /**
  * The **Accordion** component is a collapsible menu. Clicking the header area — consisting of an icon and a heading — expands the content to reveal additional information. It is an interactive navigation element designed to present extensive content in a space-saving manner.
@@ -22,9 +21,7 @@ export class KolAccordion extends BaseCollapsibleWebComponent {
 	@Element()
 	protected readonly host?: HTMLKolAccordionElement;
 
-	protected get block(): CollapsibleBlock {
-		return 'kol-accordion';
-	}
+	protected readonly block = 'kol-accordion';
 
 	public render(): JSX.Element {
 		return <Host>{this.renderCollapsibleFC({ icons: this.getRenderProp('open') ? 'kolicon-chevron-down' : 'kolicon-chevron-right' })}</Host>;

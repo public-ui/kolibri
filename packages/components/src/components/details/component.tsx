@@ -1,8 +1,7 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
-import type { CollapsibleBlock } from '../../internal/functional-components/collapsible/api';
-import { BaseCollapsibleWebComponent } from '../accordion/base';
+import { BaseCollapsibleWebComponent } from '../@base/collapsible';
 
 /**
  * The **Details** component allows additional information to be initially shown with a short introductory text,
@@ -26,9 +25,7 @@ export class KolDetails extends BaseCollapsibleWebComponent {
 	@Element()
 	protected readonly host?: HTMLKolDetailsElement;
 
-	protected get block(): CollapsibleBlock {
-		return 'kol-details';
-	}
+	protected readonly block = 'kol-details';
 
 	public render(): JSX.Element {
 		return <Host>{this.renderCollapsibleFC({ contentClass: 'indented-text', icons: 'kolicon-chevron-right' })}</Host>;

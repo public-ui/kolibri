@@ -2,7 +2,7 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
 import type { InputCheckboxVariantPropType } from '../../schema/props';
-import { BaseCheckboxWebComponent } from '../checkbox/base';
+import { BaseCheckboxWebComponent } from '../@base/checkbox';
 
 /**
  * The **ToggleButton** component toggles a single state between pressed and not pressed. It is

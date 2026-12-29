@@ -24,10 +24,8 @@ import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 
 /**
- * Decorated base of `kol-accordion` and `kol-details`. Both render `CollapsibleFC`, so this class
- * declares their whole Stencil surface (`@State`, `@Prop`, `@Watch`, `@Method`) and their lifecycle
- * once; Stencil merges the decorated members of a base class into each extending component. The
- * elements declare `@Component`, `@Element`, their `block` and the render call with their variant.
+ * Decorated base of `kol-accordion` and `kol-details`: Stencil merges the decorated members into each
+ * extending element. The elements add `@Component`, `@Element`, their `block` and `render()`.
  */
 export abstract class BaseCollapsibleWebComponent
 	extends BaseWebComponent<CollapsibleApi>
@@ -47,6 +45,9 @@ export abstract class BaseCollapsibleWebComponent
 
 	@State()
 	public transitionMs: number = DEFAULT_COLLAPSIBLE_TRANSITION_MS;
+
+	/** The BEM block of the element; it also prefixes the ids of the heading and the control. */
+	protected abstract readonly block: CollapsibleBlock;
 
 	protected abstract readonly host?: HTMLElement;
 
@@ -172,9 +173,6 @@ export abstract class BaseCollapsibleWebComponent
 	public disconnectedCallback(): void {
 		this.openAnimation.dispose();
 	}
-
-	/** The BEM block of the element; it also prefixes the ids of the heading and the control. */
-	protected abstract get block(): CollapsibleBlock;
 
 	protected renderCollapsibleFC({ contentClass, icons }: Omit<CollapsibleVariant, 'block'>): JSX.Element {
 		return (

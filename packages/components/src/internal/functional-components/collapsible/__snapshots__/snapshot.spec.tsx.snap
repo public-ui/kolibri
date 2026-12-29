@@ -1,0 +1,311 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":false,"label":"Label","level":0,"open":false} 1`] = `
+<details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-accordion__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":false,"label":"Label","level":0,"open":true} 1`] = `
+<details class="kol-accordion kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-accordion__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":false,"label":"Label","level":3,"open":false} 1`] = `
+<details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-accordion__heading" id="heading">
+    <h3 class="kol-headline kol-headline--h3 kol-headline--single">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </h3>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":false,"label":[{"text":"partly english","lang":"en"},{"text":" Label"}],"level":0,"open":false} 1`] = `
+<details class="kol-accordion" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-accordion__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            <span lang="en">
+              partly english
+            </span>
+            <span>
+              Label
+            </span>
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":true,"label":"Label","level":0,"open":false} 1`] = `
+<details class="kol-accordion kol-accordion--disabled" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" aria-disabled="true" class="kol-accordion__heading" id="heading" tabindex="-1">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-accordion should render with {"disabled":true,"label":"Label","level":0,"open":true} 1`] = `
+<details class="kol-accordion kol-accordion--disabled kol-accordion--open" open="" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" aria-disabled="true" class="kol-accordion__heading" id="heading" tabindex="-1">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-accordion__wrapper">
+    <div class="kol-accordion__wrapper-animation">
+      <div aria-labelledby="heading" class="kol-accordion__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":false,"label":"Label","level":0,"open":false} 1`] = `
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-details__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":false,"label":"Label","level":0,"open":true} 1`] = `
+<details class="kol-details kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-details__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":false,"label":"Label","level":3,"open":false} 1`] = `
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-details__heading" id="heading">
+    <h3 class="kol-headline kol-headline--h3 kol-headline--single">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </h3>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":false,"label":[{"text":"partly english","lang":"en"},{"text":" Label"}],"level":0,"open":false} 1`] = `
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" class="kol-details__heading" id="heading">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            <span lang="en">
+              partly english
+            </span>
+            <span>
+              Label
+            </span>
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":true,"label":"Label","level":0,"open":false} 1`] = `
+<details class="kol-details kol-details--disabled" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" aria-disabled="true" class="kol-details__heading" id="heading" tabindex="-1">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-hidden="true" aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;
+
+exports[`CollapsibleFC as kol-details should render with {"disabled":true,"label":"Label","level":0,"open":true} 1`] = `
+<details class="kol-details kol-details--disabled kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
+  <summary aria-controls="control" aria-disabled="true" class="kol-details__heading" id="heading" tabindex="-1">
+    <strong class="kol-headline kol-headline--single kol-headline--strong">
+      <span class="kol-span">
+        <span class="kol-span__container">
+          <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-chevron-right" role="presentation"></i>
+          <span class="kol-span__label">
+            Label
+          </span>
+          <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+        </span>
+      </span>
+    </strong>
+  </summary>
+  <div class="kol-details__wrapper">
+    <div class="kol-details__wrapper-animation">
+      <div aria-labelledby="heading" class="indented-text kol-details__content" id="control" role="region">
+        Content
+      </div>
+    </div>
+  </div>
+</details>
+`;

@@ -7,7 +7,7 @@ import { indeterminateProp, variantInputCheckboxProp } from '../../internal/prop
 import type { IndeterminatePropType } from '../../schema';
 import { deprecatedHint } from '../../schema';
 import type { InputCheckboxVariantPropType } from '../../schema/props';
-import { BaseCheckboxWebComponent } from './base';
+import { BaseCheckboxWebComponent } from '../@base/checkbox';
 
 /**
  * The **Checkbox** input type generates a rectangular box that can be activated and deactivated by clicking. When activated, a colored checkmark is shown inside the box.
