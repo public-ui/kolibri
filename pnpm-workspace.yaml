@@ -53,3 +53,5 @@ engineStrict: true
 saveExact: true
 shamefullyHoist: true
 workspaceConcurrency: 1
+minimumReleaseAgeExclude:
+  - adopted-style-sheets@1.2.0-rc.10

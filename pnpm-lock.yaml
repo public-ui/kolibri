@@ -462,8 +462,8 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       adopted-style-sheets:
-        specifier: 1.2.0-rc.3
-        version: 1.2.0-rc.3
+        specifier: 1.2.0-rc.10
+        version: 1.2.0-rc.10(lightningcss@1.33.0)(postcss@8.5.31)
       autoprefixer:
         specifier: 10.6.1
         version: 10.6.1(postcss@8.5.31)
@@ -5728,6 +5728,17 @@ packages:
   adm-zip@0.6.1:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
+
+  adopted-style-sheets@1.2.0-rc.10:
+    resolution: {integrity: sha512-PW9kizBwAmlfAdmtgB2vzSMwcN7WQ7JnXzbYq+yjhB96yYcPBInirlm57/ZUX0oBUERBazDhQxqPv5GSbfI8fQ==}
+    peerDependencies:
+      lightningcss: '>=1.30.0'
+      postcss: '>=8.4.0'
+    peerDependenciesMeta:
+      lightningcss:
+        optional: true
+      postcss:
+        optional: true
 
   adopted-style-sheets@1.2.0-rc.3:
     resolution: {integrity: sha512-KgJAqhLusbB6E7qql4WAiHknJ/SyRnA88GcHWPiBdxT2G0+C+iJmrMlBlVSWWN1dGxoCCvUWt+uyz+yLeIJP5g==}
@@ -16868,6 +16879,13 @@ snapshots:
   acorn@8.19.0: {}
 
   adm-zip@0.6.1: {}
+
+  adopted-style-sheets@1.2.0-rc.10(lightningcss@1.33.0)(postcss@8.5.31):
+    dependencies:
+      loglevel: 1.9.2
+    optionalDependencies:
+      lightningcss: 1.33.0
+      postcss: 8.5.31
 
   adopted-style-sheets@1.2.0-rc.3:
     dependencies:
