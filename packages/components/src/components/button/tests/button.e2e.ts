@@ -125,7 +125,10 @@ test.describe('kol-button', () => {
 				document.getElementById('form')?.addEventListener('submit', (event) => {
 					event.preventDefault();
 					const submitter = event.submitter;
-					result.formData = [...new FormData(event.target as HTMLFormElement, submitter)].map(([key, value]) => [key, String(value)]);
+					result.formData = [...new FormData(event.target as HTMLFormElement, submitter)].map(([key, value]) => [
+						key,
+						typeof value === 'string' ? value : value.name,
+					]);
 					result.submitter = submitter?.tagName ?? '';
 				});
 			});

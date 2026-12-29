@@ -114,7 +114,9 @@ export const propagateSubmitEventToForm = (
 						submitButton.hidden = true;
 						submitButton.name = options.name;
 						if (options.value !== undefined) {
-							submitButton.value = String(options.value);
+							// Complex values have no native button value; only primitives render as one.
+							submitButton.value =
+								typeof options.value === 'string' || typeof options.value === 'number' || typeof options.value === 'boolean' ? String(options.value) : '';
 						}
 						form.appendChild(submitButton);
 					}
