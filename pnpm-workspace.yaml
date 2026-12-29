@@ -57,4 +57,8 @@ engineStrict: true
 saveExact: true
 shamefullyHoist: true
 workspaceConcurrency: 1
-minimumReleaseAge: 0
+
+# Our own packages install right after their release; every other package waits for the release age of pnpm.
+minimumReleaseAgeExclude:
+  - '@public-ui/*'
+  - adopted-style-sheets
