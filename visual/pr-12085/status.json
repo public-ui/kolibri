@@ -1,0 +1,404 @@
+{
+	"schema": 1,
+	"state": "failure",
+	"description": "18 route(s) failed before the screenshots could be compared",
+	"computedAt": "2026-12-29T11:36:06.764Z",
+	"pr": 12085,
+	"head": "17a6254221370d725fd36b032199df62fc6e3c94",
+	"digest": "sha256:fdf690a6ad9cc309173f306c3969758433c09553361acd84e7f88bee4e63a871",
+	"counts": {
+		"changes": 96,
+		"open": 96,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 18,
+		"errorItems": 432
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-checked": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-checked-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/switch-basic-noColumns--switch-unchecked": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-error": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-info-popover": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-long-label": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-pressed": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-pressed-disabled": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-short-key": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/toggle-button-basic-noColumns--toggle-button-unpressed": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
