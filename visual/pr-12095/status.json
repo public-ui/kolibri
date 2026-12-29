@@ -1,0 +1,32 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "3 changed – 0 of 3 approved, review pending",
+	"computedAt": "2026-12-29T13:58:47.757Z",
+	"pr": 12095,
+	"head": "3f480f7e4441907c00e3202570958167cdf4d856",
+	"digest": "sha256:6e4062470e63690c20f320d7c9b83d6aa2fc4dcb26a28e8cdaa1ef100491fa46",
+	"counts": {
+		"changes": 3,
+		"open": 3,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/scenarios-accordion-components": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/scenarios-accordion-components": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/scenarios-accordion-components": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
