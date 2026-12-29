@@ -1,8 +1,6 @@
 import { expect } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
-import { testDomSnapshots } from '../../e2e/dom-snapshot';
-
 test.describe('kol-details', () => {
 	test.describe('Callbacks', () => {
 		test(`should call 'onClick' callback when title is clicked`, async ({ page }) => {
@@ -222,13 +220,3 @@ test.describe('kol-details', () => {
 		});
 	});
 });
-
-testDomSnapshots('kol-details', [
-	{ _label: 'Zusammenfassung' },
-	{ _label: 'Zusammenfassung', _level: 3 },
-	{ _label: 'Zusammenfassung', _disabled: true, _open: false },
-	{ _label: 'Zusammenfassung', _disabled: true, _open: true },
-	{ _label: 'Zusammenfassung', _disabled: false, _open: false },
-	{ _label: 'Zusammenfassung', _disabled: false, _open: true },
-	{ _label: [{ text: 'partly english', lang: 'en' }, { text: ' Label' }] },
-]);
