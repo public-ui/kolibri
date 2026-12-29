@@ -3,8 +3,8 @@
 	"pr": 11729,
 	"head": "2900d597ef59a44d507cfb081a59344650772983",
 	"repository": "public-ui/kolibri",
-	"runId": 52471863176,
-	"generatedAt": "2026-12-29T07:42:39.355Z",
+	"runId": 52483388289,
+	"generatedAt": "2026-12-29T09:09:52.555Z",
 	"digest": "sha256:5d78fc91df15eb24de79f78f98f12c5271cb873acccdd363e0fd3a3162b821c2",
 	"baseline": {
 		"sha": "ccdb9822567f7fc2050a7f83840867488738330b",
