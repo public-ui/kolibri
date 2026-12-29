@@ -37,9 +37,9 @@
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   4 |   3 |   3 |
-| high     |  30 |  30 |  78 |  65 |  53 |
-| moderate |  19 |  19 |  43 |  53 |  48 |
-| low      |   2 |   2 |   4 |  14 |   3 |
+| high     |  30 |  30 |  78 |  67 |  53 |
+| moderate |  19 |  19 |  43 |  54 |  48 |
+| low      |   2 |   2 |   4 |  15 |   3 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
@@ -116,6 +116,8 @@
 | minimatch                               | high     | CVE-2026-26996      | v3                | minimatch has a ReDoS via repeated wildcards with non-matching literal in patter |
 | minimatch                               | high     | CVE-2026-27903      | v3                | minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adja |
 | minimatch                               | high     | CVE-2026-27904      | v3                | minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regu |
+| node-forge                              | high     | GHSA-9qhm-wq3j-j774 | v2                | Forge: Host name check of forge.http ignores the names in subjectAltName         |
+| node-forge                              | high     | GHSA-q5xr-2c22-5qfr | v2                | Forge: Certificates can be changed without invalidating their signature through  |
 | nx                                      | high     | CVE-2026-71476      | v1                | Nx: Zip-Slip in the self-hosted remote cache                                     |
 | nx                                      | high     | GHSA-w2vw-w76x-qr89 | v1                | Nx: OS command injection via git revisions and remote refs                       |
 | nx                                      | high     | CVE-2026-104854     | v1                | Nx daemon and plugin worker sockets are accessible to other local users          |
@@ -280,6 +282,7 @@
 | minimatch                               | moderate | GHSA-g3hv-75wg-m249 | v5, v4, v2        | minimatch has potential denial of service via globparts amplification            |
 | minimatch                               | moderate | GHSA-c859-jr93-m5j4 | v5, v4, v2        | minimatch: minimatch.escape() output matches more or less than the literal input |
 | node-forge                              | moderate | GHSA-v27q-xm59-5w47 | v2                | Forge: Certificates can be issued for a different name if a name has characters  |
+| node-forge                              | moderate | GHSA-j9p8-jr9h-jf4f | v2                | Forge: Restrictions of an issuer in the CA store are not enforced by verifyCerti |
 | npm-check-updates                       | moderate | CVE-2026-73035      | v3, v1            | npm-check-updates terminal escape sequence injection via unsanitized package and |
 | nx                                      | moderate | CVE-2026-54753      | v1                | `nx graph` dev server permissive CORS policy                                     |
 | nx                                      | moderate | CVE-2026-104853     | v1                | Nx: Path traversal in nx migrate package-migrations extraction                   |
@@ -341,6 +344,7 @@
 | hono                                    | low      | GHSA-fchq-xxfc-3c5m | v2                | Hono: AWS Lambda adapters put the `Host` header into the request URL without a c |
 | node-forge                              | low      | GHSA-4f24-j528-49r3 | v2                | Forge: Certificates can be changed without invalidating their signature through  |
 | node-forge                              | low      | GHSA-8vcw-c7rf-mfwq | v2                | Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names           |
+| node-forge                              | low      | GHSA-cr65-7wx4-q5vw | v2                | Forge: X.509 name constraints bypass via multi-valued RDNs in directory names    |
 | serialize-javascript                    | low      | GHSA-m5mm-p8h7-m29v | v5, v4, v2        | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
 | serialize-javascript                    | low      | CVE-2026-115897     | v3                | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
 | undici                                  | low      | GHSA-r53p-7pc4-xj5r | v2                | undici vulnerable to downstream response splitting via retry interceptor         |
