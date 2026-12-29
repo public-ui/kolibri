@@ -68,6 +68,18 @@ In Firefox, text selection when using Web Components does not work as expected. 
 
 ## Components
 
+### kol-link-button
+
+With `_inline` the link does not enforce the minimum interactive size of 44 × 44 px (`min-width` and `min-height` are unset, also for the inner interactive element): an inline link takes on the size of the surrounding running text. That is a deliberate accessibility decision — the minimum size targets isolated interactive elements, while a link inside running text follows that text. Reported as a bug in #11717 and documented as intended behavior instead.
+
+[🐞 GitHub issue #11717](https://github.com/public-ui/kolibri/issues/11717)
+
+The accessibility assessment is backed by WCAG: the success criterion for pointer target sizes (SC 2.5.8, Level AA) explicitly exempts targets that are in a sentence or otherwise constrained by the line-height of non-target text, and even the enhanced 44 × 44 px criterion (SC 2.5.5, Level AAA) carries the same inline exception.
+
+[WCAG 2.2 Understanding: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
+[WCAG 2.2: Success Criterion 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum),
+[WCAG 2.2 Understanding: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+
 ### kol-select
 
 - Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
