@@ -129,7 +129,7 @@ Use it wherever the content has an intrinsic width and the block would otherwise
 
 A block contains the component under test and no other KoliBri component. Otherwise a styling change of KolButton alters the snapshots of every sample that places a button next to the component under test. Everything the sample needs but does not test stands outside the block:
 
-- Triggers, toggles and notes (KolButton, KolInputCheckbox, KolAlert, …) stand before or after the block.
+- Triggers, toggles and notes (KolButton, KolCheckbox, KolAlert, …) stand before or after the block.
 - Headings belong in the `heading` prop of `SampleBlock` or `SampleGroup`.
 - A wrapping component such as `KolForm` encloses the block instead of standing inside it:
 
