@@ -262,10 +262,10 @@ anymore. They were still re-exported from `@public-ui/components` (via `schema/c
 | `kol-split-button` | `SplitButtonStates`, `SplitButtonAPI`                                       |
 | `kol-tooltip`      | `TooltipProps`, `TooltipStates`, `TooltipAPI`                               |
 
-The `*Props` types of components that still have consumers (`InternalButtonProps`,
+The `*Props` types of components that still have consumers (`ButtonProps`, `InternalButtonProps`,
 `LinkProps`, …) stay. Type the public
 props of a migrated element through the element itself, e.g. `Pick<HTMLKolAbbrElement, '_label'>`,
-or through the internal prop definitions in `src/schema/props`.
+or through the internal prop definitions in `src/internal/props`.
 
 ## Removal of the deprecated `kol-tooltip-wc` element
 
