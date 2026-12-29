@@ -1,7 +1,7 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
-import { BaseCollapsibleWebComponent } from './base';
+import { BaseCollapsibleWebComponent } from '../@base/collapsible';
 
 /**
  * The **Accordion** component is a collapsible menu. Clicking the header area — consisting of an icon and a heading — expands the content to reveal additional information. It is an interactive navigation element designed to present extensive content in a space-saving manner.

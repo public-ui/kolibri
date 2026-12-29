@@ -1,7 +1,7 @@
 import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
-import { BaseCollapsibleWebComponent } from '../accordion/base';
+import { BaseCollapsibleWebComponent } from '../@base/collapsible';
 
 /**
  * The **Details** component allows additional information to be initially shown with a short introductory text,

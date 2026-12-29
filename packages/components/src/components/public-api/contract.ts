@@ -177,7 +177,7 @@ const readSource = (component: string, file: string): string => fs.readFileSync(
 const extractFrom = (component: string, file: string): ApiMember[] => {
 	const source = readSource(component, file);
 	const base = source.match(/ extends (\w+)/)?.[1];
-	const [, folder, baseFile] = source.match(new RegExp(`import \\{ ${base} \\} from '\\.(?:\\./([\\w-]+))?/([\\w-]+)'`)) ?? [];
+	const [, folder, baseFile] = source.match(new RegExp(`import \\{ ${base} \\} from '\\.(?:\\./([@\\w-]+))?/([\\w-]+)'`)) ?? [];
 	const inherited = baseFile ? extractFrom(folder ?? component, `${baseFile}.tsx`) : [];
 	return [...inherited, ...extractPublicApi(source)];
 };

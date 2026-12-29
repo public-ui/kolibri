@@ -291,8 +291,8 @@ const WEB_COMPONENT_BASES = (() => {
 })();
 
 describe('Shared orchestrator bases', () => {
-	/** ARC42 § 9, decision 16: the `base.tsx` of a component folder is shared by at least two elements. */
-	const bases = SOURCES.filter(({ file }) => /components[\\/][^\\/]+[\\/]base\.tsx$/.test(file)).flatMap(({ file, source }) =>
+	/** ARC42 § 9, decision 16: a class in `@base` or in the `base.tsx` of a component folder is shared by at least two elements. */
+	const bases = SOURCES.filter(({ file }) => /components[\\/](@base[\\/][^\\/]+|[^\\/]+[\\/]base)\.tsx$/.test(file)).flatMap(({ file, source }) =>
 		classesOf(source)
 			.filter((cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && cls.name !== undefined)
 			.map((cls) => ({ file: path.relative(SRC, file), name: cls.name?.text ?? '' })),
