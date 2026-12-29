@@ -279,6 +279,8 @@ test.describe(COMPONENT_NAME, () => {
 			const host = await page.locator('#narrow').boundingBox();
 			const trigger = await page.locator('#narrow .kol-single-select__input').boundingBox();
 			expect(trigger!.x + trigger!.width).toBeLessThanOrEqual(host!.x + host!.width);
+			// The long value stays fully readable: it wraps instead of being cut off at the field.
+			expect(await page.locator('#narrow .kol-single-select__value').evaluate((element) => getComputedStyle(element).whiteSpace)).toBe('normal');
 		});
 
 		test('names the listbox by the label of the field', async ({ page }) => {

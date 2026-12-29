@@ -72,12 +72,6 @@
 		&__value,
 		&__placeholder {
 			min-width: 0;
-			overflow: hidden;
-
-			white-space: nowrap;
-			// The selected text cuts off like a native select; the full label stays in the DOM for
-			// assistive technology.
-			text-overflow: clip;
 		}
 
 		&__no-results-message {
