@@ -18,6 +18,16 @@ const BEM_CLASS_BUTTON__TEXT = buttonBem('text');
 const BEM_CLASS_BUTTON__TOOLTIP = buttonBem('tooltip');
 
 /**
+ * Attributes the orchestrating component puts on the native `<button>` instead of the BEM root:
+ * the interactive element carries the ARIA state a user interacts with, the root stands above it
+ * without a role of its own.
+ */
+export type ButtonFcAttributes = {
+	/** An aria-current token; the pagination marks its selected page with `page`. */
+	ariaCurrent?: string | boolean;
+};
+
+/**
  * Renders the button, its floating tooltip and its visually-hidden description inside a single
  * BEM root, the same shape `LinkFC` uses.
  *
@@ -25,7 +35,8 @@ const BEM_CLASS_BUTTON__TOOLTIP = buttonBem('tooltip');
  * become part of the accessible name, and the description is referenced by `aria-describedby`
  * from outside. They are therefore siblings of the `<button>` within the `BemRootNodeFC` wrapper.
  */
-export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
+export const ButtonFC: FC<FunctionalComponentProps<ButtonApi> & ButtonFcAttributes> = (fcProps) => {
+	const { ariaCurrent, ...props } = fcProps;
 	const {
 		accessKey,
 		ariaControls,
@@ -95,6 +106,7 @@ export const ButtonFC: FC<FunctionalComponentProps<ButtonApi>> = (props) => {
 				ref={refButton}
 				accessKey={accessKey || undefined}
 				aria-controls={ariaControls || undefined}
+				aria-current={ariaCurrent || undefined}
 				aria-describedby={hasAriaDescription ? ariaDescriptionId : undefined}
 				aria-expanded={ariaExpanded || undefined}
 				aria-haspopup={ariaHasPopup || undefined}

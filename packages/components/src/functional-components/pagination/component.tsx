@@ -91,8 +91,9 @@ export const PaginationContentFC: FC<PaginationFCProps> = (props) => {
 						{...getButtonFcProps(
 							`page-${item}`,
 							{ _ariaDescription: ariaDescription, _customClass: customClass, _label: pageText },
-							{ 'aria-current': 'page', class: `${paginationBem('button', { selected: true })} selected` },
+							{ class: `${paginationBem('button', { selected: true })} selected` },
 						)}
+						ariaCurrent="page"
 					/>
 				) : (
 					<ButtonFC
