@@ -107,6 +107,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 			this.tooltipBehavior.initContext(this.tooltipAnchor);
 			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
 		}
+		/* `focusout` bubbles out of the shadow tree, so this also fires for the blurs of the field
+		   buttons — the input blur alone cannot tell whether the focus left the whole field. */
+		this.host?.addEventListener('focusout', this.handleHostFocusOut);
 	}
 
 	/**
@@ -143,6 +146,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 
 	/** Call from `disconnectedCallback`. */
 	protected destroyFormField(): void {
+		this.host?.removeEventListener('focusout', this.handleHostFocusOut);
 		this.tooltipBehavior.destroy();
 		this.smartButton.destroy();
 		this.infoPopover.destroy();
@@ -334,6 +338,17 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 			this.focusEventSent = false;
 		}
 	}
+
+	/**
+	 * `focusout` bubbles out of the shadow tree, so this fires for the input and the field buttons
+	 * alike; only a focus leaving the host sends the field blur.
+	 */
+	private readonly handleHostFocusOut = (event: FocusEvent): void => {
+		const host = this.host;
+		if (host && !(host.contains(event.relatedTarget as Node) || host === event.relatedTarget)) {
+			this.handleFocusLeave(event);
+		}
+	};
 
 	protected readonly handleKeyDown = (event: KeyboardEvent): void => {
 		this.emit(KolEvent.keydown);
