@@ -253,7 +253,12 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 			const selected = Math.min(Math.max(this.getRenderProp('selected'), 0), tabs.length - 1);
 			const nextTab = tabs[selected]._disabled ? this.findNextActiveTabIndex(selected, tabs, 1) : selected;
 			this.setRenderProp('selected', nextTab);
-			this.focusTabById(nextTab);
+			// Focus moves only if it already sits inside the tab list: application-side updates of
+			// `_tabs` and `_selected` must not pull the focus out of whatever the user interacts with.
+			// Keyboard and pointer selection set the focus themselves (`selectNextTabEvent`, `onSelect`).
+			if (this.rootElement?.querySelector(':focus') !== null) {
+				this.focusTabById(nextTab);
+			}
 		}
 	}
 
