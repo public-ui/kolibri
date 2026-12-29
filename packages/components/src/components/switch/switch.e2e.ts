@@ -218,7 +218,7 @@ test.describe(COMPONENT_NAME, () => {
 		fillAction: async (input) => {
 			await input.check();
 		},
-		inputSelector: 'input.kol-checkbox__input',
+		inputSelector: 'input.kol-checkbox-control__input',
 		pinned: {
 			edit: [
 				kolEvent('focus'),

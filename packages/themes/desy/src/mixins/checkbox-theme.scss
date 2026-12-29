@@ -35,7 +35,7 @@
 			order: 1;
 		}
 
-		.kol-checkbox--disabled {
+		.kol-checkbox-control--disabled {
 			opacity: 1;
 		}
 
@@ -50,7 +50,7 @@
 				align-self: flex-start;
 			}
 
-			.kol-checkbox {
+			.kol-checkbox-control {
 				width: unset;
 				min-width: 0;
 				height: unset;
@@ -63,7 +63,7 @@
 		}
 
 		&--variant-default {
-			.kol-checkbox {
+			.kol-checkbox-control {
 				.kol-input {
 					@include kol-checkbox;
 				}
@@ -75,7 +75,7 @@
 		}
 
 		&--variant-switch {
-			.kol-checkbox .kol-icon {
+			.kol-checkbox-control .kol-icon {
 				display: none;
 			}
 

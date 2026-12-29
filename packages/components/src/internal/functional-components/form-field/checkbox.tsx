@@ -8,7 +8,7 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import { IconFC } from '../icon/component';
 import { InputFC, type InputFCProps } from './input';
 
-const checkboxBem = bem.forBlock('kol-checkbox');
+const checkboxBem = bem.forBlock('kol-checkbox-control');
 
 type MsgTypeModifier = 'default' | 'error' | 'info' | 'success' | 'warning';
 
@@ -25,7 +25,7 @@ export const CheckboxFC: FC<CheckboxFCProps> = ({ class: classNames, variant = '
 	return (
 		<BemRootNodeFC
 			component="label"
-			block="kol-checkbox"
+			block="kol-checkbox-control"
 			modifiers={{
 				'variant-button': variant === 'button',
 				'variant-default': variant === 'default',

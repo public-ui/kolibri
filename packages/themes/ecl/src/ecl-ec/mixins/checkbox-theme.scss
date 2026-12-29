@@ -29,7 +29,7 @@
 	}
 
 	.kol-checkbox__field-control--variant-default {
-		@include checkbox('kol-checkbox');
+		@include checkbox('kol-checkbox-control');
 	}
 
 	.kol-field-control {
@@ -53,7 +53,7 @@
 		}
 	}
 
-	.kol-checkbox--variant-switch {
+	.kol-checkbox-control--variant-switch {
 		.kol-input {
 			border-color: var(--kol-checkbox-color);
 			border-radius: 16px;
@@ -68,7 +68,7 @@
 			color: var(--kol-checkbox-color);
 		}
 
-		&.kol-checkbox--checked {
+		&.kol-checkbox-control--checked {
 			.kol-input::before {
 				background-color: var(--kol-checkbox-color);
 			}

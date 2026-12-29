@@ -14,7 +14,7 @@
 		}
 	}
 
-	.kol-checkbox {
+	.kol-checkbox-control {
 		display: flex;
 		position: relative;
 		align-items: center;
@@ -41,7 +41,7 @@
 	/**
 	 * Variant: Checkbox
 	 */
-	.kol-checkbox--variant-default {
+	.kol-checkbox-control--variant-default {
 		position: relative;
 		min-width: var(--a11y-min-size);
 		min-height: var(--a11y-min-size);
@@ -61,8 +61,8 @@
 			height: to-rem(22);
 		}
 
-		&.kol-checkbox--checked,
-		&.kol-checkbox--indeterminate {
+		&.kol-checkbox-control--checked,
+		&.kol-checkbox-control--indeterminate {
 			.kol-icon {
 				display: block;
 			}
@@ -72,7 +72,7 @@
 	/**
 	 * Variant: Switch
 	 */
-	.kol-checkbox--variant-switch {
+	.kol-checkbox-control--variant-switch {
 		position: relative;
 
 		.kol-input {
@@ -118,11 +118,11 @@
 			transition: 0.5s;
 		}
 
-		&.kol-checkbox--checked .kol-icon {
+		&.kol-checkbox-control--checked .kol-icon {
 			transform: translate(1.5em, -50%);
 		}
 
-		&.kol-checkbox--indeterminate .kol-icon {
+		&.kol-checkbox-control--indeterminate .kol-icon {
 			transform: translate(0.75em, -50%);
 		}
 	}
@@ -130,7 +130,7 @@
 	/**
 	 * Variant: Button
 	 */
-	.kol-checkbox--variant-button {
+	.kol-checkbox-control--variant-button {
 		min-width: var(--a11y-min-size);
 
 		.kol-icon {

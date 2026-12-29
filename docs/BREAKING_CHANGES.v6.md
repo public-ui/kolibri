@@ -38,6 +38,11 @@ The component is a theming contract change as well: the shadow DOM classes move 
 | `kol-input-checkbox--label-align-*`    | `kol-checkbox--label-align-*`    |
 | `kol-input-checkbox__field-control`    | `kol-checkbox__field-control`    |
 | `kol-input-checkbox__field-control--*` | `kol-checkbox__field-control--*` |
+| `kol-checkbox`                         | `kol-checkbox-control`           |
+| `kol-checkbox--*`                      | `kol-checkbox-control--*`        |
+| `kol-checkbox__icon`                   | `kol-checkbox-control__icon`     |
+| `kol-checkbox__input`                  | `kol-checkbox-control__input`    |
 
-Themes that style the old classes have to rename their selectors. The themes of this repository are
-adapted in the same change; the inner label already rendered the `kol-checkbox` classes and keeps them.
+`kol-checkbox` now names the whole field, and the label around the native checkbox is `kol-checkbox-control`.
+Themes that style the old classes have to rename their selectors, the inner block first. The migration tool
+renames both blocks in stylesheets.

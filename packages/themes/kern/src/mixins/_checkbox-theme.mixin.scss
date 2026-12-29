@@ -29,7 +29,7 @@
 	.kol-field-control {
 		gap: var(--kern-metric-space-small) var(--kern-metric-space-default);
 
-		&--error .kol-checkbox .kol-input {
+		&--error .kol-checkbox-control .kol-input {
 			background: var(--kern-color-feedback-danger-background);
 			outline-color: var(--kern-color-feedback-danger);
 			border-color: var(--kern-color-feedback-danger);
@@ -61,7 +61,7 @@
 		}
 	}
 
-	.kol-checkbox--variant-switch {
+	.kol-checkbox-control--variant-switch {
 		.kol-icon {
 			top: to-rem(14);
 			left: to-rem(2);
@@ -115,11 +115,11 @@
 			}
 		}
 
-		&.kol-checkbox--checked .kol-icon {
+		&.kol-checkbox-control--checked .kol-icon {
 			transform: translate(2em, -50%);
 		}
 
-		&.kol-checkbox--indeterminate .kol-icon {
+		&.kol-checkbox-control--indeterminate .kol-icon {
 			transform: translate(1em, -50%);
 		}
 	}

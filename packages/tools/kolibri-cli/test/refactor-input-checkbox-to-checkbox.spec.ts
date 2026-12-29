@@ -2,6 +2,7 @@ import fs from 'fs';
 import assert from 'node:assert';
 import os from 'os';
 import path from 'path';
+import { ScssRenameBlockTask } from '../src/migrate/runner/tasks/common/ScssRenameBlockTask';
 import { RenameTagNameKolInputCheckboxToKolCheckbox } from '../src/migrate/runner/tasks/v6/checkbox';
 import { RenameCheckboxVariantToTagNameTask } from '../src/migrate/runner/tasks/v6/checkbox-variant';
 import { v6Tasks } from '../src/migrate/runner/tasks/v6/index';
@@ -38,14 +39,20 @@ describe('RenameTagNameKolInputCheckboxToKolCheckbox', () => {
 		assert.ok(!content.includes('KolInputCheckbox'));
 	});
 
-	it('renames the checkbox block and its elements and modifiers in stylesheets', () => {
+	it('renames the block of the field and the block of the inner label in stylesheets without mixing them', () => {
 		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
 		const scssPath = path.join(tmpDir, 'theme.scss');
-		fs.writeFileSync(scssPath, '.kol-input-checkbox { color: red; }\n.kol-input-checkbox__field-control--variant-switch { color: blue; }');
+		fs.writeFileSync(
+			scssPath,
+			'.kol-input-checkbox { color: red; }\n.kol-input-checkbox__field-control--variant-switch { color: blue; }\n.kol-checkbox--checked .kol-checkbox__icon { color: green; }',
+		);
 
-		v6Tasks.find((task) => task.getIdentifier() === 'kol-input-checkbox-rename-block-kol-checkbox')?.run(tmpDir);
+		v6Tasks.filter((task) => task instanceof ScssRenameBlockTask).forEach((task) => task.run(tmpDir));
 
-		assert.strictEqual(fs.readFileSync(scssPath, 'utf8'), '.kol-checkbox { color: red; }\n.kol-checkbox__field-control--variant-switch { color: blue; }');
+		assert.strictEqual(
+			fs.readFileSync(scssPath, 'utf8'),
+			'.kol-checkbox { color: red; }\n.kol-checkbox__field-control--variant-switch { color: blue; }\n.kol-checkbox-control--checked .kol-checkbox-control__icon { color: green; }',
+		);
 	});
 
 	it('leaves the dedicated tags and other components untouched', () => {

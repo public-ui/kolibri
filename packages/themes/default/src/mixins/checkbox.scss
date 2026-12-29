@@ -36,7 +36,7 @@
 		}
 	}
 
-	.kol-checkbox {
+	.kol-checkbox-control {
 		.kol-input {
 			@include kol-typography-body;
 			background-color: var(--color-light);
@@ -74,12 +74,12 @@
 			}
 		}
 
-		&.kol-checkbox--disabled {
+		&.kol-checkbox-control--disabled {
 			opacity: 0.5;
 		}
 	}
 
-	.kol-checkbox--variant-default {
+	.kol-checkbox-control--variant-default {
 		width: initial;
 		min-width: initial;
 
@@ -110,7 +110,7 @@
 		}
 	}
 
-	.kol-checkbox--variant-switch {
+	.kol-checkbox-control--variant-switch {
 		.kol-icon {
 			// The base layer paints the switch icon black; it sits on the `--color-light` knob.
 			color: var(--color-ink);
@@ -159,11 +159,11 @@
 			}
 		}
 
-		&.kol-checkbox--checked .kol-icon {
+		&.kol-checkbox-control--checked .kol-icon {
 			transform: translate(2em, -50%);
 		}
 
-		&.kol-checkbox--indeterminate .kol-icon {
+		&.kol-checkbox-control--indeterminate .kol-icon {
 			transform: translate(1em, -50%);
 		}
 	}

@@ -157,6 +157,11 @@ export type KoliBriComponentsBemSchema = {
 			'field-control': {
 				modifiers: Set<'checked' | 'indeterminate' | 'variant-button' | 'variant-default' | 'variant-switch'>;
 			};
+		};
+		modifiers: Set<'checked' | 'indeterminate' | 'label-align-left' | 'label-align-right' | 'variant-button' | 'variant-default' | 'variant-switch'>;
+	};
+	'kol-checkbox-control': {
+		elements: {
 			icon: {
 				modifiers: null;
 			};
@@ -171,8 +176,6 @@ export type KoliBriComponentsBemSchema = {
 			| 'error'
 			| 'indeterminate'
 			| 'info'
-			| 'label-align-left'
-			| 'label-align-right'
 			| 'required'
 			| 'success'
 			| 'touched'
@@ -1068,6 +1071,11 @@ const BEM: KoliBriComponentsBemSchema = {
 	'kol-checkbox': {
 		elements: {
 			'field-control': { modifiers: new Set(['checked', 'indeterminate', 'variant-button', 'variant-default', 'variant-switch']) },
+		},
+		modifiers: new Set(['checked', 'indeterminate', 'label-align-left', 'label-align-right', 'variant-button', 'variant-default', 'variant-switch']),
+	},
+	'kol-checkbox-control': {
+		elements: {
 			icon: { modifiers: null },
 			input: { modifiers: null },
 		},
@@ -1078,8 +1086,6 @@ const BEM: KoliBriComponentsBemSchema = {
 			'error',
 			'indeterminate',
 			'info',
-			'label-align-left',
-			'label-align-right',
 			'required',
 			'success',
 			'touched',

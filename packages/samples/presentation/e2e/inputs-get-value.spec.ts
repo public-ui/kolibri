@@ -14,7 +14,7 @@ test.describe('inputs-get-value', () => {
 
 	test('KolCheckbox (value)', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-inputCheckboxString');
-		const input = scenario.locator('.kol-checkbox__input');
+		const input = scenario.locator('.kol-checkbox-control__input');
 		await expect(input).toHaveCount(1);
 		await input.click();
 		await scenario.getByRole('button').last().click();
@@ -23,7 +23,7 @@ test.describe('inputs-get-value', () => {
 
 	test('KolCheckbox (boolean)', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-inputCheckboxBoolean');
-		const input = scenario.locator('.kol-checkbox__input');
+		const input = scenario.locator('.kol-checkbox-control__input');
 		await expect(input).toHaveCount(1);
 		await input.click();
 		await scenario.getByRole('button').last().click();

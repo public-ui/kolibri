@@ -240,7 +240,7 @@ test.describe(COMPONENT_NAME, () => {
 		// preventDefault() is called, preventing a spurious blur→focus cycle.
 		const defaultPrevented = await page.evaluate(() => {
 			const host = document.querySelector('kol-checkbox');
-			const checkboxLabel = host?.shadowRoot?.querySelector('label.kol-checkbox');
+			const checkboxLabel = host?.shadowRoot?.querySelector('label.kol-checkbox-control');
 			if (!checkboxLabel) return null;
 			const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
 			checkboxLabel.dispatchEvent(event);
@@ -333,7 +333,7 @@ test.describe(COMPONENT_NAME, () => {
 		fillAction: async (input) => {
 			await input.check();
 		},
-		inputSelector: 'input.kol-checkbox__input',
+		inputSelector: 'input.kol-checkbox-control__input',
 		pinned: {
 			edit: [
 				kolEvent('focus'),
