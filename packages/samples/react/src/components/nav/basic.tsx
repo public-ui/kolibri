@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { KolInputCheckbox, KolNav } from '@public-ui/react';
+import { KolCheckbox, KolNav } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 import { LINKS, LINKS_SUB_ACTIVE, LINKS_WITHOUT_SUBMENU } from './links';
@@ -20,7 +20,7 @@ export const NavBasic: FC = () => {
 
 			<section className="grid gap-8">
 				<section>
-					<KolInputCheckbox
+					<KolCheckbox
 						_label="Show icons when expanded"
 						_checked={hasIconsWhenExpanded}
 						_on={{
@@ -28,7 +28,7 @@ export const NavBasic: FC = () => {
 								setHasIconsWhenExpanded(value as boolean);
 							},
 						}}
-					></KolInputCheckbox>
+					></KolCheckbox>
 				</section>
 				<SampleBlock id="navigation-submenu" heading="Navigation without submenu" fitContent>
 					<KolNav

@@ -258,7 +258,7 @@ exports[`kol-table-stateless should render with _label="Table with horizontal an
                 <form>
                   <div class="kol-table-settings__columns">
                     <div class="kol-table-settings__column">
-                      <kol-input-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-input-checkbox>
+                      <kol-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-checkbox>
                       <span class="kol-table-settings__column-label">
                         Header1
                       </span>
@@ -315,7 +315,7 @@ exports[`kol-table-stateless should render with _label="Table with horizontal an
                       </div>
                     </div>
                     <div class="kol-table-settings__column">
-                      <kol-input-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-input-checkbox>
+                      <kol-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-checkbox>
                       <span class="kol-table-settings__column-label">
                         Header2
                       </span>
@@ -372,7 +372,7 @@ exports[`kol-table-stateless should render with _label="Table with horizontal an
                       </div>
                     </div>
                     <div class="kol-table-settings__column">
-                      <kol-input-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-input-checkbox>
+                      <kol-checkbox _checked="" _hidelabel="" _label="kol-table-settings-column-hidable" _value=""></kol-checkbox>
                       <span class="kol-table-settings__column-label">
                         Header3
                       </span>

@@ -154,6 +154,9 @@ export type KoliBriComponentsBemSchema = {
 	};
 	'kol-checkbox': {
 		elements: {
+			'field-control': {
+				modifiers: Set<'checked' | 'indeterminate' | 'variant-button' | 'variant-default' | 'variant-switch'>;
+			};
 			icon: {
 				modifiers: null;
 			};
@@ -168,6 +171,8 @@ export type KoliBriComponentsBemSchema = {
 			| 'error'
 			| 'indeterminate'
 			| 'info'
+			| 'label-align-left'
+			| 'label-align-right'
 			| 'required'
 			| 'success'
 			| 'touched'
@@ -366,14 +371,6 @@ export type KoliBriComponentsBemSchema = {
 	};
 	'kol-input': {
 		modifiers: Set<'default' | 'disabled' | 'error' | 'info' | 'readonly' | 'required' | 'success' | 'touched' | 'warning'>;
-	};
-	'kol-input-checkbox': {
-		elements: {
-			'field-control': {
-				modifiers: Set<'checked' | 'indeterminate' | 'variant-button' | 'variant-default' | 'variant-switch'>;
-			};
-		};
-		modifiers: Set<'checked' | 'indeterminate' | 'label-align-left' | 'label-align-right' | 'variant-button' | 'variant-default' | 'variant-switch'>;
 	};
 	'kol-input-color': {
 		elements: {
@@ -1070,6 +1067,7 @@ const BEM: KoliBriComponentsBemSchema = {
 	},
 	'kol-checkbox': {
 		elements: {
+			'field-control': { modifiers: new Set(['checked', 'indeterminate', 'variant-button', 'variant-default', 'variant-switch']) },
 			icon: { modifiers: null },
 			input: { modifiers: null },
 		},
@@ -1080,6 +1078,8 @@ const BEM: KoliBriComponentsBemSchema = {
 			'error',
 			'indeterminate',
 			'info',
+			'label-align-left',
+			'label-align-right',
 			'required',
 			'success',
 			'touched',
@@ -1213,12 +1213,6 @@ const BEM: KoliBriComponentsBemSchema = {
 	},
 	'kol-input': {
 		modifiers: new Set(['default', 'disabled', 'error', 'info', 'readonly', 'required', 'success', 'touched', 'warning']),
-	},
-	'kol-input-checkbox': {
-		elements: {
-			'field-control': { modifiers: new Set(['checked', 'indeterminate', 'variant-button', 'variant-default', 'variant-switch']) },
-		},
-		modifiers: new Set(['checked', 'indeterminate', 'label-align-left', 'label-align-right', 'variant-button', 'variant-default', 'variant-switch']),
 	},
 	'kol-input-color': {
 		elements: {

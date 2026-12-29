@@ -1,5 +1,5 @@
-@use '../mixins/input-checkbox-theme.mixin' as *;
+@use '../mixins/checkbox-theme.mixin' as *;
 
 @layer kol-theme-component {
-	@include kol-input-checkbox-theme;
+	@include kol-checkbox-theme;
 }

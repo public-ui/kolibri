@@ -13,7 +13,7 @@ import { applyColorScheme, getInitialColorScheme } from '../../shared/model';
 				<span class="app-hero-badge">{{ 'WCAG 2.2 + BITV 2.0' }}</span>
 			</div>
 			<label class="app-hero-switch">
-				<kol-input-checkbox id="dark-switch" _label="Dark mode" [_checked]="dark()" [_on]="switchHandler" _variant="switch"></kol-input-checkbox>
+				<kol-checkbox id="dark-switch" _label="Dark mode" [_checked]="dark()" [_on]="switchHandler" _variant="switch"></kol-checkbox>
 			</label>
 			<h1 class="app-hero-title">{{ 'KoliBri ♥ your framework.' }}</h1>
 			<p>{{ intro }}</p>

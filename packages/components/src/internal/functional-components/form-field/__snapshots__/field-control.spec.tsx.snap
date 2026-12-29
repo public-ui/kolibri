@@ -81,7 +81,7 @@ exports[`FieldControlFC renders a hint 1`] = `
 `;
 
 exports[`FieldControlFC renders a merged class 1`] = `
-<div class="kol-field-control kol-input-checkbox__field-control">
+<div class="kol-checkbox__field-control kol-field-control">
   <div class="kol-field-control__input">
     <input>
   </div>

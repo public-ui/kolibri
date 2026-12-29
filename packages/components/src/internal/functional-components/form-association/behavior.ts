@@ -25,8 +25,8 @@ const NODE_TYPE_DOCUMENT_FRAGMENT = 11;
  * form element. A spec pins the list against the tag registry.
  */
 export const ASSOCIATED_TAG_NAMES = new Set([
+	'KOL-CHECKBOX',
 	'KOL-COMBOBOX',
-	'KOL-INPUT-CHECKBOX',
 	'KOL-INPUT-COLOR',
 	'KOL-INPUT-DATE',
 	'KOL-INPUT-EMAIL',

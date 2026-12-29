@@ -1,12 +1,12 @@
 import { NgForOf } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { KolInputCheckbox, KolInputNumber, KolInputText } from '@public-ui/angular-v22';
+import { KolCheckbox, KolInputNumber, KolInputText } from '@public-ui/angular-v22';
 import { NUMBER_OF_INPUTS } from '../../shares/constants';
 
 @Component({
 	selector: 'app-kolibri-view',
 	standalone: true,
-	imports: [KolInputText, KolInputNumber, KolInputCheckbox, NgForOf],
+	imports: [KolInputText, KolInputNumber, KolCheckbox, NgForOf],
 	templateUrl: './kolibri-view.component.html',
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

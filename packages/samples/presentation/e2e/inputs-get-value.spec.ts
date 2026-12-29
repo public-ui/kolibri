@@ -12,7 +12,7 @@ test.describe('inputs-get-value', () => {
 		expect(await scenario.locator('pre').innerText()).toBe('"Hello Playwright!"');
 	});
 
-	test('KolInputCheckbox (value)', async ({ page }) => {
+	test('KolCheckbox (value)', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-inputCheckboxString');
 		const input = scenario.locator('.kol-checkbox__input');
 		await expect(input).toHaveCount(1);
@@ -21,7 +21,7 @@ test.describe('inputs-get-value', () => {
 		expect(await scenario.locator('pre').innerText()).toBe('"Checkbox True Value"');
 	});
 
-	test('KolInputCheckbox (boolean)', async ({ page }) => {
+	test('KolCheckbox (boolean)', async ({ page }) => {
 		const scenario = page.getByTestId('scenario-inputCheckboxBoolean');
 		const input = scenario.locator('.kol-checkbox__input');
 		await expect(input).toHaveCount(1);

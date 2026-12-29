@@ -6,12 +6,12 @@ import breadcrumbCss from './components/breadcrumb.scss';
 import buttonLinkCss from './components/button-link.scss';
 import buttonCss from './components/button.scss';
 import cardCss from './components/card.scss';
+import checkboxCss from './components/checkbox.scss';
 import ComboboxCss from './components/combobox.scss';
 import detailsCss from './components/details.scss';
 import drawerCss from './components/drawer.scss';
 import formCss from './components/form.scss';
 import headingCss from './components/heading.scss';
-import inputCheckboxCss from './components/input-checkbox.scss';
 import inputColorCss from './components/input-color.scss';
 import inputDateCss from './components/input-date.scss';
 import inputEmailCss from './components/input-email.scss';
@@ -54,12 +54,12 @@ export const ECL_EU = KoliBri.createTheme('ecl-eu', {
 	'KOL-BUTTON': buttonCss,
 	'KOL-BUTTON-LINK': buttonLinkCss,
 	'KOL-CARD': cardCss,
+	'KOL-CHECKBOX': checkboxCss,
 	'KOL-COMBOBOX': ComboboxCss,
 	'KOL-DETAILS': detailsCss,
 	'KOL-DRAWER': drawerCss,
 	'KOL-FORM': formCss,
 	'KOL-HEADING': headingCss,
-	'KOL-INPUT-CHECKBOX': inputCheckboxCss,
 	'KOL-INPUT-COLOR': inputColorCss,
 	'KOL-INPUT-DATE': inputDateCss,
 	'KOL-INPUT-EMAIL': inputEmailCss,

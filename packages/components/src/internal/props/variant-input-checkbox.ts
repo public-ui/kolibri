@@ -5,7 +5,7 @@ import { createPropDefinition } from './helpers/factory';
 import { normalizeString } from './helpers/normalizers';
 
 /**
- * Variant prop of `kol-input-checkbox`
+ * Variant prop of `kol-checkbox`
  *
  * Description:
  * Presents the checkbox as box (`default`), as switch (`switch`) or as toggle button (`button`).

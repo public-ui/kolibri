@@ -7,7 +7,7 @@ const iconKeys = ['checked', 'indeterminate', 'unchecked'] as const;
 const isIconClass = (value: unknown): boolean => typeof value === 'string' && value.length > 0;
 
 /**
- * Icons prop of `kol-input-checkbox`
+ * Icons prop of `kol-checkbox`
  *
  * Description:
  * Icon classes of the three checkbox states. A value sets at least one of them; the field merges it

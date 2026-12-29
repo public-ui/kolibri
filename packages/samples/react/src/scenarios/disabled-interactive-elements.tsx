@@ -3,8 +3,8 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolDetails,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -119,26 +119,24 @@ export const DisabledInteractiveElements: FC = () => {
 						</KolDetails>
 					</div>
 				</KolCard>
-				{[KolInputCheckbox, KolInputColor, KolInputDate, KolInputEmail, KolInputFile, KolInputNumber, KolInputPassword, KolInputRange, KolInputText].map(
-					(Input) => {
-						const render = (
-							Input as typeof KolInputCheckbox & {
-								render: { displayName: string };
-							}
-						).render;
-						const name = render.displayName;
-						return (
-							<KolCard key={name} _label={name} _level={0}>
-								<div className="grid gap-4">
-									<Input _label="Label" />
-									<Input _disabled _label="Label" />
-									<Input _hideLabel _label="Label" />
-									<Input _disabled _hideLabel _label="Label" />
-								</div>
-							</KolCard>
-						);
-					},
-				)}
+				{[KolCheckbox, KolInputColor, KolInputDate, KolInputEmail, KolInputFile, KolInputNumber, KolInputPassword, KolInputRange, KolInputText].map((Input) => {
+					const render = (
+						Input as typeof KolCheckbox & {
+							render: { displayName: string };
+						}
+					).render;
+					const name = render.displayName;
+					return (
+						<KolCard key={name} _label={name} _level={0}>
+							<div className="grid gap-4">
+								<Input _label="Label" />
+								<Input _disabled _label="Label" />
+								<Input _hideLabel _label="Label" />
+								<Input _disabled _hideLabel _label="Label" />
+							</div>
+						</KolCard>
+					);
+				})}
 				{[KolInputRadio, KolSelect].map((Input) => {
 					const render = (
 						Input as typeof KolInputRadio & {

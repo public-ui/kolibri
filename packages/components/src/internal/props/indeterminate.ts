@@ -4,7 +4,7 @@ import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
 
 /**
- * Indeterminate prop of `kol-input-checkbox`
+ * Indeterminate prop of `kol-checkbox`
  *
  * Description:
  * Shows the mixed state, e.g. for a "select all" checkbox of a partial selection. It does not change

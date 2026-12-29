@@ -22,7 +22,7 @@ export const TAGS = [
 	'kol-heading',
 	'kol-icon',
 	'kol-image',
-	'kol-input-checkbox',
+	'kol-checkbox',
 	'kol-input-color',
 	'kol-input-date',
 	'kol-input-email',

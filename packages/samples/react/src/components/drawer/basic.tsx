@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react';
+import { KolButton, KolCheckbox, KolDrawer } from '@public-ui/react';
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
 
@@ -30,7 +30,7 @@ export const DrawerBasic: FC = () => {
 
 			<DrawerRadioAlign value={align} onChange={(_, value) => setAlign(value as AlignPropType)} />
 
-			<KolInputCheckbox
+			<KolCheckbox
 				_label="Drawer has closer"
 				className="mb-4"
 				_checked={hasCloser}

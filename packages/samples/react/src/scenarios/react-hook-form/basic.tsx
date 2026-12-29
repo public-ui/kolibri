@@ -1,8 +1,8 @@
 import type { ErrorListPropType } from '@public-ui/components';
 import { KolButton, KolForm } from '@public-ui/react';
 import {
+	KolCheckboxController,
 	KolComboboxController,
-	KolInputCheckboxController,
 	KolInputColorController,
 	KolInputDateController,
 	KolInputEmailController,
@@ -224,7 +224,7 @@ export const RHFBasic: FC = () => {
 						_options={genderOptions}
 						_required
 					/>
-					<KolInputCheckboxController
+					<KolCheckboxController
 						name="termsAccepted"
 						id="termsAccepted"
 						control={control}

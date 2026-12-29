@@ -28,3 +28,21 @@ The `_variant` values `switch` and `button` of `kol-input-checkbox` are deprecat
 
 The migration tool of `@public-ui/kolibri-cli` renames these tags. Bound values such as `_variant={variant}`
 have to be changed by hand.
+
+## Checkbox renamed to `kol-checkbox`
+
+The tag `kol-input-checkbox` is renamed to `kol-checkbox`. The migration tool of `@public-ui/kolibri-cli`
+renames the tag in markup and JSX.
+
+The component is a theming contract change as well: the shadow DOM classes move with the tag name.
+
+| Old class                              | New class                        |
+| -------------------------------------- | -------------------------------- |
+| `kol-input-checkbox`                   | `kol-checkbox`                   |
+| `kol-input-checkbox--variant-*`        | `kol-checkbox--variant-*`        |
+| `kol-input-checkbox--label-align-*`    | `kol-checkbox--label-align-*`    |
+| `kol-input-checkbox__field-control`    | `kol-checkbox__field-control`    |
+| `kol-input-checkbox__field-control--*` | `kol-checkbox__field-control--*` |
+
+Themes that style the old classes have to rename their selectors. The themes of this repository are
+adapted in the same change; the inner label already rendered the `kol-checkbox` classes and keeps them.

@@ -5,8 +5,8 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolCombobox,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -109,7 +109,7 @@ export const InputsGetValue: FC = () => {
 
 					<section className="w-full flex flex-col">
 						<KolCard _label="Sample options" className="block ha mb-8">
-							<KolInputCheckbox
+							<KolCheckbox
 								_label="Log events to console"
 								_value={true}
 								_checked={eventLoggerActive}
@@ -121,10 +121,10 @@ export const InputsGetValue: FC = () => {
 							<Scenario testId="scenario-inputText" InputComponent={KolInputText} inputProps={{ _label: 'InputText' }} />
 							<Scenario
 								testId="scenario-inputCheckboxString"
-								InputComponent={KolInputCheckbox}
-								inputProps={{ _label: 'KolInputCheckbox (value)', _value: 'Checkbox True Value' }}
+								InputComponent={KolCheckbox}
+								inputProps={{ _label: 'KolCheckbox (value)', _value: 'Checkbox True Value' }}
 							/>
-							<Scenario testId="scenario-inputCheckboxBoolean" InputComponent={KolInputCheckbox} inputProps={{ _label: 'KolInputCheckbox (boolean)' }} />
+							<Scenario testId="scenario-inputCheckboxBoolean" InputComponent={KolCheckbox} inputProps={{ _label: 'KolCheckbox (boolean)' }} />
 							<Scenario testId="scenario-inputColor" InputComponent={KolInputColor} inputProps={{ _label: 'KolInputColor' }} />
 							<Scenario testId="scenario-inputDate" InputComponent={KolInputDate} inputProps={{ _label: 'KolInputDate' }} />
 							<Scenario testId="scenario-inputEmail" InputComponent={KolInputEmail} inputProps={{ _label: 'KolInputEmail' }} />

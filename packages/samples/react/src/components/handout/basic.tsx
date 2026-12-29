@@ -8,10 +8,10 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolDetails,
 	KolForm,
 	KolHeading,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -449,11 +449,11 @@ export const HandoutBasic: FC = () => {
 							<KolInputRadio className="herr-frau" _options="[{'label':'Mr.','value':0},{'label':'Mrs.','value':1}]" _value="1" _label={`Salutation`} />
 							<div className="grid gap-4">
 								<KolInputRadio _orientation="horizontal" _options="[{'label':'Mr.','value':0},{'label':'Mrs.','value':1}]" _value="0" _label={`Salutation`} />
-								<KolInputCheckbox _label="">
+								<KolCheckbox _label="">
 									<span slot="expert">
 										I accept the <KolAbbr>AGB</KolAbbr>.
 									</span>
-								</KolInputCheckbox>
+								</KolCheckbox>
 							</div>
 							<KolTextarea _rows={4} _label={`Textarea`} />
 						</div>

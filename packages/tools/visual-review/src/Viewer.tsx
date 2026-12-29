@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
-import { KolInputCheckbox, KolInputRadio, KolInputRange } from '@public-ui/react';
+import { KolCheckbox, KolInputRadio, KolInputRange } from '@public-ui/react';
 
 import { isChecked } from './checkbox';
 import { needsDecision } from './decision';
@@ -216,7 +216,7 @@ export function Viewer({ entry, base, mode, zoom, fit, onModeChange, onZoomChang
 					)}
 					<div className="toolbar-zoom">
 						<KolInputRange _label="Zoom (factor)" _min={0.25} _max={8} _step={0.25} _value={zoom} _on={rangeInputCallbacks(0.25, 8, onZoomChange)} />
-						<KolInputCheckbox _label="Shrink to fit" _checked={fit} _on={{ onInput: (_event, value) => onFitChange(isChecked(value)) }} />
+						<KolCheckbox _label="Shrink to fit" _checked={fit} _on={{ onInput: (_event, value) => onFitChange(isChecked(value)) }} />
 						{widest > 0 && <span className="toolbar-scale">Shown at {Math.round(scale * 100)} %</span>}
 					</div>
 				</div>

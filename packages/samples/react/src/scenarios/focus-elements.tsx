@@ -6,10 +6,10 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolCombobox,
 	KolDetails,
 	KolHeading,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -60,7 +60,7 @@ const getFocusElements = () => {
 			detailed details
 		</KolDetails>
 	));
-	focusElements.set('inputCheckbox', (_, ref) => <KolInputCheckbox className="w-full" _name="checkbox" _label="Checkbox" ref={ref} />);
+	focusElements.set('inputCheckbox', (_, ref) => <KolCheckbox className="w-full" _name="checkbox" _label="Checkbox" ref={ref} />);
 	focusElements.set('inputColor', (_, ref) => <KolInputColor className="w-full" _name="color" _label="Color" ref={ref} />);
 	focusElements.set('inputDate', (_, ref) => <KolInputDate className="w-full" _name="date" _label="Date" ref={ref} />);
 	focusElements.set('inputEmail', (_, ref) => <KolInputEmail className="w-full" _name="email" _label="Email" ref={ref} />);

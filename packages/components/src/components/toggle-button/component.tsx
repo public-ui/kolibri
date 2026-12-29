@@ -2,7 +2,7 @@ import type { JSX } from '@stencil/core';
 import { Component, Element, h, Host } from '@stencil/core';
 
 import type { InputCheckboxVariantPropType } from '../../schema/props';
-import { BaseCheckboxWebComponent } from '../input-checkbox/base';
+import { BaseCheckboxWebComponent } from '../checkbox/base';
 
 /**
  * The **ToggleButton** component toggles a single state between pressed and not pressed. It is
@@ -10,7 +10,7 @@ import { BaseCheckboxWebComponent } from '../input-checkbox/base';
  * button showing the icon of the current state.
  *
  * It reuses the rendering and styling of the toggle button family: the DOM and the classes match
- * `kol-input-checkbox` with the variant `button`, so themes style the family once.
+ * `kol-checkbox` with the variant `button`, so themes style the family once.
  *
  * @slot - The label of the input field.
  * @slot expert - Custom label content, e.g. for rich text or icons. https://public-ui.github.io/docs/concepts/expert-slot

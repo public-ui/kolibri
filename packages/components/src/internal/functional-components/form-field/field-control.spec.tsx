@@ -19,7 +19,7 @@ describe('FieldControlFC', () => {
 		['no hint', { hint: 'Hint', renderNoHint: true }],
 		['disabled, required and read-only', { disabled: true, readOnly: true, required: true }],
 		['a touched error', { msg: error, touched: true }],
-		['a merged class', { class: 'kol-input-checkbox__field-control' }],
+		['a merged class', { class: 'kol-checkbox__field-control' }],
 	])('renders %s', async (_, props) => {
 		const page = await renderFunctionalComponentToSpecPage(() => (
 			<FieldControlFC id="id" label="Label" refTooltip={noop} {...props}>

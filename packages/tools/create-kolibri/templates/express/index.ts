@@ -59,7 +59,7 @@ function fieldMarkup(field: (typeof FIELDS)[number]): string {
 	const base = ` id="${id}" _id="${id}" _label="${field.label}" _name="${field.name}" _touched="true"${field.required ? ' _required' : ''}${field.hint ? ` _hint="${field.hint}"` : ''}`;
 	switch (field.kind) {
 		case 'checkbox':
-			return `<kol-input-checkbox${base}></kol-input-checkbox>`;
+			return `<kol-checkbox${base}></kol-checkbox>`;
 		case 'date':
 			return `<kol-input-date${base}></kol-input-date>`;
 		case 'email':
@@ -154,7 +154,7 @@ void (async () => {
 				<span class="app-hero-badge">14 templates</span>
 				<span class="app-hero-badge">WCAG 2.2 + BITV 2.0</span>
 			</div>
-			<label class="app-hero-switch"><kol-input-checkbox id="dark-switch" _label="Dark mode" _variant="switch"></kol-input-checkbox></label>
+			<label class="app-hero-switch"><kol-checkbox id="dark-switch" _label="Dark mode" _variant="switch"></kol-checkbox></label>
 			<h1 class="app-hero-title">KoliBri <span class="app-hero-heart-mark">&#9829;</span> your framework.</h1>
 			<p>This app is a starting point built with KoliBri — ${FIELD_COUNT} fields, server-rendered markup and an accessible confirmation dialog.</p>
 			<div class="app-hero-actions">${heroButtons}<code class="app-hero-chip">npm create kolibri@latest -- --template express</code></div>

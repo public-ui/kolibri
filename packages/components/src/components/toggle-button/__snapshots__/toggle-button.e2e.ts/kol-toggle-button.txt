@@ -1,8 +1,8 @@
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -17,9 +17,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _accessKey="V"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -36,9 +36,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _shortKey="S"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -55,9 +55,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _alert=true
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -72,9 +72,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _readOnly=true
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -89,9 +89,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _disabled=true
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--disabled kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--disabled">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -106,9 +106,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -123,9 +123,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
 <kol-toggle-button _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched kol-checkbox--error">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -149,9 +149,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _hint="Hint"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -168,9 +168,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _touched=true
 <kol-toggle-button _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -185,9 +185,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"left":{"icon":"codicon codicon-arrow-left"}}
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -202,9 +202,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -219,9 +219,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -236,9 +236,9 @@
 
 # _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -256,9 +256,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _hideLabel=true
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--hide-label kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -281,9 +281,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -319,9 +319,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
 <kol-toggle-button _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--touched kol-checkbox--error">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -345,9 +345,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=false _variant="custom"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -362,9 +362,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -379,9 +379,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _accessKey="V"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -398,9 +398,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _shortKey="S"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -417,9 +417,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _alert=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -434,9 +434,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _readOnly=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -451,9 +451,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _disabled=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--disabled kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--disabled">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -468,9 +468,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -485,9 +485,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -511,9 +511,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _hint="Hint"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -530,9 +530,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -547,9 +547,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"left":{"icon":"codicon codicon-arrow-left"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -564,9 +564,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -581,9 +581,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -598,9 +598,9 @@
 
 # _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -618,9 +618,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _hideLabel=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--hide-label kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -643,9 +643,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -681,9 +681,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--touched kol-checkbox--error">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -707,9 +707,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _variant="custom"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -724,9 +724,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -741,9 +741,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _accessKey="V"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-span--has-badge kol-field-control__label-text">
             <span class="kol-span__container">
@@ -760,9 +760,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _shortKey="S"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-span--has-badge kol-field-control__label-text">
             <span class="kol-span__container">
@@ -779,9 +779,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _alert=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -796,9 +796,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _readOnly=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -813,9 +813,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _disabled=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--disabled kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -830,9 +830,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -847,9 +847,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _hideMsg=true _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--hidden-msg kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -873,9 +873,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _hint="Hint"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -892,9 +892,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--touched kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -909,9 +909,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"left":{"icon":"codicon codicon-arrow-left"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -926,9 +926,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -943,9 +943,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _icons={"left":{"icon":"codicon codicon-arrow-left"},"right":{"icon":"codicon codicon-arrow-right"}}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -960,9 +960,9 @@
 
 # _label=[{"text":"partly english","lang":"en"},{"text":" Label"}] _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -980,9 +980,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _hideLabel=true
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--hide-label kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="toggle-button-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -1005,9 +1005,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _infoPopover={"_label":"Info","_content":"Ich bin ein Hinweis.","_icons":"kolicon-alert-info"}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -1043,9 +1043,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _msg={"_type":"error","_description":"Es ist ein Fehler aufgetreten"} _touched=true
 <kol-toggle-button _checked="" _touched="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--touched kol-form-field--error kol-form-field--msg-type-error kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--touched kol-field-control--error kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -1069,9 +1069,9 @@
 
 # _label="Label" _name="field" _placeholder="Hier steht ein Platzhaltertext" _checked=true _labelAlign="left" _variant="custom"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label" for="toggle-button-nonce" id="toggle-button-label-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">
@@ -1086,9 +1086,9 @@
 
 # _label="Label"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -1103,9 +1103,9 @@
 
 # _label="Label" _name="field" _required=true
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-form-field--required kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--required kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--required kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--required kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--required">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-cross kol-checkbox__icon" role="presentation">
@@ -1120,9 +1120,9 @@
 
 # _checked=true _label="Label" _name="field" _value="yes"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -1137,9 +1137,9 @@
 
 # _checked=true _label="Label" _name="field" _value={"id":1}
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -1154,9 +1154,9 @@
 
 # _checked=true _icons={"checked":"codicon codicon-check"} _label="Label" _name="field"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked">
             <i aria-hidden="true" class="kol-icon kol-icon__icon codicon codicon-check kol-checkbox__icon" role="presentation">
@@ -1171,9 +1171,9 @@
 
 # _checked=true _disabled=true _label="Label" _name="field"
 <kol-toggle-button _checked="" data-themed="" style="">
-  <div class="kol-form-field kol-form-field--disabled kol-input-checkbox kol-input-checkbox--checked kol-input-checkbox--variant-button kol-input-checkbox--label-align-right">
+  <div class="kol-form-field kol-form-field--disabled kol-checkbox kol-checkbox--checked kol-checkbox--variant-button kol-checkbox--label-align-right">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-input-checkbox__field-control kol-input-checkbox__field-control--checked kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--disabled kol-field-control--label-align-right kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button">
         <div class="kol-field-control__input">
           <label class="kol-checkbox kol-checkbox--variant-button kol-checkbox--checked kol-checkbox--disabled">
             <i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-check kol-checkbox__icon" role="presentation">
@@ -1188,9 +1188,9 @@
 
 # _hideLabel=true _label="Label" _labelAlign="left" _name="field"
 <kol-toggle-button data-themed="" style="">
-  <div class="kol-form-field kol-form-field--hide-label kol-input-checkbox kol-input-checkbox--variant-button kol-input-checkbox--label-align-left">
+  <div class="kol-form-field kol-form-field--hide-label kol-checkbox kol-checkbox--variant-button kol-checkbox--label-align-left">
     <div class="kol-form-field__input">
-      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-input-checkbox__field-control kol-input-checkbox__field-control--variant-button">
+      <div class="kol-field-control kol-field-control--hide-label kol-field-control--label-align-left kol-checkbox__field-control kol-checkbox__field-control--variant-button">
         <label class="kol-field-control__label kol-field-control__label--visually-hidden" for="toggle-button-nonce">
           <span class="kol-span kol-field-control__label-text">
             <span class="kol-span__container">

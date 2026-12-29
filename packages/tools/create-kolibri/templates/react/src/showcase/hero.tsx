@@ -1,4 +1,4 @@
-import { KolButton, KolInputCheckbox } from '@public-ui/react';
+import { KolButton, KolCheckbox } from '@public-ui/react';
 import { useState } from 'react';
 
 import { applyColorScheme, getInitialColorScheme } from '../shared/model';
@@ -19,7 +19,7 @@ export const Hero = () => {
 				<span className="app-hero-badge">{'WCAG 2.2 + BITV 2.0'}</span>
 			</div>
 			<label className="app-hero-switch">
-				<KolInputCheckbox id="dark-switch" _checked={dark} _label="Dark mode" _on={{ onChange: switchDark }} _variant="switch" />
+				<KolCheckbox id="dark-switch" _checked={dark} _label="Dark mode" _on={{ onChange: switchDark }} _variant="switch" />
 			</label>
 			<h1 className="app-hero-title">
 				{'KoliBri '}

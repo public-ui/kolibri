@@ -179,7 +179,7 @@ Die Tastaturbedienung braucht keinen eigenen Handler: Enter auf einem `<a href>`
 
 ### Input-Elemente
 
-Input-Elemente (z. B. `kol-input-text`, `kol-input-checkbox`) leiten Click-Events ebenfalls
+Input-Elemente (z. B. `kol-input-text`, `kol-checkbox`) leiten Click-Events ebenfalls
 über den `_on`-Prop-Mechanismus weiter. Der `InputTypeOnClick`-Typ ist Teil des Standard-Event-Sets:
 
 ```typescript

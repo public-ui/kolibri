@@ -1,4 +1,4 @@
-import { KolInputCheckbox, KolInputDate } from '@public-ui/react';
+import { KolCheckbox, KolInputDate } from '@public-ui/react';
 import React, { useState } from 'react';
 import { SampleDescription } from '../SampleDescription';
 
@@ -27,9 +27,9 @@ export const InputDateShowHideMsg = () => {
 
 			<div className="flex gap-4 flex-col">
 				<div className="flex gap-4 items-center">
-					<KolInputCheckbox _label="Toggle Msg" _on={onMsg} _checked={showMsg} _variant="button" />
-					<KolInputCheckbox _label="Toggle Touched" _on={onTouched} _checked={isTouched} _variant="button" />
-					<KolInputCheckbox _label="Toggle Hide Msg" _on={onHideMsg} _checked={hideMsg} _variant="button" />
+					<KolCheckbox _label="Toggle Msg" _on={onMsg} _checked={showMsg} _variant="button" />
+					<KolCheckbox _label="Toggle Touched" _on={onTouched} _checked={isTouched} _variant="button" />
+					<KolCheckbox _label="Toggle Hide Msg" _on={onHideMsg} _checked={hideMsg} _variant="button" />
 				</div>
 				<pre>
 					Message exists: {showMsg ? 'Yes' : 'No'} (showMsg: {showMsg ? 'Yes' : 'No'})<br />

@@ -1,9 +1,9 @@
 @use 'mixins' as *;
 
 /**
- * Styles of the checkbox family (`kol-input-checkbox`, `kol-switch`, `kol-toggle-button`).
+ * Styles of the checkbox family (`kol-checkbox`, `kol-switch`, `kol-toggle-button`).
  * All members render the same `kol-checkbox` DOM and share this styling, so a theme styles the
- * family once via the `kol-input-checkbox` classes.
+ * family once via the `kol-checkbox` classes.
  */
 @mixin kol-checkbox-styles {
 	.kol-form-field {
