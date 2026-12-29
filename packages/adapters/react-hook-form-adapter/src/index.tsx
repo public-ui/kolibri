@@ -1,7 +1,7 @@
 import type { Components } from '@public-ui/components';
 import {
+	KolCheckbox,
 	KolCombobox,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -25,9 +25,9 @@ import { Control, Controller } from 'react-hook-form';
  */
 export type ComboboxAPI = Components.KolCombobox;
 /**
- * @deprecated Use `Components.KolInputCheckbox` of `@public-ui/components` instead.
+ * @deprecated Use `Components.KolCheckbox` of `@public-ui/components` instead.
  */
-export type InputCheckboxAPI = Components.KolInputCheckbox;
+export type InputCheckboxAPI = Components.KolCheckbox;
 /**
  * @deprecated Use `Components.KolInputColor` of `@public-ui/components` instead.
  */
@@ -178,6 +178,6 @@ export const KolComboboxController = withController(KolCombobox, '_value');
 export const KolSelectController = withController(KolSelect, '_value');
 export const KolSingleSelectController = withController(KolSingleSelect, '_value');
 export const KolInputRadioController = withController(KolInputRadio, '_value');
-export const KolInputCheckboxController = withController(KolInputCheckbox, '_checked');
+export const KolCheckboxController = withController(KolCheckbox, '_checked');
 export const KolSwitchController = withController(KolSwitch, '_checked');
 export const KolToggleButtonController = withController(KolToggleButton, '_checked');
