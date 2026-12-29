@@ -1,1 +1,0 @@
-import{L as e,f as t}from"./base-web-component-CGjc_N3k-D3vGSyfu.js";var n=t(`placeholder`,void 0,e);export{n as t};
