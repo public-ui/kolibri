@@ -1,4 +1,5 @@
 import { KolFormTag } from '../../core/component-names';
+import type { StencilUnknown } from '../../schema';
 import { devHint, getExperimentalMode, KoliBriDevHelper, Log, setEventTarget } from '../../schema';
 
 const searchFormElement = (el?: HTMLElement | ParentNode | null): HTMLElement | ParentNode | null | undefined => {
@@ -65,6 +66,9 @@ export const propagateSubmitEventToForm = (
 		ref?: HTMLElement;
 		/** Decides after the triggering event has been dispatched completely whether the form is submitted. */
 		shouldSubmit?: () => boolean;
+		/** The name the triggering submit button contributes to the form data; its value joins it when set. */
+		name?: string;
+		value?: StencilUnknown;
 	} = {},
 ): void => {
 	const shouldSubmit = options.shouldSubmit ?? (() => true);
@@ -99,7 +103,26 @@ export const propagateSubmitEventToForm = (
 				}
 				// See https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit
 				if (typeof (form as HTMLFormElement).requestSubmit === 'function') {
-					(form as HTMLFormElement).requestSubmit();
+					// A button inside the shadow DOM is no descendant of the form, so `requestSubmit()`
+					// cannot take it as submitter. A hidden native submit button carries the name and
+					// value of the triggering button for this one submission; `event.submitter` is that
+					// button, not the KoliBri one.
+					let submitButton: HTMLButtonElement | undefined;
+					if (typeof options.name === 'string' && options.name.length > 0) {
+						submitButton = document.createElement('button');
+						submitButton.type = 'submit';
+						submitButton.hidden = true;
+						submitButton.name = options.name;
+						if (options.value !== undefined) {
+							submitButton.value = String(options.value);
+						}
+						form.appendChild(submitButton);
+					}
+					try {
+						(form as HTMLFormElement).requestSubmit(submitButton);
+					} finally {
+						submitButton?.remove();
+					}
 				} else {
 					setEventTarget(event, form);
 					form.dispatchEvent(event);

@@ -159,7 +159,12 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 
 		const type = this.getRenderProp('type');
 		if (type === 'submit') {
-			propagateSubmitEventToForm({ form: this.host, ref: this.ctaRef.el });
+			propagateSubmitEventToForm({
+				form: this.host,
+				ref: this.ctaRef.el,
+				name: this.getRenderProp('name'),
+				value: this.formValue,
+			});
 		} else if (type === 'reset') {
 			propagateResetEventToForm({ form: this.host, ref: this.ctaRef.el });
 		} else {
