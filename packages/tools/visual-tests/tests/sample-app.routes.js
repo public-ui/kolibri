@@ -815,7 +815,7 @@ ROUTES.set('scenarios/accordion-components', {
 		forceFullPage: true,
 		viewportSize: {
 			width: 200,
-			height: 0,
+			height: 400,
 		},
 	},
 });
