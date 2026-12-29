@@ -165,6 +165,14 @@ test.describe('kol-pagination behavior', () => {
 		expect(await readLog(page)).toEqual(['cb:onClick:6', 'ev:click:6', 'ev:click:null', 'cb:onChangePage:6:click', 'ev:changepage:6']);
 	});
 
+	test('marks the native button of the selected page with aria-current instead of the wrapping div', async ({ page }) => {
+		await mount(page, { _label: 'Pagination', _max: 10, _page: 5 });
+		const selected = page.locator('.kol-pagination__button--selected');
+		// The keyboard user interacts with the button: only it carries the current-page state.
+		expect(await selected.locator('button').getAttribute('aria-current')).toBe('page');
+		expect(await selected.getAttribute('aria-current')).toBeNull();
+	});
+
 	test('navigates with the first, previous, next and last buttons without changing the selected page itself', async ({ page }) => {
 		await mount(page, { _label: 'Pagination', _max: 10, _page: 5 });
 		await readLog(page);

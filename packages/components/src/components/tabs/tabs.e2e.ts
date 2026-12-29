@@ -432,5 +432,25 @@ test.describe('kol-tabs', () => {
 				await expect(kolTabs.getByRole('tab', { name: 'First tab' })).toHaveAttribute('aria-selected', 'false');
 			});
 		});
+
+		test.describe('Focus', () => {
+			test('keeps the focus outside when the application updates _tabs and _selected', async ({ page }) => {
+				await page.setContent(`<input id="outside" aria-label="Outside" /><kol-tabs _tabs='${JSON.stringify(TABS)}' _label="Tabs" _selected="0"></kol-tabs>`);
+				const outside = page.locator('#outside');
+				const kolTabs = page.locator('kol-tabs');
+				await outside.focus();
+				await expect(outside).toBeFocused();
+
+				await kolTabs.evaluate((el: HTMLKolTabsElement, tabsJson: string) => {
+					el._tabs = tabsJson;
+				}, JSON.stringify(TABS));
+				await kolTabs.evaluate((el: HTMLKolTabsElement) => {
+					el._selected = 1;
+				});
+				await expect(kolTabs.getByRole('tab', { name: 'Second Tab' })).toHaveAttribute('aria-selected', 'true');
+				// Application-side updates must not pull the focus out of the user's context.
+				await expect(outside).toBeFocused();
+			});
+		});
 	});
 });

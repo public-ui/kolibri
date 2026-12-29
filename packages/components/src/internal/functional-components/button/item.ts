@@ -10,6 +10,7 @@ import { BaseWebComponent } from '../base-web-component';
 import type { FunctionalComponentProps } from '../generic-types';
 import { TooltipBehavior } from '../tooltip/behavior';
 import type { ButtonApi } from './api';
+import type { ButtonFcAttributes } from './component';
 import type { ResolvedButtonProps } from './resolve-props';
 import { resolveButtonProps } from './resolve-props';
 
@@ -17,12 +18,11 @@ import { resolveButtonProps } from './resolve-props';
  * Attributes the embedding component puts on the `.kol-button` root, e.g. its BEM element class,
  * `hidden` or listeners for the `KolEvent` DOM events of the button.
  */
-export type ButtonItemRootAttributes = Partial<
-	Pick<JSXBase.HTMLAttributes<HTMLElement>, 'aria-current' | 'aria-hidden' | 'class' | 'hidden' | 'onBlur' | 'onFocus'>
->;
+export type ButtonItemRootAttributes = Partial<Pick<JSXBase.HTMLAttributes<HTMLElement>, 'aria-hidden' | 'class' | 'hidden' | 'onBlur' | 'onFocus'>>;
 
 /** Everything `ButtonFC` needs for one render pass, plus the ref of its root element. */
 export type ButtonItemFcProps = FunctionalComponentProps<ButtonApi> &
+	ButtonFcAttributes &
 	ButtonItemRootAttributes & {
 		/**
 		 * Ref of the `.kol-button` root. The `KolEvent` DOM events are dispatched on it: it stands where
