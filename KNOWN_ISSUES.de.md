@@ -212,6 +212,12 @@ Das `<select>`-Element und seine `<option>`-Tags bieten nur eingeschränkte Styl
 - **Multiple mit `rows=1`**: Auch hier unterscheiden sich die Browser sehr. Chromium-Browser zeigen dies als Multiselect mit Dropdown an. Firefox rendert einen einzeiligen Multiselect-Container — siehe [🐞 GitHub Issue #10453](https://github.com/public-ui/kolibri/issues/10453).
 - **Kontrastprobleme**: Da der Kontrast der Standard-Dropdown-Darstellung vom Browser gesteuert wird, ist es nicht immer möglich, WCAG-konforme Kontrastverhältnisse sicherzustellen, was die Lesbarkeit für sehbehinderte Nutzer beeinträchtigen kann.
 
+### kol-single-select
+
+Ein langer ausgewählter Wert bricht im Trigger um, statt am Feldrand abgeschnitten zu werden — das Feld wächst dadurch in der Höhe, wie `kol-file-upload` mit langen Dateinamen wächst; der Umbruch nutzt `overflow-wrap: anywhere`, sodass auch Werte ohne Umbruchmöglichkeiten im Feld bleiben. Dadurch bleibt der Wert für Nutzer mit den Textabständen aus WCAG 1.4.12 vollständig lesbar. Dies ist bewusst eine Abweichung von den textbasierten Eingabefeldern: `kol-input-text`, `kol-input-number`, `kol-input-email`, `kol-input-password`, `kol-textarea` und weitere schneiden ihren Wert weiterhin ab, wenn er breiter als das Feld ist — native `<input>`- und `<textarea>`-Elemente können ihren Text nicht umbrechen. Eine anstehende Konsolidierung entscheidet, ob und wie diese Lücke geschlossen wird (hohe Priorität).
+
+[🐞 GitHub Issue #12047](https://github.com/public-ui/kolibri/issues/12047)
+
 ### kol-table-stateful und kol-table-stateless
 
 #### Änderungen an `aria-sort` werden manchmal in NVDA nicht angekündigt
