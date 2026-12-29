@@ -82,6 +82,29 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).changeValue)).toBe(TEST_VALUE);
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).changeDetail)).toBe(TEST_VALUE);
 		});
+
+		test('should call onClick callback once per interaction when the box, the label or Space toggles the checkbox', async ({ page }) => {
+			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
+			const component = page.locator(COMPONENT_NAME);
+			const input = page.locator('input');
+			const label = page.getByText('Input', { exact: true });
+
+			await component.evaluate((element: HTMLKolInputCheckboxElement) => {
+				(window as unknown as Record<string, unknown>).clickCounts = { callback: 0 };
+				element._on = {
+					onClick: () => (window as unknown as { clickCounts: { callback: number } }).clickCounts.callback++,
+				};
+			});
+
+			await input.click();
+			await label.click();
+			await input.focus();
+			await page.keyboard.press('Space');
+			await page.waitForChanges();
+
+			// One callback per interaction: the box, the label and the Space key each toggle the checkbox once.
+			expect(await page.evaluate(() => (window as unknown as { clickCounts: { callback: number } }).clickCounts.callback)).toBe(3);
+		});
 	});
 
 	testInputMessage<HTMLKolInputCheckboxElement>(COMPONENT_NAME);
@@ -319,6 +342,8 @@ test.describe(COMPONENT_NAME, () => {
 				kolEvent('focus'),
 				callback('focus'),
 				nativeEvent('focus'),
+				kolEvent('click'),
+				callback('click'),
 				nativeEvent('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
@@ -332,6 +357,8 @@ test.describe(COMPONENT_NAME, () => {
 				kolEvent('focus'),
 				callback('focus'),
 				nativeEvent('focus'),
+				kolEvent('click'),
+				callback('click'),
 				nativeEvent('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
