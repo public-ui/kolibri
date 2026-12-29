@@ -1,1 +1,0 @@
-import{l as e,x as t}from"./props-from-config-J1OKCjpN-C1UIP8eB.js";var n=e(`disabled`,!1,t);export{n as t};
