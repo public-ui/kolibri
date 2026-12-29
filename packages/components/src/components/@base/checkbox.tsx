@@ -3,10 +3,8 @@ import { h, Method, Prop, State, Watch } from '@stencil/core';
 
 import type { CheckboxApi } from '../../internal/functional-components/checkbox/api';
 import { checkboxPropsConfig } from '../../internal/functional-components/checkbox/api';
+import { CheckboxFieldFC } from '../../internal/functional-components/checkbox/component';
 import { BaseFormFieldWebComponent } from '../../internal/functional-components/form-field/base-web-component';
-import { CheckboxFC } from '../../internal/functional-components/form-field/checkbox';
-import { FormFieldFC } from '../../internal/functional-components/form-field/component';
-import { FieldControlFC } from '../../internal/functional-components/form-field/field-control';
 import type { InputFCProps } from '../../internal/functional-components/form-field/input';
 import { getValiditySnapshot } from '../../internal/functional-components/form-field/validity';
 import type { PropsConfigShape } from '../../internal/functional-components/generic-types';
@@ -49,15 +47,12 @@ import type {
 	TouchedPropType,
 	ValidityStateSnapshot,
 } from '../../schema';
-import { bem } from '../../schema/bem-registry';
 import type { InputCheckboxVariantPropType } from '../../schema/props';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { submitFormOnEnter } from '../form/controller';
-
-const checkboxBem = bem.forBlock('kol-checkbox');
 
 /**
  * Decorated base of `kol-checkbox`, `kol-switch` and `kol-toggle-button`. All three render the
@@ -533,55 +528,35 @@ export abstract class BaseCheckboxWebComponent extends BaseFormFieldWebComponent
 	}
 
 	protected renderCheckboxField(): JSX.Element {
-		const checked = this.getRenderProp('checked');
-		const indeterminate = this.isIndeterminate();
-		const variant = this.getVariant();
 		const accessKey = this.getRenderProp('accessKey') || undefined;
 		const shortKey = this.getRenderProp('shortKey') || undefined;
 		const required = this.getRenderProp('required');
 
 		return (
-			<FormFieldFC
-				{...this.getFormFieldProps({
-					class: checkboxBem({
-						checked,
-						indeterminate,
-						[`variant-${variant}`]: true,
-						[`label-align-${this.getRenderProp('labelAlign')}`]: true,
-					}),
+			<CheckboxFieldFC
+				checkboxProps={{ icon: this.getIcon(), inputProps: this.getInputProps(), onMouseDown: this.handleCheckboxMouseDown }}
+				checked={this.getRenderProp('checked')}
+				fieldControlProps={{
+					id: this.id,
+					label: this.getRenderProp('label'),
+					hint: this.getRenderProp('hint'),
+					hideLabel: this.getRenderProp('hideLabel'),
+					infoPopover: this.getInfoPopover(),
 					accessKey,
 					shortKey,
+					tooltipAlign: this.getRenderProp('tooltipAlign'),
+					disabled: this.getRenderProp('disabled'),
+					msg: this.getRenderProp('msg'),
+					touched: this.getRenderProp('touched'),
 					required,
-					renderNoLabel: true,
-					renderNoTooltip: true,
-				})}
-			>
-				<FieldControlFC
-					class={checkboxBem('field-control', {
-						checked,
-						indeterminate,
-						[`variant-${variant}`]: true,
-					})}
-					id={this.id}
-					label={this.getRenderProp('label')}
-					hint={this.getRenderProp('hint')}
-					hideLabel={this.getRenderProp('hideLabel')}
-					labelAlign={this.getRenderProp('labelAlign')}
-					infoPopover={this.getInfoPopover()}
-					accessKey={accessKey}
-					shortKey={shortKey}
-					tooltipAlign={this.getRenderProp('tooltipAlign')}
-					disabled={this.getRenderProp('disabled')}
-					msg={this.getRenderProp('msg')}
-					touched={this.getRenderProp('touched')}
-					required={required}
-					renderNoHint
-					labelProps={{ onMouseDown: this.handleLabelMouseDown }}
-					{...this.getLabelTooltipRefs()}
-				>
-					<CheckboxFC variant={variant} icon={this.getIcon()} onMouseDown={this.handleCheckboxMouseDown} inputProps={this.getInputProps()} />
-				</FieldControlFC>
-			</FormFieldFC>
+					labelProps: { onMouseDown: this.handleLabelMouseDown },
+					...this.getLabelTooltipRefs(),
+				}}
+				formFieldProps={this.getFormFieldProps({ accessKey, shortKey, required, renderNoLabel: true, renderNoTooltip: true })}
+				indeterminate={this.isIndeterminate()}
+				labelAlign={this.getRenderProp('labelAlign')}
+				variant={this.getVariant()}
+			/>
 		);
 	}
 }
