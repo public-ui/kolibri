@@ -1,0 +1,205 @@
+<!-- {"_label":"Zusammenfassung"} -->
+<kol-details style="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":"Zusammenfassung","_level":3} -->
+<kol-details style="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+<h3 class="kol-headline kol-headline--h3 kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</h3>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":"Zusammenfassung","_disabled":true,"_open":false} -->
+<kol-details style="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details kol-details--disabled" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce" tabindex="-1">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":"Zusammenfassung","_disabled":true,"_open":true} -->
+<kol-details style="" _open="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details kol-details--disabled kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" aria-disabled="true" class="kol-details__heading" id="details-heading-nonce" tabindex="-1">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":"Zusammenfassung","_disabled":false,"_open":false} -->
+<kol-details style="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":"Zusammenfassung","_disabled":false,"_open":true} -->
+<kol-details style="" _open="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details kol-details--open" open="" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">Zusammenfassung</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
+
+<!-- {"_label":[{"text":"partly english","lang":"en"},{"text":" Label"}]} -->
+<kol-details style="" class="hydrated" data-themed="">
+<template shadowrootmode="open">
+<details class="kol-details" style="--collapsible-transition-duration: 300ms;">
+<summary aria-controls="details-control-nonce" class="kol-details__heading" id="details-heading-nonce">
+<strong class="kol-headline kol-headline--strong kol-headline--single">
+<span class="kol-span">
+<span class="kol-span__container">
+<i aria-hidden="true" class="kol-icon kol-icon__icon kolicon-chevron-right kol-span__icon kol-span__icon--left" role="presentation">
+</i>
+<span class="kol-span__label">
+<span lang="en">partly english</span>
+<span> Label</span>
+</span>
+<span aria-hidden="true" class="kol-span__slot" hidden="">
+</span>
+</span>
+</span>
+</strong>
+</summary>
+<div class="kol-details__wrapper">
+<div class="kol-details__wrapper-animation">
+<div aria-hidden="true" aria-labelledby="details-heading-nonce" class="kol-details__content indented-text" id="details-control-nonce" role="region">
+<slot>
+</slot>
+</div>
+</div>
+</div>
+</details>
+</template>
+</kol-details>
