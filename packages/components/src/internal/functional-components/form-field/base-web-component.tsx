@@ -106,10 +106,6 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
 		   unset and the syncs no-op. */
 		this.syncFormField();
-		if (this.tooltipAnchor && this.isTooltipShown()) {
-			this.tooltipBehavior.initContext(this.tooltipAnchor);
-			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
-		}
 	}
 
 	/**
