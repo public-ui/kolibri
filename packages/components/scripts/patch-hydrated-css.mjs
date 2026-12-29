@@ -7,6 +7,10 @@
  * `visibility: inherit`, leaving components invisible in component tests. For the inherited
  * property `visibility` the two values are equivalent in the browser, so `unset` is a no-op there.
  *
+ * The constant is `HYDRATED_CSS` of the Stencil runtime, pinned here as `@stencil/core` 4.45.3 —
+ * defined in [runtime-constants.ts](https://github.com/stenciljs/core/blob/v4.45.3/src/runtime/runtime-constants.ts#L62)
+ * and emitted by [bootstrap-lazy.ts](https://github.com/stenciljs/core/blob/v4.45.3/src/runtime/bootstrap-lazy.ts#L273).
+ *
  * Fails the build unless the original CSS was found and replaced (outputs that are already patched
  * pass), so a changed Stencil template surfaces here instead of passing unnoticed.
  */
