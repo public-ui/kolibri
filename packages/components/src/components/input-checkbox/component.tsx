@@ -503,6 +503,7 @@ export class KolInputCheckbox
 			ref: this.ctaRef,
 			onBlur: this.handleCheckboxBlur,
 			onChange: this.handleCheckboxChange,
+			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleCheckboxInput,
 			onKeyDown: this.handleCheckboxKeyDown,
