@@ -429,53 +429,53 @@ exports[`kol-single-select should render with _label="Label" _name="field" _plac
 <kol-single-select>
   <template shadowrootmode="open">
     <div class="kol-form-field kol-single-select">
-      <label class="kol-form-field__label" for="single-select-nonce" id="single-select-label-nonce">
-        <span class="kol-form-field__label-text kol-span">
-          <span class="kol-span__container">
-            <span class="kol-span__label">
-              Label
-            </span>
-            <span aria-hidden="true" class="kol-span__slot" hidden="">
-              <slot name="expert"></slot>
+      <div class="kol-form-field__label-wrapper">
+        <label class="kol-form-field__label" for="single-select-nonce" id="single-select-label-nonce">
+          <span class="kol-form-field__label-text kol-span">
+            <span class="kol-span__container">
+              <span class="kol-span__label">
+                Label
+              </span>
+              <span aria-hidden="true" class="kol-span__slot" hidden="">
+                <slot name="expert"></slot>
+              </span>
             </span>
           </span>
-        </span>
-        <span>
-          <div class="kol-popover-button kol-popover-button--inline">
-            <div class="kol-button kol-button--ghost kol-button--hide-label kol-button--inline">
-              <button aria-controls="popover-nonce" aria-expanded="false" aria-label="Info" class="kol-button__interactive-element" type="button">
-                <span class="kol-button__text kol-span kol-span--hide-label">
-                  <span class="kol-span__container">
-                    <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-alert-info" role="presentation"></i>
-                    <span aria-hidden="true" class="kol-span__slot" hidden="">
-                      <slot name="expert" slot="expert"></slot>
-                    </span>
+        </label>
+        <div class="kol-popover-button kol-popover-button--inline">
+          <div class="kol-button kol-button--ghost kol-button--hide-label kol-button--inline">
+            <button aria-controls="popover-nonce" aria-expanded="false" aria-label="Info" class="kol-button__interactive-element" type="button">
+              <span class="kol-button__text kol-span kol-span--hide-label">
+                <span class="kol-span__container">
+                  <i aria-hidden="true" class="kol-icon kol-icon__icon kol-span__icon kol-span__icon--left kolicon-alert-info" role="presentation"></i>
+                  <span aria-hidden="true" class="kol-span__slot" hidden="">
+                    <slot name="expert" slot="expert"></slot>
                   </span>
                 </span>
-              </button>
-              <div class="kol-button__tooltip">
-                <div class="kol-tooltip__floating">
-                  <div class="kol-tooltip__arrow"></div>
-                  <span class="kol-span kol-tooltip__content">
-                    <span class="kol-span__container">
-                      <span class="kol-span__label">
-                        Info
-                      </span>
-                      <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+              </span>
+            </button>
+            <div class="kol-button__tooltip">
+              <div class="kol-tooltip__floating">
+                <div class="kol-tooltip__arrow"></div>
+                <span class="kol-span kol-tooltip__content">
+                  <span class="kol-span__container">
+                    <span class="kol-span__label">
+                      Info
                     </span>
+                    <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
                   </span>
-                </div>
-              </div>
-            </div>
-            <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
-              <div class="kol-popover__arrow kol-popover__arrow--right"></div>
-              <div class="kol-popover-button__popover--styled">
-                Ich bin ein Hinweis.
+                </span>
               </div>
             </div>
           </div>
-        </span>
-      </label>
+          <div class="kol-popover kol-popover-button__popover" id="popover-nonce" popover="auto">
+            <div class="kol-popover__arrow kol-popover__arrow--right"></div>
+            <div class="kol-popover-button__popover--styled">
+              Ich bin ein Hinweis.
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="kol-form-field__input">
         <div class="kol-input-container">
           <div class="kol-input-container__container">

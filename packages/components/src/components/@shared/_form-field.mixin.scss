@@ -7,8 +7,12 @@
 
 		display: grid;
 
-		&:not(&--disabled) &__label {
+		&:not(&--disabled) &__label-wrapper {
 			cursor: pointer;
+		}
+
+		&--disabled &__label-wrapper {
+			cursor: not-allowed;
 		}
 
 		&__label {

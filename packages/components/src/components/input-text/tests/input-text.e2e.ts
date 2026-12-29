@@ -440,4 +440,20 @@ test.describe('kol-input-text', () => {
 			await expect(page.locator(tooltip)).not.toBeVisible();
 		});
 	});
+
+	test.describe('Info popover', () => {
+		test('keeps the info popover caption out of the accessible name of the field', async ({ page }) => {
+			await page.setContent(`<kol-input-text _label="Vorname"></kol-input-text>`);
+			const kolInput = page.locator('kol-input-text');
+			const input = page.locator('input.kol-input');
+			await kolInput.evaluate((el: HTMLKolInputTextElement) => {
+				el._infoPopover = { _icons: 'kolicon-alert-info', _label: 'Info', _content: 'Text' };
+			});
+			await expect(input).toHaveAccessibleName('Vorname');
+
+			await page.locator('.kol-popover-button').click();
+			await expect(page.locator('.kol-popover')).toBeVisible();
+			await expect(page.locator('.kol-popover')).toContainText('Text');
+		});
+	});
 });

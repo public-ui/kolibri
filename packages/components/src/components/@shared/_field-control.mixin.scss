@@ -35,13 +35,22 @@
 			grid-area: input;
 		}
 
-		&__label {
+		/* The wrapper holds the label and the info popover button: the button sits next to the label
+		   instead of inside the label element, so its caption does not join the accessible name of
+		   the field. The wrapper takes over the grid area and the field sizing of the label. */
+		&__label-wrapper {
 			display: flex;
+
 			min-height: var(--a11y-min-size);
 			flex-grow: 1;
 			align-items: center;
 			cursor: pointer;
 			grid-area: label;
+		}
+
+		&__label {
+			display: flex;
+			align-items: center;
 
 			&--visually-hidden {
 				display: none;
@@ -64,7 +73,7 @@
 		}
 
 		&--disabled & {
-			&__label {
+			&__label-wrapper {
 				cursor: not-allowed;
 			}
 		}

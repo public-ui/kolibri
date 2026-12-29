@@ -263,6 +263,9 @@ export type KoliBriComponentsBemSchema = {
 			'label-text': {
 				modifiers: null;
 			};
+			'label-wrapper': {
+				modifiers: null;
+			};
 		};
 		modifiers: Set<
 			| 'default'
@@ -311,6 +314,9 @@ export type KoliBriComponentsBemSchema = {
 				modifiers: Set<'legend'>;
 			};
 			'label-text': {
+				modifiers: null;
+			};
+			'label-wrapper': {
 				modifiers: null;
 			};
 			msg: {
@@ -1107,6 +1113,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			input: { modifiers: null },
 			label: { modifiers: new Set(['visually-hidden']) },
 			'label-text': { modifiers: null },
+			'label-wrapper': { modifiers: null },
 		},
 		modifiers: new Set([
 			'default',
@@ -1139,6 +1146,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			input: { modifiers: new Set(['orientation-horizontal', 'orientation-vertical']) },
 			label: { modifiers: new Set(['legend']) },
 			'label-text': { modifiers: null },
+			'label-wrapper': { modifiers: null },
 			msg: { modifiers: null },
 			tooltip: { modifiers: null },
 		},
