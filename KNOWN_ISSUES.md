@@ -214,7 +214,7 @@ The `<select>` element and its `<option>` tags offer limited styling options. Sp
 
 ### kol-single-select
 
-A long selected value wraps inside the trigger instead of being cut off at the field edge, so the field grows in height the way `kol-file-upload` grows with long file names — in contrast to a native `<select>`, which clips the closed value. The wrap keeps the value fully readable for users applying the text spacing of WCAG 1.4.12; a pending consolidation decides whether this behavior applies to other field components the same way (high priority).
+A long selected value wraps inside the trigger instead of being cut off at the field edge, so the field grows in height the way `kol-file-upload` grows with long file names — the wrap uses `overflow-wrap: anywhere`, so values without break opportunities stay inside the field, too. This keeps the value fully readable for users applying the text spacing of WCAG 1.4.12. It is a deliberate deviation from the text-based input fields: `kol-input-text`, `kol-input-number`, `kol-input-email`, `kol-input-password`, `kol-textarea` and the like keep clipping their value when it is longer than the field is wide — native `<input>` and `<textarea>` elements cannot wrap their text. A pending consolidation decides whether and how that gap closes (high priority).
 
 [🐞 GitHub issue #12047](https://github.com/public-ui/kolibri/issues/12047)
 

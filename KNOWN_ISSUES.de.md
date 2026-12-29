@@ -214,7 +214,7 @@ Das `<select>`-Element und seine `<option>`-Tags bieten nur eingeschränkte Styl
 
 ### kol-single-select
 
-Ein langer ausgewählter Wert bricht im Trigger um, statt am Feldrand abgeschnitten zu werden — das Feld wächst dadurch in der Höhe, wie `kol-file-upload` mit langen Dateinamen wächst; ein natives `<select>` schneidet den geschlossenen Wert dagegen ab. Der Umbruch hält den Wert für Nutzer mit den Textabständen aus WCAG 1.4.12 vollständig lesbar; eine anstehende Konsolidierung entscheidet, ob dieses Verhalten für andere Feldkomponenten gleichermaßen gilt (hohe Priorität).
+Ein langer ausgewählter Wert bricht im Trigger um, statt am Feldrand abgeschnitten zu werden — das Feld wächst dadurch in der Höhe, wie `kol-file-upload` mit langen Dateinamen wächst; der Umbruch nutzt `overflow-wrap: anywhere`, sodass auch Werte ohne Umbruchmöglichkeiten im Feld bleiben. Dadurch bleibt der Wert für Nutzer mit den Textabständen aus WCAG 1.4.12 vollständig lesbar. Dies ist bewusst eine Abweichung von den textbasierten Eingabefeldern: `kol-input-text`, `kol-input-number`, `kol-input-email`, `kol-input-password`, `kol-textarea` und weitere schneiden ihren Wert weiterhin ab, wenn er breiter als das Feld ist — native `<input>`- und `<textarea>`-Elemente können ihren Text nicht umbrechen. Eine anstehende Konsolidierung entscheidet, ob und wie diese Lücke geschlossen wird (hohe Priorität).
 
 [🐞 GitHub Issue #12047](https://github.com/public-ui/kolibri/issues/12047)
 
