@@ -4,12 +4,11 @@
  *
  * The CSS is a string constant of the Stencil runtime, emitted as a `<style data-styles>` element:
  * the tags hide before hydration and flip back with `.hydrated`. happy-dom does not evaluate
- * `visibility: inherit`, leaving components invisible in component tests, while
- * `style.setProperty('visibility', null)` does not remove a declaration either. For the inherited
- * property `visibility` both values are equivalent in the browser, so `unset` is a no-op there.
+ * `visibility: inherit`, leaving components invisible in component tests. For the inherited
+ * property `visibility` the two values are equivalent in the browser, so `unset` is a no-op there.
  *
- * Fails the build if any output still contains the original CSS after patching, so a changed
- * Stencil template surfaces here instead of passing unnoticed.
+ * Fails the build unless the original CSS was found and replaced (outputs that are already patched
+ * pass), so a changed Stencil template surfaces here instead of passing unnoticed.
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
