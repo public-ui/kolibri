@@ -1,0 +1,1 @@
+import{L as e,f as t}from"./base-web-component-C8MxeeII-K7WSxukS.js";import{a as n}from"./index-DnbOOR3z-DvwPlB8L.js";import{t as r}from"./dev.utils-BmW4BkwR-CfTyT5JM.js";var i=t(`autoComplete`,`off`,e,e=>e.length>0),a=({id:e,suggestions:t,...i})=>t?n(`datalist`,{id:r(e,`list`),...i},t.map(e=>n(`option`,{value:e}))):null;export{i as n,a as t};
