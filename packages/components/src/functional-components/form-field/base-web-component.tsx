@@ -345,7 +345,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	 */
 	private readonly handleHostFocusOut = (event: FocusEvent): void => {
 		const host = this.host;
-		if (host && !(host.contains(event.relatedTarget as Node) || host === event.relatedTarget)) {
+		// A `null` relatedTarget marks a focus change across a shadow boundary (e.g. into a popover):
+		// the focus stays within the field's own context and is no blur of the field.
+		if (host && event.relatedTarget !== null && !(host.contains(event.relatedTarget as Node) || host === event.relatedTarget)) {
 			this.handleFocusLeave(event);
 		}
 	};
