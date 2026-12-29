@@ -4,7 +4,8 @@
   src: url('desy-icons.eot?t=1771420665219#iefix') format('embedded-opentype') /* IE6-IE8 */,
   url('desy-icons.woff2?t=1771420665219') format('woff2'),
   url('desy-icons.woff?t=1771420665219') format('woff'),
-  url('desy-icons.ttf?t=1771420665219') format('truetype');
+  url('desy-icons.ttf?t=1771420665219') format('truetype'),
+  url('desy-icons.svg?t=1771420665219') format('svg');
 }
 
 [class^="desy-"], [class*=" desy-"] {
