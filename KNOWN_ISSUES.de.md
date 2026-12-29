@@ -181,6 +181,12 @@ Das Suchfeld dieser Komponente ist stark vom Browser abhängig. Beispielsweise w
 
 [🐞 GitHub Issue #6307](https://github.com/public-ui/kolibri/issues/6307)
 
+### kol-link-button
+
+Mit `_inline` erzwingt der Link nicht die minimale interaktive Größe von 44 × 44 px (`min-width` und `min-height` sind aufgehoben, auch am inneren interaktiven Element): ein Inline-Link nimmt die Größe des umgebenden Fließtextes an. Das ist eine bewusste Entscheidung für die Barrierefreiheit — die Mindestgröße zielt auf isolierte interaktive Elemente, während ein Link im Fließtext dem Fließtext folgt. Gemeldet als Bug in #11717 und stattdessen als beabsichtigtes Verhalten dokumentiert.
+
+[🐞 GitHub Issue #11717](https://github.com/public-ui/kolibri/issues/11717)
+
 ### kol-select
 
 Deaktivierte Optionen in KolSelect beeinflussen die Gesamtanzahl in einigen Screenreadern. Wenn eine Option mit `disabled: true` gesetzt ist, wird sie möglicherweise trotzdem in der Gesamtanzahl der Optionen von unterstützenden Technologien mitgezählt. Die Verwendung von `aria-hidden="true"` auf `<option>` entspricht nicht den WAI-ARIA-Richtlinien und verursacht Browser-Warnungen, daher wurde dies entfernt. Infolgedessen könnten Screenreader eine höhere Anzahl verfügbarer Optionen ansagen, als tatsächlich auswählbar sind.
