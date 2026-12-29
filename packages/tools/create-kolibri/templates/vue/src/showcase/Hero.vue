@@ -6,7 +6,7 @@
 			<span class="app-hero-badge">{{ 'WCAG 2.2 + BITV 2.0' }}</span>
 		</div>
 		<label class="app-hero-switch">
-			<KolInputCheckbox id="dark-switch" :_checked="dark" _label="Dark mode" :_on="{ onChange: switchDark }" _variant="switch" />
+			<KolCheckbox id="dark-switch" :_checked="dark" _label="Dark mode" :_on="{ onChange: switchDark }" _variant="switch" />
 		</label>
 		<h1 class="app-hero-title">
 			{{ 'KoliBri ' }}
@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { KolButton, KolInputCheckbox } from '@public-ui/vue';
+import { KolButton, KolCheckbox } from '@public-ui/vue';
 import { ref } from 'vue';
 
 import { applyColorScheme, getInitialColorScheme } from '../shared/model';
