@@ -132,6 +132,13 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		this.smartButton.syncListeners();
 		this.infoPopover.syncListeners();
 		this.syncAriaDetails();
+		// The input ref callback attaches the label tooltip listeners only when the tooltip is
+		// already shown at that moment and is not re-run for the same element; after a later
+		// `_hideLabel` change this sync re-attaches them.
+		if (this.tooltipAnchor && this.isTooltipShown()) {
+			this.tooltipBehavior.initContext(this.tooltipAnchor);
+			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
+		}
 	}
 
 	/** Call from `disconnectedCallback`. */
