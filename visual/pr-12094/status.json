@@ -1,0 +1,40 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "5 changed – 0 of 5 approved, review pending",
+	"computedAt": "2026-12-29T13:27:50.064Z",
+	"pr": 12094,
+	"head": "9b64dd7ba9a66c4284f38fff132f98ada731352d",
+	"digest": "sha256:29e33c05dc093652ff05b93a65f9261bc505b8d684ca7ff45170f0bca242e9f2",
+	"counts": {
+		"changes": 5,
+		"open": 5,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/dialog-basic-show-dialog-card--card": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
