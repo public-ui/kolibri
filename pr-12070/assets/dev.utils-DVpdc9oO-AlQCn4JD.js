@@ -1,8 +1,0 @@
-import{$ as e,Z as t,g as n,j as r,k as i,t as a,z as o}from"./index-CQdk5EbT-Ci0CbYwF.js";var s=()=>{try{let n=i();if(!n||typeof n.querySelector!=`function`)return;let r=n.querySelector(`meta[name="kolibri"]`);if(r&&r.hasAttribute(`content`)){let n=r.getAttribute(`content`);typeof n==`string`&&(e(n.includes(`experimental-mode=true`)),t(n.includes(`color-contrast-analysis=true`)))}}catch{}},c=()=>{let e=r().KoliBri;return e===void 0&&(e={},Object.defineProperty(r(),"KoliBri",{value:e,writable:!1})),e},l="\n,--. ,--.         ,--. ,--. ,-----.           ,--.\n|  .'   /  ,---.  |  | `--' |  |) /_  ,--.--. `--'\n|  .   '  | .-. | |  | ,--. |  .-.  \\ |  .--' ,--.\n|  |\\   \\ | '-' | |  | |  | |  '--' / |  |    |  |\n`--' `--´  `---´  `--' `--' `------´  `--'    `--'".replace(/ /g,`\xA0`),u=()=>{s(),n.debug(`${l}
-🚹 The accessible HTML-Standard | 👉 https://public-ui.github.io | ${a.kolibriVersion}
-	`,{forceLog:!0})},d=()=>{c().adviceShown!==!0&&(Object.defineProperty(c(),"adviceShown",{get:function(){return!0}}),n.debug(`
-You are using the KoliBri component library. If you have any suggestions for improvement or find a problem, please contact us:
-
-Ticket: https://github.com/public-ui/kolibri/issues/new/choose (for privacy reasons, please use email)
-Email: kolibri@itzbund.de
-`))},f=()=>Math.floor(Math.random()*16777215).toString(16);o()&&(f=()=>`nonce`);var p=e=>`${e}-${f()}`,m=(e,t)=>{let n=e.lastIndexOf(`-`);if(n===-1)return`${e}-${t}`;let r=e.slice(n+1);return r===`nonce`||/^[0-9a-f]+$/.test(r)?`${e.slice(0,n)}-${t}-${r}`:`${e}-${t}`};export{d as a,f as i,p as n,u as r,m as t};
