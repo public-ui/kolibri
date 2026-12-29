@@ -71,7 +71,11 @@
 
 		&__value,
 		&__placeholder {
+			// Wraps like the file name of the file input: `overflow-wrap: anywhere` breaks long values
+			// without break opportunities, so the field grows instead of overflowing or cutting off.
 			min-width: 0;
+
+			overflow-wrap: anywhere;
 		}
 
 		&__no-results-message {
