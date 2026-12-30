@@ -5,3 +5,8 @@ snapshots/
 test-results/
 pnpm-lock.yaml
 .template-cache/
+
+# Transpiled by sync-shared from packages/tools/create-kolibri/shared/*.ts
+packages/tools/create-kolibri/templates/html/app/*.js
+packages/tools/create-kolibri/templates/express/app/form-values.js
+packages/tools/create-kolibri/templates/express/app/model.js
