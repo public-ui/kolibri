@@ -6,6 +6,11 @@
  * required check contexts keep reporting. On events without a pull request (push,
  * workflow_dispatch) both flags are false: push runs of docs-only branches never start the
  * pipeline anyway, and manual runs ask for the full pipeline.
+ *
+ * Both flags also stay false for pull requests from forks. The classification scripts live in the
+ * paths they classify, so a fork pull request could loosen them for its own run; only
+ * same-repository pull requests are allowed to skip the heavy stages, forks always run the full
+ * pipeline.
  */
 import * as fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -13,18 +18,28 @@ import { isIgnoredByCi } from './ci-ignored-paths.mjs';
 import { isCiInfrastructure } from './ci-infrastructure-paths.mjs';
 import { createApi, repositoryFromEnv, setOutputs } from './visual-review/github-api.mjs';
 
+export function classifyFiles(files, trusted) {
+	const every = (matches) => files.length > 0 && files.every((file) => matches(file));
+	return {
+		docsOnly: trusted && every(isIgnoredByCi),
+		ciOnly: trusted && every(isCiInfrastructure),
+	};
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	try {
 		const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-		let docsOnly = false;
-		let ciOnly = false;
+		let classification = { docsOnly: false, ciOnly: false };
 		if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
 			const api = createApi();
 			const files = await api.paginate(`repos/${repositoryFromEnv()}/pulls/${event.pull_request.number}/files`);
-			docsOnly = files.length > 0 && files.every((file) => isIgnoredByCi(file.filename));
-			ciOnly = files.length > 0 && files.every((file) => isCiInfrastructure(file.filename));
+			const trusted = event.pull_request.head.repo.full_name === process.env.GITHUB_REPOSITORY;
+			classification = classifyFiles(files, trusted);
 		}
-		setOutputs({ 'docs-only': String(docsOnly), 'ci-only': String(ciOnly) });
+		setOutputs({
+			'docs-only': String(classification.docsOnly),
+			'ci-only': String(classification.ciOnly),
+		});
 	} catch (error) {
 		console.error(`::error::${error.message}`);
 		process.exit(1);
