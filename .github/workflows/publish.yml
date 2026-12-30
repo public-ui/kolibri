@@ -31,7 +31,7 @@ on:
       dry-run:
         type: boolean
         description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
-        default: false
+        default: true
 
 permissions:
   contents: read
