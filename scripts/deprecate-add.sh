@@ -1,5 +1,6 @@
 npm deprecate @public-ui/angular-v20@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/angular-v21@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
+npm deprecate @public-ui/angular-v22@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/hydrate@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/kolibri-cli@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/mcp@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
@@ -21,4 +22,5 @@ npm deprecate @public-ui/theme-ecl@$1 "Wir empfehlen die Verwendung einer neuere
 npm deprecate @public-ui/theme-kern@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/stylelint-rules@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/themes@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
+npm deprecate @public-ui/to-rem@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."
 npm deprecate @public-ui/visual-tests@$1 "Wir empfehlen die Verwendung einer neueren Version (>=$2)."

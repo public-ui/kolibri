@@ -142,11 +142,28 @@ export class KolForm extends BaseWebComponent<FormApi> implements WebComponentIn
 
 	/** Focuses the form control an error entry points at, identified by a CSS selector. */
 	private readonly focusErrorTarget = (selector: string, options?: KolFocusOptions): void => {
-		const targetElement = document.querySelector<HTMLElement>(selector);
+		const targetElement = this.resolveErrorTarget(selector);
 		if (targetElement && typeof targetElement.focus === 'function') {
 			targetElement.focus(options ?? SCROLL_OPTIONS_FALLBACK);
 		}
 	};
+
+	/**
+	 * Resolves the element an error entry points at. A form field may carry its id as a property
+	 * only: the web components re-assign the host id internally, so an id selector does not
+	 * necessarily match an attribute. Falls back to the plain id comparison for that case.
+	 */
+	private resolveErrorTarget(selector: string): HTMLElement | null {
+		const element = document.querySelector<HTMLElement>(selector);
+		if (element) {
+			return element;
+		}
+		const rawId = selector.startsWith('#') ? selector.slice(1) : null;
+		if (!rawId) {
+			return null;
+		}
+		return [...document.body.querySelectorAll<HTMLElement>('*')].find((el) => el.id === rawId) ?? null;
+	}
 
 	public render(): JSX.Element {
 		return (

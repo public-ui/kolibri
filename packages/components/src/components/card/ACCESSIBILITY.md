@@ -47,6 +47,8 @@ Renders as:
 </article>
 ```
 
+With an empty `_label`, the card renders neither the heading nor `aria-labelledby`.
+
 ### Multiple Cards (Recommended)
 
 When displaying multiple cards, wrap them in a list to provide semantic grouping:

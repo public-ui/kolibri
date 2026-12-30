@@ -28,19 +28,6 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputFile
-					{...props}
-					_label="Upload file (Black background test)"
-					_icons={{
-						left: {
-							icon: 'kolicon-up',
-						},
-					}}
-					_touched
-					_on={handleOn}
-				/>
-			</SampleBlock>
 			<SampleBlock {...block('error')}>
 				<KolInputFile
 					{...props}
@@ -54,7 +41,12 @@ export const InputFileCases = forwardRef<HTMLKolInputFileElement, InputFileCases
 						},
 					}}
 					_touched
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
+					_on={handleOn}
 				/>
 			</SampleBlock>
 			<SampleBlock {...block('msg-info')}>

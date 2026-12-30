@@ -1,26 +1,30 @@
-import fs from 'fs';
-
-import { COMPONENT_FILE_EXTENSIONS, CUSTOM_ELEMENT_FILE_EXTENSIONS, MARKUP_EXTENSIONS } from '../../../../types';
-import { filterFilesByExt, isTagKebabCaseRegExp, kebabToCapitalCase, logAndCreateError, MODIFIED_FILES } from '../../../shares/reuse';
+import { MARKUP_EXTENSIONS } from '../../../../types';
+import { isTagKebabCaseRegExp, logAndCreateError } from '../../../shares/reuse';
+import { editTags, findAttributes, removeAttribute, replaceAttribute, Tag, TagAttribute } from '../../../shares/tags';
 import { AbstractTask } from '../../abstract-task';
 
-export class RefactorPropertyErrorToMsg extends AbstractTask {
-	private readonly componentRegExpCurlyBrackets: RegExp;
-	private readonly componentRegExpQuotationMarks: RegExp;
-	private readonly customElementRegExpQuotationMarks: RegExp;
+/**
+ * The components ignore a message with an empty description and keep the one before, so an error without a text
+ * has to reset the message.
+ */
+const toMsgExpression = (error: string, quotationMark: string): string => {
+	const condition = /^[\w$.?]+$/.test(error) ? error : `(${error})`;
+	return `${condition} ? { _type: ${quotationMark}error${quotationMark}, _description: ${error} } : undefined`;
+};
 
-	private constructor(identifier: string, tag: string, versionRange: string) {
+const quote = (text: string): string => `'${text.replace(/['\\]/g, '\\$&')}'`;
+
+export class RefactorPropertyErrorToMsg extends AbstractTask {
+	private constructor(
+		identifier: string,
+		private readonly tag: string,
+		versionRange: string,
+	) {
 		super(identifier, `Refactor property "_error" to "_msg" of "${tag}" component`, MARKUP_EXTENSIONS, versionRange);
 
 		if (!isTagKebabCaseRegExp.test(tag)) {
 			throw logAndCreateError(`Tag "${tag}" is not in kebab case.`);
 		}
-
-		const tagCapitalCase = kebabToCapitalCase(tag);
-
-		this.componentRegExpCurlyBrackets = new RegExp(`(<${tagCapitalCase}[^>]+)_error=\\{([^\\}]+)\\}`, 'g');
-		this.componentRegExpQuotationMarks = new RegExp(`(<${tagCapitalCase}[^>]+)_error="([^"]+)"`, 'g');
-		this.customElementRegExpQuotationMarks = new RegExp(`(<${tag}[^>]+)_error="([^"]+)"`, 'g');
 	}
 
 	public static getInstance(tag: string, versionRange: string): RefactorPropertyErrorToMsg {
@@ -33,31 +37,31 @@ export class RefactorPropertyErrorToMsg extends AbstractTask {
 	}
 
 	public run(baseDir: string): void {
-		this.transpileComponentFiles(baseDir);
-		this.transpileCustomElementFiles(baseDir);
+		editTags(baseDir, this.tag, (tag) =>
+			findAttributes(tag, '_error').flatMap((error) => {
+				if (error.text === '') {
+					return [removeAttribute(error)];
+				}
+				const msg = this.getMsg(tag, error);
+				return msg === undefined ? [] : [replaceAttribute(tag, error, '_msg', msg)];
+			}),
+		);
 	}
 
-	private transpileComponentFiles(baseDir: string): void {
-		filterFilesByExt(baseDir, COMPONENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content
-				.replace(this.componentRegExpCurlyBrackets, `$1_msg={{ _type: 'error', _description: $2 }}`)
-				.replace(this.componentRegExpQuotationMarks, `$1_msg={{ _type: 'error', _description: '$2' }}`);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
-	}
-
-	private transpileCustomElementFiles(baseDir: string): void {
-		filterFilesByExt(baseDir, CUSTOM_ELEMENT_FILE_EXTENSIONS).forEach((file) => {
-			const content = fs.readFileSync(file, 'utf8');
-			const newContent = content.replace(this.customElementRegExpQuotationMarks, `$1_msg='${JSON.stringify({ _type: 'error', _description: '$2' })}'`);
-			if (content !== newContent) {
-				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
-			}
-		});
+	private getMsg({ isComponent, jsx }: Tag, { binding, text, value }: TagAttribute): string | undefined {
+		if (value === undefined) {
+			return undefined;
+		}
+		if (jsx && isComponent) {
+			return text === undefined ? `{${toMsgExpression(value, "'")}}` : `{{ _type: 'error', _description: ${quote(text)} }}`;
+		}
+		if (binding === 'angular-attribute') {
+			// An attribute takes no object, but a text is an error message, too. Without a text, `null` removes the attribute.
+			return value.includes('"') ? `'(${value}) || null'` : `"(${value}) || null"`;
+		}
+		if (binding) {
+			return value.includes('"') ? `'${toMsgExpression(value, '"')}'` : `"${toMsgExpression(value, "'")}"`;
+		}
+		return text === undefined ? undefined : `'${JSON.stringify({ _type: 'error', _description: text }).replace(/'/g, '&#39;')}'`;
 	}
 }

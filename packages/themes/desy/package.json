@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/theme-desy",
-	"version": "5.0.0-beta.8",
+	"version": "5.1.0-rc.0",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -41,7 +41,9 @@
 		"wcag"
 	],
 	"type": "module",
-	"sideEffects": false,
+	"sideEffects": [
+		"*.css"
+	],
 	"scripts": {
 		"build": "rollup -c",
 		"dev": "rollup -c --watch",
@@ -62,6 +64,7 @@
 		"@public-ui/components": "workspace:*",
 		"@public-ui/eslint-config": "workspace:*",
 		"@public-ui/stylelint-rules": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"@public-ui/visual-tests": "workspace:*",
 		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",

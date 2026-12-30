@@ -20,5 +20,55 @@ $visible-options: 5;
 			margin-top: -2px;
 			margin-bottom: -2px;
 		}
+		// The trigger div carries the minimum interactive size of the base layer; the theme keeps the
+		// field at the height of every other input.
+		&__input {
+			height: to-rem(40);
+			min-height: 0;
+		}
+
+		&__placeholder {
+			// The muted blue-gray of the base branch rendering, so the hint color stays unchanged.
+			color: rgb(153, 170, 204);
+		}
+
+		// The picker merges the search row and the option list into one box hanging off the trigger.
+		&__picker {
+			background-color: var(--ecl-color-white);
+			border: 1px solid var(--ecl-color-grey-66, currentColor);
+		}
+
+		// The picker draws the border of the box; the option list inside does not draw its own.
+		&__picker .kol-custom-suggestions-options-group {
+			border: none;
+		}
+
+		&__search {
+			position: relative;
+
+			// The search row lies above the option list that follows in the DOM, so the focus ring of
+			// the clear button is not painted over by it.
+			z-index: 1;
+			height: to-rem(40);
+			padding: 0 to-rem(12);
+			border-bottom: 1px solid var(--ecl-color-grey-66, currentColor);
+
+			&:focus-within {
+				border-bottom-color: var(--ecl-color-primary);
+			}
+		}
+
+		&__search-input {
+			padding: to-rem(8) 0;
+
+			&:focus {
+				outline: none;
+			}
+		}
+
+		&__search-clear {
+			margin-top: -2px;
+			margin-bottom: -2px;
+		}
 	}
 }

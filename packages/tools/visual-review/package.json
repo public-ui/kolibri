@@ -1,6 +1,7 @@
 {
 	"name": "@public-ui/visual-review",
 	"private": true,
+	"version": "5.1.0-rc.0",
 	"license": "EUPL-1.2",
 	"description": "Review page of the visual regression tests, deployed to GitHub Pages under visual/.",
 	"type": "module",
@@ -26,6 +27,6 @@
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
 		"typescript": "5.9.3",
-		"vite": "8.3.4"
+		"vite": "8.3.7"
 	}
 }

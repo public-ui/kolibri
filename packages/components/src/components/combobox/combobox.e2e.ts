@@ -207,6 +207,18 @@ test.describe(COMPONENT_NAME, () => {
 		await expect(input).toHaveAttribute('aria-autocomplete', 'list');
 	});
 
+	test('keeps the internal aria-controls relation of the input across renders', async ({ page }) => {
+		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
+		const input = page.locator('input.kol-combobox__input');
+		await page.waitForChanges();
+		// The shared form-field sync writes element references only for an external _ariaControls
+		// value; the input's own relation to the listbox must survive it.
+		const listboxId = await page.locator('.kol-custom-suggestions-options-group').getAttribute('id');
+		await expect(input).toHaveAttribute('aria-controls', listboxId!);
+		await input.press('ArrowDown');
+		await expect(input).toHaveAttribute('aria-controls', listboxId!);
+	});
+
 	test('names the listbox by the label of the field', async ({ page }) => {
 		await page.setContent(`<kol-combobox _label="Direction" _suggestions=${JSON.stringify(OPTIONS)}></kol-combobox>`);
 		const input = page.locator('input.kol-combobox__input');
@@ -538,6 +550,97 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'West']);
 			expect(await readEvents(page)).toEqual([]);
+		});
+
+		test('takes the marked option as the value with Tab, before the focus moves on', async ({ page }) => {
+			await page.keyboard.type('so');
+			await page.keyboard.press('ArrowDown');
+			await page.waitForChanges();
+			expect(await getFocused(page)).toBe('South');
+			await readEvents(page);
+
+			await page.keyboard.press('Tab');
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([
+				['input', 'South'],
+				['change', 'South'],
+			]);
+			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'button']);
+			await expect(page.locator('input.kol-combobox__input')).toHaveValue('South');
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolComboboxElement) => element.getValue())).toBe('South');
+		});
+
+		for (const [key, target] of [
+			['Tab', 'next'],
+			['Shift+Tab', 'previous'],
+		]) {
+			test(`takes the marked option and leaves the field with ${key}, reporting the blur last`, async ({ page }) => {
+				await page.locator('form').evaluate((form) => {
+					form.insertAdjacentHTML('beforebegin', '<button id="previous">Previous</button>');
+					form.insertAdjacentHTML('afterend', '<button id="next">Next</button>');
+				});
+				await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolComboboxElement) => {
+					element._hasClearButton = false;
+					element._on = { onBlur: () => (window as unknown as RecordingWindow).recorded.push(['blur']) };
+				});
+				await page.locator('input.kol-combobox__input').focus();
+				await page.keyboard.press('ArrowDown');
+				await page.keyboard.press('ArrowDown');
+				await page.waitForChanges();
+				await readEvents(page);
+
+				await page.keyboard.press(key);
+				await page.waitForChanges();
+				expect(await page.evaluate(() => document.activeElement?.id)).toBe(target);
+				expect(await readEvents(page)).toEqual([['input', 'South'], ['change', 'South'], ['blur']]);
+			});
+		}
+
+		test('keeps the typed text with Tab while no option is marked', async ({ page }) => {
+			await page.keyboard.type('so');
+			await page.waitForChanges();
+			expect(await isOpen(page)).toBe(true);
+			await readEvents(page);
+
+			await page.keyboard.press('Tab');
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([['change', 'so']]);
+			expect(await isOpen(page)).toBe(false);
+			await expect(page.locator('input.kol-combobox__input')).toHaveValue('so');
+		});
+
+		test('reports nothing with Tab while the marked option is already the value', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('Enter');
+			await page.waitForChanges();
+			await readEvents(page);
+
+			await page.keyboard.press('Enter');
+			await page.waitForChanges();
+			expect(await getFocused(page)).toBe('North');
+			await page.keyboard.press('Tab');
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([]);
+			expect(await isOpen(page)).toBe(false);
+		});
+
+		test('keeps the value with Tab after new suggestions reopened the list', async ({ page }) => {
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('ArrowDown');
+			await page.keyboard.press('Enter');
+			await page.waitForChanges();
+			await readEvents(page);
+
+			await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolComboboxElement, options: string[]) => {
+				element._suggestions = options;
+			}, KEYBOARD_OPTIONS);
+			await page.waitForChanges();
+			expect([await isOpen(page), await getFocused(page), await getOptionTexts(page)]).toEqual([true, 'input', ['South', 'Southeast']]);
+
+			await page.keyboard.press('Tab');
+			await page.waitForChanges();
+			expect(await readEvents(page)).toEqual([]);
+			await expect(page.locator('input.kol-combobox__input')).toHaveValue('South');
 		});
 
 		test('opens on matching input and closes without a match', async ({ page }) => {

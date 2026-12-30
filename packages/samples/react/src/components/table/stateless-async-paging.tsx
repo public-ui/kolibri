@@ -8,26 +8,34 @@ import { SampleDescription } from '../SampleDescription';
 import type { ComplexData } from './test-complex-data';
 import { COMPLEX_DATA } from './test-complex-data';
 
-const HEADERS_HORIZONTAL: KoliBriTableHeaders = {
-	horizontal: [
-		[
-			{ label: 'ID', key: 'id', textAlign: 'right', width: 160, sortDirection: 'NOS' },
-			{ label: 'Common name', key: 'common_name', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-			{ label: 'Scientific name', key: 'scientific_name', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-			{ label: 'Conservation status', key: 'conservation_status', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-			{ label: 'Habitat', key: 'habitat', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-			{ label: 'Diet', key: 'diet', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-			{ label: 'Geographic range', key: 'geographic_range', textAlign: 'left', width: 160, sortDirection: 'NOS' },
-		],
-	],
-};
-
 export const TableStatelessAsync: FC = () => {
-	const getAsyncData = () => new Promise<{ COMPLEX_DATA: ComplexData[] }>((resolve) => setTimeout(() => resolve({ COMPLEX_DATA }), 5000));
-	const loadData = () => {
+	const [sortID, setSortID] = useState<'NOS' | 'ASC'>('NOS');
+	const [sortName, setSortName] = useState<'NOS' | 'ASC'>('NOS');
+
+	const HEADERS_HORIZONTAL: KoliBriTableHeaders = {
+		horizontal: [
+			[
+				{ label: 'ID', key: 'id', textAlign: 'right', width: 160, sortDirection: sortID },
+				{ label: 'Common name', key: 'common_name', textAlign: 'left', width: 160, sortDirection: sortName },
+			],
+		],
+	};
+
+	const getAsyncData = () => new Promise<{ COMPLEX_DATA: ComplexData[] }>((resolve) => setTimeout(() => resolve({ COMPLEX_DATA }), 500));
+	const loadData = (sortKey?: string) => {
 		setLoading(true);
 		getAsyncData().then((result: Awaited<ReturnType<typeof getAsyncData>>) => {
 			setComplexData(result.COMPLEX_DATA.slice(0, 15));
+
+			// Single sort: sorting one column resets the other one.
+			if (sortKey === 'id') {
+				setSortName('NOS');
+				setSortID(sortID === 'NOS' ? 'ASC' : 'NOS');
+			} else if (sortKey === 'common_name') {
+				setSortID('NOS');
+				setSortName(sortName === 'NOS' ? 'ASC' : 'NOS');
+			}
+
 			setLoading(false);
 		});
 	};
@@ -41,8 +49,9 @@ export const TableStatelessAsync: FC = () => {
 		<>
 			<SampleDescription>
 				<p>
-					This sample shows how KolTableStateless can be used async and with KolPagination. Paging and sorting are not functional here, because a backend would
-					offer this in real life.
+					This sample shows how KolTableStateless can be used async and with KolPagination. A backend would sort and page in real life, so the app applies the
+					sort state itself after loading and keeps a single sorted column. NVDA reads the toggle of a single sorted header aloud, but stays silent when
+					switching columns changes two headers at once (see <a href="https://github.com/public-ui/kolibri/issues/10636">#10636</a>).
 				</p>
 			</SampleDescription>
 
@@ -53,7 +62,7 @@ export const TableStatelessAsync: FC = () => {
 					_headers={HEADERS_HORIZONTAL}
 					_data={complexData}
 					_on={{
-						onSort: () => loadData(),
+						onSort: (_event, payload) => loadData(payload.key),
 					}}
 				/>
 				<KolPagination

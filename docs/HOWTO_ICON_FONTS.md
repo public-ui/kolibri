@@ -52,7 +52,7 @@ View the complete list of available KolIcons in the [KolIcons directory](https:/
 
 ## 4. Serve the font file
 
-Verify that your build pipeline copies `kolicons.ttf` into the final distribution folder. Frameworks such as Next.js, Vite, and Angular CLI automatically include imported assets when the CSS file is referenced. For custom setups, add a build step that copies the font file alongside your compiled assets:
+Verify that your build pipeline copies `kolicons.ttf` into the final distribution folder. Frameworks such as Next.js, Vite, and Angular CLI automatically include imported assets when the CSS file is referenced. Webpack 5 handles the fonts with `type: 'asset/resource'`; with the `file-loader` or the `url-loader` it writes broken font files. If the `sass-loader` processes `.css` files, too, set `sassOptions: { charset: false }`; otherwise a byte order mark in front of `@font-face` makes browsers ignore the font in production builds. For custom setups, add a build step that copies the font file alongside your compiled assets:
 
 ```bash
 cp node_modules/@public-ui/components/assets/kolicons/kolicons.ttf dist/assets/kolicons/

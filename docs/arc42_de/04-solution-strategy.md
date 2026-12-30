@@ -181,6 +181,12 @@ register(DEFAULT, defineCustomElements);
 - Assets (Schriften, Icons) in Theme-Paketen enthalten
 - Color Schemes (Light/Dark) werden vom Theme über seine Tokens oder einen separaten Dark-Export bereitgestellt, niemals vom Komponenten-Paket
 
+### Unabhängigkeit von der Wurzelschriftgröße
+
+Alle skalierbaren Längen der Komponenten und Themes laufen durch die Sass-Funktion `to-rem()` aus dem Paket [`@public-ui/to-rem`](../../packages/tools/to-rem/README.md). Sie wird zu `calc(<Größe> * 1rem / var(--kolibri-root-font-size, 16))` übersetzt, der Browser rechnet also jede Länge zur Laufzeit um.
+
+Eine KoliBri-Anwendung, die in eine Seite mit anderer Wurzelschriftgröße eingebettet ist, setzt `--kolibri-root-font-size` auf deren Größe in Pixeln, zum Beispiel `10` bei `html { font-size: 62.5% }`. Weder die Seite noch das Theme müssen sich ändern. Eine direkt in `rem` geschriebene Länge hebelt das aus; die visuellen Tests laufen deshalb absichtlich mit einer Wurzelschriftgröße von 100 Pixeln.
+
 ### Vorteile
 
 - Organisationen können benutzerdefinierte Themes ohne Forking erstellen

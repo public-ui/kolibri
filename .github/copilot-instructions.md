@@ -111,7 +111,7 @@ The core Stencil web component library that generates all framework adapters.
 - `react/` – React 19 integration
 - `react-legacy/` – React 18 integration (deprecated, removed with v6)
 - `react-standalone/` – Standalone React build
-- `angular/v20/`, `angular/v21/` – Angular version-specific adapters
+- `angular/v20/`, `angular/v21/`, `angular/v22/` – Angular version-specific adapters
 - `vue/` – Vue.js integration
 - `solid/` – SolidJS integration
 - `svelte/` – Svelte integration
@@ -318,7 +318,7 @@ pnpm dev
 pnpm --filter @public-ui/components build
 
 # Build specific adapter
-pnpm --filter @public-ui/angular-v21 build
+pnpm --filter @public-ui/angular-v22 build
 pnpm --filter @public-ui/react build
 pnpm --filter @public-ui/svelte build
 pnpm --filter @public-ui/vue build

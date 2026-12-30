@@ -1,6 +1,6 @@
 @use '../functions/to-rem' as *;
 
-@mixin kol-custom-suggestions-options-group-theme($option-height, $visible-options) {
+@mixin kol-custom-suggestions-options-group-theme {
 	.kol-custom-suggestions-options-group {
 		box-shadow:
 			0 4px 8px rgb(0, 0, 0, 0.1),
@@ -8,7 +8,6 @@
 		border-radius: 3px;
 		// The input container grid carries padding and border; pull the listbox back onto the field border.
 		left: to-rem(-8);
-		max-height: calc($option-height * $visible-options + to-rem(2));
 		margin-top: to-rem(4);
 		padding: to-rem(4) 0;
 		border: 1px solid var(--border-color);

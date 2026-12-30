@@ -196,7 +196,7 @@ export type KoliBriComponentsBemSchema = {
 		modifiers: null;
 	};
 	'kol-custom-suggestions-option': {
-		modifiers: Set<'disabled'>;
+		modifiers: Set<'active' | 'disabled'>;
 	};
 	'kol-custom-suggestions-options-group': {
 		modifiers: Set<'cursor-hidden' | 'open'>;
@@ -685,6 +685,33 @@ export type KoliBriComponentsBemSchema = {
 			'no-results-message': {
 				modifiers: null;
 			};
+			picker: {
+				modifiers: Set<'open'>;
+			};
+			placeholder: {
+				modifiers: null;
+			};
+			search: {
+				modifiers: null;
+			};
+			'search-clear': {
+				modifiers: null;
+			};
+			'search-input': {
+				modifiers: null;
+			};
+			'search-label': {
+				modifiers: null;
+			};
+			sizer: {
+				modifiers: null;
+			};
+			'sizer-label': {
+				modifiers: null;
+			};
+			value: {
+				modifiers: null;
+			};
 		};
 		modifiers: Set<'open'>;
 	};
@@ -798,6 +825,9 @@ export type KoliBriComponentsBemSchema = {
 			};
 			loader: {
 				modifiers: Set<'shown'>;
+			};
+			'loader-cell': {
+				modifiers: null;
 			};
 			row: {
 				modifiers: Set<'body' | 'footer'>;
@@ -1073,7 +1103,7 @@ const BEM: KoliBriComponentsBemSchema = {
 		modifiers: null,
 	},
 	'kol-custom-suggestions-option': {
-		modifiers: new Set(['disabled']),
+		modifiers: new Set(['active', 'disabled']),
 	},
 	'kol-custom-suggestions-options-group': {
 		modifiers: new Set(['cursor-hidden', 'open']),
@@ -1362,6 +1392,15 @@ const BEM: KoliBriComponentsBemSchema = {
 			delete: { modifiers: null },
 			group: { modifiers: null },
 			'no-results-message': { modifiers: null },
+			picker: { modifiers: new Set(['open']) },
+			placeholder: { modifiers: null },
+			search: { modifiers: null },
+			'search-clear': { modifiers: null },
+			'search-input': { modifiers: null },
+			'search-label': { modifiers: null },
+			sizer: { modifiers: null },
+			'sizer-label': { modifiers: null },
+			value: { modifiers: null },
 		},
 		modifiers: new Set(['open']),
 	},
@@ -1428,6 +1467,7 @@ const BEM: KoliBriComponentsBemSchema = {
 			head: { modifiers: null },
 			'head-row': { modifiers: null },
 			loader: { modifiers: new Set(['shown']) },
+			'loader-cell': { modifiers: null },
 			row: { modifiers: new Set(['body', 'footer']) },
 			'scroll-container': { modifiers: null },
 			selection: { modifiers: new Set(['checked', 'indeterminate']) },

@@ -1,66 +1,95 @@
 name: Weekly License Report
 
-env:
-  issue: 9999
-
+# Regenerates docs/LICENSE_REPORTS.md on every maintained branch and commits it directly.
+# Auth: reuses the existing GitHub App (secrets.APP_ID / secrets.PRIVATE_KEY) — the same app as
+# Renovate and update-pnpm-lock; its integration bypasses the "Production branches" ruleset.
 on:
   schedule:
-    - cron: '30 11 * * 1' # Every Monday at 11:30 UTC
+    - cron: '30 13 * * 1' # Every Monday at 13:30 UTC — staggered behind the daily CVE overview (11:30 UTC), both push to every branch
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
+
+concurrency:
+  group: 'workflow-${{ github.workflow }}'
 
 jobs:
   license-report:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [develop, release/1, release/2, release/3, release/4]
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+
+      - name: Get GitHub App User ID
+        id: get-user-id
+        run: echo "user-id=$(gh api "/users/${{ steps.app-token.outputs.app-slug }}[bot]" --jq .id)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+
+      # Persisted app credentials: git-auto-commit relies on them to push.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      # The report script is maintained once on the default branch and self-adapts to each
+      # branch's package layout.
       - uses: actions/checkout@v7
         with:
           ref: develop
+          sparse-checkout: scripts/license-reports.mjs
+          path: workflow-src
           persist-credentials: false
+
+      # The matrix branches pin different pnpm majors; `pnpm ci` exists from pnpm 12 on.
+      - name: Read pnpm major version from engines
+        id: pnpm-version
+        run: echo "major=$(node -p "require('./package.json').engines.pnpm.match(/\\d+/)[0]")" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ steps.pnpm-version.outputs.major }}
+          run_install: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: pnpm/action-setup@v6
-        id: pnpm-install
-        with:
-          version: 12
-          run_install: false
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store
+          cache: 'pnpm'
+      # Lifecycle scripts (e.g. Playwright browsers in the prepare hook of older branches) are
+      # not needed for the reports and fail on runner images the pinned versions do not support.
       - name: Install
-        run: pnpm ci
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
       - name: Generate license report
-        run: pnpm license:report
+        run: node workflow-src/scripts/license-reports.mjs --output docs/LICENSE_REPORTS.md
       - name: Format generated markdown
         run: pnpm exec prettier --write docs/LICENSE_REPORTS.md
-      - name: Check for changes
-        id: verify-changed-files
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "changed=true" >> $GITHUB_OUTPUT
-          else
-            echo "changed=false" >> $GITHUB_OUTPUT
-          fi
-      - name: Create Pull Request
-        if: steps.verify-changed-files.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
+      - name: Stage license report
+        run: git add docs/LICENSE_REPORTS.md
+
+      - name: Commit and push changes
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          base: develop
-          branch: ${{ env.issue }}/license-report
-          commit-message: 'chore: update license reports'
-          title: 'chore: update license reports'
-          body: 'Automated license report update from issue #${{ env.issue }}.'
-          draft: true
-          delete-branch: true
-          labels: release:ignore
+          commit_message: 'chore: update license reports'
+          # Disable internal git add so that only the file staged above is committed.
+          file_pattern: ''
+          commit_user_name: '${{ steps.app-token.outputs.app-slug }}[bot]'
+          commit_user_email: '${{ steps.get-user-id.outputs.user-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com'
+
+      - name: Run summary
+        run: |
+          if [ '${{ steps.commit.outputs.changes_detected }}' = 'true' ]; then
+            echo '### License report updated (${{ matrix.branch }})' >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            git diff --stat HEAD~1 HEAD >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '### License report: no changes (${{ matrix.branch }})' >> "$GITHUB_STEP_SUMMARY"
+          fi

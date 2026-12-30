@@ -142,7 +142,7 @@ graph LR
 | Workflow                 | Trigger                      | Zweck                                          |
 | ------------------------ | ---------------------------- | ---------------------------------------------- |
 | **ci.yml**               | Push, Pull Request           | Tests, Linting, Builds ausführen               |
-| **publish.yml**          | Tag-Erstellung               | Pakete zu npm mit Provenance veröffentlichen   |
+| **publish.yml**          | Manueller Trigger            | Pakete zu npm mit Provenance veröffentlichen   |
 | **update-pnpm-lock.yml** | Manueller Trigger            | `pnpm-lock.yaml` für einen Branch erneuern     |
 | **update-snapshots.yml** | Manueller Trigger            | Visual Regression Test Snapshots aktualisieren |
 | **codeql.yml**           | Push, Pull Request, Schedule | Sicherheits-Scanning mit CodeQL                |
@@ -171,7 +171,7 @@ graph TB
         DefaultTheme["@public-ui/theme-default"]
         ECLTheme["@public-ui/theme-ecl"]
         ReactAdapter["@public-ui/react"]
-        AngularAdapter["@public-ui/angular-v21"]
+        AngularAdapter["@public-ui/angular-v20 / v21 / v22"]
         VueAdapter["@public-ui/vue"]
         CLI["@public-ui/kolibri-cli"]
     end
@@ -207,7 +207,7 @@ Jedes zu npm veröffentlichte Paket enthält:
 │   ├── index.js           # ES-Modul-Einstieg
 │   ├── index.cjs.js       # CommonJS-Einstieg
 │   ├── types/             # TypeScript-Definitionen
-│   └── esm/               # ES2017-Module
+│   └── esm/               # ES2022-Module
 ├── loader/                # Lazy-Loading-Wrapper
 ├── assets/                # Statische Assets (Icons, etc.)
 ├── doc/                   # Generierte Dokumentation

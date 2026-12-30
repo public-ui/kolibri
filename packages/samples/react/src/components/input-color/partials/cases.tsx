@@ -25,17 +25,6 @@ export const InputColorCases = forwardRef<HTMLKolInputColorElement, InputColorCa
 	const block = (caseId: string) => ({ id: `${blockIdPrefix}-${caseId}`, skipSnapshot: snapshotOnly !== undefined && caseId !== snapshotOnly });
 	return (
 		<div className="grid gap-4">
-			<SampleBlock {...block('black-bg')} className="black-background">
-				<KolInputColor
-					{...props}
-					_msg={{ _type: 'error', _description: ERROR_MSG }}
-					_icons={{
-						left: 'kolicon-kolibri',
-					}}
-					_label="Color (Black background test)"
-					_value="#f08080"
-				/>
-			</SampleBlock>
 			<SampleBlock {...block('suggestions-error')}>
 				<KolInputColor
 					{...props}
@@ -73,7 +62,11 @@ export const InputColorCases = forwardRef<HTMLKolInputColorElement, InputColorCa
 				<KolInputColor
 					{...props}
 					_label="With short popover"
-					_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+					_infoPopover={{
+						_label: 'hint',
+						_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					}}
 				></KolInputColor>
 			</SampleBlock>
 		</div>

@@ -1,0 +1,32 @@
+{
+	"name": "create-kolibri-template-vue",
+	"version": "0.0.0",
+	"private": true,
+	"description": "KoliBri seed project: Vue 3 with Vite and v-model style bindings.",
+	"scripts": {
+		"build": "tsc --noemit && vite build",
+		"dev": "vite",
+		"format": "prettier --check src index.html",
+		"lint": "tsc --noemit",
+		"preview": "vite preview",
+		"start": "npm run dev",
+		"predev": "node scripts/copy-assets.mjs",
+		"prebuild": "node scripts/copy-assets.mjs"
+	},
+	"dependencies": {
+		"@public-ui/components": "catalog:",
+		"@public-ui/theme-default": "catalog:",
+		"@public-ui/vue": "catalog:",
+		"vue": "3.5.48"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"@vitejs/plugin-vue": "6.1.2",
+		"prettier": "3.9.10",
+		"typescript": "5.9.3",
+		"vite": "8.4.5"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	}
+}

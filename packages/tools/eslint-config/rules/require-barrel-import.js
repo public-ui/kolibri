@@ -8,6 +8,9 @@
  * import target directory**. When a match is found the import must point to
  * the directory itself (i.e. the barrel) rather than a specific file inside it.
  *
+ * Without options the schema prop barrel (`schema/props`) is protected, so the
+ * rule is fully active when enabled as a bare `'error'`.
+ *
  * Example configuration:
  *
  * ```js
@@ -54,7 +57,7 @@ export default {
 
 	create(context) {
 		const options = context.options[0] || {};
-		const directories = options.directories || [];
+		const directories = options.directories ?? ['schema/props'];
 
 		if (directories.length === 0) {
 			return {};

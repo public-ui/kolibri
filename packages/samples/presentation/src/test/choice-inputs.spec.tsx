@@ -61,8 +61,13 @@ describe('kol-single-select', () => {
 		expect(options).toHaveLength(1);
 		await user.click(options[0]);
 
+		// The selection reports `input` right away; the `change` follows when the focus leaves the
+		// field, like WCAG 3.2.1 On Focus asks for.
+		expect(combobox.textContent).toContain('Hamburg');
+		await user.tab();
+
 		expect(onChange.mock.lastCall?.[1]).toBe('hamburg');
-		expect(combobox).toHaveValue('Hamburg');
+		expect(await (document.querySelector('kol-single-select') as ValueElement).getValue()).toBe('hamburg');
 	});
 });
 

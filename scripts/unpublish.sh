@@ -1,5 +1,6 @@
 npm unpublish @public-ui/angular-v20@$1
 npm unpublish @public-ui/angular-v21@$1
+npm unpublish @public-ui/angular-v22@$1
 npm unpublish @public-ui/hydrate@$1
 npm unpublish @public-ui/kolibri-cli@$1
 npm unpublish @public-ui/mcp@$1
@@ -21,4 +22,5 @@ npm unpublish @public-ui/theme-ecl@$1
 npm unpublish @public-ui/theme-kern@$1
 npm unpublish @public-ui/stylelint-rules@$1
 npm unpublish @public-ui/themes@$1
+npm unpublish @public-ui/to-rem@$1
 npm unpublish @public-ui/visual-tests@$1

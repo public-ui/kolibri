@@ -1,4 +1,4 @@
-@use './@shared/mixins' as *;
+@use '@public-ui/to-rem' as *;
 
 :root {
 	--kolibri-root-font-size: 100;
@@ -36,7 +36,7 @@ body {
 	margin: 0;
 
 	font-family: Verdana;
-	font-size: rem(16);
+	font-size: to-rem(16);
 	line-height: normal;
 }
 
@@ -68,7 +68,7 @@ hr {
 .black-background {
 	background-color: black;
 	display: flex;
-	padding: rem(8);
+	padding: to-rem(8);
 	flex-direction: column;
 }
 
@@ -77,7 +77,7 @@ hr {
 }
 
 .drawer-content-vertical {
-	width: rem(400);
+	width: to-rem(400);
 }
 
 /* Remove bullet points from horizontal link lists */
@@ -105,7 +105,7 @@ hr {
 	.app-container {
 		display: grid;
 		height: 100vh;
-		grid-template-columns: rem(360) calc(100% - rem(360));
+		grid-template-columns: to-rem(360) calc(100% - to-rem(360));
 	}
 
 	.app-sidebar {

@@ -83,6 +83,29 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).changeValue)).toBe(TEST_VALUE);
 			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).changeDetail)).toBe(TEST_VALUE);
 		});
+
+		test('should call onClick callback once per interaction when the box, the label or Space toggles the checkbox', async ({ page }) => {
+			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input"></${COMPONENT_NAME}>`);
+			const component = page.locator(COMPONENT_NAME);
+			const input = page.locator('input');
+			const label = page.getByText('Input', { exact: true });
+
+			await component.evaluate((element: HTMLKolInputCheckboxElement) => {
+				(window as unknown as Record<string, unknown>).clickCounts = { callback: 0 };
+				element._on = {
+					onClick: () => (window as unknown as { clickCounts: { callback: number } }).clickCounts.callback++,
+				};
+			});
+
+			await input.click();
+			await label.click();
+			await input.focus();
+			await page.keyboard.press('Space');
+			await page.waitForChanges();
+
+			// One callback per interaction: the box, the label and the Space key each toggle the checkbox once.
+			expect(await page.evaluate(() => (window as unknown as { clickCounts: { callback: number } }).clickCounts.callback)).toBe(3);
+		});
 	});
 
 	testInputMessage<HTMLKolInputCheckboxElement>(COMPONENT_NAME);
@@ -147,6 +170,25 @@ test.describe(COMPONENT_NAME, () => {
 		// Verify the input element has focus
 		const isFocused = await input.evaluate((el) => el === document.activeElement || (el.getRootNode() as ShadowRoot | Document).activeElement === el);
 		expect(isFocused).toBe(true);
+	});
+
+	test(`should push the aria-controls target as an element reference onto the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-controls="more-details"></kol-input-checkbox><div id="more-details">Details</div>`);
+		await expect
+			.poll(() =>
+				page.locator('input').evaluate((el) => ((el as HTMLElement & { ariaControlsElements?: HTMLElement[] }).ariaControlsElements ?? []).map((el) => el.id)),
+			)
+			.toEqual(['more-details']);
+	});
+
+	test(`should not render aria-expanded on the native input without _aria-expanded`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe(null);
+	});
+
+	test(`should render the given aria-expanded state on the native input`, async ({ page }) => {
+		await page.setContent(`<kol-input-checkbox _label="Show details" _aria-expanded="true"></kol-input-checkbox>`);
+		await expect.poll(() => page.locator('input').getAttribute('aria-expanded')).toBe('true');
 	});
 
 	test(`should focus internal input when clicking on host element`, async ({ page }) => {
@@ -285,6 +327,30 @@ test.describe(COMPONENT_NAME, () => {
 		});
 	});
 
+	test.describe('_infoPopover', () => {
+		test('renders a markdown link as kol-link with a resolved anchor in the popover content', async ({ page }) => {
+			await page.setContent(`<${COMPONENT_NAME} _label="Checkbox"></${COMPONENT_NAME}>`);
+			await page
+				.locator(COMPONENT_NAME)
+				.evaluate((element: HTMLKolInputCheckboxElement) => {
+					element._infoPopover = {
+						_label: 'hint',
+						_content: 'Details on [our website](https://public-ui.github.io).',
+						_icons: 'kolicon-alert-info',
+					};
+				})
+				.then(() => page.waitForChanges());
+
+			await page.locator('kol-input-checkbox .kol-popover-button button').click();
+			await page.waitForChanges();
+
+			const link = page.locator('kol-link');
+			await expect(link).toBeVisible();
+			await expect(link).toContainText('our website');
+			await expect(link.getByRole('link')).toHaveAttribute('href', 'https://public-ui.github.io');
+		});
+	});
+
 	testInputBehaviorContract<HTMLKolInputCheckboxElement>({
 		componentName: COMPONENT_NAME,
 		fillAction: async (input) => {
@@ -296,6 +362,8 @@ test.describe(COMPONENT_NAME, () => {
 				kolEvent('focus'),
 				callback('focus'),
 				nativeEvent('focus'),
+				kolEvent('click'),
+				callback('click'),
 				nativeEvent('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
@@ -309,6 +377,8 @@ test.describe(COMPONENT_NAME, () => {
 				kolEvent('focus'),
 				callback('focus'),
 				nativeEvent('focus'),
+				kolEvent('click'),
+				callback('click'),
 				nativeEvent('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),

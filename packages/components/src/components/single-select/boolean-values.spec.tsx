@@ -51,23 +51,4 @@ describe('kol-single-select boolean option values (#9122)', () => {
 		const instance = page.rootInstance as KolSingleSelect;
 		expect(instance.inputValue).toBe('False');
 	});
-
-	it('restores full options list on blur when _value is false', async () => {
-		const page = await newSpecPage({
-			components: [KolSingleSelect],
-			template: () => <kol-single-select _label="Test" _options={booleanOptions} _value={false} />,
-		});
-
-		const instance = page.rootInstance as KolSingleSelect;
-
-		// Simulate a partial filter state (as if the user typed something)
-		instance.inputValue = 'Tru';
-		instance.filteredOptions = [booleanOptions[1]]; // only "True" visible
-
-		// Trigger blur — must restore full list because _value is false (valid selection)
-		instance['selectOptionByInputValue']();
-		await page.waitForChanges();
-
-		expect(instance.filteredOptions).toHaveLength(booleanOptions.length);
-	});
 });

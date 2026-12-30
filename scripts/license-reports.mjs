@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,32 +13,44 @@ if (!outputPath) {
 	process.exit(1);
 }
 
+/*
+ * Reported is every tracked package below `packages/` except the excluded ones, so newly added
+ * packages are monitored without a script change and one script version fits every branch with
+ * its own package layout. Enumerated via git, so gitignored build outputs are never picked up.
+ * Excluded are generated or internal-only packages without reportable dependencies.
+ */
+const excludedPackages = new Set([
+	'packages/adapters/react-hook-form-adapter',
+	'packages/adapters/vaadin',
+	'packages/ecl-icons',
+	'packages/samples/angular',
+	'packages/samples/presentation',
+	'packages/test-tag-name-transformer',
+	'packages/tools/benchmark-tests',
+	'packages/tools/hydrate-server',
+	'packages/tools/size-gate',
+	'packages/tools/visual-review',
+	'packages/unstyled',
+]);
+
+const segmentPrefixes = { adapters: 'adapter', samples: 'sample', themes: 'theme', tools: 'tools' };
+
 const reportTargets = [
-	{ name: 'adapter-angular-v20', packageJsonPath: 'packages/adapters/angular/v20/package.json' },
-	{ name: 'adapter-angular-v21', packageJsonPath: 'packages/adapters/angular/v21/package.json' },
-	{ name: 'adapter-hydrate', packageJsonPath: 'packages/adapters/hydrate/package.json' },
-	{ name: 'adapter-preact', packageJsonPath: 'packages/adapters/preact/package.json' },
-	{ name: 'adapter-react', packageJsonPath: 'packages/adapters/react/package.json' },
-	{ name: 'adapter-react-legacy', packageJsonPath: 'packages/adapters/react-legacy/package.json' },
-	{ name: 'adapter-react-standalone', packageJsonPath: 'packages/adapters/react-standalone/package.json' },
-	{ name: 'adapter-solid', packageJsonPath: 'packages/adapters/solid/package.json' },
-	{ name: 'adapter-svelte', packageJsonPath: 'packages/adapters/svelte/package.json' },
-	{ name: 'adapter-vue', packageJsonPath: 'packages/adapters/vue/package.json' },
-	{ name: 'components', packageJsonPath: 'packages/components/package.json' },
-	{ name: 'icons', packageJsonPath: 'packages/icons/package.json' },
 	{ name: 'root', packageJsonPath: 'package.json' },
-	{ name: 'sample-react', packageJsonPath: 'packages/samples/react/package.json' },
-	{ name: 'theme-bwst', packageJsonPath: 'packages/themes/bwst/package.json' },
-	{ name: 'theme-default', packageJsonPath: 'packages/themes/default/package.json' },
-	{ name: 'theme-desy', packageJsonPath: 'packages/themes/desy/package.json' },
-	{ name: 'theme-ecl', packageJsonPath: 'packages/themes/ecl/package.json' },
-	{ name: 'theme-kern', packageJsonPath: 'packages/themes/kern/package.json' },
-	{ name: 'themes', packageJsonPath: 'packages/themes/package.json' },
-	{ name: 'tools-eslint-config', packageJsonPath: 'packages/tools/eslint-config/package.json' },
-	{ name: 'tools-kolibri-cli', packageJsonPath: 'packages/tools/kolibri-cli/package.json' },
-	{ name: 'tools-mcp', packageJsonPath: 'packages/tools/mcp/package.json' },
-	{ name: 'tools-stylelint-rules', packageJsonPath: 'packages/tools/stylelint-rules/package.json' },
-	{ name: 'tools-visual-tests', packageJsonPath: 'packages/tools/visual-tests/package.json' },
+	...execFileSync('git', ['ls-files', '--', ':(glob)packages/*/package.json', ':(glob)packages/*/*/package.json', ':(glob)packages/*/*/*/package.json'], {
+		encoding: 'utf8',
+	})
+		.split('\n')
+		.filter((packageJsonPath) => packageJsonPath !== '' && !excludedPackages.has(packageJsonPath.replace(/\/package\.json$/, '')))
+		.map((packageJsonPath) => {
+			const segments = packageJsonPath
+				.replace(/\/package\.json$/, '')
+				.replace(/^packages\//, '')
+				.split('/');
+			const prefix = segmentPrefixes[segments[0]] ?? segments[0];
+			const name = segments.length === 1 && segments[0] === 'themes' ? 'themes' : [prefix, ...segments.slice(1)].join('-');
+			return { name, packageJsonPath };
+		}),
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 const escapeMarkdownCell = (value) =>

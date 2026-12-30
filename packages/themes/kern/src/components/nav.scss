@@ -1,4 +1,5 @@
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
+@use '~@public-ui/to-rem' as *;
 @use '../mixins/link.mixin' as *;
 @use '../mixins/button.mixin' as *;
 
@@ -24,7 +25,7 @@
 			padding-left: to-rem(var(--kol-nav-item-padding-left));
 			align-items: center;
 
-			@include kol-enabled-wrapper {
+			@include components.kol-enabled-wrapper {
 				&:hover {
 					background-color: var(--kern-color-action-state-indicator-tint-hover-opacity);
 				}

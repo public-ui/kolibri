@@ -13,6 +13,7 @@ import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
 import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
+	ariaControlsProp,
 	ariaDetailsProp,
 	disabledProp,
 	hideLabelProp,
@@ -71,6 +72,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	private ariaDetailsTarget?: HTMLElement;
 	/** The element references last pushed to the target, so unchanged renders skip the DOM write. */
 	private pushedDetailsElements?: HTMLElement[];
+	private ariaControlsTarget?: HTMLElement;
+	private ariaControlsValue?: string;
+	private pushedControlsElements?: HTMLElement[];
 
 	private readonly tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 
@@ -102,10 +106,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
 		   unset and the syncs no-op. */
 		this.syncFormField();
-		if (this.tooltipAnchor && this.isTooltipShown()) {
-			this.tooltipBehavior.initContext(this.tooltipAnchor);
-			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
-		}
+		/* `focusout` bubbles out of the shadow tree, so this also fires for the blurs of the field
+		   buttons — the input blur alone cannot tell whether the focus left the whole field. */
+		this.host?.addEventListener('focusout', this.handleHostFocusOut);
 	}
 
 	/**
@@ -131,10 +134,19 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		this.smartButton.syncListeners();
 		this.infoPopover.syncListeners();
 		this.syncAriaDetails();
+		this.syncAriaControls();
+		// The input ref callback attaches the label tooltip listeners only when the tooltip is
+		// already shown at that moment and is not re-run for the same element; after a later
+		// `_hideLabel` change this sync re-attaches them.
+		if (this.tooltipAnchor && this.isTooltipShown()) {
+			this.tooltipBehavior.initContext(this.tooltipAnchor);
+			this.tooltipBehavior.syncListeners(undefined, this.tooltipAnchor, true);
+		}
 	}
 
 	/** Call from `disconnectedCallback`. */
 	protected destroyFormField(): void {
+		this.host?.removeEventListener('focusout', this.handleHostFocusOut);
 		this.tooltipBehavior.destroy();
 		this.smartButton.destroy();
 		this.infoPopover.destroy();
@@ -169,6 +181,47 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 	}
 
 	// --- Prop application (the concrete element's watchers delegate here) ---
+
+	protected applyAriaControls(value?: string): void {
+		this.ariaControlsValue = value;
+		this.applyProp(ariaControlsProp, value);
+		this.syncAriaControls();
+	}
+
+	/**
+	 * Pushes the elements referenced by `_ariaControls` onto the native control via
+	 * `ariaControlsElements`: plain `aria-controls` IDREFs cannot cross the shadow boundary, and the
+	 * control — not the host — is the element assistive technology operates. Same lifecycle as
+	 * `syncAriaDetails`: every render re-resolves and writes only changes. The value is read from the
+	 * cache field — the shared store types are scoped to the base prop set, which has no
+	 * `ariaControls`.
+	 */
+	private syncAriaControls(): void {
+		const target = this.host?.shadowRoot?.querySelector<HTMLElement>('input, select, textarea');
+		if (!target || !('ariaControlsElements' in target)) {
+			return;
+		}
+		// Writing a null reference would clear the control's whole `aria-controls` attribute — an
+		// external absence must not undo an attribution the control carries of its own (e.g. the
+		// combobox input references its listbox; the attribute is required for the role). The sync
+		// therefore only writes while an external value exists or while it still owns pushed
+		// references to clear.
+		if (!this.ariaControlsValue && !this.pushedControlsElements?.length) {
+			return;
+		}
+		const elements = resolveTargets(this.host, this.ariaControlsValue);
+		const pushed = this.pushedControlsElements;
+		const changed =
+			target !== this.ariaControlsTarget ||
+			(pushed?.length ?? 0) !== elements.length ||
+			(pushed?.some((element, index) => element !== elements[index]) ?? false);
+		if (!changed) {
+			return;
+		}
+		this.ariaControlsTarget = target;
+		this.pushedControlsElements = elements;
+		(target as HTMLElement & { ariaControlsElements: HTMLElement[] | null }).ariaControlsElements = elements.length ? elements : null;
+	}
 
 	protected applyAriaDetails(value?: string): void {
 		this.applyProp(ariaDetailsProp, value);
@@ -325,6 +378,19 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 			this.focusEventSent = false;
 		}
 	}
+
+	/**
+	 * `focusout` bubbles out of the shadow tree, so this fires for the input and the field buttons
+	 * alike; only a focus leaving the host sends the field blur.
+	 */
+	private readonly handleHostFocusOut = (event: FocusEvent): void => {
+		const host = this.host;
+		// A `null` relatedTarget marks a focus change across a shadow boundary (e.g. into a popover):
+		// the focus stays within the field's own context and is no blur of the field.
+		if (host && event.relatedTarget !== null && !(host.contains(event.relatedTarget as Node) || host === event.relatedTarget)) {
+			this.handleFocusLeave(event);
+		}
+	};
 
 	protected readonly handleKeyDown = (event: KeyboardEvent): void => {
 		this.emit(KolEvent.keydown);

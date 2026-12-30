@@ -30,20 +30,23 @@ describe('the inline markdown rendering of a label', () => {
 		expect(md('`y = mx + n`')).toBe('<code>y = mx + n</code>');
 	});
 
-	it('renders a hard line break for at least two spaces before the line break and keeps a single line break as text', () => {
-		expect(md('line one  \nline two')).toBe('line one<br>\nline two');
-		expect(md('line one\nline two')).toBe('line one\nline two');
+	it('renders a line break for a single newline and for consecutive newlines', () => {
+		expect(md('line one\nline two')).toBe('line one<br>\nline two');
+		expect(md('line one\n\nline two')).toBe('line one<br>\n<br>\nline two');
 	});
 
 	it('normalizes carriage returns before rendering the line breaks', () => {
-		expect(md('line one  \r\nline two')).toBe('line one<br>\nline two');
-		expect(md('line one\r\nline two')).toBe('line one\nline two');
+		expect(md('line one\r\nline two')).toBe('line one<br>\nline two');
 	});
 
 	it('renders every documented syntax in one label', () => {
 		expect(md('**Bold** and _italic_ Markdown label')).toBe('<strong>Bold</strong> and <em>italic</em> Markdown label');
 		expect(md('This is ~~strikethrough~~ text')).toBe('This is <s>strikethrough</s> text');
 		expect(md('Source code like `y = mx + n` is possible')).toBe('Source code like <code>y = mx + n</code> is possible');
+		expect(md('First line\nsecond line')).toBe('First line<br>\nsecond line');
+		expect(md('Details on [our website](https://public-ui.github.io)')).toBe(
+			'Details on <kol-link _href="https://public-ui.github.io" _label="our website"></kol-link>',
+		);
 	});
 
 	it('combines the inline elements with each other', () => {
@@ -93,10 +96,30 @@ describe('the inline markdown rendering of a label', () => {
 		expect(md('> quote')).toBe('&gt; quote');
 	});
 
-	it('keeps links and images literal', () => {
-		expect(md('[Link](https://example.com)')).toBe('[Link](https://example.com)');
+	it('renders a link to an http and to an https URL', () => {
+		expect(md('[Link](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Link"></kol-link>');
+		expect(md('[Link](http://example.com)')).toBe('<kol-link _href="http://example.com" _label="Link"></kol-link>');
+	});
+
+	it('renders a link and keeps the label plain text without the inline tags', () => {
+		expect(md('[**Bold** link](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Bold link"></kol-link>');
+		expect(md('[Line one\nLine two](https://example.com)')).toBe('<kol-link _href="https://example.com" _label="Line one Line two"></kol-link>');
+	});
+
+	it('keeps a link with an empty text literal', () => {
+		expect(md('[](https://example.com)')).toBe('[](https://example.com)');
+	});
+
+	it('keeps links with another scheme and images literal', () => {
+		expect(md('[Link](javascript:alert(1))')).toBe('[Link](javascript:alert(1))');
+		expect(md('[Link](data:text/html,hello)')).toBe('[Link](data:text/html,hello)');
+		expect(md('[Link](/relative/path)')).toBe('[Link](/relative/path)');
 		expect(md('![Alt](image.png)')).toBe('![Alt](image.png)');
 		expect(md('<https://example.com>')).toBe('&lt;https://example.com&gt;');
+	});
+
+	it('keeps link syntax literal inside inline code', () => {
+		expect(md('`[Link](https://example.com)`')).toBe('<code>[Link](https://example.com)</code>');
 	});
 
 	it('renders a backslash before a syntax marker as text', () => {

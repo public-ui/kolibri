@@ -142,7 +142,7 @@ graph LR
 | Workflow                 | Trigger                      | Purpose                                 |
 | ------------------------ | ---------------------------- | --------------------------------------- |
 | **ci.yml**               | Push, Pull Request           | Run tests, linting, builds              |
-| **publish.yml**          | Tag creation                 | Publish packages to npm with provenance |
+| **publish.yml**          | Manual trigger               | Publish packages to npm with provenance |
 | **update-pnpm-lock.yml** | Manual trigger               | Refresh `pnpm-lock.yaml` for a branch   |
 | **update-snapshots.yml** | Manual trigger               | Update visual regression test snapshots |
 | **codeql.yml**           | Push, Pull Request, Schedule | Security scanning with CodeQL           |
@@ -171,7 +171,7 @@ graph TB
         DefaultTheme["@public-ui/theme-default"]
         ECLTheme["@public-ui/theme-ecl"]
         ReactAdapter["@public-ui/react"]
-        AngularAdapter["@public-ui/angular-v21"]
+        AngularAdapter["@public-ui/angular-v20 / v21 / v22"]
         VueAdapter["@public-ui/vue"]
         CLI["@public-ui/kolibri-cli"]
     end
@@ -207,7 +207,7 @@ Each package published to npm includes:
 │   ├── index.js           # ES module entry
 │   ├── index.cjs.js       # CommonJS entry
 │   ├── types/             # TypeScript definitions
-│   └── esm/               # ES2017 modules
+│   └── esm/               # ES2022 modules
 ├── loader/                # Lazy loading wrapper
 ├── assets/                # Static assets (icons, etc.)
 ├── doc/                   # Generated documentation

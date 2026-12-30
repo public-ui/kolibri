@@ -163,6 +163,12 @@ if (process.env.NODE_ENV === 'production') {
 			excludeComponents: EXCLUDE_TAGS,
 			outputType: 'component',
 		}),
+		angularOutputTarget({
+			componentCorePackage: '@public-ui/components',
+			directivesProxyFile: '../adapters/angular/v22/src/components.ts',
+			excludeComponents: EXCLUDE_TAGS,
+			outputType: 'component',
+		}),
 		reactOutputTarget({
 			outDir: '../adapters/react-legacy/src',
 			excludeComponents: EXCLUDE_TAGS,

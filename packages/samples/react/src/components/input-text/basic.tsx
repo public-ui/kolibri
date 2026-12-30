@@ -48,7 +48,11 @@ export const InputTextBasic: FC = () => (
 				_label="Name"
 				_required
 				_value="Anderson-Clark"
-				_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+				_infoPopover={{
+					_label: 'hint',
+					_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+					_icons: 'kolicon-alert-info',
+				}}
 			/>
 		</SampleBlock>
 		<SampleBlock id="readonly-popover">
@@ -56,7 +60,11 @@ export const InputTextBasic: FC = () => (
 				_label="Name"
 				_readOnly
 				_value="Anderson-Clark"
-				_infoPopover={{ _label: 'hint', _content: 'Ich bin ein Hinweis.', _icons: 'kolicon-alert-info' }}
+				_infoPopover={{
+					_label: 'hint',
+					_content: 'I am a **hint** with *formatting*, ~~strikethrough~~ and `code`.\nDetails are in the [documentation](https://public-ui.github.io).',
+					_icons: 'kolicon-alert-info',
+				}}
 			/>
 		</SampleBlock>
 		<SampleBlock id="icon">
