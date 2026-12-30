@@ -1,4 +1,4 @@
-import { h, type FunctionalComponent as FC } from '@stencil/core';
+import { h, type FunctionalComponent as FC, type VNode } from '@stencil/core';
 import type { JSXBase } from '@stencil/core/internal';
 
 import { translate } from '../../i18n';
@@ -19,7 +19,7 @@ import { BemRootNodeFC } from '../bem-root-node/component';
 import { TooltipFC } from '../tooltip/component';
 import { FormFieldHintFC } from './hint';
 import type { FormFieldInfoPopover } from './label';
-import { FormFieldLabelFC } from './label';
+import { FormFieldInfoPopoverContent, FormFieldLabelFC } from './label';
 import { FormFieldMsgFC } from './msg';
 
 const formFieldBem = bem.forBlock('kol-form-field');
@@ -127,6 +127,20 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 	const showTooltip = isLabelShownAsTooltip({ hideLabel, label, renderNoTooltip });
 	const isFieldset = component === 'fieldset';
 
+	const renderLabelFc = (): VNode => (
+		<FormFieldLabelFC
+			// `FormFieldLabelFC` renders the `__label` element itself, so only the modifier is added here.
+			id={id}
+			hasExpertSlot={hasExpertSlot}
+			hideLabel={hideLabel}
+			label={label}
+			accessKey={accessKey}
+			shortKey={shortKey}
+			readOnly={readOnly}
+			showBadge={showBadge}
+		/>
+	);
+
 	return (
 		<BemRootNodeFC
 			component={component}
@@ -146,22 +160,32 @@ export const FormFieldFC: FC<FormFieldFCProps> = (props, children) => {
 			aria-describedby={ariaDescribedBy}
 			{...other}
 		>
-			{!renderNoLabel && (
-				<FormFieldLabelFC
-					component={isFieldset ? 'legend' : 'label'}
-					// `FormFieldLabelFC` renders the `__label` element itself, so only the modifier is added here.
-					class={isFieldset ? 'kol-form-field__label--legend' : undefined}
-					id={id}
-					hasExpertSlot={hasExpertSlot}
-					hideLabel={hideLabel}
-					label={label}
-					accessKey={accessKey}
-					shortKey={shortKey}
-					readOnly={readOnly}
-					showBadge={showBadge}
-					infoPopover={infoPopover}
-				/>
-			)}
+			{!renderNoLabel &&
+				(isFieldset ? (
+					/* A `legend` must stay the first element of the fieldset, so the info popover button
+					   keeps rendering inside it instead of moving next to the label. */
+					<FormFieldLabelFC
+						component="legend"
+						// `FormFieldLabelFC` renders the `__label` element itself, so only the modifier is added here.
+						class="kol-form-field__label--legend"
+						id={id}
+						hasExpertSlot={hasExpertSlot}
+						hideLabel={hideLabel}
+						label={label}
+						accessKey={accessKey}
+						shortKey={shortKey}
+						readOnly={readOnly}
+						showBadge={showBadge}
+						infoPopover={infoPopover}
+					/>
+				) : infoPopover ? (
+					<div class={formFieldBem('label-wrapper')}>
+						{renderLabelFc()}
+						<FormFieldInfoPopoverContent infoPopover={infoPopover} />
+					</div>
+				) : (
+					renderLabelFc()
+				))}
 			<div
 				class={formFieldBem('input', {
 					'orientation-horizontal': orientation === 'horizontal',

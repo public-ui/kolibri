@@ -19,6 +19,20 @@ export type FormFieldInfoPopover = {
 	allowMarkdown?: boolean;
 };
 
+/**
+ * The floating content of the label info popover: the popover button with the resolved content.
+ */
+export const FormFieldInfoPopoverContent: FC<{ infoPopover?: FormFieldInfoPopover }> = ({ infoPopover }) =>
+	infoPopover ? (
+		<PopoverButtonFC {...infoPopover.popoverButton}>
+			{infoPopover.allowMarkdown ? (
+				<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
+			) : (
+				<div class="kol-popover-button__popover--styled">{infoPopover.content}</div>
+			)}
+		</PopoverButtonFC>
+	) : null;
+
 export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement | HTMLLegendElement, 'id' | 'hidden' | 'htmlFor'>> & {
 	/** `legend` labels the fieldset of a radio group. */
 	component?: 'label' | 'legend';
@@ -34,11 +48,12 @@ export type FormFieldLabelFCProps = JSXBase.HTMLAttributes<Omit<HTMLLabelElement
 	omitId?: boolean;
 	showBadge?: boolean;
 	readOnly?: boolean;
+	/** Rendered only for a `legend` (radio group): the legend must keep the button inside, unlike a `label`. */
 	infoPopover?: FormFieldInfoPopover;
 };
 
 /**
- * Label of a form field with the access key badge, the read-only marker and the info popover. With
+ * Label of a form field with the access key badge and the read-only marker. With
  * `hideLabel` the label stays in the DOM, hidden, and the field shows it as a tooltip instead.
  */
 export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
@@ -76,18 +91,16 @@ export const FormFieldLabelFC: FC<FormFieldLabelFCProps> = ({
 					({translate('kol-readonly')})
 				</span>
 			)}
-			{!hasExpertSlot && infoPopover && (
-				/* The span is the flex item of the label: it holds the inline-block popover button in a
-				   line box, which sets the height of the label row. */
-				<span>
-					<PopoverButtonFC {...infoPopover.popoverButton}>
-						{infoPopover.allowMarkdown ? (
-							<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
-						) : (
-							<div class="kol-popover-button__popover--styled">{infoPopover.content}</div>
-						)}
-					</PopoverButtonFC>
-				</span>
+			{/* A `legend` must stay the first element of its fieldset, so for radio groups the button
+			    keeps rendering inside it; for a `label` the field control renders it next to the label. */}
+			{Component === 'legend' && !hasExpertSlot && infoPopover && (
+				<PopoverButtonFC {...infoPopover.popoverButton}>
+					{infoPopover.allowMarkdown ? (
+						<div class="kol-popover-button__popover--styled" innerHTML={md(infoPopover.content)} />
+					) : (
+						<div class="kol-popover-button__popover--styled">{infoPopover.content}</div>
+					)}
+				</PopoverButtonFC>
 			)}
 		</Component>
 	);

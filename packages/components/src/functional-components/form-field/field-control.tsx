@@ -9,7 +9,7 @@ import { createRelatedUniqueId } from '../../utils/dev.utils';
 import { BemRootNodeFC } from '../bem-root-node/component';
 import { TooltipFC } from '../tooltip/component';
 import { FormFieldHintFC } from './hint';
-import { FormFieldLabelFC, type FormFieldInfoPopover, type FormFieldLabelFCProps } from './label';
+import { FormFieldInfoPopoverContent, FormFieldLabelFC, type FormFieldInfoPopover, type FormFieldLabelFCProps } from './label';
 
 const fieldControlBem = bem.forBlock('kol-field-control');
 
@@ -97,7 +97,10 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 				<TooltipFC badgeText={badgeText || ''} label={label} align={tooltipAlign} id={createRelatedUniqueId(id, 'label')} refFloating={refTooltip} />
 			</div>
 		) : null;
-	const renderLabel = (): VNode => (
+	/* The label wrapper keeps the info popover button outside the label element: everything inside
+	   the label contributes to the accessible name of the field, and the popover button caption
+	   would join it. */
+	const renderLabelFc = (): VNode => (
 		<FormFieldLabelFC
 			{...labelProps}
 			id={id}
@@ -108,9 +111,17 @@ export const FieldControlFC: FC<FieldControlFCProps> = (props, children) => {
 			label={label}
 			accessKey={accessKey}
 			shortKey={shortKey}
-			infoPopover={infoPopover}
 		/>
 	);
+	const renderLabel = (): VNode =>
+		!hasExpertSlot && infoPopover ? (
+			<span class={fieldControlBem('label-wrapper')}>
+				{renderLabelFc()}
+				<FormFieldInfoPopoverContent infoPopover={infoPopover} />
+			</span>
+		) : (
+			renderLabelFc()
+		);
 
 	return (
 		<BemRootNodeFC
