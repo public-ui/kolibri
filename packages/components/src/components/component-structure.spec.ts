@@ -291,8 +291,8 @@ const WEB_COMPONENT_BASES = (() => {
 })();
 
 describe('Shared orchestrator bases', () => {
-	/** ARC42 § 9, decision 16: the `base.tsx` of a component folder is shared by at least two elements. */
-	const bases = SOURCES.filter(({ file }) => /components[\\/][^\\/]+[\\/]base\.tsx$/.test(file)).flatMap(({ file, source }) =>
+	/** ARC42 § 9, decision 16: a class in `@base` or in the `base.tsx` of a component folder is shared by at least two elements. */
+	const bases = SOURCES.filter(({ file }) => /components[\\/](@base[\\/][^\\/]+|[^\\/]+[\\/]base)\.tsx$/.test(file)).flatMap(({ file, source }) =>
 		classesOf(source)
 			.filter((cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && cls.name !== undefined)
 			.map((cls) => ({ file: path.relative(SRC, file), name: cls.name?.text ?? '' })),
@@ -304,6 +304,16 @@ describe('Shared orchestrator bases', () => {
 
 	it.each(bases.map(({ file, name }) => [`${file} ${name}`, name]))('%s is extended by at least two elements', (_label, name) => {
 		expect(elementsExtending(name)).toBeGreaterThanOrEqual(2);
+	});
+
+	it('elements without a shared base each render a functional component of their own', () => {
+		const rootFcs = SOURCES.flatMap(({ source }) => classesOf(source))
+			.filter(
+				(cls): cls is ts.ClassDeclaration => ts.isClassDeclaration(cls) && decoratorNames(cls).includes('Component') && baseName(cls) === 'BaseWebComponent',
+			)
+			.flatMap((cls) => cls.getText().match(/<Host[^>]*>\s*<(\w+FC)\b/)?.[1] ?? []);
+		expect(rootFcs.length).toBeGreaterThan(0);
+		expect(rootFcs.filter((fc, index) => rootFcs.indexOf(fc) !== index)).toEqual([]);
 	});
 });
 
