@@ -107,6 +107,18 @@ NPM_MOCK_VERSION_EXISTS=true NPM_MOCK_TAGFAIL=true EXTRA_ARGS= TAG_ARG=v6-next \
 	run_scenario "failing tag re-point fails loudly" 1 \
 		"out:Failed to set dist-tag"
 
+# 9: the version reaches git only after the publish, so a failed run can be repeated with the same selection.
+ROOT="$(dirname "$SCRIPT")/.."
+WORKFLOW="$ROOT/.github/workflows/publish.yml"
+PUBLISH_LINE="$(grep -n 'name: Publish all packages' "$WORKFLOW" | cut -d: -f1)"
+FIRST_PUSH_LINE="$(grep -nE 'git push (-|origin)' "$WORKFLOW" | head -n 1 | cut -d: -f1)"
+if grep -q 'git push' "$ROOT/scripts/version.mjs" || [ "${FIRST_PUSH_LINE:-0}" -le "$PUBLISH_LINE" ]; then
+	echo "❌ version is pushed before the publish"
+	FAILED=1
+else
+	echo "✅ version is pushed after the publish"
+fi
+
 if [ "$FAILED" -ne 0 ]; then
 	exit 1
 fi
