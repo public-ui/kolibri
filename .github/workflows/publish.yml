@@ -24,10 +24,14 @@ on:
           - 'republish-beta: publish the current version as is, tag beta'
           - 'republish-next: publish the current version as is, tag next'
           - 'republish-latest: publish the current version as is, tag latest'
+      increment:
+        type: boolean
+        description: 'Required to increment the version as resolved by the selection above (writes and pushes the new version to this branch). Without it only the current version is published.'
+        default: false
       dry-run:
         type: boolean
         description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -123,6 +127,7 @@ jobs:
         id: release
         env:
           RELEASE_INPUT: ${{ github.event.inputs.release }}
+          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           RELEASE="${RELEASE_INPUT%%:*}"
           CURRENT=$(node -p "require('./package.json').version")
@@ -170,6 +175,13 @@ jobs:
             exit 1
           fi
 
+          # Incrementing rewrites and pushes every package version, so it needs an explicit
+          # confirmation from the dispatch, like accepting terms.
+          if [ -n "$BUMP" ] && [ "$INCREMENT" != "true" ]; then
+            echo "::error::'$RELEASE' increments the version. Select the 'increment' checkbox to confirm, or choose a republish option."
+            exit 1
+          fi
+
           {
             echo "bump=$BUMP"
             echo "preid=$PREID"
@@ -209,12 +221,14 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.release.outputs.tag }}
           DRY_RUN: ${{ github.event.inputs.dry-run }}
+          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           {
             echo "### Publish"
             echo "- **Release:** ${RELEASE%%:*}"
             echo "- **Version:** \`$CURRENT\` → \`$VERSION\`"
             echo "- **npm tag:** \`${{ env.prefix }}$TAG\`"
+            echo "- **Increment:** $INCREMENT"
             echo "- **Dry run:** $DRY_RUN"
           } >> "$GITHUB_STEP_SUMMARY"
 

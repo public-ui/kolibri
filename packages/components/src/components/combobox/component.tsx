@@ -445,6 +445,14 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 
 	@Listen('keydown')
 	public handleHostKeyDown(event: KeyboardEvent): void {
+		// Tab takes the option that has the focus before the list closes; an option that already is the value reports no events.
+		if (
+			event.key === 'Tab' &&
+			event.composedPath().includes(this.optionRefs[this.focusedIndex]) &&
+			this.filteredSuggestions?.[this.focusedIndex] !== this.getRenderProp('value')
+		) {
+			this.selectFocusedOption();
+		}
 		this.handleListboxKeyDown(event);
 	}
 
