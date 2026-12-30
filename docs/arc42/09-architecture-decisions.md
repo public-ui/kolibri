@@ -573,7 +573,7 @@ SSR support for Web Components is complex. Current hydrate adapter is limited. F
 **Status:** Accepted
 
 **Context:**
-ARIA relations (`labelledby`, `describedby`, `details`, `controls`, `owns`, error message) connect an element inside a component's shadow root to a target element. String IDREF attributes are tree-scoped: an element inside the shadow root cannot resolve an ID that lives in the light DOM of the host page — the `_ariaControls` rollout on `kol-input-checkbox` rendered the attribute, and it stayed ineffective over the boundary (#11840, #11337). ARIA element references (`ariaControlsElements`, `ariaDetailsElements`, …) are JS object references, not tree-scoped, and cross shadow boundaries. Relations can exist on two sides at once: the component connects shadow-internal elements by string ID, and a consumer connects external elements to the same native control.
+ARIA relations (`labelledby`, `describedby`, `details`, `controls`, `owns`, error message) connect an element inside a component's shadow root to a target element. String IDREF attributes are tree-scoped: an element inside the shadow root cannot resolve an ID that lives in the light DOM of the host page — the `_ariaControls` rollout on `kol-checkbox` rendered the attribute, and it stayed ineffective over the boundary (#11840, #11337). ARIA element references (`ariaControlsElements`, `ariaDetailsElements`, …) are JS object references, not tree-scoped, and cross shadow boundaries. Relations can exist on two sides at once: the component connects shadow-internal elements by string ID, and a consumer connects external elements to the same native control.
 
 **Decision:**
 

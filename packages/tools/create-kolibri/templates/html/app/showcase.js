@@ -135,7 +135,7 @@ export const buildShowcase = (root) => {
     const badges = element('div', 'app-hero-badges');
     badges.append(heroBadge('KoliBri 5'), heroBadge('14 templates'), heroBadge('WCAG 2.2 + BITV 2.0'));
     const switchWrap = element('label', 'app-hero-switch');
-    const darkSwitch = kol('kol-input-checkbox');
+    const darkSwitch = kol('kol-checkbox');
     darkSwitch.id = 'dark-switch';
     darkSwitch._label = 'Dark mode';
     darkSwitch._variant = 'switch';

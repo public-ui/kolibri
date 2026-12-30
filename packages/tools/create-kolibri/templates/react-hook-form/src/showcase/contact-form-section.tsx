@@ -7,7 +7,7 @@ import { z } from 'zod';
 import type { ErrorListPropType } from '@public-ui/components';
 import { KolButton, KolDialog, KolForm, KolTableStateful } from '@public-ui/react';
 import {
-	KolInputCheckboxController,
+	KolCheckboxController,
 	KolInputDateController,
 	KolInputEmailController,
 	KolInputFileController,
@@ -117,7 +117,7 @@ const renderField = (field: Field, control: Control<FormValues>): JSX.Element =>
 
 	switch (field.kind) {
 		case 'checkbox':
-			return <KolInputCheckboxController {...commonProps} name={field.name} />;
+			return <KolCheckboxController {...commonProps} name={field.name} />;
 		case 'date':
 			return <KolInputDateController {...commonProps} name={field.name} />;
 		case 'email':

@@ -7,6 +7,7 @@ import { BREADCRUMB_ROUTES } from '../components/breadcrumb/routes';
 import { BUTTON_LINK_ROUTES } from '../components/button-link/routes';
 import { BUTTON_ROUTES } from '../components/button/routes';
 import { CARD_ROUTES } from '../components/card/routes';
+import { CHECKBOX_ROUTES } from '../components/checkbox/routes';
 import { COMBOBOX_ROUTES } from '../components/combobox/routes';
 import { DETAILS_ROUTES } from '../components/details/routes';
 import { DIALOG_ROUTES } from '../components/dialog/routes';
@@ -16,7 +17,6 @@ import { HANDOUT_ROUTES } from '../components/handout/routes';
 import { HEADING_ROUTES } from '../components/heading/routes';
 import { ICON_ROUTES } from '../components/icon/routes';
 import { IMAGE_ROUTES } from '../components/image/routes';
-import { INPUT_CHECKBOX_ROUTES } from '../components/input-checkbox/routes';
 import { INPUT_COLOR_ROUTES } from '../components/input-color/routes';
 import { INPUT_DATE_ROUTES } from '../components/input-date/routes';
 import { INPUT_EMAIL_ROUTES } from '../components/input-email/routes';
@@ -41,9 +41,11 @@ import { SINGLE_SELECT_ROUTES } from '../components/single-select/routes';
 import { SKIP_NAV_ROUTES } from '../components/skip-nav/routes';
 import { SPIN_ROUTES } from '../components/spin/routes';
 import { SPLIT_BUTTON_ROUTES } from '../components/split-button/routes';
+import { SWITCH_ROUTES } from '../components/switch/routes';
 import { TABLE_ROUTES } from '../components/table/routes';
 import { TABS_ROUTES } from '../components/tabs/routes';
 import { TEXTAREA_ROUTES } from '../components/textarea/routes';
+import { TOGGLE_BUTTON_ROUTES } from '../components/toggle-button/routes';
 import { TOOLBAR_ROUTES } from '../components/toolbar/routes';
 import { TREE_ROUTES } from '../components/tree/routes';
 import { VERSION_ROUTES } from '../components/version/routes';
@@ -69,7 +71,7 @@ export const ROUTES: Routes = {
 	...HEADING_ROUTES,
 	...ICON_ROUTES,
 	...IMAGE_ROUTES,
-	...INPUT_CHECKBOX_ROUTES,
+	...CHECKBOX_ROUTES,
 	...INPUT_COLOR_ROUTES,
 	...INPUT_DATE_ROUTES,
 	...INPUT_EMAIL_ROUTES,
@@ -78,7 +80,9 @@ export const ROUTES: Routes = {
 	...INPUT_PASSWORD_ROUTES,
 	...INPUT_RADIO_ROUTES,
 	...INPUT_RANGE_ROUTES,
+	...SWITCH_ROUTES,
 	...INPUT_TEXT_ROUTES,
+	...TOGGLE_BUTTON_ROUTES,
 	...KOLIBRI_ROUTES,
 	...LINK_BUTTON_ROUTES,
 	...LINK_ROUTES,

@@ -6,7 +6,7 @@ import { normalizeString } from './helpers/normalizers';
 const labelAlignOptions: readonly LabelAlignPropType[] = ['left', 'right'];
 
 /**
- * Label alignment prop of `kol-input-checkbox`
+ * Label alignment prop of `kol-checkbox`
  *
  * Description:
  * Places the label after the checkbox (`right`, the default) or before it (`left`).

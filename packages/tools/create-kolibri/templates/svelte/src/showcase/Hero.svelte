@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { KolBadge, KolButton, KolInputCheckbox } from '@public-ui/svelte';
+	import { KolBadge, KolButton, KolCheckbox } from '@public-ui/svelte';
 	import { applyColorScheme, getInitialColorScheme } from '../shared/model';
 
 	let dark = $state<boolean>(getInitialColorScheme() === 'dark');
@@ -17,7 +17,7 @@
 		{/each}
 	</div>
 	<label class="app-hero-switch" id="dark-switch">
-		<KolInputCheckbox _checked={dark} _label="Dark mode" _on={{ onChange: switchDark }} _variant="switch" />
+		<KolCheckbox _checked={dark} _label="Dark mode" _on={{ onChange: switchDark }} _variant="switch" />
 	</label>
 	<h1 class="app-hero-title">
 		{'KoliBri '}

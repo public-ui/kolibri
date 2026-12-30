@@ -1,8 +1,8 @@
 import {
 	KolButton,
+	KolCheckbox,
 	KolDialog,
 	KolForm,
-	KolInputCheckbox,
 	KolInputDate,
 	KolInputEmail,
 	KolInputFile,
@@ -21,7 +21,7 @@ import { Dynamic } from 'solid-js/web';
 import { createDialogRows, FIELDS, validateForm, type Field, type FieldError, type FieldValues } from '../shared/model';
 
 const COMPONENT_BY_KIND = {
-	checkbox: KolInputCheckbox,
+	checkbox: KolCheckbox,
 	date: KolInputDate,
 	email: KolInputEmail,
 	file: KolInputFile,

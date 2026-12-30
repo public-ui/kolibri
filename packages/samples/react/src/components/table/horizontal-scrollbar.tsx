@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import React, { useState } from 'react';
 
-import { KolHeading, KolInputCheckbox, KolTableStateful } from '@public-ui/react';
+import { KolCheckbox, KolHeading, KolTableStateful } from '@public-ui/react';
 
 import { SampleBlock } from '../SampleBlock';
 import { SampleDescription } from '../SampleDescription';
@@ -79,7 +79,7 @@ export const TableHorizontalScrollbar: FC = () => {
 				</SampleBlock>
 			</div>
 
-			<KolInputCheckbox
+			<KolCheckbox
 				_checked={hasWidthRestriction}
 				_label="Toggle width restriction"
 				_variant="switch"
@@ -88,7 +88,7 @@ export const TableHorizontalScrollbar: FC = () => {
 						setHasWidthRestriction(Boolean(value));
 					},
 				}}
-			></KolInputCheckbox>
+			></KolCheckbox>
 
 			<KolHeading _label="Same table without scrollbar" _level={2} className="block mt-4" />
 			<p className="mt-0">

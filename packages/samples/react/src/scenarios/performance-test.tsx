@@ -1,4 +1,4 @@
-import { KolButton, KolInputCheckbox, KolInputNumber, KolInputText } from '@public-ui/react';
+import { KolButton, KolCheckbox, KolInputNumber, KolInputText } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { SampleDescription } from '../components/SampleDescription';
@@ -24,7 +24,7 @@ export const PerformanceTest: FC = () => {
 			case 'number':
 				return <KolInputNumber key={idx} _label={`NumberInput #${idx}`} />;
 			case 'checkbox':
-				return <KolInputCheckbox key={idx} _label={`Checkbox #${idx}`} />;
+				return <KolCheckbox key={idx} _label={`Checkbox #${idx}`} />;
 			default:
 				return null;
 		}

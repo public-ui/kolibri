@@ -10,7 +10,7 @@
 					<div [class.app-form-wide]="index >= 12">
 						@switch (field.kind) {
 							@case ('checkbox') {
-								<kol-input-checkbox
+								<kol-checkbox
 									id="{{ fieldId(field) }}"
 									[_id]="fieldId(field)"
 									[_label]="field.label"
@@ -18,7 +18,7 @@
 									[_name]="field.name"
 									[_required]="isRequired(field)"
 									[_touched]="true"
-								></kol-input-checkbox>
+								></kol-checkbox>
 							}
 							@case ('date') {
 								<kol-input-date

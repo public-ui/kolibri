@@ -8,9 +8,9 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolDetails,
 	KolHeading,
-	KolInputCheckbox,
 	KolInputText,
 	KolLink,
 	KolLinkButton,
@@ -102,7 +102,7 @@ export const LabelLang: FC = () => {
 					<KolHeading _label={defaultLabel('Heading ')} _level={1} />
 				</SampleBlock>
 				<SampleBlock id="label-lang-checkbox">
-					<KolInputCheckbox _label={defaultLabel('Checkbox')} />
+					<KolCheckbox _label={defaultLabel('Checkbox')} />
 				</SampleBlock>
 				<SampleBlock id="label-lang-input">
 					<KolInputText _label={defaultLabel('Input ')} />

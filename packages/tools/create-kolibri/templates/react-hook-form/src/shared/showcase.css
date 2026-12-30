@@ -50,7 +50,7 @@ kol-dialog,
 kol-form,
 kol-heading,
 kol-icon,
-kol-input-checkbox,
+kol-checkbox,
 kol-input-color,
 kol-input-date,
 kol-input-email,
@@ -128,7 +128,7 @@ kol-toolbar {
 	font-size: 0.875rem;
 }
 
-.app-hero-switch kol-input-checkbox {
+.app-hero-switch kol-checkbox {
 	min-width: 4.5rem;
 }
 

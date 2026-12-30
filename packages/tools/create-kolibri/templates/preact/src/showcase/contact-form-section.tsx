@@ -3,9 +3,9 @@ import { useRef, useState } from 'preact/hooks';
 
 import {
 	KolButton,
+	KolCheckbox,
 	KolDialog,
 	KolForm,
-	KolInputCheckbox,
 	KolInputDate,
 	KolInputEmail,
 	KolInputFile,
@@ -22,7 +22,7 @@ import { readFormValues } from '../shared/form-values';
 import { createDialogRows, FIELDS, validateForm, type Field, type FieldError } from '../shared/model';
 
 const COMPONENT_BY_KIND = {
-	checkbox: KolInputCheckbox,
+	checkbox: KolCheckbox,
 	date: KolInputDate,
 	email: KolInputEmail,
 	file: KolInputFile,

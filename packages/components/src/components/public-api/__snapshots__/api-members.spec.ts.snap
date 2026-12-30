@@ -171,6 +171,8 @@ exports[`card pins the members of the *Api type (callbacks, methods, refs, emitt
 }
 `;
 
+exports[`checkbox pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
+
 exports[`collapsible pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {
   "Callbacks": {
@@ -322,8 +324,6 @@ exports[`heading pins the members of the *Api type (callbacks, methods, refs, em
 exports[`icon pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
 exports[`image pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
-
-exports[`input-checkbox pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
 exports[`input-color pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 

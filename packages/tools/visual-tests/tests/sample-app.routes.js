@@ -193,7 +193,7 @@ ROUTES.set('image/basic', {
 		skip: true,
 	},
 });
-ROUTES.set('input-checkbox/basic?noColumns', {
+ROUTES.set('checkbox/basic?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -201,7 +201,7 @@ ROUTES.set('input-checkbox/basic?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-checkbox/button?noColumns', {
+ROUTES.set('checkbox/button?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -209,7 +209,7 @@ ROUTES.set('input-checkbox/button?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-checkbox/switch?noColumns', {
+ROUTES.set('checkbox/switch?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -335,6 +335,14 @@ ROUTES.set('input-range/basic?noColumns', {
 		},
 	},
 });
+ROUTES.set('switch/basic?noColumns', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 0,
+		},
+	},
+});
 ROUTES.set('input-text/basic?noColumns');
 ROUTES.set('input-text/message-types?noColumns', {
 	snapshot: {
@@ -427,6 +435,14 @@ ROUTES.set('input-text/variant?noColumns', {
 });
 ROUTES.set('input-text/clear-button?noColumns', {
 	snapshot: {},
+});
+ROUTES.set('toggle-button/basic?noColumns', {
+	snapshot: {
+		viewportSize: {
+			width: 500,
+			height: 0,
+		},
+	},
 });
 ROUTES.set('kolibri/basic', {
 	snapshot: {

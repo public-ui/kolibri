@@ -1,7 +1,7 @@
 // DrawerScrolled Class
 
 import type { AlignPropType } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputCheckbox } from '@public-ui/react';
+import { KolButton, KolCheckbox, KolDrawer } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useRef, useState } from 'react';
 import { SampleDescription } from '../SampleDescription';
@@ -24,7 +24,7 @@ export const DrawerScrolled: FC = () => {
 
 			<div className="flex flex-col gap-4 mb-4">
 				<DrawerRadioAlign value={align} onChange={(_, value) => setAlign(value as AlignPropType)} />
-				<KolInputCheckbox
+				<KolCheckbox
 					_label="Enable Overflow Handling (Recommended)"
 					_checked={useOverflowHandling}
 					_on={{ onChange: (_, value) => setUseOverflowHandling(!!value) }}

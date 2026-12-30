@@ -40,8 +40,8 @@ import { type FormFieldFCProps, isLabelShownAsTooltip } from './component';
 import type { FormFieldInfoPopover } from './label';
 
 type FormFieldExtras = Pick<FormFieldFCProps, 'counter' | 'maxLength' | 'readOnly' | 'renderNoLabel' | 'renderNoTooltip' | 'required'> & {
-	/** Class of the field, e.g. `kol-input-color`, added to the `kol-form-field` root. */
-	class: string;
+	/** Class of the field, e.g. `kol-input-color`, added to the `kol-form-field` root; omitted where a wrapping functional component sets it. */
+	class?: string;
 	accessKey?: string;
 	shortKey?: string;
 	variant?: string[];

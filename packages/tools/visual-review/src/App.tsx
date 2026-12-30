@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 
 import { setCurrentLocation } from '@public-ui/components';
-import { KolAlert, KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox, KolInputPassword, KolInputText, KolLink, KolSpin } from '@public-ui/react';
+import { KolAlert, KolButton, KolCheckbox, KolDetails, KolForm, KolHeading, KolInputPassword, KolInputText, KolLink, KolSpin } from '@public-ui/react';
 
 import { isChecked } from './checkbox';
 import { decide, draftState, needsDecision } from './decision';
@@ -393,14 +393,14 @@ export function App() {
 					<fieldset className="filter-group">
 						<legend>Show snapshots</legend>
 						{(Object.keys(DEFAULT_FILTER) as ItemStatus[]).map((statusName) => (
-							<KolInputCheckbox
+							<KolCheckbox
 								key={statusName}
 								_label={`${statusName} (${report.summary[statusName]})`}
 								_checked={filter[statusName]}
 								_on={{ onInput: (_event, value) => setFilter((previous) => ({ ...previous, [statusName]: isChecked(value) })) }}
 							/>
 						))}
-						<KolInputCheckbox _label={`only open (${openCount})`} _checked={onlyOpen} _on={{ onInput: (_event, value) => setOnlyOpen(isChecked(value)) }} />
+						<KolCheckbox _label={`only open (${openCount})`} _checked={onlyOpen} _on={{ onInput: (_event, value) => setOnlyOpen(isChecked(value)) }} />
 					</fieldset>
 					<KolButton
 						_label="Approve all open changes"
@@ -485,7 +485,7 @@ export function App() {
 									_value={token}
 									_on={{ onInput: (_event, value) => setToken(String(value ?? '')) }}
 								/>
-								<KolInputCheckbox _label="remember in this browser" _checked={remember} _on={{ onInput: (_event, value) => setRemember(isChecked(value)) }} />
+								<KolCheckbox _label="remember in this browser" _checked={remember} _on={{ onInput: (_event, value) => setRemember(isChecked(value)) }} />
 								<KolButton _type="submit" _label="Connect" _variant="primary" _disabled={!token || !repository} />
 							</div>
 							<p className="hint">

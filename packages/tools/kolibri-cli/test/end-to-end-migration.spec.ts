@@ -7,7 +7,8 @@ import path from 'path';
 const CLI = path.resolve(__dirname, '..');
 const FIXTURE = path.join(__dirname, 'fixtures/v1-react');
 const MODULES = path.join(CLI, 'node_modules');
-const { version } = JSON.parse(fs.readFileSync(path.join(CLI, 'package.json'), 'utf8')) as { version: string };
+/** The workspace already has the components of version 6, but its packages still carry the last published version. */
+const TARGET_VERSION = '6.0.0';
 
 /** Stands in for the package manager, because the versions of the workspace are not published yet. */
 const PNPM_STUB = `const fs = require('fs');
@@ -31,6 +32,23 @@ const readFiles = (dir: string): Record<string, string> =>
 			.map((file) => [path.relative(dir, file).split(path.sep).join('/'), fs.readFileSync(file, 'utf8')]),
 	);
 
+/** Links the content of a folder, except for the named entries. */
+const linkEntries = (from: string, to: string, except: string[] = []): void =>
+	fs
+		.readdirSync(from)
+		.filter((name) => !name.startsWith('.') && !except.includes(name))
+		.forEach((name) => fs.symlinkSync(fs.realpathSync(path.join(from, name)), path.join(to, name), 'junction'));
+
+/** Provides the components of the workspace under the target version, which the CLI looks for to check the result. */
+const linkComponents = (scope: string): void => {
+	const source = fs.realpathSync(path.join(MODULES, '@public-ui/components'));
+	const target = path.join(scope, 'components');
+	fs.mkdirSync(target);
+	linkEntries(source, target, ['node_modules', 'package.json']);
+	const packageJson = JSON.parse(fs.readFileSync(path.join(source, 'package.json'), 'utf8')) as object;
+	fs.writeFileSync(path.join(target, 'package.json'), JSON.stringify({ ...packageJson, version: TARGET_VERSION }));
+};
+
 describe('end-to-end migration of a KoliBri 1 project', function () {
 	this.timeout(120_000);
 
@@ -39,7 +57,11 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 	let env: NodeJS.ProcessEnv;
 
 	const migrate = (...options: string[]) =>
-		run(project, [path.join(CLI, 'dist/index.js'), 'migrate', 'src', '--overwrite-current-version', '1.7.31', ...options], env);
+		run(
+			project,
+			[path.join(CLI, 'dist/index.js'), 'migrate', 'src', '--overwrite-current-version', '1.7.31', '--overwrite-target-version', TARGET_VERSION, ...options],
+			env,
+		);
 
 	before(() => {
 		root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-e2e-')));
@@ -48,9 +70,11 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 		fs.writeFileSync(path.join(project, 'pnpm-lock.yaml'), '');
 		const modules = path.join(project, 'node_modules');
 		fs.mkdirSync(path.join(modules, '.bin'), { recursive: true });
-		fs.readdirSync(MODULES)
-			.filter((name) => !name.startsWith('.'))
-			.forEach((name) => fs.symlinkSync(path.join(MODULES, name), path.join(modules, name), 'junction'));
+		linkEntries(MODULES, modules, ['@public-ui']);
+		const scope = path.join(modules, '@public-ui');
+		fs.mkdirSync(scope);
+		linkEntries(path.join(MODULES, '@public-ui'), scope, ['components']);
+		linkComponents(scope);
 		child_process.execFileSync('git', ['init', '--quiet'], { cwd: project });
 		// Generated code that Git ignores, which the migration must leave alone.
 		fs.writeFileSync(path.join(project, '.gitignore'), '/src/generated/\n');
@@ -91,7 +115,7 @@ describe('end-to-end migration of a KoliBri 1 project', function () {
 
 		assert.match(fs.readFileSync(env.PNPM_CALLS as string, 'utf8'), /^install$/m);
 		const report = fs.readFileSync(path.join(project, 'kolibri-migration.md'), 'utf8');
-		assert.ok(report.includes(`were checked against version ${version}.`), report);
+		assert.ok(report.includes(`were checked against version ${TARGET_VERSION}.`), report);
 		assert.doesNotMatch(report, /^## (Errors|Unknown|Missing)/m, report);
 		assert.strictEqual(fs.readFileSync(path.join(project, 'src/generated/Form.tsx'), 'utf8'), fs.readFileSync(path.join(FIXTURE, 'src/Form.tsx'), 'utf8'));
 		fs.rmSync(path.join(project, 'src/generated'), { recursive: true });

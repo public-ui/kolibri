@@ -20,6 +20,7 @@ import { v2Tasks } from './runner/tasks/v2';
 import { v3Tasks } from './runner/tasks/v3';
 import { v4Tasks } from './runner/tasks/v4';
 import { v5Tasks } from './runner/tasks/v5';
+import { v6Tasks } from './runner/tasks/v6';
 import {
 	formatPostMessage,
 	getContentOfProjectPkgJson,
@@ -149,6 +150,7 @@ Source folder to migrate: ${baseDir}
 					runner.registerTasks(v3Tasks);
 					runner.registerTasks(v4Tasks);
 					runner.registerTasks(v5Tasks);
+					runner.registerTasks(v6Tasks);
 					runner.registerTasks(removedComponentTasks);
 					runner.registerTasks(getAssetTasks(baseDir, options.overwriteCurrentVersion, options.overwriteTargetVersion));
 

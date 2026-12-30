@@ -35,7 +35,7 @@ import {
 	KolButton,
 	KolDialog,
 	KolForm,
-	KolInputCheckbox,
+	KolCheckbox,
 	KolInputDate,
 	KolInputEmail,
 	KolInputFile,
@@ -53,7 +53,7 @@ import { computed, reactive, ref } from 'vue';
 import { createDialogRows, FIELDS, validateForm, type Field, type FieldError, type FieldValues } from '../shared/model';
 
 const COMPONENT_BY_KIND = {
-	checkbox: KolInputCheckbox,
+	checkbox: KolCheckbox,
 	date: KolInputDate,
 	email: KolInputEmail,
 	file: KolInputFile,

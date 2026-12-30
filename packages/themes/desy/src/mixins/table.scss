@@ -2,7 +2,7 @@
 @use './table-settings' as *;
 @use './alert' as *;
 @use './focus-outline' as *;
-@use './input-checkbox' as *;
+@use './checkbox' as *;
 @use './input-radio' as *;
 @use './checkbox-states' as *;
 @use './pagination' as *;
@@ -132,7 +132,7 @@
 		&__selection-input {
 			&--checkbox {
 				--kol-checkbox-main-color: var(--color-blue-100);
-				@include kol-input-checkbox;
+				@include kol-checkbox;
 				@include checkbox-states;
 			}
 

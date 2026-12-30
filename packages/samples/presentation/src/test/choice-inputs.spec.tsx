@@ -5,7 +5,7 @@
  * <select> holds internal option indices, so its `value` property is no meaningful assertion target.
  */
 
-import { KolInputCheckbox, KolSelect, KolSingleSelect, KolTextarea } from '@public-ui/react';
+import { KolCheckbox, KolSelect, KolSingleSelect, KolTextarea } from '@public-ui/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -19,11 +19,11 @@ const cities = [
 	{ label: 'Hamburg', value: 'hamburg' },
 ];
 
-describe('kol-input-checkbox', () => {
+describe('kol-checkbox', () => {
 	test('reports the value when checked and null when unchecked', async () => {
 		const user = userEvent.setup();
 		const onChange = vi.fn();
-		render(<KolInputCheckbox _label="Agree" _value="yes" _on={{ onChange }} />);
+		render(<KolCheckbox _label="Agree" _value="yes" _on={{ onChange }} />);
 
 		const checkbox = await screen.findByShadowRole('checkbox', { name: 'Agree' });
 		await user.click(checkbox);

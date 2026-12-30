@@ -20,9 +20,13 @@ const NODE_TYPE_DOCUMENT_FRAGMENT = 11;
  * Hosts that get a hidden form element with `reflectInputValues`. `kol-button` is not one of them: a
  * button contributes nothing to the form data.
  */
-const ASSOCIATED_TAG_NAMES = new Set([
+/**
+ * Every `kol-input-*` component, `kol-switch` and `kol-toggle-button` reflect their value into a hidden
+ * form element. A spec pins the list against the tag registry.
+ */
+export const ASSOCIATED_TAG_NAMES = new Set([
+	'KOL-CHECKBOX',
 	'KOL-COMBOBOX',
-	'KOL-INPUT-CHECKBOX',
 	'KOL-INPUT-COLOR',
 	'KOL-INPUT-DATE',
 	'KOL-INPUT-EMAIL',
@@ -34,7 +38,9 @@ const ASSOCIATED_TAG_NAMES = new Set([
 	'KOL-INPUT-TEXT',
 	'KOL-SELECT',
 	'KOL-SINGLE-SELECT',
+	'KOL-SWITCH',
 	'KOL-TEXTAREA',
+	'KOL-TOGGLE-BUTTON',
 ]);
 
 /** Tells the developer that a form field without a name cannot take part in autocomplete and static submission. */

@@ -183,7 +183,7 @@ export const createTableSettings = (getHost: () => HTMLElement | undefined, requ
 
 	const renderColumn = (column: KoliBriTableHeaderCell, index: number, columns: KoliBriTableHeaderCell[]): JSX.Element => (
 		<div key={column.key} class="kol-table-settings__column">
-			<kol-input-checkbox
+			<kol-checkbox
 				_checked={column.visible !== false}
 				_label={
 					column.hidable

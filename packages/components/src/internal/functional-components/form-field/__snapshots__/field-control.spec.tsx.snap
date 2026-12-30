@@ -1,30 +1,30 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`CheckboxFC renders disabled with a touched error 1`] = `
-<label class="kol-checkbox kol-checkbox--disabled kol-checkbox--error kol-checkbox--touched kol-checkbox--variant-default">
-  <i aria-hidden="true" class="kol-checkbox__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
-  <input autocapitalize="off" autocorrect="off" class="kol-checkbox__input kol-input kol-input--disabled kol-input--error kol-input--touched" disabled="" id="id" type="checkbox">
+<label class="kol-checkbox-control kol-checkbox-control--disabled kol-checkbox-control--error kol-checkbox-control--touched kol-checkbox-control--variant-default">
+  <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+  <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input kol-input--disabled kol-input--error kol-input--touched" disabled="" id="id" type="checkbox">
 </label>
 `;
 
 exports[`CheckboxFC renders the button variant, indeterminate 1`] = `
-<label class="kol-checkbox kol-checkbox--indeterminate kol-checkbox--variant-button">
-  <i aria-hidden="true" class="kol-checkbox__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
-  <input autocapitalize="off" autocorrect="off" class="kol-checkbox__input kol-input" id="id" indeterminate="" type="checkbox">
+<label class="kol-checkbox-control kol-checkbox-control--indeterminate kol-checkbox-control--variant-button">
+  <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+  <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" indeterminate="" type="checkbox">
 </label>
 `;
 
 exports[`CheckboxFC renders the default 1`] = `
-<label class="kol-checkbox kol-checkbox--variant-default">
-  <i aria-hidden="true" class="kol-checkbox__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
-  <input autocapitalize="off" autocorrect="off" class="kol-checkbox__input kol-input" id="id" type="checkbox">
+<label class="kol-checkbox-control kol-checkbox-control--variant-default">
+  <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+  <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
 </label>
 `;
 
 exports[`CheckboxFC renders the switch variant, checked 1`] = `
-<label class="kol-checkbox kol-checkbox--checked kol-checkbox--variant-switch">
-  <i aria-hidden="true" class="kol-checkbox__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
-  <input autocapitalize="off" autocorrect="off" checked="" class="kol-checkbox__input kol-input" id="id" type="checkbox">
+<label class="kol-checkbox-control kol-checkbox-control--checked kol-checkbox-control--variant-switch">
+  <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+  <input autocapitalize="off" autocorrect="off" checked="" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
 </label>
 `;
 
@@ -81,7 +81,7 @@ exports[`FieldControlFC renders a hint 1`] = `
 `;
 
 exports[`FieldControlFC renders a merged class 1`] = `
-<div class="kol-field-control kol-input-checkbox__field-control">
+<div class="kol-checkbox__field-control kol-field-control">
   <div class="kol-field-control__input">
     <input>
   </div>

@@ -1,5 +1,5 @@
 import type { SelectOption } from '@public-ui/components';
-import { KolAlert, KolInputCheckbox, KolInputText, KolSelect } from '@public-ui/react';
+import { KolAlert, KolCheckbox, KolInputText, KolSelect } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { SampleDescription } from '../components/SampleDescription';
@@ -53,7 +53,7 @@ export const InputGroupWithError: FC = () => {
 				{pizzaError && <KolAlert _alert _type="error" _label={pizzaErrorMessage} />}
 
 				{pizzaToppings.map((topping) => (
-					<KolInputCheckbox key={topping} _label={topping} _msg={{ _description: phoneErrorMessage, _type: 'error' }} _touched _hideMsg />
+					<KolCheckbox key={topping} _label={topping} _msg={{ _description: phoneErrorMessage, _type: 'error' }} _touched _hideMsg />
 				))}
 			</fieldset>
 		</>

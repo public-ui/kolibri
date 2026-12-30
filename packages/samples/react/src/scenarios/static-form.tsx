@@ -1,8 +1,8 @@
 import {
 	KolButton,
+	KolCheckbox,
 	KolCombobox,
 	KolHeading,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -59,7 +59,7 @@ export const StaticForm: FC = () => {
 				)}
 
 				<form className="grid gap-4" method="get" noValidate>
-					<KolInputCheckbox _name="checkbox" _label="Checkbox" />
+					<KolCheckbox _name="checkbox" _label="Checkbox" />
 					<KolInputColor _name="color" _label="Color" />
 					<KolInputDate _name="date" _label="Date" />
 					<KolInputEmail _name="email" _label="Email" />

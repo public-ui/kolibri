@@ -3,8 +3,8 @@ import {
 	KolButton,
 	KolButtonLink,
 	KolCard,
+	KolCheckbox,
 	KolCombobox,
-	KolInputCheckbox,
 	KolInputColor,
 	KolInputDate,
 	KolInputEmail,
@@ -69,36 +69,30 @@ export const ChangeTabindex: FC = () => {
 					</div>
 				</KolCard>
 
-				<KolCard _label="InputCheckbox" _level={0}>
+				<KolCard _label="Checkbox" _level={0}>
 					<div className="grid sm:flex flex-wrap gap-4 items-end">
-						<KolInputCheckbox _label="InputCheckbox 4, Tabindex 1" _value={false} tabIndex={4} />
-						<KolInputCheckbox _disabled _label="InputCheckbox 3, Tabindex 2" _value={false} tabIndex={3} />
-						<KolInputCheckbox _touched _label="InputCheckbox 2, Tabindex 3" _msg={{ _type: 'error', _description: ERROR_MSG }} _value={false} tabIndex={2} />
-						<KolInputCheckbox _label="InputCheckbox 1, Tabindex 4" _value={false} tabIndex={1} />
+						<KolCheckbox _label="Checkbox 4, Tabindex 1" _value={false} tabIndex={4} />
+						<KolCheckbox _disabled _label="Checkbox 3, Tabindex 2" _value={false} tabIndex={3} />
+						<KolCheckbox _touched _label="Checkbox 2, Tabindex 3" _msg={{ _type: 'error', _description: ERROR_MSG }} _value={false} tabIndex={2} />
+						<KolCheckbox _label="Checkbox 1, Tabindex 4" _value={false} tabIndex={1} />
 					</div>
 				</KolCard>
 
 				<KolCard _label="InputColor" _level={0}>
 					<div className="grid sm:flex flex-wrap gap-4 items-end">
-						<KolInputColor _value="#f08080" _label="InputCheckbox 1, Tabindex 4" tabIndex={4} />
-						<KolInputColor _disabled _value="#f08080" _label="InputCheckbox 2, Tabindex 3" tabIndex={3} />
-						<KolInputColor _touched _value="#f08080" _label="InputCheckbox 3, Tabindex 2" _msg={{ _type: 'error', _description: ERROR_MSG }} tabIndex={2} />
-						<KolInputColor _value="#f08080" _label="InputCheckbox 4, Tabindex 1" tabIndex={1} />
+						<KolInputColor _value="#f08080" _label="Checkbox 1, Tabindex 4" tabIndex={4} />
+						<KolInputColor _disabled _value="#f08080" _label="Checkbox 2, Tabindex 3" tabIndex={3} />
+						<KolInputColor _touched _value="#f08080" _label="Checkbox 3, Tabindex 2" _msg={{ _type: 'error', _description: ERROR_MSG }} tabIndex={2} />
+						<KolInputColor _value="#f08080" _label="Checkbox 4, Tabindex 1" tabIndex={1} />
 					</div>
 				</KolCard>
 
 				<KolCard _label="InputDate" _level={0}>
 					<div className="grid sm:flex flex-wrap gap-4 items-end">
-						<KolInputDate _type="datetime-local" _label="InputCheckbox 1, Tabindex 4" tabIndex={4} />
-						<KolInputDate _disabled _type="datetime-local" _label="InputCheckbox 2, Tabindex 3" tabIndex={3} />
-						<KolInputDate
-							_touched
-							_type="datetime-local"
-							_label="InputCheckbox 3, Tabindex 2"
-							_msg={{ _type: 'error', _description: ERROR_MSG }}
-							tabIndex={2}
-						/>
-						<KolInputDate _type="datetime-local" _label="InputCheckbox 4, Tabindex 1" tabIndex={1} />
+						<KolInputDate _type="datetime-local" _label="Checkbox 1, Tabindex 4" tabIndex={4} />
+						<KolInputDate _disabled _type="datetime-local" _label="Checkbox 2, Tabindex 3" tabIndex={3} />
+						<KolInputDate _touched _type="datetime-local" _label="Checkbox 3, Tabindex 2" _msg={{ _type: 'error', _description: ERROR_MSG }} tabIndex={2} />
+						<KolInputDate _type="datetime-local" _label="Checkbox 4, Tabindex 1" tabIndex={1} />
 					</div>
 				</KolCard>
 

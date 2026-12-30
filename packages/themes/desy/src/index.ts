@@ -7,13 +7,13 @@ import breadcrumbCss from './components/breadcrumb.scss';
 import buttonLinkCss from './components/button-link.scss';
 import buttonCss from './components/button.scss';
 import cardCss from './components/card.scss';
+import checkboxCss from './components/checkbox.scss';
 import ComboboxCss from './components/combobox.scss';
 import detailsCss from './components/details.scss';
 import dialogCss from './components/dialog.scss';
 import drawerCss from './components/drawer.scss';
 import formCss from './components/form.scss';
 import headingCss from './components/heading.scss';
-import inputCheckboxCss from './components/input-checkbox.scss';
 import inputColorCss from './components/input-color.scss';
 import inputDateCss from './components/input-date.scss';
 import inputEmailCss from './components/input-email.scss';
@@ -34,10 +34,12 @@ import selectCss from './components/select.scss';
 import singleSelect from './components/single-select.scss';
 import skipNavCss from './components/skip-nav.scss';
 import splitButtonCss from './components/split-button.scss';
+import switch_Css from './components/switch.scss';
 import tableStatefulCss from './components/table-stateful.scss';
 import tableStatelessCss from './components/table-stateless.scss';
 import tabsCss from './components/tabs.scss';
 import textareaCss from './components/textarea.scss';
+import toggleButtonCss from './components/toggle-button.scss';
 import toolbarCss from './components/toolbar.scss';
 import treeItemCss from './components/tree-item.scss';
 import treeCss from './components/tree.scss';
@@ -56,13 +58,13 @@ export const DesyV11 = KoliBri.createTheme(
 		'KOL-BUTTON': buttonCss,
 		'KOL-BUTTON-LINK': buttonLinkCss,
 		'KOL-CARD': cardCss,
+		'KOL-CHECKBOX': checkboxCss,
 		'KOL-COMBOBOX': ComboboxCss,
 		'KOL-DETAILS': detailsCss,
 		'KOL-DIALOG': dialogCss,
 		'KOL-DRAWER': drawerCss,
 		'KOL-FORM': formCss,
 		'KOL-HEADING': headingCss,
-		'KOL-INPUT-CHECKBOX': inputCheckboxCss,
 		'KOL-INPUT-COLOR': inputColorCss,
 		'KOL-INPUT-DATE': inputDateCss,
 		'KOL-INPUT-EMAIL': inputEmailCss,
@@ -71,7 +73,9 @@ export const DesyV11 = KoliBri.createTheme(
 		'KOL-INPUT-PASSWORD': inputPasswordCss,
 		'KOL-INPUT-RADIO': inputRadioCss,
 		'KOL-INPUT-RANGE': inputRangeCss,
+		'KOL-SWITCH': switch_Css,
 		'KOL-INPUT-TEXT': inputTextCss,
+		'KOL-TOGGLE-BUTTON': toggleButtonCss,
 		'KOL-LINK': linkCss,
 		'KOL-LINK-BUTTON': linkButtonCss,
 		'KOL-MODAL': dialogCss,

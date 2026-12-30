@@ -160,7 +160,7 @@
 		"stddev": 2.72718462888218
 	},
 	{
-		"name": "kol-input-checkbox",
+		"name": "kol-checkbox",
 		"unit": "ms",
 		"value": 117.29999999998836,
 		"p95": 141.29999999998836,

@@ -1,0 +1,301 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CheckboxFieldFC as button should render with {"checked":false,"indeterminate":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--indeterminate kol-checkbox--label-align-right kol-checkbox--variant-button kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--indeterminate kol-checkbox__field-control--variant-button kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--indeterminate kol-checkbox-control--variant-button">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" indeterminate="" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as button should render with {"checked":false,"labelAlign":"left"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-left kol-checkbox--variant-button kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-button kol-field-control kol-field-control--label-align-left">
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-button">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as button should render with {"checked":false,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-right kol-checkbox--variant-button kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-button kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-button">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as button should render with {"checked":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--checked kol-checkbox--label-align-right kol-checkbox--variant-button kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-button kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--checked kol-checkbox-control--variant-button">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" checked="" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as default should render with {"checked":false,"indeterminate":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--indeterminate kol-checkbox--label-align-right kol-checkbox--variant-default kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--indeterminate kol-checkbox__field-control--variant-default kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--indeterminate kol-checkbox-control--variant-default">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" indeterminate="" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as default should render with {"checked":false,"labelAlign":"left"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-left kol-checkbox--variant-default kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-default kol-field-control kol-field-control--label-align-left">
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-default">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as default should render with {"checked":false,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-right kol-checkbox--variant-default kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-default kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-default">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as default should render with {"checked":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--checked kol-checkbox--label-align-right kol-checkbox--variant-default kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-default kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--checked kol-checkbox-control--variant-default">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" checked="" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as switch should render with {"checked":false,"indeterminate":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--indeterminate kol-checkbox--label-align-right kol-checkbox--variant-switch kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--indeterminate kol-checkbox__field-control--variant-switch kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--indeterminate kol-checkbox-control--variant-switch">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" indeterminate="" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as switch should render with {"checked":false,"labelAlign":"left"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-left kol-checkbox--variant-switch kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-switch kol-field-control kol-field-control--label-align-left">
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-switch">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as switch should render with {"checked":false,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--label-align-right kol-checkbox--variant-switch kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--variant-switch kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--variant-switch">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`CheckboxFieldFC as switch should render with {"checked":true,"labelAlign":"right"} 1`] = `
+<div class="kol-checkbox kol-checkbox--checked kol-checkbox--label-align-right kol-checkbox--variant-switch kol-form-field">
+  <div class="kol-form-field__input">
+    <div class="kol-checkbox__field-control kol-checkbox__field-control--checked kol-checkbox__field-control--variant-switch kol-field-control kol-field-control--label-align-right">
+      <div class="kol-field-control__input">
+        <label class="kol-checkbox-control kol-checkbox-control--checked kol-checkbox-control--variant-switch">
+          <i aria-hidden="true" class="kol-checkbox-control__icon kol-icon kol-icon__icon kolicon-check" role="presentation"></i>
+          <input autocapitalize="off" autocorrect="off" checked="" class="kol-checkbox-control__input kol-input" id="id" type="checkbox">
+        </label>
+      </div>
+      <label class="kol-field-control__label" for="id" id="id-label">
+        <span class="kol-field-control__label-text kol-span">
+          <span class="kol-span__container">
+            <span class="kol-span__label">
+              Label
+            </span>
+            <span aria-hidden="true" class="kol-span__slot" hidden=""></span>
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+`;

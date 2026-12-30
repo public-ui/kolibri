@@ -4,7 +4,7 @@ import { createPropDefinition } from './helpers/factory';
 import { normalizeBoolean } from './helpers/normalizers';
 
 /**
- * Checked prop of `kol-input-checkbox`
+ * Checked prop of `kol-checkbox`
  *
  * Description:
  * Whether the checkbox is checked. The field writes it back when the user toggles the checkbox.

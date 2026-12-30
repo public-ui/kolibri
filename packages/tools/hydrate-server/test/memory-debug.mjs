@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { createHydrateServer, memoryMonitor } from '../dist/index.mjs';
 
-const PROBLEMATIC_COMPONENTS = ['kol-input-color', 'kol-input-checkbox', 'kol-input-date', 'kol-input-email', 'kol-input-file'];
+const PROBLEMATIC_COMPONENTS = ['kol-input-color', 'kol-checkbox', 'kol-input-date', 'kol-input-email', 'kol-input-file'];
 
 test('Debug problematic components', { timeout: 120000 }, async (t) => {
 	const server = await createHydrateServer({

@@ -1,5 +1,5 @@
 import type { KoliBriTableDataType, KoliBriTableHeaderCellWithLogic, KoliBriTableSelection, ToolbarItemsPropType } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputCheckbox, KolInputText, KolTableStateful, KolToolbar } from '@public-ui/react';
+import { KolButton, KolCheckbox, KolDrawer, KolInputText, KolTableStateful, KolToolbar } from '@public-ui/react';
 import type { FC } from 'react';
 import React, { useState } from 'react';
 import { SampleDescription } from '../SampleDescription';
@@ -168,7 +168,7 @@ export const TableWithToolbar: FC = () => {
 			<section className="w-full">
 				<KolToolbar _label="Table actions" _items={toolbarItems} />
 
-				<KolInputCheckbox
+				<KolCheckbox
 					className="block w-fit py-2"
 					_label="Multiple selection"
 					_variant="switch"

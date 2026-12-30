@@ -3,11 +3,11 @@ import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
 
 /**
- * Value prop of `kol-input-checkbox`
+ * Value prop of `kol-checkbox`
  *
  * Description:
  * The value the checked checkbox submits and reports; an unchecked checkbox reports `null`. Any value
- * is accepted, the default is `true`. `kol-input-checkbox` keeps `null` and `undefined` as value
+ * is accepted, the default is `true`. `kol-checkbox` keeps `null` and `undefined` as value
  * instead of applying this definition to them.
  */
 export type CheckboxValueProp = SimpleProp<'value', StencilUnknown>;

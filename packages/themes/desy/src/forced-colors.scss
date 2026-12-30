@@ -4,7 +4,7 @@
  */
 @layer kol-theme-forced-colors {
 	@media (forced-colors: active) {
-		.kol-checkbox {
+		.kol-checkbox-control {
 			&--checked &__input,
 			&--indeterminate &__input {
 				background: SelectedItem;

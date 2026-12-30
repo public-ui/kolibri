@@ -129,7 +129,7 @@ const customElements = loadCustomElements();
 // These should be excluded until SSR memory leaks are fixed
 const PROBLEMATIC_COMPONENTS = new Set([
 	// Input-Komponenten ohne disconnectedCallback() - alle verwenden debounced Timer (500ms)
-	'kol-input-checkbox',
+	'kol-checkbox',
 	'kol-input-color', // 78MB heap, 461MB RSS
 	'kol-input-date', // 432MB heap
 	'kol-input-email', // 582MB heap, 1917MB RSS

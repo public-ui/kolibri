@@ -115,7 +115,7 @@ const runChecks = async (browser, name, template) => {
 	await page.waitForTimeout(1500);
 	const fieldCount = await page
 		.locator(
-			'kol-form kol-input-text, kol-form kol-input-email, kol-form kol-input-number, kol-form kol-input-password, kol-form kol-input-date, kol-form kol-input-radio, kol-form kol-input-range, kol-form kol-select, kol-form kol-textarea, kol-form kol-input-checkbox, kol-form kol-input-file',
+			'kol-form kol-input-text, kol-form kol-input-email, kol-form kol-input-number, kol-form kol-input-password, kol-form kol-input-date, kol-form kol-input-radio, kol-form kol-input-range, kol-form kol-select, kol-form kol-textarea, kol-form kol-checkbox, kol-form kol-input-file',
 		)
 		.count();
 	if (fieldCount !== 16) {
@@ -273,7 +273,7 @@ const runChecks = async (browser, name, template) => {
 	// inside the component's shadow root so the change event reaches the app state.
 	// Playwright pierces shadow DOM: the dark switch's internal control carries the id in
 	// some frameworks, the host in others.
-	await page.locator('#dark-switch kol-input-checkbox input, #dark-switch input, #dark-switch').first().click();
+	await page.locator('#dark-switch kol-checkbox input, #dark-switch input, #dark-switch').first().click();
 	await page.waitForTimeout(400);
 	const scheme = await page.evaluate(() => document.documentElement.style.colorScheme);
 	if (scheme !== 'dark' && scheme !== 'light') {
