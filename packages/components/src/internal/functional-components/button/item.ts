@@ -39,8 +39,8 @@ export type ButtonItemFcProps = FunctionalComponentProps<ButtonApi> &
  * its element refs and its description id have to live somewhere. The item is a plain object with
  * closures, like `popover-button/item.ts`, so the embedding component composes one per button.
  *
- * The button's form association is absent: an embedded button carries no `_name`, so there is no
- * form value to write.
+ * The button's form association is absent: an embedded button writes no form value of its own. Its
+ * `_name` and `_value` reach the form only when it submits it.
  */
 export type ButtonItem = {
 	/**
@@ -80,7 +80,7 @@ export const createButtonItem = (getFlagHost: () => HTMLElement | undefined): Bu
 		tooltipBehavior.hideTooltip();
 
 		if (resolved?.type === 'submit') {
-			propagateSubmitEventToForm({ form: rootElement, ref: ctaRef.el });
+			propagateSubmitEventToForm({ form: rootElement, ref: ctaRef.el, name: resolved.name, value });
 		} else if (resolved?.type === 'reset') {
 			propagateResetEventToForm({ form: rootElement, ref: ctaRef.el });
 		} else {

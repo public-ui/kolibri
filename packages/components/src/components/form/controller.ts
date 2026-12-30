@@ -62,6 +62,37 @@ export const propagateResetEventToForm = (
 	}
 };
 
+/**
+ * Runs the submission with a hidden native submit button that carries the name and value of the
+ * triggering button. That one sits in a shadow DOM and is no descendant of the form, so it cannot be
+ * the submitter itself: `event.submitter` is the native button, not the KoliBri one. Without a name
+ * there is nothing to contribute, and the submission runs without a submit button.
+ */
+const withSubmitButton = (
+	form: HTMLFormElement,
+	{ name, value }: { name?: string; value?: StencilUnknown },
+	submit: (submitButton?: HTMLButtonElement) => void,
+): void => {
+	if (typeof name !== 'string' || name.length === 0) {
+		submit();
+		return;
+	}
+	const submitButton = document.createElement('button');
+	submitButton.type = 'submit';
+	submitButton.hidden = true;
+	submitButton.name = name;
+	if (value !== undefined) {
+		// Complex values have no native button value; only primitives render as one.
+		submitButton.value = typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ? String(value) : '';
+	}
+	form.appendChild(submitButton);
+	try {
+		submit(submitButton);
+	} finally {
+		submitButton.remove();
+	}
+};
+
 export const propagateSubmitEventToForm = (
 	options: {
 		form?: HTMLElement | ParentNode | null;
@@ -76,11 +107,12 @@ export const propagateSubmitEventToForm = (
 	const shouldSubmit = options.shouldSubmit ?? (() => true);
 	const form = searchFormElement(options.form);
 	if (form instanceof HTMLElement) {
-		const event = new SubmitEvent('submit', {
-			bubbles: true,
-			cancelable: true,
-			submitter: form,
-		});
+		const createSubmitEvent = (submitter: HTMLElement): SubmitEvent =>
+			new SubmitEvent('submit', {
+				bubbles: true,
+				cancelable: true,
+				submitter,
+			});
 		/**
 		 * TODO: Wenn Formular-Action (nicht Ajax oder JS) verwendet wird,
 		 *       dann müssen wir das Event an das HTMLFormElement innerhalb
@@ -105,29 +137,9 @@ export const propagateSubmitEventToForm = (
 				}
 				// See https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit
 				if (typeof (form as HTMLFormElement).requestSubmit === 'function') {
-					// A button inside the shadow DOM is no descendant of the form, so `requestSubmit()`
-					// cannot take it as submitter. A hidden native submit button carries the name and
-					// value of the triggering button for this one submission; `event.submitter` is that
-					// button, not the KoliBri one.
-					let submitButton: HTMLButtonElement | undefined;
-					if (typeof options.name === 'string' && options.name.length > 0) {
-						submitButton = document.createElement('button');
-						submitButton.type = 'submit';
-						submitButton.hidden = true;
-						submitButton.name = options.name;
-						if (options.value !== undefined) {
-							// Complex values have no native button value; only primitives render as one.
-							submitButton.value =
-								typeof options.value === 'string' || typeof options.value === 'number' || typeof options.value === 'boolean' ? String(options.value) : '';
-						}
-						form.appendChild(submitButton);
-					}
-					try {
-						(form as HTMLFormElement).requestSubmit(submitButton);
-					} finally {
-						submitButton?.remove();
-					}
+					withSubmitButton(form as HTMLFormElement, options, (submitButton) => (form as HTMLFormElement).requestSubmit(submitButton));
 				} else {
+					const event = createSubmitEvent(form);
 					setEventTarget(event, form);
 					form.dispatchEvent(event);
 				}
@@ -137,11 +149,14 @@ export const propagateSubmitEventToForm = (
 			// native submit: it calls the `_on` callbacks and emits the DOM event (`submit`) on the host.
 			const innerForm = KoliBriDevHelper.querySelector<HTMLFormElement>('form', form);
 			if (innerForm) {
-				setEventTarget(event, innerForm);
 				// Use setTimeout to ensure onChange has been called first
 				setTimeout(() => {
 					if (shouldSubmit()) {
-						innerForm.dispatchEvent(event);
+						withSubmitButton(innerForm, options, (submitButton) => {
+							const event = createSubmitEvent(submitButton ?? form);
+							setEventTarget(event, innerForm);
+							innerForm.dispatchEvent(event);
+						});
 					}
 				});
 			}
