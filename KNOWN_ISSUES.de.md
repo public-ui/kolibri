@@ -187,6 +187,12 @@ Mit `_inline` erzwingt der Link nicht die minimale interaktive Größe von 44 ×
 
 [🐞 GitHub Issue #11717](https://github.com/public-ui/kolibri/issues/11717)
 
+Die WCAG stützt diese Bewertung: Das Erfolgskriterium zur Größe von Zeigerzielen (SC 2.5.8, Stufe AA) nimmt Ziele ausdrücklich aus, die in einem Satz stehen oder deren Größe durch die Zeilenhöhe von Text, der selbst kein Ziel ist, begrenzt wird. Auch das strengere Kriterium mit 44 × 44 px (SC 2.5.5, Stufe AAA) enthält diese Ausnahme für Ziele im Fließtext.
+
+[WCAG 2.2 Understanding: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
+[WCAG 2.2: Erfolgskriterium 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum),
+[WCAG 2.2 Understanding: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+
 ### kol-select
 
 Deaktivierte Optionen in KolSelect beeinflussen die Gesamtanzahl in einigen Screenreadern. Wenn eine Option mit `disabled: true` gesetzt ist, wird sie möglicherweise trotzdem in der Gesamtanzahl der Optionen von unterstützenden Technologien mitgezählt. Die Verwendung von `aria-hidden="true"` auf `<option>` entspricht nicht den WAI-ARIA-Richtlinien und verursacht Browser-Warnungen, daher wurde dies entfernt. Infolgedessen könnten Screenreader eine höhere Anzahl verfügbarer Optionen ansagen, als tatsächlich auswählbar sind.

@@ -27,4 +27,22 @@ test.describe('kol-input-text reconnect', () => {
 		await clearButton.hover();
 		await expect.poll(tooltipClass, { timeout: 5_000 }).toContain('show');
 	});
+
+	test('shows the label tooltip after the element was reattached', async ({ page }) => {
+		await page.setContent('<kol-input-text _label="Name" _hide-label></kol-input-text>');
+		const host = page.locator('kol-input-text');
+		const tooltip = page.locator('.kol-form-field__tooltip .kol-tooltip__floating');
+
+		await host.evaluate((element) => {
+			const parent = element.parentElement!;
+			const next = element.nextSibling;
+			element.remove();
+			parent.insertBefore(element, next);
+		});
+		await page.waitForChanges();
+
+		await page.locator('input.kol-input').hover();
+		await expect(tooltip).toBeVisible();
+		await expect(tooltip).toContainText('Name');
+	});
 });

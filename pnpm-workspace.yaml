@@ -57,3 +57,10 @@ engineStrict: true
 saveExact: true
 shamefullyHoist: true
 workspaceConcurrency: 1
+
+# Our own packages install right after their release; every other package waits for the release age of pnpm.
+# Without the strict mode, `pnpm add` adds an exclusion for a fresh package instead of failing.
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude:
+  - '@public-ui/*'
+  - adopted-style-sheets

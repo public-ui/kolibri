@@ -938,8 +938,8 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
@@ -1258,8 +1258,8 @@ exports[`kol-table-stateful should render with pagination as JSON string on both
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
@@ -1624,8 +1624,8 @@ exports[`kol-table-stateful should render with pagination as empty string 1`] = 
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
@@ -2197,8 +2197,8 @@ exports[`kol-table-stateful should render with pagination object on the second p
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
@@ -2724,8 +2724,8 @@ exports[`kol-table-stateful should render with pagination true 1`] = `
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
@@ -3032,8 +3032,8 @@ exports[`kol-table-stateful should render with pagination with boundary and sibl
                 </div>
               </li>
               <li>
-                <div aria-current="page" class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
-                  <button aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
+                <div class="kol-button kol-button--normal kol-button--standalone kol-pagination__button kol-pagination__button--selected selected">
+                  <button aria-current="page" aria-describedby="aria-description-nonce" class="kol-button__interactive-element" type="button">
                     <span class="kol-button__text kol-span">
                       <span class="kol-span__container">
                         <span class="kol-span__label">
