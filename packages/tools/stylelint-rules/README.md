@@ -263,7 +263,7 @@ Selectors are flat BEM classes. `@at-root` and capturing the parent selector in 
 
 ### `kolibri/common-require-to-rem`
 
-Lengths follow the root font size: declare them with the `to-rem()` function from `@public-ui/components` instead of raw `px` or `rem` values. A raw `px` stays fixed on every device, and a raw `rem` is bound to the browser default instead of the `--kolibri-root-font-size` token. The rule reports as a warning.
+Lengths follow the root font size: declare them with the `to-rem()` function from [`@public-ui/to-rem`](https://www.npmjs.com/package/@public-ui/to-rem) instead of raw `px` or `rem` values. A raw `px` stays fixed on every device, and a raw `rem` is bound to the browser default instead of the `--kolibri-root-font-size` token. The rule reports as a warning.
 
 Properties whose lengths must not scale are exempt by default — borders, outlines and shadows would distort their drawing if they grew with the font. The `ignoreProperties` secondary option adds further properties to the exemption:
 

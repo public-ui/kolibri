@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/visual-tests",
-	"version": "5.0.0",
+	"version": "5.1.0-rc.0",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -37,10 +37,11 @@
 		"@public-ui/components": "workspace:*",
 		"@public-ui/react": "workspace:*",
 		"@public-ui/sample-react": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"@unocss/preset-mini": "66.8.1",
 		"@unocss/vite": "66.8.1",
 		"@vitejs/plugin-react-swc": "4.3.3",
-		"adopted-style-sheets": "1.2.0-rc.9",
+		"adopted-style-sheets": "1.2.0-rc.11",
 		"axe-html-reporter": "2.2.11",
 		"http-server": "14.1.1",
 		"npm-run-all2": "9.0.4",

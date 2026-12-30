@@ -1,6 +1,6 @@
 {
 	"name": "@public-ui/theme-default",
-	"version": "5.0.0",
+	"version": "5.1.0-rc.0",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
 	"repository": {
@@ -73,6 +73,7 @@
 		"@public-ui/eslint-config": "workspace:*",
 		"@public-ui/size-gate": "workspace:*",
 		"@public-ui/stylelint-rules": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"@public-ui/visual-tests": "workspace:*",
 		"@rollup/plugin-commonjs": "29.0.3",
 		"@rollup/plugin-node-resolve": "16.0.3",

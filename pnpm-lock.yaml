@@ -492,6 +492,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../tools/to-rem
       '@revolist/svelte-output-target':
         specifier: 0.0.7
         version: 0.0.7(@stencil/core@4.45.3)
@@ -529,8 +532,8 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       adopted-style-sheets:
-        specifier: 1.2.0-rc.9
-        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
+        specifier: 1.2.0-rc.11
+        version: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.31)
       autoprefixer:
         specifier: 10.6.1
         version: 10.6.1(postcss@8.5.31)
@@ -668,8 +671,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       adopted-style-sheets:
-        specifier: 1.2.0-rc.9
-        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31)
+        specifier: 1.2.0-rc.11
+        version: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.31)
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -736,6 +739,9 @@ importers:
       '@public-ui/theme-kern':
         specifier: workspace:*
         version: link:../../themes/kern
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -792,8 +798,8 @@ importers:
         specifier: 0.0.46-24
         version: 0.0.46-24
       adopted-style-sheets:
-        specifier: 1.2.0-rc.9
-        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)
+        specifier: 1.2.0-rc.11
+        version: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.35)
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -842,6 +848,9 @@ importers:
       '@public-ui/react-hook-form-adapter':
         specifier: workspace:*
         version: link:../../adapters/react-hook-form-adapter
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@stencil/core':
         specifier: 4.45.3
         version: 4.45.3
@@ -889,8 +898,8 @@ importers:
         specifier: 19.2.5
         version: 19.2.5(@types/react@19.2.18)
       adopted-style-sheets:
-        specifier: 1.2.0-rc.9
-        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)
+        specifier: 1.2.0-rc.11
+        version: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.35)
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -996,6 +1005,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1068,6 +1080,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1137,6 +1152,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1209,6 +1227,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1281,6 +1302,9 @@ importers:
       '@public-ui/stylelint-rules':
         specifier: workspace:*
         version: link:../../tools/stylelint-rules
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../../tools/to-rem
       '@public-ui/visual-tests':
         specifier: workspace:*
         version: link:../../tools/visual-tests
@@ -1701,6 +1725,24 @@ importers:
         specifier: 17.16.0
         version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
 
+  packages/tools/to-rem:
+    devDependencies:
+      '@public-ui/stylelint-rules':
+        specifier: workspace:*
+        version: link:../stylelint-rules
+      prettier:
+        specifier: 3.9.10
+        version: 3.9.10
+      prettier-plugin-organize-imports:
+        specifier: 4.3.0
+        version: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+      sass-embedded:
+        specifier: 1.105.2
+        version: 1.105.2
+      stylelint:
+        specifier: 17.16.0
+        version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
+
   packages/tools/visual-review:
     devDependencies:
       '@public-ui/components':
@@ -1763,6 +1805,9 @@ importers:
       '@public-ui/sample-react':
         specifier: workspace:*
         version: link:../../samples/react
+      '@public-ui/to-rem':
+        specifier: workspace:*
+        version: link:../to-rem
       '@unocss/preset-mini':
         specifier: 66.8.1
         version: 66.8.1
@@ -1773,8 +1818,8 @@ importers:
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.7(@types/node@26.4.0)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.105.2)(sass@1.105.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
       adopted-style-sheets:
-        specifier: 1.2.0-rc.9
-        version: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)
+        specifier: 1.2.0-rc.11
+        version: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.35)
       axe-html-reporter:
         specifier: 2.2.11
         version: 2.2.11(axe-core@4.14.1)
@@ -5967,8 +6012,8 @@ packages:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
-  adopted-style-sheets@1.2.0-rc.9:
-    resolution: {integrity: sha512-rFTOhD0Js4rsiYkwkPtNwzI/k10btcNyYC8gV2UcjIVDv3Se0W4MWYmZx4z2Kfxtycvw23ctnExW07nvbQs0SA==}
+  adopted-style-sheets@1.2.0-rc.11:
+    resolution: {integrity: sha512-CBDKOMWHlzZahBA3oMADPmTpGylSve7KlWtjLmX2Y4Q7Nt/abc5rt1i2ACzhmmunJLEOHmzVS7Wrf6SiMGzbNQ==}
     peerDependencies:
       lightningcss: '>=1.30.0'
       postcss: '>=8.4.0'
@@ -17280,14 +17325,14 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.31):
+  adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.31):
     dependencies:
       loglevel: 1.9.2
     optionalDependencies:
       lightningcss: 1.33.0
       postcss: 8.5.31
 
-  adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35):
+  adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.35):
     dependencies:
       loglevel: 1.9.2
     optionalDependencies:

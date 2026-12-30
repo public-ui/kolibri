@@ -97,7 +97,7 @@ const createButtonItem = (item: Extract<ToolbarItemPropType, { type: 'button' }>
 		tooltipBehavior.hideTooltip();
 
 		if (props.type === 'submit') {
-			propagateSubmitEventToForm({ form: wrapper, ref: ctaRef.el });
+			propagateSubmitEventToForm({ form: wrapper, ref: ctaRef.el, name: props.name, value });
 		} else if (props.type === 'reset') {
 			propagateResetEventToForm({ form: wrapper, ref: ctaRef.el });
 		} else if (typeof props.on.onClick === 'function') {

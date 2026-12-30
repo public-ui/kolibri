@@ -1,12 +1,12 @@
-@use '../../@shared/mixins' as *;
+@use '@public-ui/to-rem' as *;
 
 .mainlayout {
 	display: grid;
 	width: 100%;
-	min-height: calc(100vh - rem(32));
-	column-gap: rem(16);
+	min-height: calc(100vh - to-rem(32));
+	column-gap: to-rem(16);
 	grid-template-areas: 'nav content';
-	grid-template-columns: rem(400) calc(100% - rem(460));
+	grid-template-columns: to-rem(400) calc(100% - to-rem(460));
 	grid-template-rows: 1fr;
 
 	&>.nav-area {

@@ -181,6 +181,18 @@ Das Suchfeld dieser Komponente ist stark vom Browser abhängig. Beispielsweise w
 
 [🐞 GitHub Issue #6307](https://github.com/public-ui/kolibri/issues/6307)
 
+### kol-link-button
+
+Mit `_inline` erzwingt der Link nicht die minimale interaktive Größe von 44 × 44 px (`min-width` und `min-height` sind aufgehoben, auch am inneren interaktiven Element): ein Inline-Link nimmt die Größe des umgebenden Fließtextes an. Das ist eine bewusste Entscheidung für die Barrierefreiheit — die Mindestgröße zielt auf isolierte interaktive Elemente, während ein Link im Fließtext dem Fließtext folgt. Gemeldet als Bug in #11717 und stattdessen als beabsichtigtes Verhalten dokumentiert.
+
+[🐞 GitHub Issue #11717](https://github.com/public-ui/kolibri/issues/11717)
+
+Die WCAG stützt diese Bewertung: Das Erfolgskriterium zur Größe von Zeigerzielen (SC 2.5.8, Stufe AA) nimmt Ziele ausdrücklich aus, die in einem Satz stehen oder deren Größe durch die Zeilenhöhe von Text, der selbst kein Ziel ist, begrenzt wird. Auch das strengere Kriterium mit 44 × 44 px (SC 2.5.5, Stufe AAA) enthält diese Ausnahme für Ziele im Fließtext.
+
+[WCAG 2.2 Understanding: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
+[WCAG 2.2: Erfolgskriterium 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum),
+[WCAG 2.2 Understanding: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+
 ### kol-select
 
 Deaktivierte Optionen in KolSelect beeinflussen die Gesamtanzahl in einigen Screenreadern. Wenn eine Option mit `disabled: true` gesetzt ist, wird sie möglicherweise trotzdem in der Gesamtanzahl der Optionen von unterstützenden Technologien mitgezählt. Die Verwendung von `aria-hidden="true"` auf `<option>` entspricht nicht den WAI-ARIA-Richtlinien und verursacht Browser-Warnungen, daher wurde dies entfernt. Infolgedessen könnten Screenreader eine höhere Anzahl verfügbarer Optionen ansagen, als tatsächlich auswählbar sind.
@@ -211,6 +223,12 @@ Das `<select>`-Element und seine `<option>`-Tags bieten nur eingeschränkte Styl
   - [Chromium-basierte Browser](https://developer.chrome.com/blog/a-customizable-select) bieten mittlerweile die Möglichkeit, das Styling von `<select>`-Elementen über die CSS-Property `appearance: base-select` anzupassen. Dies ändert teilweise auch das [Tastaturverhalten](https://open-ui.org/components/customizable-select.explainer/#keyboard-behavior). Es kann sein, dass die Browser in den nächsten Monaten noch einige Anpassungen folgen lassen, bis sich der neue Standard und die damit einhergehende UX gefestigt und durchgesetzt haben.
 - **Multiple mit `rows=1`**: Auch hier unterscheiden sich die Browser sehr. Chromium-Browser zeigen dies als Multiselect mit Dropdown an. Firefox rendert einen einzeiligen Multiselect-Container — siehe [🐞 GitHub Issue #10453](https://github.com/public-ui/kolibri/issues/10453).
 - **Kontrastprobleme**: Da der Kontrast der Standard-Dropdown-Darstellung vom Browser gesteuert wird, ist es nicht immer möglich, WCAG-konforme Kontrastverhältnisse sicherzustellen, was die Lesbarkeit für sehbehinderte Nutzer beeinträchtigen kann.
+
+### kol-single-select
+
+Ein langer ausgewählter Wert bricht im Trigger um, statt am Feldrand abgeschnitten zu werden — das Feld wächst dadurch in der Höhe, wie `kol-file-upload` mit langen Dateinamen wächst; der Umbruch nutzt `overflow-wrap: anywhere`, sodass auch Werte ohne Umbruchmöglichkeiten im Feld bleiben. Dadurch bleibt der Wert für Nutzer mit den Textabständen aus WCAG 1.4.12 vollständig lesbar. Dies ist bewusst eine Abweichung von den textbasierten Eingabefeldern: `kol-input-text`, `kol-input-number`, `kol-input-email`, `kol-input-password`, `kol-textarea` und weitere schneiden ihren Wert weiterhin ab, wenn er breiter als das Feld ist — native `<input>`- und `<textarea>`-Elemente können ihren Text nicht umbrechen. Eine anstehende Konsolidierung entscheidet, ob und wie diese Lücke geschlossen wird (hohe Priorität).
+
+[🐞 GitHub Issue #12047](https://github.com/public-ui/kolibri/issues/12047)
 
 ### kol-table-stateful und kol-table-stateless
 

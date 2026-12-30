@@ -50,6 +50,7 @@ const SAMPLE_EXTENSIONS = ['.tsx', '.ts', '.jsx', '.js'];
 const MARKDOWN_EXTENSIONS = ['.md', '.mdx'];
 const IGNORED_DIRECTORIES = new Set(['.git', '.github', '.nx', '.turbo', '.vercel', 'dist', 'build', 'node_modules']);
 
+const TOOLS_DIR = path.join(REPO_ROOT, 'packages/tools');
 const COMPONENTS_DIR = path.join(SAMPLE_ROOT, 'components');
 const SCENARIOS_DIR = path.join(SAMPLE_ROOT, 'scenarios');
 const DOCS_DIR = path.join(REPO_ROOT, 'docs');
@@ -72,6 +73,8 @@ if (COMPONENTS_DOC_DIRECTORIES.length === 0) {
 const MARKDOWN_SOURCES = [
 	{ directory: DOCS_DIR, groupPrefix: 'docs', recursive: true, kind: 'doc' },
 	{ directory: REPO_ROOT, groupPrefix: 'docs', recursive: false, kind: 'doc' },
+	// The relative root keeps the package name in the id: `doc/to-rem/README`.
+	{ directory: path.join(TOOLS_DIR, 'to-rem'), relativeRoot: TOOLS_DIR, groupPrefix: 'docs', recursive: false, kind: 'doc' },
 	...COMPONENTS_DOC_DIRECTORIES.map((directory) => ({
 		directory,
 		groupPrefix: 'spec',
@@ -297,7 +300,7 @@ async function collectMarkdownEntries() {
 		const sourceEntries = await collectMarkdownFromDirectory(source.directory, {
 			groupPrefix: source.groupPrefix,
 			recursive: source.recursive,
-			relativeRoot: source.directory,
+			relativeRoot: source.relativeRoot ?? source.directory,
 			kind: source.kind,
 		});
 

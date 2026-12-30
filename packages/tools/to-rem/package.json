@@ -1,0 +1,59 @@
+{
+	"name": "@public-ui/to-rem",
+	"version": "5.1.0-rc.0",
+	"license": "EUPL-1.2",
+	"homepage": "https://public-ui.github.io",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/public-ui/kolibri",
+		"directory": "packages/tools/to-rem"
+	},
+	"bugs": {
+		"url": "https://github.com/public-ui/kolibri/issues",
+		"email": "kolibri@itzbund.de"
+	},
+	"author": {
+		"name": "Informationstechnikzentrum Bund",
+		"email": "kolibri@itzbund.de"
+	},
+	"description": "Sass function to-rem(): converts pixel sizes to rem and adapts them at runtime to any root font size.",
+	"keywords": [
+		"accessibility",
+		"css",
+		"font-size",
+		"kolibri",
+		"px-to-rem",
+		"rem",
+		"root-font-size",
+		"sass",
+		"scss"
+	],
+	"type": "module",
+	"main": "./index.scss",
+	"sass": "./index.scss",
+	"exports": {
+		".": {
+			"sass": "./index.scss",
+			"default": "./index.scss"
+		},
+		"./index.scss": "./index.scss",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"index.scss"
+	],
+	"scripts": {
+		"format": "prettier --check index.scss test",
+		"lint": "pnpm lint:stylelint",
+		"lint:stylelint": "stylelint index.scss",
+		"test": "pnpm test:unit",
+		"test:unit": "node --test test/*.test.js"
+	},
+	"devDependencies": {
+		"@public-ui/stylelint-rules": "workspace:*",
+		"prettier": "3.9.10",
+		"prettier-plugin-organize-imports": "4.3.0",
+		"sass-embedded": "1.105.2",
+		"stylelint": "17.16.0"
+	}
+}

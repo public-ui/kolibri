@@ -8,6 +8,8 @@ executeSnapshotTests(
 	[
 		{ _label: 'Überschrift' },
 
+		{ _label: '', _level: 2 },
+
 		{ _label: 'Überschrift', _level: 0 },
 		{ _label: 'Überschrift', _level: 1 },
 		{ _label: 'Überschrift', _level: 2 },
