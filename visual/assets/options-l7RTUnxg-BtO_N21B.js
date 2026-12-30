@@ -1,0 +1,2 @@
+import{f as e}from"./base-web-component-COBPo43Z-De-eHZNE.js";import{b as t}from"./index-DMyl17oI.js";var n=e=>typeof e==`object`&&e?e.label:void 0,r=e=>{let t=n(e);return typeof t==`string`&&t.length>0||typeof t==`number`&&Number.isFinite(t)};function i(){return e(`options`,[],e=>{let n=typeof e==`string`?t(e):e;if(Array.isArray(n)&&n.every(r)){let e=n;return e.some(e=>typeof e.label==`number`)?e.map(e=>({...e,label:String(e.label)})):e}throw Error(`Invalid options`)})}export{i as t};
+//# sourceMappingURL=options-l7RTUnxg-BtO_N21B.js.map

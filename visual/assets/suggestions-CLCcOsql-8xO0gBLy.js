@@ -1,2 +1,0 @@
-import{L as e,f as t}from"./base-web-component-BMzJDgaT-C4aKaGbN.js";import{a as n}from"./index-D-Yv6flB-DvwPlB8L.js";import{t as r}from"./dev.utils-CcFVolS8-CvBIs0ys.js";var i=t(`autoComplete`,`off`,e,e=>e.length>0),a=({id:e,suggestions:t,...i})=>t?n(`datalist`,{id:r(e,`list`),...i},t.map(e=>n(`option`,{value:e}))):null;export{i as n,a as t};
-//# sourceMappingURL=suggestions-CLCcOsql-8xO0gBLy.js.map

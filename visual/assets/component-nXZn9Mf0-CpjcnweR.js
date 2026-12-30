@@ -1,0 +1,2 @@
+import{a as e}from"./index-B8--ICGC-DvwPlB8L.js";import{t}from"./bem-registry-Co39BM48-DCJftPZg.js";import{c as n,n as r}from"./base-web-component-COBPo43Z-De-eHZNE.js";var i=t.forBlock(`kol-icon`)(`icon`),a=({class:t,icons:a,label:o,...s})=>{let c=o?.length>0;return e(r,{component:`i`,...s,"aria-hidden":c?void 0:`true`,"aria-label":c?o:void 0,block:`kol-icon`,class:n(i,a,t),role:c?`img`:`presentation`})};export{a as t};
+//# sourceMappingURL=component-nXZn9Mf0-CpjcnweR.js.map

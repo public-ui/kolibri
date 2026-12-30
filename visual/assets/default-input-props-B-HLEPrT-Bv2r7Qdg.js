@@ -1,0 +1,2 @@
+import{z as e}from"./base-web-component-COBPo43Z-De-eHZNE.js";function t({ariaDescribedBy:t,hideLabel:n,label:r}){return{title:``,autoCapitalize:`off`,autoCorrect:`off`,"aria-describedby":t?.length?t.join(` `):void 0,"aria-label":n&&r?e(r):void 0}}export{t};
+//# sourceMappingURL=default-input-props-B-HLEPrT-Bv2r7Qdg.js.map
