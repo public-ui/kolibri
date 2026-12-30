@@ -4,20 +4,10 @@ import typescript from '@rollup/plugin-typescript';
 import autoprefixer from 'autoprefixer';
 import postcss from 'rollup-plugin-postcss';
 
-export default {
+const createConfig = (output, external = []) => ({
 	input: 'src/index.ts',
-	output: [
-		{
-			file: 'dist/index.cjs',
-			format: 'cjs',
-			sourcemap: true,
-		},
-		{
-			file: 'dist/index.mjs',
-			format: 'es',
-			sourcemap: true,
-		},
-	],
+	external,
+	output: output.map((options) => ({ ...options, sourcemap: true })),
 	plugins: [
 		typescript(),
 		nodeResolve(),
@@ -33,4 +23,14 @@ export default {
 			},
 		}),
 	],
-};
+});
+
+export default [
+	/* Self-contained: runs in the browser without a bundler or import map, e.g. from a CDN. */
+	createConfig([
+		{ file: 'dist/index.cjs', format: 'cjs' },
+		{ file: 'dist/index.mjs', format: 'es' },
+	]),
+	/* For bundlers: imports the peer dependency, so the application ships its code only once. */
+	createConfig([{ file: 'dist/index.bundler.mjs', format: 'es' }], ['@public-ui/components']),
+];

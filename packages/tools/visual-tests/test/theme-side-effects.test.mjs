@@ -27,4 +27,23 @@ describe('theme packages', () => {
 			});
 		});
 	});
+
+	it('serve bundlers the entry without the components code, and Node and CDNs the self-contained one', () => {
+		themes.forEach((theme) => {
+			const { exports, main, module } = JSON.parse(fs.readFileSync(new URL(`${theme}/package.json`, THEMES_DIR), 'utf8'));
+			assert.deepEqual(
+				Object.entries(exports['.']),
+				[
+					['types', './dist/index.d.ts'],
+					['unpkg', './dist/index.mjs'],
+					['node', { import: './dist/index.mjs', require: './dist/index.cjs' }],
+					['import', './dist/index.bundler.mjs'],
+					['require', './dist/index.cjs'],
+				],
+				theme,
+			);
+			assert.equal(module, './dist/index.bundler.mjs', theme);
+			assert.equal(main, './dist/index.cjs', theme);
+		});
+	});
 });

@@ -89,14 +89,14 @@ in its chunk, because compression works across module borders.
 | `hotspots`    | Third-party packages with at least 5 KB gzip in a chunk that more than one entry loads.                                                                 |
 | `duplicates`  | Source modules the bundler copied into more than one chunk.                                                                                             |
 
-### `@public-ui/theme-default` (`dist/index.mjs`)
+### `@public-ui/theme-default` (`dist/index.bundler.mjs`)
 
 | Metric        | Meaning                                                                                                                                                                                                                                                                          |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sheet:<TAG>` | The CSS string `createTheme` assigns to the tag – the sheet each component instance adopts.                                                                                                                                                                                      |
 | `sheets`      | All CSS strings together.                                                                                                                                                                                                                                                        |
 | `redundant`   | Raw bytes of CSS that at least three sheets carry as identical copies (same rule, same declarations, same `@layer`/`@media` context), counted for every copy after the first. Rules that occur in the same set of sheets form one group, typically the output of one Sass mixin. |
-| `total`       | The bundle `dist/index.mjs`.                                                                                                                                                                                                                                                     |
+| `total`       | The bundle `dist/index.bundler.mjs`, the file bundlers load.                                                                                                                                                                                                                     |
 
 ## Report rules
 

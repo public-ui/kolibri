@@ -33,7 +33,7 @@ const MODES = ['analysis', 'gate'];
 const USAGE = `Usage: kolibri-size-gate <components|theme> [--mode gate|analysis] [--update] [--dir <dist>] [--maps <dir>] [--baseline <file>] [--out <dir>]
 
   components  measures dist/esm of @public-ui/components
-  theme       measures dist/index.mjs of a theme package
+  theme       measures dist/index.bundler.mjs of a theme package
   --mode      gate (default): compares the sizes with the baseline and reports the deviations; it is
               informational and never fails
               analysis: adds the treemap, hotspots, duplicates and restructuring candidates;
