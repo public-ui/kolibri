@@ -1,1 +1,0 @@
-var e=(e,t)=>{let n=globalThis.KoliBriGlobals??={};return n[e]??=t(),n[e]};export{e as t};
