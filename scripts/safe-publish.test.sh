@@ -15,7 +15,12 @@ cat > "$BIN/npm" <<'EOF'
 #!/usr/bin/env bash
 echo "npm $*" >> "$CALLS"
 case "$1" in
-	view) [ "${NPM_MOCK_VERSION_EXISTS:-}" = "true" ] && exit 0 || exit 1 ;;
+	view)
+		if [ "${3:-}" = "dist-tags" ]; then
+			[ "${NPM_MOCK_HAS_DEV_TAG:-}" = "true" ] && echo '{"dev":"1.2.3"}' || echo '{}'
+			exit 0
+		fi
+		[ "${NPM_MOCK_VERSION_EXISTS:-}" = "true" ] && exit 0 || exit 1 ;;
 	dist-tag) [ "${NPM_MOCK_TAGFAIL:-}" = "true" ] && exit 1 || exit 0 ;;
 esac
 exit 0
@@ -72,22 +77,32 @@ NPM_MOCK_VERSION_EXISTS=true EXTRA_ARGS=--dry-run TAG_ARG=v6-next \
 	run_scenario "dry run skips without tag change" 0 \
 		"out:already exists" no-pnpm "lacks:dist-tag add"
 
-# 3: missing version publishes normally.
+# 3: dev builds remove their tag when skipping; a missing tag is tolerated.
+NPM_MOCK_VERSION_EXISTS=true NPM_MOCK_HAS_DEV_TAG=true EXTRA_ARGS= TAG_ARG=dev \
+	run_scenario "dev skip removes stale tag" 0 \
+		"out:Removed 'dev' dist-tag" no-pnpm "has:npm dist-tag rm @acme/test-pkg dev" "lacks:dist-tag add"
+
+# 4: dev skip without a stale tag removes nothing and stays green.
+NPM_MOCK_VERSION_EXISTS=true EXTRA_ARGS= TAG_ARG=dev \
+	run_scenario "dev skip without stale tag" 0 \
+		"out:No 'dev' dist-tag" no-pnpm "lacks:dist-tag rm" "lacks:dist-tag add"
+
+# 5: a present dev tag that cannot be removed must fail the run loudly instead of lying about it.
+NPM_MOCK_VERSION_EXISTS=true NPM_MOCK_HAS_DEV_TAG=true NPM_MOCK_TAGFAIL=true EXTRA_ARGS= TAG_ARG=dev \
+	run_scenario "failing dev tag removal fails loudly" 1 \
+		"out:Failed to remove 'dev' dist-tag"
+
+# 6: missing version publishes normally.
 NPM_MOCK_VERSION_EXISTS=false EXTRA_ARGS= TAG_ARG=v6-next \
 	run_scenario "missing version publishes" 0 \
 		"has:pnpm publish --access public --no-git-checks --tag v6-next" "lacks:dist-tag add"
 
-# 4: dev builds remove their tag when skipping; a missing tag is tolerated.
-NPM_MOCK_VERSION_EXISTS=true EXTRA_ARGS= TAG_ARG=dev \
-	run_scenario "dev skip removes stale tag" 0 \
-		"out:Removed 'dev' dist-tag" no-pnpm "has:npm dist-tag rm @acme/test-pkg dev" "lacks:dist-tag add"
-
-# 5: publish conflict between check and upload still ends as a skip.
+# 7: publish conflict between check and upload still ends as a skip.
 NPM_MOCK_VERSION_EXISTS=false PNPM_MOCK_CONFLICT=true EXTRA_ARGS= TAG_ARG=v6-next \
 	run_scenario "race conflict skips" 0 \
 		"out:already exists"
 
-# 6: a failing dist-tag re-point must fail the run loudly instead of ending green.
+# 8: a failing dist-tag re-point must fail the run loudly instead of ending green.
 NPM_MOCK_VERSION_EXISTS=true NPM_MOCK_TAGFAIL=true EXTRA_ARGS= TAG_ARG=v6-next \
 	run_scenario "failing tag re-point fails loudly" 1 \
 		"out:Failed to set dist-tag"
