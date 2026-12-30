@@ -3,11 +3,12 @@
  * Replaces `lerna version` for bumping all non-private workspace packages to the same version.
  *
  * Usage:
- *   node scripts/version.mjs <increment> [--preid=<label>] [--no-push]
+ *   node scripts/version.mjs <increment> [--preid=<label>]
  *
  * increment: major | minor | patch | premajor | preminor | prepatch | prerelease
  * --preid:   pre-release identifier, e.g. rc, beta, alpha, or a git SHA
- * --no-push: skip `git push` after committing (used for dev-tag releases)
+ *
+ * Commits and tags locally. Pushing is up to the caller.
  */
 
 import { execSync } from 'node:child_process';
@@ -25,10 +26,9 @@ const args = process.argv.slice(2);
 const increment = args.find((a) => !a.startsWith('-'));
 const preidArg = args.find((a) => a.startsWith('--preid='));
 const preid = preidArg ? preidArg.split('=')[1] : undefined;
-const noPush = args.includes('--no-push');
 
 if (!increment) {
-	console.error('Usage: node scripts/version.mjs <increment> [--preid=<label>] [--no-push]');
+	console.error('Usage: node scripts/version.mjs <increment> [--preid=<label>]');
 	process.exit(1);
 }
 
@@ -107,8 +107,4 @@ run('git add -u');
 run(`git commit -m "chore: release ${newVersion}"`);
 run(`git tag -a "${newVersion}" -m "chore: release ${newVersion}"`);
 
-if (!noPush) {
-	run('git push --follow-tags');
-}
-
-console.log(`\nDone! Version ${newVersion} committed and tagged.`);
+console.log(`\nDone! Version ${newVersion} committed and tagged locally.`);

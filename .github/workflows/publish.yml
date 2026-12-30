@@ -24,10 +24,6 @@ on:
           - 'republish-beta: publish the current version as is, tag beta'
           - 'republish-next: publish the current version as is, tag next'
           - 'republish-latest: publish the current version as is, tag latest'
-      increment:
-        type: boolean
-        description: 'Required to increment the version as resolved by the selection above (writes and pushes the new version to this branch). Without it only the current version is published.'
-        default: false
       dry-run:
         type: boolean
         description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
@@ -127,7 +123,6 @@ jobs:
         id: release
         env:
           RELEASE_INPUT: ${{ github.event.inputs.release }}
-          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           RELEASE="${RELEASE_INPUT%%:*}"
           CURRENT=$(node -p "require('./package.json').version")
@@ -175,13 +170,6 @@ jobs:
             exit 1
           fi
 
-          # Incrementing rewrites and pushes every package version, so it needs an explicit
-          # confirmation from the dispatch, like accepting terms.
-          if [ -n "$BUMP" ] && [ "$INCREMENT" != "true" ]; then
-            echo "::error::'$RELEASE' increments the version. Select the 'increment' checkbox to confirm, or choose a republish option."
-            exit 1
-          fi
-
           {
             echo "bump=$BUMP"
             echo "preid=$PREID"
@@ -190,24 +178,33 @@ jobs:
             echo "current=$CURRENT"
           } >> "$GITHUB_OUTPUT"
 
+      # Commits and tags locally. The push follows after the publish, so a failed run can be started
+      # again with the same selection.
       - name: Bump versions
         if: steps.release.outputs.bump != ''
         env:
           BUMP: ${{ steps.release.outputs.bump }}
           PREID: ${{ steps.release.outputs.preid }}
-          NO_PUSH: ${{ steps.release.outputs.no-push == 'true' || github.event.inputs.dry-run == 'true' }}
         run: |
           ARGS=("$BUMP")
           [ -n "$PREID" ] && ARGS+=("--preid=$PREID")
-          [ "$NO_PUSH" = "true" ] && ARGS+=("--no-push")
           HUSKY=0 node scripts/version.mjs "${ARGS[@]}"
 
       - name: Validate resolved version
         id: version
         env:
+          BUMP: ${{ steps.release.outputs.bump }}
           TAG: ${{ steps.release.outputs.tag }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
+          # The git tag is pushed after a successful publish, so an existing one marks a released version.
+          if [ -n "$BUMP" ]; then
+            RELEASED=$(git ls-remote --tags origin "refs/tags/$VERSION")
+            if [ -n "$RELEASED" ]; then
+              echo "::error::Version $VERSION is already released, its git tag exists on origin. Select another version."
+              exit 1
+            fi
+          fi
           if [ "$TAG" = "latest" ] && [[ "$VERSION" == *-* ]]; then
             echo "::error::Refusing to publish the pre-release $VERSION with tag latest."
             exit 1
@@ -221,14 +218,12 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.release.outputs.tag }}
           DRY_RUN: ${{ github.event.inputs.dry-run }}
-          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           {
             echo "### Publish"
             echo "- **Release:** ${RELEASE%%:*}"
             echo "- **Version:** \`$CURRENT\` → \`$VERSION\`"
             echo "- **npm tag:** \`${{ env.prefix }}$TAG\`"
-            echo "- **Increment:** $INCREMENT"
             echo "- **Dry run:** $DRY_RUN"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -255,6 +250,14 @@ jobs:
               bash "${GITHUB_WORKSPACE}/scripts/safe-publish.sh" --access public --provenance --no-git-checks --tag "${{env.prefix}}${TAG}" "${EXTRA[@]}" < /dev/null
             )
           done <<< "$PACKAGE_DIRS"
+
+      # Runs before the verification: once the packages are on npm, the version belongs into git even if
+      # the registry is slow to show them.
+      - name: Push version commit and tag
+        if: steps.release.outputs.bump != '' && steps.release.outputs.no-push != 'true' && github.event.inputs.dry-run != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: HUSKY=0 git push --atomic origin "HEAD:refs/heads/$GITHUB_REF_NAME" "refs/tags/$VERSION"
 
       - name: Verify all packages published to npmjs
         if: github.event.inputs.dry-run != 'true'
