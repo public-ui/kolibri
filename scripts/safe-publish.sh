@@ -23,11 +23,19 @@ if npm view "$PKG@$VERSION" version >/dev/null 2>&1; then
   echo "⚠️ Publish skipped – $PKG@$VERSION already exists"
   if [ "$DRY_RUN" = false ]; then
     if [ "$TAG_VALUE" = "dev" ]; then
-      # A failed run can leave the 'dev' tag behind; a missing tag is the normal
-      # case here, so the removal stays tolerated.
-      npm dist-tag rm "$PKG" dev 2>/dev/null \
-        && echo "🗑️ Removed 'dev' dist-tag from $PKG" \
-        || echo "ℹ️ No 'dev' dist-tag on $PKG"
+      # A failed run can leave the 'dev' tag behind. A missing tag is the normal case
+      # here; a present tag that cannot be removed fails the run loudly, like the
+      # regular-tag re-point above.
+      if npm view "$PKG" dist-tags --json 2>/dev/null | grep -q '"dev"'; then
+        npm dist-tag rm "$PKG" dev 2>/dev/null \
+          && echo "🗑️ Removed 'dev' dist-tag from $PKG" \
+          || {
+            echo "⚠️ Failed to remove 'dev' dist-tag from $PKG"
+            exit 1
+          }
+      else
+        echo "ℹ️ No 'dev' dist-tag on $PKG"
+      fi
     elif [ -n "$TAG_VALUE" ]; then
       npm dist-tag add "$PKG@$VERSION" "$TAG_VALUE" 2>/dev/null \
         && echo "🏷️ Dist-tag '$TAG_VALUE' points to $PKG@$VERSION" \
