@@ -18,7 +18,8 @@ const templatesRoot = path.join(packageRoot, 'templates');
  * The React-family adapters import React. A link would resolve it to the copy of the monorepo,
  * which breaks the hooks of the app, so their build output is copied into the installed package
  * instead. The installed package keeps its dependency context, and the React of the template
- * stays the only one.
+ * stays the only one. That context also holds the released components, which lack the tags the
+ * adapter gained since, so they are replaced by a link: the components do not import React.
  */
 const COPY_PACKAGES = new Set(['@public-ui/react', '@public-ui/react-legacy', '@public-ui/react-hook-form-adapter']);
 
@@ -37,6 +38,13 @@ const PACKAGES = {
 	'@public-ui/theme-default': 'packages/themes/default',
 	'@public-ui/visual-tests': 'packages/tools/visual-tests',
 	'@public-ui/vue': 'packages/adapters/vue',
+};
+
+/** Replaces an installed package by a link to the package of this repository. */
+const linkPackage = (installed, target) => {
+	fs.rmSync(installed, { force: true, recursive: true });
+	fs.mkdirSync(path.dirname(installed), { recursive: true });
+	fs.symlinkSync(target, installed, 'junction');
 };
 
 const templates = fs.readdirSync(templatesRoot).filter((entry) => fs.existsSync(path.join(templatesRoot, entry, 'package.json')));
@@ -58,10 +66,9 @@ for (const template of templates) {
 			const installed = fs.realpathSync(installedSource);
 			fs.rmSync(path.join(installed, 'dist'), { force: true, recursive: true });
 			fs.cpSync(path.join(target, 'dist'), path.join(installed, 'dist'), { recursive: true });
+			linkPackage(path.join(installed, '../components'), path.join(repoRoot, PACKAGES['@public-ui/components']));
 		} else {
-			fs.rmSync(installedSource, { force: true, recursive: true });
-			fs.mkdirSync(path.dirname(installedSource), { recursive: true });
-			fs.symlinkSync(target, installedSource, 'junction');
+			linkPackage(installedSource, target);
 		}
 		linked++;
 	}
