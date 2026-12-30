@@ -72,4 +72,23 @@ describe('RenameCheckboxVariantToTagNameTask', () => {
 
 		assert.strictEqual(fs.readFileSync(tsxPath, 'utf8'), '<KolSwitch _on={{ onInput: () => save() }} />');
 	});
+
+	it('imports the dedicated components and keeps the checkbox import only while it is used', () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kolibri-cli-'));
+		const onlySwitch = path.join(tmpDir, 'switch.tsx');
+		const mixed = path.join(tmpDir, 'mixed.tsx');
+		fs.writeFileSync(onlySwitch, `import { KolButton, KolInputCheckbox } from '@public-ui/react';\n<KolInputCheckbox _label="Label" _variant="switch" />`);
+		fs.writeFileSync(
+			mixed,
+			`import { KolInputCheckbox } from '@public-ui/react';\n<><KolInputCheckbox _label="Label" /><KolInputCheckbox _label="Label" _variant="button" /></>`,
+		);
+
+		RenameCheckboxVariantToTagNameTask.getInstance('^5').run(tmpDir);
+
+		assert.strictEqual(fs.readFileSync(onlySwitch, 'utf8'), `import { KolButton, KolSwitch } from '@public-ui/react';\n<KolSwitch _label="Label" />`);
+		assert.strictEqual(
+			fs.readFileSync(mixed, 'utf8'),
+			`import { KolInputCheckbox, KolToggleButton } from '@public-ui/react';\n<><KolInputCheckbox _label="Label" /><KolToggleButton _label="Label" /></>`,
+		);
+	});
 });

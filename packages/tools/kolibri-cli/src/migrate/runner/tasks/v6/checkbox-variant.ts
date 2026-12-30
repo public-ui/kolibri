@@ -27,9 +27,26 @@ const REMOVE_VARIANT_ATTRIBUTE_REG_EXP = /\s+_variant=(?:"(?:button|switch)"|'(?
  */
 const ATTRIBUTES = `(?:[^>"'{}]|"[^"]*"|'[^']*'|\\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\})*?`;
 
+/** The names between the braces of an import from a KoliBri package. */
+const NAMED_IMPORTS_REG_EXP = /(?<=\bimport\b[^;{}]*\{)([^{}]*)(?=\}\s*from\s*["']@public-ui\/)/g;
+
+/** Imports the dedicated components the renamed tags use, and drops the checkbox import if nothing else uses it. */
+function updateImports(content: string): string {
+	const code = content.replace(NAMED_IMPORTS_REG_EXP, '');
+	return content.replace(NAMED_IMPORTS_REG_EXP, (names: string) => {
+		const components = VARIANT_REWRITES.map(({ newTagCapitalCase }) => newTagCapitalCase).filter(
+			(name) => new RegExp(`<${name}\\b`).test(code) && !new RegExp(`\\b${name}\\b`).test(names),
+		);
+		if (/\bKolInputCheckbox\b/.test(code)) {
+			components.unshift('KolInputCheckbox');
+		}
+		return components.length > 0 ? names.replace(/\bKolInputCheckbox\b(?!\s+as\b)/, components.join(', ')) : names;
+	});
+}
+
 /**
  * Rewrites `<kol-input-checkbox _variant="switch">` and `_variant="button"` into the dedicated
- * component tags `kol-switch` and `kol-toggle-button`, in markup and in JSX. Bound
+ * component tags `kol-switch` and `kol-toggle-button`, in markup and in JSX including the imports. Bound
  * `_variant={expression}` values are not covered.
  */
 export class RenameCheckboxVariantToTagNameTask extends AbstractTask {
@@ -88,7 +105,7 @@ export class RenameCheckboxVariantToTagNameTask extends AbstractTask {
 
 			if (content !== newContent) {
 				MODIFIED_FILES.add(file);
-				fs.writeFileSync(file, newContent);
+				fs.writeFileSync(file, updateImports(newContent));
 			}
 		});
 	}
