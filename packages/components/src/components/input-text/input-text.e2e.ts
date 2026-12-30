@@ -453,4 +453,42 @@ test.describe('kol-input-text', () => {
 			await expect(page.locator(tooltip)).not.toBeVisible();
 		});
 	});
+
+	test.describe('Blur over the field button', () => {
+		test('sends onBlur, touches the field and reports onFocus again when the focus leaves over the smart button', async ({ page }) => {
+			await page.setContent(
+				`<kol-input-text id="field" _label="Name" _smart-button='{"_label":"Search"}' _msg='{"_type":"error","_description":"Please check."}'></kol-input-text><button id="outside">Outside</button>`,
+			);
+			await page.locator('kol-input-text').evaluate((el: HTMLKolInputTextElement) => {
+				const result: { onBlur: number; onFocus: number } = { onBlur: 0, onFocus: 0 };
+				(window as unknown as Record<string, unknown>).focusResult = result;
+				el._on = {
+					onBlur: () => result.onBlur++,
+					onFocus: () => result.onFocus++,
+				};
+			});
+			const input = page.locator('input.kol-input');
+			const outside = page.locator('#outside');
+
+			await input.focus();
+			await expect.poll(() => page.evaluate(() => (window as unknown as { focusResult: { onFocus: number } }).focusResult.onFocus)).toBe(1);
+
+			// Tab into the smart button: still inside the field, no blur of the field.
+			await page.keyboard.press('Tab');
+			await expect(page.locator('kol-input-text').locator('button')).toBeFocused();
+			await expect.poll(() => page.evaluate(() => (window as unknown as { focusResult: { onBlur: number } }).focusResult.onBlur)).toBe(0);
+
+			// Tab out of the field over the smart button: blur of the field, the message becomes visible.
+			await page.keyboard.press('Tab');
+			await expect(outside).toBeFocused();
+			await expect.poll(() => page.evaluate(() => (window as unknown as { focusResult: { onBlur: number } }).focusResult.onBlur)).toBe(1);
+			await expect(page.locator('.kol-form-field__msg')).toBeVisible();
+			await expect(page.locator('.kol-form-field__msg')).toContainText('Please check.');
+			await expect(await page.locator('kol-input-text').evaluate((el: HTMLKolInputTextElement) => el._touched)).toBe(true);
+
+			// Focusing the input again reports onFocus like after any other field blur.
+			await input.focus();
+			await expect.poll(() => page.evaluate(() => (window as unknown as { focusResult: { onFocus: number } }).focusResult.onFocus)).toBe(2);
+		});
+	});
 });
