@@ -1,10 +1,10 @@
 {
 	"schema": 1,
 	"pr": 12111,
-	"head": "539d567477cbc5f4d2e2f27dac6b5ce602518f4a",
+	"head": "4ce7d45f96a53c4d88264a9aa73eb0c8d8685281",
 	"repository": "public-ui/kolibri",
-	"runId": 52690288207,
-	"generatedAt": "2026-12-30T06:06:43.143Z",
+	"runId": 52697737638,
+	"generatedAt": "2026-12-30T07:07:57.571Z",
 	"digest": "sha256:1cb7effb213aa8c9d92348557e2078e5e074013df2acba9ada6e23bba85bf441",
 	"baseline": {
 		"sha": "b085755841783301e341222aadd01bb5b27f0131",
