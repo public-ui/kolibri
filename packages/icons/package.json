@@ -1,7 +1,7 @@
 {
 	"name": "@public-ui/icons",
 	"private": true,
-	"version": "5.1.0-rc.0",
+	"version": "5.1.0-rc.1",
 	"type": "module",
 	"devDependencies": {
 		"oslllo-svg-fixer": "6.0.1",
