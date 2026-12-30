@@ -49,7 +49,7 @@ const heroBadge = (label) => {
  * Maps a field of the shared model to its KoliBri input element with the current error state.
  */
 const createFieldElement = (field, error) => {
-    const tag = field.kind === 'select' ? 'kol-select' : field.kind === 'textarea' ? 'kol-textarea' : `kol-input-${field.kind}`;
+    const tag = ['checkbox', 'select', 'textarea'].includes(field.kind) ? `kol-${field.kind}` : `kol-input-${field.kind}`;
     const input = kol(tag);
     // The host id attribute keeps the field addressable for the error list links and tests.
     input.id = `field-${field.name}`;
