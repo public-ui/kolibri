@@ -81,16 +81,16 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 	} = resolveFcProps(cardPropsConfig, props);
 
 	/** Without a label there is no heading: an empty one is announced without a name and labels nothing. */
-	const heading = trimLabel(label).length > 0 ? <CardHeadingFC headingId={headingId} label={label} level={level} /> : null;
+	const hasHeading = trimLabel(label).length > 0;
 
 	return (
-		<BemRootNodeFC component="article" aria-labelledby={heading ? headingId : undefined} block="kol-card" class={hostClass}>
+		<BemRootNodeFC component="article" aria-labelledby={hasHeading ? headingId : undefined} block="kol-card" class={hostClass}>
 			{href.length > 0 ? (
 				<a class={BEM_CLASS_CARD__LINK} href={href} target={target || undefined} onBlur={handleBlur} onFocus={handleFocus} ref={refCta}>
-					{heading}
+					{hasHeading && <CardHeadingFC headingId={headingId} label={label} level={level} />}
 				</a>
 			) : (
-				heading
+				hasHeading && <CardHeadingFC headingId={headingId} label={label} level={level} />
 			)}
 			{image && <img src={image.uri} alt={image.alt} class={BEM_CLASS_CARD__IMAGE} />}
 			<div class={BEM_CLASS_CARD__CONTENT}>{children}</div>
