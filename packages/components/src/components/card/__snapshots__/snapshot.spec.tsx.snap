@@ -1,5 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`kol-card should render with _label="" _level=2 1`] = `
+<kol-card>
+  <template shadowrootmode="open">
+    <article class="kol-card">
+      <div class="kol-card__content">
+        <slot></slot>
+      </div>
+    </article>
+  </template>
+</kol-card>
+`;
+
 exports[`kol-card should render with _label="Überschrift" _href="#/blank_link" _target="_blank" _level=2 1`] = `
 <kol-card>
   <template shadowrootmode="open">
