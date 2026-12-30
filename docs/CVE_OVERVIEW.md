@@ -10,7 +10,7 @@
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   0 |   0 |   0 |
 | high     |   0 |   0 |   0 |   0 |   4 |
-| moderate |   2 |   2 |   0 |   0 |   4 |
+| moderate |   3 |   3 |   0 |   0 |   5 |
 | low      |   0 |   0 |   0 |   0 |   0 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
@@ -24,8 +24,10 @@
 | lodash.pick  | high     | CVE-2020-8203       | v1                | Prototype Pollution in lodash                                                    |
 | react-router | high     | CVE-2026-139998     | v1                | React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash  |
 | i18next      | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
+| minimatch    | moderate | CVE-2026-162207     | v1                | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
 | minimatch    | moderate | GHSA-g3hv-75wg-m249 | v5, v4            | minimatch has potential denial of service via globparts amplification            |
 | minimatch    | moderate | GHSA-c859-jr93-m5j4 | v5, v4            | minimatch: minimatch.escape() output matches more or less than the literal input |
+| minimatch    | moderate | GHSA-p9q2-3w37-w9wr | v5, v4            | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
 | react-router | moderate | CVE-2026-53669      | v1                | React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68 |
 | react-router | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
 | react-router | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
@@ -37,9 +39,9 @@
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   4 |   3 |   3 |
-| high     |  30 |  30 |  78 |  67 |  53 |
-| moderate |  19 |  19 |  43 |  54 |  48 |
-| low      |   2 |   2 |   4 |  15 |   3 |
+| high     |  30 |  30 |  78 |  78 |  53 |
+| moderate |  28 |  28 |  50 |  70 |  55 |
+| low      |   6 |   6 |   8 |  23 |   7 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
@@ -118,6 +120,17 @@
 | minimatch                               | high     | CVE-2026-27904      | v3                | minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regu |
 | node-forge                              | high     | GHSA-9qhm-wq3j-j774 | v2                | Forge: Host name check of forge.http ignores the names in subjectAltName         |
 | node-forge                              | high     | GHSA-q5xr-2c22-5qfr | v2                | Forge: Certificates can be changed without invalidating their signature through  |
+| node-forge                              | high     | GHSA-m29p-c7xq-xwj3 | v2                | Forge: X.509 name constraints of a trust anchor not applied when the chain ends  |
+| node-forge                              | high     | GHSA-4f2g-8g52-xpr2 | v2                | Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChai |
+| node-forge                              | high     | GHSA-3749-gxg9-4qm7 | v2                | Forge: X.509 name constraints bypass via the deprecated subjectAltName extension |
+| node-forge                              | high     | GHSA-g43v-85q5-vxpx | v2                | Forge: Name constraints bypass via a trailing dot in host names in verifyCertif  |
+| node-forge                              | high     | GHSA-v534-89xw-5wvm | v2                | Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain() |
+| node-forge                              | high     | GHSA-hvfg-x766-5wj9 | v2                | Forge: ASN.1 quadratic parsing time via BIT STRING decoding                      |
+| node-forge                              | high     | GHSA-6pgf-8pq2-6hv6 | v2                | Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encry |
+| node-forge                              | high     | GHSA-fmgx-xj44-xhxr | v2                | Forge: RSA public-key operations accept keys of any size                         |
+| node-forge                              | high     | GHSA-6jp5-wpxx-g65c | v2                | Forge: Denial of service via many signature checks in certificate chain verifica |
+| node-forge                              | high     | GHSA-wh4r-fjr5-fj52 | v2                | Forge: TLS server certificate verification bypass via sessions of other hosts    |
+| node-forge                              | high     | GHSA-7v6x-962f-pq9p | v2                | Forge: TLS certificate verification bypass when replies are processed synchronou |
 | nx                                      | high     | CVE-2026-71476      | v1                | Nx: Zip-Slip in the self-hosted remote cache                                     |
 | nx                                      | high     | GHSA-w2vw-w76x-qr89 | v1                | Nx: OS command injection via git revisions and remote refs                       |
 | nx                                      | high     | CVE-2026-104854     | v1                | Nx daemon and plugin worker sockets are accessible to other local users          |
@@ -279,10 +292,19 @@
 | micromatch                              | moderate | GHSA-952p-6rrq-rcjv | v2                | Regular Expression Denial of Service (ReDoS) in micromatch                       |
 | minimatch                               | moderate | CVE-2026-118764     | v3, v1            | minimatch has potential denial of service via globparts amplification            |
 | minimatch                               | moderate | CVE-2026-140006     | v3, v1            | minimatch: minimatch.escape() output matches more or less than the literal input |
+| minimatch                               | moderate | CVE-2026-162207     | v1                | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
 | minimatch                               | moderate | GHSA-g3hv-75wg-m249 | v5, v4, v2        | minimatch has potential denial of service via globparts amplification            |
 | minimatch                               | moderate | GHSA-c859-jr93-m5j4 | v5, v4, v2        | minimatch: minimatch.escape() output matches more or less than the literal input |
+| minimatch                               | moderate | GHSA-p9q2-3w37-w9wr | v5, v4, v2        | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
 | node-forge                              | moderate | GHSA-v27q-xm59-5w47 | v2                | Forge: Certificates can be issued for a different name if a name has characters  |
 | node-forge                              | moderate | GHSA-j9p8-jr9h-jf4f | v2                | Forge: Restrictions of an issuer in the CA store are not enforced by verifyCerti |
+| node-forge                              | moderate | GHSA-c2f4-jhh5-6jxf | v2                | Forge: Prototype pollution in forge.form.serialize() via form field names        |
+| node-forge                              | moderate | GHSA-7748-3pxh-4r6r | v2                | Forge: TLS crash on resuming a session whose handshake did not complete          |
+| node-forge                              | moderate | GHSA-mvv2-m5qf-cfcc | v2                | Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV         |
+| node-forge                              | moderate | GHSA-x728-49rf-gm68 | v2                | Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty       |
+| node-forge                              | moderate | GHSA-fx9c-v7fv-x2gr | v2                | Forge: X.509 name constraints bypass via directoryName string types              |
+| node-forge                              | moderate | GHSA-gf9w-p28v-g2cc | v2                | Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accept |
+| node-forge                              | moderate | GHSA-w9q8-q27m-pgqx | v2                | Forge: TLS client certificate requirement bypass via session resumption          |
 | npm-check-updates                       | moderate | CVE-2026-73035      | v3, v1            | npm-check-updates terminal escape sequence injection via unsanitized package and |
 | nx                                      | moderate | CVE-2026-54753      | v1                | `nx graph` dev server permissive CORS policy                                     |
 | nx                                      | moderate | CVE-2026-104853     | v1                | Nx: Path traversal in nx migrate package-migrations extraction                   |
@@ -301,10 +323,25 @@
 | tar                                     | moderate | CVE-2026-53655      | v3, v1            | node-tar applies PAX size override to intermediary GNU long-name/long-link heade |
 | tar                                     | moderate | CVE-2026-59871      | v3, v1            | node-tar: Process crash via PAX numeric path type confusion                      |
 | tar                                     | moderate | CVE-2026-59875      | v3, v1            | node-tar: Uncaught Exception DoS via NUL byte in PAX path/linkpath records       |
+| tar                                     | moderate | CVE-2026-162101     | v3, v1            | node-tar: Oversized PAX header is silently ignored, causing a parser differentia |
+| tar                                     | moderate | CVE-2026-162102     | v3, v1            | node-tar: After a header the parser refuses, its body is read as headers and its |
+| tar                                     | moderate | CVE-2026-162097     | v3, v1            | node-tar ignores the ustar path prefix when the version field isn't '00', unlike |
+| tar                                     | moderate | CVE-2026-162099     | v3, v1            | node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfil |
+| tar                                     | moderate | CVE-2026-162100     | v3, v1            | node-tar: Trailing-slash regular-file header coerced to Directory discards nativ |
+| tar                                     | moderate | CVE-2026-161993     | v3, v1            | node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction  |
 | tar                                     | moderate | GHSA-p96f-8xj2-g85p | v5, v4, v2        | node-tar: ReadEntry pending PAX size reapplication permits metadata-body file sm |
+| tar                                     | moderate | GHSA-5vw7-xqq4-x9hg | v5, v4, v2        | node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) |
+| tar                                     | moderate | GHSA-5mp5-f8vr-fwgg | v5, v4, v2        | node-tar: Oversized PAX header is silently ignored, causing a parser differentia |
+| tar                                     | moderate | GHSA-qm2x-gh7j-rqqf | v5, v4, v2        | node-tar: After a header the parser refuses, its body is read as headers and its |
+| tar                                     | moderate | GHSA-8282-h5g3-523j | v5, v4, v2        | node-tar ignores the ustar path prefix when the version field isn't '00', unlike |
+| tar                                     | moderate | GHSA-844h-fxvq-x544 | v5, v4, v2        | node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfil |
+| tar                                     | moderate | GHSA-p4w4-63wp-74wq | v5, v4, v2        | node-tar: Trailing-slash regular-file header coerced to Directory discards nativ |
+| tar                                     | moderate | GHSA-fv35-hr65-fh5c | v5, v4, v2        | node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction  |
 | tar                                     | moderate | CVE-2026-140237     | v3                | node-tar: ReadEntry pending PAX size reapplication permits metadata-body file sm |
+| tar                                     | moderate | CVE-2026-162093     | v3                | node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) |
 | terser                                  | moderate | CVE-2026-140012     | v3, v1            | Terser: Input sourcemap sourcesContent leaks, revealing input source code        |
 | terser                                  | moderate | GHSA-6jpm-p5cq-9q44 | v2                | Terser: Input sourcemap sourcesContent leaks, revealing input source code        |
+| ua-parser-js                            | moderate | GHSA-xmcr-vgrj-vxj8 | v5, v4, v2        | UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver an |
 | undici                                  | moderate | GHSA-3wwx-pv8p-q78v | v2                | undici vulnerable to Denial of Service via unhandled error in WebSocket permessa |
 | undici                                  | moderate | GHSA-pmjh-fq2x-6v4x | v2                | undici vulnerable to Denial of Service via orphaned RetryHandler response body   |
 | undici                                  | moderate | GHSA-3xpg-4rpp-hhhm | v2                | undici vulnerable to Denial of Service via unbounded decompression of compressed |
@@ -345,8 +382,20 @@
 | node-forge                              | low      | GHSA-4f24-j528-49r3 | v2                | Forge: Certificates can be changed without invalidating their signature through  |
 | node-forge                              | low      | GHSA-8vcw-c7rf-mfwq | v2                | Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names           |
 | node-forge                              | low      | GHSA-cr65-7wx4-q5vw | v2                | Forge: X.509 name constraints bypass via multi-valued RDNs in directory names    |
+| node-forge                              | low      | GHSA-ch2x-r546-f75q | v2                | Forge: Denial of service in RSA key generation with an even public exponent or a |
+| node-forge                              | low      | GHSA-c8g7-6j84-27x3 | v2                | Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer          |
+| node-forge                              | low      | GHSA-2j99-9xr9-8qvj | v2                | Forge: Incomplete PKCS#7 padding validation in RC2 decryption                    |
+| node-forge                              | low      | GHSA-2c5r-wgj8-9fr5 | v2                | Forge: pem.decode() reads a different PEM message than other parsers             |
 | serialize-javascript                    | low      | GHSA-m5mm-p8h7-m29v | v5, v4, v2        | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
 | serialize-javascript                    | low      | CVE-2026-115897     | v3                | Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the e |
+| tar                                     | low      | CVE-2026-162095     | v3, v1            | node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks,  |
+| tar                                     | low      | CVE-2026-162094     | v3, v1            | node-tar: PAX record key with leading whitespace is honored by GNU tar but ignor |
+| tar                                     | low      | CVE-2026-162021     | v3, v1            | node-tar: A header with a checksum of 8 digits fails, so the parser reads the bo |
+| tar                                     | low      | CVE-2026-161970     | v3, v1            | node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish()  |
+| tar                                     | low      | GHSA-hjrx-998g-jwmr | v5, v4, v2        | node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks,  |
+| tar                                     | low      | GHSA-9pfw-68pj-348w | v5, v4, v2        | node-tar: PAX record key with leading whitespace is honored by GNU tar but ignor |
+| tar                                     | low      | GHSA-2h56-6pjq-xv8m | v5, v4, v2        | node-tar: A header with a checksum of 8 digits fails, so the parser reads the bo |
+| tar                                     | low      | GHSA-q375-c72j-q2hj | v5, v4, v2        | node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish()  |
 | undici                                  | low      | GHSA-r53p-7pc4-xj5r | v2                | undici vulnerable to downstream response splitting via retry interceptor         |
 | undici                                  | low      | GHSA-2gqq-gqf2-x968 | v2                | undici vulnerable to response truncation via oversized chunked responses in the  |
 | undici                                  | low      | GHSA-8436-99hf-9mmv | v2                | undici vulnerable to caching and replay of unsafe HTTP method responses          |
