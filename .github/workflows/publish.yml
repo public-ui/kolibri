@@ -28,10 +28,14 @@ on:
           - minor
           - major
           - republish
+      increment:
+        type: boolean
+        description: 'Required to increment the version as resolved by the selection above (writes and pushes the new version to this branch). Without it only the current version is published.'
+        default: false
       dry-run:
         type: boolean
         description: 'Dry run: resolve and validate the release, build and simulate the publish (nothing is pushed or published).'
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -106,6 +110,7 @@ jobs:
         env:
           STAGE: ${{ github.event.inputs.stage }}
           VERSION: ${{ github.event.inputs.version }}
+          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           fail() { echo "::error::$1"; exit 1; }
 
@@ -164,6 +169,12 @@ jobs:
               fail "Unknown version option '$VERSION'."
               ;;
           esac
+
+          # Incrementing rewrites and pushes every package version, so it needs an explicit
+          # confirmation from the dispatch, like accepting terms.
+          if [ -n "$BUMP" ] && [ "$INCREMENT" != "true" ]; then
+            fail "Incrementing the version needs the explicit 'increment' checkbox. Run again with it, or select version 'republish'."
+          fi
 
           {
             echo "bump=$BUMP"
@@ -231,12 +242,14 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.release.outputs.tag }}
           DRY_RUN: ${{ github.event.inputs.dry-run }}
+          INCREMENT: ${{ github.event.inputs.increment }}
         run: |
           {
             echo "### Publish"
             echo "- **Selection:** $SELECTION"
             echo "- **Version:** \`$CURRENT\` → \`$VERSION\`"
             echo "- **npm tag:** \`${{ env.prefix }}$TAG\`"
+            echo "- **Increment:** $INCREMENT"
             echo "- **Dry run:** $DRY_RUN"
           } >> "$GITHUB_STEP_SUMMARY"
 
