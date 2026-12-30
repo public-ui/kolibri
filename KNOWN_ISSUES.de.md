@@ -4,6 +4,14 @@ Bekannte Probleme, die von der Plattform herrühren — Browser-, Screenreader- 
 
 ## Allgemein
 
+## Allgemein
+
+### Die Info-Popover-Beschriftung von Formularfeld-Labels gehört zum zugänglichen Namen
+
+Der Info-Popover-Knopf des Formularfeld-Labels rendert innerhalb des `label`-Elements, seine Beschriftung geht damit in den zugänglichen Namen des Felds ein: ein Feld mit dem Label `Vorname` und einer Info-Popover-Beschriftung `Info` wird als `Vorname Info` angekündigt. Eine native Behebung erfordert den Knopf außerhalb des Label-Elements, was die impliziten Grid-Reihen der Feld-Komponenten brechen würde (siehe [#12099](https://github.com/public-ui/kolibri/pull/12099) für den zurückgezogenen Versuch); ein verschachteltes interaktives Element in einem `label` ist außerdem nicht valides HTML. Das Verhalten ist bekannt und wird hier dokumentiert, bis die Feld-Label-Struktur umfassender überarbeitet wird.
+
+[🐞 GitHub Issue #12065](https://github.com/public-ui/kolibri/issues/12065)
+
 ### Eingeschränkte Unterstützung für `aria-description` (WAI-ARIA 1.2)
 
 - `aria-description` wurde mit [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/#aria-description) eingeführt, aber viele assistive Technologien haben es noch nicht übernommen und verlassen sich bei ergänzendem Text weiterhin ausschließlich auf `aria-describedby`. Komponenten, die `_ariaDescription` annehmen, rendern daher weiterhin verborgenes Fallback-Markup und setzen beide Attribute, damit ältere Screenreader die Beschreibung trotzdem ausgeben.
