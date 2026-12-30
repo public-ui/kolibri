@@ -4,6 +4,14 @@ Known issues that stem from the platform — browser, screen reader and operatin
 
 ## General
 
+## General
+
+### The info popover caption of form field labels contributes to the accessible name
+
+The info popover button of a form field label renders inside the `label` element, so its caption joins the accessible name of the field: a field labeled `Vorname` with an info popover captioned `Info` is announced as `Vorname Info`. A native fix requires the button outside the label element, which breaks the implicit grid rows of the field components (see [#12099](https://github.com/public-ui/kolibri/pull/12099) for the withdrawn attempt); a nested interactive element inside a `label` is also not valid HTML. The behavior is known and documented here until a broader rework of the field label structure.
+
+[🐞 GitHub issue #12065](https://github.com/public-ui/kolibri/issues/12065)
+
 ### Limited support for `aria-description` (WAI-ARIA 1.2)
 
 - `aria-description` was introduced with [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/#aria-description), but many assistive technologies have not yet adopted it and continue to rely solely on `aria-describedby` when presenting supplementary text. Components that accept `_ariaDescription` therefore keep rendering hidden fallback markup and set both attributes so older screen readers still expose the description.
