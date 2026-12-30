@@ -31,41 +31,81 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Docs-only pull requests (see scripts/ci-ignored-paths.mjs) cannot affect build, lint, tests or
+  # screenshots, and ci-only pull requests (see scripts/ci-infrastructure-paths.mjs) cannot affect
+  # their results either, so the heavy stages below are skipped for them; ci-only changes are
+  # validated by scripts/ci-infra-check.mjs instead, so a broken workflow or script still fails the
+  # pull request. The stages are gated per step instead of per job: every check context of this
+  # workflow is required on the protected branches, and a workflow that never runs leaves those
+  # contexts unreported, which blocks the merge ("Expected — Waiting for status to be reported") –
+  # the same reason the pull_request trigger above has no paths-ignore.
+  changed-files:
+    runs-on: ubuntu-latest
+    outputs:
+      docs-only: ${{ steps.check.outputs.docs-only }}
+      ci-only: ${{ steps.check.outputs.ci-only }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Classify changed files
+        id: check
+        run: node scripts/ci-changed-files-check.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   build-and-check:
+    needs: changed-files
     runs-on: ubuntu-latest
     permissions:
       contents: read
       # Writes the size gate comment of the pull request.
       pull-requests: write
     steps:
+      - name: Skip build, lint and tests for docs-only and ci-only pull requests
+        if: needs.changed-files.outputs.docs-only == 'true' || needs.changed-files.outputs.ci-only == 'true'
+        run: echo "Only docs/metadata or pipeline infrastructure changed – they cannot affect build, lint or tests."
       - name: Checkout
+        if: needs.changed-files.outputs.docs-only != 'true'
         uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: ./.github/actions/pnpm-setup
+        if: needs.changed-files.outputs.docs-only != 'true'
+      - name: Validate CI infrastructure
+        if: needs.changed-files.outputs.ci-only == 'true'
+        run: node scripts/ci-infra-check.mjs
       - name: Validate package scripts
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm check:scripts
       # Catches the two skeleton selector mistakes that visual snapshots cannot see, because
       # snapshots photograph resting states: a `&__element` glued to a modifier, and a state
       # predicate left on the class carrier (which is a wrapper element since the migration).
       - name: Validate skeleton selectors
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm check:skeleton-selectors
       - name: Format
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r format
       - name: Unused
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r unused
       - name: Build
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r build
       - name: Lint
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r lint
       - name: Unit Tests
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r test:unit
       # Pull-request runs compare their artifact sizes with the baseline that the "Size Baseline"
       # workflow computed for the base commit; push runs report their sizes without comparison.
       # Every step keeps going on error, so the size comparison can never block the merge.
       - name: Select size baseline
         id: size-baseline
-        if: ${{ github.event_name == 'pull_request' }}
+        if: ${{ github.event_name == 'pull_request' && needs.changed-files.outputs.ci-only != 'true' }}
         continue-on-error: true
         run: node scripts/size-baseline/select-baseline.mjs
         env:
@@ -91,12 +131,13 @@ jobs:
       # the manually started workflow size-analysis.yml.
       - name: Size gate
         id: size-gate
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm -r size
       # Keeps at most one size report comment on the pull request. It is created only for a notable
       # change and updated on every later run. Pull requests from forks get a read-only token;
       # for them the step only warns and the job summary carries the report.
       - name: Size gate comment
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        if: ${{ !cancelled() && needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true' && github.event_name == 'pull_request' }}
         uses: actions/github-script@v9
         env:
           SIZE_GATE_OUTCOME: ${{ steps.size-gate.outcome }}
@@ -119,14 +160,21 @@ jobs:
             }
 
   e2e-tests:
+    needs: changed-files
     runs-on: ubuntu-latest
     steps:
+      - name: Skip e2e tests for docs-only and ci-only pull requests
+        if: needs.changed-files.outputs.docs-only == 'true' || needs.changed-files.outputs.ci-only == 'true'
+        run: echo "Only docs/metadata or pipeline infrastructure changed – they cannot affect the app under test."
       - name: Checkout
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: ./.github/actions/pnpm-setup
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
       - name: Cache Playwright browsers
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
@@ -134,12 +182,16 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-playwright-
       - name: Install Playwright browsers
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: npx playwright install --with-deps chromium firefox webkit
       - name: E2E Test components
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm --filter @public-ui/components test:e2e
       - name: Presentation build dependencies
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm --filter @public-ui/presentation^... build
       - name: E2E Test react samples
+        if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm --filter @public-ui/presentation test:e2e
       - uses: ./.github/actions/upload-reports
         if: failure()
@@ -152,11 +204,12 @@ jobs:
   # job fails when the comparison itself is broken (a route that throws, an invisible block, a
   # timeout) or when axe reports a violation on a route without `axe.skipFailures` (see
   # packages/tools/visual-tests/tests/sample-app.routes.js). `color-contrast` counts only for the
-  # default theme; the other themes report it without failing. Draft pull requests skip the job
-  # entirely; the "Visual Review" workflow reads the skipped jobs as no-visual and reports a plain
-  # success for them.
+  # default theme; the other themes report it without failing. Docs-only, ci-only and draft pull
+  # requests skip the job entirely; the "Visual Review" workflow reads the skipped jobs as
+  # no-visual and reports a plain success for them.
   visual-tests:
-    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
+    if: github.event_name == 'pull_request' && needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true' && github.event.pull_request.draft != true
+    needs: changed-files
     permissions:
       contents: read
       actions: read
