@@ -62,6 +62,7 @@ jobs:
         packages/tools/kolibri-cli
         packages/tools/mcp
         packages/tools/stylelint-rules
+        packages/tools/to-rem
         packages/themes/bwst
         packages/themes/default
         packages/themes/desy

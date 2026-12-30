@@ -63,6 +63,7 @@ jobs:
           - '@public-ui/theme-ecl'
           - '@public-ui/theme-kern'
           - '@public-ui/themes'
+          - '@public-ui/to-rem'
           - '@public-ui/visual-tests'
           - '@public-ui/vue'
     steps:

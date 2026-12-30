@@ -1,4 +1,4 @@
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/to-rem' as *;
 
 /*
  * Badge theme styles for every shadow root that renders `BadgeFC` - `kol-badge` and `kol-version`.

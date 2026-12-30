@@ -31,7 +31,7 @@
 		"@angular/compiler-cli": "22.3.3",
 		"@types/jasmine": "6.0.0",
 		"@tailwindcss/postcss": "4.3.5",
-		"adopted-style-sheets": "1.2.0-rc.9",
+		"adopted-style-sheets": "1.2.0-rc.11",
 		"cross-env": "10.1.0",
 		"hono": "4.13.26",
 		"karma-jasmine": "5.1.0",

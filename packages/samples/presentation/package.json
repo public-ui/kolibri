@@ -34,6 +34,7 @@
 		"@public-ui/theme-desy": "workspace:*",
 		"@public-ui/theme-ecl": "workspace:*",
 		"@public-ui/theme-kern": "workspace:*",
+		"@public-ui/to-rem": "workspace:*",
 		"react": "19.2.8",
 		"react-dom": "19.2.8",
 		"react-router": "8.5.3"
@@ -54,7 +55,7 @@
 		"@unocss/vite": "66.8.1",
 		"@vitejs/plugin-react-swc": "4.3.3",
 		"@vscode/codicons": "0.0.46-24",
-		"adopted-style-sheets": "1.2.0-rc.9",
+		"adopted-style-sheets": "1.2.0-rc.11",
 		"eslint": "9.39.5",
 		"happy-dom": "21.0.4",
 		"knip": "6.42.1",
