@@ -21,10 +21,21 @@ VERSION=$(node -p "require('./package.json').version")
 # existence is checked up front instead of matching the error.
 if npm view "$PKG@$VERSION" version >/dev/null 2>&1; then
   echo "⚠️ Publish skipped – $PKG@$VERSION already exists"
-  if [ "$DRY_RUN" = false ] && [ -n "$TAG_VALUE" ] && [ "$TAG_VALUE" != "dev" ]; then
-    npm dist-tag add "$PKG@$VERSION" "$TAG_VALUE" 2>/dev/null \
-      && echo "🏷️ Dist-tag '$TAG_VALUE' points to $PKG@$VERSION" \
-      || echo "⚠️ Failed to set dist-tag '$TAG_VALUE' on $PKG@$VERSION"
+  if [ "$DRY_RUN" = false ]; then
+    if [ "$TAG_VALUE" = "dev" ]; then
+      # A failed run can leave the 'dev' tag behind; a missing tag is the normal
+      # case here, so the removal stays tolerated.
+      npm dist-tag rm "$PKG" dev 2>/dev/null \
+        && echo "🗑️ Removed 'dev' dist-tag from $PKG" \
+        || echo "ℹ️ No 'dev' dist-tag on $PKG"
+    elif [ -n "$TAG_VALUE" ]; then
+      npm dist-tag add "$PKG@$VERSION" "$TAG_VALUE" 2>/dev/null \
+        && echo "🏷️ Dist-tag '$TAG_VALUE' points to $PKG@$VERSION" \
+        || {
+          echo "⚠️ Failed to set dist-tag '$TAG_VALUE' on $PKG@$VERSION"
+          exit 1
+        }
+    fi
   fi
   exit 0
 fi
