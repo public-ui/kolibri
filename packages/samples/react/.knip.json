@@ -1,5 +1,6 @@
 {
 	"$schema": "https://unpkg.com/knip@5/schema.json",
 	"entry": ["src/**/routes.ts"],
+	"ignoreDependencies": ["@public-ui/to-rem"],
 	"project": ["**/*.ts", "**/*.tsx"]
 }

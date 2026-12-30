@@ -1,6 +1,7 @@
 import { transformTag } from '@stencil/core';
 
 import { KolFormTag } from '../../core/component-names';
+import type { StencilUnknown } from '../../schema';
 import { devHint, getExperimentalMode, KoliBriDevHelper, Log, setEventTarget } from '../../schema';
 
 const searchFormElement = (el?: HTMLElement | ParentNode | null): HTMLElement | ParentNode | null | undefined => {
@@ -61,22 +62,57 @@ export const propagateResetEventToForm = (
 	}
 };
 
+/**
+ * Runs the submission with a hidden native submit button that carries the name and value of the
+ * triggering button. That one sits in a shadow DOM and is no descendant of the form, so it cannot be
+ * the submitter itself: `event.submitter` is the native button, not the KoliBri one. Without a name
+ * there is nothing to contribute, and the submission runs without a submit button.
+ */
+const withSubmitButton = (
+	form: HTMLFormElement,
+	{ name, value }: { name?: string; value?: StencilUnknown },
+	submit: (submitButton?: HTMLButtonElement) => void,
+): void => {
+	if (typeof name !== 'string' || name.length === 0) {
+		submit();
+		return;
+	}
+	const submitButton = document.createElement('button');
+	submitButton.type = 'submit';
+	submitButton.hidden = true;
+	submitButton.name = name;
+	if (value !== undefined) {
+		// Complex values have no native button value; only primitives render as one.
+		submitButton.value = typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ? String(value) : '';
+	}
+	form.appendChild(submitButton);
+	try {
+		submit(submitButton);
+	} finally {
+		submitButton.remove();
+	}
+};
+
 export const propagateSubmitEventToForm = (
 	options: {
 		form?: HTMLElement | ParentNode | null;
 		ref?: HTMLElement;
 		/** Decides after the triggering event has been dispatched completely whether the form is submitted. */
 		shouldSubmit?: () => boolean;
+		/** The name the triggering submit button contributes to the form data; its value joins it when set. */
+		name?: string;
+		value?: StencilUnknown;
 	} = {},
 ): void => {
 	const shouldSubmit = options.shouldSubmit ?? (() => true);
 	const form = searchFormElement(options.form);
 	if (form instanceof HTMLElement) {
-		const event = new SubmitEvent('submit', {
-			bubbles: true,
-			cancelable: true,
-			submitter: form,
-		});
+		const createSubmitEvent = (submitter: HTMLElement): SubmitEvent =>
+			new SubmitEvent('submit', {
+				bubbles: true,
+				cancelable: true,
+				submitter,
+			});
 		/**
 		 * TODO: Wenn Formular-Action (nicht Ajax oder JS) verwendet wird,
 		 *       dann müssen wir das Event an das HTMLFormElement innerhalb
@@ -101,8 +137,9 @@ export const propagateSubmitEventToForm = (
 				}
 				// See https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit
 				if (typeof (form as HTMLFormElement).requestSubmit === 'function') {
-					(form as HTMLFormElement).requestSubmit();
+					withSubmitButton(form as HTMLFormElement, options, (submitButton) => (form as HTMLFormElement).requestSubmit(submitButton));
 				} else {
+					const event = createSubmitEvent(form);
 					setEventTarget(event, form);
 					form.dispatchEvent(event);
 				}
@@ -112,11 +149,14 @@ export const propagateSubmitEventToForm = (
 			// native submit: it calls the `_on` callbacks and emits the DOM event (`submit`) on the host.
 			const innerForm = KoliBriDevHelper.querySelector<HTMLFormElement>('form', form);
 			if (innerForm) {
-				setEventTarget(event, innerForm);
 				// Use setTimeout to ensure onChange has been called first
 				setTimeout(() => {
 					if (shouldSubmit()) {
-						innerForm.dispatchEvent(event);
+						withSubmitButton(innerForm, options, (submitButton) => {
+							const event = createSubmitEvent(submitButton ?? form);
+							setEventTarget(event, innerForm);
+							innerForm.dispatchEvent(event);
+						});
 					}
 				});
 			}

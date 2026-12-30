@@ -263,7 +263,7 @@ anymore. They were still re-exported from `@public-ui/components` (via `schema/c
 | `kol-tooltip`      | `TooltipProps`, `TooltipStates`, `TooltipAPI`                               |
 
 The `*Props` types of components that still have consumers (`ButtonProps`, `InternalButtonProps`,
-`LinkProps`, `ButtonLinkProps`, `LinkButtonProps`, `SplitButtonProps`, …) stay. Type the public
+`LinkProps`, …) stay. Type the public
 props of a migrated element through the element itself, e.g. `Pick<HTMLKolAbbrElement, '_label'>`,
 or through the internal prop definitions in `src/internal/props`.
 

@@ -181,6 +181,12 @@ register(DEFAULT, defineCustomElements);
 - Assets (fonts, icons) included in theme packages
 - Color schemes (light/dark) are provided by the theme via its tokens or a separate dark export, never by the components package
 
+### Independence from the Root Font Size
+
+All scalable lengths of the components and themes run through the Sass function `to-rem()` of the package [`@public-ui/to-rem`](../../packages/tools/to-rem/README.md). It compiles to `calc(<size> * 1rem / var(--kolibri-root-font-size, 16))`, so the browser converts every length at runtime.
+
+A KoliBri application embedded in a page with a different root font size sets `--kolibri-root-font-size` to that size in pixels, for example `10` for `html { font-size: 62.5% }`. Neither the page nor the theme has to change. A length written directly in `rem` breaks this; the visual tests therefore run deliberately with a root font size of 100 pixels.
+
 ### Benefits
 
 - Organizations can create custom themes without forking

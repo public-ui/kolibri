@@ -1,5 +1,5 @@
 /* @use '~@kern-ux/native/src/scss/core/tokens/_index'; */
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/to-rem' as *;
 @use './global/icons' as *;
 @use './kern/tokens/index';
 @use './mixins/badge-text-hint.mixin' as *;

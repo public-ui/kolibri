@@ -1,7 +1,7 @@
 @use '../@shared/input-core' as *;
 @use '../mixins/focus-outline' as *;
 @use '../mixins/input-text.scss' as *;
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
 
 @layer kol-theme-component {
 	@include kol-input-text();
@@ -17,7 +17,7 @@
 				@include focus-outline;
 			}
 
-			@include kol-enabled-wrapper {
+			@include components.kol-enabled-wrapper {
 				&:hover {
 					color: var(--color-light);
 					background-color: var(--color-primary);

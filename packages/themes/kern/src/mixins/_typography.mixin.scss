@@ -1,4 +1,4 @@
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/to-rem' as *;
 
 @mixin kol-typography-h1 {
 	padding: var(--kern-metric-baseline-heading-x-large-padding-top, 9px) var(--kern-metric-space-none, 0)

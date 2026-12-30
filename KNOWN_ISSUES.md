@@ -181,6 +181,18 @@ The `search` of this component is highly browser-dependent. For example, the clo
 
 [🐞 GitHub issue #6307](https://github.com/public-ui/kolibri/issues/6307)
 
+### kol-link-button
+
+With `_inline` the link does not enforce the minimum interactive size of 44 × 44 px (`min-width` and `min-height` are unset, also for the inner interactive element): an inline link takes on the size of the surrounding running text. That is a deliberate accessibility decision — the minimum size targets isolated interactive elements, while a link inside running text follows that text. Reported as a bug in #11717 and documented as intended behavior instead.
+
+[🐞 GitHub issue #11717](https://github.com/public-ui/kolibri/issues/11717)
+
+The accessibility assessment is backed by WCAG: the success criterion for pointer target sizes (SC 2.5.8, Level AA) explicitly exempts targets that are in a sentence or otherwise constrained by the line-height of non-target text, and even the enhanced 44 × 44 px criterion (SC 2.5.5, Level AAA) carries the same inline exception.
+
+[WCAG 2.2 Understanding: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
+[WCAG 2.2: Success Criterion 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum),
+[WCAG 2.2 Understanding: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
+
 ### kol-select
 
 Disabled options in KolSelect affect the total count in some screen readers. When an option is set to `disabled: true`, it may still be included in the overall option count announced by assistive technology. Using `aria-hidden="true"` on `<option>` is not conforming with WAI-ARIA and causes browser warnings, therefore it has been removed. As a result, screen readers might announce a higher number of available options than can actually be selected.
@@ -211,6 +223,12 @@ The `<select>` element and its `<option>` tags offer limited styling options. Sp
   - Chromium-based browsers [now offer](https://developer.chrome.com/blog/a-customizable-select) the possibility to style `<select>` elements via the CSS property `appearance: base-select`. This also partially changes the [keyboard behavior](https://open-ui.org/components/customizable-select.explainer/#keyboard-behavior). It is possible that the browsers will still make some adjustments in the coming months until the new standard and its accompanying UX have stabilized and become established.
 - **Multiple with `rows=1`**: Browsers also differ greatly here. Chromium browsers display this as a multi-select with a dropdown. Firefox renders a single-line multi-select container — see [🐞 GitHub issue #10453](https://github.com/public-ui/kolibri/issues/10453).
 - **Contrast issues**: Since the contrast of the default dropdown rendering is controlled by the browser, it's not always possible to ensure WCAG-compliant contrast ratios, which may hinder readability for users with visual impairments.
+
+### kol-single-select
+
+A long selected value wraps inside the trigger instead of being cut off at the field edge, so the field grows in height the way `kol-file-upload` grows with long file names — the wrap uses `overflow-wrap: anywhere`, so values without break opportunities stay inside the field, too. This keeps the value fully readable for users applying the text spacing of WCAG 1.4.12. It is a deliberate deviation from the text-based input fields: `kol-input-text`, `kol-input-number`, `kol-input-email`, `kol-input-password`, `kol-textarea` and the like keep clipping their value when it is longer than the field is wide — native `<input>` and `<textarea>` elements cannot wrap their text. A pending consolidation decides whether and how that gap closes (high priority).
+
+[🐞 GitHub issue #12047](https://github.com/public-ui/kolibri/issues/12047)
 
 ### kol-table-stateful and kol-table-stateless
 

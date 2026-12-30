@@ -94,6 +94,35 @@ test.describe('kol-form', () => {
 		}
 	});
 
+	test('should pass the _name and _value of every kind of submit button to onSubmit', async ({ page }) => {
+		await page.setContent(`
+			<kol-form>
+				<kol-button _label="Button" _type="submit" _name="action" _value="button"></kol-button>
+				<kol-input-text _label="Input" _smart-button='{"_label":"Smart","_type":"submit","_name":"action","_value":"smart-button"}'></kol-input-text>
+				<kol-toolbar _label="Toolbar" _items='[{"type":"button","_label":"Entry","_type":"submit","_name":"action","_value":"toolbar"}]'></kol-toolbar>
+			</kol-form>
+		`);
+		const kolForm = page.locator('kol-form');
+		await kolForm.evaluate((element: HTMLKolFormElement) => {
+			const submitted: [string, FormDataEntryValue][][] = [];
+			(window as unknown as Record<string, unknown>).submitted = submitted;
+			element._on = {
+				onSubmit: (event) => {
+					submitted.push([...new FormData(event.target as HTMLFormElement, (event as SubmitEvent).submitter)]);
+				},
+			};
+		});
+		await page.waitForChanges();
+
+		for (const host of ['kol-button', 'kol-input-text', 'kol-toolbar']) {
+			await kolForm.locator(`${host} button`).click();
+		}
+
+		await expect
+			.poll(() => page.evaluate(() => (window as unknown as { submitted: unknown }).submitted))
+			.toEqual([[['action', 'button']], [['action', 'smart-button']], [['action', 'toolbar']]]);
+	});
+
 	test.describe('Error list', () => {
 		test('should focus the form control an error entry points at', async ({ page }) => {
 			await page.setContent(`

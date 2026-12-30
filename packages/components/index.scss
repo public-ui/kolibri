@@ -1,6 +1,4 @@
-@function to-rem($size) {
-	@return calc(#{$size} * 1rem / var(--kolibri-root-font-size, 16));
-}
+@forward './to-rem';
 
 /*
  * Guards an interaction rule (`:hover`, `:active`, `:focus…`) against the disabled state.

@@ -1,5 +1,5 @@
 @use '../mixins/to-rem' as *;
-@use '~@public-ui/components/index' as *;
+@use '~@public-ui/components/index' as components;
 
 @layer kol-theme-component {
 	:host {
@@ -87,7 +87,7 @@
 				}
 			}
 
-			@include kol-enabled-wrapper {
+			@include components.kol-enabled-wrapper {
 				&:hover {
 					color: var(--color-primary);
 				}
