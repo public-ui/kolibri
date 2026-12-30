@@ -1,0 +1,1 @@
+import{D as e,l as t}from"./props-from-config-CbXwrhhw-0CeSj6qN.js";var n=t(`rows`,void 0,e,e=>e>=1);export{n as t};
