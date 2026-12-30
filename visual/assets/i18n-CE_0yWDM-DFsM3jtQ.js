@@ -1,0 +1,2 @@
+import{n as e,t}from"./i18n-Cgi94y_y-DLrJ7G25.js";import{o as n}from"./bem-registry-Co39BM48-DCJftPZg.js";var r=(n,r)=>(t()??e(`de`)).translate(n,r);n()&&(r=e=>e);export{r as t};
+//# sourceMappingURL=i18n-CE_0yWDM-DFsM3jtQ.js.map
