@@ -1,6 +1,6 @@
 {
 	"name": "kolibri-monorepo",
-	"version": "5.1.0-rc.0",
+	"version": "6.0.0-alpha.0",
 	"devDependencies": {
 		"@evilmartians/lefthook": "2.2.2",
 		"js-yaml": "5.5.0",
