@@ -193,7 +193,7 @@ ROUTES.set('image/basic', {
 		skip: true,
 	},
 });
-ROUTES.set('input-checkbox/basic?noColumns', {
+ROUTES.set('checkbox/basic?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -201,7 +201,7 @@ ROUTES.set('input-checkbox/basic?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-checkbox/button?noColumns', {
+ROUTES.set('checkbox/button?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
@@ -209,7 +209,7 @@ ROUTES.set('input-checkbox/button?noColumns', {
 		},
 	},
 });
-ROUTES.set('input-checkbox/switch?noColumns', {
+ROUTES.set('checkbox/switch?noColumns', {
 	snapshot: {
 		viewportSize: {
 			width: 500,
