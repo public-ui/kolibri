@@ -64,6 +64,14 @@ Es wurde beobachtet, dass NVDA auf einem System mit deutscher Spracheinstellung 
 [🐞 GitHub Issue #6898](https://github.com/public-ui/kolibri/issues/6898),
 [Stack Overflow](https://stackoverflow.com/questions/69091167/nvda-spells-words-where-it-shouldnt)
 
+### NVDA sagt bei nativen Klick-Listenern am Host „anklickbar“ an
+
+Wird ein nativer Klick-Listener am Host-Element einer KoliBri-Komponente registriert (zum Beispiel `onClick` an `<KolButton>` in React), kann NVDA die Komponente zusätzlich als „anklickbar“ ansagen. Beobachtet wurde das bei `kol-button` in Chrome. Der innere native `<button>` bleibt uneingeschränkt bedienbar, und der Listener funktioniert wie erwartet.
+
+Beide Wege der Event-Behandlung werden unterstützt. Um die zusätzliche Ansage zu vermeiden, verwende stattdessen die Property `_on`, zum Beispiel `_on={{ onClick: handleClick }}`: Sie benötigt keinen Listener am Host-Element.
+
+[🐞 GitHub Issue #10243](https://github.com/public-ui/kolibri/issues/10243)
+
 ### Textauswahl in Firefox
 
 In Firefox funktioniert die Textauswahl bei der Verwendung von Web Components nicht wie erwartet. Das Markieren und Hervorheben von Text verhält sich inkonsistent oder schlägt fehl.
