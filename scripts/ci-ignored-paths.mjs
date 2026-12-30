@@ -21,7 +21,7 @@ export const CI_IGNORED_PATHS = [
 	'*.svg',
 ];
 
-function globToRegExp(glob) {
+export function globToRegExp(glob) {
 	const source = glob
 		.split('**')
 		.map((part) => part.split('*').map(escapeRegExp).join('[^/]*'))
