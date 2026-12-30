@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { EXPERIMENTAL_MODE_HEAD, insertAfterStartup, readFormData, registerWithReflectInputValues } from '../../e2e/input-behavior-contract';
@@ -12,8 +12,7 @@ test.describe('kol-button', () => {
 	});
 
 	test.describe('_ariaLabel property', () => {
-		const getAriaLabel = (page: import('@playwright/test').Page): Promise<string | null> =>
-			page.locator('kol-button button').evaluate((el) => el.getAttribute('aria-label'));
+		const getAriaLabel = (page: Page): Promise<string | null> => page.locator('kol-button button').evaluate((el) => el.getAttribute('aria-label'));
 
 		test('sets the aria-label attribute from _ariaLabel', async ({ page }) => {
 			await page.setContent('<kol-button _label="Entferne Filter" _aria-label="Entferne Filter Name"></kol-button>');
