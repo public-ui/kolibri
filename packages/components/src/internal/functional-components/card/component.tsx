@@ -2,6 +2,7 @@ import type { FunctionalComponent as FC } from '@stencil/core';
 import { h } from '@stencil/core';
 
 import KolHeadingFc from '../../../functional-components/Heading/Heading';
+import { trimLabel } from '../../../schema';
 import { bem } from '../../../schema/bem-registry';
 import clsx from '../../../utils/clsx';
 import { BemRootNodeFC } from '../bem-root-node/component';
@@ -79,14 +80,17 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 		target,
 	} = resolveFcProps(cardPropsConfig, props);
 
+	/** Without a label there is no heading: an empty one is announced without a name and labels nothing. */
+	const heading = trimLabel(label).length > 0 ? <CardHeadingFC headingId={headingId} label={label} level={level} /> : null;
+
 	return (
-		<BemRootNodeFC component="article" aria-labelledby={headingId} block="kol-card" class={hostClass}>
+		<BemRootNodeFC component="article" aria-labelledby={heading ? headingId : undefined} block="kol-card" class={hostClass}>
 			{href.length > 0 ? (
 				<a class={BEM_CLASS_CARD__LINK} href={href} target={target || undefined} onBlur={handleBlur} onFocus={handleFocus} ref={refCta}>
-					<CardHeadingFC headingId={headingId} label={label} level={level} />
+					{heading}
 				</a>
 			) : (
-				<CardHeadingFC headingId={headingId} label={label} level={level} />
+				heading
 			)}
 			{image && <img src={image.uri} alt={image.alt} class={BEM_CLASS_CARD__IMAGE} />}
 			<div class={BEM_CLASS_CARD__CONTENT}>{children}</div>
