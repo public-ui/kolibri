@@ -5,8 +5,8 @@
  * branch (`refs/pull/<n>/merge`), so the tree under test already contains the base branch's tip.
  * The right baseline is therefore the artifact of that tip – the first parent of HEAD. When it has
  * none yet (its "Visual Baseline" run is still going), the script waits for it; when it never will
- * (expired, failed), it falls back to the nearest ancestor that has one, then to the newest
- * artifact of the base branch, and finally to "none" (every screenshot counts as added).
+ * (docs-only or ci-only push, expired, failed), it does the same for the nearest ancestor, then falls
+ * back to the newest artifact of the base branch, and finally to "none" (every screenshot counts as added).
  *
  *   node scripts/visual-review/select-baseline.mjs <package>
  *
@@ -17,13 +17,13 @@ import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { artifactName, chooseBaseline } from './baseline-artifacts.mjs';
+import { artifactName, baselineCandidates, chooseBaseline } from './baseline-artifacts.mjs';
 import { createApi, repositoryFromEnv, setOutputs } from './github-api.mjs';
 import { reportDir, resolvePackage } from './snapshot-paths.mjs';
 
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const BASELINE_WORKFLOW = 'Visual Baseline';
-const ANCESTORS = 50;
+const BASELINE_WORKFLOW = 'visual-baseline.yml';
+const ANCESTORS = 100;
 const POLL_SECONDS = 30;
 
 export const SELECTION_FILE = 'baseline-selection.json';
@@ -39,28 +39,38 @@ export function baseCommit(cwd = REPO_ROOT) {
 	return execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();
 }
 
-async function baselineRunInProgress(api, repository, sha) {
-	const { workflow_runs: runs = [] } = await api.get(`repos/${repository}/actions/runs?head_sha=${sha}&per_page=20`);
-	return runs.some((run) => run.name === BASELINE_WORKFLOW && (run.status === 'queued' || run.status === 'in_progress'));
+/** Commits with an unfinished run of the baseline workflow. */
+async function commitsInProgress(api, repository, workflow) {
+	const { workflow_runs: runs = [] } = await api.get(`repos/${repository}/actions/workflows/${workflow}/runs?per_page=100`);
+	return new Set(runs.filter((run) => run.status !== 'completed').map((run) => run.head_sha));
+}
+
+/**
+ * Chooses the artifact `name` for `base` and waits while a commit nearer than the best artifact is still
+ * being built by `workflow`. Pushes without an effect on the baseline (docs, pipeline infrastructure)
+ * start no baseline run, so that commit can be an ancestor of `base`.
+ */
+export async function waitForBaseline({ api, repository, name, workflow, base, branch, repositoryId, waitMinutes = 10, log = console.log }) {
+	const history = await api.get(`repos/${repository}/commits?sha=${base}&per_page=${ANCESTORS}`);
+	const candidates = baselineCandidates(base, history);
+	const deadline = Date.now() + waitMinutes * 60_000;
+
+	for (;;) {
+		// The runs are read before the artifacts: a run that finishes in between has its artifact listed.
+		const inProgress = await commitsInProgress(api, repository, workflow);
+		const artifacts = await api.paginate(`repos/${repository}/actions/artifacts?name=${name}`);
+		const choice = chooseBaseline(artifacts, candidates, { branch, repositoryId });
+		const pending = candidates.slice(0, choice.distance ?? candidates.length).find((sha) => inProgress.has(sha));
+		if (!pending || Date.now() >= deadline) return choice;
+		log(`Baseline run for ${pending.slice(0, 10)} still in progress – waiting ${POLL_SECONDS}s`);
+		await new Promise((resolve) => setTimeout(resolve, POLL_SECONDS * 1000));
+	}
 }
 
 export async function selectBaseline({ api, repository, pkg, base, branch, repositoryId, waitMinutes = 10, log = console.log }) {
 	const owner = pkg.baselineFrom ? resolvePackage(pkg.baselineFrom) : pkg;
 	const name = artifactName(owner);
-	const history = await api.get(`repos/${repository}/commits?sha=${base}&per_page=${ANCESTORS}`);
-	const candidates = [...new Set([base, ...history.map((commit) => commit.sha)])];
-	const options = { branch, repositoryId };
-
-	let artifacts = await api.paginate(`repos/${repository}/actions/artifacts?name=${name}`);
-	let choice = chooseBaseline(artifacts, candidates, options);
-
-	const deadline = Date.now() + waitMinutes * 60_000;
-	while (choice.distance !== 0 && Date.now() < deadline && (await baselineRunInProgress(api, repository, base))) {
-		log(`Baseline run for ${base.slice(0, 10)} still in progress – waiting ${POLL_SECONDS}s`);
-		await new Promise((resolve) => setTimeout(resolve, POLL_SECONDS * 1000));
-		artifacts = await api.paginate(`repos/${repository}/actions/artifacts?name=${name}`);
-		choice = chooseBaseline(artifacts, candidates, options);
-	}
+	const choice = await waitForBaseline({ api, repository, name, workflow: BASELINE_WORKFLOW, base, branch, repositoryId, waitMinutes, log });
 
 	return {
 		package: pkg.name,
