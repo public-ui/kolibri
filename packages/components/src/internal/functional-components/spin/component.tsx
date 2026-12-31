@@ -38,7 +38,7 @@ export const SpinFC: FC<FunctionalComponentProps<SpinApi>> = (props) => {
 				</Fragment>
 			) : (
 				<span aria-busy="false" class="visually-hidden" role="alert">
-					{label || translate('kol-action-done')}
+					{translate('kol-action-done')}
 				</span>
 			)}
 		</BemRootNodeFC>
