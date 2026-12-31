@@ -91,10 +91,11 @@ const readTypes = async (page: Page, types?: readonly string[]) => (await readEv
 
 const mount = async (page: Page & E2EPage, { component, native }: Pick<MatrixRow, 'component' | 'native'>) => {
 	const host = component.includes('id="host"') ? component : component.replace(/^<kol-[a-z-]+/, '$& id="host"');
-	// The native element has a fixed place, so that an animation of the component does not move it under the pointer.
+	// The native element has a fixed place, so that an animation of the component does not move it under the pointer. The text
+	// comes first, because Ctrl+A selects the page and the clipboard events go to the element where the selection starts.
 	await setContentWithRetry(
 		page,
-		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; } #native:not(dialog) { left: 0; position: absolute; top: 450px; }</style><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
+		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; } #native:not(dialog) { left: 0; position: absolute; top: 600px; }</style><p style="margin: 0">Text</p><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
 	);
 	await page.waitForChanges();
 };
@@ -197,20 +198,19 @@ const readCalls = (page: Page) => page.evaluate(() => (window as RecordingWindow
 
 /** Leaves out what depends on more than the component: the time an asynchronous event takes and the size of the field. */
 const toSequence = <T extends { type: string }>(events: T[], step: string): T[] => {
-	const isToggle = ({ type }: T) => type === 'toggle';
+	// The file dialog and the disclosure report their state in a task of their own.
+	const isAsync = ({ type }: T) => type === 'cancel' || type === 'toggle';
 	if (step === 'pointer') {
-		// A double click selects text or not depending on the place it hits, and its two `toggle` can be merged into one.
-		return events.filter((event) => !isToggle(event) && event.type !== 'select');
+		// Two quick clicks can cause one or two of them, and a double click selects text only where it hits some.
+		return events.filter((event) => !isAsync(event) && event.type !== 'select');
 	}
-	return [...events.filter((event) => !isToggle(event)), ...events.filter(isToggle)];
+	return [...events.filter((event) => !isAsync(event)), ...events.filter(isAsync)];
 };
 
 /** Operates the control with the pointer and the focus coming from outside and going back there. */
 const operate = async (page: Page & E2EPage, selector: string, control: string, step: Step[1]) => {
 	await page.locator('#before').hover();
 	await page.locator('#before').focus();
-	// The clipboard events of a control without text go to the element with the selection, whatever has the focus.
-	await page.evaluate(() => getSelection()?.collapse(document.querySelector('#before')));
 	await record(page, selector);
 	await step(page.locator(control), page);
 	// `select` and the `toggle` of a disclosure come in a task of their own.
