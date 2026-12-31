@@ -40,6 +40,8 @@ const GENERIC_EVENTS = [
 	'wheel',
 ];
 const FOCUS_EVENTS = ['blur', 'focus', 'focusin', 'focusout'];
+/** Marks in the recording when the control was operated and the focus starts to leave it. */
+const LEAVE = 'leave';
 const STATE_EVENTS = ['cancel', 'close', 'reset', 'submit', 'toggle'];
 const INNER_CONTROLS = 'a[href], button, input, select, summary, textarea, [tabindex]';
 /** `kol-form`, the dialogs and `kol-tree` need another setup and have tests of their own below. */
@@ -219,6 +221,7 @@ const operate = async (page: Page & E2EPage, selector: string, control: string, 
 	await step(page.locator(control), page);
 	// `select` and the `toggle` of a disclosure come in a task of their own.
 	await page.waitForTimeout(50);
+	await page.evaluate((type) => (window as RecordingWindow).__events?.push({ data: '', isKoliBri: false, type }), LEAVE);
 	await page.locator('#before').hover({ force: true });
 	await page.locator('#after').focus();
 	await page.waitForChanges(0);
@@ -260,13 +263,13 @@ test.describe('Events at the host', () => {
 				for (const [name, step] of getSteps(row, events.paste || row.isOtherNative)) {
 					await test.step(name, async () => {
 						await operate(page, '#native', nativePrimary, step);
-						const native = (await readComparable(page, row.isOtherNative ? [...expected, ...GENERIC_EVENTS] : undefined)).filter(
+						const native = (await readComparable(page, [...(row.isOtherNative ? expected : MATRIX_EVENTS), ...GENERIC_EVENTS, LEAVE])).filter(
 							({ type }) => !row.missing?.includes(type),
 						);
 						native.forEach(({ type }) => seen.add(type));
 
 						await operate(page, '#host', primary, step);
-						const host = (await readEvents(page, [...MATRIX_EVENTS, ...GENERIC_EVENTS])).filter(({ type }) => !row.own?.includes(type));
+						const host = (await readEvents(page, [...MATRIX_EVENTS, ...GENERIC_EVENTS, LEAVE])).filter(({ type }) => !row.own?.includes(type));
 						expect.soft((await readCalls(page)).sort(), `${name}: _on`).toEqual(
 							host
 								.map(({ type }) => type)
@@ -398,7 +401,7 @@ test.describe('Events at the host', () => {
 
 	test('kol-single-select emits the value events of a native select for a choice', async ({ page }) => {
 		await mount(page, MATRIX['kol-single-select']);
-		const types = ['change', 'input', ...FOCUS_EVENTS];
+		const types = ['change', 'input', LEAVE, ...FOCUS_EVENTS];
 		await operate(page, '#native', '#native', async (control) => {
 			await control.focus();
 			await control.selectOption({ index: 1 });

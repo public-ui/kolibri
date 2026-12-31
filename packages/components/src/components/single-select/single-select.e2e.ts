@@ -313,14 +313,15 @@ test.describe(COMPONENT_NAME, () => {
 				});
 			};
 
-			// 1) Select value -> the change follows when the focus leaves the field (counter = 1)
+			// 1) Select value -> the change comes at once, like in a native select
 			await input.click();
 			await page.getByRole('listbox').getByText(TEST_LABEL).click({ force: true });
-			expect(await getChangeCount()).toBe(0);
+			expect(await getChangeCount()).toBe(1);
 
-			// 2) Click on free space -> the focus leaves the field and the pending change is reported
+			// 2) Click on free space -> leaving the field reports no second change
 			await page.click('html', { position: { x: 0, y: 0 } });
-			await expect.poll(getChangeCount).toBe(1);
+			await page.waitForChanges();
+			expect(await getChangeCount()).toBe(1);
 		});
 	});
 
@@ -437,10 +438,10 @@ test.describe(COMPONENT_NAME, () => {
 				callback('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
-				kolEvent('click'),
-				callback('click'),
 				kolEvent('change', TEST_VALUE),
 				callback('change', TEST_VALUE),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('blur'),
 				callback('blur'),
 			],
@@ -524,7 +525,10 @@ test.describe(COMPONENT_NAME, () => {
 
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['input', 'e']]);
+			expect(await readEvents(page)).toEqual([
+				['input', 'e'],
+				['change', 'e'],
+			]);
 			expect(await page.locator('.kol-single-select__input').textContent()).toBe('Epsilon');
 			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'trigger']);
 
@@ -534,7 +538,10 @@ test.describe(COMPONENT_NAME, () => {
 			await page.waitForChanges();
 			await page.keyboard.press('Enter');
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['input', 'a']]);
+			expect(await readEvents(page)).toEqual([
+				['input', 'a'],
+				['change', 'a'],
+			]);
 			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'trigger']);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBe('a');
 
@@ -544,10 +551,10 @@ test.describe(COMPONENT_NAME, () => {
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 			expect(await readEvents(page)).toEqual([]);
 
-			// The change is reported once, with the final value, when the focus leaves the field.
+			// Leaving the field reports nothing again.
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['change', 'a']]);
+			expect(await readEvents(page)).toEqual([]);
 		});
 
 		test('filters on typing without changing the value', async ({ page }) => {
@@ -614,16 +621,18 @@ test.describe(COMPONENT_NAME, () => {
 
 			await clearButton.click();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['input', null]]);
+			expect(await readEvents(page)).toEqual([
+				['input', null],
+				['change', null],
+			]);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
 			expect(await page.locator('.kol-single-select__input').textContent()).toBe('');
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 			await expect(clearButton).toHaveCount(0);
 
-			// Der Abschluss des Vorgangs meldet das ausstehende change beim Verlassen
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['change', null]]);
+			expect(await readEvents(page)).toEqual([]);
 		});
 
 		test('clears the typed text without a selection when the search clear button is clicked', async ({ page }) => {
@@ -658,7 +667,10 @@ test.describe(COMPONENT_NAME, () => {
 
 				await page.keyboard.press(key);
 				await page.waitForChanges();
-				expect(await readEvents(page)).toEqual([['input', null]]);
+				expect(await readEvents(page)).toEqual([
+					['input', null],
+					['change', null],
+				]);
 				expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
 				expect(await page.locator('.kol-single-select__input').textContent()).toBe('');
 				expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
@@ -682,13 +694,16 @@ test.describe(COMPONENT_NAME, () => {
 
 			await page.keyboard.press('Delete');
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['input', null]]);
+			expect(await readEvents(page)).toEqual([
+				['input', null],
+				['change', null],
+			]);
 			expect(await component.evaluate((element: HTMLKolSingleSelectElement) => element._value)).toBeNull();
 			expect([await isOpen(page), await getFocused(page)]).toEqual([true, 'input']);
 
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['change', null]]);
+			expect(await readEvents(page)).toEqual([]);
 		});
 
 		test('closes the picker on Tab and Shift+Tab and puts the focus on the trigger', async ({ page }) => {
@@ -766,14 +781,14 @@ test.describe(COMPONENT_NAME, () => {
 			await page.keyboard.press('Tab');
 			await page.waitForChanges();
 			expect(await isOpen(page)).toBe(false);
-			// The focus stays on the trigger: the pending change is not reported yet.
+			// The focus stays on the trigger.
 			expect(await getFocused(page)).toBe('trigger');
 			expect(await readEvents(page)).toEqual([]);
 
-			// The real leave reports the pending change.
+			// The text that names no option is no change either when the focus leaves.
 			await page.locator('#after').focus();
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['change', 'a']]);
+			expect(await readEvents(page)).toEqual([]);
 
 			// Das Feld wieder öffnen: die Liste zeigt alle Optionen wieder an
 			await page.locator('.kol-single-select__input').click();

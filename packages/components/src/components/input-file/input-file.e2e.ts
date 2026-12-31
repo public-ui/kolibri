@@ -259,8 +259,8 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(page.locator('.kol-input-container__filename')).toHaveText('dropped.txt');
 		});
 
-		/* A drop sets the filename but not the `--has-file` modifier, and emits `change` before `input` — unlike a
-		   selection in the native dialog (#10865). The tests pin that state. */
+		/* A drop sets the filename but not the `--has-file` modifier, unlike a selection in the native dialog (#10865).
+		   The test pins that state. */
 		test('shows the name of a dropped file without marking it as selected', async ({ page }) => {
 			await page.setContent('<kol-input-file _label="File"></kol-input-file>');
 
@@ -271,7 +271,7 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(filename).not.toHaveClass(/kol-input-container__filename--has-file/);
 		});
 
-		test('emits change before input for a dropped file', async ({ page }) => {
+		test('emits input before change for a dropped file, like a selection in the dialog', async ({ page }) => {
 			await page.setContent('<kol-input-file _label="File"></kol-input-file>');
 			await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputFileElement) => {
 				const log: string[] = [];
@@ -281,7 +281,7 @@ test.describe(COMPONENT_NAME, () => {
 
 			await dropFile(page);
 
-			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).dropEvents)).toEqual(['change', 'input']);
+			expect(await page.evaluate(() => (window as unknown as Record<string, unknown>).dropEvents)).toEqual(['input', 'change']);
 		});
 
 		test('submits a dropped file in a native form with reflectInputValues in experimental mode', async ({ page }) => {

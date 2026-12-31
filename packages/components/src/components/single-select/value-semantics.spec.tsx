@@ -48,7 +48,7 @@ describe('kol-single-select value semantics (#11654)', () => {
 		expect(onChange).not.toHaveBeenCalled();
 	});
 
-	it('reports the pending change when the focus leaves the field', async () => {
+	it('reports input and change at once for a choice', async () => {
 		const onInput = jest.fn();
 		const onChange = jest.fn();
 		const page = await newSpecPage({
@@ -59,8 +59,8 @@ describe('kol-single-select value semantics (#11654)', () => {
 
 		instance['selectOption'](options[0]);
 		await page.waitForChanges();
-		instance['reportPendingChange']();
 
+		expect(onInput.mock.calls[0][1]).toBe('a');
 		expect(onChange.mock.calls[0][1]).toBe('a');
 	});
 

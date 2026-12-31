@@ -178,9 +178,6 @@ export class KolSingleSelect
 	/** Set by the search field key handler; the host route skips the event it has already handled. */
 	private searchKeyOwned = false;
 
-	/** Whether the value changed since the last `change`; the change is reported when the focus leaves the field. */
-	private pendingChange = false;
-
 	/** The value the field carried when it loaded; a form `reset` restores it. */
 	private initialValue: StencilUnknown = null;
 
@@ -569,9 +566,8 @@ export class KolSingleSelect
 		return undefined;
 	}
 
-	/** On leaving, the trigger shows the label of the selected option again and the pending `change` is reported. */
+	/** On leaving, the trigger shows the label of the selected option again. */
 	protected handleHostLeave(): void {
-		this.reportPendingChange();
 		super.handleHostLeave();
 		this.filterQuery = '';
 		this.updateInputValue(this._value);
@@ -852,30 +848,21 @@ export class KolSingleSelect
 
 		this._value = option.value;
 		this.inputValue = option.label as string;
-
-		const detail = { name: this.getRenderProp('name') ?? '', value: option.value };
-		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), option.value);
-		this.formAssociation.setFormAssociatedValue(this._value);
-		this.pendingChange = true;
+		this.reportSelection(option.value);
 	}
 
-	/**
-	 * Reports the pending `change` when the focus leaves the field: the selection reports `input`
-	 * immediately, the `change` follows on leave — like the native input reports a change on commit.
-	 */
-	private reportPendingChange(): void {
-		if (!this.pendingChange) {
-			return;
-		}
-		this.pendingChange = false;
-		const detail = { name: this.getRenderProp('name') ?? '', value: this._value };
-		this.reportChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), this._value);
+	/** Reports a choice at once with `input` and `change`, like a native `<select>`. */
+	private reportSelection(value: StencilUnknown): void {
+		const detail = { name: this.getRenderProp('name') ?? '', value };
+		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), value);
+		this.formAssociation.setFormAssociatedValue(value);
+		this.reportChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), value);
 	}
 
 	/**
 	 * Removes the selection and lists all options again: the picker stays open with the search field
-	 * focused, so a new selection is one step away. The removal reports `input` with `null` right
-	 * away; the matching `change` follows when the focus leaves the field.
+	 * focused, so a new selection is one step away. The removal reports `input` and `change` with
+	 * `null`.
 	 *
 	 * The focus flag precedes the state changes: a change triggers the render that consumes the flag
 	 * in componentDidRender, so it has to be set before the first render is scheduled.
@@ -889,10 +876,7 @@ export class KolSingleSelect
 		this.ctaRef.el?.focus();
 		if (this._value !== null && this._value !== undefined) {
 			this._value = null;
-			this.formAssociation.setFormAssociatedValue(null);
-			const detail = { name: this.getRenderProp('name'), value: null };
-			this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), null);
-			this.pendingChange = true;
+			this.reportSelection(null);
 		}
 		this.pendingSearchFocus = true;
 		this.isOpen = true;
@@ -925,10 +909,9 @@ export class KolSingleSelect
 
 	/**
 	 * A form `reset` restores the value the field carried when it loaded. Like a native control, it
-	 * does so silently: no `input`, no `change`, no pending change.
+	 * does so silently: no `input`, no `change`.
 	 */
 	private readonly handleFormReset = (): void => {
-		this.pendingChange = false;
 		this.focusedIndex = -1;
 		this.isOpen = false;
 		this.filterQuery = '';

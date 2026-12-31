@@ -10,7 +10,7 @@ const options: Option<StencilUnknown>[] = [
 ];
 
 describe('kol-single-select clear selection (#11654)', () => {
-	it('removes the selection, reports input with null and clears the input', async () => {
+	it('removes the selection, reports input and change with null and clears the input', async () => {
 		const onInput = jest.fn();
 		const onChange = jest.fn();
 		const page = await newSpecPage({
@@ -25,7 +25,7 @@ describe('kol-single-select clear selection (#11654)', () => {
 		expect(instance._value).toBeNull();
 		expect(instance['inputValue']).toBe('');
 		expect(onInput.mock.calls[0][1]).toBeNull();
-		expect(onChange).not.toHaveBeenCalled();
+		expect(onChange.mock.calls[0][1]).toBeNull();
 	});
 
 	it('clears without events when there is no selection', async () => {
