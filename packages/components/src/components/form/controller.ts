@@ -35,13 +35,7 @@ const searchFormElement = (el?: HTMLElement | ParentNode | null): HTMLElement | 
 	return el;
 };
 
-export const propagateResetEventToForm = (
-	options: {
-		form?: HTMLElement | ParentNode | null;
-		ref?: HTMLElement;
-	} = {},
-): void => {
-	const form = searchFormElement(options.form);
+const resetForm = (form?: HTMLElement | ParentNode | null): void => {
 	if (form instanceof HTMLElement) {
 		const event = new Event('reset', {
 			bubbles: true,
@@ -59,6 +53,23 @@ export const propagateResetEventToForm = (
 				innerForm.dispatchEvent(event);
 			}
 		}
+	}
+};
+
+export const propagateResetEventToForm = (
+	options: {
+		form?: HTMLElement | ParentNode | null;
+		ref?: HTMLElement;
+		/** Decides after the triggering event has been dispatched completely whether the form is reset. */
+		shouldReset?: () => boolean;
+	} = {},
+): void => {
+	const form = searchFormElement(options.form);
+	if (options.shouldReset) {
+		const { shouldReset } = options;
+		setTimeout(() => shouldReset() && resetForm(form));
+	} else {
+		resetForm(form);
 	}
 };
 

@@ -551,10 +551,13 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 	}
 
 	private readonly handleTextareaInput = (event: Event): void => {
-		if (this.ctaRef.el instanceof HTMLTextAreaElement) {
-			this._value = this.ctaRef.el.value;
+		const textarea = this.ctaRef.el;
+		if (textarea instanceof HTMLTextAreaElement) {
+			this.enterValue(() => {
+				this._value = textarea.value;
+			});
 			if (this.getRenderProp('adjustHeight')) {
-				this.writeRows(this.measureTextareaRows(this.ctaRef.el));
+				this.writeRows(this.measureTextareaRows(textarea));
 			}
 			this.handleInput(event);
 		}
@@ -564,13 +567,12 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 		this.handleChange(event);
 	};
 
-	private readonly handleTextareaFocus = (event: FocusEvent): void => {
-		this.handleFocus(event);
+	private readonly handleTextareaFocus = (): void => {
+		this.handleFocus();
 		this.counter.retriggerAria(this._value?.length ?? 0);
 	};
 
 	private readonly handleTextareaKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
 		this.counter.handleKeyDown(event, this.ctaRef.el?.value.length ?? 0);
 	};
 
@@ -636,7 +638,6 @@ export class KolTextarea extends BaseFormFieldWebComponent<TextareaApi> implemen
 			},
 			onBlur: this.handleBlur,
 			onChange: this.handleTextareaChange,
-			onClick: this.handleClick,
 			onFocus: this.handleTextareaFocus,
 			onInput: this.handleTextareaInput,
 			onKeyDown: this.handleTextareaKeyDown,

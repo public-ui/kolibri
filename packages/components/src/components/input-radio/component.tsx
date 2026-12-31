@@ -341,7 +341,7 @@ export class KolInputRadio
 	 */
 	@Method()
 	public async click(): Promise<void> {
-		return delegateClick(this.host!, async () => setClick(this.getFocusableInput()!));
+		return delegateClick(this.host!, async () => setClick(this.getFocusableInput()));
 	}
 
 	public componentWillLoad(): void {
@@ -435,8 +435,6 @@ export class KolInputRadio
 	};
 
 	private readonly handleRadioKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
-
 		submitFormOnEnter(event, { form: this.host, ref: this.inputRef });
 	};
 

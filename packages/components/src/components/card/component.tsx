@@ -25,6 +25,7 @@ import type {
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * The **Card** component is ideal for visually highlighting individual sections of your website. It allows you to structure your content very easily.
@@ -160,6 +161,14 @@ export class KolCard extends BaseWebComponent<CardApi> implements ClickableEleme
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		connectHostEvents(this.host, {
+			onBlur: (event) => this.getRenderProp('on').onBlur?.(event),
+			onFocus: (event) => this.getRenderProp('on').onFocus?.(event),
+			silenced: FIELD_EVENTS,
+		});
+	}
+
 	public componentWillLoad(): void {
 		this.closeButtonProps = resolveCardCloseButtonProps(this.host);
 		this.tooltipBehavior.componentWillLoad({
@@ -194,29 +203,13 @@ export class KolCard extends BaseWebComponent<CardApi> implements ClickableEleme
 		}
 	};
 
-	private readonly handleFocus = (event: FocusEvent): void => {
-		this.getRenderProp('on').onFocus?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.focus);
-		}
-	};
-
-	private readonly handleBlur = (event: FocusEvent): void => {
-		this.getRenderProp('on').onBlur?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.blur);
-		}
-	};
-
 	public render(): JSX.Element {
 		return (
 			<Host>
 				<CardFC
 					ariaDescriptionId={this.getState('ariaDescriptionId')}
 					closeButtonProps={this.closeButtonProps}
-					handleBlur={this.handleBlur}
 					handleClose={this.handleClose}
-					handleFocus={this.handleFocus}
 					hasCloser={this.getRenderProp('hasCloser')}
 					headingId={this.getState('headingId')}
 					href={this.getRenderProp('href')}

@@ -194,12 +194,17 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 			ref: this.ctaRef,
 			onBlur: this.handleBlur,
 			onChange: this.handleSelectChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleSelectInput,
-			onKeyDown: this.handleKeyDown,
 		};
 	}
+
+	/** A click beside the control, e.g. on an icon, focuses it; a click on the control is up to the browser. */
+	private readonly handleFieldClick = (event: MouseEvent): void => {
+		if (event.target !== this.ctaRef.el) {
+			this.ctaRef.el?.focus();
+		}
+	};
 
 	protected renderSelectField(): JSX.Element {
 		const disabled = this.getRenderProp('disabled');
@@ -214,7 +219,7 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 					required: this.getRenderProp('required'),
 					variant: this.getRenderProp('variant'),
 				})}
-				onClick={() => this.ctaRef.el?.focus()}
+				onClick={this.handleFieldClick}
 			>
 				<InputContainerFC
 					disabled={disabled}

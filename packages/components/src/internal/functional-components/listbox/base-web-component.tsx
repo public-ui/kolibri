@@ -29,8 +29,6 @@ export abstract class BaseListboxWebComponent<
 
 	/** Index of the focused option, `-1` for none; declared with `@State()` by the concrete class, so the render owns `aria-activedescendant`. */
 	public abstract focusedIndex: number;
-	/** Whether the clear button has the focus, so Enter and Space clear the value. */
-	protected clearButtonFocused = false;
 	protected optionRefs: HTMLLIElement[] = [];
 
 	/** Number of the options in the listbox. */
@@ -56,6 +54,18 @@ export abstract class BaseListboxWebComponent<
 	protected focusOption(index: number): void {
 		this.focusedIndex = index;
 		this.optionRefs[index]?.focus();
+	}
+
+	/** The whole field counts as focused, whichever of its elements has the focus. */
+	protected handleHostEnter(event: FocusEvent): void {
+		super.handleHostEnter(event);
+		this.handleFocus();
+	}
+
+	protected handleHostLeave(): void {
+		super.handleHostLeave();
+		this.handleBlur();
+		this.isOpen = false;
 	}
 
 	/** Moves the focus and wraps around at both ends. */
@@ -106,7 +116,7 @@ export abstract class BaseListboxWebComponent<
 		callback?.();
 	}
 
-	/** Keyboard navigation of the listbox, registered by the concrete element with `@Listen('keydown')`. */
+	/** Keyboard navigation of the listbox. */
 	protected handleListboxKeyDown(event: KeyboardEvent): void {
 		switch (event.key) {
 			case 'Down':
@@ -168,12 +178,4 @@ export abstract class BaseListboxWebComponent<
 	protected handleListboxMouseMove(): void {
 		this.blockSuggestionMouseOver = false;
 	}
-
-	protected readonly handleClearButtonFocus = (): void => {
-		this.clearButtonFocused = true;
-	};
-
-	protected readonly handleClearButtonBlur = (): void => {
-		this.clearButtonFocused = false;
-	};
 }

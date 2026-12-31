@@ -11,7 +11,8 @@ import type { PropsConfigShape, WebComponentInterface } from '../../internal/fun
 import { errorListProp, formCallbacksProp, requiredTextProp } from '../../internal/props';
 import type { ErrorListPropType, KolFocusOptions, KoliBriFormCallbacks, Stringified } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * Scroll options used when a caller does not pass any — the error list is reached by scrolling
@@ -105,6 +106,10 @@ export class KolForm extends BaseWebComponent<FormApi> implements WebComponentIn
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
+	}
+
 	public componentWillLoad(): void {
 		this.watchErrorList(this._errorList);
 		this.watchOn(this._on);
@@ -117,27 +122,25 @@ export class KolForm extends BaseWebComponent<FormApi> implements WebComponentIn
 	 * itself.
 	 */
 	private readonly handleSubmit = (event: Event): void => {
-		event.preventDefault();
-
 		const onSubmit = this.getRenderProp('on').onSubmit;
 		if (typeof onSubmit === 'function') {
 			onSubmit(event as SubmitEvent);
 		}
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.submit);
+			dispatchHostEvent(this.host, KolEvent.submit, null, event);
 		}
+		event.preventDefault();
 	};
 
 	private readonly handleReset = (event: Event): void => {
-		event.preventDefault();
-
 		const onReset = this.getRenderProp('on').onReset;
 		if (typeof onReset === 'function') {
 			onReset(event);
 		}
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.reset);
+			dispatchHostEvent(this.host, KolEvent.reset, null, event);
 		}
+		event.preventDefault();
 	};
 
 	/** Focuses the form control an error entry points at, identified by a CSS selector. */

@@ -42,6 +42,16 @@ Das Theme-System setzt das `data-themed`-Attribut auf Shadow-Komponenten, sobald
 
 3. **Markierung:** `setThemeStyle()` setzt nach erfolgreicher Style-Anwendung das `data-themed`-Attribut auf dem Host-Element.
 
+## Focus- und Blur-Events am Host
+
+Der Weg nach außen ist die Umkehrung der Delegation: Von außen hat der Host den Focus, nicht ein Element in seinem Shadow DOM ([ADR-021](arc42_de/09-architecture-decisions.md)). `connectHostEvents` (`packages/components/src/utils/host-events.ts`) hört dafür auf dem **Shadow Root** zu, nicht auf dem Host, weil die Komponente `focus` und `blur` dort selbst auslöst:
+
+- Betritt der Focus den Host, löst er je ein `focus` und `focusin` aus, verlässt er ihn, je ein `blur` und `focusout`. `relatedTarget` ist das Element außerhalb.
+- Wechselt der Focus zwischen Elementen im Shadow DOM, z. B. vom Eingabefeld zum Smart-Button, enden die nativen Events am Shadow Root. Der `blur` kommt, wenn der Focus später den Host verlässt.
+- Ein Formularfeld hält bei einem solchen Wechsel auch das `change` zurück und löst es vor dem `blur` aus.
+- `aria-hidden`-Elemente lösen keine Focus-Events aus.
+- `_on.onFocus` und `_on.onBlur` werden genau dann aufgerufen, wenn das Event am Host ankommt.
+
 ## Utility Functions
 
 ### `delegateFocus(host, callback)` — `packages/components/src/utils/element-focus.ts`

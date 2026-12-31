@@ -8,7 +8,7 @@ import type {
 	TooltipAlignPropType,
 } from '../../../schema';
 import { STATE_CHANGE_EVENT } from '../../../schema';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchDomEvent, dispatchHostEvent, KolEvent } from '../../../utils/events';
 import { addNavLabel, removeNavLabel } from '../../../utils/unique-nav-labels';
 import {
 	boundaryCountProp,
@@ -116,8 +116,7 @@ export type PaginationItem = {
 
 export type PaginationItemOptions = {
 	/**
-	 * Element the `click`, `changepage` and `changepagesize` events and the events of the page size select
-	 * are dispatched on; also the element the feature flags of the buttons are resolved against.
+	 * Element the `click`, `changepage` and `changepagesize` events are dispatched on; also the element the feature flags of the buttons are resolved against.
 	 */
 	getEventTarget: () => HTMLElement | undefined;
 	/** Renders the embedding element again after a page size was chosen or the state of the select changed. */
@@ -228,7 +227,7 @@ export const createPaginationItem = (options: PaginationItemOptions): Pagination
 		store.get('on').onClick?.(event, page);
 		const target = options.getEventTarget();
 		if (target) {
-			dispatchDomEvent(target, KolEvent.click, page);
+			dispatchHostEvent(target, KolEvent.click, page, event);
 		}
 		reportPageChange(event, page);
 	};

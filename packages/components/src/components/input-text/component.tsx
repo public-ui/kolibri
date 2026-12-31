@@ -578,7 +578,7 @@ export class KolInputText extends BaseTextInputWebComponent<InputTextApi> implem
 	}
 
 	/**
-	 * Clears the value and sends input and change with the empty value, like a user deleting the text.
+	 * Clears the value and sends `input` with the empty value; the `change` follows when the focus leaves the field.
 	 * The native control is cleared at once, because Stencil re-renders asynchronously and `getValue()`
 	 * and `event.target.value` have to match the value the events carry.
 	 */
@@ -590,15 +590,17 @@ export class KolInputText extends BaseTextInputWebComponent<InputTextApi> implem
 		const value = '';
 		const detail = { name: this.getRenderProp('name'), value };
 
-		this._value = value;
-		if (this.ctaRef.el) {
-			this.ctaRef.el.value = value;
-		}
+		// The clear button is disabled with the value; while it had the focus, that would read as leaving the field.
+		this.ctaRef.el?.focus();
+		this.enterValue(() => {
+			this._value = value;
+			if (this.ctaRef.el) {
+				this.ctaRef.el.value = value;
+			}
+		});
 
 		this.handleInput(createEventWithTarget(KolEvent.input, detail, this.ctaRef.el), value);
-		this.handleTextChange(createEventWithTarget(KolEvent.change, detail, this.ctaRef.el), value);
-
-		this.ctaRef.el?.focus();
+		this.holdChange(value);
 	};
 
 	/** The clear button of the search type; while the field is empty it stays in the DOM, hidden and disabled. */

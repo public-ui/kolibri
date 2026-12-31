@@ -147,7 +147,7 @@ const FOCUS_OPTIONS = {
 
 /**
  * Attempts to focus the given element on each animation frame until
- * it becomes the active element or the maximum number of attempts is reached.
+ * it has been the active element once or the maximum number of attempts is reached.
  * Uses {@link isActiveElement} to correctly detect focus inside Shadow DOM.
  *
  * When `options` are provided the element is scrolled into view using the supplied
@@ -168,13 +168,14 @@ export async function setFocus(element: HTMLElement | undefined | null, options?
 	const hasScrollOptions = options && ('behavior' in scrollOptions || 'block' in scrollOptions || 'inline' in scrollOptions);
 
 	let attempts = 0;
+	let hasBeenFocused: boolean;
 	do {
-		if (element) {
-			element.focus(FOCUS_OPTIONS);
-		}
+		element.focus(FOCUS_OPTIONS);
+		// Read before the frame: the user may move the focus on within it, and another attempt would pull it back.
+		hasBeenFocused = isActiveElement(element);
 		await new Promise((r) => requestAnimationFrame(r));
 		attempts++;
-	} while (!isActiveElement(element) && attempts < MAX_FOCUS_ATTEMPTS);
+	} while (!hasBeenFocused && !isActiveElement(element) && attempts < MAX_FOCUS_ATTEMPTS);
 
 	const focused = isActiveElement(element);
 

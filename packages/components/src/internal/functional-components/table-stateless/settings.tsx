@@ -75,7 +75,7 @@ export const createTableSettings = (getHost: () => HTMLElement | undefined, requ
 		(item) => item.syncListeners(),
 		(item) => item.destroy(),
 	);
-	const dialog = createDialogItem(getHost, requestRender, () => rootElement);
+	const dialog = createDialogItem(getHost, requestRender);
 	const alertHeadingId = createUniqueId('alert-heading');
 	const alertCloserAriaDescriptionId = createUniqueId('closer-description');
 

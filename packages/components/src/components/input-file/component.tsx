@@ -470,7 +470,7 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 		this.isDragover = false;
 	};
 
-	/** A drop emits `change` before `input` and does not set `hasFileSelected`, unlike a selection in the dialog (#10865). */
+	/** A drop does not set `hasFileSelected`, unlike a selection in the dialog (#10865). */
 	private readonly handleDrop = (event: DragEvent): void => {
 		if (this.isDisabled()) {
 			return;
@@ -491,8 +491,8 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 
 			this.filename = getFileNames(files) ?? this.translateFilenameText;
 			this.formAssociation.setFormAssociatedValue(files);
-			this.handleChange(event, files);
 			this.handleInput(event, files);
+			this.handleChange(event, files);
 		}
 	};
 
@@ -523,10 +523,8 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 			accept: this.getRenderProp('accept'),
 			onBlur: this.handleBlur,
 			onChange: this.handleFileChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleFileInput,
-			onKeyDown: this.handleKeyDown,
 			ariaDescribedBy,
 			'aria-invalid': hasError ? 'true' : undefined,
 		};

@@ -294,6 +294,10 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		this.connectButton();
+	}
+
 	public componentWillLoad(): void {
 		this.unsetButtonTabIndex();
 		// The popover button exposes no `_on` prop, so the button click always toggles the popover.
@@ -363,9 +367,7 @@ export class KolPopoverButton extends BaseButtonWebComponent implements Clickabl
 					ariaHasPopup={this.getRenderProp('ariaHasPopup')}
 					ariaSelected={this.getRenderProp('ariaSelected')}
 					disabled={this.getRenderProp('disabled')}
-					handleBlur={this.handleBlur}
 					handleClick={this.handleClick}
-					handleFocus={this.handleFocus}
 					handleMouseDown={this.handleMouseDown}
 					hideLabel={this.getRenderProp('hideLabel')}
 					icons={this.getRenderProp('icons')}

@@ -26,6 +26,7 @@ import type {
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createUniqueId } from '../../utils/dev.utils';
 import { delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { BaseLinkWebComponent } from '../link/base';
 
 /**
@@ -262,6 +263,10 @@ export class KolLinkButton extends BaseLinkWebComponent implements ClickableElem
 	@delegateClick('ctaRef')
 	public click(): Promise<void> {
 		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

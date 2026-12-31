@@ -88,20 +88,20 @@ exports[`breadcrumb pins the members of the *Api type (callbacks, methods, refs,
 exports[`button pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {
   "Callbacks": {
-    "blur": {
-      "doc": "Blur handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.blur\` event on the host element.",
+    "blur?": {
+      "doc": "Reports the blur of this one button, for a button embedded in another component.",
       "type": "(event: FocusEvent) => void",
     },
     "click": {
-      "doc": "Click handler bound to the button element. Implemented by the web component, which propagates submit/reset to the surrounding form and dispatches \`KolEvent.click\`.",
+      "doc": "Click handler bound to the button element. Implemented by the web component, which propagates submit/reset to the surrounding form and emits the \`click\` of the host.",
       "type": "(event: MouseEvent) => void",
     },
-    "focus": {
-      "doc": "Focus handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.focus\` event on the host element.",
+    "focus?": {
+      "doc": "Reports the focus of this one button, for a button embedded in another component.",
       "type": "(event: FocusEvent) => void",
     },
-    "mouseDown": {
-      "doc": "Mousedown handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.mousedown\` event on the host element.",
+    "mouseDown?": {
+      "doc": "",
       "type": "(event: MouseEvent) => void",
     },
   },
@@ -131,17 +131,9 @@ exports[`button pins the members of the *Api type (callbacks, methods, refs, emi
 exports[`card pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {
   "Callbacks": {
-    "blur": {
-      "doc": "\`blur\` and \`focus\` belong to the heading link — the only element the card's own \`_on\` callbacks describe. \`close\` is the close button's click. The web component implements all three; the FC-facing \`CardFCProps\` decides which of them a composer may omit.",
-      "type": "(event: FocusEvent) => void",
-    },
     "close": {
-      "doc": "",
+      "doc": "The close button's click.",
       "type": "(event: MouseEvent) => void",
-    },
-    "focus": {
-      "doc": "",
-      "type": "(event: FocusEvent) => void",
     },
   },
   "Methods": {
@@ -413,20 +405,20 @@ exports[`popover pins the members of the *Api type (callbacks, methods, refs, em
 exports[`popover-button pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {
   "Callbacks": {
-    "blur": {
-      "doc": "Blur handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.blur\` event on the host element.",
+    "blur?": {
+      "doc": "Reports the blur of this one button, for a button embedded in another component.",
       "type": "(event: FocusEvent) => void",
     },
     "click": {
-      "doc": "Click handler bound to the button element. Implemented by the web component; toggles the popover and dispatches \`KolEvent.click\`. Not exposed as a consumer callback.",
+      "doc": "Click handler bound to the button element. Implemented by the web component; toggles the popover.",
       "type": "(event: MouseEvent) => void",
     },
-    "focus": {
-      "doc": "Focus handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.focus\` event on the host element.",
+    "focus?": {
+      "doc": "Reports the focus of this one button, for a button embedded in another component.",
       "type": "(event: FocusEvent) => void",
     },
-    "mouseDown": {
-      "doc": "Mousedown handler bound to the button element. Implemented by the web component, which also dispatches the custom \`KolEvent.mousedown\` event on the host element.",
+    "mouseDown?": {
+      "doc": "",
       "type": "(event: MouseEvent) => void",
     },
   },
@@ -461,16 +453,7 @@ exports[`span pins the members of the *Api type (callbacks, methods, refs, emitt
 
 exports[`spin pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
-exports[`split-button pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
-{
-  "Refs": {
-    "dropdown": {
-      "doc": "The box around the dropdown. It carries the consumer class of the popover button and is the element the popover button's synthetic \`KolEvent\` DOM events are dispatched on.",
-      "type": "HTMLDivElement",
-    },
-  },
-}
-`;
+exports[`split-button pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `{}`;
 
 exports[`table-stateful pins the members of the *Api type (callbacks, methods, refs, emitters, listeners) 1`] = `
 {

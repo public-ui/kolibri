@@ -59,7 +59,6 @@ import type { EventDetail } from '../../schema/interfaces/EventDetail';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
-import { containsDeepActiveElement } from '../../utils/element-focus';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { createEventWithTarget, KolEvent } from '../../utils/events';
 
@@ -446,8 +445,13 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 		this.destroyFormField();
 	}
 
-	@Listen('keydown')
-	public handleHostKeyDown(event: KeyboardEvent): void {
+	@Listen('mousemove')
+	public handleMouseEvent(): void {
+		this.handleListboxMouseMove();
+	}
+
+	protected handleHostKeyDown(event: KeyboardEvent): void {
+		super.handleHostKeyDown(event);
 		// Tab takes the option that has the focus before the list closes; an option that already is the value reports no events.
 		if (
 			event.key === 'Tab' &&
@@ -457,31 +461,6 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 			this.selectFocusedOption();
 		}
 		this.handleListboxKeyDown(event);
-	}
-
-	@Listen('mousemove')
-	public handleMouseEvent(): void {
-		this.handleListboxMouseMove();
-	}
-
-	@Listen('focusin')
-	public handleFocusIn(event: FocusEvent): void {
-		if (containsDeepActiveElement(this.host) && !this.inputHasFocus) {
-			this.handleFocus(event);
-		}
-	}
-
-	@Listen('focusout')
-	public handleFocusOut(event: FocusEvent): void {
-		const relatedTarget = event.relatedTarget as HTMLElement | null;
-		const isFocusInside = relatedTarget && (relatedTarget === this.host || this.host?.contains(relatedTarget));
-
-		if (this.inputHasFocus && !isFocusInside) {
-			this.handleBlur(event);
-			if (this.isOpen) {
-				this.isOpen = false;
-			}
-		}
 	}
 
 	protected getOptionCount(): number {
@@ -590,9 +569,11 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 	/** Writes the suggestion to `_value` and reports it. */
 	private selectOption(option: string): void {
 		const name = this.getRenderProp('name');
-		this._value = option;
+		this.enterValue(() => {
+			this._value = option;
+		});
 		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, { name, value: option }, this.ctaRef.el), option);
-		this.handleChange(createEventWithTarget<EventDetail>(KolEvent.change, { name, value: option }, this.ctaRef.el), option);
+		this.reportChange(createEventWithTarget<EventDetail>(KolEvent.change, { name, value: option }, this.ctaRef.el), option);
 		this.hasValue = !!option;
 		this.formAssociation.setFormAssociatedValue(option);
 		this.filteredSuggestions = [...this.getRenderProp('suggestions')];
@@ -611,22 +592,26 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 
 		const emptyValue = '';
 		this.focusedIndex = -1;
-		this._value = emptyValue;
-		this.setRenderProp('value', emptyValue);
+		this.enterValue(() => {
+			this._value = emptyValue;
+			this.setRenderProp('value', emptyValue);
+		});
 		this.filteredSuggestions = [...this.getRenderProp('suggestions')];
 		this.isOpen = false;
 
 		const detail = { name: this.getRenderProp('name'), value: emptyValue };
 		this.handleInput(createEventWithTarget<EventDetail>(KolEvent.input, detail, this.ctaRef.el), emptyValue);
-		this.handleChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), emptyValue);
+		this.holdChange(emptyValue);
 		this.hasValue = false;
 		this.formAssociation.setFormAssociatedValue(emptyValue);
 	}
 
 	private readonly handleComboboxInput = (event: Event): void => {
 		const value = (event.target as HTMLInputElement).value;
-		this.setRenderProp('value', value);
-		this._value = value;
+		this.enterValue(() => {
+			this.setRenderProp('value', value);
+			this._value = value;
+		});
 		this.handleInput(event, value);
 		this.setFilteredSuggestionsByQuery(value);
 		this.focusedIndex = -1;
@@ -639,16 +624,6 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 		this.handleChange(event, value);
 		this.hasValue = !!value;
 		this.formAssociation.setFormAssociatedValue(value);
-	};
-
-	/** The input reports the blur; `focusout` on the host decides whether the focus left the field. */
-	private readonly handleInputBlur = (event: FocusEvent): void => {
-		this.handleFocusLeave(event);
-	};
-
-	/** The focus stays inside the field, so the `focus` and `blur` events of the clear button do not leave the combobox. */
-	private readonly stopClearButtonFocusEvent = (event: Event): void => {
-		event.stopPropagation();
 	};
 
 	private readonly handleDropdownKeyDown = (event: KeyboardEvent): void => {
@@ -695,12 +670,8 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 			autocapitalize: 'off',
 			autocorrect: 'off',
 			autocomplete: 'off',
-			onBlur: this.handleInputBlur,
 			onChange: this.handleComboboxChange,
-			onClick: this.handleClick,
-			onFocus: this.handleFocus,
 			onInput: this.handleComboboxInput,
-			onKeyDown: this.handleKeyDown,
 			ariaDescribedBy,
 			'aria-invalid': hasError ? 'true' : undefined,
 		} as InputFCProps;
@@ -793,8 +764,6 @@ export class KolCombobox extends BaseListboxWebComponent<ComboboxApi> implements
 										{
 											class: BEM_CLASS_COMBOBOX__DELETE,
 											hidden: isDisabled,
-											onBlur: this.stopClearButtonFocusEvent,
-											onFocus: this.stopClearButtonFocusEvent,
 										},
 									)}
 								/>

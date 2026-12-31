@@ -21,12 +21,6 @@ const BEM_CLASS_CARD__IMAGE = cardBem('image');
 const BEM_CLASS_CARD__LINK = cardBem('link');
 const BEM_CLASS_CLOSE_BUTTON = bem.forBlock('kol-close-button')();
 
-/**
- * The close button reports only its click. `ButtonFC` requires a handler per callback, and the
- * card's `_on` callbacks describe its heading link, not this button.
- */
-const NOOP = (): void => {};
-
 /** The heading renders either on its own or wrapped in the link, so it lives in its own FC. */
 const CardHeadingFC: FC<Pick<FunctionalComponentProps<CardApi>, 'headingId' | 'label' | 'level'>> = ({ headingId, label, level }) => (
 	<KolHeadingFc class={BEM_CLASS_CARD__HEADER} id={headingId} level={level}>
@@ -36,13 +30,10 @@ const CardHeadingFC: FC<Pick<FunctionalComponentProps<CardApi>, 'headingId' | 'l
 
 /**
  * The FC-facing view of `CardApi`. The API itself stays the strict contract the web component
- * implements; only the link observers (`blur`, `focus`, `cta`) become optional here, because a
- * composer that renders the card without a link has no anchor to observe — dialog, modal and
- * drawer omit them together with `href`.
+ * implements; only the link ref (`cta`) becomes optional here, because a composer that renders the
+ * card without a link has no anchor — dialog, modal and drawer omit it together with `href`.
  */
-export type CardFCProps = Omit<FunctionalComponentProps<CardApi>, 'handleBlur' | 'handleFocus' | 'refCta'> & {
-	handleBlur?: FunctionalComponentProps<CardApi>['handleBlur'];
-	handleFocus?: FunctionalComponentProps<CardApi>['handleFocus'];
+export type CardFCProps = Omit<FunctionalComponentProps<CardApi>, 'refCta'> & {
 	refCta?: FunctionalComponentProps<CardApi>['refCta'];
 	/** The close button's normalized `ButtonFC` render props, resolved once by the web component. */
 	closeButtonProps: ResolvedButtonProps;
@@ -65,9 +56,7 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 		ariaDescriptionId,
 		class: hostClass,
 		closeButtonProps,
-		handleBlur,
 		handleClose,
-		handleFocus,
 		hasCloser,
 		headingId,
 		href,
@@ -86,7 +75,7 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 	return (
 		<BemRootNodeFC component="article" aria-labelledby={hasHeading ? headingId : undefined} block="kol-card" class={hostClass}>
 			{href.length > 0 ? (
-				<a class={BEM_CLASS_CARD__LINK} href={href} target={target || undefined} onBlur={handleBlur} onFocus={handleFocus} ref={refCta}>
+				<a class={BEM_CLASS_CARD__LINK} href={href} target={target || undefined} ref={refCta}>
 					{hasHeading && <CardHeadingFC headingId={headingId} label={label} level={level} />}
 				</a>
 			) : (
@@ -96,16 +85,7 @@ export const CardFC: FC<CardFCProps> = (props, children) => {
 			<div class={BEM_CLASS_CARD__CONTENT}>{children}</div>
 			{hasCloser && (
 				<div class={clsx(BEM_CLASS_CARD__CLOSE_BUTTON, BEM_CLASS_CLOSE_BUTTON)}>
-					<ButtonFC
-						{...closeButtonProps}
-						ariaDescriptionId={ariaDescriptionId}
-						handleBlur={NOOP}
-						handleClick={handleClose}
-						handleFocus={NOOP}
-						handleMouseDown={NOOP}
-						refButton={refCloseButton}
-						refTooltip={refTooltip}
-					/>
+					<ButtonFC {...closeButtonProps} ariaDescriptionId={ariaDescriptionId} handleClick={handleClose} refButton={refCloseButton} refTooltip={refTooltip} />
 				</div>
 			)}
 		</BemRootNodeFC>

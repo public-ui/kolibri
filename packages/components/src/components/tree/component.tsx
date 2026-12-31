@@ -9,8 +9,10 @@ import { treePropsConfig } from '../../internal/functional-components/tree/api';
 import { TreeFC } from '../../internal/functional-components/tree/component';
 import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
 import { labelProp } from '../../internal/props';
-import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import { delegateClick } from '../../utils/element-click';
 import { delegateFocus } from '../../utils/element-focus';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemElement =>
 	(element as Element | null | undefined)?.tagName === transformTag(KolTreeItemTag).toUpperCase();
@@ -25,7 +27,7 @@ const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemEle
 	},
 	shadow: true,
 })
-export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, WebComponentInterface<TreeApi> {
+export class KolTree extends BaseWebComponent<TreeApi> implements ClickableElement, FocusableElement, WebComponentInterface<TreeApi> {
 	@Element()
 	protected readonly host?: HTMLKolTreeElement;
 
@@ -38,6 +40,9 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 	private cacheValid = false;
 
 	private rafHandle?: number;
+
+	/** The pending delegation of the focus from the host to the first item. */
+	private focusHandle?: number;
 
 	protected readonly propsConfig: PropsConfigShape = treePropsConfig;
 
@@ -65,9 +70,23 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 		}
 	}
 
+	/**
+	 * Clicks the first tree item.
+	 */
+	@Method()
+	public async click(): Promise<void> {
+		if (this.host) {
+			await delegateClick(this.host, async () => {
+				const openItems = await this.getOpenTreeItemElements();
+				await openItems?.[0]?.click();
+			});
+		}
+	}
+
 	public connectedCallback(): void {
 		if (this.host) {
 			registerOpenItemsCache(this.host, this.invalidateOpenItemsCache);
+			connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 		}
 	}
 
@@ -193,7 +212,7 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 		// Only delegate when the host itself receives the focus from outside the tree. Focus coming back from a tree item stays on the host.
 		if (event.target === this.host && !this.isWithinTree(event.relatedTarget)) {
 			// Defer to next frame to ensure tree is fully ready
-			requestAnimationFrame(() => {
+			this.focusHandle = requestAnimationFrame(() => {
 				void this.focus();
 			});
 		}
@@ -201,6 +220,11 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 
 	@Listen('focusout')
 	public handleFocusOut(event: FocusEvent): void {
+		// The user has moved the focus on before it was delegated.
+		if (event.target === this.host && this.focusHandle !== undefined) {
+			cancelAnimationFrame(this.focusHandle);
+			this.focusHandle = undefined;
+		}
 		if (!this.isWithinTree(event.relatedTarget)) {
 			this.host?.setAttribute('tabindex', '0');
 		}

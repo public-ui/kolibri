@@ -2,9 +2,15 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-single-select` (23 props, 2 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
+ * Pinned public API of `kol-single-select` (23 props, 3 methods) (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`).
  */
 const KOL_SINGLE_SELECT_PUBLIC_API: PublicApiContract = {
+	click: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Clicks the primary interactive element inside this component.',
+	},
 	focus: {
 		kind: 'method',
 		type: '',

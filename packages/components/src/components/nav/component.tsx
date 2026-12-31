@@ -28,6 +28,7 @@ import type {
 } from '../../schema';
 import { a11yHintLabelingLandmarks, devHint } from '../../schema';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 
 /**
@@ -64,7 +65,11 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 
 	/** The entry links, one item per key the nav FC renders. */
 	private readonly linkItems = createItemPool<LinkItem>(
-		() => createLinkItem(() => forceUpdate(this)),
+		() =>
+			createLinkItem(
+				() => this.host,
+				() => forceUpdate(this),
+			),
 		(item) => item.syncListeners(),
 		(item) => item.destroy(),
 	);
@@ -141,6 +146,10 @@ export class KolNav extends BaseWebComponent<NavApi> implements WebComponentInte
 		this.applyProp(navLinksProp, value);
 		devHint(`[KolNav] The navigation structure is not yet validated recursively.`);
 		this.expandedChildren = getInitiallyExpanded(this.getRenderProp('links'));
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

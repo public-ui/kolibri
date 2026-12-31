@@ -76,7 +76,7 @@ Isolation of component implementation from outside code. Achieved through Shadow
 Open source license used by KoliBri (version 1.2).
 
 **Event**  
-Signal emitted by component when something happens (click, change, etc.). KoliBri uses CustomEvent API.
+Signal emitted by component when something happens (click, change, etc.). Events with a native counterpart have the native type, KoliBri events without one are `CustomEvent`s.
 
 ## F
 

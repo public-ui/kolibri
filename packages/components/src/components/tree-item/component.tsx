@@ -13,8 +13,9 @@ import { invalidateOpenItemsCache } from '../../internal/functional-components/t
 import { activeProp, ariaCurrentValueProp, hrefProp, labelLangSegmentsProp, openProp } from '../../internal/props';
 import type { HrefPropType, KolFocusOptions, LabelLangSegmentsPropType, OpenPropType } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, directFocus } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { createCtaRef, delegateClick, directFocus } from '../../utils/element-interaction';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * @slot - Further Children as TreeItem Components
@@ -110,6 +111,15 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 	}
 
 	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('anchorRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
+
+	/**
 	 * Expands the tree item.
 	 */
 	@Method()
@@ -133,6 +143,10 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 	@Method()
 	public isOpen(): Promise<boolean> {
 		return Promise.resolve(this.open);
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {
@@ -202,9 +216,9 @@ export class KolTreeItem extends BaseWebComponent<TreeItemApi> implements WebCom
 		}
 	}
 
-	private readonly handleAnchorClick = (): void => {
+	private readonly handleAnchorClick = (event: Event): void => {
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.click, this.getRenderProp('href'));
+			dispatchHostEvent(this.host, KolEvent.click, this.getRenderProp('href'), event);
 		}
 	};
 

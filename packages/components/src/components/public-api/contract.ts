@@ -154,7 +154,7 @@ export const extractApiTypeMembers = (source: string): ApiTypeContract => {
 			doc.push(line);
 			continue;
 		}
-		const memberMatch = line.match(/^\t{3}(\w+): ([^;]+);$/);
+		const memberMatch = line.match(/^\t{3}(\w+\??): ([^;]+);$/);
 		if (memberMatch) {
 			contract[group]![memberMatch[1]] = { type: memberMatch[2].trim(), doc: normalizeDoc(doc) };
 			doc = [];

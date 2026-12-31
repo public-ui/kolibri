@@ -115,7 +115,7 @@ test.describe('kol-pagination behavior', () => {
 			};
 			['click', 'changepage', 'changepagesize'].forEach((type) =>
 				element.addEventListener(type, (event) => {
-					if (event instanceof CustomEvent) log.push(`ev:${type}:${JSON.stringify(event.detail)}`);
+					log.push(`ev:${type}:${JSON.stringify((event as CustomEvent).detail)}`);
 				}),
 			);
 			document.getElementById('root')?.append(element);
@@ -157,12 +157,12 @@ test.describe('kol-pagination behavior', () => {
 		expect(await page.locator('kol-pagination').evaluate((element: HTMLKolPaginationElement) => element._page)).toBe(99);
 	});
 
-	test('reports a page click as click, then the click of the inner button, then asynchronously as page change', async ({ page }) => {
+	test('reports a page click as one click, then asynchronously as page change', async ({ page }) => {
 		await mount(page, { _label: 'Pagination', _max: 10, _page: 5 });
 		await readLog(page);
 		await page.getByRole('button', { name: '6' }).click();
 		await page.waitForTimeout(100);
-		expect(await readLog(page)).toEqual(['cb:onClick:6', 'ev:click:6', 'ev:click:null', 'cb:onChangePage:6:click', 'ev:changepage:6']);
+		expect(await readLog(page)).toEqual(['cb:onClick:6', 'ev:click:6', 'cb:onChangePage:6:click', 'ev:changepage:6']);
 	});
 
 	test('marks the native button of the selected page with aria-current instead of the wrapping div', async ({ page }) => {
@@ -183,22 +183,18 @@ test.describe('kol-pagination behavior', () => {
 		expect(await readLog(page)).toEqual([
 			'cb:onClick:1',
 			'ev:click:1',
-			'ev:click:null',
 			'cb:onChangePage:1:click',
 			'ev:changepage:1',
 			'cb:onClick:4',
 			'ev:click:4',
-			'ev:click:null',
 			'cb:onChangePage:4:click',
 			'ev:changepage:4',
 			'cb:onClick:6',
 			'ev:click:6',
-			'ev:click:null',
 			'cb:onChangePage:6:click',
 			'ev:changepage:6',
 			'cb:onClick:10',
 			'ev:click:10',
-			'ev:click:null',
 			'cb:onChangePage:10:click',
 			'ev:changepage:10',
 		]);

@@ -112,7 +112,11 @@ export abstract class BaseTableStatelessWebComponent extends BaseWebComponent<Ta
 
 	/** The action links, one item per key the table FC renders. */
 	private readonly linkItems = createItemPool<LinkItem>(
-		() => createLinkItem(() => forceUpdate(this)),
+		() =>
+			createLinkItem(
+				() => this.host,
+				() => forceUpdate(this),
+			),
 		(item) => item.syncListeners(),
 		(item) => item.destroy(),
 	);

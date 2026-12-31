@@ -130,7 +130,7 @@ sequenceDiagram
 
     User->>Component: Klicke Button
     Component->>Component: handleClick()
-    Component->>EventSystem: Emittiere CustomEvent('click')
+    Component->>EventSystem: Löse click mit dem Komponentenwert aus
     EventSystem->>Framework: Fange Event ab
     Framework->>App: Rufe onClick-Handler auf
     App->>App: Führe Geschäftslogik aus
@@ -150,7 +150,7 @@ sequenceDiagram
 1. Nutzer klickt Button-Element
 2. Button's interner Klick-Handler wird ausgelöst
 3. Komponente validiert Klick (nicht deaktiviert, etc.)
-4. Komponente emittiert CustomEvent mit Typ-Information
+4. Komponente löst genau ein `click` am Host aus, mit dem Komponentenwert in `detail`
 5. Framework-Adapter (falls verwendet) fängt Event ab und ruft React/Angular/Vue-Handler auf
 6. Anwendung führt Geschäftslogik aus
 7. Anwendung kann Komponenten-Props aktualisieren, was Neu-Rendering auslöst

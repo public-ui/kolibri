@@ -781,6 +781,54 @@ from contents that should keep their characters, or escape the syntax markers wi
 The `@public-ui/kolibri-cli` migration tool removes remaining `_allowMarkdown` usages in v4 projects
 (see [Migration tool](#migration-tool)).
 
+## Host events behave like native events (5.1)
+
+From 5.1 on, the host of a component emits events like the native element it stands for: `kol-button`
+like a `<button>`, `kol-input-text` like an `<input>`. In 5.0, a listener on the host received some
+events twice, once as the native event and once as a KoliBri `CustomEvent`, and it received events
+that only described the inside of the component. The rules are in
+[ADR-021](./arc42/09-architecture-decisions.md).
+
+| Event at the host                                                | 5.0                                                                                    | From 5.1                                                                                                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `click`, `keydown`, `mousedown`                                  | native event and `CustomEvent`                                                         | one event                                                                                                                    |
+| `focus`, `blur`                                                  | several events, also for moves between inner elements, for example to the smart button | one `focus` when the focus enters the component, one `blur` when it leaves                                                   |
+| Type of the KoliBri event                                        | `CustomEvent`                                                                          | the native type, for example `PointerEvent` or `KeyboardEvent`, with its data such as `key`; the value stays in `detail`     |
+| Bubbling of `focus`, `blur`, `toggle` and the `close` of dialogs | bubbles                                                                                | does not bubble, like the native event; use `focusin` and `focusout` on a parent                                             |
+| `change` of a text field                                         | also when the focus moved to a button of the field or the field was cleared            | when the focus leaves the field or on Enter, before `blur`                                                                   |
+| `change` of `kol-single-select`                                  | when the focus leaves the field                                                        | at once with the choice, after `input`, like `kol-select`                                                                    |
+| `input` and `change` for a file dropped on `kol-input-file`      | `change` before `input`                                                                | `input` before `change`, as for a choice in the dialog                                                                       |
+| Events of `aria-hidden` controls                                 | arrived at the host, for example the steppers of `kol-input-number`                    | none; the field reports the new value with `input` and `change`                                                              |
+| `_on` callbacks                                                  | independent of the event at the host                                                   | called exactly when the event arrives at the host, except `_on.onClick` of `kol-split-button`: it belongs to the main button |
+| Value events of the pagination select                            | `input` and `change` at `kol-pagination` and `kol-table-stateful`                      | none; use `changepagesize`                                                                                                   |
+
+`_on.onClick` of `kol-button` is also called for the types `submit` and `reset`. Calling
+`preventDefault()` on a `click` now prevents the action of the component, for example the submit or the
+opening of `kol-accordion`. The `click` of the closer of `kol-alert` arrives at the host as well.
+
+Listeners that filter the duplicate with `instanceof CustomEvent` have to drop the filter: it does not
+match the native types, so the handler would never run.
+
+**Before:**
+
+```ts
+button.addEventListener('click', (event) => {
+	if (event instanceof CustomEvent) {
+		save(event.detail);
+	}
+});
+```
+
+**After:**
+
+```ts
+button.addEventListener('click', (event) => save(event.detail));
+```
+
+`kol-badge`, `kol-link`, `kol-select`, `kol-single-select`, `kol-skip-nav`, `kol-tree` and
+`kol-tree-item` have a `click()` method now. Like `focus()`, it acts on the primary interactive
+element and returns a promise.
+
 ## Custom lint rules are active by default
 
 The custom rules of `@public-ui/eslint-config` (the `kolibri` plugin) and of `@public-ui/stylelint-rules`

@@ -22,6 +22,7 @@ import type {
 } from '../../schema';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * The **Accordion** component is a collapsible menu. Clicking the header area — consisting of an icon and a heading — expands the content to reveal additional information. It is an interactive navigation element designed to present extensive content in a space-saving manner.
@@ -158,6 +159,10 @@ export class KolAccordion extends BaseWebComponent<CollapsibleApi> implements Cl
 	@delegateClick('ctaRef')
 	public click(): Promise<void> {
 		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

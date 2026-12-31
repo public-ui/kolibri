@@ -191,7 +191,9 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */
 	protected readonly handleTextInput = (event: Event): void => {
-		this._value = (event.target as HTMLInputElement).value;
+		this.enterValue(() => {
+			this._value = (event.target as HTMLInputElement).value;
+		});
 		this.handleInput(event);
 	};
 
@@ -199,14 +201,13 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 		this.handleChange(event, value);
 	};
 
-	protected readonly handleTextFocus = (event: FocusEvent): void => {
-		this.handleFocus(event);
+	protected readonly handleTextFocus = (): void => {
+		this.handleFocus();
 		this.counter.retriggerAria(this._value?.length ?? 0);
 	};
 
 	/** Enter submits the surrounding `kol-form`, like in a native form. */
 	protected readonly handleTextKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
 		this.counter.handleKeyDown(event, this.ctaRef.el?.value.length ?? 0);
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 	};
@@ -283,7 +284,6 @@ export abstract class BaseTextInputWebComponent<Api extends TextInputBaseApi> ex
 			ref: this.ctaRef,
 			onBlur: this.handleBlur,
 			onChange: this.handleTextChange,
-			onClick: this.handleClick,
 			onFocus: this.handleTextFocus,
 			onInput: this.handleTextInput,
 			onKeyDown: this.handleTextKeyDown,

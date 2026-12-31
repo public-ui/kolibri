@@ -375,9 +375,20 @@ When a component renders another component inside its own shadow DOM — the clo
 - `getFcProps(…)` returns the fully resolved FC props; call it once per render.
 - `syncListeners()` runs from `componentDidRender`, `destroy()` from `disconnectedCallback`.
 - A variable number of embedded instances (one action button per table row) goes through `createItemPool` (`item-pool.ts`): each render pass takes its items by key, and `endRender()` syncs them and destroys the ones the pass no longer used.
-- The KoliBri DOM events of the embedded component are dispatched on its FC root, where the embedded element used to be, so they bubble the same way.
+- An item calls the callbacks of its props and emits no DOM events of its own. Only the embedding element decides which events leave its host (see _Host Events_).
 
 **The reactivity boundary is the item.** An item keeps its own state in closures — the `aria-current` of a link item, the edited header cells of the table settings menu. Stencil cannot observe that state, so when it changes, the item calls the `requestRender` callback its factory takes (`() => forceUpdate(this)` in the embedding WC). That callback is the only sanctioned use of `forceUpdate`: data the web component owns itself is a `@State`, and the rendering follows the change without an explicit call.
+
+### Host Events
+
+The host of an interactive component emits events like the native element it stands for ([ADR-021](../../../docs/arc42/09-architecture-decisions.md)):
+
+- Every interactive component calls `connectHostEvents(this.host, options)` from `connectedCallback`. It listens on the shadow root, never on the host, and lets one `focus`, `blur` and `click` per action through.
+- An event with a component value is emitted with `dispatchHostEvent(host, type, value, nativeEvent)`. It has the native type, and the native event ends in the shadow root.
+- `keydown` is never copied: `passKeyDown` lets the native event reach the host. WebKit runs the default action of untrusted key events too, so a copy would move the focus twice on Tab.
+- `dispatchDomEvent` is for KoliBri events without a native counterpart, such as `changepage`.
+- A component that is not a form field passes `silenced: FIELD_EVENTS`.
+- `src/e2e/host-events.e2e.ts` compares every component with its native counterpart. A new interactive component gets a row there and in the event matrix of ADR-021.
 
 ### Schema Helper Layer
 

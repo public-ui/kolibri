@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
-import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
+import { callback, kolEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
 
 const COMPONENT_NAME = 'kol-combobox';
@@ -439,17 +439,15 @@ test.describe(COMPONENT_NAME, () => {
 			edit: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
 				kolEvent('change', TEST_VALUE),
 				callback('change', TEST_VALUE),
 				kolEvent('blur'),
 				callback('blur'),
-				nativeEvent('blur'),
 			],
-			click: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('click'), callback('click'), nativeEvent('click')],
-			keydown: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('keydown'), callback('keydown'), nativeEvent('keydown')],
+			click: [kolEvent('focus'), callback('focus'), kolEvent('click'), callback('click')],
+			keydown: [kolEvent('focus'), callback('focus'), kolEvent('keydown'), callback('keydown')],
 			touchedAfterBlur: true,
 			initialValue: undefined,
 			formData: [],
@@ -604,8 +602,11 @@ test.describe(COMPONENT_NAME, () => {
 
 			await page.keyboard.press('Tab');
 			await page.waitForChanges();
-			expect(await readEvents(page)).toEqual([['change', 'so']]);
+			// The focus is on the clear button, still inside the field.
+			expect(await readEvents(page)).toEqual([]);
 			expect(await isOpen(page)).toBe(false);
+			await page.keyboard.press('Tab');
+			expect(await readEvents(page)).toEqual([['change', 'so']]);
 			await expect(page.locator('input.kol-combobox__input')).toHaveValue('so');
 		});
 
@@ -658,12 +659,8 @@ test.describe(COMPONENT_NAME, () => {
 			await readEvents(page);
 			await page.locator('.kol-combobox__delete button').click();
 			await page.waitForChanges();
-			// The click commits the typed text first (native `change` of the input), then clears it.
-			expect(await readEvents(page)).toEqual([
-				['change', 'North'],
-				['input', ''],
-				['change', ''],
-			]);
+			// The focus stays in the field, so the `change` waits.
+			expect(await readEvents(page)).toEqual([['input', '']]);
 			expect([await isOpen(page), await getFocused(page)]).toEqual([false, 'input']);
 			expect(await page.locator('input.kol-combobox__input').inputValue()).toBe('');
 		});

@@ -3,7 +3,7 @@ import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
 import { testGetValidity } from '../../e2e/get-validity';
-import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
+import { callback, kolEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -190,6 +190,19 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await focusedIndex(page)).toBe(1);
 		});
 
+		test('focus() and click() do nothing while the field is disabled', async ({ page }) => {
+			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _disabled ${OPTIONS_ATTRIBUTE}></${COMPONENT_NAME}>`);
+
+			await page.locator(COMPONENT_NAME).evaluate(async (element: HTMLKolInputRadioElement) => {
+				await element.focus();
+				await element.click();
+			});
+			await page.waitForChanges();
+
+			expect(await focusedIndex(page)).toBe(-1);
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRadioElement) => element._value)).toBeNull();
+		});
+
 		test('click() without a selection selects the first enabled option', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" ${OPTIONS_ATTRIBUTE}></${COMPONENT_NAME}>`);
 
@@ -274,27 +287,26 @@ test.describe(COMPONENT_NAME, () => {
 			edit: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
-				nativeEvent('click'),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
 				kolEvent('change', TEST_VALUE),
 				callback('change', TEST_VALUE),
 				kolEvent('blur'),
 				callback('blur'),
-				nativeEvent('blur'),
 			],
 			click: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
-				nativeEvent('click'),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
 				kolEvent('change', TEST_VALUE),
 				callback('change', TEST_VALUE),
 			],
-			keydown: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('keydown'), callback('keydown'), nativeEvent('keydown')],
+			keydown: [kolEvent('focus'), callback('focus'), kolEvent('keydown'), callback('keydown')],
 			touchedAfterBlur: true,
 			initialValue: null,
 			formData: [],
@@ -314,27 +326,26 @@ test.describe(COMPONENT_NAME, () => {
 			edit: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
-				nativeEvent('click'),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('input', OBJECT_OPTIONS[0].value),
 				callback('input', OBJECT_OPTIONS[0].value),
 				kolEvent('change', OBJECT_OPTIONS[0].value),
 				callback('change', OBJECT_OPTIONS[0].value),
 				kolEvent('blur'),
 				callback('blur'),
-				nativeEvent('blur'),
 			],
 			click: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
-				nativeEvent('click'),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('input', OBJECT_OPTIONS[0].value),
 				callback('input', OBJECT_OPTIONS[0].value),
 				kolEvent('change', OBJECT_OPTIONS[0].value),
 				callback('change', OBJECT_OPTIONS[0].value),
 			],
-			keydown: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('keydown'), callback('keydown'), nativeEvent('keydown')],
+			keydown: [kolEvent('focus'), callback('focus'), kolEvent('keydown'), callback('keydown')],
 			touchedAfterBlur: true,
 			initialValue: null,
 			formData: [],

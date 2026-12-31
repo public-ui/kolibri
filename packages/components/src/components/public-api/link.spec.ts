@@ -2,7 +2,7 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-link` (18 props plus `focus()`). `kol-link` has no public `_role`: the
+ * Pinned public API of `kol-link` (18 props plus `focus()` and `click()`). `kol-link` has no public `_role`: the
  * role exists only as an internal `LinkFC` render prop.
  */
 const KOL_LINK_PUBLIC_API: PublicApiContract = {
@@ -111,6 +111,12 @@ const KOL_LINK_PUBLIC_API: PublicApiContract = {
 		type: 'VariantClassNamePropType',
 		required: false,
 		doc: 'Defines which variant should be used for presentation.',
+	},
+	click: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Clicks the primary interactive element inside this component.',
 	},
 	focus: {
 		kind: 'method',

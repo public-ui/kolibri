@@ -21,15 +21,8 @@ export type CardApi = ApiFromConfig<
 	typeof cardPropsConfig,
 	{
 		Callbacks: {
-			/**
-			 * `blur` and `focus` belong to the heading link — the only element the card's own
-			 * `_on` callbacks describe. `close` is the close button's click. The web component
-			 * implements all three; the FC-facing `CardFCProps` decides which of them a composer
-			 * may omit.
-			 */
-			blur: (event: FocusEvent) => void;
+			/** The close button's click. */
 			close: (event: MouseEvent) => void;
-			focus: (event: FocusEvent) => void;
 		};
 		Methods: {
 			click: () => void;

@@ -60,6 +60,7 @@ import { devHint, trimLabel } from '../../schema';
 import { Callback } from '../../schema/enums';
 import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props/aria-labelledby';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { BaseTableStatelessWebComponent } from '../table-stateless/base';
 
 const PAGINATION_OPTIONS = [10, 20, 50, 100];
@@ -389,6 +390,10 @@ export class KolTableStateful extends BaseTableStatelessWebComponent implements 
 		this.initializeSort(this.headers);
 		this.updateSortedData();
 		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

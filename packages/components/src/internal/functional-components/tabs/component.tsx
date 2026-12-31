@@ -51,14 +51,14 @@ export const TabsFC: FC<FunctionalComponentProps<TabsApi>> = (props) => {
 			<div class={BEM_CLASS_TABS__BUTTON_GROUP}>
 				{/* The tab buttons inside are focusable; the tab list itself is not part of the tab order. */}
 				<div aria-label={label} class={BEM_CLASS_TABS__TABLIST} role="tablist" tabIndex={-1} onKeyDown={handleKeyDown} onFocusout={handleFocusOut}>
-					{tabButtons.map(({ buttonProps, refBox }) => (
-						<div class={BEM_CLASS_TABS__TAB} ref={refBox}>
+					{tabButtons.map(({ buttonProps }) => (
+						<div class={BEM_CLASS_TABS__TAB}>
 							<ButtonFC {...buttonProps} />
 						</div>
 					))}
 				</div>
 				{hasCreateButton && (
-					<div class={BEM_CLASS_TABS__BUTTON_CREATE} ref={createButton.refBox}>
+					<div class={BEM_CLASS_TABS__BUTTON_CREATE}>
 						<ButtonFC {...createButton.buttonProps} />
 					</div>
 				)}

@@ -21,6 +21,7 @@ import type {
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * The **Alert** component provides visual feedback to users. It consists of a color-coded container, a heading, content text, and an icon. The icon used and the color scheme depend on the `_type` of the alert.
@@ -143,6 +144,10 @@ export class KolAlert extends BaseWebComponent<AlertApi> implements WebComponent
 		this.applyProp(alertVariantProp, value);
 	}
 
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
+	}
+
 	public componentWillLoad(): void {
 		this.watchAlert(this._alert);
 		this.watchHasCloser(this._hasCloser);
@@ -170,9 +175,7 @@ export class KolAlert extends BaseWebComponent<AlertApi> implements WebComponent
 		this.watchAlert(false);
 	};
 
-	private readonly handleCloserClick = (event: MouseEvent): void => {
-		// Closer clicks must not reach listeners on the alert host.
-		event.stopPropagation();
+	private readonly handleCloserClick = (): void => {
 		this.closerTooltipBehavior.hideTooltip();
 		this.getRenderProp('on').onClose?.(new Event('Close'));
 		if (this.host) {

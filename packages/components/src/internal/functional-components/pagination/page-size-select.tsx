@@ -18,8 +18,8 @@ export type PageSizeSelectInput = {
 /**
  * The page size select of a pagination: the select field of `kol-select`, rendered into the shadow root
  * of the element that renders the pagination (`kol-pagination`, `kol-table-stateful`) instead of an
- * element of its own. That element receives the KoliBri events of the select and frames its focus, so
- * moving the focus from the select to a page button sends no blur.
+ * element of its own. That element frames its focus, so moving the focus from the select to a page
+ * button sends no blur.
  *
  * Without an element of its own, the class does what Stencil does for one: the first `render` applies
  * the props in the load order of `kol-select`; each later `render` applies the props that changed, like
@@ -98,6 +98,9 @@ export class PageSizeSelect extends BaseSelectWebComponent {
 	protected getShortKeyProp(): ShortKeyPropType | undefined {
 		return undefined;
 	}
+
+	/** The embedding element is no form field: only the `_on` callbacks receive the value events of the select. */
+	protected emit(): void {}
 
 	/** Call from `componentDidRender` of the embedding element. */
 	public sync(): void {

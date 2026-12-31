@@ -3,7 +3,6 @@ import { getFeatureFlag } from 'adopted-style-sheets';
 import type { AlignPropType, IconsPropType, InternalButtonProps, LabelPropType, PopoverButtonProps } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import {
 	buttonTypeProp,
 	disabledProp,
@@ -58,12 +57,6 @@ export type PopoverButtonItem = {
 export type PopoverButtonItemOptions = {
 	/** Whether the toggle button starts disabled. */
 	disabled?: boolean;
-	/**
-	 * Element the synthetic `KolEvent` DOM events are dispatched on, an ancestor of the button inside
-	 * the embedding component's shadow DOM; they bubble out to the consumer from there. Defaults to
-	 * the `.kol-popover-button` root.
-	 */
-	getEventTarget?: () => HTMLElement | undefined;
 	/** Element the theme-scoped `buttonVariantDefault` feature flag is resolved against. */
 	getFlagHost: () => HTMLElement | undefined;
 	/** Reads the embedding component's reactive open state. */
@@ -85,7 +78,6 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLButtonElement>();
 	let popoverElement: HTMLDivElement | undefined;
-	let rootElement: HTMLElement | undefined;
 
 	const props = buildDefaultPropsFromConfig(popoverButtonPropsConfig);
 
@@ -135,26 +127,14 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 	props.ariaDescriptionId = createUniqueId('aria-description');
 	props.popoverId = createUniqueId('popover');
 
-	const dispatch = (event: KolEvent): void => {
-		const target = options.getEventTarget ? options.getEventTarget() : rootElement;
-		if (target) {
-			dispatchDomEvent(target, event);
-		}
-	};
-
 	const handleToggle = (event: Event): void => {
 		options.setOpen((event as ToggleEvent).newState === 'open');
 	};
 
-	props.handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
+	props.handleClick = (): void => {
 		tooltipBehavior.hideTooltip();
 		popoverBehavior.setShow(!options.getOpen());
-		dispatch(KolEvent.click);
 	};
-	props.handleMouseDown = (): void => dispatch(KolEvent.mousedown);
-	props.handleFocus = (): void => dispatch(KolEvent.focus);
-	props.handleBlur = (): void => dispatch(KolEvent.blur);
 
 	props.refButton = (element?: HTMLButtonElement): void => {
 		ctaRef(element);
@@ -165,10 +145,6 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 		popoverBehavior.setPopoverElementRef(element);
 	};
 	props.refTooltip = tooltipBehavior.setTooltipElementRef;
-
-	const refRoot = (element?: HTMLElement): void => {
-		rootElement = element;
-	};
 
 	const loadTooltip = (): void => {
 		tooltipBehavior.componentWillLoad({
@@ -214,7 +190,7 @@ export const createPopoverButtonItem = (options: PopoverButtonItemOptions): Popo
 			if (popoverButtonProps) {
 				applyPopoverButtonProps(popoverButtonProps);
 			}
-			return { ...props, popoverOpen: options.getOpen(), ref: refRoot } as PopoverButtonFCProps;
+			return { ...props, popoverOpen: options.getOpen() } as PopoverButtonFCProps;
 		},
 		hide: (): void => popoverBehavior.setShow(false),
 		setDisabled: applyDisabled,

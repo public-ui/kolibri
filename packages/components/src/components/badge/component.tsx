@@ -11,6 +11,7 @@ import type { PropsConfigShape, WebComponentInterface } from '../../internal/fun
 import { TooltipBehavior } from '../../internal/functional-components/tooltip/behavior';
 import { colorProp, labelWithExpertSlotProp, smartButtonProp, spanIconsProp } from '../../internal/props';
 import type {
+	ClickableElement,
 	FocusableElement,
 	InternalButtonProps,
 	KolFocusOptions,
@@ -21,8 +22,9 @@ import type {
 } from '../../schema';
 import { featureHint, objectObjectHandler, setEventTarget } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 featureHint(`[KolBadge] Optimierung des _color-Properties (rgba, rgb, hex usw.).`);
 
@@ -39,7 +41,7 @@ featureHint(`[KolBadge] Optimierung des _color-Properties (rgba, rgb, hex usw.).
 	},
 	shadow: true,
 })
-export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableElement, WebComponentInterface<BadgeApi> {
+export class KolBadge extends BaseWebComponent<BadgeApi> implements ClickableElement, FocusableElement, WebComponentInterface<BadgeApi> {
 	@Element()
 	protected readonly host?: HTMLKolBadgeElement;
 
@@ -122,6 +124,19 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 		return Promise.resolve();
 	}
 
+	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
+	}
+
 	public componentWillLoad(): void {
 		// A badge without `_smartButton` renders no button at all, so the seeded default must not
 		// survive initialization — see `applySmartButton`.
@@ -165,7 +180,6 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 	}
 
 	private readonly handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
 		this.tooltipBehavior.hideTooltip();
 
 		const onClick = this.smartButtonProps?.on.onClick;
@@ -175,29 +189,23 @@ export class KolBadge extends BaseWebComponent<BadgeApi> implements FocusableEle
 		}
 
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.click);
+			dispatchHostEvent(this.host, KolEvent.click, null, event);
 		}
 	};
 
 	private readonly handleMouseDown = (event: MouseEvent): void => {
 		this.smartButtonProps?.on.onMouseDown?.(event);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.mousedown);
+			dispatchHostEvent(this.host, KolEvent.mousedown, null, event);
 		}
 	};
 
 	private readonly handleFocus = (event: FocusEvent): void => {
 		this.smartButtonProps?.on.onFocus?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.focus);
-		}
 	};
 
 	private readonly handleBlur = (event: FocusEvent): void => {
 		this.smartButtonProps?.on.onBlur?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.blur);
-		}
 	};
 
 	public render(): JSX.Element {

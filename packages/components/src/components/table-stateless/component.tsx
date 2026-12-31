@@ -19,6 +19,7 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { validateAriaLabelledby, type AriaLabelledbyPropType } from '../../schema/props/aria-labelledby';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { BaseTableStatelessWebComponent } from './base';
 
 @Component({
@@ -170,6 +171,10 @@ export class KolTableStateless extends BaseTableStatelessWebComponent implements
 	@Watch('_variant')
 	public watchVariant(value?: VariantClassNamePropType): void {
 		this.applyVariant(value);
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

@@ -76,7 +76,7 @@ Isolation der Komponenten-Implementierung von externem Code. Erreicht durch Shad
 Open-Source-Lizenz, die von KoliBri verwendet wird (Version 1.2).
 
 **Event**
-Signal, das von Komponente emittiert wird, wenn etwas passiert (Klick, Änderung, etc.). KoliBri verwendet CustomEvent API.
+Signal, das von Komponente emittiert wird, wenn etwas passiert (Klick, Änderung, etc.). Events mit nativem Gegenstück haben den nativen Typ, KoliBri-Events ohne Gegenstück sind `CustomEvent`s.
 
 ## F
 

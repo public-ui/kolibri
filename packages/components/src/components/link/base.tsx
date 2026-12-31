@@ -55,7 +55,7 @@ import type {
 } from '../../schema';
 import { setEventTarget } from '../../schema';
 import { createCtaRef } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
 
 /**
  * Shared orchestrator implementation for every custom element that renders `LinkFC`:
@@ -150,7 +150,7 @@ export abstract class BaseLinkWebComponent extends BaseWebComponent<LinkApi> {
 			on.onClick(event, href);
 		}
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.click, href);
+			dispatchHostEvent(this.host, KolEvent.click, href, event);
 		}
 	};
 

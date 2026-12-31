@@ -15,13 +15,6 @@ export const splitButtonPropsConfig = {} as const satisfies PropsConfigShape;
 export type SplitButtonApi = ApiFromConfig<
 	typeof splitButtonPropsConfig,
 	{
-		Refs: {
-			/**
-			 * The box around the dropdown. It carries the consumer class of the popover button and is
-			 * the element the popover button's synthetic `KolEvent` DOM events are dispatched on.
-			 */
-			dropdown: HTMLDivElement;
-		};
 		States: {
 			/** Fully resolved props for the primary `ButtonFC`. */
 			buttonProps: FunctionalComponentProps<ButtonApi>;
