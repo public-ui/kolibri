@@ -556,9 +556,9 @@ A KoliBri component renders its native controls inside a shadow root. Some rende
 **Decision:**
 For every event at the host, a component behaves as if the host were the native element it stands for (`kol-button` a `<button>`, `kol-input-text` an `<input>`). How many native elements the shadow root holds is invisible from outside. The rule applies to DOM event listeners on the host and to the `_on` callbacks alike.
 
-1. **One action, one event.** A listener on the host receives each event once. Where KoliBri emits an event of its own, this event remains and carries the component value in `detail`; the native event of the same name is stopped inside the shadow root. Events without a KoliBri counterpart, such as `focusin` and `focusout`, stay native. The KoliBri event keeps the native behaviour: `focus` and `blur` do not bubble, and `preventDefault()` prevents the native default action, for example the navigation of a link.
+1. **One action, one event.** A listener on the host receives each event once. Where KoliBri emits an event of its own, this event remains and carries the component value in `detail`; the native event of the same name is stopped inside the shadow root. Events without a KoliBri counterpart, such as `focusin` and `focusout`, stay native. The KoliBri event takes over the data of the native event, such as `key`, `relatedTarget` and pointer coordinates, and keeps its behaviour: `focus` and `blur` do not bubble, and `preventDefault()` prevents the native default action, for example the navigation of a link.
 2. **Focus belongs to the host.** `focus` and `focusin` are emitted when the focus enters the host from outside, `blur` and `focusout` when it leaves the host. A focus move between elements inside the shadow root emits none of them. This holds for keyboard, pointer and programmatic focus moves, and regardless of the inner element the focus enters or leaves through.
-3. **`relatedTarget`** names the element outside the host that the focus comes from or goes to, as far as the platform exposes it. It is available on `focusin` and `focusout`, not on the KoliBri events `focus` and `blur`.
+3. **`relatedTarget`** names the element outside the host that the focus comes from or goes to, as far as the platform exposes it.
 4. **A click always counts.** A click on any interactive element of the component is one `click` at the host.
 5. **Except on hidden controls.** A click on an interactive element that is `aria-hidden` emits no `click` at the host. What the click does still reports itself: a changed value emits `input` and `change`.
 6. **Value events follow the value.** `input` and `change` are emitted when the native element would emit them, no matter which inner element changed the value.
@@ -661,7 +661,8 @@ Example, search field with a clear button:
 - ✅ Consumers, form libraries and framework adapters can treat a component like the native element.
 - ✅ Changing the inner structure of a component does not change its events.
 - ✅ `event.detail` keeps carrying the component value.
-- ❌ KoliBri events are `CustomEvent`s without native data such as `key`, `relatedTarget` or pointer coordinates. Listeners outside the component, for example global shortcuts on `document`, do not get the pressed key.
+- ✅ Listeners outside the component, for example global shortcuts on `document`, still get the pressed key.
+- ❌ `detail` carries the component value, not the click count of a native `click`.
 - ❌ Listeners in the capture phase still see the native event, because they run before the component can stop it.
 - ❌ Events of single inner controls are not observable through the host events.
 - ❌ Listeners that rely on today's duplicate or inner events change their behaviour.
