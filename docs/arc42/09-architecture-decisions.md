@@ -556,7 +556,7 @@ A KoliBri component renders its native controls inside a shadow root. Some rende
 **Decision:**
 For every event at the host, a component behaves as if the host were the native element it stands for (`kol-button` a `<button>`, `kol-input-text` an `<input>`). How many native elements the shadow root holds is invisible from outside. Where an `_on` callback exists for an event, it is called exactly when the event arrives at the host.
 
-1. **One action, one event.** A listener on the host receives each event once. Where KoliBri emits an event of its own, this event remains and carries the component value in `detail`; the native event of the same name is stopped inside the shadow root. Events without a KoliBri counterpart, such as `focusin` and `focusout`, stay native. The KoliBri event takes over the data of the native event, such as `key`, `relatedTarget` and pointer coordinates, and keeps its behaviour: `focus` and `blur` do not bubble, and `preventDefault()` prevents the native default action, for example the navigation of a link.
+1. **One action, one event.** A listener on the host receives each event once. Where KoliBri emits an event of its own, this event remains and carries the component value in `detail`; the native event of the same name is stopped inside the shadow root. Events without a KoliBri counterpart, such as `focusin` and `focusout`, stay native. The KoliBri event is a real event of the native type (`FocusEvent`, `PointerEvent`, `MouseEvent`, `KeyboardEvent`, `InputEvent`, `Event`), not a `CustomEvent`. It takes over the data of the native event, such as `key`, `relatedTarget` and pointer coordinates, and keeps its behaviour: `focus` and `blur` do not bubble, and `preventDefault()` prevents the native default action, for example the navigation of a link.
 2. **Focus belongs to the host.** `focus` and `focusin` are emitted when the focus enters the host from outside, `blur` and `focusout` when it leaves the host. A focus move between elements inside the shadow root emits none of them. This holds for keyboard, pointer and programmatic focus moves, and regardless of the inner element the focus enters or leaves through. It also holds for containers such as tabs and pagination.
 3. **`relatedTarget`** names the element outside the host that the focus comes from or goes to, as far as the platform exposes it.
 4. **A click counts once.** A click on an interactive element of the component or on its label is one `click` at the host. A click on a part that cannot be operated, such as the hint, is none.
@@ -564,6 +564,27 @@ For every event at the host, a component behaves as if the host were the native 
 6. **Value events follow the native timing.** `input` and `change` are emitted when the native element would emit them, no matter which inner element changed the value. Clearing a search field emits `input` at once and `change` only when the focus leaves the field.
 7. **Disabled** means no `click`, no focus and no value events, like the native `disabled` attribute. It also holds for links, although a native `<a>` cannot be disabled.
 8. **Slotted content** is not part of the component's inside. Its events bubble through the host as they do through a native container; `focus` and `blur` do not bubble, so the host does not get them from slotted content.
+9. **At most one primary element.** By definition every component has at most one primary interactive element. `host.focus()` and `host.click()` act on exactly this element and trigger the same events as operating it by hand: one `focus` and `focusin`, or one `click`. Unlike the native methods they are asynchronous. If the element is disabled, they do nothing.
+
+Primary element where it is not obvious:
+
+| Component                      | Primary element                                                  |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `kol-tabs`                     | the selected tab                                                 |
+| `kol-input-radio`              | the selected option, otherwise the first one that can be focused |
+| `kol-toolbar`                  | the currently active entry                                       |
+| `kol-input-range`              | the number field                                                 |
+| Fields with extra buttons      | the input                                                        |
+| `kol-split-button`             | the main button, not the toggle                                  |
+| `kol-accordion`, `kol-details` | the heading button                                               |
+| `kol-badge`                    | the smart button                                                 |
+| `kol-card`                     | the link of the card, not the closer                             |
+| `kol-tree`, `kol-skip-nav`     | the first entry                                                  |
+
+Components without a primary element, for example `kol-pagination`, `kol-nav` and the tables, have neither method.
+
+**Validity:**
+The rules apply from version 5.1 and count as a bug fix, since the host events of 5.0 contradict the native behaviour the components stand for. Changes that consumers notice are listed in the migration notes.
 
 Example, search field with a clear button:
 
@@ -668,7 +689,7 @@ Example, search field with a clear button:
 - ❌ Listeners in the capture phase still see the native event, because they run before the component can stop it.
 - ❌ Events of single inner controls are not observable through the host events.
 - ❌ Listeners that rely on today's duplicate or inner events change their behaviour.
-- ✅ One shared e2e test that runs through the event matrix covers all components.
+- ✅ One shared e2e test that runs through the event matrix covers all components. It compares each component with its native counterpart in the same browser, because browsers differ, for example in whether a click focuses a button.
 
 **Alternatives Considered:**
 

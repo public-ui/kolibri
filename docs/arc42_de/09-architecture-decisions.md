@@ -550,7 +550,7 @@ Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manc
 **Entscheidung:**
 Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das native Element, für das er steht (`kol-button` ein `<button>`, `kol-input-text` ein `<input>`). Wie viele native Elemente im Shadow Root liegen, ist von außen nicht sichtbar. Wo es zu einem Event einen `_on`-Callback gibt, wird er genau dann aufgerufen, wenn das Event am Host ankommt.
 
-1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal. Wo KoliBri ein eigenes Event feuert, bleibt dieses und trägt den Komponentenwert in `detail`; das gleichnamige native Event wird im Shadow Root gestoppt. Events ohne KoliBri-Gegenstück wie `focusin` und `focusout` bleiben nativ. Das KoliBri-Event übernimmt die Daten des nativen Events wie `key`, `relatedTarget` und Zeigerkoordinaten und behält dessen Verhalten: `focus` und `blur` steigen nicht auf, und `preventDefault()` verhindert die native Standardaktion, zum Beispiel die Navigation eines Links.
+1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal. Wo KoliBri ein eigenes Event feuert, bleibt dieses und trägt den Komponentenwert in `detail`; das gleichnamige native Event wird im Shadow Root gestoppt. Events ohne KoliBri-Gegenstück wie `focusin` und `focusout` bleiben nativ. Das KoliBri-Event ist ein echtes Event des nativen Typs (`FocusEvent`, `PointerEvent`, `MouseEvent`, `KeyboardEvent`, `InputEvent`, `Event`), kein `CustomEvent`. Es übernimmt die Daten des nativen Events wie `key`, `relatedTarget` und Zeigerkoordinaten und behält dessen Verhalten: `focus` und `blur` steigen nicht auf, und `preventDefault()` verhindert die native Standardaktion, zum Beispiel die Navigation eines Links.
 2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht. Es gilt auch für Container wie Tabs und Pagination.
 3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt.
 4. **Ein Klick zählt einmal.** Ein Klick auf ein interaktives Element der Komponente oder auf dessen Beschriftung ist ein `click` am Host. Ein Klick auf einen nicht bedienbaren Teil wie den Hinweistext ist keiner.
@@ -558,6 +558,27 @@ Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das
 6. **Wert-Events folgen dem nativen Zeitpunkt.** `input` und `change` feuern, wenn das native Element sie feuern würde, egal welches innere Element den Wert geändert hat. Das Leeren eines Suchfelds feuert sofort `input` und erst beim Verlassen des Feldes `change`.
 7. **Deaktiviert** heißt: kein `click`, kein Fokus und keine Wert-Events, wie beim nativen Attribut `disabled`. Das gilt auch für Links, obwohl ein natives `<a>` nicht deaktiviert werden kann.
 8. **Inhalt in Slots** gehört nicht zum Inneren der Komponente. Seine Events steigen durch den Host auf wie durch einen nativen Container; `focus` und `blur` steigen nicht auf, der Host erhält sie aus Slot-Inhalt also nicht.
+9. **Höchstens ein primäres Element.** Jede Komponente hat per Definition höchstens ein primäres interaktives Element. `host.focus()` und `host.click()` wirken genau auf dieses Element und lösen dieselben Events aus wie die Bedienung von Hand: ein `focus` und `focusin` bzw. ein `click`. Anders als die nativen Methoden sind sie asynchron. Ist das Element deaktiviert, tun sie nichts.
+
+Primäres Element, wo es nicht offensichtlich ist:
+
+| Komponente                        | Primäres Element                                      |
+| --------------------------------- | ----------------------------------------------------- |
+| `kol-tabs`                        | der ausgewählte Tab                                   |
+| `kol-input-radio`                 | die ausgewählte Option, sonst die erste fokussierbare |
+| `kol-toolbar`                     | der gerade aktive Eintrag                             |
+| `kol-input-range`                 | das Zahlenfeld                                        |
+| Felder mit zusätzlichen Schaltern | die Eingabe                                           |
+| `kol-split-button`                | der Hauptschalter, nicht der Umschalter               |
+| `kol-accordion`, `kol-details`    | der Schalter in der Überschrift                       |
+| `kol-badge`                       | der Smart-Button                                      |
+| `kol-card`                        | der Link der Karte, nicht der Schließen-Schalter      |
+| `kol-tree`, `kol-skip-nav`        | der erste Eintrag                                     |
+
+Komponenten ohne primäres Element, zum Beispiel `kol-pagination`, `kol-nav` und die Tabellen, haben keine der beiden Methoden.
+
+**Gültigkeit:**
+Die Regeln gelten ab Version 5.1 und zählen als Fehlerbehebung, weil die Host-Events von 5.0 dem nativen Verhalten widersprechen, für das die Komponenten stehen. Was Konsumenten bemerken, steht in den Migrationshinweisen.
 
 Beispiel, Suchfeld mit Schalter zum Leeren:
 
@@ -662,7 +683,7 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 - ❌ Listener in der Capture-Phase sehen das native Event weiterhin, weil sie laufen, bevor die Komponente es stoppen kann.
 - ❌ Events einzelner innerer Controls sind über die Host-Events nicht beobachtbar.
 - ❌ Listener, die sich auf die heutigen doppelten oder inneren Events verlassen, ändern ihr Verhalten.
-- ✅ Ein gemeinsamer E2E-Test, der die Event-Matrix durchläuft, deckt alle Komponenten ab.
+- ✅ Ein gemeinsamer E2E-Test, der die Event-Matrix durchläuft, deckt alle Komponenten ab. Er vergleicht jede Komponente mit ihrem nativen Gegenstück im selben Browser, weil Browser sich unterscheiden, zum Beispiel darin, ob ein Klick einen Button fokussiert.
 
 **Betrachtete Alternativen:**
 
