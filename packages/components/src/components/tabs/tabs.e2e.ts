@@ -53,6 +53,20 @@ test.describe('kol-tabs', () => {
 		});
 	});
 
+	test.describe('Focus', () => {
+		test('the tab list itself does not take focus', async ({ page }) => {
+			await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS)}' _label="Tabs">
+				<div slot="tab-0">Contents of Tab 1</div>
+				<div slot="tab-1">Contents of Tab 2</div>
+			</kol-tabs>`);
+			const tablist = page.locator('kol-tabs').getByRole('tablist');
+
+			await tablist.evaluate((element: HTMLElement) => element.focus());
+
+			await expect(tablist).not.toBeFocused();
+		});
+	});
+
 	test.describe('Dynamic Tabs', () => {
 		test('should update tabs when _tabs prop changes', async ({ page }) => {
 			await page.setContent(`<kol-tabs _tabs='${JSON.stringify(TABS)}' _label="Tabs">
