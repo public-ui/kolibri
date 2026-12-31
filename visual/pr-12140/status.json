@@ -1,0 +1,92 @@
+{
+	"schema": 1,
+	"state": "pending",
+	"description": "18 changed – 0 of 18 approved, review pending",
+	"computedAt": "2026-12-31T16:42:52.367Z",
+	"pr": 12140,
+	"head": "1719a2711b03da9c2fad2ab6d271fb9cf0ae6429",
+	"digest": "sha256:a149d4de17184691f38ef44dcd8d7b1484158ba4a7e8e18500483b833257b538",
+	"counts": {
+		"changes": 18,
+		"open": 18,
+		"approved": 0,
+		"rejected": 0,
+		"routeErrors": 0,
+		"errorItems": 0
+	},
+	"reviewers": [],
+	"items": {
+		"theme-bwst/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-bwst/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-default/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-desy/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-ecl/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"theme-kern/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/card-basic--basic-320": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/card-image--basic": {
+			"state": "open",
+			"notes": []
+		},
+		"unstyled/card-image--basic-320": {
+			"state": "open",
+			"notes": []
+		}
+	}
+}
