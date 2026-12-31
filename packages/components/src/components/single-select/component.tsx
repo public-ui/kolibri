@@ -101,19 +101,20 @@ import { FIELD_EVENTS, type HostEventsOptions } from '../../utils/host-events';
  *   label: a selection is a deliberate action, Enter on the active option or a click.
  * - **Choose**: The arrow keys, Home, End, PageUp and PageDown move the active option and skip
  *   disabled options; Enter accepts the active option, closes the picker and puts the focus on the
- *   trigger, like Escape does. Clicking an option accepts it the same way. ArrowLeft and ArrowRight
- *   return the visual focus from the active option to the filter field, typing does the same.
- * - **Remove**: The clear button of the trigger removes the selection: it reports `input` with
- *   `null` right away, opens the picker with the focus in the filter field, and reports the
- *   matching `change` when the focus leaves the field. The delete key does the same: on the
+ *   trigger, like Escape does. Clicking an option accepts it the same way. The choice reports
+ *   `input` and `change` right away, like a native `<select>`. ArrowLeft and ArrowRight return the
+ *   visual focus from the active option to the filter field, typing does the same.
+ * - **Remove**: The clear button of the trigger removes the selection: it reports `input` and
+ *   `change` with `null` right away and opens the picker with the focus in the filter field. The
+ *   delete key does the same: on the
  *   trigger always, and in the filter field while the filter text is empty. The clear button of
  *   the filter row empties the filter text only, and by pointer only — the delete key is its
  *   keyboard equivalent, so the button stays out of the tab order.
  * - **Leave**: Tab and Shift+Tab close the picker and put the focus on the trigger itself — the
  *   popup is excluded from the tab sequence, so the next Tab reaches the next interactive element
  *   of the page (APG combobox, WCAG 2.4.3 Focus Order, https://www.w3.org/TR/WCAG22/#focus-order).
- *   When the focus really leaves the field, the filter text is discarded, the trigger shows the
- *   label of the selected option again and a pending `change` is reported once. The field box
+ *   When the focus really leaves the field, the filter text is discarded and the trigger shows the
+ *   label of the selected option again. The field box
  *   keeps its visible focus indicator while the filter field holds the keyboard focus (WCAG 2.4.7
  *   Focus Visible, https://www.w3.org/TR/WCAG22/#focus-visible). A form `reset` restores the value
  *   the field carried when it loaded, silently. Without a value the field starts empty.
