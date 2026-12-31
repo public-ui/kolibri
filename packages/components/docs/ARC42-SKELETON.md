@@ -385,6 +385,7 @@ The host of an interactive component emits events like the native element it sta
 
 - Every interactive component calls `connectHostEvents(this.host, options)` from `connectedCallback`. It listens on the shadow root, never on the host, and lets one `focus`, `blur` and `click` per action through.
 - An event with a component value is emitted with `dispatchHostEvent(host, type, value, nativeEvent)`. It has the native type, and the native event ends in the shadow root.
+- `keydown` is never copied: `passKeyDown` lets the native event reach the host. WebKit runs the default action of untrusted key events too, so a copy would move the focus twice on Tab.
 - `dispatchDomEvent` is for KoliBri events without a native counterpart, such as `changepage`.
 - A component that is not a form field passes `silenced: FIELD_EVENTS`.
 - `src/e2e/host-events.e2e.ts` compares every component with its native counterpart. A new interactive component gets a row there and in the event matrix of ADR-021.

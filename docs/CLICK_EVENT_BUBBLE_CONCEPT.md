@@ -58,7 +58,7 @@ Löst am Host ein Event des nativen Typs aus:
 
 - Klasse, `bubbles`, `cancelable` und `composed` entsprechen dem nativen Event. Aus `nativeEvent` werden die Daten übernommen, z. B. Koordinaten und `key`.
 - `detail` trägt den Komponentenwert (z. B. `_value` bei Buttons, `_href` bei Links).
-- Das native Event gleichen Namens verlässt den Shadow Root nicht.
+- Das native Event gleichen Namens verlässt den Shadow Root nicht. Ausgenommen ist `keydown`, das selbst den Host erreicht (ADR-021, Regel 1).
 - `preventDefault()` am Host-Event verhindert die Standardaktion des nativen Events. Der Rückgabewert ist dann `false`.
 
 ### `dispatchDomEvent(target, event, detail)` — `packages/components/src/utils/events.ts`
