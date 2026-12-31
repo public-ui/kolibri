@@ -1,9 +1,14 @@
-name: PR-Preview - Deploy
+name: PR-Preview
+
+# Builds the presentation sample per pull request and publishes it as its own preview branch,
+# like the Fink Design System does. The raw.githack.com link is posted as an upsert comment on
+# the pull request; the branch - and with it the preview - is deleted when the pull request
+# closes or merges. The preview never touches the shared gh-pages branch, so it cannot collide
+# with the visual reviews and benchmarks published there.
 
 on:
-  workflow_dispatch:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, closed]
     paths-ignore:
       - '*.md'
       - '**/*.md'
@@ -20,7 +25,7 @@ on:
       - '*.svg'
 
 concurrency:
-  group: 'workflow-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}'
+  group: preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 permissions:
@@ -28,20 +33,16 @@ permissions:
   pull-requests: write
 
 jobs:
-  deploy:
-    # The GITHUB_TOKEN is read-only on fork pull requests, so pushing to gh-pages would fail with
-    # a 403. Secrets are unavailable on fork pull requests as well, so previews cannot be made
-    # to work from there.
-    if: github.event.pull_request.head.repo.fork == false
+  build:
+    # The GITHUB_TOKEN is read-only on fork pull requests, so pushing the preview branch would
+    # fail with a 403. Their preview is skipped; the cleanup job then has nothing to remove.
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.fork == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-
-      - name: Get short SHA
-        id: sha
-        run: echo "short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
       - name: Install Node.js
         uses: actions/setup-node@v7
@@ -69,55 +70,69 @@ jobs:
       - name: Install
         run: pnpm ci
 
+      # The sample builds with base: './', so the preview works under any serving path.
       - name: Build
         run: pnpm --filter @public-ui/presentation... build
 
-      - name: Ensure .nojekyll at gh-pages root
-        run: mkdir -p /tmp/nojekyll-root && touch /tmp/nojekyll-root/.nojekyll
-
-      # force: false – several workflows push to gh-pages concurrently (previews, visual reviews,
-      # benchmarks); a forced push would silently drop another workflow's commit. The action
-      # rebases and retries instead.
-      - name: Deploy .nojekyll to gh-pages root
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Update the preview branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          folder: /tmp/nojekyll-root
-          branch: gh-pages
-          clean: false
-          force: false
-          attempt-limit: 10
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: preview-pr-${{ github.event.pull_request.number }}
+          publish_dir: packages/samples/presentation/dist
+          force_orphan: true
+          commit_message: 'Preview: PR #${{ github.event.pull_request.number }} @ ${{ github.event.pull_request.head.sha }}'
 
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: packages/samples/presentation/dist
-          target-folder: pr-${{ github.event.pull_request.number }}
-          branch: gh-pages
-          clean: true
-          force: false
-          attempt-limit: 10
-
-      - name: Post PR comment
+      - name: Post the preview link (upsert)
         uses: actions/github-script@v9
         with:
           script: |
-            const marker = '<!-- gh-pages-preview -->';
-            const pr = context.issue.number;
-            const sha = '${{ steps.sha.outputs.short }}';
-            const url = `https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-${pr}/`;
-            const body = `${marker}\n🚀 Preview deployed to GitHub Pages: [${url}](${url})\nCommit: \`${sha}\``;
+            const marker = '<!-- kolibri-preview -->';
+            const url = `https://raw.githack.com/${context.repo.owner}/${context.repo.repo}/preview-pr-${context.issue.number}/index.html`;
+            const sha = context.payload.pull_request?.head?.sha ?? '';
+            const body = [
+              marker,
+              `🔍 Preview for this pull request: ${url}`,
+              `Commit: \`${sha}\``,
+              '',
+              'The preview is rebuilt on every push and is deleted together with its branch when the pull request is closed or merged.',
+            ].join('\n');
             const { owner, repo } = context.repo;
-            try {
-              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr });
-              const existing = comments.find(c => c.body.includes(marker));
-              if (existing) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-              } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
-              }
-            } catch (error) {
-              // The deployment itself already succeeded at this point. Failing to post the
-              // preview comment (e.g. the PR was closed and its conversation locked, returning
-              // 403/410) must not fail the job, so we only emit a warning.
-              core.warning(`Could not post preview comment to PR #${pr}: ${error.message}`);
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: context.issue.number });
+            const existing = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body });
+            }
+
+  cleanup:
+    # Mirrors the build guard: a pull request without a preview (fork) has no preview branch and
+    # no preview comment, so nothing needs to be removed.
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.fork == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the preview branch
+        run: |
+          gh api --method DELETE "repos/${{ github.repository }}/git/refs/heads/preview-pr-${{ github.event.pull_request.number }}" || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update the preview comment
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const marker = '<!-- kolibri-preview -->';
+            const state = context.payload.pull_request?.merged ? 'merged' : 'closed';
+            const body = [
+              marker,
+              `🧹 The preview for this pull request was removed - the pull request was ${state} and its preview branch was deleted.`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: context.issue.number });
+            const existing = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: context.issue.number, body });
             }
