@@ -1,11 +1,12 @@
 name: PR-Preview - Cleanup
 
-# Keeps the gh-pages branch small. Besides the review page in `visual/` and the `.nojekyll`
-# marker at the root, the branch hosts generated per-pull-request deployments only:
-#   pr-<n>/         – presentation preview (pr-preview-deploy.yml)
+# Keeps the gh-pages branch small. The branch hosts the review page in `visual/` (with the
+# `.nojekyll` marker at the root) and legacy `pr-<n>/` preview folders:
 #   visual/pr-<n>/  – visual review data  (visual-review.yml)
-# Both are removed automatically when the pull request closes. The manual run additionally
-# cleans up leftovers and can squash the branch history.
+# The presentation previews live on their own preview-pr-<n> branches (pr-preview-deploy.yml)
+# and are cleaned up there. The visual review folder of a closed pull request is removed
+# automatically. The manual run additionally cleans up leftovers – including the legacy
+# pr-<n>/ folders – and can squash the branch history.
 on:
   # pull_request_target, not pull_request: the cleanup has to push to gh-pages, and a
   # pull_request run of a fork only receives a read-only token – the deployments of fork
@@ -64,13 +65,13 @@ jobs:
         run: |
           SELECTION_FILE="$RUNNER_TEMP/folders-to-remove.txt"
           : > "$SELECTION_FILE"
-          for FOLDER in "pr-$PR" "visual/pr-$PR"; do
+          for FOLDER in "visual/pr-$PR"; do
             if [ -d "$FOLDER" ]; then
               echo "$FOLDER" >> "$SELECTION_FILE"
             fi
           done
           if [ -s "$SELECTION_FILE" ]; then
-            echo "CLEANUP_MESSAGE=chore: remove preview and visual review for PR #$PR" >> "$GITHUB_ENV"
+            echo "CLEANUP_MESSAGE=chore: remove the visual review for PR #$PR" >> "$GITHUB_ENV"
           else
             echo "Nothing published for PR #$PR, skipping."
           fi
