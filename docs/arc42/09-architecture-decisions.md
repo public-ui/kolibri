@@ -584,7 +584,9 @@ Primary element where it is not obvious:
 Components without a primary element, for example `kol-pagination`, `kol-nav` and the tables, have neither method.
 
 **Validity:**
-The rules apply from version 5.1 and count as a bug fix, since the host events of 5.0 contradict the native behaviour the components stand for. Changes that consumers notice are listed in the migration notes.
+The rules apply from version 5.1. Most of the change is a bug fix, since the host events of 5.0 contradict the native behaviour the components stand for: duplicate events, `focus` and `blur` for moves inside the component, and the moment of `change`.
+
+Two parts are a deliberate breaking change in a minor version, because 5.0 documented them differently: the KoliBri events have the native type instead of `CustomEvent`, and `focus`, `blur`, `toggle` and the `close` of dialogs no longer bubble. By [semantic versioning](../../AGENTS.md#semantic-versioning) they belong in a major version. They ship with 5.1 nevertheless, because 5.0.0 was released only on 2026-12-24 and consumers coming from version 4 migrate anyway. The pull request carries the label `release:breaking-change`, and the migration notes list all changes that consumers notice.
 
 Example, search field with a clear button:
 

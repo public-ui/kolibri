@@ -578,7 +578,9 @@ Primäres Element, wo es nicht offensichtlich ist:
 Komponenten ohne primäres Element, zum Beispiel `kol-pagination`, `kol-nav` und die Tabellen, haben keine der beiden Methoden.
 
 **Gültigkeit:**
-Die Regeln gelten ab Version 5.1 und zählen als Fehlerbehebung, weil die Host-Events von 5.0 dem nativen Verhalten widersprechen, für das die Komponenten stehen. Was Konsumenten bemerken, steht in den Migrationshinweisen.
+Die Regeln gelten ab Version 5.1. Der größte Teil ist eine Fehlerbehebung, weil die Host-Events von 5.0 dem nativen Verhalten widersprechen, für das die Komponenten stehen: doppelte Events, `focus` und `blur` bei Wechseln innerhalb der Komponente und der Zeitpunkt von `change`.
+
+Zwei Teile sind ein bewusster Breaking Change in einer Minor-Version, weil 5.0 sie anders dokumentiert hat: Die KoliBri-Events haben den nativen Typ statt `CustomEvent`, und `focus`, `blur`, `toggle` sowie das `close` von Dialogen bubbeln nicht mehr. Nach [Semantic Versioning](../../AGENTS.md#semantic-versioning) gehören sie in eine Major-Version. Sie erscheinen trotzdem mit 5.1, weil 5.0.0 erst am 24.12.2026 veröffentlicht wurde und Konsumenten von Version 4 ohnehin migrieren. Der Pull Request trägt das Label `release:breaking-change`, und die Migrationshinweise nennen alles, was Konsumenten bemerken.
 
 Beispiel, Suchfeld mit Schalter zum Leeren:
 
