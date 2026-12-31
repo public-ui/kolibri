@@ -1,0 +1,1 @@
+import{L as e,f as t}from"./base-web-component-CdfOMd3a-DXuBQc5H.js";var n=t(`id`,``,e);export{n as t};
