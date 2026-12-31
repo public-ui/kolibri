@@ -804,7 +804,8 @@ that only described the inside of the component. The rules are in
 `preventDefault()` on a `click` now prevents the action of the component, for example the submit or the
 opening of `kol-accordion`. The `click` of the closer of `kol-alert` arrives at the host as well.
 
-Listeners that filter the duplicate can drop the filter.
+Listeners that filter the duplicate with `instanceof CustomEvent` have to drop the filter: it does not
+match the native types, so the handler would never run.
 
 **Before:**
 

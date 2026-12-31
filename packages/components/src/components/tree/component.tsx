@@ -41,6 +41,9 @@ export class KolTree extends BaseWebComponent<TreeApi> implements ClickableEleme
 
 	private rafHandle?: number;
 
+	/** The pending delegation of the focus from the host to the first item. */
+	private focusHandle?: number;
+
 	protected readonly propsConfig: PropsConfigShape = treePropsConfig;
 
 	/**
@@ -209,7 +212,7 @@ export class KolTree extends BaseWebComponent<TreeApi> implements ClickableEleme
 		// Only delegate when the host itself receives the focus from outside the tree. Focus coming back from a tree item stays on the host.
 		if (event.target === this.host && !this.isWithinTree(event.relatedTarget)) {
 			// Defer to next frame to ensure tree is fully ready
-			requestAnimationFrame(() => {
+			this.focusHandle = requestAnimationFrame(() => {
 				void this.focus();
 			});
 		}
@@ -217,6 +220,11 @@ export class KolTree extends BaseWebComponent<TreeApi> implements ClickableEleme
 
 	@Listen('focusout')
 	public handleFocusOut(event: FocusEvent): void {
+		// The user has moved the focus on before it was delegated.
+		if (event.target === this.host && this.focusHandle !== undefined) {
+			cancelAnimationFrame(this.focusHandle);
+			this.focusHandle = undefined;
+		}
 		if (!this.isWithinTree(event.relatedTarget)) {
 			this.host?.setAttribute('tabindex', '0');
 		}

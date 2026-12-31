@@ -69,3 +69,17 @@ test.describe('deepActiveElement', () => {
 		expect(deep.outerContainsDeep).toBe(true);
 	});
 });
+
+test.describe('setFocus', () => {
+	test('does not pull the focus back when it moves on right after focus()', async ({ page }) => {
+		await page.setContent('<kol-button _label="Label"></kol-button><button id="next">Next</button>');
+		await expect(page.locator('kol-button')).toHaveClass(/hydrated/);
+		await page.evaluate(async () => {
+			const host = document.querySelector('kol-button')!;
+			const next = document.querySelector<HTMLButtonElement>('#next')!;
+			host.addEventListener('focusin', () => queueMicrotask(() => next.focus()), { once: true });
+			await host.focus();
+		});
+		await expect(page.locator('#next')).toBeFocused();
+	});
+});
