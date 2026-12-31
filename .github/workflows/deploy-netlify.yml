@@ -1,8 +1,8 @@
 name: Deploy to Netlify (Reusable)
 
 # Production deployments of the presentation sample for develop, the release branches and the
-# release tags (see test-deploy.yml). Pull requests are previewed on GitHub Pages instead
-# (pr-preview-deploy.yml) and never reach Netlify.
+# release tags (see test-deploy.yml). Pull requests are previewed on their own preview-pr-<n>
+# branches via raw.githack.com instead (pr-preview-deploy.yml) and never reach Netlify.
 
 on:
   workflow_call:
