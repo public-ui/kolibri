@@ -540,6 +540,160 @@ Die Layer-Reihenfolge ist in `packages/components/src/components/_layer-order.sc
 - ❌ Zwei weitere Layer sind zwei weitere Stellen, die bei Styling-Änderungen geprüft werden.
 - ❌ Themes ohne Forced-Colors-Ergänzungen liefern nur das Baseline-Verhalten aus.
 
+### ADR-021: Der Host einer Komponente feuert Events wie das native Element, für das er steht
+
+**Status:** Vorgeschlagen
+
+**Kontext:**
+Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manche rendern mehrere: ein Suchfeld mit Schalter zum Leeren, ein Zahlenfeld mit Schrittschaltern, ein Split-Button. Für den Konsumenten ist die Komponente ein einziges Control. Heute kommen am Host auch Events an, die nur das Innere des Shadow Roots beschreiben, und manche kommen doppelt an: als natives Event, das den Shadow Root verlässt, und als gleichnamiges KoliBri-`CustomEvent`.
+
+**Entscheidung:**
+Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das native Element, für das er steht (`kol-button` ein `<button>`, `kol-input-text` ein `<input>`). Wie viele native Elemente im Shadow Root liegen, ist von außen nicht sichtbar. Wo es zu einem Event einen `_on`-Callback gibt, wird er genau dann aufgerufen, wenn das Event am Host ankommt.
+
+1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal. Ausgenommen ist ein mit `capture: true` registrierter Listener: Er sieht zusätzlich das native Event, weil er läuft, bevor die Komponente es stoppen kann. Wo KoliBri ein eigenes Event feuert, bleibt dieses und trägt den Komponentenwert in `detail`; das gleichnamige native Event wird im Shadow Root gestoppt. Events ohne KoliBri-Gegenstück wie `focusin` und `focusout` bleiben nativ. Das KoliBri-Event ist ein echtes Event des nativen Typs (`FocusEvent`, `PointerEvent`, `MouseEvent`, `KeyboardEvent`, `InputEvent`, `Event`), kein `CustomEvent`. Es übernimmt die Daten des nativen Events wie `key`, `relatedTarget` und Zeigerkoordinaten und behält dessen Verhalten: `focus` und `blur` steigen nicht auf, und `preventDefault()` verhindert die native Standardaktion, zum Beispiel die Navigation eines Links.
+2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht. Es gilt auch für Container wie Tabs und Pagination. Ein solcher Wechsel hält `blur` und `focusout` zurück, sie gehen nicht verloren: Verlässt der Fokus später den Host, feuert jedes genau einmal, egal ob er mit Tab von einem inneren Schalter, per Klick auf eine freie Fläche oder durch einen Fensterwechsel hinausgeht. Sie beschreiben den Weg aus dem Host heraus, nicht den früheren Wechsel im Inneren.
+3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt.
+4. **Ein Klick zählt einmal.** Ein Klick auf ein interaktives Element der Komponente oder auf dessen Beschriftung ist ein `click` am Host. Ein Klick auf einen nicht bedienbaren Teil wie den Hinweistext ist keiner.
+5. **Versteckte Controls sind stumm.** Ein interaktives Element mit `aria-hidden` feuert am Host keine Events: kein `click`, keine Zeiger-, Maus-, Tastatur- oder Fokus-Events. Das weicht bewusst von nativen Elementen ab, deren Schrittschalter `click` feuern: Ein solches Element ist ein zweiter Weg, das sichtbare Control zu bedienen, und hat keine eigene Semantik; seine Events sind deshalb ein Implementierungsdetail. Es gilt auch für den Schieber von `kol-input-range`, obwohl er sichtbar ist und sich ziehen lässt: Sein Wert läuft über das Zahlenfeld. Ändert ein solches Element den Wert, meldet die Komponente selbst das mit `input` und `change`. Ein verstecktes Element behält den Fokus nicht; seine Bedienung setzt den Fokus auf das sichtbare Control, wie bei den Schrittschaltern eines nativen Zahlenfelds.
+6. **Wert-Events folgen dem nativen Zeitpunkt.** `input` und `change` feuern, wenn das native Element sie feuern würde, egal welches innere Element den Wert geändert hat. Das Leeren eines Suchfelds feuert sofort `input` und erst beim Verlassen des Feldes `change`. Sendet ein inneres Eingabefeld sein natives `change`, weil der Fokus auf einen Schalter derselben Komponente wechselt, ist das Feld noch nicht verlassen: Die Komponente hält `change` zurück, bis der Fokus den Host verlässt. Es wartet höchstens eines, mit dem neuesten Wert, und es feuert vor `blur`; entspricht der Wert wieder dem des letzten `change`, feuert keines. Eine Bestätigung mit Enter feuert es sofort, wie bei einem nativen Feld. Alle anderen Events werden nie zurückgehalten.
+7. **Deaktiviert** heißt: kein `click`, kein Fokus und keine Wert-Events, wie beim nativen Attribut `disabled`. Das gilt auch für Links, obwohl ein natives `<a>` nicht deaktiviert werden kann.
+8. **Inhalt in Slots** gehört nicht zum Inneren der Komponente. Seine Events steigen durch den Host auf wie durch einen nativen Container; auch `focusin` und `focusout` kommen so an. Als Ausnahme von Regel 2 feuert der Host kein `focus` und kein `blur`, wenn der Fokus zwischen Slot-Inhalt und einem Element außerhalb des Hosts wechselt, obwohl Slot-Inhalt ein Kind des Hosts ist, und die Komponente ergänzt sie nicht. Ein Wechsel zwischen dem Inneren der Komponente und ihrem Slot-Inhalt überschreitet die Grenze und gilt wie das Verlassen oder Betreten des Hosts: Wie in Regel 1 stoppt die Komponente das native Event und feuert ihr eigenes `blur` bzw. `focus` genau einmal.
+9. **Höchstens ein primäres Element.** Jede Komponente hat per Definition höchstens ein primäres interaktives Element. `host.focus()` und `host.click()` wirken genau auf dieses Element und lösen dieselben Events aus wie die Bedienung von Hand: ein `focus` und `focusin` bzw. ein `click`. Anders als die nativen Methoden sind sie asynchron: Sie geben ein Promise zurück, warten, bis die Komponente gerendert ist und ihr Theme hat, und lösen es auf, nachdem das Element bedient wurde. Code, der das Ergebnis braucht, zum Beispiel `document.activeElement`, muss sie mit `await` aufrufen. Ist das Element deaktiviert, tun sie nichts.
+
+Primäres Element, wo es nicht offensichtlich ist:
+
+| Komponente                        | Primäres Element                                      |
+| --------------------------------- | ----------------------------------------------------- |
+| `kol-tabs`                        | der ausgewählte Tab                                   |
+| `kol-input-radio`                 | die ausgewählte Option, sonst die erste fokussierbare |
+| `kol-toolbar`                     | der gerade aktive Eintrag                             |
+| `kol-input-range`                 | das Zahlenfeld                                        |
+| Felder mit zusätzlichen Schaltern | die Eingabe                                           |
+| `kol-split-button`                | der Hauptschalter, nicht der Umschalter               |
+| `kol-accordion`, `kol-details`    | der Schalter in der Überschrift                       |
+| `kol-badge`                       | der Smart-Button                                      |
+| `kol-card`                        | der Link der Karte, nicht der Schließen-Schalter      |
+| `kol-tree`, `kol-skip-nav`        | der erste Eintrag                                     |
+
+Komponenten ohne primäres Element, zum Beispiel `kol-pagination`, `kol-nav` und die Tabellen, haben keine der beiden Methoden.
+
+**Gültigkeit:**
+Die Regeln gelten ab Version 5.1 und zählen als Fehlerbehebung, weil die Host-Events von 5.0 dem nativen Verhalten widersprechen, für das die Komponenten stehen. Was Konsumenten bemerken, steht in den Migrationshinweisen.
+
+Beispiel, Suchfeld mit Schalter zum Leeren:
+
+| Aktion                                                   | Events am Host                                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Fokus kommt ins Feld (Tab oder Klick)                    | je ein `focus` und `focusin`, beim Klick auch ein `click`                      |
+| Tippen                                                   | je Taste ein `keydown` und `input`                                             |
+| Fokus wechselt zwischen Eingabe und Schalter             | kein `focus`, `focusin`, `blur` oder `focusout`                                |
+| Klick auf den Schalter                                   | je ein `click` und `input`, da der Schalter nicht `aria-hidden` ist            |
+| Fokus verlässt die Komponente, von Eingabe oder Schalter | ein `change`, falls der Wert geändert wurde, dann je ein `blur` und `focusout` |
+
+#### Event-Matrix
+
+`+` das native Gegenstück hat dieses Event, `-` es hat es nicht. Eine KoliBri-Komponente muss an ihrem Host die `+`-Events feuern und keines der `-`-Events. KoliBri-Events ohne natives Gegenstück kommen dazu.
+
+**Fokus und Zeiger**
+
+| Komponente (`kol-`)                                                                                                                     | Natives Gegenstück                      | `focus` | `blur` | `focusin` | `focusout` | `click` | `mousedown` | `mouseup` | `pointerdown` | `pointerup` |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | :-----: | :----: | :-------: | :--------: | :-----: | :---------: | :-------: | :-----------: | :---------: |
+| `button`, `button-link`, `popover-button`, `split-button`                                                                               | `<button>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `link`, `link-button`, `tree-item`                                                                                                      | `<a href>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-text`                                                                                                                            | `<input type="text/search/tel/url">`    |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-email`                                                                                                                           | `<input type="email">`                  |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-password`                                                                                                                        | `<input type="password">`               |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-number`                                                                                                                          | `<input type="number">`                 |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `textarea`                                                                                                                              | `<textarea>`                            |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `combobox`                                                                                                                              | `<input list>`                          |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-date`                                                                                                                            | `<input type="date/time/…">`            |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-color`                                                                                                                           | `<input type="color">`                  |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-file`                                                                                                                            | `<input type="file">`                   |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-range`                                                                                                                           | `<input type="range">`                  |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-checkbox`                                                                                                                        | `<input type="checkbox">`               |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `input-radio`                                                                                                                           | `<input type="radio">`                  |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `select`, `single-select`                                                                                                               | `<select>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `accordion`, `details`                                                                                                                  | `<details>` + `<summary>`               |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `form`                                                                                                                                  | `<form>`                                |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+
+**Tastatur und Text**
+
+| Komponente (`kol-`)                                                                                                                     | Natives Gegenstück                      | `keydown` | `keyup` | `beforeinput` | `input` | `change` | `select` | `paste` | `compositionstart` |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | :-------: | :-----: | :-----------: | :-----: | :------: | :------: | :-----: | :----------------: |
+| `button`, `button-link`, `popover-button`, `split-button`                                                                               | `<button>`                              |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+| `link`, `link-button`, `tree-item`                                                                                                      | `<a href>`                              |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+| `input-text`                                                                                                                            | `<input type="text/search/tel/url">`    |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `input-email`                                                                                                                           | `<input type="email">`                  |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `input-password`                                                                                                                        | `<input type="password">`               |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `input-number`                                                                                                                          | `<input type="number">`                 |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `textarea`                                                                                                                              | `<textarea>`                            |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `combobox`                                                                                                                              | `<input list>`                          |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
+| `input-date`                                                                                                                            | `<input type="date/time/…">`            |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-color`                                                                                                                           | `<input type="color">`                  |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-file`                                                                                                                            | `<input type="file">`                   |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-range`                                                                                                                           | `<input type="range">`                  |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-checkbox`                                                                                                                        | `<input type="checkbox">`               |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-radio`                                                                                                                           | `<input type="radio">`                  |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `select`, `single-select`                                                                                                               | `<select>`                              |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `accordion`, `details`                                                                                                                  | `<details>` + `<summary>`               |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+| `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+| `form`                                                                                                                                  | `<form>`                                |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+| `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
+
+**Formular und Zustand**
+
+| Komponente (`kol-`)                                                                                                                     | Natives Gegenstück                      | `invalid` | `submit` | `reset` | `toggle` | `close` | `cancel` |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | :-------: | :------: | :-----: | :------: | :-----: | :------: |
+| `button`, `button-link`, `popover-button`, `split-button`                                                                               | `<button>`                              |     -     |    -     |    -    |    -     |    -    |    -     |
+| `link`, `link-button`, `tree-item`                                                                                                      | `<a href>`                              |     -     |    -     |    -    |    -     |    -    |    -     |
+| `input-text`                                                                                                                            | `<input type="text/search/tel/url">`    |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-email`                                                                                                                           | `<input type="email">`                  |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-password`                                                                                                                        | `<input type="password">`               |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-number`                                                                                                                          | `<input type="number">`                 |     +     |    -     |    -    |    -     |    -    |    -     |
+| `textarea`                                                                                                                              | `<textarea>`                            |     +     |    -     |    -    |    -     |    -    |    -     |
+| `combobox`                                                                                                                              | `<input list>`                          |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-date`                                                                                                                            | `<input type="date/time/…">`            |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-color`                                                                                                                           | `<input type="color">`                  |     -     |    -     |    -    |    -     |    -    |    -     |
+| `input-file`                                                                                                                            | `<input type="file">`                   |     +     |    -     |    -    |    -     |    -    |    +     |
+| `input-range`                                                                                                                           | `<input type="range">`                  |     -     |    -     |    -    |    -     |    -    |    -     |
+| `input-checkbox`                                                                                                                        | `<input type="checkbox">`               |     +     |    -     |    -    |    -     |    -    |    -     |
+| `input-radio`                                                                                                                           | `<input type="radio">`                  |     +     |    -     |    -    |    -     |    -    |    -     |
+| `select`, `single-select`                                                                                                               | `<select>`                              |     +     |    -     |    -    |    -     |    -    |    -     |
+| `accordion`, `details`                                                                                                                  | `<details>` + `<summary>`               |     -     |    -     |    -    |    +     |    -    |    -     |
+| `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |     -     |    -     |    -    |    +     |    +    |    +     |
+| `form`                                                                                                                                  | `<form>`                                |     -     |    +     |    +    |    -     |    -    |    -     |
+| `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |     -     |    -     |    -    |    -     |    -    |    -     |
+
+- `paste` steht auch für `copy` und `cut`, `compositionstart` auch für `compositionupdate` und `compositionend`.
+- In jeder Zeile kommen die allgemeinen Events jedes Elements dazu: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, die übrigen `pointer*`-, `touch*`- und Drag-Events.
+- `input`, `change` und die übrigen aufsteigenden Events von Feldern im Slot laufen durch jeden Container, auch durch `<form>`. Sie sind nicht als Events des Containers gelistet.
+- Die Events von `kol-input-range` kommen vom Zahlenfeld; der Schieber ist `aria-hidden` (Regel 5).
+- Container feuern `focus` und `blur` an der Host-Grenze, obwohl ein natives `<nav>` oder `<table>` keines hat: Der Host eines Shadow Roots ist selbst Ziel dieser Events. Ihre KoliBri-Events (`select`, `changepage`, `close` …) haben kein natives Gegenstück und stehen nicht in der Tabelle.
+- Nicht interaktiv und deshalb nicht gelistet: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
+
+**Konsequenzen:**
+
+- ✅ Konsumenten, Formularbibliotheken und Framework-Adapter können eine Komponente wie das native Element behandeln.
+- ✅ Ein Umbau im Inneren einer Komponente ändert ihre Events nicht.
+- ✅ `event.detail` trägt weiterhin den Komponentenwert.
+- ✅ Listener außerhalb der Komponente, zum Beispiel globale Tastenkürzel an `document`, erfahren weiterhin die gedrückte Taste.
+- ❌ `detail` trägt den Komponentenwert, nicht die Klickanzahl eines nativen `click`.
+- ❌ Capture-Listener sehen zusätzlich das native Event, siehe Regel 1.
+- ❌ Events einzelner innerer Controls sind über die Host-Events nicht beobachtbar.
+- ❌ Listener, die sich auf die heutigen doppelten oder inneren Events verlassen, ändern ihr Verhalten.
+- ✅ Ein gemeinsamer E2E-Test, der die Event-Matrix durchläuft, deckt alle Komponenten ab. Er vergleicht jede Komponente mit ihrem nativen Gegenstück im selben Browser, weil Browser sich unterscheiden, zum Beispiel darin, ob ein Klick einen Button fokussiert.
+
+**Betrachtete Alternativen:**
+
+- Das native Event behalten und das KoliBri-Event streichen: am nächsten an der Plattform, bricht aber das dokumentierte `event.detail`
+- Beide Events behalten: Jeder Listener am Host läuft doppelt
+- Das native Event durchlassen und das KoliBri-Event umbenennen: Auch Capture-Listener sähen dann ein Event, es bricht aber die bestehenden Event-Namen und den Wert in `event.detail`. Native Events folgen den Regeln außerdem nicht: Ein Klick auf ein Label kommt mehrfach an, `aria-hidden`-Controls feuern, und `change` verlässt den Shadow Root nicht
+- Innere Fokuswechsel am Host melden: legt das Innere offen und löst Validierung zu früh aus
+
+Siehe auch: [Click Event Bubble/Emission Concept](../CLICK_EVENT_BUBBLE_CONCEPT.md), [Focus Propagation Concept](../FOCUS_PROPAGATION_CONCEPT.md)
+
 ## 9.2 Offene Entscheidungen
 
 Diese Entscheidungen werden in Betracht gezogen und werden in zukünftigen Planungszyklen adressiert, während sich das Projekt weiterentwickelt und neue Anforderungen aufkommen.
