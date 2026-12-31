@@ -32,7 +32,7 @@ E.g. [dialog.e2e.ts](../packages/components/src/components/dialog/dialog.e2e.ts)
 
 Finally, the component must be able to handle these events, this requires a modification to the component. You can either extend the behavior using an existing event handler or create a completely new one.
 E.g. [Dialog Component](../packages/components/src/components/dialog/base.tsx)
-Keep in mind that you might have to restrict/enable that event from bubbling through the elements.
+An event with a native counterpart is emitted with `dispatchHostEvent`, a KoliBri event without one with `dispatchDomEvent`. The callback is called exactly when the event arrives at the host (see [Click Event Bubble/Emission Concept](CLICK_EVENT_BUBBLE_CONCEPT.md)).
 
 ## Creating a new sample or adjusting existing ones
 

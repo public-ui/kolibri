@@ -14,7 +14,8 @@ import { alignProp, drawerCallbacksProp, hasCloserProp, labelLangSegmentsProp, l
 import type { AlignPropType, HasCloserPropType, HeadingLevel, KoliBriModalEventCallbacks, LabelLangSegmentsPropType, OpenPropType } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { lockScroll, unlockScroll } from '../../utils/scroll-lock';
 import { handleCancelOverlay } from '../../utils/tooltip-open-tracking';
 
@@ -166,6 +167,10 @@ export class KolDrawer extends BaseWebComponent<DrawerApi> implements WebCompone
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
+	}
+
 	public componentWillLoad(): void {
 		this.cardCloseButtonProps = resolveCardCloseButtonProps(this.host);
 		this.cardCloseTooltipBehavior.componentWillLoad({
@@ -223,7 +228,7 @@ export class KolDrawer extends BaseWebComponent<DrawerApi> implements WebCompone
 
 		this.getRenderProp('on').onToggle?.(true);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.toggle);
+			dispatchHostEvent(this.host, KolEvent.toggle, null, undefined, { newState: 'open', oldState: 'closed' } as EventInit);
 		}
 	}
 
@@ -259,14 +264,17 @@ export class KolDrawer extends BaseWebComponent<DrawerApi> implements WebCompone
 	};
 
 	private readonly handleCancel = (event: Event): void => {
+		// The `cancel` of a file input in the content bubbles up to the dialog as well.
+		if (event.target !== this.dialogRef.el) {
+			return;
+		}
+
 		handleCancelOverlay(event);
 		if (event.defaultPrevented) return;
 
 		this.getRenderProp('on').onCancel?.(event);
-		if (event.defaultPrevented) return;
-
-		if (this.host && !dispatchDomEvent(this.host, KolEvent.cancel)) {
-			event.preventDefault();
+		if (this.host) {
+			dispatchHostEvent(this.host, KolEvent.cancel, null, event);
 		}
 	};
 
@@ -284,8 +292,8 @@ export class KolDrawer extends BaseWebComponent<DrawerApi> implements WebCompone
 		on.onClose?.();
 		on.onToggle?.(false);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.close);
-			dispatchDomEvent(this.host, KolEvent.toggle);
+			dispatchHostEvent(this.host, KolEvent.close);
+			dispatchHostEvent(this.host, KolEvent.toggle, null, undefined, { newState: 'closed', oldState: 'open' } as EventInit);
 		}
 	};
 

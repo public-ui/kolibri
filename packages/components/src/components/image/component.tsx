@@ -9,7 +9,7 @@ import { ImageFC } from '../../internal/functional-components/image/component';
 import { altProp, imageCallbacksProp, loadingProp, sizesProp, srcProp, srcsetProp, type LoadingType } from '../../internal/props';
 import type { AltPropType, SizesPropType, SrcPropType, SrcsetPropType } from '../../schema';
 import type { KoliBriImageEventCallbacks } from '../../schema/components/image';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
 
 /**
  * The **Image** component renders an image with support for responsive loading via `srcset` and `sizes`, lazy loading, and accessible alternative text.
@@ -105,14 +105,14 @@ export class KolImage extends BaseWebComponent<ImageApi> implements WebComponent
 	private readonly handleError = (event: Event): void => {
 		this.getRenderProp('on').onError?.(event);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.error, event);
+			dispatchHostEvent(this.host, KolEvent.error, event, event);
 		}
 	};
 
 	private readonly handleLoad = (event: Event): void => {
 		this.getRenderProp('on').onLoad?.(event);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.load, event);
+			dispatchHostEvent(this.host, KolEvent.load, event, event);
 		}
 	};
 

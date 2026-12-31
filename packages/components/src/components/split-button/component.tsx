@@ -64,7 +64,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	 * inherited button implementation, so the two halves never share a render-prop store.
 	 */
 	private readonly dropdownItem = createPopoverButtonItem({
-		getEventTarget: () => this.dropdownElement,
 		getFlagHost: () => this.host,
 		getOpen: () => this.dropdownOpen,
 		hideLabel: true,
@@ -75,8 +74,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 			this.dropdownOpen = open;
 		},
 	});
-
-	private dropdownElement?: HTMLDivElement;
 
 	public constructor() {
 		super();
@@ -216,9 +213,7 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 
 	@Watch('_on')
 	public watchOn(value?: ButtonCallbacksPropType<StencilUnknown>): void {
-		// Only `onClick` reaches the primary button; `onMouseDown`/`onFocus`/`onBlur` are not called,
-		// and the public API keeps that behaviour.
-		this.applyOn({ onClick: value?.onClick });
+		this.applyOn(value);
 	}
 
 	/**
@@ -339,6 +334,10 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		this.connectButton();
+	}
+
 	public componentWillLoad(): void {
 		this.unsetButtonTabIndex();
 
@@ -376,10 +375,6 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 		this.dropdownItem.destroy();
 	}
 
-	private readonly setDropdownRef = (element?: HTMLDivElement) => {
-		this.dropdownElement = element;
-	};
-
 	/**
 	 * The box around the primary button carries the raw variant name — not the normalized
 	 * `kol-button--<variant>` class `ButtonFC` renders — so themes can address the half by the
@@ -394,12 +389,7 @@ export class KolSplitButton extends BaseButtonWebComponent implements ClickableE
 	public render(): JSX.Element {
 		return (
 			<Host>
-				<SplitButtonFC
-					buttonProps={this.getButtonFCProps()}
-					buttonWrapperClass={this.getButtonWrapperClass()}
-					dropdownProps={this.dropdownItem.getFcProps()}
-					refDropdown={this.setDropdownRef}
-				/>
+				<SplitButtonFC buttonProps={this.getButtonFCProps()} buttonWrapperClass={this.getButtonWrapperClass()} dropdownProps={this.dropdownItem.getFcProps()} />
 			</Host>
 		);
 	}

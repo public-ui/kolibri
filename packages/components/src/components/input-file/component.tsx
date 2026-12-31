@@ -523,10 +523,8 @@ export class KolInputFile extends BaseFormFieldWebComponent<InputFileApi> implem
 			accept: this.getRenderProp('accept'),
 			onBlur: this.handleBlur,
 			onChange: this.handleFileChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleFileInput,
-			onKeyDown: this.handleKeyDown,
 			ariaDescribedBy,
 			'aria-invalid': hasError ? 'true' : undefined,
 		};

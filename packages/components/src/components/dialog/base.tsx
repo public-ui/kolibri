@@ -16,7 +16,7 @@ import type { HeadingLevel, KoliBriDialogEventCallbacks, LabelLangSegmentsPropTy
 import { trimLabel } from '../../schema';
 import type { ModalVariantPropType } from '../../schema/props';
 import { createCtaRef } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
 import { lockScroll, unlockScroll } from '../../utils/scroll-lock';
 import { handleCancelOverlay } from '../../utils/tooltip-open-tracking';
 
@@ -112,7 +112,7 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 
 		this.getRenderProp('on').onToggle?.(true);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.toggle);
+			dispatchHostEvent(this.host, KolEvent.toggle, null, undefined, { newState: 'open', oldState: 'closed' } as EventInit);
 		}
 	}
 
@@ -123,14 +123,17 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 	// --- Event handling ---
 
 	private readonly handleCancel = (event: Event): void => {
+		// The `cancel` of a file input in the content bubbles up to the dialog as well.
+		if (event.target !== this.dialogRef.el) {
+			return;
+		}
+
 		handleCancelOverlay(event);
 		if (event.defaultPrevented) return;
 
 		this.getRenderProp('on').onCancel?.(event);
-		if (event.defaultPrevented) return;
-
-		if (this.host && !dispatchDomEvent(this.host, KolEvent.cancel)) {
-			event.preventDefault();
+		if (this.host) {
+			dispatchHostEvent(this.host, KolEvent.cancel, null, event);
 		}
 	};
 
@@ -145,8 +148,8 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 		this.getRenderProp('on').onClose?.();
 		this.getRenderProp('on').onToggle?.(false);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.close);
-			dispatchDomEvent(this.host, KolEvent.toggle);
+			dispatchHostEvent(this.host, KolEvent.close);
+			dispatchHostEvent(this.host, KolEvent.toggle, null, undefined, { newState: 'closed', oldState: 'open' } as EventInit);
 		}
 	};
 
@@ -154,9 +157,6 @@ export abstract class BaseDialogWebComponent extends BaseWebComponent<DialogApi>
 	private readonly handleCardClose = (): void => {
 		this.cardCloseTooltipBehavior.hideTooltip();
 		this.closeDialog();
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.close);
-		}
 	};
 
 	// --- Render ---

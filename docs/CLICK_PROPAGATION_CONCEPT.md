@@ -171,7 +171,7 @@ Jede interaktive Komponente dokumentiert genau ein primaeres Klickziel:
 
 ## Event-Semantik
 
-Das Delegationskonzept ersetzt nicht die bestehende Event-API (`_on.onClick`, `dispatchDomEvent`), sondern ordnet die Reihenfolge:
+Das Delegationskonzept ersetzt nicht die bestehende Event-API (`_on.onClick`, `dispatchHostEvent`), sondern ordnet die Reihenfolge:
 
 1. Host-Klick wird nach innen delegiert.
 2. Das innere Element verarbeitet den nativen Klick.

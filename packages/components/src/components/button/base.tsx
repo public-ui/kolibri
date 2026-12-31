@@ -58,7 +58,8 @@ import type { AriaHasPopupPropType, AriaLabelPropType } from '../../schema/props
 import { devWarning } from '../../schema/utils/a11y.tipps';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createCtaRef } from '../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents } from '../../utils/host-events';
 import { propagateResetEventToForm, propagateSubmitEventToForm } from '../form/controller';
 
 /**
@@ -152,10 +153,26 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 	// --- Event handling ---
 
 	protected readonly handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
 		this.tooltipBehavior.hideTooltip();
 
 		const type = this.getRenderProp('type');
+		if (type === 'button') {
+			// TODO: Static form handling
+			this.formAssociation.setFormAssociatedValue(this.formValue);
+		}
+
+		const onClick = this.getRenderProp('on').onClick;
+		if (typeof onClick === 'function') {
+			setEventTarget(event, this.ctaRef.el);
+			onClick(event, this.formValue);
+		}
+		if (this.host) {
+			dispatchHostEvent(this.host, KolEvent.click, this.formValue, event);
+		}
+		if (event.defaultPrevented) {
+			return;
+		}
+
 		if (type === 'submit') {
 			propagateSubmitEventToForm({
 				form: this.host,
@@ -165,42 +182,23 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 			});
 		} else if (type === 'reset') {
 			propagateResetEventToForm({ form: this.host, ref: this.ctaRef.el });
-		} else {
-			// TODO: Static form handling
-			this.formAssociation.setFormAssociatedValue(this.formValue);
-
-			const onClick = this.getRenderProp('on').onClick;
-			if (typeof onClick === 'function') {
-				setEventTarget(event, this.ctaRef.el);
-				onClick(event, this.formValue);
-			}
-		}
-
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.click, this.formValue);
 		}
 	};
 
 	protected readonly handleMouseDown = (event: MouseEvent): void => {
 		this.getRenderProp('on').onMouseDown?.(event);
 		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.mousedown);
+			dispatchHostEvent(this.host, KolEvent.mousedown, null, event);
 		}
 	};
 
-	protected readonly handleFocus = (event: FocusEvent): void => {
-		this.getRenderProp('on').onFocus?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.focus);
-		}
-	};
-
-	protected readonly handleBlur = (event: FocusEvent): void => {
-		this.getRenderProp('on').onBlur?.(event);
-		if (this.host) {
-			dispatchDomEvent(this.host, KolEvent.blur);
-		}
-	};
+	/** Call from `connectedCallback`. */
+	protected connectButton(): void {
+		connectHostEvents(this.host, {
+			onBlur: (event) => this.getRenderProp('on').onBlur?.(event),
+			onFocus: (event) => this.getRenderProp('on').onFocus?.(event),
+		});
+	}
 
 	// --- Prop application (one per prop; the concrete element's watchers delegate here) ---
 
@@ -351,9 +349,7 @@ export abstract class BaseButtonWebComponent extends BaseWebComponent<ButtonApi>
 			ariaLabel: this.getRenderProp('ariaLabel'),
 			ariaSelected: this.getRenderProp('ariaSelected'),
 			disabled: this.getRenderProp('disabled'),
-			handleBlur: this.handleBlur,
 			handleClick: this.handleClick,
-			handleFocus: this.handleFocus,
 			handleMouseDown: this.handleMouseDown,
 			hideLabel: this.getRenderProp('hideLabel'),
 			icons: this.getRenderProp('icons'),

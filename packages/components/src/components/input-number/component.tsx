@@ -70,7 +70,6 @@ const numberBem = bem.forBlock('kol-input-number');
 const STEP_BUTTON_CLASS = numberBem('step-button');
 
 /** Focus moving between the input and a step button is no focus change of the field. */
-const isStepButton = (target: EventTarget | null): boolean => (target as HTMLElement | null)?.classList?.contains(STEP_BUTTON_CLASS) === true;
 
 /**
  * The **Number** input type creates an input field for numeric values. Use the `_min`, `_max`, and `_step` properties to restrict the accepted value range.
@@ -523,7 +522,9 @@ export class KolInputNumber
 
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */
 	private readonly handleNumberInput = (event: Event): void => {
-		this._value = this.readInputValue();
+		this.enterValue(() => {
+			this._value = this.readInputValue();
+		});
 		this.handleInput(event, this._value);
 	};
 
@@ -533,21 +534,8 @@ export class KolInputNumber
 		this.hasValue = Boolean(value);
 	};
 
-	private readonly handleNumberFocus = (event: FocusEvent): void => {
-		if (!isStepButton(event.relatedTarget)) {
-			this.handleFocus(event);
-		}
-	};
-
-	private readonly handleNumberBlur = (event: FocusEvent): void => {
-		if (!isStepButton(event.relatedTarget)) {
-			this.handleBlur(event);
-		}
-	};
-
 	/** Enter submits the surrounding `kol-form`, like in a native form. */
 	private readonly handleNumberKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 	};
 
@@ -558,12 +546,20 @@ export class KolInputNumber
 		} else {
 			this.ctaRef.el?.stepDown();
 		}
-		this._value = this.readInputValue();
+		this.enterValue(() => {
+			this._value = this.readInputValue();
+		});
 		this.handleInput(event, this._value);
 		this.handleChange(event, this._value);
 		this.hasValue = Boolean(this._value);
 		this.ctaRef.el?.focus();
 	}
+
+	/** The step buttons are hidden from assistive technology, so pressing one focuses the input instead, like a native spin button. */
+	private readonly handleStepMouseDown = (event: MouseEvent): void => {
+		event.preventDefault();
+		this.ctaRef.el?.focus();
+	};
 
 	private readonly handleStepDown = (event: MouseEvent): void => {
 		this.step(event, 'down');
@@ -586,6 +582,7 @@ export class KolInputNumber
 				tabIndex={-1}
 				class={`${STEP_BUTTON_CLASS} ${STEP_BUTTON_CLASS}-${direction} kol-input-container__smart-button`}
 				onClick={direction === 'up' ? this.handleStepUp : this.handleStepDown}
+				onMouseDown={this.handleStepMouseDown}
 				disabled={this._disabled || this._readOnly}
 			>
 				<IconFC icons={direction === 'up' ? 'kolicon-plus' : 'kolicon-minus'} label="" />
@@ -628,10 +625,9 @@ export class KolInputNumber
 			...(suggestions.length > 0 ? { suggestions: (<SuggestionsFC id={id} suggestions={suggestions} />) as VNode } : {}),
 			ref: this.ctaRef,
 			type: 'number',
-			onBlur: this.handleNumberBlur,
+			onBlur: this.handleBlur,
 			onChange: this.handleNumberChange,
-			onClick: this.handleClick,
-			onFocus: this.handleNumberFocus,
+			onFocus: this.handleFocus,
 			onInput: this.handleNumberInput,
 			onKeyDown: this.handleNumberKeyDown,
 			ariaDescribedBy,

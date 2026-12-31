@@ -309,6 +309,10 @@ export class KolButton extends BaseButtonWebComponent implements ButtonWebCompon
 		return Promise.resolve();
 	}
 
+	public connectedCallback(): void {
+		this.connectButton();
+	}
+
 	public componentWillLoad(): void {
 		this.unsetButtonTabIndex();
 

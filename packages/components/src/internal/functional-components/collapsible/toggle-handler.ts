@@ -1,8 +1,8 @@
 import type { CollapsibleCallbacksPropType } from '../../../schema';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../../utils/events';
 
 /**
- * Delay between flipping `_open` and announcing the new state.
+ * Delay between flipping `_open` and announcing the new state with `toggle`.
  *
  * `_open` is declared `@Prop({ mutable: true, reflect: true })`, and Stencil writes the reflected
  * attribute asynchronously. Announcing synchronously would let a consumer callback read a stale
@@ -31,30 +31,33 @@ export type CollapsibleToggleContext = {
  * native element — `<summary>` is still the focusable control, and Enter/Space arrive here as
  * clicks, so keyboard operation needs no extra handling.
  *
- * The new state is captured synchronously, before the deferred announcement, so two quick toggles
- * report their own value rather than the same final one twice.
+ * `click` is emitted before the state changes and carries the state the click leads to; preventing it
+ * keeps the state, as on the native element. The new state is captured synchronously, before the
+ * deferred announcement, so two quick toggles report their own value rather than the same final one
+ * twice.
  */
 export function createCollapsibleToggleHandler({ getHost, getOn, isDisabled, isOpen, setOpen }: CollapsibleToggleContext): (event: MouseEvent) => void {
 	return (event: MouseEvent): void => {
-		event.preventDefault();
-
 		if (isDisabled()) {
+			event.preventDefault();
 			return;
 		}
 
+		const host = getHost();
 		const open = !isOpen();
+		getOn().onClick?.(event, open);
+		const isPrevented = host !== undefined && !dispatchHostEvent(host, KolEvent.click, open, event);
+		event.preventDefault();
+		if (isPrevented) {
+			return;
+		}
 		setOpen(open);
 
 		setTimeout(() => {
-			const host = getHost();
 			if (host) {
-				dispatchDomEvent(host, KolEvent.click, open);
-				dispatchDomEvent(host, KolEvent.toggle, open);
+				dispatchHostEvent(host, KolEvent.toggle, open, undefined, { newState: open ? 'open' : 'closed', oldState: open ? 'closed' : 'open' } as EventInit);
 			}
-
-			const on = getOn();
-			on.onClick?.(event, open);
-			on.onToggle?.(event, open);
+			getOn().onToggle?.(event, open);
 		}, ANNOUNCE_DELAY_MS);
 	};
 }

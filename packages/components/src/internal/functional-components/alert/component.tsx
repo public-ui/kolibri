@@ -96,10 +96,7 @@ export const AlertFC: FC<AlertFCProps> = (props, children) => {
 					ariaSelected={UNSET_BUTTON_PROP}
 					class={clsx(BEM_CLASS_ALERT__CLOSER, BEM_CLASS_CLOSE_BUTTON)}
 					disabled={false}
-					handleBlur={() => undefined}
 					handleClick={handleCloserClick}
-					handleFocus={() => undefined}
-					handleMouseDown={() => undefined}
 					hideLabel
 					icons={{
 						left: {

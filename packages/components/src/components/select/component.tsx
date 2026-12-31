@@ -9,6 +9,7 @@ import { BaseSelectWebComponent } from '../../internal/functional-components/sel
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
+	ClickableElement,
 	DisabledPropType,
 	FocusableElement,
 	FormFieldLabelInfoPopoverProps,
@@ -36,7 +37,7 @@ import type {
 	VariantClassNamePropType,
 } from '../../schema';
 import { createUniqueId } from '../../utils/dev.utils';
-import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
+import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 
 /**
  * @slot expert - Custom label content, e.g. for rich text or icons. https://public-ui.github.io/docs/concepts/expert-slot
@@ -48,7 +49,7 @@ import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
 	},
 	shadow: true,
 })
-export class KolSelect extends BaseSelectWebComponent implements FocusableElement, WebComponentInterface<SelectApi> {
+export class KolSelect extends BaseSelectWebComponent implements ClickableElement, FocusableElement, WebComponentInterface<SelectApi> {
 	@Element()
 	protected readonly host?: HTMLKolSelectElement;
 
@@ -357,6 +358,15 @@ export class KolSelect extends BaseSelectWebComponent implements FocusableElemen
 	public focus(options?: KolFocusOptions): Promise<void> {
 		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
 		void options;
+		return Promise.resolve();
+	}
+
+	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
 		return Promise.resolve();
 	}
 

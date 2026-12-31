@@ -20,6 +20,7 @@ import type {
 	Stringified,
 	TooltipAlignPropType,
 } from '../../schema';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 @Component({
 	tag: 'kol-pagination',
@@ -158,6 +159,10 @@ export class KolPagination extends BaseWebComponent<PaginationApi> implements We
 	@Watch('_tooltipAlign')
 	public watchTooltipAlign(value?: TooltipAlignPropType): void {
 		this.item.applyTooltipAlign(value);
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

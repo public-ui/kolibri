@@ -32,6 +32,7 @@ import type { HasCreateButtonPropType } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
 import { dispatchDomEvent, KolEvent } from '../../utils/events';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 // https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-2/tabs.html
 
 /**
@@ -72,19 +73,14 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	/** One orchestrated button per tab, rebuilt whenever `_tabs` changes. */
 	private tabButtonItems: TabsButtonItem[] = [];
 
-	private readonly createButtonItem = createTabsButtonItem();
+	private readonly createButtonItem = createTabsButtonItem(() => this.host);
 
 	private readonly onClickSelect = (event: MouseEvent, index: number): void => {
 		this.selectNextTabEvent(event, index);
 	};
 
-	private readonly onMouseDown = (event: Event): void => {
-		event.preventDefault();
-	};
-
 	private readonly tabButtonCallbacks: ButtonCallbacksPropType<number> = {
 		onClick: this.onClickSelect,
-		onMouseDown: this.onMouseDown,
 	};
 
 	/**
@@ -204,6 +200,10 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 	@delegateClick('ctaRef')
 	public click(): Promise<void> {
 		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {
@@ -462,7 +462,7 @@ export class KolTabs extends BaseWebComponent<TabsApi> implements ClickableEleme
 		this.applyProp(tabsProp, value, (tabs) => {
 			this.setRenderProp('tabs', tabs);
 			this.tabButtonItems.forEach((item) => item.destroy());
-			this.tabButtonItems = tabs.map(() => createTabsButtonItem());
+			this.tabButtonItems = tabs.map(() => createTabsButtonItem(() => this.host));
 			this.syncSelected();
 		});
 	}

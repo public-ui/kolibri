@@ -9,8 +9,10 @@ import { treePropsConfig } from '../../internal/functional-components/tree/api';
 import { TreeFC } from '../../internal/functional-components/tree/component';
 import { registerOpenItemsCache, unregisterOpenItemsCache } from '../../internal/functional-components/tree/open-items-cache';
 import { labelProp } from '../../internal/props';
-import type { FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType } from '../../schema';
+import { delegateClick } from '../../utils/element-click';
 import { delegateFocus } from '../../utils/element-focus';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemElement =>
 	(element as Element | null | undefined)?.tagName === transformTag(KolTreeItemTag).toUpperCase();
@@ -25,7 +27,7 @@ const isTreeItem = (element?: EventTarget | null): element is HTMLKolTreeItemEle
 	},
 	shadow: true,
 })
-export class KolTree extends BaseWebComponent<TreeApi> implements FocusableElement, WebComponentInterface<TreeApi> {
+export class KolTree extends BaseWebComponent<TreeApi> implements ClickableElement, FocusableElement, WebComponentInterface<TreeApi> {
 	@Element()
 	protected readonly host?: HTMLKolTreeElement;
 
@@ -65,9 +67,23 @@ export class KolTree extends BaseWebComponent<TreeApi> implements FocusableEleme
 		}
 	}
 
+	/**
+	 * Clicks the first tree item.
+	 */
+	@Method()
+	public async click(): Promise<void> {
+		if (this.host) {
+			await delegateClick(this.host, async () => {
+				const openItems = await this.getOpenTreeItemElements();
+				await openItems?.[0]?.click();
+			});
+		}
+	}
+
 	public connectedCallback(): void {
 		if (this.host) {
 			registerOpenItemsCache(this.host, this.invalidateOpenItemsCache);
+			connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 		}
 	}
 

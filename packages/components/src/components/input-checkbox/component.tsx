@@ -484,17 +484,15 @@ export class KolInputCheckbox
 	};
 
 	private readonly handleCheckboxKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
-
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 	};
 
 	/** A disabled checkbox keeps `inputHasFocus` on blur. */
-	private readonly handleCheckboxBlur = (event: FocusEvent): void => {
+	private readonly handleCheckboxBlur = (): void => {
 		if (this._disabled) {
 			return;
 		}
-		this.handleBlur(event);
+		this.handleBlur();
 	};
 
 	/**
@@ -547,7 +545,6 @@ export class KolInputCheckbox
 			ref: this.ctaRef,
 			onBlur: this.handleCheckboxBlur,
 			onChange: this.handleCheckboxChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleCheckboxInput,
 			onKeyDown: this.handleCheckboxKeyDown,

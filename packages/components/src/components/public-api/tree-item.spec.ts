@@ -2,10 +2,16 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-tree-item` (4 props plus `focus()`, `expand()`, `collapse()` and
+ * Pinned public API of `kol-tree-item` (4 props plus `focus()` and `click()`, `expand()`, `collapse()` and
  * `isOpen()`), including the `OpenPropType` alias on `_active`.
  */
 const KOL_TREE_ITEM_PUBLIC_API: PublicApiContract = {
+	click: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Clicks the primary interactive element inside this component.',
+	},
 	focus: {
 		kind: 'method',
 		type: '',

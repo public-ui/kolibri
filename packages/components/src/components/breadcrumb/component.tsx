@@ -14,6 +14,7 @@ import { onLocationChange } from '../../internal/functional-components/link/aria
 import { breadcrumbLinksProp, labelProp } from '../../internal/props';
 import type { BreadcrumbLinkProps, LabelPropType, Stringified } from '../../schema';
 import { a11yHintLabelingLandmarks } from '../../schema';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 
 /**
@@ -63,6 +64,10 @@ export class KolBreadcrumb extends BaseWebComponent<BreadcrumbApi> implements We
 	@Watch('_links')
 	public watchLinks(value?: Stringified<BreadcrumbLinkProps[]>): void {
 		this.applyLinks(value);
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

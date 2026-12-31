@@ -3,7 +3,7 @@ import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
 import { testGetValidity } from '../../e2e/get-validity';
-import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
+import { callback, kolEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -153,17 +153,15 @@ test.describe(COMPONENT_NAME, () => {
 			edit: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
 				kolEvent('input', 10),
 				callback('input', 10),
 				kolEvent('change', 10),
 				callback('change', 10),
 				kolEvent('blur'),
 				callback('blur'),
-				nativeEvent('blur'),
 			],
-			click: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('click'), callback('click'), nativeEvent('click')],
-			keydown: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('keydown'), callback('keydown'), nativeEvent('keydown')],
+			click: [kolEvent('focus'), callback('focus'), kolEvent('click'), callback('click')],
+			keydown: [kolEvent('focus'), callback('focus'), kolEvent('keydown'), callback('keydown')],
 			touchedAfterBlur: true,
 			initialValue: 50,
 			formData: [],

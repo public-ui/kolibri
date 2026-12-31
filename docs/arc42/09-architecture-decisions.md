@@ -548,7 +548,7 @@ The layer order is defined in `packages/components/src/components/_layer-order.s
 
 ### ADR-021: A Component Host Emits Events Like the Native Element It Stands For
 
-**Status:** Proposed
+**Status:** Accepted
 
 **Context:**
 A KoliBri component renders its native controls inside a shadow root. Some render several of them: a search field with a clear button, a number field with steppers, a split button. For the consumer the component is one control. Today the host also receives events that only describe the inside of the shadow root, and it receives some events twice: once as the native event that leaves the shadow root and once as a KoliBri `CustomEvent` of the same name.
@@ -677,6 +677,7 @@ Example, search field with a clear button:
 - `input`, `change` and the other bubbling events of slotted fields pass through every container, including `<form>`. They are not listed as events of the container.
 - The events of `kol-input-range` come from its number field; its slider is `aria-hidden` (rule 5).
 - Containers emit `focus` and `blur` at the host boundary, although a native `<nav>` or `<table>` has none: the host of a shadow root is itself a target of these events. Their KoliBri events (`select`, `changepage`, `close` …) have no native counterpart and are not listed.
+- `kol-split-button` is an exception to rule 1: its `_on.onClick` belongs to the main button. A click on the toggle arrives at the host as `click`, but does not call the callback, because that would run the main action when the menu opens.
 - Not interactive and therefore not listed: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
 
 **Consequences:**

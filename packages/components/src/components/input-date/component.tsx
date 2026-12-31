@@ -549,7 +549,9 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 	/** Writes the value before the input event is dispatched, so the watcher has run when listeners read it. */
 	private readonly handleDateInput = (event: Event): void => {
 		const value = this.readValue(event);
-		this._value = value;
+		this.enterValue(() => {
+			this._value = value;
+		});
 		this.handleInput(event, value);
 	};
 
@@ -561,7 +563,7 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 
 	/** Writes the value back when it switches between empty and set, so a reset via `_value = null` works again. */
 	private readonly handleDateBlur = (event: FocusEvent): void => {
-		this.handleBlur(event);
+		this.handleBlur();
 		const value = (event.target as HTMLInputElement).value;
 		if (Boolean(value) !== Boolean(this._value)) {
 			this._value = value as Iso8601;
@@ -570,7 +572,6 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 
 	/** Enter submits the surrounding `kol-form`, unless it opens the native calendar (see `submitFormOnEnter`); Space does not open it while read-only. */
 	private readonly handleDateKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
 		if (this.getRenderProp('readOnly') && event.code === 'Space') {
 			event.preventDefault();
@@ -613,7 +614,6 @@ export class KolInputDate extends BaseFormFieldWebComponent<InputDateApi> implem
 			ref: this.ctaRef,
 			onBlur: this.handleDateBlur,
 			onChange: this.handleDateChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleDateInput,
 			onKeyDown: this.handleDateKeyDown,

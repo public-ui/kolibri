@@ -435,8 +435,6 @@ export class KolInputRadio
 	};
 
 	private readonly handleRadioKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
-
 		submitFormOnEnter(event, { form: this.host, ref: this.inputRef });
 	};
 

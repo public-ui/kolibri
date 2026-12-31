@@ -5,7 +5,7 @@ import type { ToolbarItemPropType } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
 import type { ButtonApi } from '../button/api';
 import { resolveButtonProps } from '../button/resolve-props';
@@ -20,11 +20,8 @@ type ToolbarItemBase = {
 	disabled: boolean;
 	/** The item's interactive element, once rendered. */
 	getElement(): HTMLAnchorElement | HTMLButtonElement | HTMLHRElement | undefined;
-	/**
-	 * Ref for the item's wrapper. The public `KolEvent` DOM events are dispatched on it, i.e. on
-	 * the node that the transitional `kol-button-wc`/`kol-link-wc` host occupied before.
-	 */
-	refWrapper: (element?: HTMLElement) => void;
+	/** Ref for the item's wrapper. */
+	refWrapper?: (element?: HTMLElement) => void;
 	/** Re-registers the tooltip listeners on the current element. Call from `componentDidRender`. */
 	syncListeners(): void;
 	/** Tears down the tooltip behavior. Call when the item is replaced or the toolbar disconnects. */
@@ -65,62 +62,59 @@ export type ToolbarHRItem = ToolbarItemBase & {
  */
 export const createToolbarEntryItem = (
 	item: ToolbarItemPropType,
-	getFlagHost: () => HTMLElement | undefined,
+	getHost: () => HTMLElement | undefined,
 ): ToolbarButtonItem | ToolbarLinkItem | ToolbarHRItem => {
 	if (item.type === 'link') {
-		return createLinkItem(item, getFlagHost);
+		return createLinkItem(item, getHost);
 	} else if (item.type === 'button') {
-		return createButtonItem(item, getFlagHost);
+		return createButtonItem(item, getHost);
 	}
 	return createHRItem();
 };
 
-const createButtonItem = (item: Extract<ToolbarItemPropType, { type: 'button' }>, getFlagHost: () => HTMLElement | undefined): ToolbarButtonItem => {
+const createButtonItem = (item: Extract<ToolbarItemPropType, { type: 'button' }>, getHost: () => HTMLElement | undefined): ToolbarButtonItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLButtonElement>();
 	const ariaDescriptionId = createUniqueId('aria-description');
 	let wrapper: HTMLElement | undefined;
 
-	const props = resolveButtonProps(item, getFlagHost());
+	const props = resolveButtonProps(item, getHost());
 	const value = item._value;
 
 	tooltipBehavior.componentWillLoad({ label: props.label, align: props.tooltipAlign });
 
-	const dispatch = (event: KolEvent, detail?: unknown): void => {
-		if (wrapper) {
-			dispatchDomEvent(wrapper, event, detail);
-		}
-	};
-
 	const handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
 		tooltipBehavior.hideTooltip();
+
+		if (typeof props.on.onClick === 'function') {
+			setEventTarget(event, ctaRef.el);
+			props.on.onClick(event, value);
+		}
+		const host = getHost();
+		if (host) {
+			dispatchHostEvent(host, KolEvent.click, value, event);
+		}
+		if (event.defaultPrevented) {
+			return;
+		}
 
 		if (props.type === 'submit') {
 			propagateSubmitEventToForm({ form: wrapper, ref: ctaRef.el, name: props.name, value });
 		} else if (props.type === 'reset') {
 			propagateResetEventToForm({ form: wrapper, ref: ctaRef.el });
-		} else if (typeof props.on.onClick === 'function') {
-			setEventTarget(event, ctaRef.el);
-			props.on.onClick(event, value);
 		}
-
-		dispatch(KolEvent.click, value);
 	};
 
 	const handleMouseDown = (event: MouseEvent): void => {
 		props.on.onMouseDown?.(event);
-		dispatch(KolEvent.mousedown);
 	};
 
 	const handleFocus = (event: FocusEvent): void => {
 		props.on.onFocus?.(event);
-		dispatch(KolEvent.focus);
 	};
 
 	const handleBlur = (event: FocusEvent): void => {
 		props.on.onBlur?.(event);
-		dispatch(KolEvent.blur);
 	};
 
 	return {
@@ -150,17 +144,16 @@ const createButtonItem = (item: Extract<ToolbarItemPropType, { type: 'button' }>
 	};
 };
 
-const createLinkItem = (item: Extract<ToolbarItemPropType, { type: 'link' }>, getFlagHost: () => HTMLElement | undefined): ToolbarLinkItem => {
+const createLinkItem = (item: Extract<ToolbarItemPropType, { type: 'link' }>, getHost: () => HTMLElement | undefined): ToolbarLinkItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLAnchorElement>();
 	const ariaDescriptionId = createUniqueId('aria-description');
-	let wrapper: HTMLElement | undefined;
 
 	const link: EmbeddedLinkProps = item;
 	const props = resolveLinkProps({
 		...link,
 		_inline: link._inline ?? false,
-		_variant: link._variant ?? getFeatureFlag('buttonVariantDefault', getFlagHost()) ?? 'normal',
+		_variant: link._variant ?? getFeatureFlag('buttonVariantDefault', getHost()) ?? 'normal',
 	});
 
 	// A link without a label shows its href, and so does its tooltip.
@@ -176,8 +169,9 @@ const createLinkItem = (item: Extract<ToolbarItemPropType, { type: 'link' }>, ge
 			setEventTarget(event, ctaRef.el);
 			props.on.onClick(event, props.href);
 		}
-		if (wrapper) {
-			dispatchDomEvent(wrapper, KolEvent.click, props.href);
+		const host = getHost();
+		if (host) {
+			dispatchHostEvent(host, KolEvent.click, props.href, event);
 		}
 	};
 
@@ -195,9 +189,6 @@ const createLinkItem = (item: Extract<ToolbarItemPropType, { type: 'link' }>, ge
 			refTooltip: tooltipBehavior.setTooltipElementRef,
 			tabIndex: typeof item._tabIndex === 'number' ? props.tabIndex : tabIndex,
 		}),
-		refWrapper: (element) => {
-			wrapper = element;
-		},
 		syncListeners: () => {
 			if (ctaRef.el) {
 				tooltipBehavior.syncListeners(undefined, ctaRef.el, true);
@@ -214,7 +205,6 @@ const createHRItem = (): ToolbarHRItem => {
 		type: 'hr',
 		disabled: true,
 		getElement: () => ctaRef.el,
-		refWrapper: () => {},
 		syncListeners: () => {},
 		destroy: () => {},
 	};

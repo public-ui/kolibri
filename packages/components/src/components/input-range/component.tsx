@@ -465,7 +465,9 @@ export class KolInputRange
 		const target = event.target as HTMLInputElement;
 		const value = this.readValue(target.value);
 		if (target === this.rangeRef) {
-			this._value = value;
+			this.enterValue(() => {
+				this._value = value;
+			});
 		} else if (this.rangeRef && Number.isFinite(Number(value))) {
 			this.rangeRef.value = String(value);
 		}
@@ -474,14 +476,20 @@ export class KolInputRange
 
 	private readonly handleRangeChange = (event: Event): void => {
 		const value = this.readValue((event.target as HTMLInputElement).value);
-		this._value = value;
+		this.enterValue(() => {
+			this._value = value;
+		});
 		this.handleChange(event, value);
 	};
 
 	/** Enter in the number input submits the surrounding `kol-form`, like in a native form. */
 	private readonly handleNumberKeyDown = (event: KeyboardEvent): void => {
-		this.handleKeyDown(event);
 		submitFormOnEnter(event, { form: this.host, ref: this.ctaRef.el });
+	};
+
+	/** The slider is hidden from assistive technology and operates the number input, so it hands the focus over. */
+	private readonly focusNumberInput = (): void => {
+		this.ctaRef.el?.focus();
 	};
 
 	private readonly setRangeRef = (element?: HTMLInputElement): void => {
@@ -518,10 +526,8 @@ export class KolInputRange
 			...(shortKey ? { 'aria-keyshortcuts': shortKey } : {}),
 			onBlur: this.handleBlur,
 			onChange: this.handleRangeChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleRangeInput,
-			onKeyDown: this.handleKeyDown,
 		};
 	}
 
@@ -566,6 +572,7 @@ export class KolInputRange
 								id={undefined}
 								accessKey={undefined}
 								aria-hidden="true"
+								onFocus={this.focusNumberInput}
 								ref={this.setRangeRef}
 								ariaDescribedBy={ariaDescribedBy}
 								aria-invalid={ariaInvalid}

@@ -542,7 +542,7 @@ Die Layer-Reihenfolge ist in `packages/components/src/components/_layer-order.sc
 
 ### ADR-021: Der Host einer Komponente feuert Events wie das native Element, für das er steht
 
-**Status:** Vorgeschlagen
+**Status:** Akzeptiert
 
 **Kontext:**
 Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manche rendern mehrere: ein Suchfeld mit Schalter zum Leeren, ein Zahlenfeld mit Schrittschaltern, ein Split-Button. Für den Konsumenten ist die Komponente ein einziges Control. Heute kommen am Host auch Events an, die nur das Innere des Shadow Roots beschreiben, und manche kommen doppelt an: als natives Event, das den Shadow Root verlässt, und als gleichnamiges KoliBri-`CustomEvent`.
@@ -671,6 +671,7 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 - `input`, `change` und die übrigen aufsteigenden Events von Feldern im Slot laufen durch jeden Container, auch durch `<form>`. Sie sind nicht als Events des Containers gelistet.
 - Die Events von `kol-input-range` kommen vom Zahlenfeld; der Schieber ist `aria-hidden` (Regel 5).
 - Container feuern `focus` und `blur` an der Host-Grenze, obwohl ein natives `<nav>` oder `<table>` keines hat: Der Host eines Shadow Roots ist selbst Ziel dieser Events. Ihre KoliBri-Events (`select`, `changepage`, `close` …) haben kein natives Gegenstück und stehen nicht in der Tabelle.
+- `kol-split-button` ist eine Ausnahme von Regel 1: `_on.onClick` gehört zum Haupt-Button. Ein Klick auf den Umschalter kommt am Host als `click` an, ruft den Callback aber nicht auf, weil das beim Öffnen des Menüs die Hauptaktion auslösen würde.
 - Nicht interaktiv und deshalb nicht gelistet: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
 
 **Konsequenzen:**

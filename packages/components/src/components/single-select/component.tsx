@@ -33,6 +33,7 @@ import {
 import type {
 	AccessKeyPropType,
 	AriaDetailsPropType,
+	ClickableElement,
 	DisabledPropType,
 	FocusableElement,
 	FormFieldLabelInfoPopoverProps,
@@ -64,8 +65,9 @@ import { validateAccessAndShortKey } from '../../schema/validators/access-and-sh
 import clsx from '../../utils/clsx';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { containsDeepActiveElement, deepActiveElement } from '../../utils/element-focus';
-import { createCtaRef, delegateFocus, preventFocus } from '../../utils/element-interaction';
+import { createCtaRef, delegateClick, delegateFocus, preventFocus } from '../../utils/element-interaction';
 import { createEventWithTarget, KolEvent } from '../../utils/events';
+import { FIELD_EVENTS, type HostEventsOptions } from '../../utils/host-events';
 
 /**
  * The **SingleSelect** component creates a dropdown list from which exactly one predefined option can be selected.
@@ -127,7 +129,7 @@ import { createEventWithTarget, KolEvent } from '../../utils/events';
 })
 export class KolSingleSelect
 	extends BaseListboxWebComponent<SingleSelectApi, HTMLDivElement>
-	implements FocusableElement, WebComponentInterface<SingleSelectApi>
+	implements ClickableElement, FocusableElement, WebComponentInterface<SingleSelectApi>
 {
 	@Element()
 	protected readonly host?: HTMLKolSingleSelectElement;
@@ -182,7 +184,7 @@ export class KolSingleSelect
 	/** The value the field carried when it loaded; a form `reset` restores it. */
 	private initialValue: StencilUnknown = null;
 
-	protected readonly ctaRef = createCtaRef<HTMLDivElement>();
+	protected readonly ctaRef = createCtaRef<HTMLDivElement>(() => this.getRenderProp('disabled') === true);
 
 	private readonly translateDeleteSelection = translate('kol-delete-selection');
 
@@ -490,6 +492,15 @@ export class KolSingleSelect
 		return Promise.resolve();
 	}
 
+	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
+
 	public componentWillLoad(): void {
 		this.optionRefs = [];
 		this._touched = this._touched === true;
@@ -544,18 +555,34 @@ export class KolSingleSelect
 		this.destroyFormField();
 	}
 
+	@Listen('mousemove')
+	public handleMouseEvent(): void {
+		this.blockSuggestionMouseOver = false;
+	}
+
+	/** The search input is a detail of the picker: like a native `<select>`, the field has no text events. */
+	protected getHostEventsOptions(): HostEventsOptions {
+		return { ...super.getHostEventsOptions(), relayed: ['invalid'], silenced: FIELD_EVENTS };
+	}
+
+	protected getTextControl(): undefined {
+		return undefined;
+	}
+
+	/** On leaving, the trigger shows the label of the selected option again and the pending `change` is reported. */
+	protected handleHostLeave(): void {
+		this.reportPendingChange();
+		super.handleHostLeave();
+		this.filterQuery = '';
+		this.updateInputValue(this._value);
+	}
+
 	/**
 	 * The focus lives in the search field while the picker is open and on the trigger while it is
-	 * closed. The listener ignores the `keydown` CustomEvents of the component's own `emit` chain —
-	 * they share the native event name and would re-enter this handler endlessly. The search field
-	 * binds its own navigation; the host listener serves only the trigger.
+	 * closed. The search field binds its own navigation; this handler serves only the trigger.
 	 */
-	@Listen('keydown')
-	public handleHostKeyDown(event: Event): void {
-		if (!(event instanceof KeyboardEvent)) {
-			return;
-		}
-		this.handleKeyDown(event);
+	protected handleHostKeyDown(event: KeyboardEvent): void {
+		super.handleHostKeyDown(event);
 		if (this.searchKeyOwned) {
 			this.searchKeyOwned = false;
 			return;
@@ -572,38 +599,6 @@ export class KolSingleSelect
 		if (containsDeepActiveElement(this.host) && deepActiveElement()?.tagName !== 'BUTTON') {
 			this.handleTriggerKeyDown(event);
 		}
-	}
-
-	@Listen('mousemove')
-	public handleMouseEvent(): void {
-		this.blockSuggestionMouseOver = false;
-	}
-
-	/** Waits for the focus to settle, so a move between the elements of the field is no focus of the field. */
-	@Listen('focusin')
-	public handleFocusIn(event: FocusEvent): void {
-		setTimeout(() => {
-			if (containsDeepActiveElement(this.host) && !this.inputHasFocus) {
-				this.handleFocus(event);
-			}
-		});
-	}
-
-	/**
-	 * Waits for the focus to settle. On leaving, the trigger shows the label of the selected option
-	 * again and the pending `change` is reported.
-	 */
-	@Listen('focusout')
-	public handleFocusOut(event: FocusEvent): void {
-		setTimeout(() => {
-			if (this.inputHasFocus && !containsDeepActiveElement(this.host)) {
-				this.reportPendingChange();
-				this.handleBlur(event);
-				this.isOpen = false;
-				this.filterQuery = '';
-				this.updateInputValue(this._value);
-			}
-		});
 	}
 
 	protected getOptionCount(): number {
@@ -874,7 +869,7 @@ export class KolSingleSelect
 		}
 		this.pendingChange = false;
 		const detail = { name: this.getRenderProp('name') ?? '', value: this._value };
-		this.handleChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), this._value);
+		this.reportChange(createEventWithTarget<EventDetail>(KolEvent.change, detail, this.ctaRef.el), this._value);
 	}
 
 	/**
@@ -890,6 +885,8 @@ export class KolSingleSelect
 			return;
 		}
 
+		// The clear button leaves the DOM with the value; while it had the focus, that would read as leaving the field.
+		this.ctaRef.el?.focus();
 		if (this._value !== null && this._value !== undefined) {
 			this._value = null;
 			this.formAssociation.setFormAssociatedValue(null);
@@ -913,16 +910,17 @@ export class KolSingleSelect
 		}
 	};
 
-	private handleTriggerClick = (event: MouseEvent): void => {
+	/** With the picker open the focus stays in the search field; otherwise the trigger takes it, like a native `<select>`. */
+	private readonly handleTriggerMouseDown = (event: MouseEvent): void => {
+		if (this.isOpen || this.getRenderProp('disabled') === true) {
+			preventFocus(event);
+		}
+	};
+
+	private handleTriggerClick = (): void => {
 		// The opening render focuses the search field; a trigger focus here would undo it. With the
 		// picker open the search field keeps the focus as well.
 		this.openPicker();
-		this.handleClick(event);
-	};
-
-	/** The input reports the blur; `focusout` on the host decides whether the focus left the field. */
-	private readonly handleInputBlur = (event: FocusEvent): void => {
-		this.handleFocusLeave(event);
 	};
 
 	/**
@@ -949,9 +947,9 @@ export class KolSingleSelect
 	};
 
 	private readonly handleSearchClearButtonClick = (): void => {
+		this.searchInput?.focus();
 		this.filterQuery = '';
 		this.filteredOptions = [...(this.getRenderProp('options') ?? [])];
-		this.searchInput?.focus();
 	};
 
 	private readonly handleClearButtonClick = (): void => {
@@ -990,10 +988,8 @@ export class KolSingleSelect
 			'aria-keyshortcuts': shortKey,
 			'aria-label': hideLabel && typeof label === 'string' ? label : undefined,
 			'aria-labelledby': createRelatedUniqueId(id, 'label'),
-			onBlur: this.handleInputBlur,
 			onClick: this.handleTriggerClick,
-			onFocus: this.handleFocus,
-			onMouseDown: preventFocus,
+			onMouseDown: this.handleTriggerMouseDown,
 		};
 	}
 
@@ -1129,8 +1125,6 @@ export class KolSingleSelect
 									ref={(el) => {
 										this.searchInput = el as HTMLInputElement;
 									}}
-									onFocus={this.handleFocus}
-									onBlur={this.handleInputBlur}
 									onInput={this.handleSearchInput}
 									onKeyDown={this.handleSearchKeyDown}
 								/>

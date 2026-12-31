@@ -1,6 +1,6 @@
 import { waitForThemed } from './element-themed';
 
-const MAX_CLICK_ATTEMPTS = 3;
+const MAX_WAIT_FRAMES = 3;
 
 /**
  * Delegates click after the component is themed and ready.
@@ -37,20 +37,15 @@ function isElementVisible(element: HTMLElement): boolean {
 }
 
 /**
- * Attempts to click the given element immediately and then again on each animation frame until
- * it becomes visible or the maximum number of attempts is reached.
- * Uses {@link isElementVisible} in the loop condition to decide whether another retry is needed.
+ * Clicks the given element once. An element that is not visible yet gets a few animation frames to
+ * appear; after them it is clicked anyway, because a hidden element can be operated as well.
  *
  * @param element - The element to click
- * @see MAX_CLICK_ATTEMPTS
+ * @see MAX_WAIT_FRAMES
  */
 export async function setClick(element: HTMLElement): Promise<void> {
-	let attempts = 0;
-	do {
-		if (element) {
-			element.click();
-		}
+	for (let frame = 0; frame < MAX_WAIT_FRAMES && !isElementVisible(element); frame++) {
 		await new Promise((r) => requestAnimationFrame(r));
-		attempts++;
-	} while (!isElementVisible(element) && attempts < MAX_CLICK_ATTEMPTS);
+	}
+	element.click();
 }

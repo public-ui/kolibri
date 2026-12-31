@@ -71,26 +71,16 @@ export type ButtonApi = ApiFromConfig<
 	typeof buttonPropsConfig,
 	{
 		Callbacks: {
-			/**
-			 * Blur handler bound to the button element. Implemented by the web component, which
-			 * also dispatches the custom `KolEvent.blur` event on the host element.
-			 */
-			blur: (event: FocusEvent) => void;
+			/** Reports the blur of this one button, for a button embedded in another component. */
+			blur?: (event: FocusEvent) => void;
 			/**
 			 * Click handler bound to the button element. Implemented by the web component, which
-			 * propagates submit/reset to the surrounding form and dispatches `KolEvent.click`.
+			 * propagates submit/reset to the surrounding form and emits the `click` of the host.
 			 */
 			click: (event: MouseEvent) => void;
-			/**
-			 * Focus handler bound to the button element. Implemented by the web component, which
-			 * also dispatches the custom `KolEvent.focus` event on the host element.
-			 */
-			focus: (event: FocusEvent) => void;
-			/**
-			 * Mousedown handler bound to the button element. Implemented by the web component,
-			 * which also dispatches the custom `KolEvent.mousedown` event on the host element.
-			 */
-			mouseDown: (event: MouseEvent) => void;
+			/** Reports the focus of this one button, for a button embedded in another component. */
+			focus?: (event: FocusEvent) => void;
+			mouseDown?: (event: MouseEvent) => void;
 		};
 		Methods: {
 			click: () => void;

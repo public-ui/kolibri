@@ -130,7 +130,7 @@ sequenceDiagram
 
     User->>Component: Click button
     Component->>Component: handleClick()
-    Component->>EventSystem: Emit CustomEvent('click')
+    Component->>EventSystem: Emit click with the component value
     EventSystem->>Framework: Catch event
     Framework->>App: Call onClick handler
     App->>App: Execute business logic
@@ -150,7 +150,7 @@ sequenceDiagram
 1. User clicks button element
 2. Button's internal click handler is triggered
 3. Component validates click (not disabled, etc.)
-4. Component emits CustomEvent with type information
+4. Component emits one `click` at the host, with the component value in `detail`
 5. Framework adapter (if used) catches event and calls React/Angular/Vue handler
 6. Application executes business logic
 7. Application may update component props, triggering re-render

@@ -5,7 +5,6 @@ import { trimLabel, type HeadingLevel, type KoliBriDialogEventCallbacks, type La
 import type { ModalVariantPropType } from '../../../schema/props';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 import { handleCancelOverlay } from '../../../utils/tooltip-open-tracking';
 import { dialogCallbacksProp, labelLangSegmentsProp, levelProp, variantDialogProp, widthProp } from '../../props';
@@ -44,9 +43,8 @@ export const DialogItemFC: FC<DialogItemFCProps> = ({ dialog, card }, children) 
  * dialog, the scroll lock, the cancel and close handling and, for the card variant, the close
  * button with its tooltip behavior.
  *
- * The `KolEvent` DOM events are dispatched on an element the embedding component provides, an
- * ancestor of the `<dialog>`: dispatched on the `<dialog>` itself, the `close` and `cancel` events
- * would reach the dialog's own native `close` and `cancel` listeners.
+ * The dialog is a detail of the embedding component: `close` and `cancel` reach only the callbacks
+ * passed to the item, not the host.
  */
 export type DialogItem = {
 	/** Resolves the dialog for the current render pass. Call once per render. */
@@ -66,13 +64,8 @@ export type DialogItem = {
  * close button is resolved against.
  * @param requestRender - Renders the embedding component again, after the dialog switched between
  * modal and non-modal.
- * @param getEventTarget - Element the `KolEvent` DOM events are dispatched on, an ancestor of the `<dialog>`.
  */
-export const createDialogItem = (
-	getFlagHost: () => HTMLElement | undefined,
-	requestRender: () => void,
-	getEventTarget: () => HTMLElement | undefined,
-): DialogItem => {
+export const createDialogItem = (getFlagHost: () => HTMLElement | undefined, requestRender: () => void): DialogItem => {
 	const dialogRef = createCtaRef<HTMLDialogElement>();
 	const cardCloseButtonRef = createCtaRef<HTMLButtonElement>();
 	const cardCloseTooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
@@ -84,11 +77,6 @@ export const createDialogItem = (
 	let modal = true;
 	let on: KoliBriDialogEventCallbacks = {};
 
-	const dispatch = (event: KolEvent): boolean => {
-		const target = getEventTarget();
-		return target ? dispatchDomEvent(target, event) : true;
-	};
-
 	/*
 	 * The optional chaining on the native methods is a workaround for HTMLDialogElement not being
 	 * implemented in jsdom, which would otherwise fail the Jest tests.
@@ -98,15 +86,15 @@ export const createDialogItem = (
 	};
 
 	const handleCancel = (event: Event): void => {
+		// The `cancel` of a file input in the content bubbles up to the dialog as well.
+		if (event.target !== dialogRef.el) {
+			return;
+		}
+
 		handleCancelOverlay(event);
 		if (event.defaultPrevented) return;
 
 		on.onCancel?.(event);
-		if (event.defaultPrevented) return;
-
-		if (!dispatch(KolEvent.cancel)) {
-			event.preventDefault();
-		}
 	};
 
 	const handleClose = (event: Event): void => {
@@ -118,14 +106,12 @@ export const createDialogItem = (
 
 		unlockScroll(scrollLockOwner);
 		on.onClose?.();
-		dispatch(KolEvent.close);
 	};
 
 	/** The card's close button closes the dialog, which then fires its own native close event. */
 	const handleCardClose = (): void => {
 		cardCloseTooltipBehavior.hideTooltip();
 		close();
-		dispatch(KolEvent.close);
 	};
 
 	return {

@@ -3,7 +3,7 @@ import { test } from '@stencil/playwright';
 
 import { testInputValueReflection } from '../../e2e';
 import { getAriaDetailsRefIds } from '../../e2e/aria-details';
-import { callback, kolEvent, nativeEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
+import { callback, kolEvent, testInputBehaviorContract } from '../../e2e/input-behavior-contract';
 import { testInputMessage } from '../../e2e/input-msg';
 import type { FillAction } from '../../e2e/utils/FillAction';
 import { setContentWithRetry } from '../../e2e/utils/setContentWithRetry';
@@ -66,10 +66,10 @@ const recordEvents = (page: Page) =>
 		recording.recorded = [];
 		const element = document.querySelector('kol-single-select')!;
 		element.addEventListener('input', (event) => {
-			if (event instanceof CustomEvent) recording.recorded.push(['input', event.detail]);
+			recording.recorded.push(['input', (event as CustomEvent).detail]);
 		});
 		element.addEventListener('change', (event) => {
-			if (event instanceof CustomEvent) recording.recorded.push(['change', event.detail]);
+			recording.recorded.push(['change', (event as CustomEvent).detail]);
 		});
 		document.querySelector('form')?.addEventListener('submit', (event) => {
 			event.preventDefault();
@@ -433,21 +433,19 @@ test.describe(COMPONENT_NAME, () => {
 			edit: [
 				kolEvent('focus'),
 				callback('focus'),
-				nativeEvent('focus'),
 				kolEvent('click'),
 				callback('click'),
-				nativeEvent('click'),
 				kolEvent('input', TEST_VALUE),
 				callback('input', TEST_VALUE),
-				nativeEvent('click'),
-				kolEvent('blur'),
-				callback('blur'),
-				nativeEvent('blur'),
+				kolEvent('click'),
+				callback('click'),
 				kolEvent('change', TEST_VALUE),
 				callback('change', TEST_VALUE),
+				kolEvent('blur'),
+				callback('blur'),
 			],
-			click: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('click'), callback('click'), nativeEvent('click')],
-			keydown: [kolEvent('focus'), callback('focus'), nativeEvent('focus'), kolEvent('keydown'), callback('keydown'), nativeEvent('keydown')],
+			click: [kolEvent('focus'), callback('focus'), kolEvent('click'), callback('click')],
+			keydown: [kolEvent('focus'), callback('focus'), kolEvent('keydown'), callback('keydown')],
 			touchedAfterBlur: true,
 			initialValue: null,
 			formData: [],

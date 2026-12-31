@@ -25,7 +25,7 @@ const BEM_CLASS_SPLIT_BUTTON__SECONDARY_BUTTON = splitButtonBem('secondary-butto
  * the flex item of `__root` that gives each half its column.
  */
 export const SplitButtonFC: FC<FunctionalComponentProps<SplitButtonApi>> = (props) => {
-	const { buttonProps, buttonWrapperClass, class: hostClass, dropdownProps, refDropdown } = props;
+	const { buttonProps, buttonWrapperClass, class: hostClass, dropdownProps } = props;
 
 	return (
 		<BemRootNodeFC block="kol-split-button" class={hostClass}>
@@ -34,7 +34,7 @@ export const SplitButtonFC: FC<FunctionalComponentProps<SplitButtonApi>> = (prop
 					<ButtonFC {...buttonProps} />
 				</div>
 				<div class={BEM_CLASS_SPLIT_BUTTON__HORIZONTAL_LINE}></div>
-				<div class={BEM_CLASS_SPLIT_BUTTON__SECONDARY_BUTTON} ref={refDropdown}>
+				<div class={BEM_CLASS_SPLIT_BUTTON__SECONDARY_BUTTON}>
 					<PopoverButtonFC {...dropdownProps} />
 				</div>
 			</div>

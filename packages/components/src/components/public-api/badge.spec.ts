@@ -2,10 +2,16 @@ import type { PublicApiContract } from './contract';
 import { describePublicApiContract } from './contract';
 
 /**
- * Pinned public API of `kol-badge`: 4 props plus `focus()`. Changing any of them is a breaking
+ * Pinned public API of `kol-badge`: 4 props plus `focus()` and `click()`. Changing any of them is a breaking
  * change and has to be decided, not slipped in — see the contract test below.
  */
 const KOL_BADGE_PUBLIC_API: PublicApiContract = {
+	click: {
+		kind: 'method',
+		type: '',
+		required: false,
+		doc: 'Clicks the primary interactive element inside this component.',
+	},
 	focus: {
 		kind: 'method',
 		type: '',

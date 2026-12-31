@@ -358,10 +358,8 @@ test.describe('kol-table-stateful behavior', () => {
 			Object.assign(element, props);
 			['changepage', 'changepagesize', 'input', 'change', 'selectionchange', 'sort'].forEach((type) =>
 				element.addEventListener(type, (event) => {
-					if (event instanceof CustomEvent) {
-						const detail = type === 'selectionchange' ? (event.detail as Row[] | null)?.map((row) => row.id) : event.detail;
-						log.push(`ev:${type}:${JSON.stringify(detail)}`);
-					}
+					const { detail } = event as CustomEvent<unknown>;
+					log.push(`ev:${type}:${JSON.stringify(type === 'selectionchange' ? (detail as Row[] | null)?.map((row) => row.id) : detail)}`);
 				}),
 			);
 			document.getElementById('root')?.append(element);
@@ -464,7 +462,7 @@ test.describe('kol-table-stateful behavior', () => {
 		expect(await entries(page)).toContain('6');
 	});
 
-	test('clamps the page when a larger page size is chosen and reports the select events at the table', async ({ page }) => {
+	test('clamps the page when a larger page size is chosen, without the value events of the select at the table', async ({ page }) => {
 		await mount(page);
 		await clickPagination(page, '.kol-pagination__button--last');
 		expect(await rowIds(page)).toEqual(['3', '2', '1']);
@@ -473,8 +471,6 @@ test.describe('kol-table-stateful behavior', () => {
 		await table(page).locator('select').selectOption('-2');
 		await settle(page);
 		expect(await readLog(page)).toEqual([
-			'ev:input:20',
-			'ev:change:20',
 			'pagination:onChangePage:2:StateChange',
 			'ev:changepage:2',
 			'pagination:onChangePageSize:20:change',

@@ -381,9 +381,7 @@ test.describe('kol-tree - Interaction', () => {
 			(element) =>
 				new Promise<unknown>((resolve) => {
 					element.addEventListener('click', (event) => {
-						if (event instanceof CustomEvent) {
-							resolve(event.detail);
-						}
+						resolve((event as CustomEvent).detail);
 					});
 				}),
 		);

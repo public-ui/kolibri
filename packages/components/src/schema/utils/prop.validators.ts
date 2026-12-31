@@ -47,6 +47,7 @@ export const setEventTarget = (event: Event, target?: HTMLElement): void => {
 		Log.debug(`↑ We propagate the (submit) event to this target.`);
 	}
 	Object.defineProperty(event, 'target', {
+		configurable: true,
 		value: target,
 		writable: false,
 	});

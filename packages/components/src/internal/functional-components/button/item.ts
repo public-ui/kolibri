@@ -5,7 +5,6 @@ import type { InternalButtonProps, StencilUnknown } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
 import type { FunctionalComponentProps } from '../generic-types';
 import { TooltipBehavior } from '../tooltip/behavior';
@@ -15,19 +14,16 @@ import type { ResolvedButtonProps } from './resolve-props';
 import { resolveButtonProps } from './resolve-props';
 
 /**
- * Attributes the embedding component puts on the `.kol-button` root, e.g. its BEM element class,
- * `hidden` or listeners for the `KolEvent` DOM events of the button.
+ * Attributes the embedding component puts on the `.kol-button` root, e.g. its BEM element class or
+ * `hidden`.
  */
-export type ButtonItemRootAttributes = Partial<Pick<JSXBase.HTMLAttributes<HTMLElement>, 'aria-hidden' | 'class' | 'hidden' | 'onBlur' | 'onFocus'>>;
+export type ButtonItemRootAttributes = Partial<Pick<JSXBase.HTMLAttributes<HTMLElement>, 'aria-hidden' | 'class' | 'hidden'>>;
 
 /** Everything `ButtonFC` needs for one render pass, plus the ref of its root element. */
 export type ButtonItemFcProps = FunctionalComponentProps<ButtonApi> &
 	ButtonFcAttributes &
 	ButtonItemRootAttributes & {
-		/**
-		 * Ref of the `.kol-button` root. The `KolEvent` DOM events are dispatched on it: it stands where
-		 * the host of a separate button element would stand, so the events bubble along the same path.
-		 */
+		/** Ref of the `.kol-button` root. */
 		ref: (element?: HTMLElement) => void;
 	};
 
@@ -38,6 +34,9 @@ export type ButtonItemFcProps = FunctionalComponentProps<ButtonApi> &
  * `ButtonFC` is stateless, but an embedded button is not: its tooltip behavior, its event handlers,
  * its element refs and its description id have to live somewhere. The item is a plain object with
  * closures, like `popover-button/item.ts`, so the embedding component composes one per button.
+ *
+ * The native events of the button leave the shadow root through the host events of the embedding
+ * component (`connectHostEvents`), so the item emits none of its own.
  *
  * The button's form association is absent: an embedded button writes no form value of its own. Its
  * `_name` and `_value` reach the form only when it submits it.
@@ -69,55 +68,36 @@ export const createButtonItem = (getFlagHost: () => HTMLElement | undefined): Bu
 	let value: StencilUnknown;
 	let rootElement: HTMLElement | undefined;
 
-	const dispatch = (event: KolEvent, detail?: unknown): void => {
-		if (rootElement) {
-			dispatchDomEvent(rootElement, event, detail);
-		}
-	};
-
 	const handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
 		tooltipBehavior.hideTooltip();
 
-		if (resolved?.type === 'submit') {
-			propagateSubmitEventToForm({ form: rootElement, ref: ctaRef.el, name: resolved.name, value });
-		} else if (resolved?.type === 'reset') {
-			propagateResetEventToForm({ form: rootElement, ref: ctaRef.el });
-		} else {
-			const onClick = resolved?.on.onClick;
-			if (typeof onClick === 'function') {
-				setEventTarget(event, ctaRef.el);
-				onClick(event, value);
-			}
+		const onClick = resolved?.on.onClick;
+		if (typeof onClick === 'function') {
+			setEventTarget(event, ctaRef.el);
+			onClick(event, value);
 		}
 
-		dispatch(KolEvent.click, value);
+		if (resolved?.type === 'submit') {
+			propagateSubmitEventToForm({ form: rootElement, name: resolved.name, ref: ctaRef.el, shouldSubmit: () => !event.defaultPrevented, value });
+		} else if (resolved?.type === 'reset') {
+			propagateResetEventToForm({ form: rootElement, ref: ctaRef.el, shouldReset: () => !event.defaultPrevented });
+		}
 	};
 
 	const handleMouseDown = (event: MouseEvent): void => {
 		resolved?.on.onMouseDown?.(event);
-		dispatch(KolEvent.mousedown);
 	};
 
 	const handleFocus = (event: FocusEvent): void => {
 		resolved?.on.onFocus?.(event);
-		dispatch(KolEvent.focus);
 	};
 
 	const handleBlur = (event: FocusEvent): void => {
 		resolved?.on.onBlur?.(event);
-		dispatch(KolEvent.blur);
 	};
 
-	/*
-	 * Keeps the last root when Stencil resets the ref: a click that removes the button (e.g. a clear
-	 * button clearing its own field) resets the ref before the button loses the focus, and the blur
-	 * still has to be dispatched from where the button stood.
-	 */
 	const refRoot = (element?: HTMLElement): void => {
-		if (element) {
-			rootElement = element;
-		}
+		rootElement = element;
 	};
 
 	return {

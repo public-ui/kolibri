@@ -7,6 +7,7 @@ import type {
 	AriaCurrentValuePropType,
 	AriaDescriptionPropType,
 	AriaExpandedPropType,
+	ClickableElement,
 	DisabledPropType,
 	DownloadPropType,
 	FocusableElement,
@@ -24,7 +25,8 @@ import type {
 } from '../../schema';
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createUniqueId } from '../../utils/dev.utils';
-import { delegateFocus } from '../../utils/element-interaction';
+import { delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { BaseLinkWebComponent } from './base';
 
 /**
@@ -37,7 +39,7 @@ import { BaseLinkWebComponent } from './base';
 	},
 	shadow: true,
 })
-export class KolLink extends BaseLinkWebComponent implements FocusableElement {
+export class KolLink extends BaseLinkWebComponent implements ClickableElement, FocusableElement {
 	@Element()
 	protected readonly host?: HTMLKolLinkElement;
 
@@ -247,6 +249,19 @@ export class KolLink extends BaseLinkWebComponent implements FocusableElement {
 		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
 		void options;
 		return Promise.resolve();
+	}
+
+	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

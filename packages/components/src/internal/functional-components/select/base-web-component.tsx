@@ -194,10 +194,8 @@ export abstract class BaseSelectWebComponent extends BaseFormFieldWebComponent<S
 			ref: this.ctaRef,
 			onBlur: this.handleBlur,
 			onChange: this.handleSelectChange,
-			onClick: this.handleClick,
 			onFocus: this.handleFocus,
 			onInput: this.handleSelectInput,
-			onKeyDown: this.handleKeyDown,
 		};
 	}
 

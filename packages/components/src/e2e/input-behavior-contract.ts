@@ -6,7 +6,8 @@ import { setContentWithRetry } from './utils/setContentWithRetry';
 
 /**
  * One entry of the recorded interaction: a DOM event observed on the host or an `_on` callback call.
- * `custom` separates the KoliBri `CustomEvent`s from native events that reach the host through the shadow boundary.
+ * `custom` separates the events KoliBri emits, which carry their own `detail`, from native events that reach the host
+ * through the shadow boundary.
  */
 type ContractEntry =
 	| { source: 'callback'; type: string; value?: unknown }
@@ -44,16 +45,14 @@ type TestInputBehaviorContractOptions = {
 	fillAction: (input: Locator, page: Page & E2EPage) => Promise<void>;
 	/** Selects the interactive element inside the shadow root. */
 	inputSelector: string;
-	/** Behavior of the legacy implementation, which every migration must keep unchanged. */
+	/** The behavior every change of the implementation must keep. */
 	pinned: BehaviorContract;
 	/** Names a further configuration of the same field, e.g. `_multiple`, so its contract gets its own test titles. */
 	variant?: string;
 };
 
-/** KoliBri `CustomEvent` dispatched on the host. */
+/** Event KoliBri emits at the host. */
 const kolEvent = (type: string, detail: unknown = null): ContractEntry => ({ source: 'event', type, custom: true, detail });
-/** Native event that reaches the host through the shadow boundary. */
-const nativeEvent = (type: string): ContractEntry => ({ source: 'event', type, custom: false });
 /** Call of the `_on` callback for the event type. */
 const callback = (type: string, value?: unknown): ContractEntry => ({ source: 'callback', type, value });
 
@@ -71,7 +70,9 @@ const startRecording = async (host: Locator) => {
 		eventTypes.forEach((type) => {
 			element.addEventListener(type, (event: Event) => {
 				entries.push(
-					event instanceof CustomEvent ? { source: 'event', type, custom: true, detail: serializable(event.detail) } : { source: 'event', type, custom: false },
+					Object.prototype.hasOwnProperty.call(event, 'detail')
+						? { source: 'event', type, custom: true, detail: serializable((event as UIEvent).detail) }
+						: { source: 'event', type, custom: false },
 				);
 			});
 		});
@@ -117,8 +118,7 @@ const readFormData = (page: Page) =>
 
 /**
  * Pins the observable behavior of a form field: event and callback order with payload, `_touched`, the initial value,
- * form participation and `_syncValueBySelector`. It is written against the legacy implementation before the skeleton
- * migration (G0 of `docs/FORM_FIELD_SKELETON_MIGRATION_PLAN.md`) and must stay green unchanged through the migration.
+ * form participation and `_syncValueBySelector`.
  */
 const testInputBehaviorContract = <ElementType extends { _touched?: boolean; _value?: unknown } & HTMLElement>({
 	additionalProperties = '',
@@ -248,4 +248,4 @@ const testInputBehaviorContract = <ElementType extends { _touched?: boolean; _va
 	});
 };
 
-export { callback, EXPERIMENTAL_MODE_HEAD, insertAfterStartup, kolEvent, nativeEvent, readFormData, registerWithReflectInputValues, testInputBehaviorContract };
+export { callback, EXPERIMENTAL_MODE_HEAD, insertAfterStartup, kolEvent, readFormData, registerWithReflectInputValues, testInputBehaviorContract };

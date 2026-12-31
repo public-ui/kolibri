@@ -11,7 +11,8 @@ import type {
 import { buildBadgeTextString, trimLabel } from '../../../schema';
 import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { createEventWithTarget, dispatchHostEvent, KolEvent } from '../../../utils/events';
+import { connectHostEvents, type HostEvents, type HostEventsOptions } from '../../../utils/host-events';
 import {
 	ariaControlsProp,
 	ariaDetailsProp,
@@ -46,6 +47,10 @@ type FormFieldExtras = Pick<FormFieldFCProps, 'counter' | 'maxLength' | 'readOnl
 	shortKey?: string;
 	variant?: string[];
 };
+
+type FieldEvent = KolEvent.change | KolEvent.click | KolEvent.input | KolEvent.keydown;
+
+const TEXT_CONTROL_SELECTOR = ['textarea', ...['email', 'number', 'password', 'search', 'tel', 'text', 'url'].map((type) => `input[type="${type}"]`)].join(',');
 
 /**
  * Shared orchestrator implementation of the form fields: it applies the props every field has,
@@ -92,16 +97,24 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		},
 	});
 
-	/**
-	 * Whether the focus event of the current visit has been sent. It is reset only when the focus
-	 * leaves the host of an enabled field; `inputHasFocus` is reset on every blur.
-	 */
-	private focusEventSent = false;
+	private hostEvents?: HostEvents;
+
+	/** The value of a `change` that waits until the focus leaves the host. */
+	private heldChange?: { value: unknown };
+	/** The text of the control when the focus entered the host or the last `change` was reported. */
+	private committedValue?: string;
+	/** While the component writes a value the user entered; the text in the control is not one of the application then. */
+	private isEnteringValue = false;
+	/** The text the user entered last; another text in the control comes from the application. */
+	private typedValue?: string;
+	/** The text a held `change` was reported with on Enter; the native `change` of the same key is no second one. */
+	private enteredValue?: string;
 
 	/** The element the label tooltip hangs on; kept for the listener re-sync on reconnect. */
 	private tooltipAnchor?: HTMLDivElement;
 
 	public connectedCallback(): void {
+		this.hostEvents = connectHostEvents(this.host, this.getHostEventsOptions());
 		/* A reattached element does not re-render, so the listeners destroyed in
 		   `disconnectedCallback` have to be re-attached here. Before the first render the refs are
 		   unset and the syncs no-op. */
@@ -128,6 +141,7 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 
 	/** Call from `componentDidRender`. */
 	protected syncFormField(): void {
+		this.syncCommittedValue();
 		this.smartButton.syncListeners();
 		this.infoPopover.syncListeners();
 		this.syncAriaDetails();
@@ -300,85 +314,152 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		this.applyProp(touchedProp, value);
 	}
 
-	// --- Event handling of the native control ---
+	// --- Events of the field ---
 
-	/**
-	 * The element that receives the KoliBri events and frames the focus of the field: the nearest host
-	 * with a shadow root, as resolved by the form association. It is the field itself, unless the field
-	 * renders into the shadow root of another component (`PageSizeSelect` in `kol-pagination`).
-	 */
-	private get eventHost(): Element | undefined {
-		return this.formAssociation?.host ?? this.host;
+	/** How the host turns the events of the inner controls into those of one field; the concrete element adapts it. */
+	protected getHostEventsOptions(): HostEventsOptions {
+		return {
+			isDisabled: () => this._disabled === true,
+			onBeforeBlur: () => this.handleHostLeave(),
+			onBlur: (event) => this._on?.onBlur?.(event),
+			onControlEvent: (event) => {
+				if (event.type === 'click') {
+					this.emit(KolEvent.click, event);
+					this._on?.onClick?.(event);
+				} else if (event.type === 'keydown') {
+					this.handleHostKeyDown(event as KeyboardEvent);
+				}
+			},
+			onFocus: (event) => this.handleHostEnter(event),
+			relayed: ['cancel', 'invalid', 'select'],
+		};
 	}
 
-	private emit(type: KolEvent, value?: unknown): void {
-		if (this.eventHost) {
-			dispatchDomEvent(this.eventHost as HTMLElement, type, value);
+	/** The focus has entered the host; `focus` is emitted. */
+	protected handleHostEnter(event: FocusEvent): void {
+		if (!this.heldChange) {
+			this.committedValue = this.getTextControl()?.value;
+		}
+		this._on?.onFocus?.(event);
+	}
+
+	/** The focus is leaving the host; the `blur` follows. */
+	protected handleHostLeave(): void {
+		this.flushChange();
+		this._touched = true;
+	}
+
+	/** A key was pressed on any control of the field. */
+	protected handleHostKeyDown(event: KeyboardEvent): void {
+		if (event.key === 'Enter' && !event.isComposing && event.target === this.getTextControl()) {
+			this.enteredValue = this.flushChange() ? this.committedValue : undefined;
+		}
+		this.emit(KolEvent.keydown, event);
+		this._on?.onKeyDown?.(event);
+	}
+
+	protected emit(type: FieldEvent, event: Event, value?: unknown): void {
+		if (this.host) {
+			dispatchHostEvent(this.host, type, value, event);
 		}
 	}
 
-	/** Dispatches the KoliBri event before the `_on` callback is called. */
+	/** Emits the event at the host before the `_on` callback is called. */
 	protected readonly handleChange = (event: Event, value?: unknown): void => {
 		event.stopPropagation();
+		const control = event.target as HTMLInputElement;
 		if (typeof value === 'undefined') {
-			value = (event.target as HTMLInputElement).value;
+			value = control.value;
 		}
-		this.emit(KolEvent.change, value);
-		this._on?.onChange?.(event, value);
+		if (this.isLeavingTextControl(control)) {
+			this.holdChange(value);
+		} else if (this.enteredValue === undefined || this.enteredValue !== control.value) {
+			this.reportChange(event, value);
+		}
 	};
 
 	protected readonly handleInput = (event: Event, value?: unknown): void => {
 		event.stopPropagation();
+		const control = event.target as HTMLInputElement;
 		if (typeof value === 'undefined') {
-			value = (event.target as HTMLInputElement).value;
+			value = control.value;
 		}
-		this.emit(KolEvent.input, value);
+		this.enteredValue = undefined;
+		this.typedValue = control.value;
+		if (this.heldChange) {
+			this.heldChange = { value };
+		}
+		this.emit(KolEvent.input, event, value);
 		this.formAssociation.setFormAssociatedValue(value as StencilUnknown);
 		this._on?.onInput?.(event, value);
 	};
 
-	protected readonly handleClick = (event: Event): void => {
-		this.emit(KolEvent.click);
-		this._on?.onClick?.(event);
-	};
-
-	protected readonly handleFocus = (event: FocusEvent): void => {
-		if (!this.focusEventSent) {
-			this.emit(KolEvent.focus);
-			this._on?.onFocus?.(event);
-			this.focusEventSent = true;
-		}
+	protected readonly handleFocus = (): void => {
 		this.shared.setState('inputHasFocus', true);
 	};
 
-	protected readonly handleBlur = (event: FocusEvent): void => {
-		this.handleFocusLeave(event);
+	protected readonly handleBlur = (): void => {
 		this.shared.setState('inputHasFocus', false);
 	};
 
-	/**
-	 * Sends the blur when the focus leaves the field; focus moving to another element inside the field,
-	 * e.g. the smart button, is no blur of the field. `handleBlur` also resets `inputHasFocus`.
-	 */
-	protected handleFocusLeave(event: FocusEvent): void {
-		if (this._disabled) {
-			return;
-		}
-		const host = this.eventHost;
-		const root = host?.shadowRoot || host;
-		const isFocusInside = root?.contains(event.relatedTarget as Node) || host === event.relatedTarget;
-		if (this.focusEventSent && !isFocusInside) {
-			this._touched = true;
-			this.emit(KolEvent.blur);
-			this._on?.onBlur?.(event);
-			this.focusEventSent = false;
-		}
+	// --- Commit of the value ---
+
+	/** The native text control: its `change` belongs to the moment the focus leaves the field. */
+	protected getTextControl(): HTMLInputElement | HTMLTextAreaElement | undefined {
+		return this.host?.shadowRoot?.querySelector<HTMLInputElement | HTMLTextAreaElement>(TEXT_CONTROL_SELECTOR) ?? undefined;
 	}
 
-	protected readonly handleKeyDown = (event: KeyboardEvent): void => {
-		this.emit(KolEvent.keydown);
-		this._on?.onKeyDown?.(event);
-	};
+	/**
+	 * A text control sends its `change` before the `blur`, without telling where the focus goes. It is no longer the
+	 * active element then, unlike on Enter or on a step with the arrow keys.
+	 */
+	private isLeavingTextControl(control: HTMLElement): boolean {
+		return this.hostEvents?.hasFocus() === true && control === this.getTextControl() && this.host?.shadowRoot?.activeElement !== control;
+	}
+
+	/**
+	 * Holds the `change` until the focus leaves the host: a move to another element of the field, or clearing it with a
+	 * button, does not commit the value. A later change replaces the held one.
+	 */
+	protected holdChange(value: unknown): void {
+		this.heldChange = { value };
+	}
+
+	/** Reports the held `change`, unless the control is back at the text committed last. */
+	private flushChange(): boolean {
+		const held = this.heldChange;
+		const control = this.getTextControl();
+		this.heldChange = undefined;
+		if (!held || !control || control.value === this.committedValue) {
+			return false;
+		}
+		this.reportChange(createEventWithTarget(KolEvent.change, held.value, control), held.value);
+		return true;
+	}
+
+	protected reportChange(event: Event, value: unknown): void {
+		this.heldChange = undefined;
+		this.committedValue = this.getTextControl()?.value;
+		this.emit(KolEvent.change, event, value);
+		this._on?.onChange?.(event, value);
+	}
+
+	/** Writes a value the user entered. Setting `_value` may render at once, before the event for it is handled. */
+	protected enterValue(write: () => void): void {
+		this.isEnteringValue = true;
+		write();
+		this.isEnteringValue = false;
+		this.typedValue = this.getTextControl()?.value;
+	}
+
+	/** A value set by the application counts as committed, as for a native control. */
+	private syncCommittedValue(): void {
+		const value = this.getTextControl()?.value;
+		if (!this.isEnteringValue && !this.heldChange && value !== this.typedValue) {
+			this.committedValue = value;
+			this.typedValue = value;
+		}
+	}
 
 	// --- Render ---
 

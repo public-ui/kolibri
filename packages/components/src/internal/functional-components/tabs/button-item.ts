@@ -1,7 +1,7 @@
 import type { AlignPropType, InternalButtonProps, StencilUnknown } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
 import type { ButtonApi } from '../button/api';
 import type { ResolvedButtonProps } from '../button/resolve-props';
@@ -15,12 +15,6 @@ import { TooltipBehavior } from '../tooltip/behavior';
  */
 export type TabsButton = {
 	buttonProps: FunctionalComponentProps<ButtonApi>;
-	/**
-	 * The box around the button. It is the flex item of the tab list — the `.kol-button` block
-	 * inside claims `width: 100%` and would take a whole row of its own otherwise — and the target
-	 * of the `KolEvent` DOM events.
-	 */
-	refBox: (element?: HTMLDivElement) => void;
 };
 
 /**
@@ -52,25 +46,15 @@ export type TabsButtonItem = {
 	destroy(): void;
 };
 
-export const createTabsButtonItem = (): TabsButtonItem => {
+/** @param getHost - The host of the tabs, which emits the `click` of the button with its value. */
+export const createTabsButtonItem = (getHost: () => HTMLElement | undefined): TabsButtonItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ariaDescriptionId = createUniqueId('aria-description');
 	let resolved: ResolvedButtonProps | undefined;
 	let value: StencilUnknown;
-	let boxElement: HTMLDivElement | undefined;
 	let buttonElement: HTMLButtonElement | undefined;
 
-	// The events are dispatched on the box, not on the button: `KolEvent.click` and
-	// `KolEvent.focus` share their type with the native events, so dispatching them on the button
-	// would re-enter its own handlers.
-	const dispatch = (event: KolEvent, detail?: unknown): void => {
-		if (boxElement) {
-			dispatchDomEvent(boxElement, event, detail);
-		}
-	};
-
 	const handleClick = (event: MouseEvent): void => {
-		event.stopPropagation();
 		tooltipBehavior.hideTooltip();
 
 		const onClick = resolved?.on.onClick;
@@ -78,24 +62,21 @@ export const createTabsButtonItem = (): TabsButtonItem => {
 			setEventTarget(event, buttonElement);
 			onClick(event, value);
 		}
-		dispatch(KolEvent.click, value);
+		const host = getHost();
+		if (host) {
+			dispatchHostEvent(host, KolEvent.click, value, event);
+		}
 	};
 	const handleMouseDown = (event: MouseEvent): void => {
 		resolved?.on.onMouseDown?.(event);
-		dispatch(KolEvent.mousedown);
 	};
 	const handleFocus = (event: FocusEvent): void => {
 		resolved?.on.onFocus?.(event);
-		dispatch(KolEvent.focus);
 	};
 	const handleBlur = (event: FocusEvent): void => {
 		resolved?.on.onBlur?.(event);
-		dispatch(KolEvent.blur);
 	};
 
-	const refBox = (element?: HTMLDivElement): void => {
-		boxElement = element;
-	};
 	const refButton = (element?: HTMLButtonElement): void => {
 		buttonElement = element;
 	};
@@ -121,7 +102,6 @@ export const createTabsButtonItem = (): TabsButtonItem => {
 					refButton,
 					refTooltip: tooltipBehavior.setTooltipElementRef,
 				},
-				refBox,
 			};
 		},
 		getButtonElement: (): HTMLButtonElement | undefined => buttonElement,

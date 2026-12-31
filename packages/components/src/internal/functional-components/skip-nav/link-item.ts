@@ -3,7 +3,7 @@ import { setEventTarget } from '../../../schema';
 import { validateAccessAndShortKey } from '../../../schema/validators/access-and-short-key';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../../utils/events';
 import {
 	accessKeyProp,
 	ariaControlsProp,
@@ -120,7 +120,7 @@ export const createSkipNavLinkItem = (link: LinkProps, getHost: () => HTMLElemen
 		}
 		const host = getHost();
 		if (host) {
-			dispatchDomEvent(host, KolEvent.click, href);
+			dispatchHostEvent(host, KolEvent.click, href, event);
 		}
 	};
 	renderProps.handleAnchorClick = handleAnchorClick;

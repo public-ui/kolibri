@@ -22,6 +22,7 @@ import type {
 } from '../../schema';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 /**
  * The **Details** component allows additional information to be initially shown with a short introductory text,
@@ -162,6 +163,10 @@ export class KolDetails extends BaseWebComponent<CollapsibleApi> implements Clic
 	@delegateClick('ctaRef')
 	public click(): Promise<void> {
 		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

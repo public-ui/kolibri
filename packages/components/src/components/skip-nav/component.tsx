@@ -9,9 +9,10 @@ import { SkipNavFC } from '../../internal/functional-components/skip-nav/compone
 import type { SkipNavLinkItem } from '../../internal/functional-components/skip-nav/link-item';
 import { createSkipNavLinkItem } from '../../internal/functional-components/skip-nav/link-item';
 import { labelProp, skipNavLinksProp } from '../../internal/props';
-import type { FocusableElement, KolFocusOptions, LabelPropType, LinkProps, Stringified } from '../../schema';
+import type { ClickableElement, FocusableElement, KolFocusOptions, LabelPropType, LinkProps, Stringified } from '../../schema';
 import { a11yHintLabelingLandmarks } from '../../schema';
-import { createCtaRef, delegateFocus } from '../../utils/element-interaction';
+import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 
 /**
@@ -26,7 +27,7 @@ import { addNavLabel, removeNavLabel } from '../../utils/unique-nav-labels';
 	},
 	shadow: true,
 })
-export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements FocusableElement, WebComponentInterface<SkipNavApi> {
+export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements ClickableElement, FocusableElement, WebComponentInterface<SkipNavApi> {
 	@Element()
 	protected readonly host?: HTMLKolSkipNavElement;
 
@@ -69,6 +70,19 @@ export class KolSkipNav extends BaseWebComponent<SkipNavApi> implements Focusabl
 		// The focus decorator owns the implementation and forwards `options` to `setFocus`; this body only declares the public signature.
 		void options;
 		return Promise.resolve();
+	}
+
+	/**
+	 * Clicks the primary interactive element inside this component.
+	 */
+	@Method()
+	@delegateClick('ctaRef')
+	public click(): Promise<void> {
+		return Promise.resolve();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

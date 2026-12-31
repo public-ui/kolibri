@@ -6,6 +6,7 @@ import type { WebComponentInterface } from '../../internal/functional-components
 import type { KoliBriDialogEventCallbacks, LabelLangSegmentsPropType, WidthPropType } from '../../schema';
 import type { ModalVariantPropType } from '../../schema/props';
 import { createUniqueId } from '../../utils/dev.utils';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 import { BaseDialogWebComponent } from '../dialog/base';
 
 /**
@@ -124,6 +125,10 @@ export class KolModal extends BaseDialogWebComponent implements Omit<WebComponen
 	@Method()
 	public async closeModal(): Promise<void> {
 		await this.close();
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {

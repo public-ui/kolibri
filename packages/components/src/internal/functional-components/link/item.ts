@@ -4,7 +4,7 @@ import type { AlignPropType } from '../../../schema';
 import { setEventTarget } from '../../../schema';
 import { createUniqueId } from '../../../utils/dev.utils';
 import { createCtaRef } from '../../../utils/element-interaction';
-import { dispatchDomEvent, KolEvent } from '../../../utils/events';
+import { dispatchHostEvent, KolEvent } from '../../../utils/events';
 import { BaseWebComponent } from '../base-web-component';
 import { TooltipBehavior } from '../tooltip/behavior';
 import { onLocationChange, type UnsubscribeFunction } from './aria-current-service';
@@ -37,16 +37,16 @@ export type LinkItem = {
 };
 
 /**
+ * @param getHost - The host of the embedding component, which emits the `click` of the link with its URL.
  * @param requestRender - Renders the embedding component again, after the location changed the
  * `aria-current` state of the link.
  */
-export const createLinkItem = (requestRender: () => void): LinkItem => {
+export const createLinkItem = (getHost: () => HTMLElement | undefined, requestRender: () => void): LinkItem => {
 	const tooltipBehavior = new TooltipBehavior(BaseWebComponent.stateLess);
 	const ctaRef = createCtaRef<HTMLAnchorElement>();
 	const ariaDescriptionId = createUniqueId('aria-description');
 	let resolved: ResolvedLinkProps | undefined;
 	let ariaCurrent = '';
-	let rootElement: HTMLElement | undefined;
 	let unsubscribe: UnsubscribeFunction | undefined;
 	let subscribing = false;
 
@@ -80,14 +80,9 @@ export const createLinkItem = (requestRender: () => void): LinkItem => {
 			setEventTarget(event, ctaRef.el);
 			on.onClick(event, href);
 		}
-		if (rootElement) {
-			dispatchDomEvent(rootElement, KolEvent.click, href);
-		}
-	};
-
-	const refRoot = (element?: HTMLElement): void => {
-		if (element) {
-			rootElement = element;
+		const host = getHost();
+		if (host) {
+			dispatchHostEvent(host, KolEvent.click, href, event);
 		}
 	};
 
@@ -111,7 +106,6 @@ export const createLinkItem = (requestRender: () => void): LinkItem => {
 				ariaDescriptionId,
 				expertSlot: props._label === '',
 				handleAnchorClick,
-				ref: refRoot,
 				refAnchor: ctaRef,
 				refTooltip: tooltipBehavior.setTooltipElementRef,
 			} as LinkFCProps;

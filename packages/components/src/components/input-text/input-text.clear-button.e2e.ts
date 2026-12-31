@@ -75,7 +75,7 @@ test.describe('kol-input-text clear button', () => {
 	test.describe('Callbacks and Events', () => {
 		const SEARCH_WITH_VALUE = '<kol-input-text _label="Search" _type="search" _name="query" _value="test"></kol-input-text>';
 
-		test('should fire input and change events and call the callbacks when clear button is clicked', async ({ page }) => {
+		test('should fire input on clear and change when the focus leaves the field', async ({ page }) => {
 			await page.setContent(SEARCH_WITH_VALUE);
 			const component = page.locator('kol-input-text');
 			const clearButton = page.locator('.kol-input-text__clear-button button');
@@ -107,12 +107,16 @@ test.describe('kol-input-text clear button', () => {
 			await page.waitForChanges();
 
 			await expect(await page.evaluate(() => (window as TestWindow).inputCallbackValue)).toBe('');
+			await expect(await page.evaluate(() => (window as TestWindow).changeEventValue)).toBe('__unset__');
+
+			await component.evaluate((element: HTMLKolInputTextElement) => (element.shadowRoot?.activeElement as HTMLElement).blur());
+
 			await expect(await page.evaluate(() => (window as TestWindow).changeCallbackValue)).toBe('');
 			await expect(await page.evaluate(() => (window as TestWindow).inputEventValue)).toBe('');
 			await expect(await page.evaluate(() => (window as TestWindow).changeEventValue)).toBe('');
 		});
 
-		test('should fire input and change exactly once when clear button is clicked', async ({ page }) => {
+		test('should fire input and change exactly once for a cleared value', async ({ page }) => {
 			await page.setContent(SEARCH_WITH_VALUE);
 			const component = page.locator('kol-input-text');
 			const clearButton = page.locator('.kol-input-text__clear-button button');
@@ -130,6 +134,7 @@ test.describe('kol-input-text clear button', () => {
 
 			await clearButton.click();
 			await page.waitForChanges();
+			await component.evaluate((element: HTMLKolInputTextElement) => (element.shadowRoot?.activeElement as HTMLElement).blur());
 
 			await expect(await page.evaluate(() => (window as TestWindow).recordedEvents)).toEqual([
 				{ detail: '', type: 'input' },
@@ -148,7 +153,7 @@ test.describe('kol-input-text clear button', () => {
 			await expect(await component.evaluate((element: HTMLKolInputTextElement) => element.getValue())).toBe('');
 		});
 
-		test('should fire input and change with the cleared value after the user typed', async ({ page }) => {
+		test('should not fire change when the field is cleared back to the value it had on focus', async ({ page }) => {
 			await page.setContent('<kol-input-text _label="Search" _type="search" _name="query"></kol-input-text>');
 			const component = page.locator('kol-input-text');
 			const input = page.locator('kol-input-text input');
@@ -167,15 +172,12 @@ test.describe('kol-input-text clear button', () => {
 
 			await input.fill('test');
 			await clearButton.click();
-			await page.waitForChanges();
+			await component.evaluate((element: HTMLKolInputTextElement) => (element.shadowRoot?.activeElement as HTMLElement).blur());
 
-			/**
-			 * Clicking the button moves focus out of the input, so the browser fires a native change with the old
-			 * value beforehand. Only the final state matters here, hence the assertion on the last event of each type.
-			 */
-			const recordedEvents = (await page.evaluate(() => (window as TestWindow).recordedEvents)) ?? [];
-			await expect(recordedEvents.filter(({ type }) => type === 'input').pop()).toEqual({ detail: '', type: 'input' });
-			await expect(recordedEvents.filter(({ type }) => type === 'change').pop()).toEqual({ detail: '', type: 'change' });
+			await expect(await page.evaluate(() => (window as TestWindow).recordedEvents)).toEqual([
+				{ detail: 'test', type: 'input' },
+				{ detail: '', type: 'input' },
+			]);
 		});
 
 		test('should keep focus on the input after clearing', async ({ page }) => {

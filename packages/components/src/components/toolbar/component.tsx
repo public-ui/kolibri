@@ -16,6 +16,7 @@ import { KeyboardKey } from '../../schema/enums';
 import type { OrientationPropType } from '../../schema/props';
 import { delegateClick, setClick } from '../../utils/element-click';
 import { delegateFocus, setFocus } from '../../utils/element-focus';
+import { connectHostEvents, FIELD_EVENTS } from '../../utils/host-events';
 
 const ARROW_KEYS: KeyboardKey[] = [KeyboardKey.ArrowUp, KeyboardKey.ArrowDown, KeyboardKey.ArrowRight, KeyboardKey.ArrowLeft];
 
@@ -105,6 +106,10 @@ export class KolToolbar extends BaseWebComponent<ToolbarApi> implements Clickabl
 				await setClick(element);
 			}
 		});
+	}
+
+	public connectedCallback(): void {
+		connectHostEvents(this.host, { silenced: FIELD_EVENTS });
 	}
 
 	public componentWillLoad(): void {
