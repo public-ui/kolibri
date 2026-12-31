@@ -550,9 +550,9 @@ Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manc
 **Entscheidung:**
 Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das native Element, für das er steht (`kol-button` ein `<button>`, `kol-input-text` ein `<input>`). Wie viele native Elemente im Shadow Root liegen, ist von außen nicht sichtbar. Die Regel gilt für DOM-Event-Listener am Host und für die `_on`-Callbacks gleichermaßen.
 
-1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal.
+1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal. Wo KoliBri ein eigenes Event feuert, bleibt dieses und trägt den Komponentenwert in `detail`; das gleichnamige native Event wird im Shadow Root gestoppt. Events ohne KoliBri-Gegenstück wie `focusin` und `focusout` bleiben nativ. Das KoliBri-Event behält das native Verhalten: `focus` und `blur` steigen nicht auf, und `preventDefault()` verhindert die native Standardaktion, zum Beispiel die Navigation eines Links.
 2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht.
-3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt.
+3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt. Es steht an `focusin` und `focusout` bereit, nicht an den KoliBri-Events `focus` und `blur`.
 4. **Ein Klick zählt immer.** Ein Klick auf ein interaktives Element der Komponente ist ein `click` am Host.
 5. **Ausgenommen versteckte Controls.** Ein Klick auf ein interaktives Element mit `aria-hidden` feuert kein `click` am Host. Was der Klick bewirkt, meldet sich weiterhin: ein geänderter Wert feuert `input` und `change`.
 6. **Wert-Events folgen dem Wert.** `input` und `change` feuern, wenn das native Element sie feuern würde, egal welches innere Element den Wert geändert hat.
@@ -654,6 +654,9 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 
 - ✅ Konsumenten, Formularbibliotheken und Framework-Adapter können eine Komponente wie das native Element behandeln.
 - ✅ Ein Umbau im Inneren einer Komponente ändert ihre Events nicht.
+- ✅ `event.detail` trägt weiterhin den Komponentenwert.
+- ❌ KoliBri-Events sind `CustomEvent`s ohne native Daten wie `key`, `relatedTarget` oder Zeigerkoordinaten. Listener außerhalb der Komponente, zum Beispiel globale Tastenkürzel an `document`, erfahren die gedrückte Taste nicht.
+- ❌ Listener in der Capture-Phase sehen das native Event weiterhin, weil sie laufen, bevor die Komponente es stoppen kann.
 - ❌ Events einzelner innerer Controls sind über die Host-Events nicht beobachtbar.
 - ❌ Listener, die sich auf die heutigen doppelten oder inneren Events verlassen, ändern ihr Verhalten.
 - ❌ Jede Komponente mit Shadow Root braucht einen E2E-Test, der ihre Host-Events zählt.
