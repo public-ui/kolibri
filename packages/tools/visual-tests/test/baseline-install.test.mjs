@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { afterEach, beforeEach, describe, it } from 'node:test';
+import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import { installBaseline } from '../../../../scripts/visual-review/install-baseline.mjs';
 import { selectBaseline } from '../../../../scripts/visual-review/select-baseline.mjs';
 import { resolvePackage } from '../../../../scripts/visual-review/snapshot-paths.mjs';
@@ -89,12 +89,16 @@ describe('selectBaseline', () => {
 		return {
 			get: async (p) => {
 				if (p.includes('/commits?')) return history;
-				if (p.includes('/actions/runs?')) return { workflow_runs: runs };
+				if (p.includes('/actions/workflows/visual-baseline.yml/runs?')) return { workflow_runs: runs };
 				throw new Error(`unexpected ${p}`);
 			},
 			paginate: async (p) => {
 				if (p.includes('/actions/artifacts?name=visual-baseline-theme-default')) return artifacts;
 				throw new Error(`unexpected ${p}`);
+			},
+			finish: (finished) => {
+				artifacts.push(finished);
+				runs.length = 0;
 			},
 		};
 	}
@@ -137,6 +141,41 @@ describe('selectBaseline', () => {
 		assert.equal(selection.sha, 'older');
 		assert.equal(selection.distance, 1);
 		assert.equal(selection.fallback, 'ancestor');
+	});
+
+	it('skips commits without a baseline run, stays on the base branch and waits for the ancestor', async () => {
+		const logs = [];
+		const api = fakeApi({
+			artifacts: [artifact(3, 'merged', '2026-09-03T00:00:00Z'), artifact(4, 'older', '2026-09-01T00:00:00Z')],
+			history: [
+				{ sha: 'docs', parents: [{ sha: 'merge' }] },
+				{ sha: 'merge', parents: [{ sha: 'code' }, { sha: 'merged' }] },
+				{ sha: 'merged', parents: [] },
+				{ sha: 'code', parents: [{ sha: 'older' }] },
+				{ sha: 'older', parents: [] },
+			],
+			runs: [{ head_sha: 'code', status: 'in_progress' }],
+		});
+		const options = { api, repository: 'o/r', pkg: resolvePackage('theme-default'), base: 'docs', branch: 'develop', repositoryId: 1 };
+		const timedOut = await selectBaseline({ ...options, waitMinutes: 0 });
+		assert.equal(timedOut.sha, 'older', 'the previous state of the base branch, not the merged branch');
+
+		mock.timers.enable({ apis: ['setTimeout'] });
+		try {
+			const waiting = selectBaseline({
+				...options,
+				waitMinutes: 1,
+				log: (line) => {
+					logs.push(line);
+					api.finish(artifact(5, 'code', '2026-09-04T00:00:00Z'));
+					setImmediate(() => mock.timers.tick(30_000));
+				},
+			});
+			assert.equal((await waiting).sha, 'code');
+		} finally {
+			mock.timers.reset();
+		}
+		assert.equal(logs.length, 1);
 	});
 
 	it('reports none when nothing usable exists', async () => {

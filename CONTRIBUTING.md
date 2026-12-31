@@ -169,7 +169,7 @@ The simplest procedure is therefore to create a new branch from the release bran
 
 ### Visual Review for Visual Changes
 
-The Continuous Integration (CI) pipeline takes screenshots of the React sample app in every theme and compares them with the baseline of the base branch. The screenshots are **not** stored in git: every push to `develop`, `main` and `release/*` publishes them as the artifact `visual-baseline-<package>`, and a pull request compares against the artifact of the commit it is merged with.
+The Continuous Integration (CI) pipeline takes screenshots of the React sample app in every theme and compares them with the baseline of the base branch. The screenshots are **not** stored in git: every push to `develop`, `main` and `release/*` that can change a screenshot publishes them as the artifact `visual-baseline-<package>`, and a pull request compares against the artifact of the commit it is merged with, or of the nearest earlier commit that has one.
 
 When you introduce visual modifications to components, themes or the React sample app:
 
