@@ -91,11 +91,10 @@ const readTypes = async (page: Page, types?: readonly string[]) => (await readEv
 
 const mount = async (page: Page & E2EPage, { component, native }: Pick<MatrixRow, 'component' | 'native'>) => {
 	const host = component.includes('id="host"') ? component : component.replace(/^<kol-[a-z-]+/, '$& id="host"');
-	// The native element has a fixed place, so that an animation of the component does not move it under the pointer. The text
-	// comes first, because Ctrl+A selects the page and the clipboard events go to the element where the selection starts.
+	// The native element has a fixed place, so that an animation of the component does not move it under the pointer.
 	await setContentWithRetry(
 		page,
-		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; } #native:not(dialog) { left: 0; position: absolute; top: 600px; }</style><p style="margin: 0">Text</p><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
+		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; } #native:not(dialog) { left: 0; position: absolute; top: 600px; }</style><p id="text" style="margin: 0">Text</p><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
 	);
 	await page.waitForChanges();
 };
@@ -115,7 +114,7 @@ const tabThrough = async (page: Page, pause = 0, [from, selector, to] = ['before
 /** The ways each control is operated; a row adds those its value events need. */
 type Step = [name: string, operate: (control: Locator, page: Page) => Promise<void>];
 
-const getSteps = ({ callbacks, key = 'x', offscreen, steps }: MatrixRow): Step[] => [
+const getSteps = ({ callbacks, key = 'x', offscreen, steps }: MatrixRow, isTextField = false): Step[] => [
 	[
 		'key',
 		async (control, page) => {
@@ -139,8 +138,13 @@ const getSteps = ({ callbacks, key = 'x', offscreen, steps }: MatrixRow): Step[]
 		'shortcuts',
 		async (control, page) => {
 			await control.focus();
+			if (!isTextField) {
+				// The clipboard events go to the element where the selection starts. Without this one, WebKit selects the content of
+				// the component on Ctrl+A, but the whole page for the native element.
+				await page.evaluate(() => getSelection()?.selectAllChildren(document.querySelector('#text')!));
+			}
 			// Leaves text fields empty, so that a double click has nothing to select whatever place it hits.
-			for (const shortcut of ['a', 'c', 'v', 'a', 'x']) {
+			for (const shortcut of isTextField ? ['a', 'c', 'v', 'a', 'x'] : ['c', 'v', 'x']) {
 				await page.keyboard.press(`ControlOrMeta+${shortcut}`);
 			}
 		},
@@ -253,7 +257,7 @@ test.describe('Events at the host', () => {
 				await mount(page, row);
 				await recordCalls(page, row.callbacks ?? []);
 				const seen = new Set<string>();
-				for (const [name, step] of getSteps(row)) {
+				for (const [name, step] of getSteps(row, events.paste || row.isOtherNative)) {
 					await test.step(name, async () => {
 						await operate(page, '#native', nativePrimary, step);
 						const native = (await readComparable(page, row.isOtherNative ? [...expected, ...GENERIC_EVENTS] : undefined)).filter(

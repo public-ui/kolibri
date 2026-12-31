@@ -673,7 +673,7 @@ Example, search field with a clear button:
 | `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | container (`<div>`, `<nav>`, `<table>`) |     -     |    -     |    -    |    -     |    -    |    -     |
 
 - `paste` also stands for `copy` and `cut`, `compositionstart` also for `compositionupdate` and `compositionend`. In a password field, Chromium and WebKit send no `copy` and `cut`, Firefox does.
-- A `-` for `paste` means that the component has no text to copy or to paste into. The browser sends the clipboard events to the element where the selection starts, whatever has the focus. If the user selects the whole page and the component comes first on it, they arrive at its host.
+- A `-` for `paste` means that the component has no text to copy or to paste into. The browser sends the clipboard events to the element where the selection starts, whatever has the focus. WebKit limits Ctrl+A to the content of the component that has the focus, so a copy after it arrives at the host.
 - `kol-single-select` has no native control that validates itself, so it emits no `invalid`.
 - Every row also gets the generic events of any element: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, the other `pointer*`, `touch*` and drag events.
 - `input`, `change` and the other bubbling events of slotted fields pass through every container, including `<form>`. They are not listed as events of the container.
