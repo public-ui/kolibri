@@ -9,28 +9,50 @@
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   0 |   0 |   0 |
-| high     |   0 |   0 |   0 |   0 |   4 |
-| moderate |   3 |   3 |   0 |   0 |   5 |
-| low      |   0 |   0 |   0 |   0 |   0 |
+| high     |   1 |   1 |   0 |   0 |   9 |
+| moderate |   9 |   9 |   0 |   0 |   9 |
+| low      |   3 |   3 |   0 |   0 |   3 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
 ### Vulnerabilities
 
-| Package      | Severity | CVE                 | Affected Versions | Description                                                                      |
-| ------------ | -------- | ------------------- | ----------------- | -------------------------------------------------------------------------------- |
-| extract-zip  | high     | CVE-2026-56876      | v1                | extract-zip unvalidated symlink path traversal                                   |
-| extract-zip  | high     | CVE-2026-19693      | v1                | extract-zip allows arbitrary file writes through symlink archive entries         |
-| lodash.pick  | high     | CVE-2020-8203       | v1                | Prototype Pollution in lodash                                                    |
-| react-router | high     | CVE-2026-139998     | v1                | React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash  |
-| i18next      | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
-| minimatch    | moderate | CVE-2026-162207     | v1                | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
-| minimatch    | moderate | GHSA-g3hv-75wg-m249 | v5, v4            | minimatch has potential denial of service via globparts amplification            |
-| minimatch    | moderate | GHSA-c859-jr93-m5j4 | v5, v4            | minimatch: minimatch.escape() output matches more or less than the literal input |
-| minimatch    | moderate | GHSA-p9q2-3w37-w9wr | v5, v4            | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
-| react-router | moderate | CVE-2026-53669      | v1                | React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68 |
-| react-router | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
-| react-router | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
+| Package                         | Severity | CVE                 | Affected Versions | Description                                                                      |
+| ------------------------------- | -------- | ------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| extract-zip                     | high     | CVE-2026-56876      | v1                | extract-zip unvalidated symlink path traversal                                   |
+| extract-zip                     | high     | CVE-2026-19693      | v1                | extract-zip allows arbitrary file writes through symlink archive entries         |
+| js-yaml                         | high     | CVE-2026-162278     | v1                | js-yaml: Uncontrolled Resource Consumption                                       |
+| js-yaml                         | high     | GHSA-2xrw-5p2q-h55j | v5, v4            | js-yaml: Uncontrolled Resource Consumption                                       |
+| lodash.pick                     | high     | CVE-2020-8203       | v1                | Prototype Pollution in lodash                                                    |
+| react-router                    | high     | CVE-2026-139998     | v1                | React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash  |
+| ws                              | high     | CVE-2026-162253     | v1                | ws: Memory exhaustion DoS via retained backing buffers                           |
+| ws                              | high     | CVE-2026-162252     | v1                | ws: DoS via uncaught TypeError when parsing WebSocket frames                     |
+| ws                              | high     | CVE-2026-162250     | v1                | ws: DoS via unaborted decompression after payload limit exceeded                 |
+| ws                              | high     | CVE-2026-162251     | v1                | ws: DoS via event loop blocking when parsing WebSocket frames                    |
+| @isaacs/nonrecursive-glob-match | moderate | CVE-2026-162208     | v1                | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| @isaacs/nonrecursive-glob-match | moderate | GHSA-69rp-mmxg-f33g | v5, v4            | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| glob                            | moderate | CVE-2026-162270     | v1                | Glob: includeChildMatches:false ignore pattern built from unescaped directory na |
+| glob                            | moderate | GHSA-c2rc-mfgr-7g6v | v5, v4            | Glob: Absolute `ignore` pattern silently bypassed when the `root` path contains  |
+| glob                            | moderate | GHSA-hp5p-9wvv-f553 | v5, v4            | Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled  |
+| glob                            | moderate | GHSA-ph72-6qx5-m2gq | v5, v4            | Glob: includeChildMatches:false ignore pattern built from unescaped directory na |
+| i18next                         | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
+| minimatch                       | moderate | CVE-2026-162207     | v1                | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
+| minimatch                       | moderate | CVE-2026-162208     | v1                | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| minimatch                       | moderate | CVE-2026-162209     | v1                | minimatch cache weight ignores optimizationLevel:2 row expansion, retaining abou |
+| minimatch                       | moderate | GHSA-g3hv-75wg-m249 | v5, v4            | minimatch has potential denial of service via globparts amplification            |
+| minimatch                       | moderate | GHSA-c859-jr93-m5j4 | v5, v4            | minimatch: minimatch.escape() output matches more or less than the literal input |
+| minimatch                       | moderate | GHSA-p9q2-3w37-w9wr | v5, v4            | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
+| minimatch                       | moderate | GHSA-69rp-mmxg-f33g | v5, v4            | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| minimatch                       | moderate | GHSA-x3pc-7mcg-p4r2 | v5, v4            | minimatch cache weight ignores optimizationLevel:2 row expansion, retaining abou |
+| react-router                    | moderate | CVE-2026-53669      | v1                | React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68 |
+| react-router                    | moderate | CVE-2026-53666      | v1                | React Router: Arbitrary Constructor Injection via deserializeErrors() in React R |
+| react-router                    | moderate | CVE-2026-139997     | v1                | React Router: Open redirect via tab character in redirect() paths — bypass of th |
+| glob                            | low      | CVE-2026-162268     | v1                | Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPat |
+| glob                            | low      | GHSA-w4g8-mp59-hhc3 | v5, v4            | Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPat |
+| minimatch                       | low      | CVE-2026-162211     | v1                | minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `Na |
+| minimatch                       | low      | CVE-2026-162249     | v1                | minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits |
+| minimatch                       | low      | GHSA-49wm-jrhm-7jr8 | v5, v4            | minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `Na |
+| minimatch                       | low      | GHSA-2mvf-44v5-7m6v | v5, v4            | minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits |
 
 ## 2. All Dependencies
 
@@ -39,9 +61,9 @@
 | Severity |  v5 |  v4 |  v3 |  v2 |  v1 |
 | -------- | --: | --: | --: | --: | --: |
 | critical |   0 |   0 |   4 |   3 |   3 |
-| high     |  30 |  30 |  78 |  78 |  53 |
-| moderate |  28 |  28 |  50 |  70 |  55 |
-| low      |   6 |   6 |   8 |  23 |   7 |
+| high     |  36 |  36 |  88 |  88 |  62 |
+| moderate |  34 |  34 |  51 |  76 |  59 |
+| low      |   9 |   9 |   9 |  26 |  10 |
 | info     |   0 |   0 |   0 |   0 |   0 |
 | unknown  |   0 |   0 |   0 |   0 |   0 |
 
@@ -102,9 +124,11 @@
 | follow-redirects                        | high     | CVE-2026-116689     | v3                | follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom c |
 | http-proxy-middleware                   | high     | GHSA-hvp5-3mrg-q5hg | v2                | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
 | http-proxy-middleware                   | high     | CVE-2026-140102     | v3                | http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` req |
+| js-yaml                                 | high     | CVE-2026-162278     | v3, v1            | js-yaml: Uncontrolled Resource Consumption                                       |
 | js-yaml                                 | high     | GHSA-52cp-r559-cp3m | v2                | js-yaml: YAML merge-key chains can force quadratic CPU consumption               |
 | js-yaml                                 | high     | GHSA-5p4m-2wfm-xmqj | v3, v2            | JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) — CVE-2026 |
 | js-yaml                                 | high     | GHSA-2883-xcg3-v3hh | v2                | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
+| js-yaml                                 | high     | GHSA-2xrw-5p2q-h55j | v5, v4, v2        | js-yaml: Uncontrolled Resource Consumption                                       |
 | js-yaml                                 | high     | CVE-2026-59869      | v3                | js-yaml: YAML merge-key chains can force quadratic CPU consumption               |
 | js-yaml                                 | high     | CVE-2026-84375      | v3                | js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources        |
 | locutus                                 | high     | CVE-2026-29091      | v3, v1            | locutus call_user_func_array vulnerable to Remote Code Execution (RCE) due to Co |
@@ -226,6 +250,14 @@
 | websocket-driver                        | high     | CVE-2026-140000     | v3                | websocket-driver: Memory exhaustion triggered by small fragment frames holding l |
 | websocket-driver                        | high     | CVE-2026-144303     | v3                | websocket-driver: Server crash triggered by client sending message data in the s |
 | websocket-driver                        | high     | CVE-2026-144302     | v3                | websocket-driver: Memory exhaustion triggered by client continuing to send messa |
+| ws                                      | high     | CVE-2026-162253     | v3, v1            | ws: Memory exhaustion DoS via retained backing buffers                           |
+| ws                                      | high     | CVE-2026-162252     | v3, v1            | ws: DoS via uncaught TypeError when parsing WebSocket frames                     |
+| ws                                      | high     | CVE-2026-162250     | v3, v1            | ws: DoS via unaborted decompression after payload limit exceeded                 |
+| ws                                      | high     | CVE-2026-162251     | v3, v1            | ws: DoS via event loop blocking when parsing WebSocket frames                    |
+| ws                                      | high     | GHSA-rx28-c24h-x234 | v5, v4, v2        | ws: Memory exhaustion DoS via retained backing buffers                           |
+| ws                                      | high     | GHSA-w7p6-25gg-jppr | v5, v4, v2        | ws: DoS via uncaught TypeError when parsing WebSocket frames                     |
+| ws                                      | high     | GHSA-8862-65x6-997w | v5, v4, v2        | ws: DoS via unaborted decompression after payload limit exceeded                 |
+| ws                                      | high     | GHSA-25qv-j4h4-x525 | v5, v4, v2        | ws: DoS via event loop blocking when parsing WebSocket frames                    |
 | zod                                     | high     | CVE-2023-54404      | v3, v1            | Zod can exhaust memory while validating oversized constrained collections        |
 | @angular/common                         | moderate | CVE-2026-88059      | v3, v1            | Angular: Information Leak via `HttpTransferCache` Bypass When Using `withRequest |
 | @angular/common                         | moderate | CVE-2026-111753     | v3, v1            | @angular/common: XSRF Token Leakage via URL Parsing Discrepancy in Angular HTTP  |
@@ -235,6 +267,8 @@
 | @angular/core                           | moderate | CVE-2026-50557      | v1                | Angular: Template and Attribute Namespace Sanitization Bypass (XSS)              |
 | @angular/core                           | moderate | CVE-2026-52725      | v1                | @angular/core: Angular Template and Dynamic Component Namespace Bypass leading t |
 | @angular/core                           | moderate | CVE-2026-88057      | v3, v1            | Angular: Sanitization bypass via directive host bindings on concrete host elemen |
+| @isaacs/nonrecursive-glob-match         | moderate | CVE-2026-162208     | v1                | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| @isaacs/nonrecursive-glob-match         | moderate | GHSA-69rp-mmxg-f33g | v5, v4, v2        | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
 | @opentelemetry/core                     | moderate | CVE-2026-54285      | v1                | OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation       |
 | @opentelemetry/instrumentation-knex     | moderate | CVE-2026-104872     | v1                | Multiple @opentelemetry/instrumentation-* packages expose database username via  |
 | @opentelemetry/instrumentation-mongoose | moderate | CVE-2026-104872     | v1                | Multiple @opentelemetry/instrumentation-* packages expose database username via  |
@@ -276,8 +310,12 @@
 | file-type                               | moderate | GHSA-5v7r-6r5c-r473 | v5, v4            | file-type affected by infinite loop in ASF parser on malformed input with zero-s |
 | glob                                    | moderate | CVE-2026-118773     | v3, v1            | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal   |
 | glob                                    | moderate | CVE-2026-137196     | v3, v1            | Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`      |
+| glob                                    | moderate | CVE-2026-162270     | v3, v1            | Glob: includeChildMatches:false ignore pattern built from unescaped directory na |
 | glob                                    | moderate | GHSA-3g3m-2fjr-6pw4 | v5, v4, v2        | Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal   |
 | glob                                    | moderate | GHSA-qxr8-q827-836c | v5, v4, v2        | Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`      |
+| glob                                    | moderate | GHSA-c2rc-mfgr-7g6v | v5, v4, v2        | Glob: Absolute `ignore` pattern silently bypassed when the `root` path contains  |
+| glob                                    | moderate | GHSA-hp5p-9wvv-f553 | v5, v4, v2        | Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled  |
+| glob                                    | moderate | GHSA-ph72-6qx5-m2gq | v5, v4, v2        | Glob: includeChildMatches:false ignore pattern built from unescaped directory na |
 | http-proxy-middleware                   | moderate | GHSA-vp89-2qrg-8fwc | v2                | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
 | http-proxy-middleware                   | moderate | CVE-2026-140103     | v3                | http-proxy-middleware smuggles a second request when fixRequestBody runs before  |
 | i18next                                 | moderate | CVE-2026-63402      | v1                | i18next deepExtend recurses into inherited built-ins, allowing corruption of sha |
@@ -293,9 +331,13 @@
 | minimatch                               | moderate | CVE-2026-118764     | v3, v1            | minimatch has potential denial of service via globparts amplification            |
 | minimatch                               | moderate | CVE-2026-140006     | v3, v1            | minimatch: minimatch.escape() output matches more or less than the literal input |
 | minimatch                               | moderate | CVE-2026-162207     | v1                | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
+| minimatch                               | moderate | CVE-2026-162208     | v1                | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| minimatch                               | moderate | CVE-2026-162209     | v1                | minimatch cache weight ignores optimizationLevel:2 row expansion, retaining abou |
 | minimatch                               | moderate | GHSA-g3hv-75wg-m249 | v5, v4, v2        | minimatch has potential denial of service via globparts amplification            |
 | minimatch                               | moderate | GHSA-c859-jr93-m5j4 | v5, v4, v2        | minimatch: minimatch.escape() output matches more or less than the literal input |
 | minimatch                               | moderate | GHSA-p9q2-3w37-w9wr | v5, v4, v2        | minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys |
+| minimatch                               | moderate | GHSA-69rp-mmxg-f33g | v5, v4, v2        | minimatch: DFA cache eviction bypass causes excessive memory retention in minima |
+| minimatch                               | moderate | GHSA-x3pc-7mcg-p4r2 | v5, v4, v2        | minimatch cache weight ignores optimizationLevel:2 row expansion, retaining abou |
 | node-forge                              | moderate | GHSA-v27q-xm59-5w47 | v2                | Forge: Certificates can be issued for a different name if a name has characters  |
 | node-forge                              | moderate | GHSA-j9p8-jr9h-jf4f | v2                | Forge: Restrictions of an issuer in the CA store are not enforced by verifyCerti |
 | node-forge                              | moderate | GHSA-c2f4-jhh5-6jxf | v2                | Forge: Prototype pollution in forge.form.serialize() via form field names        |
@@ -378,7 +420,13 @@
 | @tootallnate/once                       | low      | GHSA-vpq2-c234-7xj6 | v2                | @tootallnate/once vulnerable to Incorrect Control Flow Scoping                   |
 | diff                                    | low      | GHSA-73rr-hh4g-fpgx | v5, v4, v2        | jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch        |
 | diff                                    | low      | CVE-2026-24001      | v3                | jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch        |
+| glob                                    | low      | CVE-2026-162268     | v3, v1            | Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPat |
+| glob                                    | low      | GHSA-w4g8-mp59-hhc3 | v5, v4, v2        | Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPat |
 | hono                                    | low      | GHSA-fchq-xxfc-3c5m | v2                | Hono: AWS Lambda adapters put the `Host` header into the request URL without a c |
+| minimatch                               | low      | CVE-2026-162211     | v1                | minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `Na |
+| minimatch                               | low      | CVE-2026-162249     | v1                | minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits |
+| minimatch                               | low      | GHSA-49wm-jrhm-7jr8 | v5, v4, v2        | minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `Na |
+| minimatch                               | low      | GHSA-2mvf-44v5-7m6v | v5, v4, v2        | minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits |
 | node-forge                              | low      | GHSA-4f24-j528-49r3 | v2                | Forge: Certificates can be changed without invalidating their signature through  |
 | node-forge                              | low      | GHSA-8vcw-c7rf-mfwq | v2                | Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names           |
 | node-forge                              | low      | GHSA-cr65-7wx4-q5vw | v2                | Forge: X.509 name constraints bypass via multi-valued RDNs in directory names    |
