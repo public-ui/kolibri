@@ -554,30 +554,30 @@ The layer order is defined in `packages/components/src/components/_layer-order.s
 A KoliBri component renders its native controls inside a shadow root. Some render several of them: a search field with a clear button, a number field with steppers, a split button. For the consumer the component is one control. Today the host also receives events that only describe the inside of the shadow root, and it receives some events twice: once as the native event that leaves the shadow root and once as a KoliBri `CustomEvent` of the same name.
 
 **Decision:**
-For every event at the host, a component behaves as if the host were the native element it stands for (`kol-button` a `<button>`, `kol-input-text` an `<input>`). How many native elements the shadow root holds is invisible from outside. The rule applies to DOM event listeners on the host and to the `_on` callbacks alike.
+For every event at the host, a component behaves as if the host were the native element it stands for (`kol-button` a `<button>`, `kol-input-text` an `<input>`). How many native elements the shadow root holds is invisible from outside. Where an `_on` callback exists for an event, it is called exactly when the event arrives at the host.
 
 1. **One action, one event.** A listener on the host receives each event once. Where KoliBri emits an event of its own, this event remains and carries the component value in `detail`; the native event of the same name is stopped inside the shadow root. Events without a KoliBri counterpart, such as `focusin` and `focusout`, stay native. The KoliBri event takes over the data of the native event, such as `key`, `relatedTarget` and pointer coordinates, and keeps its behaviour: `focus` and `blur` do not bubble, and `preventDefault()` prevents the native default action, for example the navigation of a link.
 2. **Focus belongs to the host.** `focus` and `focusin` are emitted when the focus enters the host from outside, `blur` and `focusout` when it leaves the host. A focus move between elements inside the shadow root emits none of them. This holds for keyboard, pointer and programmatic focus moves, and regardless of the inner element the focus enters or leaves through. It also holds for containers such as tabs and pagination.
 3. **`relatedTarget`** names the element outside the host that the focus comes from or goes to, as far as the platform exposes it.
-4. **A click always counts.** A click on any interactive element of the component is one `click` at the host.
-5. **Except on hidden controls.** A click on an interactive element that is `aria-hidden` emits no `click` at the host. What the click does still reports itself: a changed value emits `input` and `change`.
-6. **Value events follow the value.** `input` and `change` are emitted when the native element would emit them, no matter which inner element changed the value.
-7. **Disabled** behaves like the native `disabled` attribute.
+4. **A click counts once.** A click on an interactive element of the component or on its label is one `click` at the host. A click on a part that cannot be operated, such as the hint, is none.
+5. **Except on hidden controls.** A click on any interactive element that is `aria-hidden` emits no `click` at the host. This deliberately differs from native elements, whose steppers do emit `click`: what is hidden from assistive technology does not act towards the outside. It also applies to the slider of `kol-input-range`. A changed value still emits `input` and `change`.
+6. **Value events follow the native timing.** `input` and `change` are emitted when the native element would emit them, no matter which inner element changed the value. Clearing a search field emits `input` at once and `change` only when the focus leaves the field.
+7. **Disabled** means no `click`, no focus and no value events, like the native `disabled` attribute. It also holds for links, although a native `<a>` cannot be disabled.
 8. **Slotted content** is not part of the component's inside. Its events bubble through the host as they do through a native container; `focus` and `blur` do not bubble, so the host does not get them from slotted content.
 
 Example, search field with a clear button:
 
-| Action                                                   | Events at the host                                                             |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Focus enters the field (Tab or click)                    | one `focus` and `focusin`, for a click also one `click`                        |
-| Typing                                                   | one `keydown` and `input` per key                                              |
-| Focus moves between input and clear button               | no `focus`, `focusin`, `blur` or `focusout`                                    |
-| Click on the clear button                                | `input` for the cleared value; `click` only if the button is not `aria-hidden` |
-| Focus leaves the component, from the input or the button | one `blur` and `focusout`                                                      |
+| Action                                                   | Events at the host                                                    |
+| -------------------------------------------------------- | --------------------------------------------------------------------- |
+| Focus enters the field (Tab or click)                    | one `focus` and `focusin`, for a click also one `click`               |
+| Typing                                                   | one `keydown` and `input` per key                                     |
+| Focus moves between input and clear button               | no `focus`, `focusin`, `blur` or `focusout`                           |
+| Click on the clear button                                | one `click` and one `input`, since the button is not `aria-hidden`    |
+| Focus leaves the component, from the input or the button | one `change` if the value has changed, then one `blur` and `focusout` |
 
 #### Event matrix
 
-`+` the native counterpart has this event, `-` it does not. A KoliBri component has to emit exactly the `+` events at its host.
+`+` the native counterpart has this event, `-` it does not. A KoliBri component has to emit the `+` events at its host and none of the `-` events. KoliBri events without a native counterpart come on top.
 
 **Focus and pointer**
 
@@ -624,7 +624,7 @@ Example, search field with a clear button:
 | `select`, `single-select`                                                                                                               | `<select>`                              |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
 | `accordion`, `details`                                                                                                                  | `<details>` + `<summary>`               |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
 | `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
-| `form`                                                                                                                                  | `<form>`                                |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `form`                                                                                                                                  | `<form>`                                |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
 | `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | container (`<div>`, `<nav>`, `<table>`) |     +     |    +    |       -       |    -    |    -     |    -     |    -    |         -          |
 
 **Form and state**
@@ -653,6 +653,8 @@ Example, search field with a clear button:
 
 - `paste` also stands for `copy` and `cut`, `compositionstart` also for `compositionupdate` and `compositionend`.
 - Every row also gets the generic events of any element: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, the other `pointer*`, `touch*` and drag events.
+- `input`, `change` and the other bubbling events of slotted fields pass through every container, including `<form>`. They are not listed as events of the container.
+- `click` of `kol-input-range` comes from its number field; its slider is `aria-hidden` (rule 5).
 - Containers emit `focus` and `blur` at the host boundary, although a native `<nav>` or `<table>` has none: the host of a shadow root is itself a target of these events. Their KoliBri events (`select`, `changepage`, `close` …) have no native counterpart and are not listed.
 - Not interactive and therefore not listed: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
 
@@ -666,7 +668,15 @@ Example, search field with a clear button:
 - ❌ Listeners in the capture phase still see the native event, because they run before the component can stop it.
 - ❌ Events of single inner controls are not observable through the host events.
 - ❌ Listeners that rely on today's duplicate or inner events change their behaviour.
-- ❌ Every component with a shadow root needs an e2e test that counts its host events.
+- ✅ One shared e2e test that runs through the event matrix covers all components.
+
+**Alternatives Considered:**
+
+- Keep the native event and drop the KoliBri event: closest to the platform, but breaks the documented `event.detail`
+- Keep both events: every listener on the host runs twice
+- Report inner focus changes at the host: exposes the inner structure and triggers validation too early
+
+Related: [Click Event Bubble/Emission Concept](../CLICK_EVENT_BUBBLE_CONCEPT.md), [Focus Propagation Concept](../FOCUS_PROPAGATION_CONCEPT.md)
 
 ---
 
