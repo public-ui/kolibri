@@ -13,7 +13,7 @@ export function normalizeString(value?: unknown): string | never {
 
 /**
  * Normalizes a label with optional language segments: strings, numbers, booleans and bigints become
- * strings, a well-formed segment list passes through, anything else throws. The empty string passes
+ * strings, a non-empty, well-formed segment list passes through, anything else throws. The empty string passes
  * through untouched — whether it is valid is the concern of the validators (expert-slot sentinel).
  */
 export function normalizeLabelSegments(value?: unknown): LabelLangSegmentsPropType | never {
@@ -23,10 +23,10 @@ export function normalizeLabelSegments(value?: unknown): LabelLangSegmentsPropTy
 	if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
 		return String(value);
 	}
-	if (Array.isArray(value) && value.every(isLabelSegment)) {
+	if (Array.isArray(value) && value.length > 0 && value.every(isLabelSegment)) {
 		return value;
 	}
-	throw new TypeError(`Cannot convert ${typeof value} to a label`);
+	throw new TypeError(`Cannot convert ${typeof value} to a label: expected a string or a non-empty list of { text: string, lang?: string }`);
 }
 
 /**

@@ -76,8 +76,9 @@ The `visual-tests` job of `ci.yml` fetches the baseline a pull request compares 
 
 - `select-baseline.mjs <package>` – the baseline is the artifact of the base commit the pull request
   was merged with (the first parent of the checked-out merge commit). Waits for a still running
-  "Visual Baseline" run of that commit, otherwise falls back to the nearest ancestor with an
-  artifact, then to the newest artifact of the base branch, then to "none". Writes the choice to
+  "Visual Baseline" run of that commit. A docs-only or ci-only push starts none; the script then does
+  the same for the nearest ancestor, and falls back to the newest artifact of the base branch, then to
+  "none". Writes the choice to
   `<package>/visual-report/baseline-selection.json` and outputs the artifact id for
   `actions/download-artifact`.
 - `install-baseline.mjs <package> [downloadDir]` – moves the downloaded snapshots into the baseline

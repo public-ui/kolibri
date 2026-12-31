@@ -95,5 +95,5 @@ export function themeTree(report) {
 			children.push(scripts);
 		}
 	}
-	return node('dist/index.mjs', 'chunk', report.file, children);
+	return node('dist/index.bundler.mjs', 'chunk', report.file, children);
 }

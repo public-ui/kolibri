@@ -1,6 +1,7 @@
 import type { FormFieldLabelInfoPopoverProps } from '../../schema';
 import type { SimpleProp } from './helpers/factory';
 import { createPropDefinition } from './helpers/factory';
+import { normalizeLabelSegments } from './helpers/normalizers';
 import { isValidLabelSegments } from './helpers/validators';
 
 /**
@@ -22,5 +23,6 @@ function normalizeInfoPopover(value: unknown): FormFieldLabelInfoPopoverProps | 
 
 // The default is `undefined`: without an info popover the label renders no popover button.
 export const infoPopoverProp = createPropDefinition<InfoPopoverProp>('infoPopover', undefined, normalizeInfoPopover, ({ _label }) =>
-	isValidLabelSegments(_label),
+	// The normalizer's throw names the expected shape in the dev warning.
+	isValidLabelSegments(normalizeLabelSegments(_label)),
 );

@@ -9,6 +9,8 @@ parts, both run by the workspace tool [`@public-ui/size-gate`](../packages/tools
   _Size Baseline_ computes it live on every push to `develop`, `main` and `release/*` and publishes
   it as the artifact `size-baseline` (90 days retention); the pull-request run picks the artifact of
   its base commit (`scripts/size-baseline/select-baseline.mjs`) and installs it before comparing.
+  Pushes that change only docs or pipeline infrastructure compute no baseline; the run then picks the
+  artifact of the nearest earlier commit.
   The comparison is informational: it never fails a build and never blocks a merge. It needs no
   source maps.
 - **Size analysis (manual start).** The workflow _Size Analysis_ builds with source maps and renders
@@ -89,14 +91,14 @@ in its chunk, because compression works across module borders.
 | `hotspots`    | Third-party packages with at least 5 KB gzip in a chunk that more than one entry loads.                                                                 |
 | `duplicates`  | Source modules the bundler copied into more than one chunk.                                                                                             |
 
-### `@public-ui/theme-default` (`dist/index.mjs`)
+### `@public-ui/theme-default` (`dist/index.bundler.mjs`)
 
 | Metric        | Meaning                                                                                                                                                                                                                                                                          |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sheet:<TAG>` | The CSS string `createTheme` assigns to the tag – the sheet each component instance adopts.                                                                                                                                                                                      |
 | `sheets`      | All CSS strings together.                                                                                                                                                                                                                                                        |
 | `redundant`   | Raw bytes of CSS that at least three sheets carry as identical copies (same rule, same declarations, same `@layer`/`@media` context), counted for every copy after the first. Rules that occur in the same set of sheets form one group, typically the output of one Sass mixin. |
-| `total`       | The bundle `dist/index.mjs`.                                                                                                                                                                                                                                                     |
+| `total`       | The bundle `dist/index.bundler.mjs`, the file bundlers load.                                                                                                                                                                                                                     |
 
 ## Report rules
 

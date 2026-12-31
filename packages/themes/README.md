@@ -59,6 +59,15 @@ register(
 
 Override theme tokens in your own stylesheet as needed. The [default theme README](./default/README.md) lists all available variables.
 
+### Entry points
+
+Each theme package ships the same theme in two files. The package `exports` select the right one, so an import of the package name needs no configuration.
+
+| File                     | `@public-ui/components`       | Used by                                               |
+| ------------------------ | ----------------------------- | ----------------------------------------------------- |
+| `dist/index.bundler.mjs` | imported as a peer dependency | bundlers, so the application ships the code only once |
+| `dist/index.mjs`         | included                      | browsers without a bundler (CDN) and Node.js          |
+
 ## Important settings
 
 ### Usage of pnpm

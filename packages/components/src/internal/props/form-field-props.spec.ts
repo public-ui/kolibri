@@ -1,5 +1,6 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
+import { Log } from '../../schema/utils/dev.utils';
 import { ariaDetailsProp } from './aria-details';
 import { autoCompleteProp } from './auto-complete';
 import { hideMsgProp } from './hide-msg';
@@ -29,6 +30,18 @@ const applied = (definition: PropDefinition, value: unknown): unknown[] => {
 	definition.apply(value, callback);
 	return callback.mock.calls.map(([normalized]) => normalized);
 };
+
+const toText = (message: unknown): string => (Array.isArray(message) ? message.join(' ') : String(message));
+const warn = jest.spyOn(Log, 'warn').mockImplementation(() => undefined);
+const warnings = (): string[] => warn.mock.calls.map(([message]) => toText(message));
+
+beforeEach(() => {
+	warn.mockClear();
+});
+
+afterAll(() => {
+	warn.mockRestore();
+});
 
 const PROPS: ReadonlyArray<{ name: string; definition: PropDefinition; unset: unknown; valid: unknown; normalized: unknown; invalid: unknown }> = [
 	{ name: 'ariaDetailsProp', definition: ariaDetailsProp, unset: '', valid: 'details', normalized: 'details', invalid: {} },
@@ -81,6 +94,17 @@ describe('infoPopoverProp', () => {
 	it('accepts a label with language segments', () => {
 		const value = { _label: [{ text: 'Info', lang: 'en' }], _content: 'Info' };
 		expect(applied(infoPopoverProp, value)).toEqual([value]);
+	});
+
+	// The malformed lists from #11440; `devWarning` logs each distinct message once and the message
+	// names the value, so the three lists produce three distinct warnings.
+	it.each<unknown>([[{ txt: 'Ok' }], [{ foo: 1 }], [[]]])('ignores the malformed label segment list %j and names the expected shape', (label) => {
+		expect(applied(infoPopoverProp, { _label: label, _content: 'Info' })).toEqual([]);
+		expect(warnings()).toEqual([expect.stringContaining('expected a string or a non-empty list of { text: string, lang?: string }')]);
+	});
+
+	it('converts a number label like the label props do', () => {
+		expect(applied(infoPopoverProp, { _label: 5, _content: 'Info' })).toEqual([{ _label: 5, _content: 'Info' }]);
 	});
 });
 
