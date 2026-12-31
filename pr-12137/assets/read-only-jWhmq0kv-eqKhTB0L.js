@@ -1,1 +1,0 @@
-import{O as e,f as t}from"./base-web-component-CdfOMd3a-DXuBQc5H.js";var n=t(`readOnly`,!1,e);export{n as t};
