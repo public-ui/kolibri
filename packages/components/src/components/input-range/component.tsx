@@ -58,6 +58,7 @@ import type {
 import { validateAccessAndShortKey } from '../../schema/validators/access-and-short-key';
 import { createRelatedUniqueId, createUniqueId } from '../../utils/dev.utils';
 import { createCtaRef, delegateClick, delegateFocus } from '../../utils/element-interaction';
+import { FIELD_EVENTS, type HostEventsOptions } from '../../utils/host-events';
 import { submitFormOnEnter } from '../form/controller';
 
 /**
@@ -481,6 +482,11 @@ export class KolInputRange
 		});
 		this.handleChange(event, value);
 	};
+
+	/** The events come from the number field, but the host has none that a native range does not have, such as `beforeinput`. */
+	protected getHostEventsOptions(): HostEventsOptions {
+		return { ...super.getHostEventsOptions(), relayed: [], silenced: FIELD_EVENTS };
+	}
 
 	/** Enter in the number input submits the surrounding `kol-form`, like in a native form. */
 	private readonly handleNumberKeyDown = (event: KeyboardEvent): void => {

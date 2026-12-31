@@ -636,7 +636,7 @@ Example, search field with a clear button:
 | `input-number`                                                                                                                          | `<input type="number">`                 |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
 | `textarea`                                                                                                                              | `<textarea>`                            |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
 | `combobox`                                                                                                                              | `<input list>`                          |     +     |    +    |       +       |    +    |    +     |    +     |    +    |         +          |
-| `input-date`                                                                                                                            | `<input type="date/time/…">`            |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
+| `input-date`                                                                                                                            | `<input type="date/time/…">`            |     +     |    +    |       -       |    +    |    +     |    -     |    +    |         -          |
 | `input-color`                                                                                                                           | `<input type="color">`                  |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
 | `input-file`                                                                                                                            | `<input type="file">`                   |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
 | `input-range`                                                                                                                           | `<input type="range">`                  |     +     |    +    |       -       |    +    |    +     |    -     |    -    |         -          |
@@ -672,10 +672,11 @@ Example, search field with a clear button:
 | `form`                                                                                                                                  | `<form>`                                |     -     |    +     |    +    |    -     |    -    |    -     |
 | `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | container (`<div>`, `<nav>`, `<table>`) |     -     |    -     |    -    |    -     |    -    |    -     |
 
-- `paste` also stands for `copy` and `cut`, `compositionstart` also for `compositionupdate` and `compositionend`.
+- `paste` also stands for `copy` and `cut`, `compositionstart` also for `compositionupdate` and `compositionend`. Browsers send no `copy` and `cut` in a password field.
+- `kol-single-select` has no native control that validates itself, so it emits no `invalid`.
 - Every row also gets the generic events of any element: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, the other `pointer*`, `touch*` and drag events.
 - `input`, `change` and the other bubbling events of slotted fields pass through every container, including `<form>`. They are not listed as events of the container.
-- The events of `kol-input-range` come from its number field; its slider is `aria-hidden` (rule 5).
+- The events of `kol-input-range` come from its number field, but only those a native range has as well; its slider is `aria-hidden` (rule 5).
 - Containers emit `focus` and `blur` at the host boundary, although a native `<nav>` or `<table>` has none: the host of a shadow root is itself a target of these events. Their KoliBri events (`select`, `changepage`, `close` …) have no native counterpart and are not listed.
 - `kol-split-button` is an exception to rule 1: its `_on.onClick` belongs to the main button. A click on the toggle arrives at the host as `click`, but does not call the callback, because that would run the main action when the menu opens.
 - Not interactive and therefore not listed: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
