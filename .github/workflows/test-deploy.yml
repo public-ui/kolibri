@@ -46,5 +46,4 @@ jobs:
     uses: ./.github/workflows/deploy-netlify.yml
     secrets: inherit
     with:
-      environment: production
       alias: ${{ github.ref_name }}
