@@ -47,12 +47,12 @@ export function readThemeSheets(code) {
 }
 
 /**
- * Analyses a theme bundle (`dist/index.mjs`): the CSS string per tag, the CSS that several tags carry as
+ * Analyses a theme bundle for bundlers (`dist/index.bundler.mjs`): the CSS string per tag, the CSS that several tags carry as
  * identical copies, the comments shipped inside the CSS and the JavaScript beside it.
  */
 export async function analyzeTheme(dir, options = {}) {
 	const settings = { ...THEME_DEFAULTS, ...options };
-	const path = join(dir, 'index.mjs');
+	const path = join(dir, 'index.bundler.mjs');
 	const code = readGenerated(path);
 	const file = measure(code);
 	const sheets = readThemeSheets(code);
@@ -88,7 +88,7 @@ export async function analyzeTheme(dir, options = {}) {
 	const metrics = {
 		redundant: { field: 'raw', label: 'Redundant CSS (bytes)', rule: 'percent', sizes: { brotli: 0, gzip: 0, raw: redundantBytes } },
 		sheets: { label: 'All CSS strings', rule: 'percent', sizes: sheetSizes },
-		total: { label: 'Total dist/index.mjs', rule: 'percent', sizes: file },
+		total: { label: 'Total dist/index.bundler.mjs', rule: 'percent', sizes: file },
 	};
 	for (const sheet of sheetReports) {
 		metrics[`sheet:${sheet.tag}`] = { label: sheet.tag, rule: 'percent-or-bytes', sizes: sheet.sizes };

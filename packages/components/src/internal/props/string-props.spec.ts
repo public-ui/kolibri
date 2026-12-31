@@ -13,6 +13,7 @@ import { iconsProp } from './icons';
 import { idProp } from './id';
 import { labelProp } from './label';
 import { labelDecorativeProp } from './label-decorative';
+import { labelLangSegmentsProp } from './label-lang-segment';
 import { labelWithExpertSlotProp } from './label-with-expert-slot';
 import { linkTargetProp } from './link-target';
 import { nameProp } from './name';
@@ -204,6 +205,17 @@ describe('labelDecorativeProp', () => {
 	it('ignores a one-character label with a developer warning', () => {
 		expect(applied(labelDecorativeProp, 'b')).toEqual([]);
 		expect(warnings()).toEqual([expect.stringContaining(`for 'label' is not valid. The value is ignored.`)]);
+	});
+});
+
+/**
+ * `labelLangSegmentsProp` additionally accepts language segments; a malformed list is ignored and
+ * the warning names the expected shape.
+ */
+describe('labelLangSegmentsProp', () => {
+	it.each<unknown>([[[{ txt: 'Ok' }]], [[{ foo: 1 }]], [[]]])('ignores the malformed segment list %j and names the expected shape', (value) => {
+		expect(applied(labelLangSegmentsProp, value)).toEqual([]);
+		expect(warnings()).toEqual([expect.stringContaining('expected a string or a non-empty list of { text: string, lang?: string }')]);
 	});
 });
 

@@ -64,6 +64,14 @@ It has been observed that on a system with German locale, NVDA spells out certai
 [🐞 GitHub issue #6898](https://github.com/public-ui/kolibri/issues/6898),
 [Stack Overflow](https://stackoverflow.com/questions/69091167/nvda-spells-words-where-it-shouldnt)
 
+### NVDA announces "clickable" for native click listeners on the host
+
+If a native click listener is attached to the host element of a KoliBri component (for example `onClick` on `<KolButton>` in React), NVDA can additionally announce the component as "clickable". This was observed with `kol-button` in Chrome. The inner native `<button>` stays fully operable, and the listener works as expected.
+
+Both ways of handling events are supported. To avoid the additional announcement, use the `_on` property instead, for example `_on={{ onClick: handleClick }}`: it does not require a listener on the host element.
+
+[🐞 GitHub issue #10243](https://github.com/public-ui/kolibri/issues/10243)
+
 ### Text selection in Firefox
 
 In Firefox, text selection when using Web Components does not work as expected. Highlighting and selecting text behaves inconsistently or fails.
