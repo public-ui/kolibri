@@ -551,13 +551,13 @@ Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manc
 Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das native Element, für das er steht (`kol-button` ein `<button>`, `kol-input-text` ein `<input>`). Wie viele native Elemente im Shadow Root liegen, ist von außen nicht sichtbar. Die Regel gilt für DOM-Event-Listener am Host und für die `_on`-Callbacks gleichermaßen.
 
 1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal. Wo KoliBri ein eigenes Event feuert, bleibt dieses und trägt den Komponentenwert in `detail`; das gleichnamige native Event wird im Shadow Root gestoppt. Events ohne KoliBri-Gegenstück wie `focusin` und `focusout` bleiben nativ. Das KoliBri-Event übernimmt die Daten des nativen Events wie `key`, `relatedTarget` und Zeigerkoordinaten und behält dessen Verhalten: `focus` und `blur` steigen nicht auf, und `preventDefault()` verhindert die native Standardaktion, zum Beispiel die Navigation eines Links.
-2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht.
+2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht. Es gilt auch für Container wie Tabs und Pagination.
 3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt.
 4. **Ein Klick zählt immer.** Ein Klick auf ein interaktives Element der Komponente ist ein `click` am Host.
 5. **Ausgenommen versteckte Controls.** Ein Klick auf ein interaktives Element mit `aria-hidden` feuert kein `click` am Host. Was der Klick bewirkt, meldet sich weiterhin: ein geänderter Wert feuert `input` und `change`.
 6. **Wert-Events folgen dem Wert.** `input` und `change` feuern, wenn das native Element sie feuern würde, egal welches innere Element den Wert geändert hat.
 7. **Deaktiviert** verhält sich wie das native Attribut `disabled`.
-8. **Inhalt in Slots** gehört nicht zum Inneren der Komponente. Seine Events steigen durch den Host auf wie durch einen nativen Container.
+8. **Inhalt in Slots** gehört nicht zum Inneren der Komponente. Seine Events steigen durch den Host auf wie durch einen nativen Container; `focus` und `blur` steigen nicht auf, der Host erhält sie aus Slot-Inhalt also nicht.
 
 Beispiel, Suchfeld mit Schalter zum Leeren:
 
@@ -593,9 +593,9 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 | `input-radio`                                                                                                                           | `<input type="radio">`                  |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
 | `select`, `single-select`                                                                                                               | `<select>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
 | `accordion`, `details`                                                                                                                  | `<details>` + `<summary>`               |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
-| `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |    -    |   -    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
-| `form`                                                                                                                                  | `<form>`                                |    -    |   -    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
-| `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |    -    |   -    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `dialog`, `drawer`, `modal`                                                                                                             | `<dialog>`                              |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `form`                                                                                                                                  | `<form>`                                |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
+| `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |    +    |   +    |     +     |     +      |    +    |      +      |     +     |       +       |      +      |
 
 **Tastatur und Text**
 
@@ -647,7 +647,7 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 
 - `paste` steht auch für `copy` und `cut`, `compositionstart` auch für `compositionupdate` und `compositionend`.
 - In jeder Zeile kommen die allgemeinen Events jedes Elements dazu: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, die übrigen `pointer*`-, `touch*`- und Drag-Events.
-- Container haben kein eigenes `focus` und `blur`, weil diese nicht aufsteigen. Ihre KoliBri-Events (`select`, `changepage`, `close` …) haben kein natives Gegenstück und stehen nicht in der Tabelle.
+- Container feuern `focus` und `blur` an der Host-Grenze, obwohl ein natives `<nav>` oder `<table>` keines hat: Der Host eines Shadow Roots ist selbst Ziel dieser Events. Ihre KoliBri-Events (`select`, `changepage`, `close` …) haben kein natives Gegenstück und stehen nicht in der Tabelle.
 - Nicht interaktiv und deshalb nicht gelistet: `abbr`, `avatar`, `heading`, `icon`, `image`, `kolibri`, `meter`, `progress`, `quote`, `spin`, `version`.
 
 **Konsequenzen:**
