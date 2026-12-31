@@ -16,7 +16,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { META_FILE, artifactName, newestArtifact, selectArtifact } from './baseline-artifacts.mjs';
+import { META_FILE, artifactName, baselineCandidates, newestArtifact, selectArtifact } from './baseline-artifacts.mjs';
 import { BASELINE_PACKAGES, reportDir, resolvePackage, snapshotDir } from './snapshot-paths.mjs';
 
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -56,8 +56,10 @@ function listArtifacts(repo, pkg) {
 	return gh(['api', '-X', 'GET', `repos/${repo}/actions/artifacts`, '-f', `name=${artifactName(pkg)}`, '-F', 'per_page=100']).artifacts ?? [];
 }
 
-function resolveSha(repo, sha) {
-	return gh(['api', `repos/${repo}/commits/${sha}`, '--jq', '.sha'], { json: false }).trim();
+/** The commit and its ancestors: a docs-only or ci-only push has no baseline of its own. */
+function candidatesOf(repo, sha) {
+	const base = gh(['api', `repos/${repo}/commits/${sha}`, '--jq', '.sha'], { json: false }).trim();
+	return baselineCandidates(base, gh(['api', `repos/${repo}/commits?sha=${base}&per_page=100`]));
 }
 
 function pull(repo, pkg, options) {
@@ -65,8 +67,9 @@ function pull(repo, pkg, options) {
 	const filter = { branch: options.branch };
 	let chosen;
 	if (options.sha) {
-		const selected = selectArtifact(artifacts, [resolveSha(repo, options.sha)], filter);
-		if (!selected) throw new Error(`${pkg.name}: no baseline artifact for ${options.sha} on ${options.branch} among the newest ${artifacts.length}.`);
+		const selected = selectArtifact(artifacts, candidatesOf(repo, options.sha), filter);
+		if (!selected)
+			throw new Error(`${pkg.name}: no baseline artifact for ${options.sha} or its ancestors on ${options.branch} among the newest ${artifacts.length}.`);
 		chosen = selected.artifact;
 	} else {
 		chosen = newestArtifact(artifacts, filter);

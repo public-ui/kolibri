@@ -9,6 +9,8 @@ parts, both run by the workspace tool [`@public-ui/size-gate`](../packages/tools
   _Size Baseline_ computes it live on every push to `develop`, `main` and `release/*` and publishes
   it as the artifact `size-baseline` (90 days retention); the pull-request run picks the artifact of
   its base commit (`scripts/size-baseline/select-baseline.mjs`) and installs it before comparing.
+  Pushes that change only docs or pipeline infrastructure compute no baseline; the run then picks the
+  artifact of the nearest earlier commit.
   The comparison is informational: it never fails a build and never blocks a merge. It needs no
   source maps.
 - **Size analysis (manual start).** The workflow _Size Analysis_ builds with source maps and renders

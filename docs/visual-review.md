@@ -35,7 +35,10 @@ reviewer ──► https://public-ui.github.io/kolibri/visual/?pr=<n>
   rejected or a route could not be compared at all (missing block, timeout).
 - Docs-only pull requests get `success` immediately; nothing to review.
 
-Nothing has to be committed: the baseline is regenerated from `develop` after the merge.
+Nothing has to be committed: the baseline is regenerated from `develop` after the merge. A merge that
+changes only docs or pipeline infrastructure cannot change a screenshot and starts no baseline run. A pull
+request on top of it compares against the nearest earlier commit; the review page shows this as
+`fallback: ancestor`.
 
 ## What a reviewer does
 
