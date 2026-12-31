@@ -101,7 +101,8 @@ const MATRIX: Record<string, MatrixRow> = {
 	'kol-input-date': {
 		component: '<kol-input-date _label="Label"></kol-input-date>',
 		events: VALUE_EVENTS,
-		native: '<input id="native" type="date" />',
+		// As wide as the component: WebKit treats a click on a part of the date and one beside the parts differently.
+		native: '<input id="native" type="date" style="width: 100%" />',
 		primary: 'input',
 	},
 	'kol-input-color': {
@@ -222,15 +223,15 @@ const mount = async (page: Page & E2EPage, { component, native }: Pick<MatrixRow
 	await page.waitForChanges();
 };
 
-/** Tabs through the host and returns the focus events at it. `pause` is the time the focus rests on each stop. */
-const tabThrough = async (page: Page, pause = 0) => {
-	await record(page, '#host');
-	await page.locator('#before').focus();
-	for (let presses = 0; presses < 30 && (await page.evaluate(() => document.activeElement?.id)) !== 'between'; presses++) {
+/** Tabs through the host or its counterpart and returns the focus events there. `pause` is the time the focus rests on each stop. */
+const tabThrough = async (page: Page, pause = 0, [from, selector, to] = ['before', '#host', 'between']) => {
+	await record(page, selector);
+	await page.locator(`#${from}`).focus();
+	for (let presses = 0; presses < 30 && (await page.evaluate(() => document.activeElement?.id)) !== to; presses++) {
 		await page.keyboard.press('Tab');
 		await page.waitForTimeout(pause);
 	}
-	await expect(page.locator('#between')).toBeFocused();
+	await expect(page.locator(`#${to}`)).toBeFocused();
 	return readEvents(page, FOCUS_EVENTS);
 };
 
@@ -267,12 +268,18 @@ test.describe('Events at the host', () => {
 		test.describe(tag, () => {
 			test('emits one focus and one blur for a visit with the keyboard', async ({ page }) => {
 				await mount(page, row);
-				expect(await tabThrough(page, pause)).toEqual([
-					{ relatedTarget: from, type: 'focus' },
-					{ relatedTarget: from, type: 'focusin' },
-					{ relatedTarget: 'between', type: 'blur' },
-					{ relatedTarget: 'between', type: 'focusout' },
-				]);
+				const events = await tabThrough(page, pause);
+				// WebKit sends no `focusin` when a date field takes the focus from the keyboard.
+				const nativeTypes = (await tabThrough(page, 0, ['between', '#native', 'after'])).map(({ type }) => type);
+				expect(nativeTypes).toEqual(expect.arrayContaining(['blur', 'focus', 'focusout']));
+				expect(events).toEqual(
+					[
+						{ relatedTarget: from, type: 'focus' },
+						{ relatedTarget: from, type: 'focusin' },
+						{ relatedTarget: 'between', type: 'blur' },
+						{ relatedTarget: 'between', type: 'focusout' },
+					].filter(({ type }) => nativeTypes.includes(type)),
+				);
 			});
 
 			test('emits the events of its native counterpart on click', async ({ page }) => {

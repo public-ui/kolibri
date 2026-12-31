@@ -1,3 +1,5 @@
+import { setEventTarget } from '../schema';
+
 enum KolEvent {
 	blur = 'blur',
 	cancel = 'cancel',
@@ -87,6 +89,26 @@ function dispatchHostEvent<T>(host: EventTarget, type: NativeKolEvent, detail?: 
 	return !event.defaultPrevented;
 }
 
+/**
+ * Lets the native `keydown` itself arrive at the host, and calls the callback after the listeners there. A copy will
+ * not do: WebKit runs the default action of untrusted key events too, so each Tab would move the focus twice.
+ */
+function passKeyDown(host: EventTarget, native: KeyboardEvent, callback: (event: KeyboardEvent) => void): void {
+	const { target } = native;
+	withDetail(native, null);
+	host.addEventListener(
+		KolEvent.keydown,
+		(event) => {
+			if (event === native) {
+				setEventTarget(event, target as HTMLElement);
+				callback(native);
+				Reflect.deleteProperty(event, 'target');
+			}
+		},
+		{ once: true },
+	);
+}
+
 /** Emits a KoliBri event that has no native counterpart, e.g. `changepage` or the `close` of an alert. */
 function dispatchDomEvent<T>(target: EventTarget, event: KolEvent, detail?: T): boolean {
 	return target.dispatchEvent(new CustomEvent<T | null>(event, { bubbles: true, cancelable: true, composed: true, detail: detail ?? null }));
@@ -108,4 +130,4 @@ function createEventWithTarget<T>(event: NativeKolEvent, detail: T | null = null
 	return hostEvent;
 }
 
-export { KolEvent, createEventWithTarget, dispatchDomEvent, dispatchHostEvent };
+export { createEventWithTarget, dispatchDomEvent, dispatchHostEvent, KolEvent, passKeyDown };

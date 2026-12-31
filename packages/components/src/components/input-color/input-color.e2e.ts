@@ -140,7 +140,6 @@ test.describe(COMPONENT_NAME, () => {
 			await expect(page.locator(tooltip)).not.toBeVisible();
 		});
 
-		// The KoliBri `keydown` event of the field reaches the document before the native Escape; it must not use up the listener.
 		test('hides the tooltip on Escape while the input has the focus', async ({ page }) => {
 			await page.locator('input.kol-input').focus();
 			await expect(page.locator(tooltip)).toBeVisible();

@@ -11,7 +11,7 @@ import type {
 import { buildBadgeTextString, trimLabel } from '../../../schema';
 import { resolveTargets } from '../../../utils/aria-labelledby';
 import { createRelatedUniqueId } from '../../../utils/dev.utils';
-import { createEventWithTarget, dispatchHostEvent, KolEvent } from '../../../utils/events';
+import { createEventWithTarget, dispatchHostEvent, KolEvent, passKeyDown } from '../../../utils/events';
 import { connectHostEvents, type HostEvents, type HostEventsOptions } from '../../../utils/host-events';
 import {
 	ariaControlsProp,
@@ -48,7 +48,7 @@ type FormFieldExtras = Pick<FormFieldFCProps, 'counter' | 'maxLength' | 'readOnl
 	variant?: string[];
 };
 
-type FieldEvent = KolEvent.change | KolEvent.click | KolEvent.input | KolEvent.keydown;
+type FieldEvent = KolEvent.change | KolEvent.click | KolEvent.input;
 
 const TEXT_CONTROL_SELECTOR = ['textarea', ...['email', 'number', 'password', 'search', 'tel', 'text', 'url'].map((type) => `input[type="${type}"]`)].join(',');
 
@@ -354,8 +354,9 @@ export abstract class BaseFormFieldWebComponent<Api extends FormFieldBaseApi> ex
 		if (event.key === 'Enter' && !event.isComposing && event.target === this.getTextControl()) {
 			this.enteredValue = this.flushChange() ? this.committedValue : undefined;
 		}
-		this.emit(KolEvent.keydown, event);
-		this._on?.onKeyDown?.(event);
+		if (this.host) {
+			passKeyDown(this.host, event, () => this._on?.onKeyDown?.(event));
+		}
 	}
 
 	protected emit(type: FieldEvent, event: Event, value?: unknown): void {
