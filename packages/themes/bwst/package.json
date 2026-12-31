@@ -102,13 +102,18 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"import": "./dist/index.mjs",
+			"unpkg": "./dist/index.mjs",
+			"node": {
+				"import": "./dist/index.mjs",
+				"require": "./dist/index.cjs"
+			},
+			"import": "./dist/index.bundler.mjs",
 			"require": "./dist/index.cjs"
 		},
 		"./assets/*": "./assets/*"
 	},
 	"main": "./dist/index.cjs",
-	"module": "./dist/index.mjs",
+	"module": "./dist/index.bundler.mjs",
 	"types": "./dist/index.d.ts",
 	"files": [
 		"assets",
