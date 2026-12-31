@@ -55,7 +55,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  # GitHub skips a job whose `needs` failed, and a skipped required check does not block the merge.
+  # `!cancelled()` starts the jobs anyway; without outputs of changed-files they run in full.
   build-and-check:
+    if: ${{ !cancelled() }}
     needs: changed-files
     runs-on: ubuntu-latest
     permissions:
@@ -76,6 +79,16 @@ jobs:
       - name: Validate CI infrastructure
         if: needs.changed-files.outputs.ci-only == 'true'
         run: node scripts/ci-infra-check.mjs
+      # The unit tests of scripts/visual-review live in the visual-tests package; the full pipeline
+      # runs them with all unit tests.
+      - name: Test visual review scripts
+        if: needs.changed-files.outputs.ci-only == 'true'
+        run: pnpm --filter @public-ui/visual-tests test:unit
+      - name: Test repository scripts
+        if: needs.changed-files.outputs.docs-only != 'true'
+        run: |
+          node scripts/ci-changed-files-check.test.mjs
+          bash scripts/safe-publish.test.sh
       - name: Validate package scripts
         if: needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true'
         run: pnpm check:scripts
@@ -105,7 +118,7 @@ jobs:
       # Every step keeps going on error, so the size comparison can never block the merge.
       - name: Select size baseline
         id: size-baseline
-        if: ${{ github.event_name == 'pull_request' && needs.changed-files.outputs.ci-only != 'true' }}
+        if: ${{ github.event_name == 'pull_request' && needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true' }}
         continue-on-error: true
         run: node scripts/size-baseline/select-baseline.mjs
         env:
@@ -160,6 +173,7 @@ jobs:
             }
 
   e2e-tests:
+    if: ${{ !cancelled() }}
     needs: changed-files
     runs-on: ubuntu-latest
     steps:
@@ -208,7 +222,7 @@ jobs:
   # requests skip the job entirely; the "Visual Review" workflow reads the skipped jobs as
   # no-visual and reports a plain success for them.
   visual-tests:
-    if: github.event_name == 'pull_request' && needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true' && github.event.pull_request.draft != true
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.changed-files.outputs.docs-only != 'true' && needs.changed-files.outputs.ci-only != 'true' && github.event.pull_request.draft != true }}
     needs: changed-files
     permissions:
       contents: read
