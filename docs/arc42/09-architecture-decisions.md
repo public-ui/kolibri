@@ -546,6 +546,43 @@ The layer order is defined in `packages/components/src/components/_layer-order.s
 - ❌ Two more layers are two more places to check when styling changes.
 - ❌ Themes without forced-colors additions ship the baseline behavior only.
 
+### ADR-021: A Component Host Emits Events Like the Native Element It Stands For
+
+**Status:** Proposed
+
+**Context:**
+A KoliBri component renders its native controls inside a shadow root. Some render several of them: a search field with a clear button, a number field with steppers, a split button. For the consumer the component is one control. Today the host also receives events that only describe the inside of the shadow root, and it receives some events twice: once as the native event that leaves the shadow root and once as a KoliBri `CustomEvent` of the same name.
+
+**Decision:**
+For every event at the host, a component behaves as if the host were the native element it stands for (`kol-button` a `<button>`, `kol-input-text` an `<input>`). How many native elements the shadow root holds is invisible from outside. The rule applies to DOM event listeners on the host and to the `_on` callbacks alike.
+
+1. **One action, one event.** A listener on the host receives each event once.
+2. **Focus belongs to the host.** `focus` and `focusin` are emitted when the focus enters the host from outside, `blur` and `focusout` when it leaves the host. A focus move between elements inside the shadow root emits none of them. This holds for keyboard, pointer and programmatic focus moves, and regardless of the inner element the focus enters or leaves through.
+3. **`relatedTarget`** names the element outside the host that the focus comes from or goes to, as far as the platform exposes it.
+4. **A click always counts.** A click on any interactive element of the component is one `click` at the host.
+5. **Except on hidden controls.** A click on an interactive element that is `aria-hidden` emits no `click` at the host. What the click does still reports itself: a changed value emits `input` and `change`.
+6. **Value events follow the value.** `input` and `change` are emitted when the native element would emit them, no matter which inner element changed the value.
+7. **Disabled** behaves like the native `disabled` attribute.
+8. **Slotted content** is not part of the component's inside. Its events bubble through the host as they do through a native container.
+
+Example, search field with a clear button:
+
+| Action                                                   | Events at the host                                                             |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Focus enters the field (Tab or click)                    | one `focus` and `focusin`, for a click also one `click`                        |
+| Typing                                                   | one `keydown` and `input` per key                                              |
+| Focus moves between input and clear button               | no `focus`, `focusin`, `blur` or `focusout`                                    |
+| Click on the clear button                                | `input` for the cleared value; `click` only if the button is not `aria-hidden` |
+| Focus leaves the component, from the input or the button | one `blur` and `focusout`                                                      |
+
+**Consequences:**
+
+- ✅ Consumers, form libraries and framework adapters can treat a component like the native element.
+- ✅ Changing the inner structure of a component does not change its events.
+- ❌ Events of single inner controls are not observable through the host events.
+- ❌ Listeners that rely on today's duplicate or inner events change their behaviour.
+- ❌ Every component with a shadow root needs an e2e test that counts its host events.
+
 ---
 
 ## 9.2 Open Decisions

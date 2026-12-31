@@ -540,6 +540,43 @@ Die Layer-Reihenfolge ist in `packages/components/src/components/_layer-order.sc
 - ❌ Zwei weitere Layer sind zwei weitere Stellen, die bei Styling-Änderungen geprüft werden.
 - ❌ Themes ohne Forced-Colors-Ergänzungen liefern nur das Baseline-Verhalten aus.
 
+### ADR-021: Der Host einer Komponente feuert Events wie das native Element, für das er steht
+
+**Status:** Vorgeschlagen
+
+**Kontext:**
+Eine KoliBri-Komponente rendert ihre nativen Controls in einem Shadow Root. Manche rendern mehrere: ein Suchfeld mit Schalter zum Leeren, ein Zahlenfeld mit Schrittschaltern, ein Split-Button. Für den Konsumenten ist die Komponente ein einziges Control. Heute kommen am Host auch Events an, die nur das Innere des Shadow Roots beschreiben, und manche kommen doppelt an: als natives Event, das den Shadow Root verlässt, und als gleichnamiges KoliBri-`CustomEvent`.
+
+**Entscheidung:**
+Bei jedem Event am Host verhält sich eine Komponente so, als wäre der Host das native Element, für das er steht (`kol-button` ein `<button>`, `kol-input-text` ein `<input>`). Wie viele native Elemente im Shadow Root liegen, ist von außen nicht sichtbar. Die Regel gilt für DOM-Event-Listener am Host und für die `_on`-Callbacks gleichermaßen.
+
+1. **Eine Aktion, ein Event.** Ein Listener am Host empfängt jedes Event einmal.
+2. **Der Fokus gehört dem Host.** `focus` und `focusin` feuern, wenn der Fokus von außen in den Host kommt, `blur` und `focusout`, wenn er den Host verlässt. Ein Fokuswechsel zwischen Elementen im Shadow Root feuert keines davon. Das gilt für Tastatur, Zeiger und programmatische Fokuswechsel und unabhängig davon, über welches innere Element der Fokus kommt oder geht.
+3. **`relatedTarget`** nennt das Element außerhalb des Hosts, von dem der Fokus kommt oder zu dem er geht, soweit die Plattform es preisgibt.
+4. **Ein Klick zählt immer.** Ein Klick auf ein interaktives Element der Komponente ist ein `click` am Host.
+5. **Ausgenommen versteckte Controls.** Ein Klick auf ein interaktives Element mit `aria-hidden` feuert kein `click` am Host. Was der Klick bewirkt, meldet sich weiterhin: ein geänderter Wert feuert `input` und `change`.
+6. **Wert-Events folgen dem Wert.** `input` und `change` feuern, wenn das native Element sie feuern würde, egal welches innere Element den Wert geändert hat.
+7. **Deaktiviert** verhält sich wie das native Attribut `disabled`.
+8. **Inhalt in Slots** gehört nicht zum Inneren der Komponente. Seine Events steigen durch den Host auf wie durch einen nativen Container.
+
+Beispiel, Suchfeld mit Schalter zum Leeren:
+
+| Aktion                                                   | Events am Host                                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Fokus kommt ins Feld (Tab oder Klick)                    | je ein `focus` und `focusin`, beim Klick auch ein `click`                              |
+| Tippen                                                   | je Taste ein `keydown` und `input`                                                     |
+| Fokus wechselt zwischen Eingabe und Schalter             | kein `focus`, `focusin`, `blur` oder `focusout`                                        |
+| Klick auf den Schalter                                   | `input` für den geleerten Wert; `click` nur, wenn der Schalter nicht `aria-hidden` ist |
+| Fokus verlässt die Komponente, von Eingabe oder Schalter | je ein `blur` und `focusout`                                                           |
+
+**Konsequenzen:**
+
+- ✅ Konsumenten, Formularbibliotheken und Framework-Adapter können eine Komponente wie das native Element behandeln.
+- ✅ Ein Umbau im Inneren einer Komponente ändert ihre Events nicht.
+- ❌ Events einzelner innerer Controls sind über die Host-Events nicht beobachtbar.
+- ❌ Listener, die sich auf die heutigen doppelten oder inneren Events verlassen, ändern ihr Verhalten.
+- ❌ Jede Komponente mit Shadow Root braucht einen E2E-Test, der ihre Host-Events zählt.
+
 ## 9.2 Offene Entscheidungen
 
 Diese Entscheidungen werden in Betracht gezogen und werden in zukünftigen Planungszyklen adressiert, während sich das Projekt weiterentwickelt und neue Anforderungen aufkommen.
