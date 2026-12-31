@@ -5,6 +5,7 @@ expect.extend(matchers);
 
 const TEST_PORT = '3333';
 const TEST_URL = `http://localhost:${TEST_PORT}`;
+const HOST_EVENTS_TEST = /\/host-events\.e2e\.ts$/;
 
 /* See https://playwright.dev/docs/test-configuration */
 export default createConfig({
@@ -19,14 +20,17 @@ export default createConfig({
 			name: 'chromium',
 			use: { ...devices['Desktop Chrome'] },
 		},
-		// {
-		// 	name: 'firefox',
-		// 	use: { ...devices['Desktop Firefox'] },
-		// },
-		// {
-		// 	name: 'webkit',
-		// 	use: { ...devices['Desktop Safari'] },
-		// },
+		// The host events depend on how a browser reports the focus across shadow boundaries, so they are checked in each engine.
+		{
+			name: 'firefox',
+			testMatch: HOST_EVENTS_TEST,
+			use: { ...devices['Desktop Firefox'] },
+		},
+		{
+			name: 'webkit',
+			testMatch: HOST_EVENTS_TEST,
+			use: { ...devices['Desktop Safari'] },
+		},
 	],
 	use: {
 		baseURL: TEST_URL,
