@@ -50,6 +50,10 @@ export type MatrixRow = {
 	key?: string;
 	/** The native counterpart; `id="native"` is added to it, unless it is inside a wrapper. */
 	native: string;
+	/** Events of the native element the component does not have, although the matrix compares it with that element. */
+	missing?: readonly string[];
+	/** The native element has more events than the counterpart in the matrix; only those the matrix lists are compared. */
+	isOtherNative?: boolean;
 	/** Events of the matrix the browser never sends for this control. */
 	never?: readonly string[];
 	/** A click on the primary element also moves the focus, because it opens the list or selects the tab. */
@@ -184,6 +188,8 @@ export const MATRIX: Record<string, MatrixRow> = {
 	},
 	'kol-input-range': {
 		component: '<kol-input-range _label="Label"></kol-input-range>',
+		// The number field is what the user operates; the events are those of `<input type="range">`.
+		isOtherNative: true,
 		key: '1',
 		native: '<input id="native" type="number" value="50" />',
 		primary: 'input[type="number"]',
@@ -223,8 +229,10 @@ export const MATRIX: Record<string, MatrixRow> = {
 		primary: '.kol-single-select__input',
 		callbacks: FIELD_CALLBACKS,
 		focusedByClick: true,
-		// It has no control that validates itself. A choice takes other steps than in a native select, see the test for it.
-		never: ['change', 'input', 'invalid'],
+		// It has no control that validates itself.
+		missing: ['invalid'],
+		// A choice takes other steps than in a native select, see the test for it.
+		never: ['change', 'input'],
 	},
 	'kol-accordion': {
 		component: '<kol-accordion _label="Label">Content</kol-accordion>',

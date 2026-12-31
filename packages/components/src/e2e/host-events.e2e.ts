@@ -84,16 +84,17 @@ const readEvents = (page: Page, types: readonly string[] = MATRIX_EVENTS): Promi
 	page.evaluate((types) => ((window as RecordingWindow).__events?.splice(0) ?? []).filter(({ type }) => types.includes(type)), types);
 
 /** What a listener can compare between a component and its native counterpart. */
-const readComparable = async (page: Page, types?: readonly string[]) =>
+const readComparable = async (page: Page, types: readonly string[] = [...MATRIX_EVENTS, ...GENERIC_EVENTS]) =>
 	(await readEvents(page, types)).map(({ data, relatedTarget, type }) => ({ data, relatedTarget, type }));
 
 const readTypes = async (page: Page, types?: readonly string[]) => (await readEvents(page, types)).map(({ type }) => type);
 
 const mount = async (page: Page & E2EPage, { component, native }: Pick<MatrixRow, 'component' | 'native'>) => {
 	const host = component.includes('id="host"') ? component : component.replace(/^<kol-[a-z-]+/, '$& id="host"');
+	// The native element has a fixed place, so that an animation of the component does not move it under the pointer.
 	await setContentWithRetry(
 		page,
-		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; }</style><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
+		`<style>body { padding-top: 60px; } #before { left: 0; position: fixed; top: 0; } #native:not(dialog) { left: 0; position: absolute; top: 450px; }</style><button id="before">Before</button>${host}<button id="between">Between</button>${native}<button id="after">After</button>`,
 	);
 	await page.waitForChanges();
 };
@@ -177,17 +178,46 @@ const getSteps = ({ callbacks, key = 'x', offscreen, steps }: MatrixRow): Step[]
 	],
 ];
 
+/** Lists the calls of the `_on` callbacks of the component by the type of their event. */
+const recordCalls = async (page: Page & E2EPage, types: readonly string[]) => {
+	await page.locator('#host').evaluate((host, types) => {
+		const calls: string[] = [];
+		(window as RecordingWindow).__calls = calls;
+		const names: Record<string, string> = { keydown: 'onKeyDown', mousedown: 'onMouseDown' };
+		if (types.length > 0) {
+			(host as HTMLKolInputTextElement)._on = Object.fromEntries(
+				types.map((type) => [names[type] ?? `on${type[0].toUpperCase()}${type.slice(1)}`, () => calls.push(type)]),
+			);
+		}
+	}, types);
+	await page.waitForChanges();
+};
+
+const readCalls = (page: Page) => page.evaluate(() => (window as RecordingWindow).__calls!.splice(0));
+
+/** Leaves out what depends on more than the component: the time an asynchronous event takes and the size of the field. */
+const toSequence = <T extends { type: string }>(events: T[], step: string): T[] => {
+	const isToggle = ({ type }: T) => type === 'toggle';
+	if (step === 'pointer') {
+		// A double click selects text or not depending on the place it hits, and its two `toggle` can be merged into one.
+		return events.filter((event) => !isToggle(event) && event.type !== 'select');
+	}
+	return [...events.filter((event) => !isToggle(event)), ...events.filter(isToggle)];
+};
+
 /** Operates the control with the pointer and the focus coming from outside and going back there. */
 const operate = async (page: Page & E2EPage, selector: string, control: string, step: Step[1]) => {
 	await page.locator('#before').hover();
 	await page.locator('#before').focus();
+	// The clipboard events of a control without text go to the element with the selection, whatever has the focus.
+	await page.evaluate(() => getSelection()?.collapse(document.querySelector('#before')));
 	await record(page, selector);
 	await step(page.locator(control), page);
 	// `select` and the `toggle` of a disclosure come in a task of their own.
 	await page.waitForTimeout(50);
 	await page.locator('#before').hover({ force: true });
 	await page.locator('#after').focus();
-	await page.waitForChanges();
+	await page.waitForChanges(0);
 };
 
 test.describe('Events at the host', () => {
@@ -201,7 +231,7 @@ test.describe('Events at the host', () => {
 		// `kol-tree` is a tab stop itself and hands the focus on to its first item asynchronously.
 		const [from, pause] = tag === 'kol-tree-item' ? ['tree', 100] : ['before', 0];
 		const events = EVENT_MATRIX[tag];
-		const expected = Object.keys(events).filter((type) => events[type] && !row.never?.includes(type));
+		const expected = Object.keys(events).filter((type) => events[type] && ![...(row.missing ?? []), ...(row.never ?? [])].includes(type));
 
 		test.describe(tag, () => {
 			test('emits one focus and one blur for a visit with the keyboard', async ({ page }) => {
@@ -219,32 +249,39 @@ test.describe('Events at the host', () => {
 				);
 			});
 
-			test('emits exactly the events of its native counterpart', async ({ page, browserName }) => {
+			test('emits exactly the events of its native counterpart and calls `_on` with them', async ({ page, browserName }) => {
 				await mount(page, row);
+				await recordCalls(page, row.callbacks ?? []);
 				const seen = new Set<string>();
 				for (const [name, step] of getSteps(row)) {
 					await test.step(name, async () => {
 						await operate(page, '#native', nativePrimary, step);
-						// Two quick `toggle` of a native disclosure can be merged into one, depending on the time between them.
-						const isComparable = ({ type }: { type: string }) => !(name === 'pointer' && type === 'toggle');
-						const native = (await readComparable(page, [...expected, ...GENERIC_EVENTS])).filter(isComparable);
+						const native = (await readComparable(page, row.isOtherNative ? [...expected, ...GENERIC_EVENTS] : undefined)).filter(
+							({ type }) => !row.missing?.includes(type),
+						);
 						native.forEach(({ type }) => seen.add(type));
 
 						await operate(page, '#host', primary, step);
-						const host = (await readEvents(page, [...MATRIX_EVENTS, ...GENERIC_EVENTS])).filter(isComparable).filter(({ type }) => !row.own?.includes(type));
-						expect
-							.soft(
-								host.map(({ data, relatedTarget, type }) => ({ data, relatedTarget, type })),
-								name,
-							)
-							.toEqual(native);
+						const host = (await readEvents(page, [...MATRIX_EVENTS, ...GENERIC_EVENTS])).filter(({ type }) => !row.own?.includes(type));
+						expect.soft((await readCalls(page)).sort(), `${name}: _on`).toEqual(
+							host
+								.map(({ type }) => type)
+								.filter((type) => row.callbacks?.includes(type))
+								.sort(),
+						);
+						const comparable = host.map(({ data, relatedTarget, type }) => ({ data, relatedTarget, type }));
+						expect.soft(toSequence(comparable, name), name).toEqual(toSequence(native, name));
 						// A native event of the same name must not slip through next to or instead of the KoliBri event.
 						const leaked = host.filter(({ isKoliBri, type }) => !isKoliBri && ['blur', 'focus', ...(row.callbacks ?? [])].includes(type));
 						expect.soft(leaked, `${name}: native events`).toEqual([]);
 					});
 				}
 				if (browserName === 'chromium') {
-					expect(expected.filter((type) => !seen.has(type))).toEqual(row.offscreen ? ['mousedown', 'mouseup', 'pointerdown', 'pointerup'] : []);
+					// The native element confirms every cell of the matrix: it has the events with a `+` and none of those with a `-`.
+					const unreachable = row.offscreen ? ['mousedown', 'mouseup', 'pointerdown', 'pointerup'] : [];
+					expect(MATRIX_EVENTS.filter((type) => seen.has(type))).toEqual(
+						MATRIX_EVENTS.filter((type) => expected.includes(type) && !unreachable.includes(type)),
+					);
 				}
 			});
 
@@ -272,26 +309,6 @@ test.describe('Events at the host', () => {
 				await page.locator('#after').focus();
 				expect(await readTypes(page, FOCUS_EVENTS)).toEqual(['blur', 'focusout']);
 			});
-
-			if (row.callbacks) {
-				test('calls `_on` exactly when the event arrives', async ({ page }) => {
-					await mount(page, row);
-					await page.locator('#host').evaluate((host, types) => {
-						const calls: string[] = [];
-						(window as RecordingWindow).__calls = calls;
-						const names: Record<string, string> = { keydown: 'onKeyDown', mousedown: 'onMouseDown' };
-						(host as HTMLKolInputTextElement)._on = Object.fromEntries(
-							types.map((type) => [names[type] ?? `on${type[0].toUpperCase()}${type.slice(1)}`, () => calls.push(type)]),
-						);
-					}, row.callbacks);
-					await page.waitForChanges();
-					for (const [name, step] of getSteps(row).filter(([name]) => name !== 'pointer')) {
-						await operate(page, '#host', primary, step);
-						const calls = await page.evaluate(() => (window as RecordingWindow).__calls!.splice(0));
-						expect.soft(calls.sort(), name).toEqual((await readTypes(page, row.callbacks)).sort());
-					}
-				});
-			}
 
 			test('focus() and click() act like the native methods', async ({ page }) => {
 				await mount(page, row);

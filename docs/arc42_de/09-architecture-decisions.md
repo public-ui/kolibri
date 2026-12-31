@@ -666,7 +666,8 @@ Beispiel, Suchfeld mit Schalter zum Leeren:
 | `form`                                                                                                                                  | `<form>`                                |     -     |    +     |    +    |    -     |    -    |    -     |
 | `alert`, `badge`, `breadcrumb`, `card`, `nav`, `pagination`, `skip-nav`, `table-stateful`, `table-stateless`, `tabs`, `toolbar`, `tree` | Container (`<div>`, `<nav>`, `<table>`) |     -     |    -     |    -    |    -     |    -    |    -     |
 
-- `paste` steht auch für `copy` und `cut`, `compositionstart` auch für `compositionupdate` und `compositionend`. In einem Passwortfeld senden Browser kein `copy` und kein `cut`.
+- `paste` steht auch für `copy` und `cut`, `compositionstart` auch für `compositionupdate` und `compositionend`. In einem Passwortfeld senden Chromium und WebKit kein `copy` und kein `cut`, Firefox schon.
+- Ein `-` bei `paste` heißt, dass die Komponente keinen Text zum Kopieren oder Einfügen hat. Ist auf der Seite nichts ausgewählt, sendet WebKit die Clipboard-Events an das fokussierte Element, an einen nativen Button ebenso wie an den Host.
 - `kol-single-select` hat kein natives Control, das sich selbst validiert, und feuert deshalb kein `invalid`.
 - In jeder Zeile kommen die allgemeinen Events jedes Elements dazu: `contextmenu`, `dblclick`, `wheel`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave`, die übrigen `pointer*`-, `touch*`- und Drag-Events.
 - `input`, `change` und die übrigen aufsteigenden Events von Feldern im Slot laufen durch jeden Container, auch durch `<form>`. Sie sind nicht als Events des Containers gelistet.
