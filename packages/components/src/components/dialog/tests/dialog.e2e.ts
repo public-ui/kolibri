@@ -231,6 +231,15 @@ dialogTags.forEach((tag) => {
 		});
 
 		test.describe(`${tag} - variant`, () => {
+			test('it scrolls only the content of a long card variant', async ({ page }) => {
+				await page.setContent(`<${tag} _variant="card" _label="Title"><div style="height: 200vh;">Modal content</div></${tag}>`);
+				await page.locator(tag).evaluate((element) => (element as HTMLKolDialogElement).openModal());
+
+				const isScrollable = (element: Element) => element.scrollHeight > element.clientHeight;
+				await expect.poll(() => page.locator('.kol-card__content').evaluate(isScrollable)).toBe(true);
+				expect(await page.locator('dialog').evaluate(isScrollable)).toBe(false);
+			});
+
 			test('it renders the close button in card variant', async ({ page }) => {
 				await page.setContent(`<${tag} _variant="card" _label="">Modal content</${tag}>`);
 				const dialogElement = page.locator(tag);

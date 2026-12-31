@@ -110,6 +110,18 @@ test.describe('kol-drawer', () => {
 		});
 	});
 
+	test.describe('scrolling', () => {
+		(['bottom', 'top'] as const).forEach((align) => {
+			test(`it scrolls only the content of a long drawer aligned ${align}`, async ({ page }) => {
+				await page.setContent(`<kol-drawer _label="Details" _align="${align}" _open><div style="height: 200vh;">Drawer content</div></kol-drawer>`);
+
+				const isScrollable = (element: Element) => element.scrollHeight > element.clientHeight;
+				await expect.poll(() => page.locator('.kol-card__content').evaluate(isScrollable)).toBe(true);
+				expect(await page.locator('.kol-drawer__wrapper').evaluate(isScrollable)).toBe(false);
+			});
+		});
+	});
+
 	test.describe('scroll lock', () => {
 		const getDocumentOverflow = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
 
