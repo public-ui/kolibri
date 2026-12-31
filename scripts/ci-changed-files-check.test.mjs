@@ -32,15 +32,20 @@ for (const [file, expected] of IGNORED_CASES) {
 	assert.equal(isIgnoredByCi(file), expected, `docs-only classification of ${file}`);
 }
 
-const INFRASTRUCTURE_ONLY = ['.github/workflows/publish.yml', 'scripts/safe-publish.sh'];
-const DOCS_ONLY = ['README.md', 'docs/SIZE_GATE.md'];
-const MIXED = ['packages/components/src/component.tsx', '.github/workflows/publish.yml'];
+// The GitHub API reports the changed files as objects, not as paths.
+const apiFiles = (...filenames) => filenames.map((filename) => ({ filename, status: 'modified' }));
+const INFRASTRUCTURE_ONLY = apiFiles('.github/workflows/publish.yml', 'scripts/safe-publish.sh');
+const DOCS_ONLY = apiFiles('README.md', 'docs/SIZE_GATE.md');
+const MIXED = apiFiles('packages/components/src/component.tsx', '.github/workflows/publish.yml');
 
 assert.deepEqual(classifyFiles(INFRASTRUCTURE_ONLY, true), { docsOnly: false, ciOnly: true });
 assert.deepEqual(classifyFiles(INFRASTRUCTURE_ONLY, false), { docsOnly: false, ciOnly: false }, 'forks must run the full pipeline');
 assert.deepEqual(classifyFiles(DOCS_ONLY, true), { docsOnly: true, ciOnly: false });
 assert.deepEqual(classifyFiles(DOCS_ONLY, false), { docsOnly: false, ciOnly: false }, 'forks must run the full pipeline');
 assert.deepEqual(classifyFiles(MIXED, true), { docsOnly: false, ciOnly: false }, 'source changes must run the heavy stages');
+assert.deepEqual(classifyFiles([...INFRASTRUCTURE_ONLY, ...DOCS_ONLY], true), { docsOnly: false, ciOnly: true }, 'docs next to infrastructure stay ci-only');
+const MOVED = [{ filename: 'docs/component.md', previous_filename: 'packages/components/src/component.tsx', status: 'renamed' }];
+assert.deepEqual(classifyFiles(MOVED, true), { docsOnly: false, ciOnly: false }, 'moving a source file into the docs must run the heavy stages');
 assert.deepEqual(classifyFiles([], true), { docsOnly: false, ciOnly: false }, 'an empty change list must run the heavy stages');
 
 console.log('ci-changed-files-check.test: all classification cases passed.');

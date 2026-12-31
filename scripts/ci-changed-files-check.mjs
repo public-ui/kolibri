@@ -1,9 +1,9 @@
 /**
  * Classification of the CI-Pipeline's changed-files job. Reports whether the pull request touches
- * only docs and metadata (docs-only, see ci-ignored-paths.mjs) or only pipeline infrastructure
- * (ci-only, see ci-infrastructure-paths.mjs); in both cases the heavy stages of the pipeline are
- * gated per step instead of per job, so the jobs keep running with their full names and their
- * required check contexts keep reporting. On events without a pull request (push,
+ * only docs and metadata (docs-only, see ci-ignored-paths.mjs) or only pipeline infrastructure,
+ * with or without docs (ci-only, see ci-infrastructure-paths.mjs); in both cases the heavy stages of
+ * the pipeline are gated per step instead of per job, so the jobs keep running with their full names
+ * and their required check contexts keep reporting. On events without a pull request (push,
  * workflow_dispatch) both flags are false: push runs of docs-only branches never start the
  * pipeline anyway, and manual runs ask for the full pipeline.
  *
@@ -18,11 +18,18 @@ import { isIgnoredByCi } from './ci-ignored-paths.mjs';
 import { isCiInfrastructure } from './ci-infrastructure-paths.mjs';
 import { createApi, repositoryFromEnv, setOutputs } from './visual-review/github-api.mjs';
 
+/**
+ * `files` are the entries of the GitHub API (`GET /pulls/{number}/files`). A renamed file counts with
+ * both paths, so moving a source file into the docs is no docs-only change. Docs next to pipeline
+ * infrastructure stay ci-only.
+ */
 export function classifyFiles(files, trusted) {
-	const every = (matches) => files.length > 0 && files.every((file) => matches(file));
+	const paths = files.flatMap((file) => [file.filename, file.previous_filename].filter(Boolean));
+	const every = (matches) => paths.length > 0 && paths.every((path) => matches(path));
+	const docsOnly = trusted && every(isIgnoredByCi);
 	return {
-		docsOnly: trusted && every(isIgnoredByCi),
-		ciOnly: trusted && every(isCiInfrastructure),
+		docsOnly,
+		ciOnly: trusted && !docsOnly && every((path) => isIgnoredByCi(path) || isCiInfrastructure(path)),
 	};
 }
 
