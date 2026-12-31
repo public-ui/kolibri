@@ -41,6 +41,22 @@ export function selectArtifact(artifacts, candidates, options = {}) {
 	return null;
 }
 
+/**
+ * The commits whose artifact can serve as baseline for `base`, nearest first. `history` is the answer of
+ * `GET /repos/{owner}/{repo}/commits?sha=<base>`, which is sorted by date and mixes in the commits of
+ * merged branches. The first parents – the earlier states of the base branch itself – therefore come
+ * first: below a merge of release/5 into develop the baseline has to come from develop.
+ */
+export function baselineCandidates(base, history) {
+	const parents = new Map(history.map((commit) => [commit.sha, commit.parents?.[0]?.sha]));
+	const candidates = new Set([base]);
+	for (let sha = parents.get(base); sha && parents.has(sha) && !candidates.has(sha); sha = parents.get(sha)) {
+		candidates.add(sha);
+	}
+	for (const commit of history) candidates.add(commit.sha);
+	return [...candidates];
+}
+
 /** The most recently created usable artifact – the fallback when no candidate commit has one. */
 export function newestArtifact(artifacts, options = {}) {
 	const usable = usableArtifacts(artifacts, options);

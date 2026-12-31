@@ -10,6 +10,27 @@ on:
       - 'develop'
       - 'main'
       - 'release/*'
+    # Docs, metadata and pipeline infrastructure cannot change the result (see scripts/ci-ignored-paths.mjs
+    # and scripts/ci-infrastructure-paths.mjs – keep in sync), except for the files this workflow runs.
+    paths:
+      - '**'
+      - '!*.md'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!LICENSE'
+      - '!.github/ISSUE_TEMPLATE/**'
+      - '!.github/PULL_REQUEST_TEMPLATE/**'
+      - '!renovate.json'
+      - '!publiccode.yml'
+      - '!.vscode/**'
+      - '!license-reports/**'
+      - '!*.jpg'
+      - '!*.png'
+      - '!*.svg'
+      - '!.github/workflows/**'
+      - '!scripts/**'
+      - '.github/workflows/visual-baseline.yml'
+      - 'scripts/visual-review/**'
   schedule:
     # Monthly refresh so the artifacts (90 days retention) of a quiet branch never expire.
     - cron: '17 3 1 * *'
