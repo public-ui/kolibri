@@ -18,8 +18,9 @@ import { isIgnoredByCi } from './ci-ignored-paths.mjs';
 import { isCiInfrastructure } from './ci-infrastructure-paths.mjs';
 import { createApi, repositoryFromEnv, setOutputs } from './visual-review/github-api.mjs';
 
+/** `files` are the entries of the GitHub API (`GET /pulls/{number}/files`), objects with a `filename`. */
 export function classifyFiles(files, trusted) {
-	const every = (matches) => files.length > 0 && files.every((file) => matches(file));
+	const every = (matches) => files.length > 0 && files.every(({ filename }) => matches(filename));
 	return {
 		docsOnly: trusted && every(isIgnoredByCi),
 		ciOnly: trusted && every(isCiInfrastructure),

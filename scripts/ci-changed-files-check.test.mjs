@@ -32,9 +32,11 @@ for (const [file, expected] of IGNORED_CASES) {
 	assert.equal(isIgnoredByCi(file), expected, `docs-only classification of ${file}`);
 }
 
-const INFRASTRUCTURE_ONLY = ['.github/workflows/publish.yml', 'scripts/safe-publish.sh'];
-const DOCS_ONLY = ['README.md', 'docs/SIZE_GATE.md'];
-const MIXED = ['packages/components/src/component.tsx', '.github/workflows/publish.yml'];
+// The GitHub API reports the changed files as objects, not as paths.
+const apiFiles = (...filenames) => filenames.map((filename) => ({ filename, status: 'modified' }));
+const INFRASTRUCTURE_ONLY = apiFiles('.github/workflows/publish.yml', 'scripts/safe-publish.sh');
+const DOCS_ONLY = apiFiles('README.md', 'docs/SIZE_GATE.md');
+const MIXED = apiFiles('packages/components/src/component.tsx', '.github/workflows/publish.yml');
 
 assert.deepEqual(classifyFiles(INFRASTRUCTURE_ONLY, true), { docsOnly: false, ciOnly: true });
 assert.deepEqual(classifyFiles(INFRASTRUCTURE_ONLY, false), { docsOnly: false, ciOnly: false }, 'forks must run the full pipeline');
