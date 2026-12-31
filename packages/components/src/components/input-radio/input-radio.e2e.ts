@@ -190,6 +190,19 @@ test.describe(COMPONENT_NAME, () => {
 			expect(await focusedIndex(page)).toBe(1);
 		});
 
+		test('focus() and click() do nothing while the field is disabled', async ({ page }) => {
+			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" _disabled ${OPTIONS_ATTRIBUTE}></${COMPONENT_NAME}>`);
+
+			await page.locator(COMPONENT_NAME).evaluate(async (element: HTMLKolInputRadioElement) => {
+				await element.focus();
+				await element.click();
+			});
+			await page.waitForChanges();
+
+			expect(await focusedIndex(page)).toBe(-1);
+			expect(await page.locator(COMPONENT_NAME).evaluate((element: HTMLKolInputRadioElement) => element._value)).toBeNull();
+		});
+
 		test('click() without a selection selects the first enabled option', async ({ page }) => {
 			await setContentWithRetry(page, `<${COMPONENT_NAME} _label="Input" ${OPTIONS_ATTRIBUTE}></${COMPONENT_NAME}>`);
 

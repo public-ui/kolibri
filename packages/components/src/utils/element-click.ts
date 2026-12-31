@@ -31,7 +31,6 @@ export async function delegateClick(host: HTMLElement, callback: () => Promise<v
  * @param element - The element to check
  */
 function isElementVisible(element: HTMLElement): boolean {
-	if (!element) return false;
 	const rect = element.getBoundingClientRect();
 	return rect.width > 0 && rect.height > 0;
 }
@@ -40,10 +39,13 @@ function isElementVisible(element: HTMLElement): boolean {
  * Clicks the given element once. An element that is not visible yet gets a few animation frames to
  * appear; after them it is clicked anyway, because a hidden element can be operated as well.
  *
- * @param element - The element to click
+ * @param element - The element to click; without one, e.g. in a disabled radio group, nothing happens
  * @see MAX_WAIT_FRAMES
  */
-export async function setClick(element: HTMLElement): Promise<void> {
+export async function setClick(element: HTMLElement | undefined | null): Promise<void> {
+	if (!element) {
+		return;
+	}
 	for (let frame = 0; frame < MAX_WAIT_FRAMES && !isElementVisible(element); frame++) {
 		await new Promise((r) => requestAnimationFrame(r));
 	}

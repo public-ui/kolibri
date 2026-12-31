@@ -341,7 +341,7 @@ export class KolInputRadio
 	 */
 	@Method()
 	public async click(): Promise<void> {
-		return delegateClick(this.host!, async () => setClick(this.getFocusableInput()!));
+		return delegateClick(this.host!, async () => setClick(this.getFocusableInput()));
 	}
 
 	public componentWillLoad(): void {
