@@ -5,11 +5,23 @@ import type { ApiFromConfig, ComponentApi, PropsConfigShape, ResolvedFunctionalC
  * Iterates over all required and optional property definitions and
  * collects their initial values.
  */
+/**
+ * The defaults are deterministic per props config — every instance would build the identical
+ * record. Caching per config keeps the walk to the first call; consumers receive a fresh spread
+ * (`resolveFcProps`) or a shallow copy (`seedRenderProps`), so the cached record is never mutated.
+ */
+const defaultsCache = new WeakMap<PropsConfigShape, Record<string, unknown>>();
+
 export function buildDefaultPropsFromConfig(config: PropsConfigShape): Record<string, unknown> {
+	const cached = defaultsCache.get(config);
+	if (cached !== undefined) {
+		return cached;
+	}
 	const defaults: Record<string, unknown> = {};
 	for (const def of [...(config.required ?? []), ...(config.optional ?? [])]) {
 		defaults[def.propName] = def.getDefaultValue();
 	}
+	defaultsCache.set(config, defaults);
 	return defaults;
 }
 
