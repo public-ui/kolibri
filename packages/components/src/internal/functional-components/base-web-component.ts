@@ -46,6 +46,13 @@ export abstract class BaseWebComponent<Api extends ComponentApi> {
 	private renderProps: StrictFields<ResolvedProps<Api>> = {} as StrictFields<ResolvedProps<Api>>;
 	private requiredPropNames = new Set<string>();
 	private renderPropsSeeded = false;
+	/**
+	 * The defaults and the required-prop names are deterministic per props config and identical for
+	 * every instance of the component. Building them once per config instead of once per instance
+	 * keeps the seed flat: a page with hundreds of elements walked the whole config per element.
+	 */
+	private static readonly defaultsCache = new WeakMap<PropsConfigShape, Record<string, unknown>>();
+	private static readonly requiredCache = new WeakMap<PropsConfigShape, Set<string>>();
 
 	/**
 	 * The props config of the concrete component. The store of render props is seeded with its
@@ -82,8 +89,20 @@ export abstract class BaseWebComponent<Api extends ComponentApi> {
 			return;
 		}
 		this.renderPropsSeeded = true;
-		this.renderProps = buildDefaultPropsFromConfig(this.propsConfig) as StrictFields<ResolvedProps<Api>>;
-		this.requiredPropNames = new Set((this.propsConfig.required ?? []).map((definition) => definition.propName));
+		let defaults = BaseWebComponent.defaultsCache.get(this.propsConfig);
+		if (defaults === undefined) {
+			defaults = buildDefaultPropsFromConfig(this.propsConfig) as Record<string, unknown>;
+			BaseWebComponent.defaultsCache.set(this.propsConfig, defaults);
+		}
+		// Shallow copy: instances replace normalized values wholesale; the defaults themselves are
+		// treated as immutable and shared.
+		this.renderProps = { ...defaults } as StrictFields<ResolvedProps<Api>>;
+		let required = BaseWebComponent.requiredCache.get(this.propsConfig);
+		if (required === undefined) {
+			required = new Set((this.propsConfig.required ?? []).map((definition) => definition.propName));
+			BaseWebComponent.requiredCache.set(this.propsConfig, required);
+		}
+		this.requiredPropNames = required;
 	}
 
 	/**
