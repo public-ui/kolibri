@@ -84,7 +84,22 @@ const chooseColorContrast = (baseColor: RGB, contrastColor: RGB, ratio: number):
 	return opposite.contrast > suggested.contrast ? opposite : suggested;
 };
 
+/**
+ * The contrast resolution is deterministic per input color pair and ratio, but the loop can iterate
+ * many times per call (WCAG `hex()` per step until the ratio holds or black/white is reached).
+ * Colors come from finite design tokens, so caching per input key removes the repeated walk without
+ * changing any output; the returned record is consumed read-only (hex strings).
+ */
+const contrastColorPairCache = new Map<string, ColorContrast<string>>();
+
 export const createContrastColorPair = (color: string | ColorPair<string>, contrastRatio = 7): ColorContrast<string> => {
+	const hintergrund = typeof color === 'string' ? color : typeof color === 'object' && color !== null ? color.background : '';
+	const vorgrund = typeof color === 'object' && color !== null && typeof color.foreground === 'string' ? color.foreground : '';
+	const schluessel = `${hintergrund}|${vorgrund}|${contrastRatio}`;
+	const treffer = contrastColorPairCache.get(schluessel);
+	if (treffer !== undefined) {
+		return treffer;
+	}
 	let baseColor: RGBA = [0, 0, 0, 1];
 	let contrastColor: RGBA = [255, 255, 255, 1];
 	if (typeof color === 'string') {
@@ -101,9 +116,11 @@ export const createContrastColorPair = (color: string | ColorPair<string>, contr
 	const colorContrast = chooseColorContrast([baseColor[0], baseColor[1], baseColor[2]], [contrastColor[0], contrastColor[1], contrastColor[2]], contrastRatio);
 	contrastColor = [...colorContrast.foreground, 1];
 
-	return {
+	const ergebnis = {
 		background: rgbaConvert.hex(`rgba(${baseColor.join(',')})`),
 		foreground: rgbaConvert.hex(`rgba(${contrastColor.join(',')})`),
 		contrast: colorContrast.contrast,
 	};
+	contrastColorPairCache.set(schluessel, ergebnis);
+	return ergebnis;
 };
