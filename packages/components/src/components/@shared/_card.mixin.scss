@@ -18,9 +18,9 @@
 		grid-template-areas:
 			'header'
 			'content';
-		/* `minmax(0, 1fr)` instead of `100%`: a percentage track propagates the content's
-		   min-content width and prevents the card from shrinking below it (e.g. a wide table
-		   inside the card would overflow its container). */
+		/* A percentage track propagates the content's min-content width and a plain `1fr`
+		   grows with it — `minmax(0, 1fr)` keeps the card shrinkable without letting wide
+		   content (e.g. a table) grow it beyond its container. */
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: min-content 1fr;
 
@@ -52,7 +52,7 @@
 			grid-template-areas:
 				'header close'
 				'content content';
-			grid-template-columns: 1fr min-content;
+			grid-template-columns: minmax(0, 1fr) min-content;
 		}
 
 		&:has(&__image) {
