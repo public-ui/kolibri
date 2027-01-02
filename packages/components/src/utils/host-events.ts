@@ -62,8 +62,14 @@ const CONTROL_EVENTS = [
 	'wheel',
 ];
 
-/** The browser waits for non-passive listeners of these events before it scrolls. */
-const SCROLLING_EVENTS = ['touchmove', 'touchstart', 'wheel'];
+/**
+ * The browser waits for non-passive listeners before it scrolls, and a passive listener cannot
+ * `preventDefault` the event it receives. `click` and `keydown` stay non-passive for exactly that
+ * reason: `onControlEvent` forwards them via `dispatchHostEvent`, whose host event carries the
+ * user's `preventDefault` back onto the native event. Every other control event only stops
+ * propagation, which works for passive listeners as well.
+ */
+const NON_PASSIVE_EVENTS = ['click', 'keydown'];
 
 const OPERABLE_SELECTOR = [
 	'a',
@@ -109,7 +115,7 @@ class HostEventsController implements HostEvents {
 		['blur', 'focus'].forEach((type) => root.addEventListener(type, this.handleFocusCapture, { capture: true }));
 		['focusin', 'focusout'].forEach((type) => root.addEventListener(type, this.handleFocusBubble));
 		root.addEventListener('click', this.handleClickCapture, { capture: true });
-		CONTROL_EVENTS.forEach((type) => root.addEventListener(type, this.handleControlEvent, { passive: SCROLLING_EVENTS.includes(type) }));
+		CONTROL_EVENTS.forEach((type) => root.addEventListener(type, this.handleControlEvent, { passive: !NON_PASSIVE_EVENTS.includes(type) }));
 	}
 
 	public connect(options: HostEventsOptions): void {
