@@ -1,11 +1,6 @@
 import type { ApiFromConfig, ComponentApi, PropsConfigShape, ResolvedFunctionalComponentProps, ResolvedProps } from './generic-types';
 
 /**
- * Builds a record of default property values from a props configuration.
- * Iterates over all required and optional property definitions and
- * collects their initial values.
- */
-/**
  * The defaults are deterministic per props config — every instance would build the identical
  * record. Caching per config keeps the walk to the first call. Two consumers, two contracts:
  * read-only callers (`resolveFcProps`) spread the shared record without copying it, while
@@ -28,6 +23,7 @@ const cachedDefaults = (config: PropsConfigShape): Record<string, unknown> => {
 	return defaults;
 };
 
+/** Hands out the per-config defaults as an isolated deep copy for the caller to own and mutate. */
 export const buildDefaultPropsFromConfig = (config: PropsConfigShape): Record<string, unknown> => structuredClone(cachedDefaults(config));
 
 /**
