@@ -1,6 +1,5 @@
 import type { RGB } from 'color-convert';
 import rgbaConvert from 'rgba-convert';
-import { hex } from 'wcag-contrast';
 
 import { parseHexColor } from './hex-color';
 
@@ -45,13 +44,34 @@ export type ColorContrast<T> = ColorPair<T> & {
 	contrast: number;
 };
 
+/**
+ * WCAG-2.x relative luminance, numerisch — identische Formel wie in `wcag-contrast`/`relative-luminance`
+ * (Kanal/255, Gamma-Verzweigung bei 0.03928, Koeffizienten 0.2126/0.7152/0.0722), aber ohne den
+ * Hex-String-Umweg: die Rekursion ruft die Kontrastrechnung je Iteration, und der String-Roundtrip
+ * (rgba-Formatierung + Hex-Parsing) dominiert die Laufzeit der Schleife.
+ */
+export const relativeLuminanz = (rgb: RGB): number => {
+	const kanalLuminanz = (kanal: number): number => {
+		const c = kanal / 255;
+		return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+	};
+	return kanalLuminanz(rgb[0]) * 0.2126 + kanalLuminanz(rgb[1]) * 0.7152 + kanalLuminanz(rgb[2]) * 0.0722;
+};
+
+/** WCAG-Kontrastverhältnis zweier RGB-Tripel, numerisch — identisch zu `wcag-contrast.luminance`. */
+export const kontrastVerhaeltnis = (a: RGB, b: RGB): number => {
+	const l1 = Math.max(relativeLuminanz(a), relativeLuminanz(b));
+	const l2 = Math.min(relativeLuminanz(a), relativeLuminanz(b));
+	return (l1 + 0.05) / (l2 + 0.05);
+};
+
 export const calcColorContrast = (baseColor: RGB, contrastColor: RGB, ratio: number, dir = 1): ColorContrast<RGB> => {
 	const color: RGB = [
 		Math.max(Math.min(Math.round(contrastColor[0] + dir * Math.max(1, contrastColor[0] / 100)), 255), 0),
 		Math.max(Math.min(Math.round(contrastColor[1] + dir * Math.max(1, contrastColor[1] / 100)), 255), 0),
 		Math.max(Math.min(Math.round(contrastColor[2] + dir * Math.max(1, contrastColor[2] / 100)), 255), 0),
 	];
-	const contrast = hex(rgbaConvert.hex(`rgba(${baseColor.join(',')},1)`), rgbaConvert.hex(`rgba(${color.join(',')},1)`));
+	const contrast = kontrastVerhaeltnis(baseColor, color);
 	const summe = color[0] + color[1] + color[2];
 	if (summe === 0 || summe === 765 || contrast > ratio) {
 		return {
