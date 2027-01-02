@@ -7,25 +7,28 @@ import type { ApiFromConfig, ComponentApi, PropsConfigShape, ResolvedFunctionalC
  */
 /**
  * The defaults are deterministic per props config — every instance would build the identical
- * record. Caching per config keeps the walk to the first call; every caller receives its own
- * deep copy, so the cached record and its object values stay isolated per instance: consumers
- * mutate the record they receive (per-item labels, error messages), and a shared record would
- * let the last write win for every instance.
+ * record. Caching per config keeps the walk to the first call. Two consumers, two contracts:
+ * read-only callers (`resolveFcProps`) spread the shared record without copying it, while
+ * callers that take ownership of the record (`buildDefaultPropsFromConfig` consumers such as
+ * the item factories, which write their per-instance values straight into it) receive their
+ * own deep copy — a shared record would let the last write win for every instance.
  */
 const defaultsCache = new WeakMap<PropsConfigShape, Record<string, unknown>>();
 
-export function buildDefaultPropsFromConfig(config: PropsConfigShape): Record<string, unknown> {
+const cachedDefaults = (config: PropsConfigShape): Record<string, unknown> => {
 	const cached = defaultsCache.get(config);
 	if (cached !== undefined) {
-		return structuredClone(cached);
+		return cached;
 	}
 	const defaults: Record<string, unknown> = {};
 	for (const def of [...(config.required ?? []), ...(config.optional ?? [])]) {
 		defaults[def.propName] = def.getDefaultValue();
 	}
 	defaultsCache.set(config, defaults);
-	return structuredClone(defaults);
-}
+	return defaults;
+};
+
+export const buildDefaultPropsFromConfig = (config: PropsConfigShape): Record<string, unknown> => structuredClone(cachedDefaults(config));
 
 /**
  * `ApiFromConfig` of a concrete config is a full `ComponentApi`; the intersection keeps the
@@ -49,5 +52,5 @@ export function resolveFcProps<Config extends PropsConfigShape, P extends Resolv
 	config: Config,
 	props: P,
 ): ResolvedFunctionalComponentProps<ApiOf<Config>> & P {
-	return { ...buildDefaultPropsFromConfig(config), ...props } as ResolvedFunctionalComponentProps<ApiOf<Config>> & P;
+	return { ...cachedDefaults(config), ...props } as ResolvedFunctionalComponentProps<ApiOf<Config>> & P;
 }
