@@ -16,7 +16,7 @@ Das Gate misst **relativ, nie absolut**: der PR-Head und der Basis-Head (`releas
 ## Betrieb
 
 - **Start**: label-gated (`perf-gate`-Label am PR) oder `workflow_dispatch` — kein automatischer Lauf auf jedem PR (Laufzeit ~15–25 min: zwei Builds + Messlauf).
-- **Ergebnis**: PR-Kommentar mit Tabelle (Basis/Kontrolldoppel/Kandidat/Delta/Urteil) + `perf-gate-result.json` als Artefakt/Step-Summary.
+- **Ergebnis**: **ein laufender PR-Kommentar je PR** (Marker `<!-- perf-gate -->`): jeder Lauf **editiert** den bestehenden Kommentar statt neu zu posten — Ampel, Tabelle und eine Lauf-Historie (letzte 5 Läufe, ältere fallen raus). Plus `perf-gate-result.json` als Artefakt/Step-Summary.
 - **CI-Kompaktmodus**: 10 Runden/2 Warmup, nur gemischt-Szenario — die Protokoll-Regeln (Kontrolldoppel, Median, Rotation) bleiben unverändert.
 
 ## Runner-Optionen
