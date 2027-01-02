@@ -1,14 +1,14 @@
 {
 	"schema": 1,
 	"state": "pending",
-	"description": "18 changed – 0 of 18 approved, review pending",
-	"computedAt": "2027-01-02T00:55:01.710Z",
+	"description": "6 changed – 0 of 6 approved, review pending",
+	"computedAt": "2027-01-02T01:19:07.335Z",
 	"pr": 12140,
-	"head": "1719a2711b03da9c2fad2ab6d271fb9cf0ae6429",
-	"digest": "sha256:a149d4de17184691f38ef44dcd8d7b1484158ba4a7e8e18500483b833257b538",
+	"head": "009ff5be67b1712dd17517b5cefcefb0849e77a5",
+	"digest": "sha256:20ce4df5d3a8c2d9bcc24ad498526110e9d3a0ed6b9b380db89a81a4cc4cd6a0",
 	"counts": {
-		"changes": 18,
-		"open": 18,
+		"changes": 6,
+		"open": 6,
 		"approved": 0,
 		"rejected": 0,
 		"routeErrors": 0,
@@ -16,42 +16,6 @@
 	},
 	"reviewers": [],
 	"items": {
-		"theme-bwst/card-basic--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/card-image--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-bwst/card-image--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/card-basic--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/card-image--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-default/card-image--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/card-basic--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/card-image--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"theme-desy/card-image--basic-320": {
-			"state": "open",
-			"notes": []
-		},
 		"theme-ecl/card-basic--basic-320": {
 			"state": "open",
 			"notes": []
@@ -73,18 +37,6 @@
 			"notes": []
 		},
 		"theme-kern/card-image--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/card-basic--basic-320": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/card-image--basic": {
-			"state": "open",
-			"notes": []
-		},
-		"unstyled/card-image--basic-320": {
 			"state": "open",
 			"notes": []
 		}

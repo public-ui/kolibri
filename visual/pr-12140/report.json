@@ -1,24 +1,24 @@
 {
 	"schema": 1,
 	"pr": 12140,
-	"head": "1719a2711b03da9c2fad2ab6d271fb9cf0ae6429",
+	"head": "009ff5be67b1712dd17517b5cefcefb0849e77a5",
 	"repository": "public-ui/kolibri",
-	"runId": 52998785963,
-	"generatedAt": "2026-12-31T16:42:51.783Z",
-	"digest": "sha256:a149d4de17184691f38ef44dcd8d7b1484158ba4a7e8e18500483b833257b538",
+	"runId": 53225851119,
+	"generatedAt": "2027-01-02T01:19:06.565Z",
+	"digest": "sha256:20ce4df5d3a8c2d9bcc24ad498526110e9d3a0ed6b9b380db89a81a4cc4cd6a0",
 	"baseline": {
-		"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+		"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 		"ref": "release/5",
 		"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 		"playwright": "1.65.1",
-		"fallback": "ancestor",
-		"distance": 2,
+		"fallback": null,
+		"distance": 0,
 		"imageMismatch": false,
 		"consistent": true
 	},
 	"summary": {
-		"unchanged": 2685,
-		"changed": 18,
+		"unchanged": 2697,
+		"changed": 6,
 		"added": 0,
 		"removed": 0,
 		"error": 0
@@ -30,15 +30,15 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:59:20.389Z",
+					"createdAt": "2026-12-31T21:54:16.140Z",
 					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
@@ -67,26 +67,26 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:57:24.059Z",
+					"createdAt": "2026-12-31T21:54:16.312Z",
 					"digest": "sha256:953e405c6ec98c82d37d6a28eb5c00a0952bb7406adc66bb7df3e333876906f9",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 445,
-				"changed": 3,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:cc0a5cfc03f0a5297c06d9f27c1fcb86ec4d9a74cb657c631e6cbb0163b22e0f",
+			"digest": "sha256:953e405c6ec98c82d37d6a28eb5c00a0952bb7406adc66bb7df3e333876906f9",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -360,24 +360,9 @@
 				},
 				{
 					"name": "card-basic--basic-320",
-					"route": "card/basic",
-					"status": "changed",
-					"hash": "sha256:92d6055a3b69c96cbd7aa14cbe351d45b1b5bd0d21e2f75b39c20f103e33583b",
-					"diffPixels": 3663,
-					"diffRatio": 0.040882,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							202
-						],
-						"actual": [
-							320,
-							280
-						]
-					},
-					"expected": "theme-bwst/card-basic--basic-320.expected.png",
-					"actual": "theme-bwst/card-basic--basic-320.actual.png",
-					"diff": "theme-bwst/card-basic--basic-320.diff.png"
+					"route": "card-basic",
+					"status": "unchanged",
+					"hash": "sha256:80e6bdb94998115744dde4625cfc038551c210a27e87e5800c603dacf4add154"
 				},
 				{
 					"name": "card-headlines--headlines",
@@ -387,35 +372,15 @@
 				},
 				{
 					"name": "card-image--basic",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:9f6c4d95f11cb7e73d8556fc0759e105d1448e2620db875ed081dee85f6e89e1",
-					"diffPixels": 87436,
-					"diffRatio": 0.155913,
-					"expected": "theme-bwst/card-image--basic.expected.png",
-					"actual": "theme-bwst/card-image--basic.actual.png",
-					"diff": "theme-bwst/card-image--basic.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:eca46220a4b6c03eaaf23c8a80cdc4fb8afa55791936cf73195d9b8ab0bf20a1"
 				},
 				{
 					"name": "card-image--basic-320",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:e50d3e62377e09ff951d31d4e66f07d30271609b94bd077eb897489462785d35",
-					"diffPixels": 19643,
-					"diffRatio": 0.089612,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							537
-						],
-						"actual": [
-							320,
-							685
-						]
-					},
-					"expected": "theme-bwst/card-image--basic-320.expected.png",
-					"actual": "theme-bwst/card-image--basic-320.actual.png",
-					"diff": "theme-bwst/card-image--basic-320.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:07f7d121ff6ffa5b48642921a079969117b300067bc349f5de784c9b5f3d75ec"
 				},
 				{
 					"name": "card-linked--linked",
@@ -2821,26 +2786,26 @@
 			"baseline": {
 				"files": 461,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:59:20.389Z",
+					"createdAt": "2026-12-31T21:54:16.140Z",
 					"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 458,
-				"changed": 3,
+				"unchanged": 461,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:eea84a9350ee98d20e86cc427618dc53e730fec96c20560a2b56aa66e078438f",
+			"digest": "sha256:1b92ab597620757853f1c5e8eeebc8038f8cf77a0405d1bc780b62c36d8136c6",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -3114,24 +3079,9 @@
 				},
 				{
 					"name": "card-basic--basic-320",
-					"route": "card/basic",
-					"status": "changed",
-					"hash": "sha256:e6f7273379e92dad46161f2608c45ba75e243e48b741ef892c569e1c930ead87",
-					"diffPixels": 5332,
-					"diffRatio": 0.060153,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							202
-						],
-						"actual": [
-							320,
-							277
-						]
-					},
-					"expected": "theme-default/card-basic--basic-320.expected.png",
-					"actual": "theme-default/card-basic--basic-320.actual.png",
-					"diff": "theme-default/card-basic--basic-320.diff.png"
+					"route": "card-basic",
+					"status": "unchanged",
+					"hash": "sha256:6482660c52aca11dc3256e423609e0cda6821eb18bcd34e3904d01978eec9f54"
 				},
 				{
 					"name": "card-headlines--headlines",
@@ -3141,35 +3091,15 @@
 				},
 				{
 					"name": "card-image--basic",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:e6cd670509f6bb164256d6c987136f7d0ea4d7a5aac2e669b9ab69459864f182",
-					"diffPixels": 86620,
-					"diffRatio": 0.150591,
-					"expected": "theme-default/card-image--basic.expected.png",
-					"actual": "theme-default/card-image--basic.actual.png",
-					"diff": "theme-default/card-image--basic.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:7cee2844637be75196fb6b6e8d94cdcf64dfdb5d7cc125986dc815f0a82bbeb9"
 				},
 				{
 					"name": "card-image--basic-320",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:e536aa440fa4cac7f069a840a44d951639945801cac16f686611b3fa0208a862",
-					"diffPixels": 21421,
-					"diffRatio": 0.097156,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							549
-						],
-						"actual": [
-							320,
-							689
-						]
-					},
-					"expected": "theme-default/card-image--basic-320.expected.png",
-					"actual": "theme-default/card-image--basic-320.actual.png",
-					"diff": "theme-default/card-image--basic-320.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:da63c698ad7d574d38e6420b9cb3c9c38c705db218f88a2b31240ff63a362e04"
 				},
 				{
 					"name": "card-linked--linked",
@@ -5653,26 +5583,26 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:58:26.220Z",
+					"createdAt": "2026-12-31T21:54:26.639Z",
 					"digest": "sha256:59950e48e6f54ed9d534eb49073377153d08071e414c07d98c78cd9d7135b68a",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 445,
-				"changed": 3,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:8f6bfb6729def0fae4b22eafa2e82e76619171a39ed1266660d85dd93fd10262",
+			"digest": "sha256:59950e48e6f54ed9d534eb49073377153d08071e414c07d98c78cd9d7135b68a",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -5946,24 +5876,9 @@
 				},
 				{
 					"name": "card-basic--basic-320",
-					"route": "card/basic",
-					"status": "changed",
-					"hash": "sha256:3644ecd454ee9e3eda49a1f705330dc1725306a4eb3e82b9569bfece1b85cf99",
-					"diffPixels": 2456,
-					"diffRatio": 0.017443,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							296
-						],
-						"actual": [
-							320,
-							440
-						]
-					},
-					"expected": "theme-desy/card-basic--basic-320.expected.png",
-					"actual": "theme-desy/card-basic--basic-320.actual.png",
-					"diff": "theme-desy/card-basic--basic-320.diff.png"
+					"route": "card-basic",
+					"status": "unchanged",
+					"hash": "sha256:c0ee3d6ecdd12ee421b7673dc9c24404614d58883253f81c9d18144b46b4198a"
 				},
 				{
 					"name": "card-headlines--headlines",
@@ -5973,35 +5888,15 @@
 				},
 				{
 					"name": "card-image--basic",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:da0d1ba7048c579d5ff2d02c0949af72d6b5e9fe4d9c118507c39f9693d5dc50",
-					"diffPixels": 85725,
-					"diffRatio": 0.13738,
-					"expected": "theme-desy/card-image--basic.expected.png",
-					"actual": "theme-desy/card-image--basic.actual.png",
-					"diff": "theme-desy/card-image--basic.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:43c1628f2066b6f54db69e3266b6c3b06118f0e826849aa1ff2cc2d17a137127"
 				},
 				{
 					"name": "card-image--basic-320",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:569ec66f6bb7a1f5420dfbf38561fd5693ef282d583e684a49b831bfd112d98e",
-					"diffPixels": 15063,
-					"diffRatio": 0.045568,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							732
-						],
-						"actual": [
-							320,
-							1033
-						]
-					},
-					"expected": "theme-desy/card-image--basic-320.expected.png",
-					"actual": "theme-desy/card-image--basic-320.actual.png",
-					"diff": "theme-desy/card-image--basic-320.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:e420d3703eae500856ee48a595b31b8bbaca778a0de28cc8d4951b33c77ad5d7"
 				},
 				{
 					"name": "card-linked--linked",
@@ -8407,15 +8302,15 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:57:45.474Z",
+					"createdAt": "2026-12-31T21:54:47.957Z",
 					"digest": "sha256:4f52a0efd9810cf99f283367667f1f9261a06e8228bb8022a9df02d7eadb8198",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
@@ -8426,7 +8321,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:4bdd63ce018b77f62e5d1ab0aa6c81695a497d0c200ce7f1e45342ab67d81223",
+			"digest": "sha256:47d679cddf5e98ab9c3d501d68f8393c73d148f21d334c722401e042aae724f8",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -8702,9 +8597,9 @@
 					"name": "card-basic--basic-320",
 					"route": "card/basic",
 					"status": "changed",
-					"hash": "sha256:61751178bbfe78b171363e6159418ad3d2a88787fac10e6a8c5e89abf582836b",
-					"diffPixels": 5581,
-					"diffRatio": 0.048312,
+					"hash": "sha256:565e4ca4e18bd9b07dd6c99047294813fca008b42e74ca81871e1f04d3c58530",
+					"diffPixels": 5138,
+					"diffRatio": 0.05714,
 					"sizeMismatch": {
 						"expected": [
 							320,
@@ -8712,7 +8607,7 @@
 						],
 						"actual": [
 							320,
-							361
+							281
 						]
 					},
 					"expected": "theme-ecl/card-basic--basic-320.expected.png",
@@ -8729,9 +8624,9 @@
 					"name": "card-image--basic",
 					"route": "card/image",
 					"status": "changed",
-					"hash": "sha256:51136ce280c4433935c6a8d6fa959d3b7378bf930f185424aac02cb089beccc6",
-					"diffPixels": 99675,
-					"diffRatio": 0.165025,
+					"hash": "sha256:cd041910b370310cd0f54c18fb13dbaa9cd68b585f0ad61665b560be694a2855",
+					"diffPixels": 37181,
+					"diffRatio": 0.061558,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -8750,9 +8645,9 @@
 					"name": "card-image--basic-320",
 					"route": "card/image",
 					"status": "changed",
-					"hash": "sha256:1c5a20586cbea1274e23e0b1fbc07e66ffee8b69df286ab1b896a104ebfccad3",
-					"diffPixels": 21506,
-					"diffRatio": 0.079723,
+					"hash": "sha256:46cdd6e40230397bbe35ceb988e671cdd561a7b591273237a2aeb2ad50b898b2",
+					"diffPixels": 16630,
+					"diffRatio": 0.074775,
 					"sizeMismatch": {
 						"expected": [
 							320,
@@ -8760,7 +8655,7 @@
 						],
 						"actual": [
 							320,
-							843
+							695
 						]
 					},
 					"expected": "theme-ecl/card-image--basic-320.expected.png",
@@ -11171,15 +11066,15 @@
 			"baseline": {
 				"files": 449,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:57:50.286Z",
+					"createdAt": "2026-12-31T21:53:43.837Z",
 					"digest": "sha256:293dd23acfa46cd3e27ba47f561111567d74e978af33ab8603a73fe16ad40809",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
@@ -11190,7 +11085,7 @@
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:d98daa51140c0f6a5e377ffd2b093240b85585778154c42434a01fabee04a322",
+			"digest": "sha256:e4c0ad8a55351db62c7b0a8d6152c150bcd1bd734d1ac97ead4737b0b78fc36b",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -11466,19 +11361,9 @@
 					"name": "card-basic--basic-320",
 					"route": "card/basic",
 					"status": "changed",
-					"hash": "sha256:7250fa4274a1989da1df239bf94e39923733c372c2970053fef3a8b7ac8072c7",
-					"diffPixels": 3803,
-					"diffRatio": 0.045188,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							244
-						],
-						"actual": [
-							320,
-							263
-						]
-					},
+					"hash": "sha256:c3197083d5d777cbb93de328d874e73a2664b1bc597d9e06e642245375f29bbc",
+					"diffPixels": 2098,
+					"diffRatio": 0.02687,
 					"expected": "theme-kern/card-basic--basic-320.expected.png",
 					"actual": "theme-kern/card-basic--basic-320.actual.png",
 					"diff": "theme-kern/card-basic--basic-320.diff.png"
@@ -11493,9 +11378,9 @@
 					"name": "card-image--basic",
 					"route": "card/image",
 					"status": "changed",
-					"hash": "sha256:da89704e9fc2c668c29591e1817d5a9e78340e776e0d909cf145a54395430f69",
-					"diffPixels": 63402,
-					"diffRatio": 0.104555,
+					"hash": "sha256:f66923d82dacdc0522caf81432e35f55a73587698072a0586097f6ffb0bce87e",
+					"diffPixels": 55964,
+					"diffRatio": 0.092289,
 					"sizeMismatch": {
 						"expected": [
 							800,
@@ -11514,9 +11399,9 @@
 					"name": "card-image--basic-320",
 					"route": "card/image",
 					"status": "changed",
-					"hash": "sha256:284a0ae107272d319edf22c4591612ba4d6ef81c99f4294bbfbbef56f043dfb0",
-					"diffPixels": 11931,
-					"diffRatio": 0.059182,
+					"hash": "sha256:08ca08536858928f435998275a75c28591a94ee21c9ed4e596acf2bc02681f06",
+					"diffPixels": 11097,
+					"diffRatio": 0.056943,
 					"sizeMismatch": {
 						"expected": [
 							320,
@@ -11524,7 +11409,7 @@
 						],
 						"actual": [
 							320,
-							630
+							600
 						]
 					},
 					"expected": "theme-kern/card-image--basic-320.expected.png",
@@ -13941,26 +13826,26 @@
 			"baseline": {
 				"files": 448,
 				"meta": {
-					"sha": "bbeb8fc7a559486a174b7fdef53579d3f505a98d",
+					"sha": "0f773257ebcd8b46ab1a9a000ab8c622678717ab",
 					"ref": "release/5",
-					"runId": 52911554262,
+					"runId": 53043636952,
 					"image": "mcr.microsoft.com/playwright:v1.65.1-noble",
 					"playwright": "1.65.1",
-					"createdAt": "2026-12-31T05:58:44.287Z",
+					"createdAt": "2026-12-31T21:54:22.888Z",
 					"digest": "sha256:46d49b43472f53827806f62e23c77f4dfefa70dd91ca255e3404550e510d495f",
-					"fallback": "ancestor",
-					"distance": 2,
+					"fallback": null,
+					"distance": 0,
 					"imageMismatch": false
 				}
 			},
 			"summary": {
-				"unchanged": 445,
-				"changed": 3,
+				"unchanged": 448,
+				"changed": 0,
 				"added": 0,
 				"removed": 0,
 				"error": 0
 			},
-			"digest": "sha256:730b5a7c9f9d1d741000c5028248531f42aa3d4e401867d2df589d3a76185fc4",
+			"digest": "sha256:46d49b43472f53827806f62e23c77f4dfefa70dd91ca255e3404550e510d495f",
 			"items": [
 				{
 					"name": "abbr-basic--basic",
@@ -14234,14 +14119,9 @@
 				},
 				{
 					"name": "card-basic--basic-320",
-					"route": "card/basic",
-					"status": "changed",
-					"hash": "sha256:b9e0a7f8046f258073401d5accf8ff0d2a5f49a570693671c58db23aa4de1bd8",
-					"diffPixels": 1117,
-					"diffRatio": 0.023271,
-					"expected": "unstyled/card-basic--basic-320.expected.png",
-					"actual": "unstyled/card-basic--basic-320.actual.png",
-					"diff": "unstyled/card-basic--basic-320.diff.png"
+					"route": "card-basic",
+					"status": "unchanged",
+					"hash": "sha256:57072d757bb7a6cb2320fbd361237ff9cb56d70d2a51c2f4974774ac1fead5d5"
 				},
 				{
 					"name": "card-headlines--headlines",
@@ -14251,35 +14131,15 @@
 				},
 				{
 					"name": "card-image--basic",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:d80fe00b776ba0a586ac5552b840d38f8120c0e61f4113a3717de0ecf2d32251",
-					"diffPixels": 41433,
-					"diffRatio": 0.077532,
-					"expected": "unstyled/card-image--basic.expected.png",
-					"actual": "unstyled/card-image--basic.actual.png",
-					"diff": "unstyled/card-image--basic.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:85f8d21e742e8bf6697daa90258d16bd0c04f47114592a020234ca19172cda3b"
 				},
 				{
 					"name": "card-image--basic-320",
-					"route": "card/image",
-					"status": "changed",
-					"hash": "sha256:02a3247b6cb90ddd0c82b041f1c32044e463f2a27a41d7a3b1de86b677f4b058",
-					"diffPixels": 12229,
-					"diffRatio": 0.088462,
-					"sizeMismatch": {
-						"expected": [
-							320,
-							432
-						],
-						"actual": [
-							320,
-							411
-						]
-					},
-					"expected": "unstyled/card-image--basic-320.expected.png",
-					"actual": "unstyled/card-image--basic-320.actual.png",
-					"diff": "unstyled/card-image--basic-320.diff.png"
+					"route": "card-image",
+					"status": "unchanged",
+					"hash": "sha256:d647b51e64a90da9b4c912c48d78b2affaaf21e1333a4842a541c02125c68a13"
 				},
 				{
 					"name": "card-linked--linked",
