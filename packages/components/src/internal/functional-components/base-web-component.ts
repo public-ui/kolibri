@@ -38,6 +38,13 @@ export abstract class BaseWebComponent<Api extends ComponentApi> {
 		getState: throwNoStateAccess,
 	});
 
+	/**
+	 * The required-prop names are deterministic per props config and identical for every instance
+	 * of the component. Building them once per config instead of once per instance keeps the seed
+	 * flat: a page with hundreds of elements walked the whole config per element.
+	 */
+	private static readonly requiredCache = new WeakMap<PropsConfigShape, Set<string>>();
+
 	/** Stores unprocessed property values as received from the @Prop. */
 	private readonly rawProps: Partial<Record<string, unknown>> = {};
 
@@ -82,8 +89,15 @@ export abstract class BaseWebComponent<Api extends ComponentApi> {
 			return;
 		}
 		this.renderPropsSeeded = true;
+		// buildDefaultPropsFromConfig hands out its own deep copy per call, so the cached defaults
+		// stay isolated between instances.
 		this.renderProps = buildDefaultPropsFromConfig(this.propsConfig) as StrictFields<ResolvedProps<Api>>;
-		this.requiredPropNames = new Set((this.propsConfig.required ?? []).map((definition) => definition.propName));
+		let required = BaseWebComponent.requiredCache.get(this.propsConfig);
+		if (required === undefined) {
+			required = new Set((this.propsConfig.required ?? []).map((definition) => definition.propName));
+			BaseWebComponent.requiredCache.set(this.propsConfig, required);
+		}
+		this.requiredPropNames = required;
 	}
 
 	/**
