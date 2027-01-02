@@ -7,22 +7,24 @@ import type { ApiFromConfig, ComponentApi, PropsConfigShape, ResolvedFunctionalC
  */
 /**
  * The defaults are deterministic per props config — every instance would build the identical
- * record. Caching per config keeps the walk to the first call; consumers receive a fresh spread
- * (`resolveFcProps`) or a shallow copy (`seedRenderProps`), so the cached record is never mutated.
+ * record. Caching per config keeps the walk to the first call; every caller receives its own
+ * deep copy, so the cached record and its object values stay isolated per instance: consumers
+ * mutate the record they receive (per-item labels, error messages), and a shared record would
+ * let the last write win for every instance.
  */
 const defaultsCache = new WeakMap<PropsConfigShape, Record<string, unknown>>();
 
 export function buildDefaultPropsFromConfig(config: PropsConfigShape): Record<string, unknown> {
 	const cached = defaultsCache.get(config);
 	if (cached !== undefined) {
-		return cached;
+		return structuredClone(cached);
 	}
 	const defaults: Record<string, unknown> = {};
 	for (const def of [...(config.required ?? []), ...(config.optional ?? [])]) {
 		defaults[def.propName] = def.getDefaultValue();
 	}
 	defaultsCache.set(config, defaults);
-	return defaults;
+	return structuredClone(defaults);
 }
 
 /**

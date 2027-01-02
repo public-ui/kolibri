@@ -1,5 +1,6 @@
 import rgbaConvert from 'rgba-convert';
 import { hex as hexLib } from 'wcag-contrast';
+
 import { createContrastColorPair, kontrastVerhaeltnis, relativeLuminanz } from './contrast';
 import { parseHexColor } from './hex-color';
 
@@ -90,7 +91,7 @@ describe('createContrastColorPair (cached, numeric) matches the rc.2 hex loop', 
 			Math.max(Math.min(Math.round(contrastColor[1] + dir * Math.max(1, contrastColor[1] / 100)), 255), 0),
 			Math.max(Math.min(Math.round(contrastColor[2] + dir * Math.max(1, contrastColor[2] / 100)), 255), 0),
 		];
-		const contrast = hexLib(rgbaConvert.hex(`rgba(${baseColor.join(',')},1)`), rgbaConvert.hex(`rgba(${color.join(',')},1)`)) as number;
+		const contrast = hexLib(rgbaConvert.hex(`rgba(${baseColor.join(',')},1)`), rgbaConvert.hex(`rgba(${color.join(',')},1)`));
 		const summe = color[0] + color[1] + color[2];
 		if (summe === 0 || summe === 765 || contrast > ratio) {
 			return { background: baseColor, foreground: color, contrast };
