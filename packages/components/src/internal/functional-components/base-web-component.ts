@@ -96,7 +96,10 @@ export abstract class BaseWebComponent<Api extends ComponentApi> {
 		}
 		// Shallow copy: instances replace normalized values wholesale; the defaults themselves are
 		// treated as immutable and shared.
-		this.renderProps = { ...defaults } as StrictFields<ResolvedProps<Api>>;
+		// Deep copy: every instance receives its own defaults, exactly like the per-instance walk
+		// built them — a shallow spread shares object-valued defaults between instances, which let
+		// one element's writes leak into another (16 snapshot breaks in the unit suite).
+		this.renderProps = structuredClone(defaults) as StrictFields<ResolvedProps<Api>>;
 		let required = BaseWebComponent.requiredCache.get(this.propsConfig);
 		if (required === undefined) {
 			required = new Set((this.propsConfig.required ?? []).map((definition) => definition.propName));
